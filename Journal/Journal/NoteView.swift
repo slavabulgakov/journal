@@ -6,45 +6,20 @@ struct NoteView: View {
     var body: some View {
         VStack {
             Button("add", action: viewModel.add)
-            List(viewModel.fields) { field in
-                HStack {
-                    TextField("title", text: Binding<String>(get: { field.title }, set: { field.title = $0 }))
-                }
-            }
+            Button("save", action: viewModel.save)
+            List(viewModel.fields, rowContent: FieldView.init)
         }
     }
 }
 
 final class NoteViewModel: ObservableObject {
-    @Published var fields = [Field]()
+    @Published var fields = [FieldViewModel]()
 
     func add() {
-        fields.append(Field(id: UUID(), title: "", kind: .text, value: ""))
-    }
-}
-
-final class Field: Identifiable {
-    enum Kind: CustomStringConvertible {
-        case text
-        case number
-
-        var description: String {
-            switch self {
-            case .text: return "text"
-            case .number: return "number"
-            }
-        }
+        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: ""))
     }
 
-    var id: UUID
-    var title: String
-    var kind: Kind
-    var value: String
+    func save() {
 
-    init(id: UUID, title: String, kind: Field.Kind, value: String) {
-        self.id = id
-        self.title = title
-        self.kind = kind
-        self.value = value
     }
 }

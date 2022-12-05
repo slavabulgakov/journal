@@ -12,6 +12,7 @@
 		7692D30E293D33D7003FCC13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7692D30D293D33D7003FCC13 /* Assets.xcassets */; };
 		7692D311293D33D7003FCC13 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7692D30F293D33D7003FCC13 /* LaunchScreen.storyboard */; };
 		76EC1A15293D3EF50045B03F /* NoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76EC1A14293D3EF50045B03F /* NoteView.swift */; };
+		76F51088293E88E600E72B2C /* FieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F51087293E88E600E72B2C /* FieldView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -22,6 +23,7 @@
 		7692D310293D33D7003FCC13 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		7692D312293D33D7003FCC13 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		76EC1A14293D3EF50045B03F /* NoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteView.swift; sourceTree = "<group>"; };
+		76F51087293E88E600E72B2C /* FieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -60,6 +62,7 @@
 				7692D312293D33D7003FCC13 /* Info.plist */,
 				7692D30A293D33D6003FCC13 /* Journal.xcdatamodeld */,
 				76EC1A14293D3EF50045B03F /* NoteView.swift */,
+				76F51087293E88E600E72B2C /* FieldView.swift */,
 			);
 			path = Journal;
 			sourceTree = "<group>";
@@ -135,6 +138,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7692D302293D33D6003FCC13 /* AppDelegate.swift in Sources */,
+				76F51088293E88E600E72B2C /* FieldView.swift in Sources */,
 				76EC1A15293D3EF50045B03F /* NoteView.swift in Sources */,
 				7692D30C293D33D6003FCC13 /* Journal.xcdatamodeld in Sources */,
 			);
