@@ -20,8 +20,8 @@ struct FieldView: View {
     }
 }
 
-final class FieldViewModel: Identifiable, ObservableObject {
-    enum Kind: CustomStringConvertible, CaseIterable {
+final class FieldViewModel: Identifiable, ObservableObject, Encodable {
+    enum Kind: CustomStringConvertible, CaseIterable, Encodable {
         case text
         case number
 
@@ -38,7 +38,7 @@ final class FieldViewModel: Identifiable, ObservableObject {
     var kind: Kind
     var value: String
 
-    init(id: UUID, title: String, kind: FieldViewModel.Kind, value: String) {
+    init(id: UUID, title: String, kind: Kind, value: String) {
         self.id = id
         self.title = title
         self.kind = kind
