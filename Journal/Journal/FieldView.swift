@@ -20,8 +20,8 @@ struct FieldView: View {
     }
 }
 
-final class FieldViewModel: Identifiable, ObservableObject, Encodable {
-    enum Kind: CustomStringConvertible, CaseIterable, Encodable {
+final class FieldViewModel: Identifiable, ObservableObject, Codable {
+    enum Kind: CustomStringConvertible, CaseIterable, Codable {
         case text
         case number
 

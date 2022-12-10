@@ -5,10 +5,10 @@ import SwiftUI
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
-    let viewModel = NoteViewModel()
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         window = UIWindow()
+        let viewModel = NoteViewModel(context: persistentContainer.viewContext)
         window?.rootViewController = UINavigationController(rootViewController: UIHostingController(rootView: NoteView(viewModel: viewModel)))
         window?.makeKeyAndVisible()
         return true
