@@ -8,8 +8,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         window = UIWindow()
-        let viewModel = NoteViewModel(context: persistentContainer.viewContext)
-        window?.rootViewController = UINavigationController(rootViewController: UIHostingController(rootView: NoteView(viewModel: viewModel)))
+        let viewModel = NotesViewModel(context: persistentContainer.viewContext)
+        let nv = UINavigationController(rootViewController: UIHostingController(rootView: NotesView(viewModel: viewModel)))
+        window?.rootViewController = nv
+        viewModel.show = { vm in
+            let vc = UIHostingController(rootView: NoteView(viewModel: vm))
+            nv.show(vc, sender: nil)
+        }
         window?.makeKeyAndVisible()
         return true
     }

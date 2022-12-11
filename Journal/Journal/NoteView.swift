@@ -9,19 +9,23 @@ struct NoteView: View {
             TextField("title", text: $viewModel.title)
             Button("add", action: viewModel.add)
             Button("save", action: viewModel.save)
-            Button("load", action: viewModel.load)
             List(viewModel.fields, rowContent: FieldView.init)
-        }
+        }.onAppear(perform: viewModel.loadFields)
     }
 }
 
-final class NoteViewModel: ObservableObject {
+final class NoteViewModel: ObservableObject, Identifiable {
     @Published var fields = [FieldViewModel]()
-    @Published var title = ""
+    @Published var title: String
+    var id: ObjectIdentifier
     private let context: NSManagedObjectContext
+    private let entity: RecordEntity
 
-    init(context: NSManagedObjectContext) {
+    init(context: NSManagedObjectContext, entity: RecordEntity) {
         self.context = context
+        self.id = entity.id
+        self.title = entity.title ?? ""
+        self.entity = entity
     }
 
     func add() {
@@ -30,10 +34,9 @@ final class NoteViewModel: ObservableObject {
 
     func save() {
         let data = try! JSONEncoder().encode(fields)
-        let record = RecordEntity(context: context)
-        record.created = Date()
-        record.data = data
-        record.title = title
+        entity.created = Date()
+        entity.data = data
+        entity.title = title
         if context.hasChanges {
             do {
                 try context.save()
@@ -43,15 +46,8 @@ final class NoteViewModel: ObservableObject {
         }
     }
 
-    func load() {
-        let request = NSFetchRequest<RecordEntity>(entityName: "RecordEntity")
-        do {
-            let entities = try context.fetch(request)
-            let entity = entities.first!
-            title = entity.title!
-            fields = try JSONDecoder().decode([FieldViewModel].self, from: entity.data!)
-        } catch {
-            assertionFailure()
-        }
+    func loadFields() {
+        guard let data = entity.data else { return }
+        fields = try! JSONDecoder().decode([FieldViewModel].self, from: data)
     }
 }
