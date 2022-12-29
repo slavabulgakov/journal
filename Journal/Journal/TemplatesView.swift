@@ -1,14 +1,14 @@
 import SwiftUI
 import CoreData
 
-struct NotesView: View {
-    @ObservedObject var viewModel: NotesViewModel
+struct TemplatesView: View {
+    @ObservedObject var viewModel: TemplatesViewModel
 
     var body: some View {
         VStack {
             Button("add", action: viewModel.add)
-            List(viewModel.notes, rowContent: { vm in
-                NoteRowView(viewModel: vm, action: {
+            List(viewModel.templates, rowContent: { vm in
+                TemplateRowView(viewModel: vm, action: {
                     viewModel.show?(vm)
                 })
             })
@@ -16,9 +16,9 @@ struct NotesView: View {
     }
 }
 
-final class NotesViewModel: ObservableObject {
-    @Published var notes = [NoteViewModel]()
-    var show: ((NoteViewModel) -> Void)?
+final class TemplatesViewModel: ObservableObject {
+    @Published var templates = [TemplateViewModel]()
+    var show: ((TemplateViewModel) -> Void)?
     private let context: NSManagedObjectContext
 
 
@@ -26,19 +26,19 @@ final class NotesViewModel: ObservableObject {
         self.context = context
         let fetchRequest = NSFetchRequest<TemplateEntity>(entityName: "TemplateEntity")
         let entities = try! context.fetch(fetchRequest)
-        notes = entities.map({ entity in
-            NoteViewModel(context: context, entity: entity)
+        templates = entities.map({ entity in
+            TemplateViewModel(context: context, entity: entity)
         })
     }
 
     func add() {
         let entity = TemplateEntity(context: context)
-        show?(NoteViewModel(context: context, entity: entity))
+        show?(TemplateViewModel(context: context, entity: entity))
     }
 }
 
-struct NoteRowView: View {
-    @ObservedObject var viewModel: NoteViewModel
+struct TemplateRowView: View {
+    @ObservedObject var viewModel: TemplateViewModel
     let action: () -> Void
 
     var body: some View {

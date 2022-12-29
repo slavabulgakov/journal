@@ -1,8 +1,8 @@
 import SwiftUI
 import CoreData
 
-struct NoteView: View {
-    @ObservedObject var viewModel: NoteViewModel
+struct TemplateView: View {
+    @ObservedObject var viewModel: TemplateViewModel
 
     var body: some View {
         VStack {
@@ -14,7 +14,7 @@ struct NoteView: View {
     }
 }
 
-final class NoteViewModel: ObservableObject, Identifiable {
+final class TemplateViewModel: ObservableObject, Identifiable {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     var id: ObjectIdentifier
