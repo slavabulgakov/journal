@@ -24,7 +24,7 @@ final class NotesViewModel: ObservableObject {
 
     init(context: NSManagedObjectContext) {
         self.context = context
-        let fetchRequest = NSFetchRequest<RecordEntity>(entityName: "RecordEntity")
+        let fetchRequest = NSFetchRequest<TemplateEntity>(entityName: "TemplateEntity")
         let entities = try! context.fetch(fetchRequest)
         notes = entities.map({ entity in
             NoteViewModel(context: context, entity: entity)
@@ -32,7 +32,7 @@ final class NotesViewModel: ObservableObject {
     }
 
     func add() {
-        let entity = RecordEntity(context: context)
+        let entity = TemplateEntity(context: context)
         show?(NoteViewModel(context: context, entity: entity))
     }
 }

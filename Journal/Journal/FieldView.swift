@@ -16,6 +16,7 @@ struct FieldView: View {
                     }
                 }
             }
+            TextField("value", text: $viewModel.value)
         }
     }
 }

@@ -19,9 +19,9 @@ final class NoteViewModel: ObservableObject, Identifiable {
     @Published var title: String
     var id: ObjectIdentifier
     private let context: NSManagedObjectContext
-    private let entity: RecordEntity
+    private let entity: TemplateEntity
 
-    init(context: NSManagedObjectContext, entity: RecordEntity) {
+    init(context: NSManagedObjectContext, entity: TemplateEntity) {
         self.context = context
         self.id = entity.id
         self.title = entity.title ?? ""
@@ -35,7 +35,7 @@ final class NoteViewModel: ObservableObject, Identifiable {
     func save() {
         let data = try! JSONEncoder().encode(fields)
         entity.created = Date()
-        entity.data = data
+        entity.data = data 
         entity.title = title
         if context.hasChanges {
             do {
