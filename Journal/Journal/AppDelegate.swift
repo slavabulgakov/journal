@@ -12,7 +12,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let nv = UINavigationController(rootViewController: UIHostingController(rootView: TemplatesView(viewModel: viewModel)))
         window?.rootViewController = nv
         viewModel.show = { vm in
-            let vc = UIHostingController(rootView: TemplateView(viewModel: vm))
+            let notesViewModel = NotesViewModel(context: self.persistentContainer.viewContext, entities: vm.notes)
+            let vc = UIHostingController(rootView: NotesView(viewModel: notesViewModel))
             nv.show(vc, sender: nil)
         }
         window?.makeKeyAndVisible()

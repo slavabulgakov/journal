@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		763AC297295D69F000DF2A62 /* NotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763AC296295D69F000DF2A62 /* NotesView.swift */; };
+		763AC299295D6D3000DF2A62 /* NoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763AC298295D6D3000DF2A62 /* NoteView.swift */; };
 		7692D302293D33D6003FCC13 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7692D301293D33D6003FCC13 /* AppDelegate.swift */; };
 		7692D30C293D33D6003FCC13 /* Journal.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 7692D30A293D33D6003FCC13 /* Journal.xcdatamodeld */; };
 		7692D30E293D33D7003FCC13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7692D30D293D33D7003FCC13 /* Assets.xcassets */; };
@@ -17,6 +19,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		763AC296295D69F000DF2A62 /* NotesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesView.swift; sourceTree = "<group>"; };
+		763AC298295D6D3000DF2A62 /* NoteView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NoteView.swift; sourceTree = "<group>"; };
 		7692D2FE293D33D6003FCC13 /* Journal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Journal.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7692D301293D33D6003FCC13 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		7692D30B293D33D6003FCC13 /* Journal.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Journal.xcdatamodel; sourceTree = "<group>"; };
@@ -58,6 +62,8 @@
 		7692D300293D33D6003FCC13 /* Journal */ = {
 			isa = PBXGroup;
 			children = (
+				763AC298295D6D3000DF2A62 /* NoteView.swift */,
+				763AC296295D69F000DF2A62 /* NotesView.swift */,
 				7692D301293D33D6003FCC13 /* AppDelegate.swift */,
 				7692D30D293D33D7003FCC13 /* Assets.xcassets */,
 				7692D30F293D33D7003FCC13 /* LaunchScreen.storyboard */,
@@ -142,8 +148,10 @@
 			files = (
 				7692D302293D33D6003FCC13 /* AppDelegate.swift in Sources */,
 				76F51088293E88E600E72B2C /* FieldView.swift in Sources */,
+				763AC297295D69F000DF2A62 /* NotesView.swift in Sources */,
 				76AB62912944FF4500D6F0F2 /* TemplatesView.swift in Sources */,
 				76EC1A15293D3EF50045B03F /* TemplateView.swift in Sources */,
+				763AC299295D6D3000DF2A62 /* NoteView.swift in Sources */,
 				7692D30C293D33D6003FCC13 /* Journal.xcdatamodeld in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
