@@ -12,7 +12,7 @@ struct TemplatesView: View {
                     viewModel.show?(vm)
                 })
             })
-        }
+        }.onAppear(perform: viewModel.fetch)
     }
 }
 
@@ -24,16 +24,19 @@ final class TemplatesViewModel: ObservableObject {
 
     init(context: NSManagedObjectContext) {
         self.context = context
-        let fetchRequest = NSFetchRequest<TemplateEntity>(entityName: "TemplateEntity")
-        let entities = try! context.fetch(fetchRequest)
-        templates = entities.map({ entity in
-            TemplateViewModel(context: context, entity: entity)
-        })
     }
 
     func add() {
         let entity = TemplateEntity(context: context)
         showTemplate?(TemplateViewModel(context: context, entity: entity))
+    }
+
+    func fetch() {
+        let fetchRequest = NSFetchRequest<TemplateEntity>(entityName: "TemplateEntity")
+        let entities = try! context.fetch(fetchRequest)
+        templates = entities.map({ entity in
+            TemplateViewModel(context: context, entity: entity)
+        })
     }
 }
 

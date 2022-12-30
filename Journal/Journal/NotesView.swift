@@ -12,7 +12,7 @@ struct NotesView: View {
                     viewModel.show?(vm)
                 })
             })
-        }
+        }.onAppear(perform: viewModel.fetch)
     }
 }
 
@@ -25,9 +25,6 @@ final class NotesViewModel: ObservableObject {
     init(context: NSManagedObjectContext, templateViewModel: TemplateViewModel) {
         self.context = context
         self.templateViewModel = templateViewModel
-        notes = templateViewModel.notes.map({ entity in
-            NoteViewModel(context: context, entity: entity)
-        })
     }
 
     func add() {
@@ -35,6 +32,12 @@ final class NotesViewModel: ObservableObject {
         entity.data = templateViewModel.data
         entity.template = templateViewModel.entity
         show?(NoteViewModel(context: context, entity: entity))
+    }
+
+    func fetch() {
+        notes = templateViewModel.notes.map({ entity in
+            NoteViewModel(context: context, entity: entity)
+        })
     }
 }
 
