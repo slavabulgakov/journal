@@ -21,8 +21,11 @@ final class TemplateViewModel: ObservableObject, Identifiable {
     var notes: [NoteEntity] {
         entity.notes?.compactMap({ $0 as? NoteEntity }) ?? []
     }
+    var data: Data? {
+        entity.data
+    }
     private let context: NSManagedObjectContext
-    private let entity: TemplateEntity
+    let entity: TemplateEntity
 
     init(context: NSManagedObjectContext, entity: TemplateEntity) {
         self.context = context

@@ -19,8 +19,8 @@ struct TemplatesView: View {
 final class TemplatesViewModel: ObservableObject {
     @Published var templates = [TemplateViewModel]()
     var show: ((TemplateViewModel) -> Void)?
+    var showTemplate: ((TemplateViewModel) -> Void)?
     private let context: NSManagedObjectContext
-
 
     init(context: NSManagedObjectContext) {
         self.context = context
@@ -33,7 +33,7 @@ final class TemplatesViewModel: ObservableObject {
 
     func add() {
         let entity = TemplateEntity(context: context)
-        show?(TemplateViewModel(context: context, entity: entity))
+        showTemplate?(TemplateViewModel(context: context, entity: entity))
     }
 }
 

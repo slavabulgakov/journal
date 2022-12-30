@@ -8,12 +8,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         window = UIWindow()
-        let viewModel = TemplatesViewModel(context: persistentContainer.viewContext)
-        let nv = UINavigationController(rootViewController: UIHostingController(rootView: TemplatesView(viewModel: viewModel)))
+        let templatesViewModel = TemplatesViewModel(context: persistentContainer.viewContext)
+        let nv = UINavigationController(rootViewController: UIHostingController(rootView: TemplatesView(viewModel: templatesViewModel)))
         window?.rootViewController = nv
-        viewModel.show = { vm in
-            let notesViewModel = NotesViewModel(context: self.persistentContainer.viewContext, entities: vm.notes)
+        templatesViewModel.show = { templateViewModel in
+            let notesViewModel = NotesViewModel(context: self.persistentContainer.viewContext, templateViewModel: templateViewModel)
+            notesViewModel.show = { noteViewModel in
+                let vc = UIHostingController(rootView: NoteView(viewModel: noteViewModel))
+                nv.show(vc, sender: nil)
+            }
             let vc = UIHostingController(rootView: NotesView(viewModel: notesViewModel))
+            nv.show(vc, sender: nil)
+        }
+        templatesViewModel.showTemplate = { templateViewModel in
+            let vc = UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
             nv.show(vc, sender: nil)
         }
         window?.makeKeyAndVisible()

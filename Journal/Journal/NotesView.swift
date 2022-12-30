@@ -20,17 +20,20 @@ final class NotesViewModel: ObservableObject {
     @Published var notes = [NoteViewModel]()
     var show: ((NoteViewModel) -> Void)?
     private let context: NSManagedObjectContext
+    private let templateViewModel: TemplateViewModel
 
-
-    init(context: NSManagedObjectContext, entities: [NoteEntity]) {
+    init(context: NSManagedObjectContext, templateViewModel: TemplateViewModel) {
         self.context = context
-        notes = entities.map({ entity in
+        self.templateViewModel = templateViewModel
+        notes = templateViewModel.notes.map({ entity in
             NoteViewModel(context: context, entity: entity)
         })
     }
 
     func add() {
         let entity = NoteEntity(context: context)
+        entity.data = templateViewModel.data
+        entity.template = templateViewModel.entity
         show?(NoteViewModel(context: context, entity: entity))
     }
 }
