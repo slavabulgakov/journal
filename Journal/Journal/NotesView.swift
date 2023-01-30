@@ -28,15 +28,12 @@ final class NotesViewModel: ObservableObject {
     }
 
     func add() {
-        let entity = NoteEntity(context: context)
-        entity.data = templateViewModel.data
-        entity.template = templateViewModel.entity
-        show?(NoteViewModel(context: context, entity: entity))
+        show?(NoteViewModel.add(context: context, templateEntity: templateViewModel.entity))
     }
 
     func fetch() {
         notes = templateViewModel.notes.map({ entity in
-            NoteViewModel(context: context, entity: entity)
+            NoteViewModel(context: context, entity: entity, templateEntity: templateViewModel.entity)
         })
     }
 }
