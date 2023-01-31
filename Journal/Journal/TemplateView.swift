@@ -18,12 +18,6 @@ final class TemplateViewModel: ObservableObject, Identifiable {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     var id: ObjectIdentifier
-    var notes: [NoteEntity] {
-        entity.notes?.compactMap({ $0 as? NoteEntity }) ?? []
-    }
-    var data: Data? {
-        entity.data
-    }
     private let context: NSManagedObjectContext
     let entity: TemplateEntity
 

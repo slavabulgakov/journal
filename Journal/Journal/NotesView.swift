@@ -32,7 +32,9 @@ final class NotesViewModel: ObservableObject {
     }
 
     func fetch() {
-        notes = templateViewModel.notes.map({ entity in
+        let x = templateViewModel.entity.notes?.compactMap({ $0 as? NoteEntity
+        }) ?? []
+        notes = x.map({ entity in
             NoteViewModel(context: context, entity: entity, templateEntity: templateViewModel.entity)
         })
     }
