@@ -29,11 +29,11 @@ final class TemplateViewModel: ObservableObject, Identifiable {
     }
 
     func add() {
-        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: ""))
+        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: "", context: context))
     }
 
     func save() {
-        let data = try! JSONEncoder().encode(fields)
+        let data = try! JSONEncoder().encode(fields.map(FieldDTO.init))
         entity.created = Date()
         entity.data = data 
         entity.title = title
@@ -48,6 +48,6 @@ final class TemplateViewModel: ObservableObject, Identifiable {
 
     func loadFields() {
         guard let data = entity.data else { return }
-        fields = try! JSONDecoder().decode([FieldViewModel].self, from: data)
+        fields = (try! JSONDecoder().decode([FieldDTO].self, from: data)).map({ FieldViewModel(field: $0, context: context) })
     }
 }
