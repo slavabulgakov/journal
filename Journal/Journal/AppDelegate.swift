@@ -2,38 +2,69 @@ import UIKit
 import CoreData
 import SwiftUI
 
+final class Factory {
+    let context: NSManagedObjectContext
+    var show: ((UIViewController) -> Void)?
+
+    init(context: NSManagedObjectContext) {
+        self.context = context
+    }
+
+    func makeTemplatesView() -> UIViewController {
+        let templatesViewModel = TemplatesViewModel(context: context)
+        templatesViewModel.show = { templateViewModel in
+            self.show?(self.makeNotesView(templateViewModel: templateViewModel))
+        }
+        templatesViewModel.showTemplate = { templateViewModel in
+            let vc = UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
+            self.show?(vc)
+        }
+        return UIHostingController(rootView: TemplatesView(viewModel: templatesViewModel))
+    }
+
+    func makeNoteView(noteViewModel: NoteViewModel) -> UIViewController {
+        UIHostingController(rootView: NoteView(viewModel: noteViewModel))
+    }
+
+    func makeNotesView(templateViewModel: TemplateViewModel) -> UIViewController {
+        let notesViewModel = NotesViewModel(context: context, templateViewModel: templateViewModel)
+        notesViewModel.show = { noteViewModel in
+            self.show?(self.makeNoteView(noteViewModel: noteViewModel))
+        }
+        return UIHostingController(rootView: NotesView(viewModel: notesViewModel))
+    }
+
+    func makeTemplateView(templateViewModel: TemplateViewModel) -> UIViewController {
+        return UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
+    }
+
+    func makeFields() -> UIViewController {
+        let viewModel = FieldsViewModel(context: context)
+        return UIHostingController(rootView: FieldsView(viewModel: viewModel))
+    }
+
+    func makeMainView() -> UIViewController {
+        let mainViewModel = MainViewModel()
+        mainViewModel.add(title: "Templates", show: {
+            self.show?(self.makeTemplatesView())
+        })
+        mainViewModel.add(title: "Fields") {
+            self.show?(self.makeFields())
+        }
+        return UIHostingController(rootView: MainView(viewModel: mainViewModel))
+    }
+}
+
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         window = UIWindow()
-        let mainViewModel = MainViewModel()
-        let nv = UINavigationController(rootViewController: UIHostingController(rootView: MainView(viewModel: mainViewModel)))
-        let templatesViewModel = TemplatesViewModel(context: self.persistentContainer.viewContext)
-        mainViewModel.add(title: "Templates") {
-            let vc = UIHostingController(rootView: TemplatesView(viewModel: templatesViewModel))
-            nv.show(vc, sender: nil)
-        }
-        mainViewModel.add(title: "Fields") {
-            let viewModel = FieldsViewModel(context: self.persistentContainer.viewContext)
-            let vc = UIHostingController(rootView: FieldsView(viewModel: viewModel))
-            nv.show(vc, sender: nil)
-        }
-        window?.rootViewController = nv
-        templatesViewModel.show = { templateViewModel in
-            let notesViewModel = NotesViewModel(context: self.persistentContainer.viewContext, templateViewModel: templateViewModel)
-            notesViewModel.show = { noteViewModel in
-                let vc = UIHostingController(rootView: NoteView(viewModel: noteViewModel))
-                nv.show(vc, sender: nil)
-            }
-            let vc = UIHostingController(rootView: NotesView(viewModel: notesViewModel))
-            nv.show(vc, sender: nil)
-        }
-        templatesViewModel.showTemplate = { templateViewModel in
-            let vc = UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
-            nv.show(vc, sender: nil)
-        }
+        var factory = Factory(context: persistentContainer.viewContext)
+        let nc = UINavigationController(rootViewController: factory.makeMainView())
+        factory.show = { nc.show($0, sender: nil) }
+        window?.rootViewController = nc
         window?.makeKeyAndVisible()
         return true
     }

@@ -15,7 +15,7 @@ final class MainViewModel: ObservableObject {
     @Published var items = [MainItemViewModel]()
 
     func add(title: String, show: @escaping () -> Void) {
-        items.append(MainItemViewModel(title: "Templates", show: show))
+        items.append(MainItemViewModel(title: title, show: show))
     }
 }
 
