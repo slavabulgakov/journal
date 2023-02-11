@@ -16,8 +16,7 @@ final class Factory {
             self.show?(self.makeNotesView(templateViewModel: templateViewModel))
         }
         templatesViewModel.showTemplate = { templateViewModel in
-            let vc = UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
-            self.show?(vc)
+            self.show?(self.makeTemplateView(templateViewModel: templateViewModel))
         }
         return UIHostingController(rootView: TemplatesView(viewModel: templatesViewModel))
     }
@@ -35,12 +34,11 @@ final class Factory {
     }
 
     func makeTemplateView(templateViewModel: TemplateViewModel) -> UIViewController {
-        return UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
+        UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
     }
 
-    func makeFields() -> UIViewController {
-        let viewModel = FieldsViewModel(context: context)
-        return UIHostingController(rootView: FieldsView(viewModel: viewModel))
+    func makeFieldsView() -> UIViewController {
+        UIHostingController(rootView: FieldsView(viewModel: FieldsViewModel(context: context)))
     }
 
     func makeMainView() -> UIViewController {
@@ -49,7 +47,7 @@ final class Factory {
             self.show?(self.makeTemplatesView())
         })
         mainViewModel.add(title: "Fields") {
-            self.show?(self.makeFields())
+            self.show?(self.makeFieldsView())
         }
         return UIHostingController(rootView: MainView(viewModel: mainViewModel))
     }
@@ -61,7 +59,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         window = UIWindow()
-        var factory = Factory(context: persistentContainer.viewContext)
+        let factory = Factory(context: persistentContainer.viewContext)
         let nc = UINavigationController(rootViewController: factory.makeMainView())
         factory.show = { nc.show($0, sender: nil) }
         window?.rootViewController = nc
