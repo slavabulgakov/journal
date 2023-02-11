@@ -32,8 +32,7 @@ final class TemplatesViewModel: ObservableObject {
     }
 
     func fetch() {
-        let fetchRequest = NSFetchRequest<TemplateEntity>(entityName: "TemplateEntity")
-        let entities = try! context.fetch(fetchRequest)
+        let entities = try! context.fetch(TemplateEntity.fetchRequest())
         templates = entities.map({ entity in
             TemplateViewModel(context: context, entity: entity)
         })

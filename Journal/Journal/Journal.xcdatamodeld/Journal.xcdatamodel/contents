@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="21279" systemVersion="21G115" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
-    <entity name="CustomFieldEntity" representedClassName="CustomFieldEntity" syncable="YES" codeGenerationType="class">
+    <entity name="CustomFieldEntity" representedClassName="CustomFieldEntity" syncable="YES">
         <attribute name="name" optional="YES" attributeType="String"/>
         <relationship name="schemes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="SchemeEntity" inverseName="fields" inverseEntity="SchemeEntity"/>
     </entity>
