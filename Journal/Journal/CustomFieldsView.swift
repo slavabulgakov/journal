@@ -28,7 +28,7 @@ final class CustomFieldsViewModel: ObservableObject {
     }
 
     func fetch() {
-        let fetchRequest = CustomFieldEntity.sortedFetchRequest
+        let fetchRequest = CustomFieldEntity.fetchRequest()
         let entities = try! context.fetch(fetchRequest)
         fields = entities.map(CustomFieldViewModel.init)
     }
@@ -40,16 +40,7 @@ final class CustomFieldViewModel: ObservableObject, Identifiable {
     var id: String { title }
 
     init(entity: CustomFieldEntity) {
-        title = entity.name
+        title = entity.name!
         self.entity = entity
-    }
-}
-
-final public class CustomFieldEntity: NSManagedObject, Managed {
-    @NSManaged fileprivate(set) var name: String
-    @NSManaged fileprivate(set) var schemes: Set<SchemeEntity>
-
-    fileprivate var mutableSchemes: NSMutableSet {
-        mutableSetValue(forKey: #keyPath(schemes))
     }
 }
