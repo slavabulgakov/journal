@@ -13,7 +13,7 @@
 		7692D30C293D33D6003FCC13 /* Journal.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 7692D30A293D33D6003FCC13 /* Journal.xcdatamodeld */; };
 		7692D30E293D33D7003FCC13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7692D30D293D33D7003FCC13 /* Assets.xcassets */; };
 		7692D311293D33D7003FCC13 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7692D30F293D33D7003FCC13 /* LaunchScreen.storyboard */; };
-		76A78FC8298D83F000679ADB /* FieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A78FC7298D83F000679ADB /* FieldsView.swift */; };
+		76A78FC8298D83F000679ADB /* CustomFieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A78FC7298D83F000679ADB /* CustomFieldsView.swift */; };
 		76A78FCA298D864800679ADB /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A78FC9298D864800679ADB /* MainView.swift */; };
 		76AB62912944FF4500D6F0F2 /* TemplatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AB62902944FF4500D6F0F2 /* TemplatesView.swift */; };
 		76D184D12997B13A0031E461 /* ScreenFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D184D02997B13A0031E461 /* ScreenFactory.swift */; };
@@ -30,7 +30,7 @@
 		7692D30D293D33D7003FCC13 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7692D310293D33D7003FCC13 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		7692D312293D33D7003FCC13 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		76A78FC7298D83F000679ADB /* FieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldsView.swift; sourceTree = "<group>"; };
+		76A78FC7298D83F000679ADB /* CustomFieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldsView.swift; sourceTree = "<group>"; };
 		76A78FC9298D864800679ADB /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		76AB62902944FF4500D6F0F2 /* TemplatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplatesView.swift; sourceTree = "<group>"; };
 		76D184D02997B13A0031E461 /* ScreenFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenFactory.swift; sourceTree = "<group>"; };
@@ -78,7 +78,7 @@
 				76EC1A14293D3EF50045B03F /* TemplateView.swift */,
 				76F51087293E88E600E72B2C /* FieldView.swift */,
 				76AB62902944FF4500D6F0F2 /* TemplatesView.swift */,
-				76A78FC7298D83F000679ADB /* FieldsView.swift */,
+				76A78FC7298D83F000679ADB /* CustomFieldsView.swift */,
 				76A78FC9298D864800679ADB /* MainView.swift */,
 				76D184D02997B13A0031E461 /* ScreenFactory.swift */,
 			);
@@ -162,7 +162,7 @@
 				76D184D12997B13A0031E461 /* ScreenFactory.swift in Sources */,
 				76AB62912944FF4500D6F0F2 /* TemplatesView.swift in Sources */,
 				76EC1A15293D3EF50045B03F /* TemplateView.swift in Sources */,
-				76A78FC8298D83F000679ADB /* FieldsView.swift in Sources */,
+				76A78FC8298D83F000679ADB /* CustomFieldsView.swift in Sources */,
 				763AC299295D6D3000DF2A62 /* NoteView.swift in Sources */,
 				7692D30C293D33D6003FCC13 /* Journal.xcdatamodeld in Sources */,
 			);

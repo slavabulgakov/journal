@@ -68,15 +68,15 @@ enum Kind: CustomStringConvertible, Codable {
 enum KindFull: CustomStringConvertible, Hashable {
     case text
     case number
-    case scheme(FieldEntity)
+    case scheme(CustomFieldEntity)
 
     init(_ kind: Kind, context: NSManagedObjectContext) {
         switch kind {
         case .text: self = .text
         case .number: self = .number
         case .scheme(let name):
-            let fetchRequest = NSFetchRequest<FieldEntity>(entityName: "FieldEntity")
-            fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(FieldEntity.name), name)
+            let fetchRequest = NSFetchRequest<CustomFieldEntity>(entityName: "CustomFieldEntity")
+            fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldEntity.name), name)
             let entity = try! context.fetch(fetchRequest).first!
             self = .scheme(entity)
         }
@@ -115,7 +115,7 @@ final class FieldViewModel: ObservableObject, Identifiable {
     }
 
     func fetch() -> [KindFull] {
-        let fetchRequest = NSFetchRequest<FieldEntity>(entityName: "FieldEntity")
+        let fetchRequest = NSFetchRequest<CustomFieldEntity>(entityName: "CustomFieldEntity")
         let entity = try! context.fetch(fetchRequest)
         return [.text, .number] + entity.map(KindFull.scheme)
     }

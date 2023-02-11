@@ -1,16 +1,16 @@
 import SwiftUI
 import CoreData
 
-struct FieldsView: View {
-    @ObservedObject var viewModel: FieldsViewModel
+struct CustomFieldsView: View {
+    @ObservedObject var viewModel: CustomFieldsViewModel
 
     var body: some View {
         Text("FieldsView")
     }
 }
 
-final class FieldsViewModel: ObservableObject {
-    @Published var fields = [FieldEntity]()
+final class CustomFieldsViewModel: ObservableObject {
+    @Published var fields = [CustomFieldEntity]()
     private let context: NSManagedObjectContext
 
     init(context: NSManagedObjectContext) {
@@ -23,8 +23,14 @@ final class FieldsViewModel: ObservableObject {
     }
 
     func fetch() {
-        let fetchRequest = NSFetchRequest<FieldEntity>(entityName: "FieldEntity")
+        let fetchRequest = NSFetchRequest<CustomFieldEntity>(entityName: "FieldEntity")
         let entities = try! context.fetch(fetchRequest)
         fields = entities
     }
 }
+
+//final class CustomFieldViewModel: ObservableObject {
+//    @Published var title: String
+//
+//    init(context: NSManagedObjectContext, field: )
+//}

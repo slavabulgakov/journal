@@ -38,7 +38,7 @@ final class ScreenFactory {
     }
 
     func makeFieldsView() -> UIViewController {
-        UIHostingController(rootView: FieldsView(viewModel: FieldsViewModel(context: context)))
+        UIHostingController(rootView: CustomFieldsView(viewModel: CustomFieldsViewModel(context: context)))
     }
 
     func makeMainView() -> UIViewController {
