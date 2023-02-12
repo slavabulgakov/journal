@@ -35,7 +35,7 @@ final class ScreenFactory {
     }
 
     func makeFieldsView() -> UIViewController {
-        UIHostingController(rootView: CustomFieldsView(viewModel: CustomFieldsViewModel(context: context, show: { viewModel in
+        UIHostingController(rootView: ListView(viewModel: CustomFieldsListViewModel(context: context, show: { viewModel in
             self.show?(self.makeCustomFieldView(viewModel: viewModel))
         })))
     }

@@ -1,23 +1,11 @@
 import SwiftUI
 import CoreData
 
-struct CustomFieldsView: View {
-    @ObservedObject var viewModel: CustomFieldsViewModel
-
-    var body: some View {
-        VStack {
-            Button("add", action: viewModel.add)
-            List(viewModel.fields, rowContent: { vm in
-                Text(vm.title)
-            })
-        }.onAppear(perform: viewModel.fetch)
-    }
-}
-
-final class CustomFieldsViewModel: ObservableObject {
-    @Published var fields = [CustomFieldViewModel]()
-    private let context: NSManagedObjectContext
+final class CustomFieldsListViewModel: ListViewModel {
+    @Published var items = [CustomFieldViewModel]()
+    var isAddButtonVisible: Bool { true }
     var show: (CustomFieldViewModel) -> Void
+    private let context: NSManagedObjectContext
 
     init(context: NSManagedObjectContext, show: @escaping (CustomFieldViewModel) -> Void) {
         self.context = context
@@ -31,14 +19,16 @@ final class CustomFieldsViewModel: ObservableObject {
     func fetch() {
         let fetchRequest = CustomFieldEntity.fetchRequest()
         let entities = try! context.fetch(fetchRequest)
-        fields = entities.map(CustomFieldViewModel.init)
+        items = entities.map(CustomFieldViewModel.init)
     }
 }
 
-final class CustomFieldViewModel: ObservableObject, Identifiable {
+final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     @Published var title: String
     private let entity: CustomFieldEntity
-    var id: String { title }
+    var id: String {
+        title
+    }
     var schemes: [SchemeViewModel] {
         entity.schemes?.compactMap({ $0 as? SchemeEntity }).map(SchemeViewModel.init) ?? []
     }
@@ -46,5 +36,8 @@ final class CustomFieldViewModel: ObservableObject, Identifiable {
     init(entity: CustomFieldEntity) {
         title = entity.name ?? ""
         self.entity = entity
+    }
+
+    func tap() {
     }
 }
