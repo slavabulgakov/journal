@@ -1,9 +1,10 @@
 import SwiftUI
 import CoreData
 
-final class NotesViewModel: ListViewModel {
+final class NotesListViewModel: ListViewModel {
     @Published var items = [NoteViewModel]()
     var show: ((NoteViewModel) -> Void)
+    var isAddButtonVisible: Bool { true }
     private let context: NSManagedObjectContext
     private let templateViewModel: TemplateViewModel
 
@@ -14,14 +15,14 @@ final class NotesViewModel: ListViewModel {
     }
 
     func add() {
-        show(NoteViewModel.add(context: context, templateEntity: templateViewModel.entity))
+        show(NoteViewModel.add(context: context, templateEntity: templateViewModel.entity, show: show))
     }
 
     func fetch() {
         let x = templateViewModel.entity.notes?.compactMap({ $0 as? NoteEntity
         }) ?? []
         items = x.map({ entity in
-            NoteViewModel(context: context, entity: entity, templateEntity: templateViewModel.entity)
+            NoteViewModel(context: context, entity: entity, templateEntity: templateViewModel.entity, show: show)
         })
     }
 
