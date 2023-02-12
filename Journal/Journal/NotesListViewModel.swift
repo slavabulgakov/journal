@@ -25,10 +25,6 @@ final class NotesListViewModel: ListViewModel {
             NoteViewModel(context: context, entity: entity, templateEntity: templateViewModel.entity, show: show)
         })
     }
-
-    func show(item: NoteViewModel) {
-        self.show(item)
-    }
 }
 
 struct NoteRowView: View {

@@ -14,18 +14,20 @@ struct TemplateView: View {
     }
 }
 
-final class TemplateViewModel: ObservableObject, Identifiable {
+final class TemplateViewModel: ObservableObject, Identifiable, ListItem {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     var id: ObjectIdentifier
-    private let context: NSManagedObjectContext
     let entity: TemplateEntity
+    private let context: NSManagedObjectContext
+    private let show: (TemplateViewModel) -> Void
 
-    init(context: NSManagedObjectContext, entity: TemplateEntity) {
+    init(context: NSManagedObjectContext, entity: TemplateEntity, show: @escaping (TemplateViewModel) -> Void) {
         self.context = context
         self.id = entity.id
         self.title = entity.title ?? ""
         self.entity = entity
+        self.show = show
     }
 
     func add() {
@@ -49,5 +51,9 @@ final class TemplateViewModel: ObservableObject, Identifiable {
     func loadFields() {
         guard let data = entity.data else { return }
         fields = (try! JSONDecoder().decode([FieldDTO].self, from: data)).map({ FieldViewModel(field: $0, context: context) })
+    }
+
+    func action() {
+        show(self)
     }
 }
