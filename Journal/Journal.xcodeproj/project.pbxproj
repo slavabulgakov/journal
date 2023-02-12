@@ -18,6 +18,7 @@
 		76AB62912944FF4500D6F0F2 /* TemplatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AB62902944FF4500D6F0F2 /* TemplatesView.swift */; };
 		76D184D12997B13A0031E461 /* ScreenFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D184D02997B13A0031E461 /* ScreenFactory.swift */; };
 		76D184D32997BF640031E461 /* Managed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D184D22997BF640031E461 /* Managed.swift */; };
+		76D184D5299830960031E461 /* EditCustomFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D184D4299830960031E461 /* EditCustomFieldView.swift */; };
 		76EC1A15293D3EF50045B03F /* TemplateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76EC1A14293D3EF50045B03F /* TemplateView.swift */; };
 		76F51088293E88E600E72B2C /* FieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F51087293E88E600E72B2C /* FieldView.swift */; };
 /* End PBXBuildFile section */
@@ -36,6 +37,7 @@
 		76AB62902944FF4500D6F0F2 /* TemplatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplatesView.swift; sourceTree = "<group>"; };
 		76D184D02997B13A0031E461 /* ScreenFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenFactory.swift; sourceTree = "<group>"; };
 		76D184D22997BF640031E461 /* Managed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Managed.swift; sourceTree = "<group>"; };
+		76D184D4299830960031E461 /* EditCustomFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditCustomFieldView.swift; sourceTree = "<group>"; };
 		76EC1A14293D3EF50045B03F /* TemplateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateView.swift; sourceTree = "<group>"; };
 		76F51087293E88E600E72B2C /* FieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -84,6 +86,7 @@
 				76A78FC9298D864800679ADB /* MainView.swift */,
 				76D184D02997B13A0031E461 /* ScreenFactory.swift */,
 				76D184D22997BF640031E461 /* Managed.swift */,
+				76D184D4299830960031E461 /* EditCustomFieldView.swift */,
 			);
 			path = Journal;
 			sourceTree = "<group>";
@@ -162,6 +165,7 @@
 				7692D302293D33D6003FCC13 /* AppDelegate.swift in Sources */,
 				76A78FCA298D864800679ADB /* MainView.swift in Sources */,
 				76F51088293E88E600E72B2C /* FieldView.swift in Sources */,
+				76D184D5299830960031E461 /* EditCustomFieldView.swift in Sources */,
 				763AC297295D69F000DF2A62 /* NotesView.swift in Sources */,
 				76D184D12997B13A0031E461 /* ScreenFactory.swift in Sources */,
 				76AB62912944FF4500D6F0F2 /* TemplatesView.swift in Sources */,

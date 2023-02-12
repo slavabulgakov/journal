@@ -17,14 +17,15 @@ struct CustomFieldsView: View {
 final class CustomFieldsViewModel: ObservableObject {
     @Published var fields = [CustomFieldViewModel]()
     private let context: NSManagedObjectContext
+    var show: (CustomFieldViewModel) -> Void
 
-    init(context: NSManagedObjectContext) {
+    init(context: NSManagedObjectContext, show: @escaping (CustomFieldViewModel) -> Void) {
         self.context = context
+        self.show = show
     }
 
     func add() {
-        let entity = CustomFieldEntity(context: context)
-//        showTemplate?(TemplateViewModel(context: context, entity: entity))
+        show(CustomFieldViewModel(entity: CustomFieldEntity(context: context)))
     }
 
     func fetch() {
@@ -38,9 +39,12 @@ final class CustomFieldViewModel: ObservableObject, Identifiable {
     @Published var title: String
     private let entity: CustomFieldEntity
     var id: String { title }
+    var schemes: [SchemeViewModel] {
+        entity.schemes?.compactMap({ $0 as? SchemeEntity }).map(SchemeViewModel.init) ?? []
+    }
 
     init(entity: CustomFieldEntity) {
-        title = entity.name!
+        title = entity.name ?? ""
         self.entity = entity
     }
 }
