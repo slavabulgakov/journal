@@ -14,7 +14,7 @@ struct NoteView: View {
     }
 }
 
-final class NoteViewModel: ObservableObject, Identifiable {
+final class NoteViewModel: ObservableObject, Identifiable, ListItem {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     var id: ObjectIdentifier
