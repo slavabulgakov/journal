@@ -25,7 +25,7 @@ final class MainItemViewModel: ObservableObject, Identifiable, ListItem {
         self.show = show
     }
 
-    func action() {
+    func tap() {
         show()
     }
 }

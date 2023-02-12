@@ -62,7 +62,7 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
         fields = (try! JSONDecoder().decode([FieldDTO].self, from: data)).map({ FieldViewModel(field: $0, context: context) })
     }
 
-    func action() {
+    func tap() {
         show(self)
     }
 }

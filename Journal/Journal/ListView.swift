@@ -8,8 +8,8 @@ struct ListView<T: ListViewModel>: View {
             if viewModel.isAddButtonVisible {
                 Button("add", action: viewModel.add)
             }
-            List(viewModel.items, rowContent: { vm in
-                Button(vm.title, action: vm.action)
+            List(viewModel.items, rowContent: { item in
+                Button(item.title, action: item.tap)
             })
         }.onAppear(perform: viewModel.fetch)
     }
@@ -17,7 +17,7 @@ struct ListView<T: ListViewModel>: View {
 
 protocol ListItem {
     var title: String { get }
-    func action()
+    func tap()
 }
 
 protocol ListViewModel: ObservableObject {
