@@ -41,7 +41,14 @@ final class ScreenFactory {
     }
 
     func makeCustomFieldView(viewModel: CustomFieldViewModel) -> UIViewController {
-        UIHostingController(rootView: EditCustomFieldView(viewModel: viewModel))
+        viewModel.showSchemes = {
+            self.show?(self.makeSchemesView())
+        }
+        return UIHostingController(rootView: EditCustomFieldView(viewModel: viewModel))
+    }
+
+    func makeSchemesView() -> UIViewController {
+        UIHostingController(rootView: ListView(viewModel: SchemesListViewModel(context: context)))
     }
 
     func makeMainView() -> UIViewController {

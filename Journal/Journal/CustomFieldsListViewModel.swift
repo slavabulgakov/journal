@@ -25,6 +25,7 @@ final class CustomFieldsListViewModel: ListViewModel {
 
 final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     @Published var title: String
+    var showSchemes: (() -> Void)?
     private let entity: CustomFieldEntity
     var id: String {
         title
