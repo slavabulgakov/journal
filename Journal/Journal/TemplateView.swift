@@ -20,14 +20,12 @@ final class TemplateViewModel: ObservableObject, Identifiable, ListItem {
     var id: ObjectIdentifier
     let entity: TemplateEntity
     private let context: NSManagedObjectContext
-    private let show: (TemplateViewModel) -> Void
 
-    init(context: NSManagedObjectContext, entity: TemplateEntity, show: @escaping (TemplateViewModel) -> Void) {
+    init(context: NSManagedObjectContext, entity: TemplateEntity) {
         self.context = context
         self.id = entity.id
         self.title = entity.title ?? ""
         self.entity = entity
-        self.show = show
     }
 
     func add() {
@@ -51,9 +49,5 @@ final class TemplateViewModel: ObservableObject, Identifiable, ListItem {
     func loadFields() {
         guard let data = entity.data else { return }
         fields = (try! JSONDecoder().decode([FieldDTO].self, from: data)).map({ FieldViewModel(field: $0, context: context) })
-    }
-
-    func tap() {
-        show(self)
     }
 }

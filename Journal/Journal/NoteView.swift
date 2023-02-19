@@ -21,21 +21,19 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
     private let context: NSManagedObjectContext
     private let entity: NoteEntity
     private let templateEntity: TemplateEntity
-    private let show: (NoteViewModel) -> Void
 
-    init(context: NSManagedObjectContext, entity: NoteEntity, templateEntity: TemplateEntity, show: @escaping (NoteViewModel) -> Void) {
+    init(context: NSManagedObjectContext, entity: NoteEntity, templateEntity: TemplateEntity) {
         self.context = context
         self.id = entity.id
         self.entity = entity
         self.title = entity.title ?? ""
         self.templateEntity = templateEntity
-        self.show = show
     }
 
-    static func add(context: NSManagedObjectContext, templateEntity: TemplateEntity, show: @escaping (NoteViewModel) -> Void) -> NoteViewModel {
+    static func add(context: NSManagedObjectContext, templateEntity: TemplateEntity) -> NoteViewModel {
         let entity = NoteEntity(context: context)
         entity.data = templateEntity.data
-        return NoteViewModel(context: context, entity: entity, templateEntity: templateEntity, show: show)
+        return NoteViewModel(context: context, entity: entity, templateEntity: templateEntity)
     }
 
     func add() {
@@ -60,9 +58,5 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
     func loadFields() {
         guard let data = entity.data else { return }
         fields = (try! JSONDecoder().decode([FieldDTO].self, from: data)).map({ FieldViewModel(field: $0, context: context) })
-    }
-
-    func tap() {
-        show(self)
     }
 }

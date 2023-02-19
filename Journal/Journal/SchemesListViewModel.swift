@@ -17,12 +17,16 @@ final class SchemesListViewModel: ListViewModel {
     var isAddButtonVisible: Bool { true }
 
     func add() {
-        showItem(SchemeViewModel(context: context, entity: nil, show: { _ in }))
+        showItem(SchemeViewModel(context: context, entity: nil))
     }
 
     func fetch() {
         let fetchRequest = SchemeEntity.fetchRequest()
         let entities = try! context.fetch(fetchRequest)
-        items = entities.map({ SchemeViewModel(context: context, entity: $0, show: selectItem) })
+        items = entities.map({ SchemeViewModel(context: context, entity: $0) })
+    }
+
+    func tap(item: SchemeViewModel) {
+        selectItem(item)
     }
 }

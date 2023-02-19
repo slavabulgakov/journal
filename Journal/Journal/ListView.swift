@@ -9,7 +9,7 @@ struct ListView<T: ListViewModel>: View {
                 Button("add", action: viewModel.add)
             }
             List(viewModel.items, rowContent: { item in
-                Button(item.title, action: item.tap)
+                Button(item.title, action: { viewModel.tap(item: item) })
             })
         }.onAppear(perform: viewModel.fetch)
             .navigationTitle(viewModel.title)
@@ -18,7 +18,6 @@ struct ListView<T: ListViewModel>: View {
 
 protocol ListItem {
     var title: String { get }
-    func tap()
 }
 
 protocol ListViewModel: ObservableObject {
@@ -28,4 +27,5 @@ protocol ListViewModel: ObservableObject {
     var title: String { get }
     func add()
     func fetch()
+    func tap(item: T)
 }

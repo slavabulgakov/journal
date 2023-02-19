@@ -22,18 +22,12 @@ final class SchemeViewModel: ObservableObject, Identifiable, ListItem {
     var id: String { entity!.name! }
     var title: String
     var url: String
-    var show: (SchemeViewModel) -> Void
 
-    init(context: NSManagedObjectContext, entity: SchemeEntity?, show: @escaping (SchemeViewModel) -> Void) {
+    init(context: NSManagedObjectContext, entity: SchemeEntity?) {
         self.context = context
         self.entity = entity
-        self.show = show
         title = entity?.name ?? ""
         url = entity?.url ?? ""
-    }
-
-    func tap() {
-        show(self)
     }
 
     func save() {

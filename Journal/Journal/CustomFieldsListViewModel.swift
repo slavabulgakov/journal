@@ -22,4 +22,8 @@ final class CustomFieldsListViewModel: ListViewModel {
         let entities = try! context.fetch(fetchRequest)
         items = entities.map({ CustomFieldViewModel(context: context, entity: $0, showScheme: { _ in }, showCustomField: show) })
     }
+
+    func tap(item: CustomFieldViewModel) {
+        show(item)
+    }
 }

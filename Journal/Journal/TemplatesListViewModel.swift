@@ -17,13 +17,17 @@ final class TemplatesListViewModel: ListViewModel {
 
     func add() {
         let entity = TemplateEntity(context: context)
-        showTemplate(TemplateViewModel(context: context, entity: entity, show: show))
+        showTemplate(TemplateViewModel(context: context, entity: entity))
     }
 
     func fetch() {
         let entities = try! context.fetch(TemplateEntity.fetchRequest())
         items = entities.map({ entity in
-            TemplateViewModel(context: context, entity: entity, show: show)
+            TemplateViewModel(context: context, entity: entity)
         })
+    }
+
+    func tap(item: TemplateViewModel) {
+        show(item)
     }
 }

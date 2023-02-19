@@ -68,10 +68,10 @@ final class ScreenFactory {
 
     func makeMainView() -> UIViewController {
         let mainViewModel = MainListViewModel()
-        mainViewModel.add(title: "Templates", show: {
+        mainViewModel.add(id: 0, title: "Templates", show: {
             self.show?(self.makeTemplatesView())
         })
-        mainViewModel.add(title: "Fields") {
+        mainViewModel.add(id: 1, title: "Fields") {
             self.show?(self.makeFieldsView())
         }
         return UIHostingController(rootView: ListView(viewModel: mainViewModel))

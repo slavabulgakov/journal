@@ -3,6 +3,7 @@ import UIKit
 
 final class MainListViewModel: ListViewModel {
     @Published var items = [MainItemViewModel]()
+    var showCallbacks = [Int: () -> Void]()
     var isAddButtonVisible: Bool { false }
     var title: String = "MainListViewModel"
 
@@ -12,21 +13,22 @@ final class MainListViewModel: ListViewModel {
     func fetch() {
     }
 
-    func add(title: String, show: @escaping () -> Void) {
-        items.append(MainItemViewModel(title: title, show: show))
+    func add(id: Int, title: String, show: @escaping () -> Void) {
+        items.append(MainItemViewModel(id: id, title: title))
+        showCallbacks[id] = show
+    }
+
+    func tap(item: MainItemViewModel) {
+        showCallbacks[item.id]?()
     }
 }
 
 final class MainItemViewModel: ObservableObject, Identifiable, ListItem {
     @Published var title: String
-    var show: () -> Void
+    var id: Int
 
-    init(title: String, show: @escaping () -> Void) {
+    init(id: Int, title: String) {
+        self.id = id
         self.title = title
-        self.show = show
-    }
-
-    func tap() {
-        show()
     }
 }

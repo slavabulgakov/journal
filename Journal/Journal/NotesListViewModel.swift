@@ -16,15 +16,19 @@ final class NotesListViewModel: ListViewModel {
     }
 
     func add() {
-        show(NoteViewModel.add(context: context, templateEntity: templateViewModel.entity, show: show))
+        show(NoteViewModel.add(context: context, templateEntity: templateViewModel.entity))
     }
 
     func fetch() {
         let x = templateViewModel.entity.notes?.compactMap({ $0 as? NoteEntity
         }) ?? []
         items = x.map({ entity in
-            NoteViewModel(context: context, entity: entity, templateEntity: templateViewModel.entity, show: show)
+            NoteViewModel(context: context, entity: entity, templateEntity: templateViewModel.entity)
         })
+    }
+
+    func tap(item: NoteViewModel) {
+        show(item)
     }
 }
 
