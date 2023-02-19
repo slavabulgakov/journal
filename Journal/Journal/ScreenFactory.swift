@@ -5,6 +5,7 @@ import SwiftUI
 final class ScreenFactory {
     let context: NSManagedObjectContext
     var show: ((UIViewController) -> Void)?
+    var back: (() -> Void)?
 
     init(context: NSManagedObjectContext) {
         self.context = context
@@ -35,20 +36,34 @@ final class ScreenFactory {
     }
 
     func makeFieldsView() -> UIViewController {
-        UIHostingController(rootView: ListView(viewModel: CustomFieldsListViewModel(context: context, show: { viewModel in
+        let viewModel = CustomFieldsListViewModel(context: context, show: { viewModel in
             self.show?(self.makeCustomFieldView(viewModel: viewModel))
-        })))
+        })
+        return UIHostingController(rootView: ListView(viewModel: viewModel))
     }
 
     func makeCustomFieldView(viewModel: CustomFieldViewModel) -> UIViewController {
         viewModel.showSchemes = {
-            self.show?(self.makeSchemesView())
+            self.show?(self.makeSchemesView(selectItem: viewModel.add))
+        }
+        viewModel.onSave = {
+            self.back?()
         }
         return UIHostingController(rootView: EditCustomFieldView(viewModel: viewModel))
     }
 
-    func makeSchemesView() -> UIViewController {
-        UIHostingController(rootView: ListView(viewModel: SchemesListViewModel(context: context)))
+    func makeSchemesView(selectItem: @escaping (SchemeViewModel) -> Void) -> UIViewController {
+        let viewModel = SchemesListViewModel(context: context, showItem: { viewModel in
+            self.show?(self.makeSchemeView(viewModel: viewModel))
+        }, selectItem: {
+            selectItem($0)
+            self.back?()
+        })
+        return UIHostingController(rootView: ListView(viewModel: viewModel))
+    }
+
+    func makeSchemeView(viewModel: SchemeViewModel) -> UIViewController {
+        UIHostingController(rootView: SchemeView(viewModel: viewModel))
     }
 
     func makeMainView() -> UIViewController {

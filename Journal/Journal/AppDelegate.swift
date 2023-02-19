@@ -11,6 +11,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let factory = ScreenFactory(context: persistentContainer.viewContext)
         let nc = UINavigationController(rootViewController: factory.makeMainView())
         factory.show = { nc.show($0, sender: nil) }
+        factory.back = { nc.popViewController(animated: true) }
         window?.rootViewController = nc
         window?.makeKeyAndVisible()
         return true

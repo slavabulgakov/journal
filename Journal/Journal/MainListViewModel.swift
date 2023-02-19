@@ -4,6 +4,7 @@ import UIKit
 final class MainListViewModel: ListViewModel {
     @Published var items = [MainItemViewModel]()
     var isAddButtonVisible: Bool { false }
+    var title: String = "MainListViewModel"
 
     func add() {
     }

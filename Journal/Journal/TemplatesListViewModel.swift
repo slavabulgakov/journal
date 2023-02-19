@@ -6,6 +6,7 @@ final class TemplatesListViewModel: ListViewModel {
     let show: ((TemplateViewModel) -> Void)
     var showTemplate: ((TemplateViewModel) -> Void)
     var isAddButtonVisible: Bool { true }
+    var title: String = "TemplatesListViewModel"
     private let context: NSManagedObjectContext
 
     init(context: NSManagedObjectContext, show: @escaping ((TemplateViewModel) -> Void), showTemplate: @escaping ((TemplateViewModel) -> Void)) {

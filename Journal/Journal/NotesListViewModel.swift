@@ -5,6 +5,7 @@ final class NotesListViewModel: ListViewModel {
     @Published var items = [NoteViewModel]()
     var show: ((NoteViewModel) -> Void)
     var isAddButtonVisible: Bool { true }
+    var title: String = "NotesListViewModel"
     private let context: NSManagedObjectContext
     private let templateViewModel: TemplateViewModel
 

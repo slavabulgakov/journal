@@ -12,6 +12,7 @@ struct ListView<T: ListViewModel>: View {
                 Button(item.title, action: item.tap)
             })
         }.onAppear(perform: viewModel.fetch)
+            .navigationTitle(viewModel.title)
     }
 }
 
@@ -24,6 +25,7 @@ protocol ListViewModel: ObservableObject {
     associatedtype T: Identifiable, ListItem
     var items: [T] { get }
     var isAddButtonVisible: Bool { get }
+    var title: String { get }
     func add()
     func fetch()
 }
