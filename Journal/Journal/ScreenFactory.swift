@@ -36,17 +36,16 @@ final class ScreenFactory {
     }
 
     func makeFieldsView() -> UIViewController {
-        let viewModel = CustomFieldsListViewModel(context: context, show: { viewModel in
-            self.show(self.makeEditCustomFieldView(viewModel: viewModel))
+        let viewModel = CustomFieldsListViewModel(context: context, show: { customFieldsListItem in
+            self.show(self.makeEditCustomFieldView(customFieldEntity: customFieldsListItem.entity))
         })
         return UIHostingController(rootView: ListView(viewModel: viewModel))
     }
 
-    func makeEditCustomFieldView(viewModel: CustomFieldViewModel) -> UIViewController {
-        viewModel.showSchemes = {
-            self.show(self.makeSchemesView(selectScheme: viewModel.add))
-        }
-        viewModel.onSave = back
+    func makeEditCustomFieldView(customFieldEntity: CustomFieldEntity) -> UIViewController {
+        let viewModel = CustomFieldViewModel(context: self.context, entity: customFieldEntity, onShowSchemes: { v in
+            self.show(self.makeSchemesView(selectScheme: v.add))
+        }, onSave: back)
         return UIHostingController(rootView: EditCustomFieldView(viewModel: viewModel))
     }
 

@@ -7,7 +7,7 @@ struct EditCustomFieldView: View {
     var body: some View {
         VStack {
             TextField("title", text: $viewModel.title)
-            Button("add", action: viewModel.showSchemes!)
+            Button("add scheme", action: viewModel.showSchemes)
             Button("save", action: viewModel.save)
             List(viewModel.schemes, rowContent: { vm in
                 Text(vm.title)
