@@ -5,19 +5,19 @@ final class SchemesListViewModel: ListViewModel {
     @Published var items = [SchemeViewModel]()
     var title: String = "SchemesListViewModel"
     private let context: NSManagedObjectContext
-    private let showItem: (SchemeViewModel) -> Void
-    private let selectItem: (SchemeViewModel) -> Void
+    private let editScheme: (SchemeViewModel) -> Void
+    private let selectScheme: (SchemeViewModel) -> Void
 
-    init(context: NSManagedObjectContext, showItem: @escaping (SchemeViewModel) -> Void, selectItem: @escaping (SchemeViewModel) -> Void) {
+    init(context: NSManagedObjectContext, editScheme: @escaping (SchemeViewModel) -> Void, selectScheme: @escaping (SchemeViewModel) -> Void) {
         self.context = context
-        self.showItem = showItem
-        self.selectItem = selectItem
+        self.editScheme = editScheme
+        self.selectScheme = selectScheme
     }
 
     var isAddButtonVisible: Bool { true }
 
     func add() {
-        showItem(SchemeViewModel(context: context, entity: nil))
+        editScheme(SchemeViewModel(context: context, entity: nil))
     }
 
     func fetch() {
@@ -27,6 +27,6 @@ final class SchemesListViewModel: ListViewModel {
     }
 
     func tap(item: SchemeViewModel) {
-        selectItem(item)
+        selectScheme(item)
     }
 }
