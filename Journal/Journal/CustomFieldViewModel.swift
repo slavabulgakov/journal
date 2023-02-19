@@ -1,10 +1,11 @@
 import CoreData
+import Combine
 
 final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     @Published var title: String
     private let entity: CustomFieldEntity
     private let context: NSManagedObjectContext
-    let selectScheme: (@escaping(SchemeViewModel) -> Void) -> Void
+    let selectScheme: () -> AnyPublisher<SchemeViewModel, Never>
     private let onSave: () -> Void
     var id: String {
         title
@@ -12,8 +13,9 @@ final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     var schemes: [SchemeViewModel] {
         entity.schemes?.compactMap({ $0 as? SchemeEntity }).map({ SchemeViewModel(context: context, entity: $0) }) ?? []
     }
+    private var cancellable: AnyCancellable?
 
-    init(context: NSManagedObjectContext, entity: CustomFieldEntity, selectScheme: @escaping (@escaping (SchemeViewModel) -> Void) -> Void, onSave: @escaping () -> Void) {
+    init(context: NSManagedObjectContext, entity: CustomFieldEntity, selectScheme: @escaping () -> AnyPublisher<SchemeViewModel, Never>, onSave: @escaping () -> Void) {
         title = entity.name ?? ""
         self.entity = entity
         self.context = context
@@ -34,8 +36,8 @@ final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     }
 
     func addScheme() {
-        selectScheme { schemeViewModel in
+        cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
             self.entity.addToSchemes(schemeViewModel.entity!)
-        }
+        })
     }
 }

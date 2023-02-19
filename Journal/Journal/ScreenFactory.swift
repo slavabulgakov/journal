@@ -1,6 +1,7 @@
 import CoreData
 import UIKit
 import SwiftUI
+import Combine
 
 final class ScreenFactory {
     let context: NSManagedObjectContext
@@ -43,8 +44,8 @@ final class ScreenFactory {
     }
 
     func makeEditCustomFieldView(customFieldEntity: CustomFieldEntity) -> UIViewController {
-        let viewModel = CustomFieldViewModel(context: self.context, entity: customFieldEntity, selectScheme: { onSelect in
-            self.show(self.makeSchemesView(selectScheme: onSelect))
+        let viewModel = CustomFieldViewModel(context: self.context, entity: customFieldEntity, selectScheme: {
+            self.showPicker(self.makeSchemesView)
         }, onSave: back)
         return UIHostingController(rootView: EditCustomFieldView(viewModel: viewModel))
     }
@@ -52,10 +53,7 @@ final class ScreenFactory {
     func makeSchemesView(selectScheme: @escaping (SchemeViewModel) -> Void) -> UIViewController {
         let viewModel = SchemesListViewModel(context: context, editScheme: { viewModel in
             self.show(self.makeSchemeView(viewModel: viewModel))
-        }, selectScheme: {
-            selectScheme($0)
-            self.back()
-        })
+        }, selectScheme: selectScheme)
         return UIHostingController(rootView: ListView(viewModel: viewModel))
     }
 
@@ -73,5 +71,15 @@ final class ScreenFactory {
             mainViewModel.add(id: id, title: item.title, show: item.show)
         }
         return UIHostingController(rootView: ListView(viewModel: mainViewModel))
+    }
+
+    private func showPicker<T>(_ make: (@escaping (T) -> Void) -> UIViewController) -> AnyPublisher<T, Never> {
+        let publisher = PassthroughSubject<T, Never>()
+        let vc = make { pickedValue in
+            publisher.send(pickedValue)
+            self.back()
+        }
+        show(vc)
+        return publisher.eraseToAnyPublisher()
     }
 }
