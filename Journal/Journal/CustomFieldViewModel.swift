@@ -2,7 +2,6 @@ import CoreData
 
 final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     @Published var title: String
-    var showScheme: (SchemeViewModel) -> Void
     var showSchemes: (() -> Void)?
     var onSave: (() -> Void)?
     private let entity: CustomFieldEntity
@@ -14,10 +13,9 @@ final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
         entity.schemes?.compactMap({ $0 as? SchemeEntity }).map({ SchemeViewModel(context: context, entity: $0) }) ?? []
     }
 
-    init(context: NSManagedObjectContext, entity: CustomFieldEntity, showScheme: @escaping (SchemeViewModel) -> Void, showCustomField: @escaping (CustomFieldViewModel) -> Void) {
+    init(context: NSManagedObjectContext, entity: CustomFieldEntity) {
         title = entity.name ?? ""
         self.entity = entity
-        self.showScheme = showScheme
         self.context = context
     }
 

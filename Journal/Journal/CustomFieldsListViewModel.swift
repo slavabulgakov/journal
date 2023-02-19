@@ -14,13 +14,15 @@ final class CustomFieldsListViewModel: ListViewModel {
     }
 
     func add() {
-        show(CustomFieldViewModel(context: context, entity: CustomFieldEntity(context: context), showScheme: { _ in }, showCustomField: { _ in }))
+        show(CustomFieldViewModel(context: context, entity: CustomFieldEntity(context: context)))
     }
 
     func fetch() {
         let fetchRequest = CustomFieldEntity.fetchRequest()
         let entities = try! context.fetch(fetchRequest)
-        items = entities.map({ CustomFieldViewModel(context: context, entity: $0, showScheme: { _ in }, showCustomField: show) })
+        items = entities.map({
+            CustomFieldViewModel(context: context, entity: $0)
+        })
     }
 
     func tap(item: CustomFieldViewModel) {
