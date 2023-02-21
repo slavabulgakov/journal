@@ -44,7 +44,7 @@ final class ScreenFactory {
     }
 
     func makeEditCustomFieldView(customFieldEntity: CustomFieldEntity) -> UIViewController {
-        let viewModel = CustomFieldViewModel(context: self.context, entity: customFieldEntity, selectScheme: {
+        let viewModel = CustomFieldViewModel(context: context, entity: customFieldEntity, selectScheme: {
             self.showPicker(self.makeSchemesView)
         }, onSave: back)
         return UIHostingController(rootView: EditCustomFieldView(viewModel: viewModel))

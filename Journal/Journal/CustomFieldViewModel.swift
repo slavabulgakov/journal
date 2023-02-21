@@ -10,9 +10,7 @@ final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     var id: String {
         title
     }
-    var schemes: [SchemeViewModel] {
-        entity.schemes?.compactMap({ $0 as? SchemeEntity }).map({ SchemeViewModel(context: context, entity: $0) }) ?? []
-    }
+    @Published var schemes = [SchemeViewModel]()
     private var cancellable: AnyCancellable?
 
     init(context: NSManagedObjectContext, entity: CustomFieldEntity, selectScheme: @escaping () -> AnyPublisher<SchemeViewModel, Never>, onSave: @escaping () -> Void) {
@@ -33,6 +31,10 @@ final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
             }
         }
         onSave()
+    }
+
+    func fetch() {
+        schemes = entity.schemes?.compactMap({ $0 as? SchemeEntity }).map({ SchemeViewModel(context: context, entity: $0) }) ?? []
     }
 
     func addScheme() {

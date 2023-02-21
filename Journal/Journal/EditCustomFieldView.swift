@@ -12,7 +12,7 @@ struct EditCustomFieldView: View {
             List(viewModel.schemes, rowContent: { vm in
                 Text(vm.title)
             })
-        }
+        }.onAppear(perform: viewModel.fetch)
     }
 }
 
