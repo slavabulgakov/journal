@@ -9,7 +9,7 @@ struct TemplateView: View {
             TextField("title", text: $viewModel.title)
             Button("add", action: viewModel.add)
             Button("save", action: viewModel.save)
-            List(viewModel.fields, rowContent: FieldView.init)
+            List(viewModel.fields, rowContent: FieldSection.init)
         }.onAppear(perform: viewModel.loadFields)
     }
 }

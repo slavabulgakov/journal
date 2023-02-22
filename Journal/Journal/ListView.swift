@@ -5,14 +5,16 @@ struct ListView<T: ListViewModel>: View {
 
     var body: some View {
         VStack {
-            if viewModel.isAddButtonVisible {
-                Button("add", action: viewModel.add)
-            }
             List(viewModel.items, rowContent: { item in
                 Button(item.title, action: { viewModel.tap(item: item) })
             })
         }.onAppear(perform: viewModel.fetch)
             .navigationTitle(viewModel.title)
+            .toolbar {
+                if viewModel.isAddButtonVisible {
+                    Button("add", action: viewModel.add)
+                }
+            }
     }
 }
 

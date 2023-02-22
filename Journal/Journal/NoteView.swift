@@ -6,11 +6,16 @@ struct NoteView: View {
 
     var body: some View {
         VStack {
-            TextField("title", text: $viewModel.title)
-            Button("add", action: viewModel.add)
+            List {
+                TextField("title", text: $viewModel.title)
+                ForEach(viewModel.fields, content: FieldSection.init)
+                Button("add", action: viewModel.add)
+            }
+        }
+        .onAppear(perform: viewModel.loadFields)
+        .toolbar {
             Button("save", action: viewModel.save)
-            List(viewModel.fields, rowContent: FieldView.init)
-        }.onAppear(perform: viewModel.loadFields)
+        }
     }
 }
 

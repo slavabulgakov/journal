@@ -1,12 +1,12 @@
 import SwiftUI
 import CoreData
 
-struct FieldView: View {
+struct FieldSection: View {
     @ObservedObject var viewModel: FieldViewModel
     @State private var showingOptions = false
 
     var body: some View {
-        HStack {
+        Section {
             TextField("title", text: $viewModel.title)
             Button(viewModel.kind.description) {
                 showingOptions = true
