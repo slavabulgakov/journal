@@ -23,7 +23,7 @@ final class NotesListViewModel: ListViewModel {
         let x = templateViewModel.entity.notes?.compactMap({ $0 as? NoteEntity
         }) ?? []
         items = x.map({ entity in
-            NoteViewModel(context: context, entity: entity, templateEntity: templateViewModel.entity)
+            NoteViewModel(context: context, entity: entity, templateEntity: templateViewModel.entity, editing: false)
         })
     }
 

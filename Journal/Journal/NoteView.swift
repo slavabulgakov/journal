@@ -7,14 +7,24 @@ struct NoteView: View {
     var body: some View {
         VStack {
             List {
-                TextField("title", text: $viewModel.title)
-                ForEach(viewModel.fields, content: FieldSection.init)
-                Button("add", action: viewModel.add)
+                if viewModel.editing {
+                    TextField("title", text: $viewModel.title)
+                    ForEach(viewModel.fields, content: FieldSection.init)
+                    Button("add", action: viewModel.add)
+                } else {
+                    ForEach(viewModel.fields, content: { field in
+                        Button(field.value, action: {})
+                    })
+                }
             }
         }
         .onAppear(perform: viewModel.loadFields)
         .toolbar {
-            Button("save", action: viewModel.save)
+            if viewModel.editing {
+                Button("save", action: viewModel.save)
+            } else {
+                Button("edit", action: viewModel.edit)
+            }
         }
     }
 }
@@ -22,23 +32,25 @@ struct NoteView: View {
 final class NoteViewModel: ObservableObject, Identifiable, ListItem {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
+    @Published var editing: Bool
     var id: ObjectIdentifier
     private let context: NSManagedObjectContext
     private let entity: NoteEntity
     private let templateEntity: TemplateEntity
 
-    init(context: NSManagedObjectContext, entity: NoteEntity, templateEntity: TemplateEntity) {
+    init(context: NSManagedObjectContext, entity: NoteEntity, templateEntity: TemplateEntity, editing: Bool) {
         self.context = context
         self.id = entity.id
         self.entity = entity
         self.title = entity.title ?? ""
         self.templateEntity = templateEntity
+        self.editing = editing
     }
 
     static func add(context: NSManagedObjectContext, templateEntity: TemplateEntity) -> NoteViewModel {
         let entity = NoteEntity(context: context)
         entity.data = templateEntity.data
-        return NoteViewModel(context: context, entity: entity, templateEntity: templateEntity)
+        return NoteViewModel(context: context, entity: entity, templateEntity: templateEntity, editing: true)
     }
 
     func add() {
@@ -58,6 +70,11 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
                 print("error: \(error)")
             }
         }
+        editing = false
+    }
+
+    func edit() {
+        editing = true
     }
 
     func loadFields() {
