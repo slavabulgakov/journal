@@ -1,6 +1,21 @@
 import SwiftUI
 import CoreData
 
+struct FieldView: View {
+    @ObservedObject var viewModel: FieldViewModel
+    @State private var showingOptions = false
+
+    var body: some View {
+        Button(viewModel.value, action: { showingOptions = true }).confirmationDialog("\(viewModel.value)", isPresented: $showingOptions) {
+            ForEach(viewModel.actions, id: \.id) { action in
+                Button(action.title) {
+                    action.execute(value: viewModel.value)
+                }
+            }
+        }
+    }
+}
+
 struct FieldSection: View {
     @ObservedObject var viewModel: FieldViewModel
     @State private var showingOptions = false
@@ -96,6 +111,16 @@ final class FieldViewModel: ObservableObject, Identifiable {
     var title: String
     var kind: KindFull
     var value: String
+    var actions: [Action] {
+        var actions: [Action] = [CopyAction(id: 0)]
+        switch kind {
+        case .text, .number:
+            break
+        case .scheme(let customFieldEntity):
+            actions.append(contentsOf: customFieldEntity.schemes?.compactMap({ $0 as? SchemeEntity }).enumerated().map(URLSchemeAction.init) ?? [])
+        }
+        return actions
+    }
     let context: NSManagedObjectContext
 
     init(field: FieldDTO, context: NSManagedObjectContext) {
@@ -118,5 +143,41 @@ final class FieldViewModel: ObservableObject, Identifiable {
         let fetchRequest = CustomFieldEntity.fetchRequest()
         let entity = try! context.fetch(fetchRequest)
         return [.text, .number] + entity.map(KindFull.scheme)
+    }
+}
+
+protocol Action {
+    var id: Int { get }
+    var title: String { get }
+    func execute(value: String)
+}
+
+struct CopyAction: Action {
+    let id: Int
+    var title: String { "Copy" }
+
+    func execute(value: String) {
+        UIPasteboard.general.string = value
+    }
+}
+
+struct URLSchemeAction: Action {
+    let id: Int
+    var title: String { entity.name! }
+    private let entity: SchemeEntity
+
+    init(id: Int, entity: SchemeEntity) {
+        self.id = id
+        self.entity = entity
+    }
+
+    func execute(value: String) {
+        let values = value.split(separator: ",")
+        var result = entity.url!
+        for (index, value) in values.enumerated() {
+            result = result.replacingOccurrences(of: "<\(index)>", with: value)
+        }
+        let url = URL(string: result)!
+        UIApplication.shared.open(url)
     }
 }

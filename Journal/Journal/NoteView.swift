@@ -12,9 +12,7 @@ struct NoteView: View {
                     ForEach(viewModel.fields, content: FieldSection.init)
                     Button("add", action: viewModel.add)
                 } else {
-                    ForEach(viewModel.fields, content: { field in
-                        Button(field.value, action: {})
-                    })
+                    ForEach(viewModel.fields, content: FieldView.init)
                 }
             }
         }
