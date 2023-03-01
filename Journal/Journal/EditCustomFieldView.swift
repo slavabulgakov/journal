@@ -10,7 +10,7 @@ struct EditCustomFieldView: View {
             Button("add scheme", action: viewModel.addScheme)
             Button("save", action: viewModel.save)
             List(viewModel.schemes, rowContent: { vm in
-                Text(vm.title)
+                Button(vm.title, action: { viewModel.editScheme(vm) })
             })
         }.onAppear(perform: viewModel.fetch)
     }

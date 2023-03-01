@@ -7,18 +7,20 @@ final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     private let context: NSManagedObjectContext
     let selectScheme: () -> AnyPublisher<SchemeViewModel, Never>
     private let onSave: () -> Void
+    let editScheme: (SchemeViewModel) -> Void
     var id: String {
         title
     }
     @Published var schemes = [SchemeViewModel]()
     private var cancellable: AnyCancellable?
 
-    init(context: NSManagedObjectContext, entity: CustomFieldEntity, selectScheme: @escaping () -> AnyPublisher<SchemeViewModel, Never>, onSave: @escaping () -> Void) {
+    init(context: NSManagedObjectContext, entity: CustomFieldEntity, selectScheme: @escaping () -> AnyPublisher<SchemeViewModel, Never>, onSave: @escaping () -> Void, editScheme: @escaping (SchemeViewModel) -> Void) {
         title = entity.name ?? ""
         self.entity = entity
         self.context = context
         self.selectScheme = selectScheme
         self.onSave = onSave
+        self.editScheme = editScheme
     }
 
     func save() {
