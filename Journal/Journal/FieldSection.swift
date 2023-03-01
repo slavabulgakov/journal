@@ -112,13 +112,14 @@ final class FieldViewModel: ObservableObject, Identifiable {
     var kind: KindFull
     var value: String
     var actions: [Action] {
-        var actions: [Action] = [CopyAction(id: 0)]
+        var actions = [Action]()
         switch kind {
         case .text, .number:
             break
         case .scheme(let customFieldEntity):
             actions.append(contentsOf: customFieldEntity.schemes?.compactMap({ $0 as? SchemeEntity }).enumerated().map(URLSchemeAction.init) ?? [])
         }
+        actions.append(CopyAction(id: actions.count))
         return actions
     }
     let context: NSManagedObjectContext
