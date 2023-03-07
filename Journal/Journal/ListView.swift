@@ -18,12 +18,12 @@ struct ListView<T: ListViewModel>: View {
     }
 }
 
-protocol ListItem {
+protocol ListItem: Identifiable {
     var title: String { get }
 }
 
 protocol ListViewModel: ObservableObject {
-    associatedtype T: Identifiable, ListItem
+    associatedtype T: ListItem
     var items: [T] { get }
     var isAddButtonVisible: Bool { get }
     var title: String { get }

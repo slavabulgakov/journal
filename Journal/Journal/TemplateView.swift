@@ -17,13 +17,13 @@ struct TemplateView: View {
 final class TemplateViewModel: ObservableObject, Identifiable, ListItem {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
-    var id: ObjectIdentifier
+    let id: NSManagedObjectID
     let entity: TemplateEntity
     private let context: NSManagedObjectContext
 
     init(context: NSManagedObjectContext, entity: TemplateEntity) {
         self.context = context
-        self.id = entity.id
+        id = entity.objectID
         self.title = entity.title ?? ""
         self.entity = entity
     }

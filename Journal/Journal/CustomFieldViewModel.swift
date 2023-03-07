@@ -8,9 +8,7 @@ final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     let selectScheme: () -> AnyPublisher<SchemeViewModel, Never>
     private let onSave: () -> Void
     let editScheme: (SchemeViewModel) -> Void
-    var id: String {
-        title
-    }
+    var id: NSManagedObjectID { entity.objectID }
     @Published var schemes = [SchemeViewModel]()
     private var cancellable: AnyCancellable?
 

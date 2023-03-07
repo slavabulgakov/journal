@@ -31,7 +31,7 @@ final class CustomFieldsListViewModel: ListViewModel {
 }
 
 struct CustomFieldsListItem: ListItem, Identifiable {
-    var id: String { entity.name! }
+    var id: NSManagedObjectID { entity.objectID }
     let entity: CustomFieldEntity
-    var title: String { entity.name! }
+    var title: String { entity.name ?? "" }
 }

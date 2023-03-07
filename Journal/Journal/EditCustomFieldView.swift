@@ -19,7 +19,7 @@ struct EditCustomFieldView: View {
 final class SchemeViewModel: ObservableObject, Identifiable, ListItem {
     let entity: SchemeEntity?
     private let context: NSManagedObjectContext
-    var id: String { entity!.name! }
+    var id: NSManagedObjectID { entity!.objectID }
     var title: String
     var url: String
 
