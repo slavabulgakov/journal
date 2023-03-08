@@ -34,21 +34,21 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
     var id: ObjectIdentifier
     private let context: NSManagedObjectContext
     private let entity: NoteEntity
-    private let templateEntity: TemplateEntity
+    private let templateViewModel: TemplateViewModel
 
-    init(context: NSManagedObjectContext, entity: NoteEntity, templateEntity: TemplateEntity, editing: Bool) {
+    init(context: NSManagedObjectContext, entity: NoteEntity, templateViewModel: TemplateViewModel, editing: Bool) {
         self.context = context
         self.id = entity.id
         self.entity = entity
         self.title = entity.title ?? ""
-        self.templateEntity = templateEntity
+        self.templateViewModel = templateViewModel
         self.editing = editing
     }
 
-    static func add(context: NSManagedObjectContext, templateEntity: TemplateEntity) -> NoteViewModel {
+    static func add(context: NSManagedObjectContext, templateViewModel: TemplateViewModel) -> NoteViewModel {
         let entity = NoteEntity(context: context)
-        entity.data = templateEntity.data
-        return NoteViewModel(context: context, entity: entity, templateEntity: templateEntity, editing: true)
+        entity.data = templateViewModel.data
+        return NoteViewModel(context: context, entity: entity, templateViewModel: templateViewModel, editing: true)
     }
 
     func add() {
@@ -60,7 +60,8 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
         entity.created = Date()
         entity.data = data 
         entity.title = title
-        entity.template = templateEntity
+        assert(templateViewModel.entity != nil)
+        entity.template = templateViewModel.entity
         if context.hasChanges {
             do {
                 try context.save()

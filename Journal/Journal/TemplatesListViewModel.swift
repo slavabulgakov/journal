@@ -16,8 +16,7 @@ final class TemplatesListViewModel: ListViewModel {
     }
 
     func add() {
-        let entity = TemplateEntity(context: context)
-        showTemplate(TemplateViewModel(context: context, entity: entity))
+        showTemplate(TemplateViewModel(context: context, entity: nil))
     }
 
     func fetch() {

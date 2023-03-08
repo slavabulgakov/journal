@@ -17,14 +17,17 @@ struct TemplateView: View {
 final class TemplateViewModel: ObservableObject, Identifiable, ListItem {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
-    let id: NSManagedObjectID
-    let entity: TemplateEntity
+    private(set) var id: ID
+    private(set) var entity: TemplateEntity?
     private let context: NSManagedObjectContext
+    var data: Data {
+        try! JSONEncoder().encode(fields.map(FieldDTO.init))
+    }
 
-    init(context: NSManagedObjectContext, entity: TemplateEntity) {
+    init(context: NSManagedObjectContext, entity: TemplateEntity?) {
         self.context = context
-        id = entity.objectID
-        self.title = entity.title ?? ""
+        id = ID(entity)
+        title = entity?.title ?? ""
         self.entity = entity
     }
 
@@ -33,10 +36,12 @@ final class TemplateViewModel: ObservableObject, Identifiable, ListItem {
     }
 
     func save() {
-        let data = try! JSONEncoder().encode(fields.map(FieldDTO.init))
+        let entity = self.entity ?? TemplateEntity(context: context)
         entity.created = Date()
         entity.data = data 
         entity.title = title
+        self.entity = entity
+        id = .objectID(entity.objectID)
         if context.hasChanges {
             do {
                 try context.save()
@@ -47,7 +52,7 @@ final class TemplateViewModel: ObservableObject, Identifiable, ListItem {
     }
 
     func loadFields() {
-        guard let data = entity.data else { return }
+        guard let data = entity?.data else { return }
         fields = (try! JSONDecoder().decode([FieldDTO].self, from: data)).map({ FieldViewModel(field: $0, context: context) })
     }
 }
