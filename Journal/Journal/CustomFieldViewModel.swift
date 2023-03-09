@@ -1,19 +1,18 @@
 import CoreData
 import Combine
 
-final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
+final class CustomFieldViewModel: ObservableObject {
     @Published var title: String
-    private let entity: CustomFieldEntity
+    private var entity: CustomFieldEntity?
     private let context: NSManagedObjectContext
     let selectScheme: () -> AnyPublisher<SchemeViewModel, Never>
     private let onSave: () -> Void
     let editScheme: (SchemeViewModel) -> Void
-    var id: NSManagedObjectID { entity.objectID }
     @Published var schemes = [SchemeViewModel]()
     private var cancellable: AnyCancellable?
 
-    init(context: NSManagedObjectContext, entity: CustomFieldEntity, selectScheme: @escaping () -> AnyPublisher<SchemeViewModel, Never>, onSave: @escaping () -> Void, editScheme: @escaping (SchemeViewModel) -> Void) {
-        title = entity.name ?? ""
+    init(context: NSManagedObjectContext, entity: CustomFieldEntity?, selectScheme: @escaping () -> AnyPublisher<SchemeViewModel, Never>, onSave: @escaping () -> Void, editScheme: @escaping (SchemeViewModel) -> Void) {
+        title = entity?.name ?? ""
         self.entity = entity
         self.context = context
         self.selectScheme = selectScheme
@@ -22,7 +21,9 @@ final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     }
 
     func save() {
+        let entity = entity ?? CustomFieldEntity(context: context)
         entity.name = title
+        self.entity = entity
         if context.hasChanges {
             do {
                 try context.save()
@@ -34,12 +35,12 @@ final class CustomFieldViewModel: ObservableObject, Identifiable, ListItem {
     }
 
     func fetch() {
-        schemes = entity.schemes?.compactMap({ $0 as? SchemeEntity }).map({ SchemeViewModel(context: context, entity: $0) }) ?? []
+        schemes = entity?.schemes?.compactMap({ $0 as? SchemeEntity }).map({ SchemeViewModel(context: context, entity: $0) }) ?? []
     }
 
     func addScheme() {
         cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
-            self.entity.addToSchemes(schemeViewModel.entity!)
+            self.entity?.addToSchemes(schemeViewModel.entity!)
         })
     }
 }
