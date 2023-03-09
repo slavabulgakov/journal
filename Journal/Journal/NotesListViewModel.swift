@@ -7,23 +7,23 @@ final class NotesListViewModel: ListViewModel {
     var isAddButtonVisible: Bool { true }
     var title: String = "NotesListViewModel"
     private let context: NSManagedObjectContext
-    private let templateViewModel: TemplateViewModel
+    private let templateListItemViewModel: TemplateListItemViewModel
 
-    init(context: NSManagedObjectContext, templateViewModel: TemplateViewModel, show: @escaping ((NoteViewModel) -> Void)) {
+    init(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItemViewModel, show: @escaping ((NoteViewModel) -> Void)) {
         self.context = context
-        self.templateViewModel = templateViewModel
+        self.templateListItemViewModel = templateListItemViewModel
         self.show = show
     }
 
     func add() {
-        show(NoteViewModel.add(context: context, templateViewModel: templateViewModel))
+        show(NoteViewModel.add(context: context, templateListItemViewModel: templateListItemViewModel))
     }
 
     func fetch() {
-        let x = templateViewModel.entity?.notes?.compactMap({ $0 as? NoteEntity
+        let x = templateListItemViewModel.entity.notes?.compactMap({ $0 as? NoteEntity
         }) ?? []
         items = x.map({ entity in
-            NoteViewModel(context: context, entity: entity, templateViewModel: templateViewModel, editing: false)
+            NoteViewModel(context: context, entity: entity, templateListItemViewModel: templateListItemViewModel, editing: false)
         })
     }
 

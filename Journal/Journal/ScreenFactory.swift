@@ -14,7 +14,7 @@ final class ScreenFactory {
 
     func makeTemplatesView() -> UIViewController {
         let templatesViewModel = TemplatesListViewModel(context: context, show: { templateViewModel in
-            self.show(self.makeNotesView(templateViewModel: templateViewModel))
+            self.show(self.makeNotesView(templateListItemViewModel: templateViewModel))
         }, showTemplate: { templateViewModel in
             self.show(self.makeTemplateView(templateViewModel: templateViewModel))
         })
@@ -25,8 +25,8 @@ final class ScreenFactory {
         UIHostingController(rootView: NoteView(viewModel: noteViewModel))
     }
 
-    func makeNotesView(templateViewModel: TemplateViewModel) -> UIViewController {
-        let notesViewModel = NotesListViewModel(context: context, templateViewModel: templateViewModel, show: { noteViewModel in
+    func makeNotesView(templateListItemViewModel: TemplateListItemViewModel) -> UIViewController {
+        let notesViewModel = NotesListViewModel(context: context, templateListItemViewModel: templateListItemViewModel, show: { noteViewModel in
             self.show(self.makeNoteView(noteViewModel: noteViewModel))
         })
         return UIHostingController(rootView: ListView(viewModel: notesViewModel))

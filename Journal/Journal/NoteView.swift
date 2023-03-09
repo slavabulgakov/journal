@@ -34,21 +34,21 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
     var id: ObjectIdentifier
     private let context: NSManagedObjectContext
     private let entity: NoteEntity
-    private let templateViewModel: TemplateViewModel
+    private let templateListItemViewModel: TemplateListItemViewModel
 
-    init(context: NSManagedObjectContext, entity: NoteEntity, templateViewModel: TemplateViewModel, editing: Bool) {
+    init(context: NSManagedObjectContext, entity: NoteEntity, templateListItemViewModel: TemplateListItemViewModel, editing: Bool) {
         self.context = context
         self.id = entity.id
         self.entity = entity
         self.title = entity.title ?? ""
-        self.templateViewModel = templateViewModel
+        self.templateListItemViewModel = templateListItemViewModel
         self.editing = editing
     }
 
-    static func add(context: NSManagedObjectContext, templateViewModel: TemplateViewModel) -> NoteViewModel {
+    static func add(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItemViewModel) -> NoteViewModel {
         let entity = NoteEntity(context: context)
-        entity.data = templateViewModel.data
-        return NoteViewModel(context: context, entity: entity, templateViewModel: templateViewModel, editing: true)
+        entity.data = templateListItemViewModel.entity.data
+        return NoteViewModel(context: context, entity: entity, templateListItemViewModel: templateListItemViewModel, editing: true)
     }
 
     func add() {
@@ -60,8 +60,7 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
         entity.created = Date()
         entity.data = data 
         entity.title = title
-        assert(templateViewModel.entity != nil)
-        entity.template = templateViewModel.entity
+        entity.template = templateListItemViewModel.entity
         if context.hasChanges {
             do {
                 try context.save()
