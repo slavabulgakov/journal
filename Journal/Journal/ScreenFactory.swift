@@ -13,8 +13,8 @@ final class ScreenFactory {
     }
 
     func makeTemplatesView() -> UIViewController {
-        let templatesViewModel = TemplatesListViewModel(context: context, show: { templateViewModel in
-            self.show(self.makeNotesView(templateListItemViewModel: templateViewModel))
+        let templatesViewModel = TemplatesListViewModel(context: context, show: { templateListItemViewModel in
+            self.show(self.makeNotesView(templateListItemViewModel: templateListItemViewModel))
         }, showTemplate: { templateViewModel in
             self.show(self.makeTemplateView(templateViewModel: templateViewModel))
         })

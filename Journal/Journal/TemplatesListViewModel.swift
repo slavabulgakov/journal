@@ -21,9 +21,7 @@ final class TemplatesListViewModel: ListViewModel {
 
     func fetch() {
         let entities = try! context.fetch(TemplateEntity.fetchRequest())
-        items = entities.map({ entity in
-            TemplateListItemViewModel(entity: entity)
-        })
+        items = entities.map(TemplateListItemViewModel.init)
     }
 
     func tap(item: TemplateListItemViewModel) {
