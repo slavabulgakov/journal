@@ -27,28 +27,22 @@ struct NoteView: View {
     }
 }
 
-final class NoteViewModel: ObservableObject, Identifiable, ListItem {
+final class NoteViewModel: ObservableObject {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     @Published var editing: Bool
-    var id: ObjectIdentifier
+    private var entity: NoteEntity?
+    private var data: Data
     private let context: NSManagedObjectContext
-    private let entity: NoteEntity
     private let templateListItemViewModel: TemplateListItemViewModel
 
-    init(context: NSManagedObjectContext, entity: NoteEntity, templateListItemViewModel: TemplateListItemViewModel, editing: Bool) {
+    init(context: NSManagedObjectContext, entity: NoteEntity?, templateListItemViewModel: TemplateListItemViewModel, editing: Bool) {
         self.context = context
-        self.id = entity.id
         self.entity = entity
-        self.title = entity.title ?? ""
+        title = entity?.title ?? ""
         self.templateListItemViewModel = templateListItemViewModel
         self.editing = editing
-    }
-
-    static func add(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItemViewModel) -> NoteViewModel {
-        let entity = NoteEntity(context: context)
-        entity.data = templateListItemViewModel.entity.data
-        return NoteViewModel(context: context, entity: entity, templateListItemViewModel: templateListItemViewModel, editing: true)
+        data = entity?.data ?? templateListItemViewModel.entity.data!
     }
 
     func add() {
@@ -57,10 +51,12 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
 
     func save() {
         let data = try! JSONEncoder().encode(fields.map(FieldDTO.init))
-        entity.created = Date()
+        let entity = entity ?? NoteEntity(context: context)
+        entity.created = self.entity?.created ?? Date()
         entity.data = data 
         entity.title = title
         entity.template = templateListItemViewModel.entity
+        self.entity = entity
         if context.hasChanges {
             do {
                 try context.save()
@@ -76,7 +72,6 @@ final class NoteViewModel: ObservableObject, Identifiable, ListItem {
     }
 
     func loadFields() {
-        guard let data = entity.data else { return }
         fields = (try! JSONDecoder().decode([FieldDTO].self, from: data)).map({ FieldViewModel(field: $0, context: context) })
     }
 }

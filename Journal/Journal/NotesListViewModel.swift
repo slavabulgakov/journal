@@ -2,32 +2,30 @@ import SwiftUI
 import CoreData
 
 final class NotesListViewModel: ListViewModel {
-    @Published var items = [NoteViewModel]()
-    var show: ((NoteViewModel) -> Void)
+    @Published var items = [NoteListItem]()
+    var show: ((NoteListItem?) -> Void)
     var isAddButtonVisible: Bool { true }
     var title: String = "NotesListViewModel"
     private let context: NSManagedObjectContext
     private let templateListItemViewModel: TemplateListItemViewModel
 
-    init(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItemViewModel, show: @escaping ((NoteViewModel) -> Void)) {
+    init(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItemViewModel, show: @escaping ((NoteListItem?) -> Void)) {
         self.context = context
         self.templateListItemViewModel = templateListItemViewModel
         self.show = show
     }
 
     func add() {
-        show(NoteViewModel.add(context: context, templateListItemViewModel: templateListItemViewModel))
+        show(nil)
     }
 
     func fetch() {
         let x = templateListItemViewModel.entity.notes?.compactMap({ $0 as? NoteEntity
         }) ?? []
-        items = x.map({ entity in
-            NoteViewModel(context: context, entity: entity, templateListItemViewModel: templateListItemViewModel, editing: false)
-        })
+        items = x.map(NoteListItem.init)
     }
 
-    func tap(item: NoteViewModel) {
+    func tap(item: NoteListItem) {
         show(item)
     }
 }
@@ -38,5 +36,17 @@ struct NoteRowView: View {
 
     var body: some View {
         Button(viewModel.title, action: action)
+    }
+}
+
+final class NoteListItem: ObservableObject, ListItem {
+    let title: String
+    let id: NSManagedObjectID
+    let entity: NoteEntity
+
+    init(entity: NoteEntity) {
+        self.entity = entity
+        title = entity.title ?? ""
+        id = entity.objectID
     }
 }
