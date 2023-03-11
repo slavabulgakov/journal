@@ -3,20 +3,20 @@ import CoreData
 
 final class TemplatesListViewModel: ListViewModel {
     @Published var items = [TemplateListItemViewModel]()
-    let show: ((TemplateListItemViewModel) -> Void)
-    var showTemplate: ((TemplateViewModel) -> Void)
+    let showNotes: ((TemplateListItemViewModel) -> Void)
+    var addTemplate: (() -> Void)
     var isAddButtonVisible: Bool { true }
     var title: String = "TemplatesListViewModel"
     private let context: NSManagedObjectContext
 
-    init(context: NSManagedObjectContext, show: @escaping ((TemplateListItemViewModel) -> Void), showTemplate: @escaping ((TemplateViewModel) -> Void)) {
+    init(context: NSManagedObjectContext, showNotes: @escaping ((TemplateListItemViewModel) -> Void), addTemplate: @escaping (() -> Void)) {
         self.context = context
-        self.show = show
-        self.showTemplate = showTemplate
+        self.showNotes = showNotes
+        self.addTemplate = addTemplate
     }
 
     func add() {
-        showTemplate(TemplateViewModel(context: context, entity: nil))
+        addTemplate()
     }
 
     func fetch() {
@@ -25,6 +25,6 @@ final class TemplatesListViewModel: ListViewModel {
     }
 
     func tap(item: TemplateListItemViewModel) {
-        show(item)
+        showNotes(item)
     }
 }

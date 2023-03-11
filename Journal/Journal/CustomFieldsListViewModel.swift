@@ -20,9 +20,7 @@ final class CustomFieldsListViewModel: ListViewModel {
     func fetch() {
         let fetchRequest = CustomFieldEntity.fetchRequest()
         let entities = try! context.fetch(fetchRequest)
-        items = entities.map({
-            CustomFieldsListItem(entity: $0)
-        })
+        items = entities.map(CustomFieldsListItem.init)
     }
 
     func tap(item: CustomFieldsListItem) {
@@ -30,7 +28,7 @@ final class CustomFieldsListViewModel: ListViewModel {
     }
 }
 
-struct CustomFieldsListItem: ListItem, Identifiable {
+struct CustomFieldsListItem: ListItem {
     var id: NSManagedObjectID { entity.objectID }
     let entity: CustomFieldEntity
     var title: String { entity.name ?? "" }
