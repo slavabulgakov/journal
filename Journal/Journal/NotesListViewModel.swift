@@ -3,20 +3,22 @@ import CoreData
 
 final class NotesListViewModel: ListViewModel {
     @Published var items = [NoteListItem]()
-    var show: ((NoteListItem?) -> Void)
+    var show: ((NoteListItem) -> Void)
+    var onAdd: (() -> Void)
     var isAddButtonVisible: Bool { true }
     var title: String = "NotesListViewModel"
     private let context: NSManagedObjectContext
     private let templateListItemViewModel: TemplateListItemViewModel
 
-    init(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItemViewModel, show: @escaping ((NoteListItem?) -> Void)) {
+    init(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItemViewModel, show: @escaping ((NoteListItem) -> Void), onAdd: @escaping (() -> Void)) {
         self.context = context
         self.templateListItemViewModel = templateListItemViewModel
         self.show = show
+        self.onAdd = onAdd
     }
 
     func add() {
-        show(nil)
+        onAdd()
     }
 
     func fetch() {

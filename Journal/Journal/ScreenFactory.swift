@@ -27,7 +27,10 @@ final class ScreenFactory {
 
     func makeNotesView(templateListItemViewModel: TemplateListItemViewModel) -> UIViewController {
         let notesViewModel = NotesListViewModel(context: context, templateListItemViewModel: templateListItemViewModel, show: { noteListItem in
-            let noteViewModel = NoteViewModel(context: self.context, entity: noteListItem?.entity, templateListItemViewModel: templateListItemViewModel, editing: noteListItem == nil)
+            let noteViewModel = NoteViewModel(context: self.context, entity: noteListItem.entity, templateListItemViewModel: templateListItemViewModel, editing: false)
+            self.show(self.makeNoteView(noteViewModel: noteViewModel))
+        }, onAdd: {
+            let noteViewModel = NoteViewModel(context: self.context, entity: nil, templateListItemViewModel: templateListItemViewModel, editing: true)
             self.show(self.makeNoteView(noteViewModel: noteViewModel))
         })
         return UIHostingController(rootView: ListView(viewModel: notesViewModel))
