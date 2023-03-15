@@ -7,47 +7,47 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7636CCB2299AA6C900D088B2 /* SchemesListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7636CCB1299AA6C900D088B2 /* SchemesListViewModel.swift */; };
-		763AC297295D69F000DF2A62 /* NotesListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763AC296295D69F000DF2A62 /* NotesListViewModel.swift */; };
-		763AC299295D6D3000DF2A62 /* NoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763AC298295D6D3000DF2A62 /* NoteView.swift */; };
-		76454AE829B9DD3400032E24 /* TemplateListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76454AE729B9DD3400032E24 /* TemplateListItem.swift */; };
-		764A588E299D553F00F12E80 /* SchemeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764A588D299D553F00F12E80 /* SchemeView.swift */; };
-		768F54C329A225DB006A5650 /* CustomFieldViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768F54C229A225DB006A5650 /* CustomFieldViewModel.swift */; };
-		7692D302293D33D6003FCC13 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7692D301293D33D6003FCC13 /* AppDelegate.swift */; };
-		7692D30C293D33D6003FCC13 /* Journal.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 7692D30A293D33D6003FCC13 /* Journal.xcdatamodeld */; };
-		7692D30E293D33D7003FCC13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7692D30D293D33D7003FCC13 /* Assets.xcassets */; };
-		7692D311293D33D7003FCC13 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7692D30F293D33D7003FCC13 /* LaunchScreen.storyboard */; };
-		76A78FC8298D83F000679ADB /* CustomFieldsListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A78FC7298D83F000679ADB /* CustomFieldsListViewModel.swift */; };
-		76A78FCA298D864800679ADB /* MainListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76A78FC9298D864800679ADB /* MainListViewModel.swift */; };
-		76AB62912944FF4500D6F0F2 /* TemplatesListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AB62902944FF4500D6F0F2 /* TemplatesListViewModel.swift */; };
-		76D184D12997B13A0031E461 /* ScreenFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D184D02997B13A0031E461 /* ScreenFactory.swift */; };
-		76D184D5299830960031E461 /* CustomFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D184D4299830960031E461 /* CustomFieldView.swift */; };
-		76D184D729994F1C0031E461 /* ListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D184D629994F1C0031E461 /* ListView.swift */; };
-		76EC1A15293D3EF50045B03F /* TemplateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76EC1A14293D3EF50045B03F /* TemplateView.swift */; };
-		76F51088293E88E600E72B2C /* FieldSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F51087293E88E600E72B2C /* FieldSection.swift */; };
+		7664819B29C2110500F0FE1C /* TemplateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818629C2110500F0FE1C /* TemplateView.swift */; };
+		7664819C29C2110500F0FE1C /* SchemeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818729C2110500F0FE1C /* SchemeView.swift */; };
+		7664819D29C2110500F0FE1C /* SchemesListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818829C2110500F0FE1C /* SchemesListViewModel.swift */; };
+		7664819E29C2110500F0FE1C /* NotesListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818929C2110500F0FE1C /* NotesListViewModel.swift */; };
+		7664819F29C2110500F0FE1C /* CustomFieldViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818A29C2110500F0FE1C /* CustomFieldViewModel.swift */; };
+		766481A029C2110500F0FE1C /* MainListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818B29C2110500F0FE1C /* MainListViewModel.swift */; };
+		766481A129C2110500F0FE1C /* TemplatesListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818C29C2110500F0FE1C /* TemplatesListViewModel.swift */; };
+		766481A229C2110500F0FE1C /* NoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818D29C2110500F0FE1C /* NoteView.swift */; };
+		766481A329C2110500F0FE1C /* ListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818E29C2110500F0FE1C /* ListView.swift */; };
+		766481A429C2110500F0FE1C /* CustomFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818F29C2110500F0FE1C /* CustomFieldView.swift */; };
+		766481A529C2110500F0FE1C /* ScreenFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664819029C2110500F0FE1C /* ScreenFactory.swift */; };
+		766481A629C2110500F0FE1C /* TemplateListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664819129C2110500F0FE1C /* TemplateListItem.swift */; };
+		766481A729C2110500F0FE1C /* FieldSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664819229C2110500F0FE1C /* FieldSection.swift */; };
+		766481A829C2110500F0FE1C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664819329C2110500F0FE1C /* AppDelegate.swift */; };
+		766481A929C2110500F0FE1C /* CustomFieldsListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664819429C2110500F0FE1C /* CustomFieldsListViewModel.swift */; };
+		766481AA29C2110500F0FE1C /* Journal.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 7664819629C2110500F0FE1C /* Journal.xcdatamodeld */; };
+		766481AB29C2110500F0FE1C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7664819829C2110500F0FE1C /* Assets.xcassets */; };
+		766481AC29C2110500F0FE1C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7664819929C2110500F0FE1C /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		7636CCB1299AA6C900D088B2 /* SchemesListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemesListViewModel.swift; sourceTree = "<group>"; };
-		763AC296295D69F000DF2A62 /* NotesListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesListViewModel.swift; sourceTree = "<group>"; };
-		763AC298295D6D3000DF2A62 /* NoteView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NoteView.swift; sourceTree = "<group>"; };
-		76454AE729B9DD3400032E24 /* TemplateListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateListItem.swift; sourceTree = "<group>"; };
-		764A588D299D553F00F12E80 /* SchemeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemeView.swift; sourceTree = "<group>"; };
-		768F54C229A225DB006A5650 /* CustomFieldViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldViewModel.swift; sourceTree = "<group>"; };
+		7664818629C2110500F0FE1C /* TemplateView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TemplateView.swift; sourceTree = "<group>"; };
+		7664818729C2110500F0FE1C /* SchemeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SchemeView.swift; sourceTree = "<group>"; };
+		7664818829C2110500F0FE1C /* SchemesListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SchemesListViewModel.swift; sourceTree = "<group>"; };
+		7664818929C2110500F0FE1C /* NotesListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NotesListViewModel.swift; sourceTree = "<group>"; };
+		7664818A29C2110500F0FE1C /* CustomFieldViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomFieldViewModel.swift; sourceTree = "<group>"; };
+		7664818B29C2110500F0FE1C /* MainListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainListViewModel.swift; sourceTree = "<group>"; };
+		7664818C29C2110500F0FE1C /* TemplatesListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TemplatesListViewModel.swift; sourceTree = "<group>"; };
+		7664818D29C2110500F0FE1C /* NoteView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NoteView.swift; sourceTree = "<group>"; };
+		7664818E29C2110500F0FE1C /* ListView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ListView.swift; sourceTree = "<group>"; };
+		7664818F29C2110500F0FE1C /* CustomFieldView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomFieldView.swift; sourceTree = "<group>"; };
+		7664819029C2110500F0FE1C /* ScreenFactory.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScreenFactory.swift; sourceTree = "<group>"; };
+		7664819129C2110500F0FE1C /* TemplateListItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TemplateListItem.swift; sourceTree = "<group>"; };
+		7664819229C2110500F0FE1C /* FieldSection.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FieldSection.swift; sourceTree = "<group>"; };
+		7664819329C2110500F0FE1C /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		7664819429C2110500F0FE1C /* CustomFieldsListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomFieldsListViewModel.swift; sourceTree = "<group>"; };
+		7664819729C2110500F0FE1C /* Journal.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Journal.xcdatamodel; sourceTree = "<group>"; };
+		7664819829C2110500F0FE1C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7664819A29C2110500F0FE1C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		766481AD29C2111B00F0FE1C /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7692D2FE293D33D6003FCC13 /* Journal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Journal.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		7692D301293D33D6003FCC13 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		7692D30B293D33D6003FCC13 /* Journal.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Journal.xcdatamodel; sourceTree = "<group>"; };
-		7692D30D293D33D7003FCC13 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		7692D310293D33D7003FCC13 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		7692D312293D33D7003FCC13 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		76A78FC7298D83F000679ADB /* CustomFieldsListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldsListViewModel.swift; sourceTree = "<group>"; };
-		76A78FC9298D864800679ADB /* MainListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainListViewModel.swift; sourceTree = "<group>"; };
-		76AB62902944FF4500D6F0F2 /* TemplatesListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplatesListViewModel.swift; sourceTree = "<group>"; };
-		76D184D02997B13A0031E461 /* ScreenFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenFactory.swift; sourceTree = "<group>"; };
-		76D184D4299830960031E461 /* CustomFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldView.swift; sourceTree = "<group>"; };
-		76D184D629994F1C0031E461 /* ListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListView.swift; sourceTree = "<group>"; };
-		76EC1A14293D3EF50045B03F /* TemplateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateView.swift; sourceTree = "<group>"; };
-		76F51087293E88E600E72B2C /* FieldSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldSection.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -61,10 +61,44 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7664818529C2110500F0FE1C /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				7664818629C2110500F0FE1C /* TemplateView.swift */,
+				7664818729C2110500F0FE1C /* SchemeView.swift */,
+				7664818829C2110500F0FE1C /* SchemesListViewModel.swift */,
+				7664818929C2110500F0FE1C /* NotesListViewModel.swift */,
+				7664818A29C2110500F0FE1C /* CustomFieldViewModel.swift */,
+				7664818B29C2110500F0FE1C /* MainListViewModel.swift */,
+				7664818C29C2110500F0FE1C /* TemplatesListViewModel.swift */,
+				7664818D29C2110500F0FE1C /* NoteView.swift */,
+				7664818E29C2110500F0FE1C /* ListView.swift */,
+				7664818F29C2110500F0FE1C /* CustomFieldView.swift */,
+				7664819029C2110500F0FE1C /* ScreenFactory.swift */,
+				7664819129C2110500F0FE1C /* TemplateListItem.swift */,
+				7664819229C2110500F0FE1C /* FieldSection.swift */,
+				7664819329C2110500F0FE1C /* AppDelegate.swift */,
+				7664819429C2110500F0FE1C /* CustomFieldsListViewModel.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		7664819529C2110500F0FE1C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7664819629C2110500F0FE1C /* Journal.xcdatamodeld */,
+				7664819829C2110500F0FE1C /* Assets.xcassets */,
+				7664819929C2110500F0FE1C /* LaunchScreen.storyboard */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		7692D2F5293D33D6003FCC13 = {
 			isa = PBXGroup;
 			children = (
-				7692D300293D33D6003FCC13 /* Journal */,
+				766481AD29C2111B00F0FE1C /* Info.plist */,
+				7664819529C2110500F0FE1C /* Resources */,
+				7664818529C2110500F0FE1C /* Sources */,
 				7692D2FF293D33D6003FCC13 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -75,32 +109,6 @@
 				7692D2FE293D33D6003FCC13 /* Journal.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		7692D300293D33D6003FCC13 /* Journal */ = {
-			isa = PBXGroup;
-			children = (
-				763AC298295D6D3000DF2A62 /* NoteView.swift */,
-				763AC296295D69F000DF2A62 /* NotesListViewModel.swift */,
-				7692D301293D33D6003FCC13 /* AppDelegate.swift */,
-				7692D30D293D33D7003FCC13 /* Assets.xcassets */,
-				7692D30F293D33D7003FCC13 /* LaunchScreen.storyboard */,
-				7692D312293D33D7003FCC13 /* Info.plist */,
-				7692D30A293D33D6003FCC13 /* Journal.xcdatamodeld */,
-				76EC1A14293D3EF50045B03F /* TemplateView.swift */,
-				76F51087293E88E600E72B2C /* FieldSection.swift */,
-				76AB62902944FF4500D6F0F2 /* TemplatesListViewModel.swift */,
-				76A78FC7298D83F000679ADB /* CustomFieldsListViewModel.swift */,
-				76A78FC9298D864800679ADB /* MainListViewModel.swift */,
-				76D184D02997B13A0031E461 /* ScreenFactory.swift */,
-				76D184D4299830960031E461 /* CustomFieldView.swift */,
-				76D184D629994F1C0031E461 /* ListView.swift */,
-				7636CCB1299AA6C900D088B2 /* SchemesListViewModel.swift */,
-				764A588D299D553F00F12E80 /* SchemeView.swift */,
-				768F54C229A225DB006A5650 /* CustomFieldViewModel.swift */,
-				76454AE729B9DD3400032E24 /* TemplateListItem.swift */,
-			);
-			path = Journal;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -161,8 +169,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7692D311293D33D7003FCC13 /* LaunchScreen.storyboard in Resources */,
-				7692D30E293D33D7003FCC13 /* Assets.xcassets in Resources */,
+				766481AB29C2110500F0FE1C /* Assets.xcassets in Resources */,
+				766481AC29C2110500F0FE1C /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -173,32 +181,32 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				76D184D729994F1C0031E461 /* ListView.swift in Sources */,
-				7692D302293D33D6003FCC13 /* AppDelegate.swift in Sources */,
-				76A78FCA298D864800679ADB /* MainListViewModel.swift in Sources */,
-				764A588E299D553F00F12E80 /* SchemeView.swift in Sources */,
-				76F51088293E88E600E72B2C /* FieldSection.swift in Sources */,
-				76D184D5299830960031E461 /* CustomFieldView.swift in Sources */,
-				763AC297295D69F000DF2A62 /* NotesListViewModel.swift in Sources */,
-				768F54C329A225DB006A5650 /* CustomFieldViewModel.swift in Sources */,
-				76D184D12997B13A0031E461 /* ScreenFactory.swift in Sources */,
-				76AB62912944FF4500D6F0F2 /* TemplatesListViewModel.swift in Sources */,
-				7636CCB2299AA6C900D088B2 /* SchemesListViewModel.swift in Sources */,
-				76EC1A15293D3EF50045B03F /* TemplateView.swift in Sources */,
-				76A78FC8298D83F000679ADB /* CustomFieldsListViewModel.swift in Sources */,
-				76454AE829B9DD3400032E24 /* TemplateListItem.swift in Sources */,
-				763AC299295D6D3000DF2A62 /* NoteView.swift in Sources */,
-				7692D30C293D33D6003FCC13 /* Journal.xcdatamodeld in Sources */,
+				766481A929C2110500F0FE1C /* CustomFieldsListViewModel.swift in Sources */,
+				7664819E29C2110500F0FE1C /* NotesListViewModel.swift in Sources */,
+				766481A029C2110500F0FE1C /* MainListViewModel.swift in Sources */,
+				766481A729C2110500F0FE1C /* FieldSection.swift in Sources */,
+				766481A229C2110500F0FE1C /* NoteView.swift in Sources */,
+				766481A829C2110500F0FE1C /* AppDelegate.swift in Sources */,
+				7664819B29C2110500F0FE1C /* TemplateView.swift in Sources */,
+				766481AA29C2110500F0FE1C /* Journal.xcdatamodeld in Sources */,
+				766481A629C2110500F0FE1C /* TemplateListItem.swift in Sources */,
+				7664819F29C2110500F0FE1C /* CustomFieldViewModel.swift in Sources */,
+				766481A529C2110500F0FE1C /* ScreenFactory.swift in Sources */,
+				766481A129C2110500F0FE1C /* TemplatesListViewModel.swift in Sources */,
+				7664819C29C2110500F0FE1C /* SchemeView.swift in Sources */,
+				7664819D29C2110500F0FE1C /* SchemesListViewModel.swift in Sources */,
+				766481A429C2110500F0FE1C /* CustomFieldView.swift in Sources */,
+				766481A329C2110500F0FE1C /* ListView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		7692D30F293D33D7003FCC13 /* LaunchScreen.storyboard */ = {
+		7664819929C2110500F0FE1C /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
-				7692D310293D33D7003FCC13 /* Base */,
+				7664819A29C2110500F0FE1C /* Base */,
 			);
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
@@ -329,7 +337,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8BBJ2455F5;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Journal/Info.plist;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = "";
@@ -357,7 +365,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8BBJ2455F5;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Journal/Info.plist;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = "";
@@ -400,12 +408,12 @@
 /* End XCConfigurationList section */
 
 /* Begin XCVersionGroup section */
-		7692D30A293D33D6003FCC13 /* Journal.xcdatamodeld */ = {
+		7664819629C2110500F0FE1C /* Journal.xcdatamodeld */ = {
 			isa = XCVersionGroup;
 			children = (
-				7692D30B293D33D6003FCC13 /* Journal.xcdatamodel */,
+				7664819729C2110500F0FE1C /* Journal.xcdatamodel */,
 			);
-			currentVersion = 7692D30B293D33D6003FCC13 /* Journal.xcdatamodel */;
+			currentVersion = 7664819729C2110500F0FE1C /* Journal.xcdatamodel */;
 			path = Journal.xcdatamodeld;
 			sourceTree = "<group>";
 			versionGroupType = wrapper.xcdatamodel;
