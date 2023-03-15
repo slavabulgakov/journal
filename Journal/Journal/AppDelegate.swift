@@ -9,7 +9,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         window = UIWindow()
         let factory = ScreenFactory(context: persistentContainer.viewContext)
-        let nc = UINavigationController(rootViewController: factory.makeMainView())
+        let nc = UINavigationController()
+        nc.viewControllers = [factory.makeMainView(), factory.makeTemplatesView()]
         factory.show = { nc.show($0, sender: nil) }
         factory.back = { nc.popViewController(animated: true) }
         window?.rootViewController = nc
