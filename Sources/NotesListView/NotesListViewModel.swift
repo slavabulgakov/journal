@@ -31,24 +31,3 @@ final class NotesListViewModel: ListViewModel {
         show(item)
     }
 }
-
-struct NoteRowView: View {
-    @ObservedObject var viewModel: NoteViewModel
-    let action: () -> Void
-
-    var body: some View {
-        Button(viewModel.title, action: action)
-    }
-}
-
-final class NoteListItem: ObservableObject, ListItem {
-    let title: String
-    let id: NSManagedObjectID
-    let entity: NoteEntity
-
-    init(entity: NoteEntity) {
-        self.entity = entity
-        title = entity.title ?? ""
-        id = entity.objectID
-    }
-}

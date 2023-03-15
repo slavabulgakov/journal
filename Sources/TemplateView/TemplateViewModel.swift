@@ -1,19 +1,6 @@
 import SwiftUI
 import CoreData
 
-struct TemplateView: View {
-    @ObservedObject var viewModel: TemplateViewModel
-
-    var body: some View {
-        VStack {
-            TextField("title", text: $viewModel.title)
-            Button("add", action: viewModel.add)
-            Button("save", action: viewModel.save)
-            List(viewModel.fields, rowContent: FieldSection.init)
-        }.onAppear(perform: viewModel.loadFields)
-    }
-}
-
 final class TemplateViewModel: ObservableObject {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
@@ -36,7 +23,7 @@ final class TemplateViewModel: ObservableObject {
     func save() {
         let entity = self.entity ?? TemplateEntity(context: context)
         entity.created = Date()
-        entity.data = data 
+        entity.data = data
         entity.title = title
         self.entity = entity
         if context.hasChanges {
