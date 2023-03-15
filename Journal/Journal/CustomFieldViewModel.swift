@@ -5,13 +5,13 @@ final class CustomFieldViewModel: ObservableObject {
     @Published var title: String
     private var entity: CustomFieldEntity?
     private let context: NSManagedObjectContext
-    let selectScheme: () -> AnyPublisher<SchemeViewModel, Never>
+    let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
     private let onSave: () -> Void
-    let editScheme: (SchemeViewModel) -> Void
-    @Published var schemes = [SchemeViewModel]()
+    let editScheme: (SchemeListItem) -> Void
+    @Published var schemes = [SchemeListItem]()
     private var cancellable: AnyCancellable?
 
-    init(context: NSManagedObjectContext, entity: CustomFieldEntity?, selectScheme: @escaping () -> AnyPublisher<SchemeViewModel, Never>, onSave: @escaping () -> Void, editScheme: @escaping (SchemeViewModel) -> Void) {
+    init(context: NSManagedObjectContext, entity: CustomFieldEntity?, selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>, onSave: @escaping () -> Void, editScheme: @escaping (SchemeListItem) -> Void) {
         title = entity?.name ?? ""
         self.entity = entity
         self.context = context
@@ -35,12 +35,12 @@ final class CustomFieldViewModel: ObservableObject {
     }
 
     func fetch() {
-        schemes = entity?.schemes?.compactMap({ $0 as? SchemeEntity }).map({ SchemeViewModel(context: context, entity: $0) }) ?? []
+        schemes = entity?.schemes?.compactMap({ $0 as? SchemeEntity }).map(SchemeListItem.init) ?? []
     }
 
     func addScheme() {
         cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
-            self.entity?.addToSchemes(schemeViewModel.entity!)
+            self.entity?.addToSchemes(schemeViewModel.entity)
         })
     }
 }

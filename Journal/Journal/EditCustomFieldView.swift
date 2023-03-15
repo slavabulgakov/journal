@@ -16,7 +16,7 @@ struct EditCustomFieldView: View {
     }
 }
 
-final class SchemeViewModel: ObservableObject, Identifiable, ListItem {
+final class SchemeViewModel: ObservableObject {
     let entity: SchemeEntity?
     private let context: NSManagedObjectContext
     var id: NSManagedObjectID { entity!.objectID }
@@ -41,5 +41,17 @@ final class SchemeViewModel: ObservableObject, Identifiable, ListItem {
                 print("error: \(error)")
             }
         }
+    }
+}
+
+final class SchemeListItem: ListItem {
+    let title: String
+    let id: NSManagedObjectID
+    let entity: SchemeEntity
+
+    init(entity: SchemeEntity) {
+        self.entity = entity
+        title = entity.name ?? ""
+        id = entity.objectID
     }
 }
