@@ -53,7 +53,7 @@ final class ScreenFactory {
         }, onSave: back, editScheme: { schemeViewModel in
             self.show(self.makeSchemeView(viewModel: schemeViewModel))
         })
-        return UIHostingController(rootView: EditCustomFieldView(viewModel: viewModel))
+        return UIHostingController(rootView: CustomFieldView(viewModel: viewModel))
     }
 
     func makeSchemesView(selectScheme: @escaping (SchemeListItem) -> Void) -> UIViewController {

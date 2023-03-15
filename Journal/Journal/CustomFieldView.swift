@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreData
 
-struct EditCustomFieldView: View {
+struct CustomFieldView: View {
     @ObservedObject var viewModel: CustomFieldViewModel
 
     var body: some View {
