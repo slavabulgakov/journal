@@ -34,9 +34,9 @@ final class NoteViewModel: ObservableObject {
     private var entity: NoteEntity?
     private var data: Data
     private let context: NSManagedObjectContext
-    private let templateListItemViewModel: TemplateListItemViewModel
+    private let templateListItemViewModel: TemplateListItem
 
-    init(context: NSManagedObjectContext, entity: NoteEntity?, templateListItemViewModel: TemplateListItemViewModel, editing: Bool) {
+    init(context: NSManagedObjectContext, entity: NoteEntity?, templateListItemViewModel: TemplateListItem, editing: Bool) {
         self.context = context
         self.entity = entity
         title = entity?.title ?? ""

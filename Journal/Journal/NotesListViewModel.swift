@@ -8,9 +8,9 @@ final class NotesListViewModel: ListViewModel {
     var isAddButtonVisible: Bool { true }
     var title: String = "NotesListViewModel"
     private let context: NSManagedObjectContext
-    private let templateListItemViewModel: TemplateListItemViewModel
+    private let templateListItemViewModel: TemplateListItem
 
-    init(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItemViewModel, show: @escaping ((NoteListItem) -> Void), onAdd: @escaping (() -> Void)) {
+    init(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItem, show: @escaping ((NoteListItem) -> Void), onAdd: @escaping (() -> Void)) {
         self.context = context
         self.templateListItemViewModel = templateListItemViewModel
         self.show = show

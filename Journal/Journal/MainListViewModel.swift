@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 final class MainListViewModel: ListViewModel {
-    @Published var items = [MainItemViewModel]()
+    @Published var items = [MainListItem]()
     var showCallbacks = [Int: () -> Void]()
     var isAddButtonVisible: Bool { false }
     var title: String = "MainListViewModel"
@@ -14,16 +14,16 @@ final class MainListViewModel: ListViewModel {
     }
 
     func add(id: Int, title: String, show: @escaping () -> Void) {
-        items.append(MainItemViewModel(id: id, title: title))
+        items.append(MainListItem(id: id, title: title))
         showCallbacks[id] = show
     }
 
-    func tap(item: MainItemViewModel) {
+    func tap(item: MainListItem) {
         showCallbacks[item.id]?()
     }
 }
 
-final class MainItemViewModel: ObservableObject, Identifiable, ListItem {
+final class MainListItem: ObservableObject, ListItem {
     @Published var title: String
     var id: Int
 

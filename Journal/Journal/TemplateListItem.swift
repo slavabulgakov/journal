@@ -1,6 +1,6 @@
 import CoreData
 
-final class TemplateListItemViewModel: ObservableObject, ListItem {
+final class TemplateListItem: ObservableObject, ListItem {
     let title: String
     let entity: TemplateEntity
     let id: NSManagedObjectID

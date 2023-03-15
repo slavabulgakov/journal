@@ -2,14 +2,14 @@ import SwiftUI
 import CoreData
 
 final class TemplatesListViewModel: ListViewModel {
-    @Published var items = [TemplateListItemViewModel]()
-    let showNotes: ((TemplateListItemViewModel) -> Void)
+    @Published var items = [TemplateListItem]()
+    let showNotes: ((TemplateListItem) -> Void)
     var addTemplate: (() -> Void)
     var isAddButtonVisible: Bool { true }
     var title: String = "TemplatesListViewModel"
     private let context: NSManagedObjectContext
 
-    init(context: NSManagedObjectContext, showNotes: @escaping ((TemplateListItemViewModel) -> Void), addTemplate: @escaping (() -> Void)) {
+    init(context: NSManagedObjectContext, showNotes: @escaping ((TemplateListItem) -> Void), addTemplate: @escaping (() -> Void)) {
         self.context = context
         self.showNotes = showNotes
         self.addTemplate = addTemplate
@@ -21,10 +21,10 @@ final class TemplatesListViewModel: ListViewModel {
 
     func fetch() {
         let entities = try! context.fetch(TemplateEntity.fetchRequest())
-        items = entities.map(TemplateListItemViewModel.init)
+        items = entities.map(TemplateListItem.init)
     }
 
-    func tap(item: TemplateListItemViewModel) {
+    func tap(item: TemplateListItem) {
         showNotes(item)
     }
 }
