@@ -6,12 +6,14 @@ final class SchemeViewModel: ObservableObject {
     var id: NSManagedObjectID { entity!.objectID }
     var title: String
     var url: String
+    private let back: () -> Void
 
-    init(context: NSManagedObjectContext, entity: SchemeEntity?) {
+    init(context: NSManagedObjectContext, entity: SchemeEntity?, back: @escaping () -> Void) {
         self.context = context
         self.entity = entity
         title = entity?.name ?? ""
         url = entity?.url ?? ""
+        self.back = back
     }
 
     func save() {
@@ -25,5 +27,6 @@ final class SchemeViewModel: ObservableObject {
                 print("error: \(error)")
             }
         }
+        back()
     }
 }
