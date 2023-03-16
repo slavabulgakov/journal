@@ -93,7 +93,7 @@
 				76DE5C5629C2322400923F0D /* TemplatesListView */,
 				76DE5C5929C2325700923F0D /* NoteView */,
 				7664818E29C2110500F0FE1C /* ListView.swift */,
-				76DE5C6129C2345900923F0D /* Field */,
+				76DE5C6129C2345900923F0D /* FieldView */,
 				7664819029C2110500F0FE1C /* ScreenFactory.swift */,
 				7664819329C2110500F0FE1C /* AppDelegate.swift */,
 				76DE5C5E29C2330500923F0D /* CustomFieldsListView */,
@@ -201,7 +201,7 @@
 			path = CustomFieldsListView;
 			sourceTree = "<group>";
 		};
-		76DE5C6129C2345900923F0D /* Field */ = {
+		76DE5C6129C2345900923F0D /* FieldView */ = {
 			isa = PBXGroup;
 			children = (
 				76DE5C5A29C232A200923F0D /* FieldView.swift */,
@@ -210,7 +210,7 @@
 				76DE5C6229C234B500923F0D /* FieldDTO.swift */,
 				76DE5C6429C2350700923F0D /* Action.swift */,
 			);
-			path = Field;
+			path = FieldView;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
