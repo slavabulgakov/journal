@@ -21,7 +21,7 @@ final class NotesListViewModel: ListViewModel {
         onAdd()
     }
 
-    func fetch() {
+    func fetch() throws {
         let x = templateListItemViewModel.entity.notes?.compactMap({ $0 as? NoteEntity
         }) ?? []
         items = x.map(NoteListItem.init)

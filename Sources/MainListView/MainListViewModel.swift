@@ -10,7 +10,7 @@ final class MainListViewModel: ListViewModel {
     func add() {
     }
 
-    func fetch() {
+    func fetch() throws {
     }
 
     func add(id: Int, title: String, show: @escaping () -> Void) {

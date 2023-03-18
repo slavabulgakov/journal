@@ -20,9 +20,9 @@ final class SchemesListViewModel: ListViewModel {
         addScheme()
     }
 
-    func fetch() {
+    func fetch() throws {
         let fetchRequest = SchemeEntity.fetchRequest()
-        let entities = try! context.fetch(fetchRequest)
+        let entities = try context.fetch(fetchRequest)
         items = entities.map(SchemeListItem.init)
     }
 

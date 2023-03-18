@@ -19,8 +19,8 @@ final class TemplatesListViewModel: ListViewModel {
         addTemplate()
     }
 
-    func fetch() {
-        let entities = try! context.fetch(TemplateEntity.fetchRequest())
+    func fetch() throws {
+        let entities = try context.fetch(TemplateEntity.fetchRequest())
         items = entities.map(TemplateListItem.init)
     }
 

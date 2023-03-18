@@ -35,6 +35,7 @@
 		76DE5C6029C2338900923F0D /* FieldViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C5F29C2338900923F0D /* FieldViewModel.swift */; };
 		76DE5C6329C234B500923F0D /* FieldDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C6229C234B500923F0D /* FieldDTO.swift */; };
 		76DE5C6529C2350700923F0D /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C6429C2350700923F0D /* Action.swift */; };
+		76FA976A29C5E36F0031F9F9 /* String+Error.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA976929C5E36F0031F9F9 /* String+Error.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -68,6 +69,7 @@
 		76DE5C5F29C2338900923F0D /* FieldViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldViewModel.swift; sourceTree = "<group>"; };
 		76DE5C6229C234B500923F0D /* FieldDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldDTO.swift; sourceTree = "<group>"; };
 		76DE5C6429C2350700923F0D /* Action.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Action.swift; sourceTree = "<group>"; };
+		76FA976929C5E36F0031F9F9 /* String+Error.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Error.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -97,6 +99,7 @@
 				7664819029C2110500F0FE1C /* ScreenFactory.swift */,
 				7664819329C2110500F0FE1C /* AppDelegate.swift */,
 				76DE5C5E29C2330500923F0D /* CustomFieldsListView */,
+				76FA976929C5E36F0031F9F9 /* String+Error.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -308,6 +311,7 @@
 				766481A429C2110500F0FE1C /* CustomFieldView.swift in Sources */,
 				766481A329C2110500F0FE1C /* ListView.swift in Sources */,
 				76DE5C5029C2316900923F0D /* NoteListItem.swift in Sources */,
+				76FA976A29C5E36F0031F9F9 /* String+Error.swift in Sources */,
 				76DE5C6029C2338900923F0D /* FieldViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

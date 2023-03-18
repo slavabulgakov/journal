@@ -17,9 +17,9 @@ final class CustomFieldsListViewModel: ListViewModel {
         show(nil)
     }
 
-    func fetch() {
+    func fetch() throws {
         let fetchRequest = CustomFieldEntity.fetchRequest()
-        let entities = try! context.fetch(fetchRequest)
+        let entities = try context.fetch(fetchRequest)
         items = entities.map(CustomFieldsListItem.init)
     }
 
