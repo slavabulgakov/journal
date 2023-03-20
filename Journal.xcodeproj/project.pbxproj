@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7623AA8D29C880310023B133 /* ListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7623AA8C29C880310023B133 /* ListViewModel.swift */; };
 		7664819B29C2110500F0FE1C /* TemplateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818629C2110500F0FE1C /* TemplateView.swift */; };
 		7664819C29C2110500F0FE1C /* SchemeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818729C2110500F0FE1C /* SchemeView.swift */; };
 		7664819D29C2110500F0FE1C /* SchemesListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818829C2110500F0FE1C /* SchemesListViewModel.swift */; };
@@ -39,6 +40,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		7623AA8C29C880310023B133 /* ListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewModel.swift; sourceTree = "<group>"; };
 		7664818629C2110500F0FE1C /* TemplateView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TemplateView.swift; sourceTree = "<group>"; };
 		7664818729C2110500F0FE1C /* SchemeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SchemeView.swift; sourceTree = "<group>"; };
 		7664818829C2110500F0FE1C /* SchemesListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SchemesListViewModel.swift; sourceTree = "<group>"; };
@@ -83,6 +85,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7623AA8E29C8804D0023B133 /* ListView */ = {
+			isa = PBXGroup;
+			children = (
+				7664818E29C2110500F0FE1C /* ListView.swift */,
+				7623AA8C29C880310023B133 /* ListViewModel.swift */,
+			);
+			path = ListView;
+			sourceTree = "<group>";
+		};
 		7664818529C2110500F0FE1C /* Sources */ = {
 			isa = PBXGroup;
 			children = (
@@ -94,7 +105,7 @@
 				76DE5C5529C2320E00923F0D /* MainListView */,
 				76DE5C5629C2322400923F0D /* TemplatesListView */,
 				76DE5C5929C2325700923F0D /* NoteView */,
-				7664818E29C2110500F0FE1C /* ListView.swift */,
+				7623AA8E29C8804D0023B133 /* ListView */,
 				76DE5C6129C2345900923F0D /* FieldView */,
 				7664819029C2110500F0FE1C /* ScreenFactory.swift */,
 				7664819329C2110500F0FE1C /* AppDelegate.swift */,
@@ -292,6 +303,7 @@
 				7664819E29C2110500F0FE1C /* NotesListViewModel.swift in Sources */,
 				766481A029C2110500F0FE1C /* MainListViewModel.swift in Sources */,
 				766481A729C2110500F0FE1C /* FieldSection.swift in Sources */,
+				7623AA8D29C880310023B133 /* ListViewModel.swift in Sources */,
 				76DE5C5D29C232E200923F0D /* CustomFieldsListItem.swift in Sources */,
 				766481A229C2110500F0FE1C /* NoteView.swift in Sources */,
 				76DE5C4A29C2307B00923F0D /* TemplateViewModel.swift in Sources */,
