@@ -6,9 +6,15 @@ struct TemplateView: View {
 
     var body: some View {
         VStack {
-            TextField("title", text: $viewModel.title)
-            List(viewModel.fields, rowContent: FieldSection.init)
-            Button("add", action: viewModel.add)
+            List {
+                Section {
+                    TextField("title", text: $viewModel.title)
+                }
+                ForEach(viewModel.fields, content: FieldSection.init)
+                Section {
+                    Button("add", action: viewModel.add)
+                }
+            }
         }
         .onAppear(perform: viewModel.loadFields)
         .navigationTitle("TemplateView")
