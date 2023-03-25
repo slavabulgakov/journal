@@ -10,6 +10,8 @@ struct TemplateView: View {
             Button("add", action: viewModel.add)
             Button("save", action: viewModel.save)
             List(viewModel.fields, rowContent: FieldSection.init)
-        }.onAppear(perform: viewModel.loadFields)
+        }
+        .onAppear(perform: viewModel.loadFields)
+        .errorAlert(error: $viewModel.error)
     }
 }

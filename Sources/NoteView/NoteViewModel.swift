@@ -1,12 +1,11 @@
 import SwiftUI
 import CoreData
 
-final class NoteViewModel: ObservableObject {
+final class NoteViewModel: BaseViewModel {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     @Published var editing: Bool
     private var entity: NoteEntity?
-    private var data: Data
     private let context: NSManagedObjectContext
     private let templateListItemViewModel: TemplateListItem
 
@@ -16,7 +15,6 @@ final class NoteViewModel: ObservableObject {
         title = entity?.title ?? ""
         self.templateListItemViewModel = templateListItemViewModel
         self.editing = editing
-        data = entity?.data ?? templateListItemViewModel.entity.data!
     }
 
     func add() {
@@ -24,18 +22,16 @@ final class NoteViewModel: ObservableObject {
     }
 
     func save() {
-        let data = try! JSONEncoder().encode(fields.map(FieldDTO.init))
-        let entity = entity ?? NoteEntity(context: context)
-        entity.created = self.entity?.created ?? Date()
-        entity.data = data
-        entity.title = title
-        entity.template = templateListItemViewModel.entity
-        self.entity = entity
-        if context.hasChanges {
-            do {
+        run {
+            let data = try JSONEncoder().encode(fields.map(FieldDTO.init))
+            let entity = entity ?? NoteEntity(context: context)
+            entity.created = self.entity?.created ?? Date()
+            entity.data = data
+            entity.title = title
+            entity.template = templateListItemViewModel.entity
+            self.entity = entity
+            if context.hasChanges {
                 try context.save()
-            } catch {
-                print("error: \(error)")
             }
         }
         editing = false
@@ -46,6 +42,9 @@ final class NoteViewModel: ObservableObject {
     }
 
     func loadFields() {
-        fields = (try! JSONDecoder().decode([FieldDTO].self, from: data)).map({ FieldViewModel(field: $0, context: context) })
+        run {
+            let data = try (entity?.data ?? templateListItemViewModel.entity.data).unwrap()
+            fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ try FieldViewModel(field: $0, context: context) })
+        }
     }
 }

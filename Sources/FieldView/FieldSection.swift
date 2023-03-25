@@ -18,7 +18,7 @@ struct FieldSection: View {
                 }
             }
             TextField("value", text: $viewModel.value)
-        }
+        }.errorAlert(error: $viewModel.error)
     }
 }
 
@@ -27,14 +27,14 @@ enum KindFull: CustomStringConvertible, Hashable {
     case number
     case scheme(CustomFieldEntity)
 
-    init(_ kind: Kind, context: NSManagedObjectContext) {
+    init(_ kind: Kind, context: NSManagedObjectContext) throws {
         switch kind {
         case .text: self = .text
         case .number: self = .number
         case .scheme(let name):
             let fetchRequest = CustomFieldEntity.fetchRequest()
             fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldEntity.name), name)
-            let entity = try! context.fetch(fetchRequest).first!
+            let entity = try context.fetch(fetchRequest).first.unwrap()
             self = .scheme(entity)
         }
     }

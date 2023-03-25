@@ -24,5 +24,6 @@ struct NoteView: View {
                 Button("edit", action: viewModel.edit)
             }
         }
+        .errorAlert(error: $viewModel.error)
     }
 }

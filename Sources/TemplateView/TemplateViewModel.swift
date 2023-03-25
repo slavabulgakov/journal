@@ -1,14 +1,11 @@
 import SwiftUI
 import CoreData
 
-final class TemplateViewModel: ObservableObject {
+final class TemplateViewModel: BaseViewModel {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     private(set) var entity: TemplateEntity?
     private let context: NSManagedObjectContext
-    var data: Data {
-        try! JSONEncoder().encode(fields.map(FieldDTO.init))
-    }
 
     init(context: NSManagedObjectContext, entity: TemplateEntity?) {
         self.context = context
@@ -21,22 +18,22 @@ final class TemplateViewModel: ObservableObject {
     }
 
     func save() {
-        let entity = self.entity ?? TemplateEntity(context: context)
-        entity.created = Date()
-        entity.data = data
-        entity.title = title
-        self.entity = entity
-        if context.hasChanges {
-            do {
+        run {
+            let entity = self.entity ?? TemplateEntity(context: context)
+            entity.created = Date()
+            entity.data = try JSONEncoder().encode(fields.map(FieldDTO.init))
+            entity.title = title
+            self.entity = entity
+            if context.hasChanges {
                 try context.save()
-            } catch {
-                print("error: \(error)")
             }
         }
     }
 
     func loadFields() {
         guard let data = entity?.data else { return }
-        fields = (try! JSONDecoder().decode([FieldDTO].self, from: data)).map({ FieldViewModel(field: $0, context: context) })
+        run {
+            fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ try FieldViewModel(field: $0, context: context) })
+        }
     }
 }

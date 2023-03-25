@@ -3,7 +3,6 @@ import CoreData
 final class SchemeViewModel: ObservableObject {
     let entity: SchemeEntity?
     private let context: NSManagedObjectContext
-    var id: NSManagedObjectID { entity!.objectID }
     var title: String
     var url: String
     private let back: () -> Void

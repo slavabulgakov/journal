@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreData
 
-final class FieldViewModel: ObservableObject, Identifiable {
+final class FieldViewModel: BaseViewModel, Identifiable {
     var id: UUID
     var title: String
     var kind: KindFull
@@ -19,10 +19,10 @@ final class FieldViewModel: ObservableObject, Identifiable {
     }
     let context: NSManagedObjectContext
 
-    init(field: FieldDTO, context: NSManagedObjectContext) {
+    init(field: FieldDTO, context: NSManagedObjectContext) throws {
         self.id = field.id
         self.title = field.title
-        self.kind = KindFull(field.kind, context: context)
+        self.kind = try KindFull(field.kind, context: context)
         self.value = field.value
         self.context = context
     }
@@ -36,8 +36,10 @@ final class FieldViewModel: ObservableObject, Identifiable {
     }
 
     func fetch() -> [KindFull] {
-        let fetchRequest = CustomFieldEntity.fetchRequest()
-        let entity = try! context.fetch(fetchRequest)
-        return [.text, .number] + entity.map(KindFull.scheme)
+        run {
+            let fetchRequest = CustomFieldEntity.fetchRequest()
+            let entity = try context.fetch(fetchRequest)
+            return [.text, .number] + entity.map(KindFull.scheme)
+        } ?? []
     }
 }

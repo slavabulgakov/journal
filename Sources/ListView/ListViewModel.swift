@@ -14,22 +14,16 @@ protocol ListViewModel: ObservableObject {
     func tap(item: T)
 }
 
-final class UnderlyingListViewModel<T: ListViewModel>: ObservableObject {
+final class UnderlyingListViewModel<T: ListViewModel>: BaseViewModel {
     var viewModel: T
-    @Published var lastErrorMessage = "" {
-        didSet { isDisplayingError = true }
-    }
-    @Published var isDisplayingError = false
 
     init(_ viewModel: T) {
         self.viewModel = viewModel
     }
 
     func fetch() {
-        do {
+        run {
             try viewModel.fetch()
-        } catch {
-            lastErrorMessage = error.localizedDescription
         }
     }
 }

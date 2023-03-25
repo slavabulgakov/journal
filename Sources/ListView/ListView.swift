@@ -2,28 +2,26 @@ import SwiftUI
 
 struct ListView<T: ListViewModel>: View {
     @ObservedObject var underlyingListViewModel: UnderlyingListViewModel<T>
+    @ObservedObject var viewModel: T
 
     init(viewModel: T) {
         underlyingListViewModel = UnderlyingListViewModel(viewModel)
+        self.viewModel = viewModel
     }
 
     var body: some View {
         VStack {
-            List(underlyingListViewModel.viewModel.items, rowContent: { item in
-                Button(item.title, action: { underlyingListViewModel.viewModel.tap(item: item) })
+            List(viewModel.items, rowContent: { item in
+                Button(item.title, action: { viewModel.tap(item: item) })
             })
         }
         .onAppear(perform: underlyingListViewModel.fetch)
-        .navigationTitle(underlyingListViewModel.viewModel.title)
+        .navigationTitle(viewModel.title)
         .toolbar(content: {
-            if underlyingListViewModel.viewModel.isAddButtonVisible {
-                Button("add", action: underlyingListViewModel.viewModel.add)
+            if viewModel.isAddButtonVisible {
+                Button("add", action: viewModel.add)
             }
         })
-        .alert("Error", isPresented: $underlyingListViewModel.isDisplayingError, actions: {
-            Button("Close", action: {})
-        }) {
-            Text(underlyingListViewModel.lastErrorMessage)
-        }
+        .errorAlert(error: $underlyingListViewModel.error)
     }
 }
