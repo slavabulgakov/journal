@@ -4,17 +4,19 @@ import CoreData
 final class CustomFieldsListViewModel: ListViewModel {
     @Published var items = [CustomFieldsListItem]()
     var isAddButtonVisible: Bool { true }
-    var show: (CustomFieldEntity?) -> Void
+    var show: (CustomFieldEntity) -> Void
+    var present: () -> Void
     var title: String = "CustomFieldsListViewModel"
     private let context: NSManagedObjectContext
 
-    init(context: NSManagedObjectContext, show: @escaping (CustomFieldEntity?) -> Void) {
+    init(context: NSManagedObjectContext, show: @escaping (CustomFieldEntity) -> Void, present: @escaping () -> Void) {
         self.context = context
         self.show = show
+        self.present = present
     }
 
     func add() {
-        show(nil)
+        present()
     }
 
     func fetch() throws {

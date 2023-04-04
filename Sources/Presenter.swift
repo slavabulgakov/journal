@@ -1,0 +1,40 @@
+import UIKit
+import Combine
+
+final class Presenter {
+    weak var source: UIViewController?
+
+    func show(_ target: UIViewController) {
+        source?.show(target, sender: nil)
+    }
+
+    func present(_ target: UIViewController) {
+        source?.present(target, animated: true)
+    }
+
+    func presentPicker<T>(make: (@escaping (T) -> Void) -> UIViewController) -> AnyPublisher<T, Never> {
+        let publisher = PassthroughSubject<T, Never>()
+        let vc = make { pickedValue in
+            publisher.send(pickedValue)
+            self.source?.dismiss(animated: true)
+        }
+        let nc = UINavigationController(rootViewController: vc)
+        source?.present(nc, animated: true)
+        return publisher.eraseToAnyPublisher()
+    }
+
+    func dismiss() {
+        source?.dismiss(animated: true)
+    }
+
+    func back() {
+        source?.navigationController?.popViewController(animated: true)
+    }
+}
+
+func withPresenter(make: (Presenter) -> UIViewController) -> UIViewController {
+    let presenter = Presenter()
+    let target = make(presenter)
+    presenter.source = target
+    return target
+}
