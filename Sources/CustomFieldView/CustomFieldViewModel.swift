@@ -6,17 +6,15 @@ final class CustomFieldViewModel: ObservableObject {
     private var entity: CustomFieldEntity?
     private let context: NSManagedObjectContext
     let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
-    private let onSave: () -> Void
     let editScheme: (SchemeListItem) -> Void
     @Published var schemes = [SchemeListItem]()
     private var cancellable: AnyCancellable?
 
-    init(context: NSManagedObjectContext, entity: CustomFieldEntity?, selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>, onSave: @escaping () -> Void, editScheme: @escaping (SchemeListItem) -> Void) {
+    init(context: NSManagedObjectContext, entity: CustomFieldEntity?, selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>, editScheme: @escaping (SchemeListItem) -> Void) {
         title = entity?.name ?? ""
         self.entity = entity
         self.context = context
         self.selectScheme = selectScheme
-        self.onSave = onSave
         self.editScheme = editScheme
     }
 
@@ -31,7 +29,6 @@ final class CustomFieldViewModel: ObservableObject {
                 print("error: \(error)")
             }
         }
-        onSave()
     }
 
     func fetch() {
@@ -41,6 +38,8 @@ final class CustomFieldViewModel: ObservableObject {
     func addScheme() {
         cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
             self.entity?.addToSchemes(schemeViewModel.entity)
+            self.save()
+            self.fetch()
         })
     }
 }

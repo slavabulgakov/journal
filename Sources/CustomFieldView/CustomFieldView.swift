@@ -6,13 +6,19 @@ struct CustomFieldView: View {
 
     var body: some View {
         VStack {
-            TextField("title", text: $viewModel.title)
+            List {
+                Section {
+                    TextField("title", text: $viewModel.title)
+                }
+                ForEach(viewModel.schemes) { vm in
+                    Button(vm.title, action: { viewModel.editScheme(vm) })
+                }
+            }
+        }
+        .onAppear(perform: viewModel.fetch)
+        .toolbar(content: {
             Button("add scheme", action: viewModel.addScheme)
-            Button("save", action: viewModel.save)
-            List(viewModel.schemes, rowContent: { vm in
-                Button(vm.title, action: { viewModel.editScheme(vm) })
-            })
-        }.onAppear(perform: viewModel.fetch)
+        })
     }
 }
 

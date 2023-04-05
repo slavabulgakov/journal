@@ -57,8 +57,9 @@ final class ScreenFactory {
         withPresenter { presenter in
             let viewModel = CustomFieldViewModel(context: context, entity: customFieldEntity, selectScheme: {
                 presenter.presentPicker(make: self.makeSchemesView)
-            }, onSave: presenter.back, editScheme: { schemeViewModel in
-                presenter.present(self.makeSchemeView(viewModel: schemeViewModel, back: presenter.dismiss))
+            }, editScheme: { schemeViewModel in
+                let nc = UINavigationController(rootViewController: self.makeSchemeView(viewModel: schemeViewModel, back: presenter.dismiss))
+                presenter.present(nc)
             })
             return UIHostingController(rootView: CustomFieldView(viewModel: viewModel))
         }
