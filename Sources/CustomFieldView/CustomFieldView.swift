@@ -17,7 +17,7 @@ struct CustomFieldView: View {
         }
         .onAppear(perform: viewModel.fetch)
         .toolbar(content: {
-            Button("add scheme", action: viewModel.addScheme)
+            Button(viewModel.rightNavigationBarButton, action: viewModel.addScheme)
         })
     }
 }

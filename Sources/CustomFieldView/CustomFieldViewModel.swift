@@ -2,7 +2,17 @@ import CoreData
 import Combine
 
 final class CustomFieldViewModel: ObservableObject {
-    @Published var title: String
+    @Published var title: String {
+        didSet {
+            isSaved = entity?.name == title
+        }
+    }
+    @Published var rightNavigationBarButton = "add scheme"
+    private var isSaved = true {
+        didSet {
+            rightNavigationBarButton = isSaved ? "add scheme" : "save"
+        }
+    }
     private var entity: CustomFieldEntity?
     private let context: NSManagedObjectContext
     let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
@@ -36,10 +46,15 @@ final class CustomFieldViewModel: ObservableObject {
     }
 
     func addScheme() {
-        cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
-            self.entity?.addToSchemes(schemeViewModel.entity)
-            self.save()
-            self.fetch()
-        })
+        if isSaved {
+            cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
+                self.entity?.addToSchemes(schemeViewModel.entity)
+                self.save()
+                self.fetch()
+            })
+        } else {
+            save()
+            isSaved = true
+        }
     }
 }
