@@ -1,7 +1,7 @@
 import CoreData
 import Combine
 
-final class CustomFieldViewModel: ObservableObject {
+final class CustomFieldViewModel: BaseViewModel {
     @Published var title: String {
         didSet {
             isSaved = entity?.name == title
@@ -28,16 +28,18 @@ final class CustomFieldViewModel: ObservableObject {
         self.editScheme = editScheme
     }
 
-    func save() {
-        let entity = entity ?? CustomFieldEntity(context: context)
-        entity.name = title
-        self.entity = entity
-        if context.hasChanges {
-            do {
-                try context.save()
-            } catch {
-                print("error: \(error)")
+    private func save() {
+        run {
+            if title.isEmpty {
+                throw "Title cannot be empty"
             }
+            let entity = entity ?? CustomFieldEntity(context: context)
+            entity.name = title
+            self.entity = entity
+            if context.hasChanges {
+                try context.save()
+            }
+            isSaved = true
         }
     }
 
@@ -45,16 +47,17 @@ final class CustomFieldViewModel: ObservableObject {
         schemes = entity?.schemes?.compactMap({ $0 as? SchemeEntity }).map(SchemeListItem.init) ?? []
     }
 
-    func addScheme() {
+    func rightNavigationBarButtonTap() {
         if isSaved {
             cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
-                self.entity?.addToSchemes(schemeViewModel.entity)
-                self.save()
+                let entity = self.entity ?? CustomFieldEntity(context: self.context)
+                entity.addToSchemes(schemeViewModel.entity)
+                self.entity = entity
                 self.fetch()
+                self.isSaved = false
             })
         } else {
             save()
-            isSaved = true
         }
     }
 }
