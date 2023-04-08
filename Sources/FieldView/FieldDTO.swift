@@ -13,10 +13,10 @@ final class FieldDTO: Identifiable, ObservableObject, Codable {
         self.value = value
     }
 
-    init(_ field: FieldViewModel) {
+    init(_ field: FieldViewModel) throws {
         id = field.id
         title = field.title
-        kind = Kind(kind: field.kind)
+        kind = try Kind(kind: field.kind)
         value = field.value
     }
 }
@@ -34,11 +34,12 @@ enum Kind: CustomStringConvertible, Codable {
         }
     }
 
-    init(kind: KindFull) {
+    init(kind: KindFull) throws {
         switch kind {
         case .text: self = .text
         case .number: self = .number
         case .scheme(let entity): self = .scheme(entity.name!)
+        case .undefined: throw "Cannot save `underfined` kind"
         }
     }
 }

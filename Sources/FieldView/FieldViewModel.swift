@@ -2,6 +2,7 @@ import SwiftUI
 import CoreData
 
 final class FieldViewModel: BaseViewModel, Identifiable {
+    let context: NSManagedObjectContext
     var id: UUID
     var title: String
     var kind: KindFull
@@ -13,16 +14,25 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             break
         case .scheme(let customFieldEntity):
             actions.append(contentsOf: customFieldEntity.schemes?.compactMap({ $0 as? SchemeEntity }).enumerated().map(URLSchemeAction.init) ?? [])
+        case .undefined:
+            return []
         }
         actions.append(CopyAction(id: actions.count))
         return actions
     }
-    let context: NSManagedObjectContext
+    var color: Color {
+        switch kind {
+        case .text, .number, .scheme:
+            return .blue
+        case .undefined:
+            return .red
+        }
+    }
 
-    init(field: FieldDTO, context: NSManagedObjectContext) throws {
+    init(field: FieldDTO, context: NSManagedObjectContext) {
         self.id = field.id
         self.title = field.title
-        self.kind = try KindFull(field.kind, context: context)
+        self.kind = KindFull(field.kind, context: context)
         self.value = field.value
         self.context = context
     }

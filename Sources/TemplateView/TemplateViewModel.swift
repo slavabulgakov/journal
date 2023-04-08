@@ -36,7 +36,7 @@ final class TemplateViewModel: BaseViewModel {
     func loadFields() {
         guard let data = entity?.data else { return }
         run {
-            fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ try FieldViewModel(field: $0, context: context) })
+            fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ FieldViewModel(field: $0, context: context) })
         }
     }
 }

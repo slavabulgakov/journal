@@ -33,8 +33,8 @@ final class NoteViewModel: BaseViewModel {
             if context.hasChanges {
                 try context.save()
             }
+            editing = false
         }
-        editing = false
     }
 
     func edit() {
@@ -44,7 +44,7 @@ final class NoteViewModel: BaseViewModel {
     func loadFields() {
         run {
             let data = try (entity?.data ?? templateListItemViewModel.entity.data).unwrap()
-            fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ try FieldViewModel(field: $0, context: context) })
+            fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ FieldViewModel(field: $0, context: context) })
         }
     }
 }
