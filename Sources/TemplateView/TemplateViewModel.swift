@@ -6,11 +6,13 @@ final class TemplateViewModel: BaseViewModel {
     @Published var title: String
     private(set) var entity: TemplateEntity?
     private let context: NSManagedObjectContext
+    private let back: () -> Void
 
-    init(context: NSManagedObjectContext, entity: TemplateEntity?) {
+    init(context: NSManagedObjectContext, entity: TemplateEntity?, back: @escaping () -> Void) {
         self.context = context
         title = entity?.title ?? ""
         self.entity = entity
+        self.back = back
     }
 
     func add() {
@@ -27,6 +29,7 @@ final class TemplateViewModel: BaseViewModel {
             if context.hasChanges {
                 try context.save()
             }
+            back()
         }
     }
 

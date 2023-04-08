@@ -26,6 +26,8 @@ final class SchemeListItem: ListItem {
     let title: String
     let id: NSManagedObjectID
     let entity: SchemeEntity
+    let canDelete = true
+    let canEdit = true
 
     init(entity: SchemeEntity) {
         self.entity = entity

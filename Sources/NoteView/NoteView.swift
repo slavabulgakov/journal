@@ -12,6 +12,9 @@ struct NoteView: View {
                     ForEach(viewModel.fields, content: FieldSection.init)
                     Button("add", action: viewModel.add)
                 } else {
+                    Section {
+                        Text(viewModel.title)
+                    }
                     ForEach(viewModel.fields, content: FieldView.init)
                 }
             }

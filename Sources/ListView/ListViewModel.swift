@@ -1,29 +1,51 @@
 import SwiftUI
+import CoreData
 
 protocol ListItem: Identifiable {
+    associatedtype T: NSManagedObject
     var title: String { get }
+    var entity: T { get }
+    var canDelete: Bool { get }
+    var canEdit: Bool { get }
 }
 
 protocol ListViewModel: ObservableObject {
-    associatedtype T: ListItem
-    var items: [T] { get }
-    var isAddButtonVisible: Bool { get }
+    associatedtype Item: ListItem
+    var items: [Item] { get }
     var title: String { get }
+    var context: NSManagedObjectContext { get }
     func add()
     func fetch() throws
-    func tap(item: T)
+    func tap(item: Item)
+    func edit(item: Item)
 }
 
-final class UnderlyingListViewModel<T: ListViewModel>: BaseViewModel {
-    var viewModel: T
+extension ListViewModel {
+    func delete(item: Item) throws {
+        context.delete(item.entity)
+        if context.hasChanges {
+            try context.save()
+            try fetch()
+        }
+    }
+}
 
-    init(_ viewModel: T) {
+final class UnderlyingListViewModel<VM: ListViewModel>: BaseViewModel {
+    var viewModel: VM
+
+    init(_ viewModel: VM) {
         self.viewModel = viewModel
     }
 
     func fetch() {
         run {
             try viewModel.fetch()
+        }
+    }
+
+    func delete(item: VM.Item) {
+        run {
+            try viewModel.delete(item: item)
         }
     }
 }

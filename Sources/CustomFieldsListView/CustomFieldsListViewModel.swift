@@ -2,12 +2,11 @@ import SwiftUI
 import CoreData
 
 final class CustomFieldsListViewModel: ListViewModel {
+    let context: NSManagedObjectContext
     @Published var items = [CustomFieldsListItem]()
-    var isAddButtonVisible: Bool { true }
     var show: (CustomFieldEntity) -> Void
     var present: () -> Void
     var title: String = "CustomFieldsListViewModel"
-    private let context: NSManagedObjectContext
 
     init(context: NSManagedObjectContext, show: @escaping (CustomFieldEntity) -> Void, present: @escaping () -> Void) {
         self.context = context
@@ -27,5 +26,8 @@ final class CustomFieldsListViewModel: ListViewModel {
 
     func tap(item: CustomFieldsListItem) {
         show(item.entity)
+    }
+
+    func edit(item: CustomFieldsListItem) {
     }
 }

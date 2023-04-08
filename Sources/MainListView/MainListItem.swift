@@ -1,6 +1,6 @@
 import SwiftUI
 
-final class MainListItem: ObservableObject, ListItem {
+final class MainListItem: ObservableObject, Identifiable {
     @Published var title: String
     var id: Int
 

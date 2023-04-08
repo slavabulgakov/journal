@@ -10,17 +10,24 @@ struct ListView<T: ListViewModel>: View {
     }
 
     var body: some View {
-        VStack {
-            List(viewModel.items, rowContent: { item in
-                Button(item.title, action: { viewModel.tap(item: item) })
-            })
-        }
+        List(viewModel.items, rowContent: { item in
+            Button(item.title, action: { viewModel.tap(item: item) }).swipeActions {
+                if item.canDelete {
+                    Button("delete", action: {
+                        withAnimation {
+                            underlyingListViewModel.delete(item: item)
+                        }
+                    }).tint(.red)
+                }
+                if item.canEdit {
+                    Button("edit", action: { viewModel.edit(item: item) }).tint(.orange)
+                }
+            }
+        })
         .onAppear(perform: underlyingListViewModel.fetch)
         .navigationTitle(viewModel.title)
         .toolbar(content: {
-            if viewModel.isAddButtonVisible {
-                Button("add", action: viewModel.add)
-            }
+            Button("add", action: viewModel.add)
         })
         .errorAlert(error: $underlyingListViewModel.error)
     }

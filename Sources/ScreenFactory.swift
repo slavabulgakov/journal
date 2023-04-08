@@ -12,10 +12,10 @@ final class ScreenFactory {
 
     func makeTemplatesView() -> UIViewController {
         withPresenter(make: { presenter in
-            let templatesViewModel = TemplatesListViewModel(context: context, showNotes: { templateListItemViewModel in
-                presenter.show(self.makeNotesView(templateListItemViewModel: templateListItemViewModel))
-            }, addTemplate: {
-                presenter.show(self.makeTemplateView(templateViewModel: TemplateViewModel(context: self.context, entity: nil)))
+            let templatesViewModel = TemplatesListViewModel(context: context, showNotes: { templateListItem in
+                presenter.show(self.makeNotesView(templateListItemViewModel: templateListItem))
+            }, editTemplate: { templateListItem in
+                presenter.show(self.makeTemplateView(templateViewModel: TemplateViewModel(context: self.context, entity: templateListItem?.entity, back: presenter.back)))
             })
             return UIHostingController(rootView: ListView(viewModel: templatesViewModel))
         })
@@ -67,8 +67,8 @@ final class ScreenFactory {
 
     func makeSchemesView(selectScheme: @escaping (SchemeListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let viewModel = SchemesListViewModel(context: context, selectScheme: selectScheme, addScheme: {
-                let nc = UINavigationController(rootViewController: self.makeSchemeView(viewModel: nil, back: presenter.dismiss))
+            let viewModel = SchemesListViewModel(context: context, selectScheme: selectScheme, editScheme: { item in
+                let nc = UINavigationController(rootViewController: self.makeSchemeView(viewModel: item, back: presenter.dismiss))
                 presenter.present(nc)
             })
             return UIHostingController(rootView: ListView(viewModel: viewModel))
@@ -90,7 +90,7 @@ final class ScreenFactory {
             for (id, item) in items.enumerated() {
                 mainViewModel.add(id: id, title: item.title, show: item.show)
             }
-            return UIHostingController(rootView: ListView(viewModel: mainViewModel))
+            return UIHostingController(rootView: MainListView(viewModel: mainViewModel))
         })
     }
 }

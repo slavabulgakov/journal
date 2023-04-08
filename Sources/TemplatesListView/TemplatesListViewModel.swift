@@ -2,21 +2,20 @@ import SwiftUI
 import CoreData
 
 final class TemplatesListViewModel: ListViewModel {
-    @Published var items = [TemplateListItem]()
     let showNotes: ((TemplateListItem) -> Void)
-    var addTemplate: (() -> Void)
-    var isAddButtonVisible: Bool { true }
+    let context: NSManagedObjectContext
+    @Published var items = [TemplateListItem]()
+    var editTemplate: ((TemplateListItem?) -> Void)
     var title: String = "TemplatesListViewModel"
-    private let context: NSManagedObjectContext
 
-    init(context: NSManagedObjectContext, showNotes: @escaping ((TemplateListItem) -> Void), addTemplate: @escaping (() -> Void)) {
+    init(context: NSManagedObjectContext, showNotes: @escaping ((TemplateListItem) -> Void), editTemplate: @escaping ((TemplateListItem?) -> Void)) {
         self.context = context
         self.showNotes = showNotes
-        self.addTemplate = addTemplate
+        self.editTemplate = editTemplate
     }
 
     func add() {
-        addTemplate()
+        editTemplate(nil)
     }
 
     func fetch() throws {
@@ -26,5 +25,9 @@ final class TemplatesListViewModel: ListViewModel {
 
     func tap(item: TemplateListItem) {
         showNotes(item)
+    }
+
+    func edit(item: TemplateListItem) {
+        editTemplate(item)
     }
 }

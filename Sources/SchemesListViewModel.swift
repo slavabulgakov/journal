@@ -4,20 +4,18 @@ import CoreData
 final class SchemesListViewModel: ListViewModel {
     @Published var items = [SchemeListItem]()
     var title: String = "SchemesListViewModel"
-    private let context: NSManagedObjectContext
-    private let addScheme: () -> Void
+    let context: NSManagedObjectContext
     private let selectScheme: (SchemeListItem) -> Void
+    private let editScheme: (SchemeListItem?) -> Void
 
-    init(context: NSManagedObjectContext, selectScheme: @escaping (SchemeListItem) -> Void, addScheme: @escaping () -> Void) {
+    init(context: NSManagedObjectContext, selectScheme: @escaping (SchemeListItem) -> Void, editScheme: @escaping (SchemeListItem?) -> Void) {
         self.context = context
         self.selectScheme = selectScheme
-        self.addScheme = addScheme
+        self.editScheme = editScheme
     }
 
-    var isAddButtonVisible: Bool { true }
-
     func add() {
-        addScheme()
+        editScheme(nil)
     }
 
     func fetch() throws {
@@ -28,5 +26,9 @@ final class SchemesListViewModel: ListViewModel {
 
     func tap(item: SchemeListItem) {
         selectScheme(item)
+    }
+
+    func edit(item: SchemeListItem) {
+        editScheme(item)
     }
 }
