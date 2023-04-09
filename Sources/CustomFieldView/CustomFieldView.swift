@@ -10,8 +10,14 @@ struct CustomFieldView: View {
                 Section {
                     TextField("title", text: $viewModel.title)
                 }
-                ForEach(viewModel.schemes) { vm in
-                    Button(vm.title, action: { viewModel.editScheme(vm) })
+                ForEach(viewModel.schemes) { item in
+                    Button(item.title, action: { viewModel.editScheme(item) }).swipeActions {
+                        Button("delete", action: {
+                            withAnimation {
+                                viewModel.deleteScheme(item: item)
+                            }
+                        }).tint(.red)
+                    }
                 }
                 Section {
                     Button("add scheme", action: viewModel.addScheme)

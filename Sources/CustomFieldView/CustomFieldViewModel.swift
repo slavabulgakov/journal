@@ -4,7 +4,11 @@ import Combine
 final class CustomFieldViewModel: BaseViewModel {
     let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
     let editScheme: (SchemeListItem) -> Void
-    @Published var schemes = [SchemeListItem]()
+    @Published var schemes = [SchemeListItem]() {
+        didSet {
+            checkIsSaved()
+        }
+    }
     @Published var title: String {
         didSet {
             checkIsSaved()
@@ -40,6 +44,7 @@ final class CustomFieldViewModel: BaseViewModel {
             }
             let entity = entity ?? CustomFieldEntity(context: context)
             entity.name = title
+            entity.removeFromSchemes(entity.schemes ?? [])
             for scheme in schemes {
                 entity.addToSchemes(scheme.entity)
             }
@@ -55,12 +60,15 @@ final class CustomFieldViewModel: BaseViewModel {
         cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
             if !self.schemes.contains(where: { $0.id == schemeViewModel.id }) {
                 self.schemes.append(SchemeListItem(entity: schemeViewModel.entity))
-                self.checkIsSaved()
             }
         })
     }
 
     private func checkIsSaved() {
         isSaved = (savedTitle == title && Set(schemes) == Set(savedSchemes)) || title.isEmpty
+    }
+
+    func deleteScheme(item: SchemeListItem) {
+        schemes.removeAll(where: { $0 == item })
     }
 }
