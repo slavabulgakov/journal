@@ -13,14 +13,14 @@ struct ListView<T: ListViewModel>: View {
         List(viewModel.items, rowContent: { item in
             Button(item.title, action: { viewModel.tap(item: item) }).swipeActions {
                 if item.canDelete {
-                    Button("delete", action: {
-                        withAnimation {
-                            underlyingListViewModel.delete(item: item)
-                        }
-                    }).tint(.red)
+                    Button(role: .destructive, action: {
+                        underlyingListViewModel.delete(item: item)
+                    }, label: { Label("delete", systemImage: "trash") })
                 }
                 if item.canEdit {
-                    Button("edit", action: { viewModel.edit(item: item) }).tint(.orange)
+                    Button(action: {
+                        viewModel.edit(item: item)
+                    }, label: { Label("edit", systemImage: "pencil") }).tint(.orange)
                 }
             }
         })
