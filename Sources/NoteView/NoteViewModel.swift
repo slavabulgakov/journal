@@ -21,6 +21,10 @@ final class NoteViewModel: BaseViewModel {
         fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: "", context: context))
     }
 
+    func delete(item: FieldViewModel) {
+        fields.removeAll(where: { $0.id == item.id })
+    }
+
     func save() {
         run {
             let data = try JSONEncoder().encode(fields.map(FieldDTO.init))

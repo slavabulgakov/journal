@@ -19,6 +19,10 @@ final class TemplateViewModel: BaseViewModel {
         fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: "", context: context))
     }
 
+    func delete(item: FieldViewModel) {
+        fields.removeAll(where: { $0.id == item.id })
+    }
+
     func save() {
         run {
             let entity = self.entity ?? TemplateEntity(context: context)

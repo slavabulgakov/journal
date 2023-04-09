@@ -10,7 +10,9 @@ struct TemplateView: View {
                 Section {
                     TextField("title", text: $viewModel.title)
                 }
-                ForEach(viewModel.fields, content: FieldSection.init)
+                ForEach(viewModel.fields) { item in
+                    FieldSection(viewModel: item, delete: viewModel.delete)
+                }
                 Section {
                     Button("add", action: viewModel.add)
                 }
