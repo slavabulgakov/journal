@@ -2,22 +2,22 @@ import CoreData
 import Combine
 
 final class CustomFieldViewModel: BaseViewModel {
+    let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
+    let editScheme: (SchemeListItem) -> Void
+    @Published var schemes = [SchemeListItem]()
     @Published var title: String {
         didSet {
-            isSaved = entity?.name == title
+            isSaved = entity?.name == title || title.isEmpty
         }
     }
     @Published var rightNavigationBarButton = "add scheme"
+    private let context: NSManagedObjectContext
     private var isSaved = true {
         didSet {
             rightNavigationBarButton = isSaved ? "add scheme" : "save"
         }
     }
     private var entity: CustomFieldEntity?
-    private let context: NSManagedObjectContext
-    let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
-    let editScheme: (SchemeListItem) -> Void
-    @Published var schemes = [SchemeListItem]()
     private var cancellable: AnyCancellable?
 
     init(context: NSManagedObjectContext, entity: CustomFieldEntity?, selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>, editScheme: @escaping (SchemeListItem) -> Void) {
@@ -35,6 +35,9 @@ final class CustomFieldViewModel: BaseViewModel {
             }
             let entity = entity ?? CustomFieldEntity(context: context)
             entity.name = title
+            for scheme in schemes {
+                entity.addToSchemes(scheme.entity)
+            }
             self.entity = entity
             if context.hasChanges {
                 try context.save()
@@ -50,11 +53,10 @@ final class CustomFieldViewModel: BaseViewModel {
     func rightNavigationBarButtonTap() {
         if isSaved {
             cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
-                let entity = self.entity ?? CustomFieldEntity(context: self.context)
-                entity.addToSchemes(schemeViewModel.entity)
-                self.entity = entity
-                self.fetch()
-                self.isSaved = false
+                if !self.schemes.contains(where: { $0.id == schemeViewModel.id }) {
+                    self.schemes.append(SchemeListItem(entity: schemeViewModel.entity))
+                    self.isSaved = false
+                }
             })
         } else {
             save()
