@@ -6,24 +6,22 @@ struct NoteView: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        VStack {
-            List {
-                if viewModel.editing {
-                    Section {
-                        TextField("title", text: $viewModel.title)
-                    }
-                    ForEach(viewModel.fields) { item in
-                        FieldSection(viewModel: item, delete: viewModel.delete).focused($focused)
-                    }
-                    Section {
-                        Button("add", action: viewModel.add)
-                    }
-                } else {
-                    Section {
-                        Text(viewModel.title)
-                    }
-                    ForEach(viewModel.fields, content: FieldView.init)
+        List {
+            if viewModel.editing {
+                Section {
+                    TextField("title", text: $viewModel.title)
                 }
+                ForEach(viewModel.fields) { item in
+                    FieldSection(viewModel: item, delete: viewModel.delete).focused($focused)
+                }
+                Section {
+                    Button("add", action: viewModel.add)
+                }
+            } else {
+                Section {
+                    Text(viewModel.title)
+                }
+                ForEach(viewModel.fields, content: FieldView.init)
             }
         }
         .onAppear(perform: viewModel.loadFields)
