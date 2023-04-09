@@ -7,18 +7,19 @@ final class CustomFieldViewModel: BaseViewModel {
     @Published var schemes = [SchemeListItem]()
     @Published var title: String {
         didSet {
-            isSaved = entity?.name == title || title.isEmpty
+            checkIsSaved()
         }
     }
-    @Published var rightNavigationBarButton = "add scheme"
+    @Published var isSaved = true
     private let context: NSManagedObjectContext
-    private var isSaved = true {
-        didSet {
-            rightNavigationBarButton = isSaved ? "add scheme" : "save"
-        }
-    }
     private var entity: CustomFieldEntity?
     private var cancellable: AnyCancellable?
+    private var savedTitle: String {
+        entity?.name ?? ""
+    }
+    private var savedSchemes: [SchemeListItem] {
+        entity?.schemes?.compactMap({ $0 as? SchemeEntity }).map(SchemeListItem.init) ?? []
+    }
 
     init(context: NSManagedObjectContext, entity: CustomFieldEntity?, selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>, editScheme: @escaping (SchemeListItem) -> Void) {
         title = entity?.name ?? ""
@@ -28,7 +29,11 @@ final class CustomFieldViewModel: BaseViewModel {
         self.editScheme = editScheme
     }
 
-    private func save() {
+    func fetch() {
+        schemes = savedSchemes
+    }
+
+    func saveButtonTap() {
         run {
             if title.isEmpty {
                 throw "Title cannot be empty"
@@ -42,24 +47,20 @@ final class CustomFieldViewModel: BaseViewModel {
             if context.hasChanges {
                 try context.save()
             }
-            isSaved = true
+            checkIsSaved()
         }
     }
 
-    func fetch() {
-        schemes = entity?.schemes?.compactMap({ $0 as? SchemeEntity }).map(SchemeListItem.init) ?? []
+    func addScheme() {
+        cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
+            if !self.schemes.contains(where: { $0.id == schemeViewModel.id }) {
+                self.schemes.append(SchemeListItem(entity: schemeViewModel.entity))
+                self.checkIsSaved()
+            }
+        })
     }
 
-    func rightNavigationBarButtonTap() {
-        if isSaved {
-            cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
-                if !self.schemes.contains(where: { $0.id == schemeViewModel.id }) {
-                    self.schemes.append(SchemeListItem(entity: schemeViewModel.entity))
-                    self.isSaved = false
-                }
-            })
-        } else {
-            save()
-        }
+    private func checkIsSaved() {
+        isSaved = (savedTitle == title && Set(schemes) == Set(savedSchemes)) || title.isEmpty
     }
 }
