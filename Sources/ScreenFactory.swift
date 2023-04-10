@@ -29,7 +29,9 @@ final class ScreenFactory {
                 templateListItem: templateListItem,
                 editing: editing,
                 addCustomField: {
-                    presenter.present(self.makeCustomFieldView(nil))
+                    presenter.presentPicker { selectItem in
+                        self.makeCustomFieldView(nil, selectItem: selectItem)
+                    }
                 }
             )
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel))
@@ -56,7 +58,9 @@ final class ScreenFactory {
                 entity: templateListItem?.entity,
                 back: presenter.back,
                 addCustomField: {
-                    presenter.present(self.makeCustomFieldView(nil))
+                    presenter.presentPicker { selectItem in
+                        self.makeCustomFieldView(nil, selectItem: selectItem)
+                    }
                 }
             )
             return UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
@@ -66,13 +70,15 @@ final class ScreenFactory {
     func makeFieldsView() -> UIViewController {
         withPresenter { presenter in
             let viewModel = CustomFieldsListViewModel(context: context, show: { entity in
-                presenter.present(self.makeCustomFieldView(entity))
+                presenter.presentPicker(make: { selectItem in
+                    self.makeCustomFieldView(entity, selectItem: selectItem)
+                })
             })
             return UIHostingController(rootView: ListView(viewModel: viewModel))
         }
     }
 
-    func makeCustomFieldView(_ item: CustomFieldsListItem?) -> UIViewController {
+    func makeCustomFieldView(_ item: CustomFieldsListItem?, selectItem: @escaping (CustomFieldsListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
             let viewModel = CustomFieldViewModel(context: context, item: item, selectScheme: {
                 presenter.presentPicker(make: self.makeSchemesView)
@@ -80,9 +86,9 @@ final class ScreenFactory {
                 let schemeView = self.makeSchemeView(schemeViewModel, back: presenter.dismiss)
                 let nc = UINavigationController(rootViewController: schemeView)
                 presenter.present(nc)
-            }, back: presenter.dismiss)
+            }, back: presenter.dismiss, selectItem: selectItem)
             let customFieldView = CustomFieldView(viewModel: viewModel)
-            return UINavigationController(rootViewController: UIHostingController(rootView: customFieldView))
+            return UIHostingController(rootView: customFieldView)
         }
     }
 

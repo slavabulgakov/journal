@@ -1,12 +1,12 @@
 import SwiftUI
 import CoreData
+import Combine
 
 final class FieldViewModel: BaseViewModel, Identifiable {
     let context: NSManagedObjectContext
-    let addCustomField: () -> Void
+    @Published var kind: KindFull
     var id: UUID
     var title: String
-    var kind: KindFull
     var value: String
     var actions: [Action] {
         var actions = [Action]()
@@ -40,11 +40,13 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         } ?? []
     }
     private let _delete: (FieldViewModel) -> Void
+    private let _addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
+    private var cancellable: AnyCancellable?
 
     init(
         field: FieldDTO,
         context: NSManagedObjectContext,
-        addCustomField: @escaping () -> Void,
+        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
         delete: @escaping (FieldViewModel) -> Void
     ) {
         self.id = field.id
@@ -52,7 +54,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.kind = KindFull(field.kind, context: context)
         self.value = field.value
         self.context = context
-        self.addCustomField = addCustomField
+        self._addCustomField = addCustomField
         self._delete = delete
     }
 
@@ -62,7 +64,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         kind: KindFull,
         value: String,
         context: NSManagedObjectContext,
-        addCustomField: @escaping () -> Void,
+        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
         delete: @escaping (FieldViewModel) -> Void
     ) {
         self.id = id
@@ -70,11 +72,17 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.kind = kind
         self.value = value
         self.context = context
-        self.addCustomField = addCustomField
+        self._addCustomField = addCustomField
         self._delete = delete
     }
 
     func delete() {
         _delete(self)
+    }
+
+    func addCustomField() {
+        cancellable = _addCustomField().sink { [weak self] item in
+            self?.kind = .scheme(item.entity)
+        }
     }
 }

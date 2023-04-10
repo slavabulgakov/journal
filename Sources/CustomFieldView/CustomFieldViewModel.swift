@@ -3,6 +3,7 @@ import Combine
 
 final class CustomFieldViewModel: BaseViewModel {
     let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
+    let selectItem: (CustomFieldsListItem) -> Void
     let editScheme: (SchemeListItem) -> Void
     let back: () -> Void
     @Published var schemes = [SchemeListItem]() {
@@ -30,13 +31,15 @@ final class CustomFieldViewModel: BaseViewModel {
          item: CustomFieldsListItem?,
          selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>,
          editScheme: @escaping (SchemeListItem) -> Void,
-         back: @escaping () -> Void) {
+         back: @escaping () -> Void,
+         selectItem: @escaping (CustomFieldsListItem) -> Void) {
         title = item?.entity.name ?? ""
         self.entity = item?.entity
         self.context = context
         self.selectScheme = selectScheme
         self.editScheme = editScheme
         self.back = back
+        self.selectItem = selectItem
     }
 
     func fetch() {
@@ -59,6 +62,7 @@ final class CustomFieldViewModel: BaseViewModel {
                 try context.save()
             }
             checkIsSaved()
+            selectItem(CustomFieldsListItem(entity: entity))
             back()
         }
     }

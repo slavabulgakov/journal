@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreData
+import Combine
 
 struct TemplateView: View {
     @ObservedObject var viewModel: TemplateViewModel
@@ -26,7 +27,12 @@ struct TemplateView: View {
 #if DEBUG
 struct TemplateView_Previews: PreviewProvider {
     static var previews: some View {
-        let viewModel = TemplateViewModel(context: NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType), entity: nil, back: {}, addCustomField: {})
+        let viewModel = TemplateViewModel(
+            context: NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType),
+            entity: nil,
+            back: {},
+            addCustomField: { Empty().eraseToAnyPublisher() }
+        )
 
         NavigationView {
             TemplateView(viewModel: viewModel)

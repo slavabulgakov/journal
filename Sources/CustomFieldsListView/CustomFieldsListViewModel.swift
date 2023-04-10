@@ -1,19 +1,23 @@
 import SwiftUI
 import CoreData
+import Combine
 
 final class CustomFieldsListViewModel: ListViewModel {
     let context: NSManagedObjectContext
     @Published var items = [CustomFieldsListItem]()
-    var show: (CustomFieldsListItem?) -> Void
+    var show: (CustomFieldsListItem?) -> AnyPublisher<CustomFieldsListItem, Never>
     var title: String = "CustomFieldsListViewModel"
+    private var cancellable: AnyCancellable?
 
-    init(context: NSManagedObjectContext, show: @escaping (CustomFieldsListItem?) -> Void) {
+    init(context: NSManagedObjectContext, show: @escaping (CustomFieldsListItem?) -> AnyPublisher<CustomFieldsListItem, Never>) {
         self.context = context
         self.show = show
     }
 
     func add() {
-        show(nil)
+        cancellable = show(nil).sink(receiveValue: { [weak self] _ in
+            try? self?.fetch()
+        })
     }
 
     func fetch() throws {
@@ -23,7 +27,7 @@ final class CustomFieldsListViewModel: ListViewModel {
     }
 
     func tap(item: CustomFieldsListItem) {
-        show(item)
+        _ = show(item)
     }
 
     func edit(item: CustomFieldsListItem) {

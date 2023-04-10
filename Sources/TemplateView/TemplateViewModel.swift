@@ -1,15 +1,21 @@
 import SwiftUI
 import CoreData
+import Combine
 
 final class TemplateViewModel: BaseViewModel {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
-    private let addCustomField: () -> Void
+    private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
     private let context: NSManagedObjectContext
     private let back: () -> Void
     private(set) var entity: TemplateEntity?
 
-    init(context: NSManagedObjectContext, entity: TemplateEntity?, back: @escaping () -> Void, addCustomField: @escaping () -> Void) {
+    init(
+        context: NSManagedObjectContext,
+        entity: TemplateEntity?,
+        back: @escaping () -> Void,
+        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
+    ) {
         self.context = context
         title = entity?.title ?? ""
         self.entity = entity
