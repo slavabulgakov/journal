@@ -25,10 +25,9 @@ struct CustomFieldView: View {
             }
         }
         .onAppear(perform: viewModel.fetch)
+        .navigationTitle("Custom field")
         .toolbar(content: {
-            if !viewModel.isSaved {
-                Button("save", action: viewModel.saveButtonTap)
-            }
+            Button("save", action: viewModel.saveButtonTap).disabled(viewModel.isSaved)
         })
         .errorAlert(error: $viewModel.error)
     }

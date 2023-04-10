@@ -4,22 +4,26 @@ import CoreData
 final class TemplateViewModel: BaseViewModel {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
-    private(set) var entity: TemplateEntity?
+    private let addCustomField: () -> Void
     private let context: NSManagedObjectContext
     private let back: () -> Void
+    private(set) var entity: TemplateEntity?
 
-    init(context: NSManagedObjectContext, entity: TemplateEntity?, back: @escaping () -> Void) {
+    init(context: NSManagedObjectContext, entity: TemplateEntity?, back: @escaping () -> Void, addCustomField: @escaping () -> Void) {
         self.context = context
         title = entity?.title ?? ""
         self.entity = entity
         self.back = back
+        self.addCustomField = addCustomField
     }
 
     func add() {
-        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: "", context: context))
+        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: "", context: context, addCustomField: addCustomField, delete: { [weak self] in
+            self?.delete(item: $0)
+        }))
     }
 
-    func delete(item: FieldViewModel) {
+    private func delete(item: FieldViewModel) {
         fields.removeAll(where: { $0.id == item.id })
     }
 
@@ -40,7 +44,18 @@ final class TemplateViewModel: BaseViewModel {
     func loadFields() {
         guard let data = entity?.data else { return }
         run {
-            fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ FieldViewModel(field: $0, context: context) })
+            fields = try JSONDecoder()
+                .decode([FieldDTO].self, from: data)
+                .map({
+                    FieldViewModel(
+                        field: $0,
+                        context: context,
+                        addCustomField: addCustomField,
+                        delete: { [weak self] in
+                            self?.delete(item: $0)
+                        }
+                    )
+                })
         }
     }
 }

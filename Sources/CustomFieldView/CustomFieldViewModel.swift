@@ -4,6 +4,7 @@ import Combine
 final class CustomFieldViewModel: BaseViewModel {
     let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
     let editScheme: (SchemeListItem) -> Void
+    let back: () -> Void
     @Published var schemes = [SchemeListItem]() {
         didSet {
             checkIsSaved()
@@ -25,12 +26,17 @@ final class CustomFieldViewModel: BaseViewModel {
         entity?.schemes?.compactMap({ $0 as? SchemeEntity }).map(SchemeListItem.init) ?? []
     }
 
-    init(context: NSManagedObjectContext, entity: CustomFieldEntity?, selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>, editScheme: @escaping (SchemeListItem) -> Void) {
+    init(context: NSManagedObjectContext,
+         entity: CustomFieldEntity?,
+         selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>,
+         editScheme: @escaping (SchemeListItem) -> Void,
+         back: @escaping () -> Void) {
         title = entity?.name ?? ""
         self.entity = entity
         self.context = context
         self.selectScheme = selectScheme
         self.editScheme = editScheme
+        self.back = back
     }
 
     func fetch() {
@@ -53,6 +59,7 @@ final class CustomFieldViewModel: BaseViewModel {
                 try context.save()
             }
             checkIsSaved()
+            back()
         }
     }
 

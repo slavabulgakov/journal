@@ -4,24 +4,22 @@ import CoreData
 final class NotesListViewModel: ListViewModel {
     let context: NSManagedObjectContext
     @Published var items = [NoteListItem]()
-    var show: ((NoteListItem) -> Void)
-    var onAdd: (() -> Void)
+    var show: ((NoteListItem?) -> Void)
     var title: String = "NotesListViewModel"
-    private let templateListItemViewModel: TemplateListItem
+    private let templateListItem: TemplateListItem
 
-    init(context: NSManagedObjectContext, templateListItemViewModel: TemplateListItem, show: @escaping ((NoteListItem) -> Void), onAdd: @escaping (() -> Void)) {
+    init(context: NSManagedObjectContext, templateListItem: TemplateListItem, show: @escaping ((NoteListItem?) -> Void)) {
         self.context = context
-        self.templateListItemViewModel = templateListItemViewModel
+        self.templateListItem = templateListItem
         self.show = show
-        self.onAdd = onAdd
     }
 
     func add() {
-        onAdd()
+        show(nil)
     }
 
     func fetch() throws {
-        let x = templateListItemViewModel.entity.notes?.compactMap({ $0 as? NoteEntity
+        let x = templateListItem.entity.notes?.compactMap({ $0 as? NoteEntity
         }) ?? []
         items = x.map(NoteListItem.init)
     }

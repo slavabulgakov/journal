@@ -11,8 +11,8 @@ struct NoteView: View {
                 Section {
                     TextField("title", text: $viewModel.title)
                 }
-                ForEach(viewModel.fields) { item in
-                    FieldSection(viewModel: item, delete: viewModel.delete).focused($focused)
+                ForEach(viewModel.fields) { fieldViewModel in
+                    FieldSection(viewModel: fieldViewModel).focused($focused)
                 }
                 Section {
                     Button("add", action: viewModel.add)

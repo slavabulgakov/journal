@@ -4,7 +4,6 @@ import CoreData
 struct FieldSection: View {
     @ObservedObject var viewModel: FieldViewModel
     @State private var showingOptions = false
-    var delete: (FieldViewModel) -> Void
 
     var body: some View {
         Section {
@@ -14,20 +13,19 @@ struct FieldSection: View {
                 Button(viewModel.kind.description) {
                     showingOptions = true
                 }.confirmationDialog("Select", isPresented: $showingOptions) {
-                    ForEach(viewModel.fetch(), id: \.self) { kind in
+                    ForEach(viewModel.kinds, id: \.self) { kind in
                         Button(kind.description) {
                             viewModel.kind = kind
                         }
                     }
+                    Button("add field...", action: viewModel.addCustomField)
                 }.tint(viewModel.color)
                 Divider()
                 TextField("value", text: $viewModel.value)
             }
         }
         .swipeActions {
-            Button(role: .destructive, action: {
-                delete(viewModel)
-            }, label: { Label("delete", systemImage: "trash") })
+            Button(role: .destructive, action: viewModel.delete, label: { Label("delete", systemImage: "trash") })
         }
         .errorAlert(error: $viewModel.error)
     }

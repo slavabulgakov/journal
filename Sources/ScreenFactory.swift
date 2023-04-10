@@ -10,73 +10,94 @@ final class ScreenFactory {
         self.context = context
     }
 
-    func makeTemplatesView() -> UIViewController {
+    func makeTemplatesListView() -> UIViewController {
         withPresenter(make: { presenter in
-            let templatesViewModel = TemplatesListViewModel(context: context, showNotes: { templateListItem in
-                presenter.show(self.makeNotesView(templateListItemViewModel: templateListItem))
+            let templatesListViewModel = TemplatesListViewModel(context: context, showNotes: { templateListItem in
+                presenter.show(self.makeNotesView(templateListItem))
             }, editTemplate: { templateListItem in
-                presenter.show(self.makeTemplateView(templateViewModel: TemplateViewModel(context: self.context, entity: templateListItem?.entity, back: presenter.back)))
+                presenter.show(self.makeTemplateView(templateListItem))
             })
-            return UIHostingController(rootView: ListView(viewModel: templatesViewModel))
+            return UIHostingController(rootView: ListView(viewModel: templatesListViewModel))
         })
     }
 
-    func makeNoteView(noteViewModel: NoteViewModel) -> UIViewController {
-        UIHostingController(rootView: NoteView(viewModel: noteViewModel))
+    func makeNoteView(_ templateListItem: TemplateListItem, noteListItem: NoteListItem?, editing: Bool) -> UIViewController {
+        withPresenter { presenter in
+            let noteViewModel = NoteViewModel(
+                context: context,
+                entity: noteListItem?.entity,
+                templateListItem: templateListItem,
+                editing: editing,
+                addCustomField: {
+                    presenter.present(self.makeCustomFieldView(nil))
+                }
+            )
+            return UIHostingController(rootView: NoteView(viewModel: noteViewModel))
+        }
     }
 
-    func makeNotesView(templateListItemViewModel: TemplateListItem) -> UIViewController {
+    func makeNotesView(_ templateListItem: TemplateListItem) -> UIViewController {
         withPresenter(make: { presenter in
-            let notesViewModel = NotesListViewModel(context: context, templateListItemViewModel: templateListItemViewModel, show: { noteListItem in
-                let noteViewModel = NoteViewModel(context: self.context, entity: noteListItem.entity, templateListItemViewModel: templateListItemViewModel, editing: false)
-                presenter.show(self.makeNoteView(noteViewModel: noteViewModel))
-            }, onAdd: {
-                let noteViewModel = NoteViewModel(context: self.context, entity: nil, templateListItemViewModel: templateListItemViewModel, editing: true)
-                presenter.show(self.makeNoteView(noteViewModel: noteViewModel))
-            })
+            let notesViewModel = NotesListViewModel(
+                context: context,
+                templateListItem: templateListItem,
+                show: { noteListItem in
+                    presenter.show(self.makeNoteView(templateListItem, noteListItem: noteListItem, editing: false))
+                }
+            )
             return UIHostingController(rootView: ListView(viewModel: notesViewModel))
         })
     }
 
-    func makeTemplateView(templateViewModel: TemplateViewModel) -> UIViewController {
-        UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
+    func makeTemplateView(_ templateListItem: TemplateListItem?) -> UIViewController {
+        withPresenter { presenter in
+            let templateViewModel = TemplateViewModel(
+                context: context,
+                entity: templateListItem?.entity,
+                back: presenter.back,
+                addCustomField: {
+                    presenter.present(self.makeCustomFieldView(nil))
+                }
+            )
+            return UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
+        }
     }
 
     func makeFieldsView() -> UIViewController {
         withPresenter { presenter in
             let viewModel = CustomFieldsListViewModel(context: context, show: { entity in
-                presenter.show(self.makeEditCustomFieldView(customFieldEntity: entity))
-            }, present: {
-                presenter.show(self.makeEditCustomFieldView(customFieldEntity: nil))
+                presenter.present(self.makeCustomFieldView(entity))
             })
             return UIHostingController(rootView: ListView(viewModel: viewModel))
         }
     }
 
-    func makeEditCustomFieldView(customFieldEntity: CustomFieldEntity?) -> UIViewController {
+    func makeCustomFieldView(_ customFieldEntity: CustomFieldEntity?) -> UIViewController {
         withPresenter { presenter in
             let viewModel = CustomFieldViewModel(context: context, entity: customFieldEntity, selectScheme: {
                 presenter.presentPicker(make: self.makeSchemesView)
             }, editScheme: { schemeViewModel in
-                let nc = UINavigationController(rootViewController: self.makeSchemeView(viewModel: schemeViewModel, back: presenter.dismiss))
+                let schemeView = self.makeSchemeView(schemeViewModel, back: presenter.dismiss)
+                let nc = UINavigationController(rootViewController: schemeView)
                 presenter.present(nc)
-            })
-            return UIHostingController(rootView: CustomFieldView(viewModel: viewModel))
+            }, back: presenter.dismiss)
+            let customFieldView = CustomFieldView(viewModel: viewModel)
+            return UINavigationController(rootViewController: UIHostingController(rootView: customFieldView))
         }
     }
 
     func makeSchemesView(selectScheme: @escaping (SchemeListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
             let viewModel = SchemesListViewModel(context: context, selectScheme: selectScheme, editScheme: { item in
-                let nc = UINavigationController(rootViewController: self.makeSchemeView(viewModel: item, back: presenter.dismiss))
+                let nc = UINavigationController(rootViewController: self.makeSchemeView(item, back: presenter.dismiss))
                 presenter.present(nc)
             })
             return UIHostingController(rootView: ListView(viewModel: viewModel))
         }
     }
 
-    func makeSchemeView(viewModel: SchemeListItem?, back: @escaping () -> Void) -> UIViewController {
-        let schemeViewModel = SchemeViewModel(context: context, entity: viewModel?.entity, back: back)
+    func makeSchemeView(_ schemeListItem: SchemeListItem?, back: @escaping () -> Void) -> UIViewController {
+        let schemeViewModel = SchemeViewModel(context: context, entity: schemeListItem?.entity, back: back)
         return UIHostingController(rootView: SchemeView(viewModel: schemeViewModel))
     }
 
@@ -84,7 +105,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let mainViewModel = MainListViewModel()
             let items: [(title: String, show: () -> Void)] = [
-                ("Templates", { presenter.show(self.makeTemplatesView()) }),
+                ("Templates", { presenter.show(self.makeTemplatesListView()) }),
                 ("Fields", { presenter.show(self.makeFieldsView()) })
             ]
             for (id, item) in items.enumerated() {

@@ -9,9 +9,7 @@ struct TemplateView: View {
             Section {
                 TextField("title", text: $viewModel.title)
             }
-            ForEach(viewModel.fields) { item in
-                FieldSection(viewModel: item, delete: viewModel.delete)
-            }
+            ForEach(viewModel.fields, content: FieldSection.init)
             Section {
                 Button("add", action: viewModel.add)
             }
@@ -28,7 +26,7 @@ struct TemplateView: View {
 #if DEBUG
 struct TemplateView_Previews: PreviewProvider {
     static var previews: some View {
-        let viewModel = TemplateViewModel(context: NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType), entity: nil, back: {})
+        let viewModel = TemplateViewModel(context: NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType), entity: nil, back: {}, addCustomField: {})
 
         NavigationView {
             TemplateView(viewModel: viewModel)

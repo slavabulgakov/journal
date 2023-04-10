@@ -5,23 +5,27 @@ final class NoteViewModel: BaseViewModel {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     @Published var editing: Bool
-    private var entity: NoteEntity?
+    private let addCustomField: () -> Void
     private let context: NSManagedObjectContext
-    private let templateListItemViewModel: TemplateListItem
+    private let templateListItem: TemplateListItem
+    private var entity: NoteEntity?
 
-    init(context: NSManagedObjectContext, entity: NoteEntity?, templateListItemViewModel: TemplateListItem, editing: Bool) {
+    init(context: NSManagedObjectContext, entity: NoteEntity?, templateListItem: TemplateListItem, editing: Bool, addCustomField: @escaping () -> Void) {
         self.context = context
         self.entity = entity
         title = entity?.title ?? ""
-        self.templateListItemViewModel = templateListItemViewModel
+        self.templateListItem = templateListItem
         self.editing = editing
+        self.addCustomField = addCustomField
     }
 
     func add() {
-        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: "", context: context))
+        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: "", context: context, addCustomField: addCustomField, delete: { [weak self] in
+            self?.delete(item: $0)
+        }))
     }
 
-    func delete(item: FieldViewModel) {
+    private func delete(item: FieldViewModel) {
         fields.removeAll(where: { $0.id == item.id })
     }
 
@@ -32,7 +36,7 @@ final class NoteViewModel: BaseViewModel {
             entity.created = self.entity?.created ?? Date()
             entity.data = data
             entity.title = title
-            entity.template = templateListItemViewModel.entity
+            entity.template = templateListItem.entity
             self.entity = entity
             if context.hasChanges {
                 try context.save()
@@ -47,8 +51,19 @@ final class NoteViewModel: BaseViewModel {
 
     func loadFields() {
         run {
-            let data = try (entity?.data ?? templateListItemViewModel.entity.data).unwrap()
-            fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ FieldViewModel(field: $0, context: context) })
+            let data = try (entity?.data ?? templateListItem.entity.data).unwrap()
+            fields = try JSONDecoder()
+                .decode([FieldDTO].self, from: data)
+                .map({
+                    FieldViewModel(
+                        field: $0,
+                        context: context,
+                        addCustomField: addCustomField,
+                        delete: { [weak self] in
+                            self?.delete(item: $0)
+                        }
+                    )
+                })
         }
     }
 }

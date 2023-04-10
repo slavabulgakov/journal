@@ -10,7 +10,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         window = UIWindow()
         let factory = ScreenFactory(context: persistentContainer.viewContext)
         let nc = UINavigationController()
-        nc.viewControllers = [factory.makeMainView(), factory.makeTemplatesView()]
+        nc.viewControllers = [factory.makeMainView(), factory.makeTemplatesListView()]
         window?.rootViewController = nc
         window?.makeKeyAndVisible()
         return true
