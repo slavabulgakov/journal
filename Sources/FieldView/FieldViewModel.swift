@@ -10,12 +10,10 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     var actions: [Action] {
         var actions = [Action]()
         switch kind {
-        case .text, .number:
+        case .text, .number, .undefined:
             break
         case .scheme(let customFieldEntity):
             actions.append(contentsOf: customFieldEntity.schemes?.compactMap({ $0 as? SchemeEntity }).enumerated().map(URLSchemeAction.init) ?? [])
-        case .undefined:
-            return []
         }
         actions.append(CopyAction(id: actions.count))
         return actions
