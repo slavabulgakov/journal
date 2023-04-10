@@ -14,6 +14,7 @@ protocol ListViewModel: ObservableObject {
     var items: [Item] { get }
     var title: String { get }
     var context: NSManagedObjectContext { get }
+    var isFolderList: Bool { get }
     func add()
     func fetch() throws
     func tap(item: Item)
@@ -21,6 +22,8 @@ protocol ListViewModel: ObservableObject {
 }
 
 extension ListViewModel {
+    var isFolderList: Bool { false }
+    
     func delete(item: Item) throws {
         context.delete(item.entity)
         if context.hasChanges {

@@ -4,11 +4,14 @@ import CoreData
 final class TemplatesListViewModel: ListViewModel {
     let showNotes: ((TemplateListItem) -> Void)
     let context: NSManagedObjectContext
+    let isFolderList = true
     @Published var items = [TemplateListItem]()
     var editTemplate: ((TemplateListItem?) -> Void)
     var title: String = "TemplatesListViewModel"
 
-    init(context: NSManagedObjectContext, showNotes: @escaping ((TemplateListItem) -> Void), editTemplate: @escaping ((TemplateListItem?) -> Void)) {
+    init(context: NSManagedObjectContext,
+         showNotes: @escaping ((TemplateListItem) -> Void),
+         editTemplate: @escaping ((TemplateListItem?) -> Void)) {
         self.context = context
         self.showNotes = showNotes
         self.editTemplate = editTemplate

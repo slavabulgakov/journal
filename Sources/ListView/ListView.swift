@@ -11,17 +11,13 @@ struct ListView<T: ListViewModel>: View {
 
     var body: some View {
         List(viewModel.items, rowContent: { item in
-            Button(item.title, action: { viewModel.tap(item: item) }).swipeActions {
-                if item.canDelete {
-                    Button(role: .destructive, action: {
-                        underlyingListViewModel.delete(item: item)
-                    }, label: { Label("delete", systemImage: "trash") })
-                }
-                if item.canEdit {
-                    Button(action: {
-                        viewModel.edit(item: item)
-                    }, label: { Label("edit", systemImage: "pencil") }).tint(.orange)
-                }
+            if viewModel.isFolderList {
+                Button(action: { viewModel.tap(item: item) },
+                       label: { Label(item.title, systemImage: "folder")})
+                .swipeActions(content: { swipeActions(item: item) })
+            } else {
+                Button(item.title, action: { viewModel.tap(item: item) })
+                .swipeActions(content: { swipeActions(item: item) })
             }
         })
         .onAppear(perform: underlyingListViewModel.fetch)
@@ -30,5 +26,19 @@ struct ListView<T: ListViewModel>: View {
             Button("add", action: viewModel.add)
         })
         .errorAlert(error: $underlyingListViewModel.error)
+    }
+
+    @ViewBuilder
+    private func swipeActions(item: T.Item) -> some View {
+        if item.canDelete {
+            Button(role: .destructive, action: {
+                underlyingListViewModel.delete(item: item)
+            }, label: { Label("delete", systemImage: "trash") })
+        }
+        if item.canEdit {
+            Button(action: {
+                viewModel.edit(item: item)
+            }, label: { Label("edit", systemImage: "pencil") }).tint(.orange)
+        }
     }
 }
