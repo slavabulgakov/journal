@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreData
 
-final class NotesListViewModel: ListViewModel {
+final class NotesListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
     @Published var items = [NoteListItem]()
     var show: ((NoteListItem?) -> Void)
@@ -18,7 +18,7 @@ final class NotesListViewModel: ListViewModel {
         show(nil)
     }
 
-    func fetch() throws {
+    func fetch() {
         let x = templateListItem.entity.notes?.compactMap({ $0 as? NoteEntity
         }) ?? []
         items = x.map(NoteListItem.init)

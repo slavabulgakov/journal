@@ -9,14 +9,14 @@ protocol ListItem: Identifiable {
     var canEdit: Bool { get }
 }
 
-protocol ListViewModel: ObservableObject {
+protocol ListViewModel: ObservableObject where Self: BaseViewModel {
     associatedtype Item: ListItem
     var items: [Item] { get }
     var title: String { get }
     var context: NSManagedObjectContext { get }
     var isFolderList: Bool { get }
     func add()
-    func fetch() throws
+    func fetch()
     func tap(item: Item)
     func edit(item: Item)
 }
@@ -24,31 +24,13 @@ protocol ListViewModel: ObservableObject {
 extension ListViewModel {
     var isFolderList: Bool { false }
     
-    func delete(item: Item) throws {
-        context.delete(item.entity)
-        if context.hasChanges {
-            try context.save()
-            try fetch()
-        }
-    }
-}
-
-final class UnderlyingListViewModel<VM: ListViewModel>: BaseViewModel {
-    var viewModel: VM
-
-    init(_ viewModel: VM) {
-        self.viewModel = viewModel
-    }
-
-    func fetch() {
+    func delete(item: Item) {
         run {
-            try viewModel.fetch()
-        }
-    }
-
-    func delete(item: VM.Item) {
-        run {
-            try viewModel.delete(item: item)
+            context.delete(item.entity)
+            if context.hasChanges {
+                try context.save()
+                fetch()
+            }
         }
     }
 }

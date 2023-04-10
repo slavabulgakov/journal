@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreData
 
-final class SchemesListViewModel: ListViewModel {
+final class SchemesListViewModel: BaseViewModel, ListViewModel {
     @Published var items = [SchemeListItem]()
     var title: String = "SchemesListViewModel"
     let context: NSManagedObjectContext
@@ -18,10 +18,12 @@ final class SchemesListViewModel: ListViewModel {
         editScheme(nil)
     }
 
-    func fetch() throws {
-        let fetchRequest = SchemeEntity.fetchRequest()
-        let entities = try context.fetch(fetchRequest)
-        items = entities.map(SchemeListItem.init)
+    func fetch() {
+        run {
+            let fetchRequest = SchemeEntity.fetchRequest()
+            let entities = try context.fetch(fetchRequest)
+            items = entities.map(SchemeListItem.init)
+        }
     }
 
     func tap(item: SchemeListItem) {

@@ -2,7 +2,7 @@ import SwiftUI
 import CoreData
 import Combine
 
-final class CustomFieldsListViewModel: ListViewModel {
+final class CustomFieldsListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
     @Published var items = [CustomFieldsListItem]()
     var show: (CustomFieldsListItem?) -> AnyPublisher<CustomFieldsListItem, Never>
@@ -16,14 +16,16 @@ final class CustomFieldsListViewModel: ListViewModel {
 
     func add() {
         cancellable = show(nil).sink(receiveValue: { [weak self] _ in
-            try? self?.fetch()
+            self?.fetch()
         })
     }
 
-    func fetch() throws {
-        let fetchRequest = CustomFieldEntity.fetchRequest()
-        let entities = try context.fetch(fetchRequest)
-        items = entities.map(CustomFieldsListItem.init)
+    func fetch() {
+        run {
+            let fetchRequest = CustomFieldEntity.fetchRequest()
+            let entities = try context.fetch(fetchRequest)
+            items = entities.map(CustomFieldsListItem.init)
+        }
     }
 
     func tap(item: CustomFieldsListItem) {

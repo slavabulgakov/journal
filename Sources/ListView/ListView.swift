@@ -1,11 +1,9 @@
 import SwiftUI
 
 struct ListView<T: ListViewModel>: View {
-    @ObservedObject var underlyingListViewModel: UnderlyingListViewModel<T>
     @ObservedObject var viewModel: T
 
     init(viewModel: T) {
-        underlyingListViewModel = UnderlyingListViewModel(viewModel)
         self.viewModel = viewModel
     }
 
@@ -20,19 +18,19 @@ struct ListView<T: ListViewModel>: View {
                 .swipeActions(content: { swipeActions(item: item) })
             }
         })
-        .onAppear(perform: underlyingListViewModel.fetch)
+        .onAppear(perform: viewModel.fetch)
         .navigationTitle(viewModel.title)
         .toolbar(content: {
             Button("add", action: viewModel.add)
         })
-        .errorAlert(error: $underlyingListViewModel.error)
+        .errorAlert(error: $viewModel.error)
     }
 
     @ViewBuilder
     private func swipeActions(item: T.Item) -> some View {
         if item.canDelete {
             Button(role: .destructive, action: {
-                underlyingListViewModel.delete(item: item)
+                viewModel.delete(item: item)
             }, label: { Label("delete", systemImage: "trash") })
         }
         if item.canEdit {

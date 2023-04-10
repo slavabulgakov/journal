@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreData
 
-final class TemplatesListViewModel: ListViewModel {
+final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     let showNotes: ((TemplateListItem) -> Void)
     let context: NSManagedObjectContext
     let isFolderList = true
@@ -21,9 +21,11 @@ final class TemplatesListViewModel: ListViewModel {
         editTemplate(nil)
     }
 
-    func fetch() throws {
-        let entities = try context.fetch(TemplateEntity.fetchRequest())
-        items = entities.map(TemplateListItem.init)
+    func fetch() {
+        run {
+            let entities = try context.fetch(TemplateEntity.fetchRequest())
+            items = entities.map(TemplateListItem.init)
+        }
     }
 
     func tap(item: TemplateListItem) {
