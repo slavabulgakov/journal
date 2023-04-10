@@ -4,10 +4,10 @@ import CoreData
 final class CustomFieldsListViewModel: ListViewModel {
     let context: NSManagedObjectContext
     @Published var items = [CustomFieldsListItem]()
-    var show: (CustomFieldEntity?) -> Void
+    var show: (CustomFieldsListItem?) -> Void
     var title: String = "CustomFieldsListViewModel"
 
-    init(context: NSManagedObjectContext, show: @escaping (CustomFieldEntity?) -> Void) {
+    init(context: NSManagedObjectContext, show: @escaping (CustomFieldsListItem?) -> Void) {
         self.context = context
         self.show = show
     }
@@ -23,7 +23,7 @@ final class CustomFieldsListViewModel: ListViewModel {
     }
 
     func tap(item: CustomFieldsListItem) {
-        show(item.entity)
+        show(item)
     }
 
     func edit(item: CustomFieldsListItem) {

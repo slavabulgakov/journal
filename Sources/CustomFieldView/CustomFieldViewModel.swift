@@ -27,12 +27,12 @@ final class CustomFieldViewModel: BaseViewModel {
     }
 
     init(context: NSManagedObjectContext,
-         entity: CustomFieldEntity?,
+         item: CustomFieldsListItem?,
          selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>,
          editScheme: @escaping (SchemeListItem) -> Void,
          back: @escaping () -> Void) {
-        title = entity?.name ?? ""
-        self.entity = entity
+        title = item?.entity.name ?? ""
+        self.entity = item?.entity
         self.context = context
         self.selectScheme = selectScheme
         self.editScheme = editScheme

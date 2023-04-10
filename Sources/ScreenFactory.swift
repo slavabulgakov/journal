@@ -72,9 +72,9 @@ final class ScreenFactory {
         }
     }
 
-    func makeCustomFieldView(_ customFieldEntity: CustomFieldEntity?) -> UIViewController {
+    func makeCustomFieldView(_ item: CustomFieldsListItem?) -> UIViewController {
         withPresenter { presenter in
-            let viewModel = CustomFieldViewModel(context: context, entity: customFieldEntity, selectScheme: {
+            let viewModel = CustomFieldViewModel(context: context, item: item, selectScheme: {
                 presenter.presentPicker(make: self.makeSchemesView)
             }, editScheme: { schemeViewModel in
                 let schemeView = self.makeSchemeView(schemeViewModel, back: presenter.dismiss)
