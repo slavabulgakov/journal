@@ -41,7 +41,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     private let _delete: (FieldViewModel) -> Void
 
-    init(field: FieldDTO, context: NSManagedObjectContext, addCustomField: @escaping () -> Void, delete: @escaping (FieldViewModel) -> Void) {
+    init(
+        field: FieldDTO,
+        context: NSManagedObjectContext,
+        addCustomField: @escaping () -> Void,
+        delete: @escaping (FieldViewModel) -> Void
+    ) {
         self.id = field.id
         self.title = field.title
         self.kind = KindFull(field.kind, context: context)
@@ -51,7 +56,15 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self._delete = delete
     }
 
-    init(id: UUID, title: String, kind: KindFull, value: String, context: NSManagedObjectContext, addCustomField: @escaping () -> Void, delete: @escaping (FieldViewModel) -> Void) {
+    init(
+        id: UUID,
+        title: String,
+        kind: KindFull,
+        value: String,
+        context: NSManagedObjectContext,
+        addCustomField: @escaping () -> Void,
+        delete: @escaping (FieldViewModel) -> Void
+    ) {
         self.id = id
         self.title = title
         self.kind = kind
