@@ -34,7 +34,7 @@ struct FieldSection: View {
 enum KindFull: CustomStringConvertible, Hashable {
     case text
     case number
-    case scheme(CustomFieldEntity)
+    case custom(CustomFieldEntity)
     case undefined
 
     init(_ kind: Kind, context: NSManagedObjectContext) {
@@ -46,7 +46,7 @@ enum KindFull: CustomStringConvertible, Hashable {
                 let fetchRequest = CustomFieldEntity.fetchRequest()
                 fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldEntity.name), name)
                 let entity = try context.fetch(fetchRequest).first.unwrap()
-                self = .scheme(entity)
+                self = .custom(entity)
             } catch {
                 self = .undefined
             }
@@ -57,7 +57,7 @@ enum KindFull: CustomStringConvertible, Hashable {
         switch self {
         case .text: return "text"
         case .number: return "number"
-        case .scheme(let name): return name.name!
+        case .custom(let name): return name.name!
         case .undefined: return "undefined"
         }
     }

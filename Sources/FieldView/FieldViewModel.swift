@@ -13,7 +13,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text, .number, .undefined:
             break
-        case .scheme(let customFieldEntity):
+        case .custom(let customFieldEntity):
             let x = customFieldEntity
                 .schemes?
                 .compactMap({ $0 as? SchemeEntity })
@@ -26,7 +26,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var color: Color {
         switch kind {
-        case .text, .number, .scheme:
+        case .text, .number, .custom:
             return .blue
         case .undefined:
             return .red
@@ -36,7 +36,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         run {
             let fetchRequest = CustomFieldEntity.fetchRequest()
             let entities = try context.fetch(fetchRequest)
-            return [.text, .number] + entities.map(KindFull.scheme)
+            return [.text, .number] + entities.map(KindFull.custom)
         } ?? []
     }
     private let _delete: (FieldViewModel) -> Void
@@ -82,7 +82,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
 
     func addCustomField() {
         cancellable = _addCustomField().sink { [weak self] item in
-            self?.kind = .scheme(item.entity)
+            self?.kind = .custom(item.entity)
         }
     }
 }
