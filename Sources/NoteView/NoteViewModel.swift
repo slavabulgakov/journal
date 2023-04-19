@@ -27,7 +27,7 @@ final class NoteViewModel: BaseViewModel {
     }
 
     func add() {
-        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, value: "", context: context, addCustomField: addCustomField, delete: { [weak self] in
+        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, values: [""], context: context, addCustomField: addCustomField, delete: { [weak self] in
             self?.delete(item: $0)
         }))
     }

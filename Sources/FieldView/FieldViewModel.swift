@@ -3,11 +3,29 @@ import CoreData
 import Combine
 
 final class FieldViewModel: BaseViewModel, Identifiable {
+    struct Value {
+        let id = UUID()
+        var text: String
+
+        init(text: String) {
+            self.text = text
+        }
+    }
     let context: NSManagedObjectContext
-    @Published var kind: KindFull
+    @Published var kind: KindFull {
+        didSet {
+            if values.count < numberOfValues {
+                values.append(contentsOf: (0 ..< numberOfValues - values.count).map({ _ in Value(text: "") }))
+            } else {
+                let index = values.lastIndex(where: { !$0.text.isEmpty }) ?? 0
+                values.removeLast(values.count - max(numberOfValues, index + 1))
+            }
+        }
+    }
     var id: UUID
     var title: String
-    var value: String
+    @Published var values: [Value]
+    var value: String { values.map(\.text).joined(separator: ", ") }
     var actions: [Action] {
         var actions = [Action]()
         switch kind {
@@ -39,6 +57,21 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             return [.text, .number] + entities.map(KindFull.custom)
         } ?? []
     }
+    var numberOfValues: Int {
+        switch kind {
+        case .text, .number, .undefined:
+            return 1
+        case .custom(let customFieldEntity):
+            var m = 0
+            let schemes = customFieldEntity.schemes?.compactMap({ $0 as? SchemeEntity }) ?? []
+            for scheme in schemes {
+                let regex = try! NSRegularExpression(pattern: "<\\d>")
+                let url = scheme.url ?? ""
+                m = max(regex.matches(in: url, range: NSRange(location: 0, length: url.count)).count, m)
+            }
+            return m
+        }
+    }
     private let _delete: (FieldViewModel) -> Void
     private let _addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
     private var cancellable: AnyCancellable?
@@ -52,7 +85,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.id = field.id
         self.title = field.title
         self.kind = KindFull(field.kind, context: context)
-        self.value = field.value
+        self.values = field.values.map(Value.init)
         self.context = context
         self._addCustomField = addCustomField
         self._delete = delete
@@ -62,7 +95,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         id: UUID,
         title: String,
         kind: KindFull,
-        value: String,
+        values: [String],
         context: NSManagedObjectContext,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
         delete: @escaping (FieldViewModel) -> Void
@@ -70,7 +103,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.id = id
         self.title = title
         self.kind = kind
-        self.value = value
+        self.values = values.map(Value.init)
         self.context = context
         self._addCustomField = addCustomField
         self._delete = delete

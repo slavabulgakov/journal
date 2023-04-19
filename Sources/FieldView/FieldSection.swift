@@ -21,7 +21,9 @@ struct FieldSection: View {
                     Button("add field...", action: viewModel.addCustomField)
                 }.tint(viewModel.color)
                 Divider()
-                TextField("value", text: $viewModel.value)
+                ForEach($viewModel.values, id: \.id, content: { value in
+                    TextField("value", text: value.text)
+                })
             }
         }
         .swipeActions {
@@ -41,7 +43,7 @@ enum KindFull: CustomStringConvertible, Hashable {
         switch kind {
         case .text: self = .text
         case .number: self = .number
-        case .scheme(let name):
+        case .custom(let name):
             do {
                 let fetchRequest = CustomFieldEntity.fetchRequest()
                 fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldEntity.name), name)

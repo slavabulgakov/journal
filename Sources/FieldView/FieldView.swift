@@ -8,11 +8,11 @@ struct FieldView: View {
         VStack(alignment: .leading) {
             Text(viewModel.title)
             Button(viewModel.value, action: { showingOptions = true })
-                .confirmationDialog("\(viewModel.value)", isPresented: $showingOptions) {
+                .confirmationDialog(viewModel.value, isPresented: $showingOptions) {
                 ForEach(viewModel.actions, id: \.id) { action in
                     Button(action.title) {
                         viewModel.run {
-                            try action.execute(value: viewModel.value)
+                            try action.execute(values: viewModel.values.map(\.text))
                         }
                     }
                 }

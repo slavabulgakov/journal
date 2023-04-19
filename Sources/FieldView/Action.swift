@@ -3,15 +3,15 @@ import UIKit
 protocol Action {
     var id: Int { get }
     var title: String { get }
-    func execute(value: String) throws
+    func execute(values: [String]) throws
 }
 
 struct CopyAction: Action {
     let id: Int
     var title: String { "Copy" }
 
-    func execute(value: String) throws {
-        UIPasteboard.general.string = value
+    func execute(values: [String]) throws {
+        UIPasteboard.general.string = values.joined(separator: ", ")
     }
 }
 
@@ -25,8 +25,7 @@ struct URLSchemeAction: Action {
         self.entity = entity
     }
 
-    func execute(value: String) throws {
-        let values = value.split(separator: ",")
+    func execute(values: [String]) throws {
         var result = try entity.url.unwrap()
         for (index, value) in values.enumerated() {
             result = result.replacingOccurrences(of: "<\(index)>", with: value)
