@@ -57,19 +57,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             return [.text, .number] + entities.map(KindFull.custom)
         } ?? []
     }
-    var numberOfValues: Int {
+    private var numberOfValues: Int {
         switch kind {
         case .text, .number, .undefined:
             return 1
         case .custom(let customFieldEntity):
-            var m = 0
-            let schemes = customFieldEntity.schemes?.compactMap({ $0 as? SchemeEntity }) ?? []
-            for scheme in schemes {
-                let regex = try! NSRegularExpression(pattern: "<\\d>")
-                let url = scheme.url ?? ""
-                m = max(regex.matches(in: url, range: NSRange(location: 0, length: url.count)).count, m)
-            }
-            return m
+            return nodesNumber(among: customFieldEntity.schemes?.compactMap({ $0 as? SchemeEntity }) ?? [])
         }
     }
     private let _delete: (FieldViewModel) -> Void
@@ -117,5 +110,17 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         cancellable = _addCustomField().sink { [weak self] item in
             self?.kind = .custom(item.entity)
         }
+    }
+
+    private func nodesNumber(among schemes: [SchemeEntity]) -> Int {
+        run {
+            var x = 0
+            let regex = try NSRegularExpression(pattern: "<\\d>")
+            for scheme in schemes {
+                let url = try scheme.url.unwrap()
+                x = max(regex.matches(in: url, range: NSRange(location: 0, length: url.count)).count, x)
+            }
+            return x
+        } ?? 1
     }
 }
