@@ -14,12 +14,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     let context: NSManagedObjectContext
     @Published var kind: KindFull {
         didSet {
-            if values.count < numberOfValues {
-                values.append(contentsOf: (0 ..< numberOfValues - values.count).map({ _ in Value(text: "") }))
-            } else {
-                let index = values.lastIndex(where: { !$0.text.isEmpty }) ?? 0
-                values.removeLast(values.count - max(numberOfValues, index + 1))
-            }
+            updateNumberOfValuesIfNeeded()
         }
     }
     var id: UUID
@@ -122,5 +117,14 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             }
             return x
         } ?? 1
+    }
+
+    private func updateNumberOfValuesIfNeeded() {
+        if values.count < numberOfValues {
+            values.append(contentsOf: (0 ..< numberOfValues - values.count).map({ _ in Value(text: "") }))
+        } else {
+            let index = values.lastIndex(where: { !$0.text.isEmpty }) ?? 0
+            values.removeLast(values.count - max(numberOfValues, index + 1))
+        }
     }
 }
