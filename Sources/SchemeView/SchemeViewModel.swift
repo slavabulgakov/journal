@@ -29,4 +29,8 @@ final class SchemeViewModel: ObservableObject {
         }
         back()
     }
+
+    func cancel() {
+        back()
+    }
 }

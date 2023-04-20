@@ -12,7 +12,12 @@ struct SchemeView: View {
         }
         .navigationTitle("SchemeView")
         .toolbar(content: {
-            Button("Save", action: viewModel.save)
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Save", action: viewModel.save)
+            }
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button("Cancel", action: viewModel.cancel)
+            }
         })
     }
 }
