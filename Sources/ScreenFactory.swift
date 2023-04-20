@@ -44,7 +44,7 @@ final class ScreenFactory {
                 context: context,
                 templateListItem: templateListItem,
                 show: { noteListItem in
-                    presenter.show(self.makeNoteView(templateListItem, noteListItem: noteListItem, editing: false))
+                    presenter.show(self.makeNoteView(templateListItem, noteListItem: noteListItem, editing: noteListItem == nil))
                 }
             )
             return UIHostingController(rootView: ListView(viewModel: notesViewModel))
