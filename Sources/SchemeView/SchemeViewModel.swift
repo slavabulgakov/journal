@@ -5,9 +5,9 @@ final class SchemeViewModel: ObservableObject {
     private let context: NSManagedObjectContext
     var title: String
     var url: String
-    private let back: () -> Void
+    private let back: (()) -> Void
 
-    init(context: NSManagedObjectContext, entity: SchemeEntity?, back: @escaping () -> Void) {
+    init(context: NSManagedObjectContext, entity: SchemeEntity?, back: @escaping (()) -> Void) {
         self.context = context
         self.entity = entity
         title = entity?.name ?? ""
@@ -27,10 +27,10 @@ final class SchemeViewModel: ObservableObject {
                 print("error: \(error)")
             }
         }
-        back()
+        back(())
     }
 
     func cancel() {
-        back()
+        back(())
     }
 }

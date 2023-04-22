@@ -11,7 +11,7 @@ struct CustomFieldView: View {
                     TextField("title", text: $viewModel.title)
                 }
                 ForEach(viewModel.schemes) { item in
-                    Button(item.title, action: { viewModel.editScheme(item) }).swipeActions {
+                    Button(item.title, action: { viewModel.edit(item: item) }).swipeActions {
                         Button("delete", action: {
                             withAnimation {
                                 viewModel.deleteScheme(item: item)

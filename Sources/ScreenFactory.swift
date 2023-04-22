@@ -82,10 +82,10 @@ final class ScreenFactory {
         withPresenter { presenter in
             let viewModel = CustomFieldViewModel(context: context, item: item, selectScheme: {
                 presenter.presentPicker(make: self.makeSchemesView)
-            }, editScheme: { schemeViewModel in
-                let schemeView = self.makeSchemeView(schemeViewModel, back: presenter.dismiss)
-                let nc = UINavigationController(rootViewController: schemeView)
-                presenter.present(nc)
+            }, editScheme: { schemeListItem in
+                presenter.presentPicker(make: { back in
+                    self.makeSchemeView(schemeListItem, back: { back(()) })
+                })
             }, back: presenter.dismiss, selectItem: selectItem)
             let customFieldView = CustomFieldView(viewModel: viewModel)
             return UIHostingController(rootView: customFieldView)
@@ -94,9 +94,10 @@ final class ScreenFactory {
 
     func makeSchemesView(selectScheme: @escaping (SchemeListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let viewModel = SchemesListViewModel(context: context, selectScheme: selectScheme, editScheme: { item in
-                let nc = UINavigationController(rootViewController: self.makeSchemeView(item, back: presenter.dismiss))
-                presenter.present(nc)
+            let viewModel = SchemesListViewModel(context: context, selectScheme: selectScheme, editScheme: { schemeListItem in
+                presenter.presentPicker { back in
+                    self.makeSchemeView(schemeListItem, back: { back(()) })
+                }
             })
             return UIHostingController(rootView: ListView(viewModel: viewModel))
         }
