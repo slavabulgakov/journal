@@ -23,7 +23,7 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
 
     func fetch() {
         run {
-            let entities = try context.fetch(TemplateEntity.fetchRequest())
+            let entities = try context.fetch(TemplateEntity.sortedFetchRequest)
             items = entities.map(TemplateListItem.init)
         }
     }

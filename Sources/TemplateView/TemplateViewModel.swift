@@ -35,10 +35,8 @@ final class TemplateViewModel: BaseViewModel {
 
     func save() {
         run {
-            let entity = self.entity ?? TemplateEntity(context: context)
-            entity.created = Date()
-            entity.data = try JSONEncoder().encode(fields.map(FieldDTO.init))
-            entity.title = title
+            let entity = self.entity ?? TemplateEntity.insert(into: context)
+            entity.change(title: title, data: try JSONEncoder().encode(fields.map(FieldDTO.init)))
             self.entity = entity
             if context.hasChanges {
                 try context.save()

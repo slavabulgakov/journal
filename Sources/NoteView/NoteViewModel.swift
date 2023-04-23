@@ -39,11 +39,8 @@ final class NoteViewModel: BaseViewModel {
     func save() {
         run {
             let data = try JSONEncoder().encode(fields.map(FieldDTO.init))
-            let entity = entity ?? NoteEntity(context: context)
-            entity.created = self.entity?.created ?? Date()
-            entity.data = data
-            entity.title = title
-            entity.template = templateListItem.entity
+            let entity = entity ?? NoteEntity.insert(context: context, template: templateListItem.entity)
+            entity.change(title: title, data: data)
             self.entity = entity
             if context.hasChanges {
                 try context.save()

@@ -100,11 +100,11 @@ final class ScreenFactory {
                 case (.select(let schemeListItem), let selectScheme?):
                     selectScheme(schemeListItem)
                     return Empty(completeImmediately: true).eraseToAnyPublisher()
-                case (.edit(let schemeListItem), nil), (.select(let schemeListItem), nil):
+                case (.edit(let schemeListItem), _?), (.select(let schemeListItem), nil):
                     item = schemeListItem
-                case (.add, nil):
+                case (.add, _):
                     item = nil
-                case (.add, _), (.edit, _):
+                case (.edit, nil):
                     assertionFailure("selectScheme should be nil")
                     item = nil
                 }

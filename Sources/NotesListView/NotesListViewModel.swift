@@ -19,8 +19,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func fetch() {
-        let x = templateListItem.entity.notes?.compactMap({ $0 as? NoteEntity }) ?? []
-        items = x.map(NoteListItem.init)
+        items = templateListItem.entity.orderedNotes.map(NoteListItem.init)
     }
 
     func tap(item: NoteListItem) {

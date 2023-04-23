@@ -9,7 +9,7 @@ final class NoteListItem: ObservableObject, ListItem {
 
     init(entity: NoteEntity) {
         self.entity = entity
-        title = entity.title ?? ""
+        title = entity.title
         id = entity.objectID
     }
 }

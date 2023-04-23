@@ -10,6 +10,6 @@ final class TemplateListItem: ObservableObject, ListItem {
     init(entity: TemplateEntity) {
         self.entity = entity
         id = entity.objectID
-        title = entity.title ?? ""
+        title = entity.title
     }
 }
