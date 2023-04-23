@@ -81,7 +81,7 @@ final class ScreenFactory {
     func makeCustomFieldView(_ item: CustomFieldsListItem?, selectItem: @escaping (CustomFieldsListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
             let viewModel = CustomFieldViewModel(context: context, item: item, selectScheme: {
-                presenter.presentPicker(make: self.makeSchemesView)
+                presenter.presentPicker(make: self.makeSchemesListView)
             }, editScheme: { schemeListItem in
                 presenter.presentPicker(make: { back in
                     self.makeSchemeView(schemeListItem, back: { back(()) })
@@ -92,11 +92,24 @@ final class ScreenFactory {
         }
     }
 
-    func makeSchemesView(selectScheme: @escaping (SchemeListItem) -> Void) -> UIViewController {
+    func makeSchemesListView(selectScheme: ((SchemeListItem) -> Void)?) -> UIViewController {
         withPresenter { presenter in
-            let viewModel = SchemesListViewModel(context: context, selectScheme: selectScheme, editScheme: { schemeListItem in
-                presenter.presentPicker { back in
-                    self.makeSchemeView(schemeListItem, back: { back(()) })
+            let viewModel = SchemesListViewModel(context: context, isEditShown: selectScheme != nil, action: { action in
+                let item: SchemeListItem?
+                switch (action, selectScheme) {
+                case (.select(let schemeListItem), let selectScheme?):
+                    selectScheme(schemeListItem)
+                    return Empty(completeImmediately: true).eraseToAnyPublisher()
+                case (.edit(let schemeListItem), nil), (.select(let schemeListItem), nil):
+                    item = schemeListItem
+                case (.add, nil):
+                    item = nil
+                case (.add, _), (.edit, _):
+                    assertionFailure("selectScheme should be nil")
+                    item = nil
+                }
+                return presenter.presentPicker { back in
+                    self.makeSchemeView(item, back: { back(()) })
                 }
             })
             return UIHostingController(rootView: ListView(viewModel: viewModel))
@@ -113,7 +126,8 @@ final class ScreenFactory {
             let mainViewModel = MainListViewModel()
             let items: [(title: String, show: () -> Void)] = [
                 ("Templates", { presenter.show(self.makeTemplatesListView()) }),
-                ("Fields", { presenter.show(self.makeFieldsView()) })
+                ("Fields", { presenter.show(self.makeFieldsView()) }),
+                ("Schemes", { presenter.show(self.makeSchemesListView(selectScheme: nil)) })
             ]
             for (id, item) in items.enumerated() {
                 mainViewModel.add(id: id, title: item.title, show: item.show)

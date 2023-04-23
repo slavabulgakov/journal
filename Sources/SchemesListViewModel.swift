@@ -3,25 +3,26 @@ import CoreData
 import Combine
 
 final class SchemesListViewModel: BaseViewModel, ListViewModel {
+    enum Action {
+        case select(SchemeListItem)
+        case edit(SchemeListItem)
+        case add
+    }
     @Published var items = [SchemeListItem]()
     var title: String = "SchemesListViewModel"
     let context: NSManagedObjectContext
-    private let selectScheme: (SchemeListItem) -> Void
-    private let editScheme: (SchemeListItem?) -> AnyPublisher<Void, Never>
+    private let action: (Action) -> AnyPublisher<Void, Never>
+    private let isEditShown: Bool
     private var cancellable: AnyCancellable?
 
-    init(
-        context: NSManagedObjectContext,
-        selectScheme: @escaping (SchemeListItem) -> Void,
-        editScheme: @escaping (SchemeListItem?) -> AnyPublisher<Void, Never>
-    ) {
+    init(context: NSManagedObjectContext, isEditShown: Bool, action: @escaping (Action) -> AnyPublisher<Void, Never>) {
         self.context = context
-        self.selectScheme = selectScheme
-        self.editScheme = editScheme
+        self.action = action
+        self.isEditShown = isEditShown
     }
 
     func add() {
-        cancellable = editScheme(nil).sink { [weak self] in
+        cancellable = action(.add).sink { [weak self] in
             self?.fetch()
         }
     }
@@ -30,16 +31,18 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
         run {
             let fetchRequest = SchemeEntity.fetchRequest()
             let entities = try context.fetch(fetchRequest)
-            items = entities.map(SchemeListItem.init)
+            items = entities.map({ SchemeListItem(entity: $0, canEdit: isEditShown) })
         }
     }
 
     func tap(item: SchemeListItem) {
-        selectScheme(item)
+        cancellable = action(.select(item)).sink { [weak self] in
+            self?.fetch()
+        }
     }
 
     func edit(item: SchemeListItem) {
-        cancellable = editScheme(item).sink { [weak self] in
+        cancellable = action(.edit(item)).sink { [weak self] in
             self?.fetch()
         }
     }
