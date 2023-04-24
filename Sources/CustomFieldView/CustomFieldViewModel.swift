@@ -24,7 +24,7 @@ final class CustomFieldViewModel: BaseViewModel {
         entity?.name ?? ""
     }
     private var savedSchemes: [SchemeListItem] {
-        entity?.schemes?.compactMap({ $0 as? SchemeEntity }).map(SchemeListItem.init) ?? []
+        entity?.orderedSchemes.map(SchemeListItem.init) ?? []
     }
 
     init(context: NSManagedObjectContext,
@@ -51,11 +51,11 @@ final class CustomFieldViewModel: BaseViewModel {
             if title.isEmpty {
                 throw "Title cannot be empty"
             }
-            let entity = entity ?? CustomFieldEntity(context: context)
+            let entity = entity ?? CustomFieldEntity.insert(into: context)
             entity.name = title
-            entity.removeFromSchemes(entity.schemes ?? [])
+            entity.removeAllSchemes()
             for scheme in schemes {
-                entity.addToSchemes(scheme.entity)
+                entity.add(scheme.entity)
             }
             self.entity = entity
             if context.hasChanges {

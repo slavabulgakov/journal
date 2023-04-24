@@ -22,7 +22,7 @@ final class CustomFieldsListViewModel: BaseViewModel, ListViewModel {
 
     func fetch() {
         run {
-            let fetchRequest = CustomFieldEntity.fetchRequest()
+            let fetchRequest = CustomFieldEntity.sortedFetchRequest
             let entities = try context.fetch(fetchRequest)
             items = entities.map(CustomFieldsListItem.init)
         }

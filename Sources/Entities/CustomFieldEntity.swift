@@ -1,0 +1,21 @@
+import CoreData
+
+final class CustomFieldEntity: NSManagedObject, Managed {
+    @NSManaged var name: String
+    @NSManaged fileprivate(set) var schemes: Set<SchemeEntity>
+    var orderedSchemes: [SchemeEntity] {
+        schemes.sorted { $0.name.caseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    static func insert(into context: NSManagedObjectContext) -> CustomFieldEntity {
+        CustomFieldEntity(context: context)
+    }
+
+    func removeAllSchemes() {
+        schemes.removeAll()
+    }
+
+    func add(_ scheme: SchemeEntity) {
+        schemes.insert(scheme)
+    }
+}

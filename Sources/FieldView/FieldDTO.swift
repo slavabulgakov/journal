@@ -38,7 +38,7 @@ enum Kind: CustomStringConvertible, Codable {
         switch kind {
         case .text: self = .text
         case .number: self = .number
-        case .custom(let entity): self = .custom(entity.name!)
+        case .custom(let entity): self = .custom(entity.name)
         case .undefined: throw "Cannot save `undefined` kind"
         }
     }

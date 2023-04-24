@@ -45,7 +45,7 @@ enum KindFull: CustomStringConvertible, Hashable {
         case .number: self = .number
         case .custom(let name):
             do {
-                let fetchRequest = CustomFieldEntity.fetchRequest()
+                let fetchRequest = CustomFieldEntity.sortedFetchRequest
                 fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldEntity.name), name)
                 let entity = try context.fetch(fetchRequest).first.unwrap()
                 self = .custom(entity)
@@ -59,7 +59,7 @@ enum KindFull: CustomStringConvertible, Hashable {
         switch self {
         case .text: return "text"
         case .number: return "number"
-        case .custom(let name): return name.name!
+        case .custom(let name): return name.name
         case .undefined: return "undefined"
         }
     }

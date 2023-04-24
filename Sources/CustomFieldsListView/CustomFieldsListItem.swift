@@ -5,5 +5,5 @@ struct CustomFieldsListItem: ListItem {
     let canDelete = true
     let canEdit = false
     var id: NSManagedObjectID { entity.objectID }
-    var title: String { entity.name ?? "" }
+    var title: String { entity.name }
 }

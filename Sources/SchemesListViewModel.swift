@@ -29,7 +29,7 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
 
     func fetch() {
         run {
-            let fetchRequest = SchemeEntity.fetchRequest()
+            let fetchRequest = SchemeEntity.sortedFetchRequest
             let entities = try context.fetch(fetchRequest)
             items = entities.map({ SchemeListItem(entity: $0, canEdit: isEditShown) })
         }

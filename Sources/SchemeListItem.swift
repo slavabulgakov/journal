@@ -10,7 +10,7 @@ final class SchemeListItem: ListItem, Hashable {
     init(entity: SchemeEntity, canEdit: Bool) {
         self.entity = entity
         self.canEdit = canEdit
-        title = entity.name ?? ""
+        title = entity.name
         id = entity.objectID
     }
 

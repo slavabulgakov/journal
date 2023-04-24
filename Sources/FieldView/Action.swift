@@ -17,7 +17,7 @@ struct CopyAction: Action {
 
 struct URLSchemeAction: Action {
     let id: Int
-    var title: String { entity.name ?? "" }
+    var title: String { entity.name }
     private let entity: SchemeEntity
 
     init(id: Int, entity: SchemeEntity) {
@@ -26,7 +26,7 @@ struct URLSchemeAction: Action {
     }
 
     func execute(values: [String]) throws {
-        var result = try entity.url.unwrap()
+        var result = entity.url
         for (index, value) in values.enumerated() {
             result = result.replacingOccurrences(of: "<\(index)>", with: value)
         }

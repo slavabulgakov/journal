@@ -28,10 +28,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             break
         case .custom(let customFieldEntity):
             let x = customFieldEntity
-                .schemes?
-                .compactMap({ $0 as? SchemeEntity })
+                .schemes
                 .enumerated()
-                .map(URLSchemeAction.init) ?? []
+                .map(URLSchemeAction.init)
             actions.append(contentsOf: x)
         }
         actions.append(CopyAction(id: actions.count))
@@ -47,7 +46,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var kinds: [KindFull] {
         run {
-            let fetchRequest = CustomFieldEntity.fetchRequest()
+            let fetchRequest = CustomFieldEntity.sortedFetchRequest
             let entities = try context.fetch(fetchRequest)
             return [.text, .number] + entities.map(KindFull.custom)
         } ?? []
@@ -57,7 +56,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .text, .number, .undefined:
             return 1
         case .custom(let customFieldEntity):
-            return nodesNumber(among: customFieldEntity.schemes?.compactMap({ $0 as? SchemeEntity }) ?? [])
+            return nodesNumber(among: customFieldEntity.orderedSchemes)
         }
     }
     private let _delete: (FieldViewModel) -> Void
@@ -112,7 +111,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             var x = 0
             let regex = try NSRegularExpression(pattern: "<\\d>")
             for scheme in schemes {
-                let url = try scheme.url.unwrap()
+                let url = scheme.url
                 x = max(regex.matches(in: url, range: NSRange(location: 0, length: url.count)).count, x)
             }
             return x
