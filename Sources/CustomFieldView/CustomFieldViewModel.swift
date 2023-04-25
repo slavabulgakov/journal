@@ -67,6 +67,10 @@ final class CustomFieldViewModel: BaseViewModel {
         }
     }
 
+    func cancel() {
+        back()
+    }
+
     func addScheme() {
         cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
             if !self.schemes.contains(where: { $0.id == schemeViewModel.id }) {

@@ -27,7 +27,12 @@ struct CustomFieldView: View {
         .onAppear(perform: viewModel.fetch)
         .navigationTitle("Custom field")
         .toolbar(content: {
-            Button("save", action: viewModel.saveButtonTap).disabled(viewModel.isSaved)
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Save", action: viewModel.saveButtonTap).disabled(viewModel.isSaved)
+            }
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button("Cancel", action: viewModel.cancel)
+            }
         })
         .errorAlert(error: $viewModel.error)
     }
