@@ -7,24 +7,20 @@ struct FieldSection: View {
 
     var body: some View {
         Section {
-            VStack(alignment: .leading) {
-                TextField("title", text: $viewModel.title)
-                Divider()
-                Button(viewModel.kind.description) {
-                    showingOptions = true
-                }.confirmationDialog("Select", isPresented: $showingOptions) {
-                    ForEach(viewModel.kinds, id: \.self) { kind in
-                        Button(kind.description) {
-                            viewModel.kind = kind
-                        }
+            TextField("title", text: $viewModel.title)
+            Button(viewModel.kind.description) {
+                showingOptions = true
+            }.confirmationDialog("Select", isPresented: $showingOptions) {
+                ForEach(viewModel.kinds, id: \.self) { kind in
+                    Button(kind.description) {
+                        viewModel.kind = kind
                     }
-                    Button("add field...", action: viewModel.addCustomField)
-                }.tint(viewModel.color)
-                Divider()
-                ForEach($viewModel.values, id: \.id, content: { value in
-                    TextField("value", text: value.text)
-                })
-            }
+                }
+                Button("add field...", action: viewModel.addCustomField)
+            }.tint(viewModel.color)
+            ForEach($viewModel.values, id: \.id, content: { value in
+                TextField("value", text: value.text)
+            })
         }
         .swipeActions {
             Button(role: .destructive, action: viewModel.delete, label: { Label("delete", systemImage: "trash") })
