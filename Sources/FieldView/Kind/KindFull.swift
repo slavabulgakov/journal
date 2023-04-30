@@ -12,10 +12,10 @@ enum KindFull: CustomStringConvertible, Hashable {
         case .text: self = .text
         case .number: self = .number
         case .note: self = .note
-        case .custom(let name):
+        case .custom(let id):
             do {
                 let fetchRequest = CustomFieldEntity.sortedFetchRequest
-                fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldEntity.name), name)
+                fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldEntity.id), id as CVarArg)
                 let entity = try context.fetch(fetchRequest).first.unwrap()
                 self = .custom(entity)
             } catch {
@@ -29,7 +29,7 @@ enum KindFull: CustomStringConvertible, Hashable {
         case .text: return "text"
         case .number: return "number"
         case .note: return "note"
-        case .custom(let name): return name.name
+        case .custom(let entity): return entity.name
         case .undefined: return "undefined"
         }
     }
