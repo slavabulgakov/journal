@@ -24,7 +24,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     var actions: [Action] {
         var actions = [Action]()
         switch kind {
-        case .text, .number, .undefined:
+        case .text, .number, .note, .undefined:
             break
         case .custom(let customFieldEntity):
             let x = customFieldEntity
@@ -38,7 +38,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var color: Color {
         switch kind {
-        case .text, .number, .custom:
+        case .text, .number, .note, .custom:
             return .blue
         case .undefined:
             return .red
@@ -48,12 +48,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         run {
             let fetchRequest = CustomFieldEntity.sortedFetchRequest
             let entities = try context.fetch(fetchRequest)
-            return [.text, .number] + entities.map(KindFull.custom)
+            return [.text, .number, .note] + entities.map(KindFull.custom)
         } ?? []
     }
     private var numberOfValues: Int {
         switch kind {
-        case .text, .number, .undefined:
+        case .text, .number, .note, .undefined:
             return 1
         case .custom(let customFieldEntity):
             return nodesNumber(among: customFieldEntity.orderedSchemes)

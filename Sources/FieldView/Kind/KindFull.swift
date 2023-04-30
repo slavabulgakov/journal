@@ -3,6 +3,7 @@ import CoreData
 enum KindFull: CustomStringConvertible, Hashable {
     case text
     case number
+    case note
     case custom(CustomFieldEntity)
     case undefined
 
@@ -10,6 +11,7 @@ enum KindFull: CustomStringConvertible, Hashable {
         switch kind {
         case .text: self = .text
         case .number: self = .number
+        case .note: self = .note
         case .custom(let name):
             do {
                 let fetchRequest = CustomFieldEntity.sortedFetchRequest
@@ -26,6 +28,7 @@ enum KindFull: CustomStringConvertible, Hashable {
         switch self {
         case .text: return "text"
         case .number: return "number"
+        case .note: return "note"
         case .custom(let name): return name.name
         case .undefined: return "undefined"
         }

@@ -19,7 +19,12 @@ struct FieldSection: View {
                 Button("add field...", action: viewModel.addCustomField)
             }.tint(viewModel.color)
             ForEach($viewModel.values, id: \.id, content: { value in
-                TextField("value", text: value.text)
+                switch viewModel.kind {
+                case .note:
+                    TextEditor(text: value.text)
+                case .text, .number, .custom, .undefined:
+                    TextField("value", text: value.text)
+                }
             })
         }
         .swipeActions {
