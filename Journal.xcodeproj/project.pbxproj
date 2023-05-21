@@ -88,6 +88,7 @@
 		7664819829C2110500F0FE1C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7664819A29C2110500F0FE1C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		766481AD29C2111B00F0FE1C /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		768053952A1AA7090080598B /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		768573AF29CE175200945BB4 /* Optional.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Optional.swift; sourceTree = "<group>"; };
 		7692D2FE293D33D6003FCC13 /* Journal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Journal.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7697911029E17D19004A9BEC /* MainListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainListView.swift; sourceTree = "<group>"; };
@@ -188,6 +189,7 @@
 		7692D2F5293D33D6003FCC13 = {
 			isa = PBXGroup;
 			children = (
+				768053952A1AA7090080598B /* README.md */,
 				760678B02A00187C000C9B86 /* Journal.entitlements */,
 				766481AD29C2111B00F0FE1C /* Info.plist */,
 				7664819529C2110500F0FE1C /* Resources */,
