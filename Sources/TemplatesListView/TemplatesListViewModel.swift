@@ -8,6 +8,7 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     @Published var items = [TemplateListItem]()
     var editTemplate: ((TemplateListItem?) -> Void)
     var title: String = "TemplatesListViewModel"
+    private let fetchedResultsController: NSFetchedResultsController<TemplateEntity>
 
     init(context: NSManagedObjectContext,
          showNotes: @escaping ((TemplateListItem) -> Void),
@@ -15,6 +16,14 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
         self.context = context
         self.showNotes = showNotes
         self.editTemplate = editTemplate
+        fetchedResultsController = NSFetchedResultsController(
+            fetchRequest: TemplateEntity.sortedFetchRequest,
+            managedObjectContext: context,
+            sectionNameKeyPath: nil,
+            cacheName: nil
+        )
+        super.init()
+        fetchedResultsController.delegate = self
     }
 
     func add() {
@@ -23,8 +32,10 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
 
     func fetch() {
         run {
-            let entities = try context.fetch(TemplateEntity.sortedFetchRequest)
+            try fetchedResultsController.performFetch()
+            let entities = fetchedResultsController.fetchedObjects ?? []
             items = entities.map(TemplateListItem.init)
+            log()
         }
     }
 
@@ -34,5 +45,12 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
 
     func edit(item: TemplateListItem) {
         editTemplate(item)
+    }
+}
+
+extension TemplatesListViewModel: NSFetchedResultsControllerDelegate {
+    func controllerDidChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
+        guard let entities = controller.fetchedObjects as? [TemplateEntity] else { return }
+        items = entities.map(TemplateListItem.init)
     }
 }

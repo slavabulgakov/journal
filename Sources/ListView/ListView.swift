@@ -9,14 +9,8 @@ struct ListView<T: ListViewModel>: View {
 
     var body: some View {
         List(viewModel.items, rowContent: { item in
-            if viewModel.isFolderList {
-                Button(action: { viewModel.tap(item: item) },
-                       label: { Label(item.title, systemImage: "folder")})
+            ListItemView(item: item, systemImage: viewModel.isFolderList ? "folder" : nil, tap: viewModel.tap)
                 .swipeActions(content: { swipeActions(item: item) })
-            } else {
-                Button(item.title, action: { viewModel.tap(item: item) })
-                .swipeActions(content: { swipeActions(item: item) })
-            }
         })
         .onAppear(perform: viewModel.fetch)
         .navigationTitle(viewModel.title)

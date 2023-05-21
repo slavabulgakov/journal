@@ -1,7 +1,7 @@
 import CoreData
 
-final class TemplateListItem: ObservableObject, ListItem {
-    let title: String
+final class TemplateListItem: ListItem {
+    @Published var title: String
     let entity: TemplateEntity
     let id: NSManagedObjectID
     let canDelete = true

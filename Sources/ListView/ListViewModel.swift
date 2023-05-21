@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreData
 
-protocol ListItem: Identifiable {
+protocol ListItem: ObservableObject, Identifiable {
     associatedtype T: NSManagedObject
     var title: String { get }
     var entity: T { get }

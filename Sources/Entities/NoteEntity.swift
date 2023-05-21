@@ -17,4 +17,8 @@ final class NoteEntity: NSManagedObject, Managed {
         self.title = title
         self.data = data
     }
+
+    static var defaultSortDescriptors: [NSSortDescriptor] {
+        [NSSortDescriptor(key: #keyPath(created), ascending: false)]
+    }
 }

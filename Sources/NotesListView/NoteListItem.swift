@@ -1,6 +1,6 @@
 import CoreData
 
-final class NoteListItem: ObservableObject, ListItem {
+final class NoteListItem: ListItem {
     let title: String
     let id: NSManagedObjectID
     let entity: NoteEntity

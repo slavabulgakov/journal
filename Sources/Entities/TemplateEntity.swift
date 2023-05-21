@@ -6,9 +6,6 @@ final class TemplateEntity: NSManagedObject, Managed {
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var notes: Set<NoteEntity>
-    var orderedNotes: [NoteEntity] {
-        notes.sorted(by: { $0.created > $1.created })
-    }
 
     static func insert(into context: NSManagedObjectContext) -> TemplateEntity {
         let object = TemplateEntity(context: context)
