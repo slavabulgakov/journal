@@ -4,27 +4,31 @@ import Combine
 
 final class CustomFieldsListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
-    @Published var items = [CustomFieldsListItem]()
+    @Published var dataSource: DataSource<CustomFieldEntity, CustomFieldsListItem>
+    var items: [CustomFieldsListItem] { dataSource.items }
     var show: (CustomFieldsListItem?) -> AnyPublisher<CustomFieldsListItem, Never>
     var title: String = "CustomFieldsListViewModel"
-    private var cancellable: AnyCancellable?
+    private var cancellables = [AnyCancellable]()
 
     init(context: NSManagedObjectContext, show: @escaping (CustomFieldsListItem?) -> AnyPublisher<CustomFieldsListItem, Never>) {
         self.context = context
         self.show = show
+        dataSource = DataSource(context: context, fetchRequest: CustomFieldEntity.sortedFetchRequest, map: CustomFieldsListItem.init)
+        super.init()
+        dataSource.objectWillChange.sink { _ in
+            self.objectWillChange.send()
+        }.store(in: &cancellables)
     }
 
     func add() {
-        cancellable = show(nil).sink(receiveValue: { [weak self] _ in
+        show(nil).sink(receiveValue: { [weak self] _ in
             self?.fetch()
-        })
+        }).store(in: &cancellables)
     }
 
     func fetch() {
         run {
-            let fetchRequest = CustomFieldEntity.sortedFetchRequest
-            let entities = try context.fetch(fetchRequest)
-            items = entities.map(CustomFieldsListItem.init)
+            try dataSource.fetch()
         }
     }
 

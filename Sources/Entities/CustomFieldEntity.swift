@@ -21,4 +21,8 @@ final class CustomFieldEntity: NSManagedObject, Managed {
     func add(_ scheme: SchemeEntity) {
         schemes.insert(scheme)
     }
+
+    static var defaultSortDescriptors: [NSSortDescriptor] {
+        [NSSortDescriptor(key: #keyPath(name), ascending: true)]
+    }
 }
