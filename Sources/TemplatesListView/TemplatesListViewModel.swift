@@ -1,14 +1,16 @@
 import SwiftUI
 import CoreData
+import Combine
 
 final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     let showNotes: ((TemplateListItem) -> Void)
     let context: NSManagedObjectContext
     let isFolderList = true
-    @Published var items = [TemplateListItem]()
+    @Published var dataSource: DataSource<TemplateEntity, TemplateListItem>
+    var items: [TemplateListItem] { dataSource.items }
     var editTemplate: ((TemplateListItem?) -> Void)
     var title: String = "TemplatesListViewModel"
-    private let fetchedResultsController: NSFetchedResultsController<TemplateEntity>
+    private var cancellable: AnyCancellable?
 
     init(context: NSManagedObjectContext,
          showNotes: @escaping ((TemplateListItem) -> Void),
@@ -16,14 +18,11 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
         self.context = context
         self.showNotes = showNotes
         self.editTemplate = editTemplate
-        fetchedResultsController = NSFetchedResultsController(
-            fetchRequest: TemplateEntity.sortedFetchRequest,
-            managedObjectContext: context,
-            sectionNameKeyPath: nil,
-            cacheName: nil
-        )
+        dataSource = DataSource(context: context, fetchRequest: TemplateEntity.sortedFetchRequest, map: TemplateListItem.init)
         super.init()
-        fetchedResultsController.delegate = self
+        cancellable = dataSource.objectWillChange.sink { _ in
+            self.objectWillChange.send()
+        }
     }
 
     func add() {
@@ -32,9 +31,7 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
 
     func fetch() {
         run {
-            try fetchedResultsController.performFetch()
-            let entities = fetchedResultsController.fetchedObjects ?? []
-            items = entities.map(TemplateListItem.init)
+            try dataSource.fetch()
             log()
         }
     }
@@ -45,12 +42,5 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
 
     func edit(item: TemplateListItem) {
         editTemplate(item)
-    }
-}
-
-extension TemplatesListViewModel: NSFetchedResultsControllerDelegate {
-    func controllerDidChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
-        guard let entities = controller.fetchedObjects as? [TemplateEntity] else { return }
-        items = entities.map(TemplateListItem.init)
     }
 }

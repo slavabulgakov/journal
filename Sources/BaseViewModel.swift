@@ -1,6 +1,6 @@
 import SwiftUI
 
-class BaseViewModel: NSObject, ObservableObject {
+class BaseViewModel: ObservableObject {
     @Published var error: Error?
 
     func run<T>(catching: () throws -> T) -> T? {

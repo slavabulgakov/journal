@@ -1,28 +1,27 @@
 import SwiftUI
 import CoreData
+import Combine
 
 final class NotesListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
-    @Published var items = [NoteListItem]()
+    var items: [NoteListItem] { dataSource.items }
+    @Published var dataSource: DataSource<NoteEntity, NoteListItem>
     var show: ((NoteListItem?) -> Void)
     var title: String = "NotesListViewModel"
     private let templateListItem: TemplateListItem
-    private let fetchedResultsController: NSFetchedResultsController<NoteEntity>
+    private var cancellable: AnyCancellable?
 
     init(context: NSManagedObjectContext, templateListItem: TemplateListItem, show: @escaping ((NoteListItem?) -> Void)) {
         self.context = context
         self.templateListItem = templateListItem
         self.show = show
-        let request = NoteEntity.sortedFetchRequest
-        request.predicate = NSPredicate(format: "%K == %@", #keyPath(NoteEntity.template), templateListItem.entity)
-        fetchedResultsController = NSFetchedResultsController(
-            fetchRequest: request,
-            managedObjectContext: context,
-            sectionNameKeyPath: nil,
-            cacheName: nil
-        )
+        let fetchRequest = NoteEntity.sortedFetchRequest
+        fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(NoteEntity.template), templateListItem.entity)
+        dataSource = DataSource(context: context, fetchRequest: fetchRequest, map: NoteListItem.init)
         super.init()
-        fetchedResultsController.delegate = self
+        cancellable = dataSource.objectWillChange.sink { _ in
+            self.objectWillChange.send()
+        }
     }
 
     func add() {
@@ -32,9 +31,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel {
     func fetch() {
         log()
         run {
-            try fetchedResultsController.performFetch()
-            let entities = fetchedResultsController.fetchedObjects ?? []
-            items = entities.map(NoteListItem.init)
+            try dataSource.fetch()
         }
     }
 
@@ -43,12 +40,5 @@ final class NotesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func edit(item: NoteListItem) {
-    }
-}
-
-extension NotesListViewModel: NSFetchedResultsControllerDelegate {
-    func controllerDidChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
-        guard let entities = controller.fetchedObjects as? [NoteEntity] else { return }
-        items = entities.map(NoteListItem.init)
     }
 }
