@@ -9,7 +9,7 @@ protocol ListItem: ObservableObject, Identifiable {
     var canEdit: Bool { get }
 }
 
-protocol ListViewModel: ObservableObject where Self: BaseViewModel {
+protocol ListViewModel: BaseViewModel, ObservableObject {
     associatedtype Item: ListItem
     var items: [Item] { get }
     var title: String { get }

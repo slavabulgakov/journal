@@ -28,7 +28,9 @@ final class Presenter {
     }
 
     func back() {
-        source?.navigationController?.popViewController(animated: true)
+        guard let source = source else { return }
+        source.navigationController?.popToViewController(source, animated: false)
+        source.navigationController?.popViewController(animated: true)
     }
 }
 

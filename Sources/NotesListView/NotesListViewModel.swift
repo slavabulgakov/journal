@@ -53,6 +53,8 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, ConcreteListener {
     }
 
     func deleted(_ entity: TemplateEntity) {
-        DispatchQueue.main.async(execute: back)
+        DispatchQueue.main.async {
+            self.alert = Alert(title: "This template \"\(entity.title)\" was deleted.", okay: { [weak self] in self?.back() })
+        }
     }
 }

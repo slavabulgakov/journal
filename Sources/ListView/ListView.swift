@@ -18,6 +18,7 @@ struct ListView<T: ListViewModel>: View {
             Button("add", action: viewModel.add)
         })
         .errorAlert(error: $viewModel.error)
+        .show(alert: $viewModel.alert)
     }
 
     @ViewBuilder
