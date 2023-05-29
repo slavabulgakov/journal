@@ -4,10 +4,11 @@ import SwiftUI
 import Combine
 
 final class ScreenFactory {
-    let context: NSManagedObjectContext
+    private let coreData: CoreData
+    private var context: NSManagedObjectContext { coreData.viewContext }
 
-    init(context: NSManagedObjectContext) {
-        self.context = context
+    init(coreData: CoreData) {
+        self.coreData = coreData
     }
 
     func makeTemplatesListView() -> UIViewController {
@@ -41,11 +42,12 @@ final class ScreenFactory {
     func makeNotesView(_ templateListItem: TemplateListItem) -> UIViewController {
         withPresenter(make: { presenter in
             let notesViewModel = NotesListViewModel(
-                context: context,
-                templateListItem: templateListItem,
+                coreData: coreData,
+                entity: templateListItem.entity,
                 show: { noteListItem in
                     presenter.show(self.makeNoteView(templateListItem, noteListItem: noteListItem, editing: noteListItem == nil))
-                }
+                },
+                back: presenter.back
             )
             return UIHostingController(rootView: ListView(viewModel: notesViewModel))
         })

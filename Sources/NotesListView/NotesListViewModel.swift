@@ -2,26 +2,30 @@ import SwiftUI
 import CoreData
 import Combine
 
-final class NotesListViewModel: BaseViewModel, ListViewModel {
-    let context: NSManagedObjectContext
+final class NotesListViewModel: BaseViewModel, ListViewModel, ConcreteListener {
+    var context: NSManagedObjectContext { coreData.viewContext }
     var items: [NoteListItem] { dataSource.items }
     @Published var dataSource: DataSource<NoteEntity, NoteListItem>
-    var show: ((NoteListItem?) -> Void)
-    var title: String = "NotesListViewModel"
-    private let templateListItem: TemplateListItem
-    private var cancellable: AnyCancellable?
+    @Published var entity: TemplateEntity
+    var title: String { entity.title }
+    private let show: ((NoteListItem?) -> Void)
+    private let back: () -> Void
+    private let coreData: CoreData
+    private var cancellables = [AnyCancellable]()
 
-    init(context: NSManagedObjectContext, templateListItem: TemplateListItem, show: @escaping ((NoteListItem?) -> Void)) {
-        self.context = context
-        self.templateListItem = templateListItem
+    init(coreData: CoreData, entity: TemplateEntity, show: @escaping ((NoteListItem?) -> Void), back: @escaping () -> Void) {
+        self.coreData = coreData
+        self.entity = entity
         self.show = show
+        self.back = back
         let fetchRequest = NoteEntity.sortedFetchRequest
-        fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(NoteEntity.template), templateListItem.entity)
-        dataSource = DataSource(context: context, fetchRequest: fetchRequest, map: NoteListItem.init)
+        fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(NoteEntity.template), entity)
+        dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: NoteListItem.init)
         super.init()
-        cancellable = dataSource.objectWillChange.sink { _ in
+        dataSource.objectWillChange.sink(receiveValue: { _ in
             self.objectWillChange.send()
-        }
+        }).store(in: &cancellables)
+        coreData.add(listener: self).store(in: &cancellables)
     }
 
     func add() {
@@ -40,5 +44,15 @@ final class NotesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func edit(item: NoteListItem) {
+    }
+
+    func updated(_ entity: TemplateEntity) {
+        DispatchQueue.main.async {
+            self.entity = entity
+        }
+    }
+
+    func deleted(_ entity: TemplateEntity) {
+        DispatchQueue.main.async(execute: back)
     }
 }

@@ -1,9 +1,11 @@
 import CoreData
+import Combine
 
 final class CoreData {
     var viewContext: NSManagedObjectContext { persistentContainer.viewContext }
     private let lastHistoryTokenKey = "last_history_token"
     private let defaults = UserDefaults.standard
+    private var listeners = [RefBox<(Listener)?>]()
     private lazy var persistentContainer: NSPersistentCloudKitContainer = {
         makePersistentContainer()
     }()
@@ -19,6 +21,33 @@ final class CoreData {
                 await self.fetchPersistentHistory()
             }
         }
+        NotificationCenter.default.addObserver(forName: .NSManagedObjectContextObjectsDidChange, object: nil, queue: nil) { [weak self] notification in
+            guard let self = self else { return }
+            let listeners = self.listeners.compactMap(\.value)
+            let updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> ?? []
+            for managedObject in updated {
+                for listener in listeners {
+                    listener.updateIfNeeded(managedObject)
+                }
+            }
+
+            let deleted = notification.userInfo?[NSDeletedObjectsKey] as? Set<NSManagedObject> ?? []
+            for managedObject in deleted {
+                for listener in listeners {
+                    listener.deleteIfNeeded(managedObject)
+                }
+            }
+        }
+    }
+
+    func add(listener: Listener) -> AnyCancellable {
+        let box = RefBox({ [weak listener] in listener })
+        listeners.append(box)
+        return AnyCancellable({ [weak self] in
+            if let index = self?.listeners.firstIndex(where: { $0 === box }) {
+                self?.listeners.remove(at: index)
+            }
+        })
     }
 
     private func fetchPersistentHistory() async {
