@@ -15,6 +15,7 @@
 		763DF1FE2A0952B1000D395E /* CoreData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763DF1FD2A0952B1000D395E /* CoreData.swift */; };
 		764F8C832A24C4AA0078F237 /* RefBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764F8C822A24C4AA0078F237 /* RefBox.swift */; };
 		764F8C862A24C4ED0078F237 /* Listener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764F8C852A24C4ED0078F237 /* Listener.swift */; };
+		764F8C882A24D4470078F237 /* UIHostingController+title.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764F8C872A24D4470078F237 /* UIHostingController+title.swift */; };
 		7659059E29CB7C50003CDF75 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7659059D29CB7C50003CDF75 /* View+ErrorAlert.swift */; };
 		76619B8429F574FE00C78B52 /* TemplateEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76619B8329F574FE00C78B52 /* TemplateEntity.swift */; };
 		76619B8629F5A7A100C78B52 /* NoteEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76619B8529F5A7A100C78B52 /* NoteEntity.swift */; };
@@ -68,6 +69,7 @@
 		763DF1FD2A0952B1000D395E /* CoreData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreData.swift; sourceTree = "<group>"; };
 		764F8C822A24C4AA0078F237 /* RefBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefBox.swift; sourceTree = "<group>"; };
 		764F8C852A24C4ED0078F237 /* Listener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Listener.swift; sourceTree = "<group>"; };
+		764F8C872A24D4470078F237 /* UIHostingController+title.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIHostingController+title.swift"; sourceTree = "<group>"; };
 		7659059D29CB7C50003CDF75 /* View+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ErrorAlert.swift"; sourceTree = "<group>"; };
 		76619B8329F574FE00C78B52 /* TemplateEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateEntity.swift; sourceTree = "<group>"; };
 		76619B8529F5A7A100C78B52 /* NoteEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteEntity.swift; sourceTree = "<group>"; };
@@ -230,6 +232,7 @@
 				768573AF29CE175200945BB4 /* Optional.swift */,
 				76B614562A0FE0E1002DC470 /* Log.swift */,
 				764F8C822A24C4AA0078F237 /* RefBox.swift */,
+				764F8C872A24D4470078F237 /* UIHostingController+title.swift */,
 			);
 			path = Util;
 			sourceTree = "<group>";
@@ -391,6 +394,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				766481A929C2110500F0FE1C /* CustomFieldsListViewModel.swift in Sources */,
+				764F8C882A24D4470078F237 /* UIHostingController+title.swift in Sources */,
 				76B614572A0FE0E1002DC470 /* Log.swift in Sources */,
 				76DE5C6529C2350700923F0D /* Action.swift in Sources */,
 				764F8C832A24C4AA0078F237 /* RefBox.swift in Sources */,

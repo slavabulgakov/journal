@@ -18,7 +18,7 @@ final class ScreenFactory {
             }, editTemplate: { templateListItem in
                 presenter.show(self.makeTemplateView(templateListItem))
             })
-            return UIHostingController(rootView: ListView(viewModel: templatesListViewModel))
+            return UIHostingController(rootView: ListView(viewModel: templatesListViewModel), title: templatesListViewModel.title)
         })
     }
 
@@ -35,7 +35,7 @@ final class ScreenFactory {
                     }
                 }
             )
-            return UIHostingController(rootView: NoteView(viewModel: noteViewModel))
+            return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
     }
 
@@ -49,7 +49,7 @@ final class ScreenFactory {
                 },
                 back: presenter.back
             )
-            return UIHostingController(rootView: ListView(viewModel: notesViewModel))
+            return UIHostingController(rootView: ListView(viewModel: notesViewModel), title: notesViewModel.title)
         })
     }
 
@@ -65,7 +65,7 @@ final class ScreenFactory {
                     }
                 }
             )
-            return UIHostingController(rootView: TemplateView(viewModel: templateViewModel))
+            return UIHostingController(rootView: TemplateView(viewModel: templateViewModel), title: templateViewModel.title)
         }
     }
 
@@ -76,7 +76,7 @@ final class ScreenFactory {
                     self.makeCustomFieldView(entity, selectItem: selectItem)
                 })
             })
-            return UIHostingController(rootView: ListView(viewModel: viewModel))
+            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
         }
     }
 
@@ -90,7 +90,7 @@ final class ScreenFactory {
                 })
             }, back: presenter.dismiss, selectItem: selectItem)
             let customFieldView = CustomFieldView(viewModel: viewModel)
-            return UIHostingController(rootView: customFieldView)
+            return UIHostingController(rootView: customFieldView, title: viewModel.title)
         }
     }
 
@@ -114,13 +114,13 @@ final class ScreenFactory {
                     self.makeSchemeView(item, back: { back(()) })
                 }
             })
-            return UIHostingController(rootView: ListView(viewModel: viewModel))
+            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
         }
     }
 
     func makeSchemeView(_ schemeListItem: SchemeListItem?, back: @escaping () -> Void) -> UIViewController {
         let schemeViewModel = SchemeViewModel(context: context, entity: schemeListItem?.entity, back: back)
-        return UIHostingController(rootView: SchemeView(viewModel: schemeViewModel))
+        return UIHostingController(rootView: SchemeView(viewModel: schemeViewModel), title: schemeViewModel.title)
     }
 
     func makeMainView() -> UIViewController {
@@ -134,7 +134,7 @@ final class ScreenFactory {
             for (id, item) in items.enumerated() {
                 mainViewModel.add(id: id, title: item.title, show: item.show)
             }
-            return UIHostingController(rootView: MainListView(viewModel: mainViewModel))
+            return UIHostingController(rootView: MainListView(viewModel: mainViewModel), title: mainViewModel.title)
         })
     }
 }
