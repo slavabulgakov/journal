@@ -6,25 +6,21 @@ import SwiftUI
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     private let coreData = CoreData()
+    private lazy var factory = ScreenFactory(coreData: coreData)
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let window = JournalWindow()
-        let factory = ScreenFactory(coreData: coreData)
         let nc = UINavigationController()
         nc.viewControllers = factory.makeInitialViewControllers()
         window.rootViewController = nc
         window.makeKeyAndVisible()
         self.window = window
-        NotificationCenter.default.addObserver(forName: .displayableEntityHasBeenDeleted, object: nil, queue: .main) { [weak self, weak nc, weak factory] _ in
-            guard let self, let nc = nc, let factory = factory else { return }
-            self.resetViewControllersHierarchy(nc: nc, factory: factory)
+        NotificationCenter.default.addObserver(forName: .displayableEntityHasBeenDeleted, object: nil, queue: .main) { [weak self] _ in
+            guard let self = self else { return }
+            nc.dismiss(animated: false)
+            nc.setViewControllers(self.factory.makeInitialViewControllers(), animated: false)
         }
         return true
-    }
-    
-    private func resetViewControllersHierarchy(nc: UINavigationController, factory: ScreenFactory) {
-        nc.dismiss(animated: false)
-        nc.setViewControllers(factory.makeInitialViewControllers(), animated: false)
     }
 }
 
