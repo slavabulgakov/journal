@@ -26,14 +26,24 @@ final class ImportViewController: UIViewController {
             webView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         ])
         webView.load(URLRequest(url: URL(string: string)!))
+        
+        let button = UIButton(type: .system)
+        button.setTitle("refresh", for: .normal)
+        button.addTarget(self, action: #selector(refresh), for: .touchUpInside)
+        button.frame = CGRect(x: 100, y: 100, width: 100, height: 44)
+        view.addSubview(button)
+    }
+    
+    @objc func refresh() {
+        log(log: "url: \(webView.url?.absoluteString)")
     }
 }
 
 extension ImportViewController: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        print("url: \(webView.url?.absoluteString)")
+        log(log: "url: \(webView.url?.absoluteString)")
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-            print("url2: \(webView.url?.absoluteString)")
+            log(log: "url2: \(webView.url?.absoluteString)")
         }
     }
 }
