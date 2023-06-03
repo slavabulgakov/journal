@@ -137,4 +137,8 @@ final class ScreenFactory {
             return UIHostingController(rootView: MainListView(viewModel: mainViewModel), title: mainViewModel.title)
         })
     }
+    
+    func makeInitialViewControllers() -> [UIViewController] {
+        [makeMainView(), makeTemplatesListView()]
+    }
 }
