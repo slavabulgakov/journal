@@ -5,7 +5,7 @@ final class CoreData {
     var viewContext: NSManagedObjectContext { persistentContainer.viewContext }
     private let lastHistoryTokenKey = "last_history_token"
     private let defaults = UserDefaults.standard
-    private var listeners = [RefBox<(Listener)?>]()
+    private var listeners = [RefBox<(AnyEntityListener)?>]()
     private lazy var persistentContainer: NSPersistentCloudKitContainer = {
         makePersistentContainer()
     }()
@@ -40,7 +40,7 @@ final class CoreData {
         }
     }
 
-    func add(listener: Listener) -> AnyCancellable {
+    func add(listener: AnyEntityListener) -> AnyCancellable {
         let box = RefBox({ [weak listener] in listener })
         listeners.append(box)
         return AnyCancellable({ [weak self] in

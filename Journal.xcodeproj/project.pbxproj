@@ -14,7 +14,7 @@
 		763127EB2A111A54002DD2A2 /* ListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763127EA2A111A54002DD2A2 /* ListItemView.swift */; };
 		763DF1FE2A0952B1000D395E /* CoreData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763DF1FD2A0952B1000D395E /* CoreData.swift */; };
 		764F8C832A24C4AA0078F237 /* RefBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764F8C822A24C4AA0078F237 /* RefBox.swift */; };
-		764F8C862A24C4ED0078F237 /* Listener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764F8C852A24C4ED0078F237 /* Listener.swift */; };
+		764F8C862A24C4ED0078F237 /* EntityListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764F8C852A24C4ED0078F237 /* EntityListener.swift */; };
 		764F8C882A24D4470078F237 /* UIHostingController+title.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764F8C872A24D4470078F237 /* UIHostingController+title.swift */; };
 		76619B8429F574FE00C78B52 /* TemplateEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76619B8329F574FE00C78B52 /* TemplateEntity.swift */; };
 		76619B8629F5A7A100C78B52 /* NoteEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76619B8529F5A7A100C78B52 /* NoteEntity.swift */; };
@@ -69,7 +69,7 @@
 		763127EA2A111A54002DD2A2 /* ListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListItemView.swift; sourceTree = "<group>"; };
 		763DF1FD2A0952B1000D395E /* CoreData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreData.swift; sourceTree = "<group>"; };
 		764F8C822A24C4AA0078F237 /* RefBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefBox.swift; sourceTree = "<group>"; };
-		764F8C852A24C4ED0078F237 /* Listener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Listener.swift; sourceTree = "<group>"; };
+		764F8C852A24C4ED0078F237 /* EntityListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityListener.swift; sourceTree = "<group>"; };
 		764F8C872A24D4470078F237 /* UIHostingController+title.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIHostingController+title.swift"; sourceTree = "<group>"; };
 		76619B8329F574FE00C78B52 /* TemplateEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateEntity.swift; sourceTree = "<group>"; };
 		76619B8529F5A7A100C78B52 /* NoteEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteEntity.swift; sourceTree = "<group>"; };
@@ -152,7 +152,7 @@
 			isa = PBXGroup;
 			children = (
 				763DF1FD2A0952B1000D395E /* CoreData.swift */,
-				764F8C852A24C4ED0078F237 /* Listener.swift */,
+				764F8C852A24C4ED0078F237 /* EntityListener.swift */,
 			);
 			path = CoreData;
 			sourceTree = "<group>";
@@ -442,7 +442,7 @@
 				76DE5C5029C2316900923F0D /* NoteListItem.swift in Sources */,
 				7697911329E2EB32004A9BEC /* SchemeListItem.swift in Sources */,
 				76FA976A29C5E36F0031F9F9 /* String+Error.swift in Sources */,
-				764F8C862A24C4ED0078F237 /* Listener.swift in Sources */,
+				764F8C862A24C4ED0078F237 /* EntityListener.swift in Sources */,
 				76DE5C6029C2338900923F0D /* FieldViewModel.swift in Sources */,
 				760678AD29FC3AFA000C9B86 /* Kind.swift in Sources */,
 			);

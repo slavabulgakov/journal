@@ -2,7 +2,7 @@ import SwiftUI
 import CoreData
 import Combine
 
-final class NotesListViewModel: BaseViewModel, ListViewModel, ConcreteListener {
+final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     var context: NSManagedObjectContext { coreData.viewContext }
     var items: [NoteListItem] { dataSource.items }
     @Published var dataSource: DataSource<NoteEntity, NoteListItem>
