@@ -82,7 +82,7 @@ final class ScreenFactory {
 
     func makeCustomFieldView(_ item: CustomFieldsListItem?, selectItem: @escaping (CustomFieldsListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let viewModel = CustomFieldViewModel(context: context, item: item, selectScheme: {
+            let viewModel = CustomFieldViewModel(coreData: coreData, item: item, selectScheme: {
                 presenter.presentPicker(make: self.makeSchemesListView)
             }, editScheme: { schemeListItem in
                 presenter.presentPicker(make: { back in

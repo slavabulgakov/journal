@@ -1,7 +1,7 @@
 import CoreData
 import Combine
 
-final class CustomFieldViewModel: BaseViewModel {
+final class CustomFieldViewModel: BaseViewModel, EntityListener {
     let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
     let selectItem: (CustomFieldsListItem) -> Void
     let back: () -> Void
@@ -16,10 +16,11 @@ final class CustomFieldViewModel: BaseViewModel {
         }
     }
     @Published var isSaved = true
-    private let context: NSManagedObjectContext
+    private let coreData: CoreData
     private let editScheme: (SchemeListItem) -> AnyPublisher<Void, Never>
+    private var context: NSManagedObjectContext { coreData.viewContext }
     private var entity: CustomFieldEntity?
-    private var cancellable: AnyCancellable?
+    private var cancellables = [AnyCancellable]()
     private var savedTitle: String {
         entity?.name ?? ""
     }
@@ -27,7 +28,7 @@ final class CustomFieldViewModel: BaseViewModel {
         entity?.orderedSchemes.map(SchemeListItem.init) ?? []
     }
 
-    init(context: NSManagedObjectContext,
+    init(coreData: CoreData,
          item: CustomFieldsListItem?,
          selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>,
          editScheme: @escaping (SchemeListItem) -> AnyPublisher<Void, Never>,
@@ -35,11 +36,13 @@ final class CustomFieldViewModel: BaseViewModel {
          selectItem: @escaping (CustomFieldsListItem) -> Void) {
         title = item?.entity.name ?? ""
         self.entity = item?.entity
-        self.context = context
+        self.coreData = coreData
         self.selectScheme = selectScheme
         self.editScheme = editScheme
         self.back = back
         self.selectItem = selectItem
+        super.init()
+        coreData.add(listener: self).store(in: &cancellables)
     }
 
     func fetch() {
@@ -72,11 +75,11 @@ final class CustomFieldViewModel: BaseViewModel {
     }
 
     func addScheme() {
-        cancellable = selectScheme().sink(receiveValue: { schemeViewModel in
+        selectScheme().sink(receiveValue: { schemeViewModel in
             if !self.schemes.contains(where: { $0.id == schemeViewModel.id }) {
                 self.schemes.append(SchemeListItem(entity: schemeViewModel.entity))
             }
-        })
+        }).store(in: &cancellables)
     }
 
     private func checkIsSaved() {
@@ -88,8 +91,19 @@ final class CustomFieldViewModel: BaseViewModel {
     }
 
     func edit(item: SchemeListItem) {
-        cancellable = editScheme(item).sink { [weak self] in
+        editScheme(item).sink { [weak self] in
             self?.fetch()
+        }.store(in: &cancellables)
+    }
+    
+    func updated(_ entity: CustomFieldEntity) {
+        DispatchQueue.main.async {
+            self.entity = entity
+            self.title = entity.name
         }
+    }
+    
+    func deleted(_ entity: CustomFieldEntity) {
+        NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }
