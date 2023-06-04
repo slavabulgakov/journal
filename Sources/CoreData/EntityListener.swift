@@ -7,7 +7,6 @@ protocol AnyEntityListener: AnyObject {
 
 protocol EntityListener: AnyEntityListener {
     associatedtype T: NSManagedObject
-    var entity: T { get }
     func updated(_ entity: T)
     func deleted(_ entity: T)
 }

@@ -25,7 +25,7 @@ final class ScreenFactory {
     func makeNoteView(_ templateListItem: TemplateListItem, noteListItem: NoteListItem?, editing: Bool) -> UIViewController {
         withPresenter { presenter in
             let noteViewModel = NoteViewModel(
-                context: context,
+                coreData: coreData,
                 entity: noteListItem?.entity,
                 templateListItem: templateListItem,
                 editing: editing,
