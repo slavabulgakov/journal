@@ -47,9 +47,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     }
 
     func updated(_ entity: TemplateEntity) {
-        DispatchQueue.main.async {
-            self.entity = entity
-        }
+        self.entity = entity
     }
 
     func deleted(_ entity: TemplateEntity) {

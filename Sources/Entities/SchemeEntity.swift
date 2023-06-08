@@ -13,4 +13,8 @@ final class SchemeEntity: NSManagedObject, Managed {
         self.name = name
         self.url = url
     }
+    
+    static var defaultSortDescriptors: [NSSortDescriptor] {
+        [NSSortDescriptor(key: #keyPath(name), ascending: true)]
+    }
 }

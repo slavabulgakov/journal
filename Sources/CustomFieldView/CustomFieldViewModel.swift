@@ -21,11 +21,14 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
     private var context: NSManagedObjectContext { coreData.viewContext }
     private var entity: CustomFieldEntity?
     private var cancellables = [AnyCancellable]()
+    private var dataSource: DataSource<SchemeEntity, SchemeListItem>?
+    private var savedSchemes = [SchemeListItem]() {
+        didSet {
+            checkIsSaved()
+        }
+    }
     private var savedTitle: String {
         entity?.name ?? ""
-    }
-    private var savedSchemes: [SchemeListItem] {
-        entity?.orderedSchemes.map(SchemeListItem.init) ?? []
     }
 
     init(coreData: CoreData,
@@ -41,12 +44,25 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
         self.editScheme = editScheme
         self.back = back
         self.selectItem = selectItem
+        if let entity = entity {
+            let fetchRequest = SchemeEntity.sortedFetchRequest
+            fetchRequest.predicate = NSPredicate(format: "ANY fields.id == %@", entity.id as CVarArg)
+            dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: SchemeListItem.init)
+        }
         super.init()
         coreData.add(listener: self).store(in: &cancellables)
+        dataSource?.$items.sink(receiveValue: { [weak self] items in
+            guard let self = self else { return }
+            self.schemes = items
+            self.savedSchemes = items
+        }).store(in: &cancellables)
     }
 
     func fetch() {
-        schemes = savedSchemes
+        log()
+        run {
+            try dataSource?.fetch()
+        }
     }
 
     func saveButtonTap() {
@@ -97,10 +113,9 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
     }
     
     func updated(_ entity: CustomFieldEntity) {
-        DispatchQueue.main.async {
-            self.entity = entity
-            self.title = entity.name
-        }
+        self.entity = entity
+        title = entity.name
+        log(log: "entity.name: \(entity.name)")
     }
     
     func deleted(_ entity: CustomFieldEntity) {

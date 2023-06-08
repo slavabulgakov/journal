@@ -76,11 +76,9 @@ final class NoteViewModel: BaseViewModel, EntityListener {
     }
     
     func updated(_ entity: NoteEntity) {
-        DispatchQueue.main.async {
-            self.entity = entity
-            self.title = entity.title
-            self.loadFields()
-        }
+        self.entity = entity
+        title = entity.title
+        loadFields()
     }
     
     func deleted(_ entity: NoteEntity) {
