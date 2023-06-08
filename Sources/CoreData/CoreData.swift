@@ -21,11 +21,13 @@ final class CoreData {
                 await self.fetchPersistentHistory()
             }
         }
-        NotificationCenter.default.addObserver(forName: .NSManagedObjectContextObjectsDidChange, object: nil, queue: nil) { [weak self] notification in
+        NotificationCenter.default.addObserver(forName: .NSManagedObjectContextObjectsDidChange, object: viewContext, queue: nil) { [weak self] notification in
             guard let self = self else { return }
             let listeners = self.listeners.compactMap(\.value)
             let updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> ?? []
-            for managedObject in updated {
+            let refreshed = notification.userInfo?[NSRefreshedObjectsKey] as? Set<NSManagedObject> ?? []
+            let updatedAndRefreshed = updated.union(refreshed)
+            for managedObject in updatedAndRefreshed {
                 for listener in listeners {
                     listener.updateIfNeeded(managedObject)
                 }
@@ -54,28 +56,21 @@ final class CoreData {
         do {
             try await fetchPersistentHistoryTransactionsAndChanges()
         } catch {
-            log(log: error.localizedDescription)
+            log(log: error.localizedDescription, type: .error)
         }
     }
 
     private func fetchPersistentHistoryTransactionsAndChanges() async throws {
         let taskContext = newTaskContext()
         taskContext.name = "persistentHistoryContext"
-        log(log: "Start fetching persistent history changes from the store...")
 
         try await taskContext.perform {
             let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken)
             let historyResult = try taskContext.execute(changeRequest) as? NSPersistentHistoryResult
             if let history = historyResult?.result as? [NSPersistentHistoryTransaction], !history.isEmpty {
                 self.mergePersistentHistoryChanges(from: history)
-                return
             }
-
-            log(log: "No persistent history transactions found.")
-            throw "Persistent History Change Error"
         }
-
-        log(log: "Finished merging history changes.")
     }
 
     private func mergePersistentHistoryChanges(from history: [NSPersistentHistoryTransaction]) {
