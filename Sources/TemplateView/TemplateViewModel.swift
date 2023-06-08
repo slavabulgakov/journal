@@ -2,25 +2,29 @@ import SwiftUI
 import CoreData
 import Combine
 
-final class TemplateViewModel: BaseViewModel {
+final class TemplateViewModel: BaseViewModel, EntityListener {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
-    private let context: NSManagedObjectContext
     private let back: () -> Void
+    private let coreData: CoreData
     private(set) var entity: TemplateEntity?
+    private var cancellable: AnyCancellable?
+    private var context: NSManagedObjectContext { coreData.viewContext }
 
     init(
-        context: NSManagedObjectContext,
+        coreData: CoreData,
         entity: TemplateEntity?,
         back: @escaping () -> Void,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
     ) {
-        self.context = context
+        self.coreData = coreData
         title = entity?.title ?? ""
         self.entity = entity
         self.back = back
         self.addCustomField = addCustomField
+        super.init()
+        cancellable = coreData.add(listener: self)
     }
 
     func add() {
@@ -61,5 +65,16 @@ final class TemplateViewModel: BaseViewModel {
                     )
                 })
         }
+    }
+    
+    func updated(_ entity: TemplateEntity) {
+        guard entity.objectID == self.entity?.objectID else { return }
+        self.entity = entity
+        title = entity.title
+        loadFields()
+    }
+    
+    func deleted(_ entity: TemplateEntity) {
+        NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

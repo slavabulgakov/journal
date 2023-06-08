@@ -28,7 +28,7 @@ struct TemplateView: View {
 struct TemplateView_Previews: PreviewProvider {
     static var previews: some View {
         let viewModel = TemplateViewModel(
-            context: NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType),
+            coreData: CoreData(),
             entity: nil,
             back: {},
             addCustomField: { Empty().eraseToAnyPublisher() }

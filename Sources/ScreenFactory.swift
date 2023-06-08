@@ -56,7 +56,7 @@ final class ScreenFactory {
     func makeTemplateView(_ templateListItem: TemplateListItem?) -> UIViewController {
         withPresenter { presenter in
             let templateViewModel = TemplateViewModel(
-                context: context,
+                coreData: coreData,
                 entity: templateListItem?.entity,
                 back: presenter.back,
                 addCustomField: {
