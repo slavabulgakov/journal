@@ -96,7 +96,7 @@ final class ScreenFactory {
 
     func makeSchemesListView(selectScheme: ((SchemeListItem) -> Void)?) -> UIViewController {
         withPresenter { presenter in
-            let viewModel = SchemesListViewModel(context: context, isEditShown: selectScheme != nil, action: { action in
+            let viewModel = SchemesListViewModel(coreData: coreData, isEditShown: selectScheme != nil, action: { action in
                 let item: SchemeListItem?
                 switch (action, selectScheme) {
                 case (.select(let schemeListItem), let selectScheme?):

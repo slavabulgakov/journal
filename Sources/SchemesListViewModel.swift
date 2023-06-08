@@ -10,15 +10,22 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
     }
     @Published var items = [SchemeListItem]()
     var title: String = "SchemesListViewModel"
-    let context: NSManagedObjectContext
+    var context: NSManagedObjectContext { coreData.viewContext }
     private let action: (Action) -> AnyPublisher<Void, Never>
     private let isEditShown: Bool
+    private let coreData: CoreData
     private var cancellable: AnyCancellable?
+    private var dataSource: DataSource<SchemeEntity, SchemeListItem>
 
-    init(context: NSManagedObjectContext, isEditShown: Bool, action: @escaping (Action) -> AnyPublisher<Void, Never>) {
-        self.context = context
+    init(coreData: CoreData, isEditShown: Bool, action: @escaping (Action) -> AnyPublisher<Void, Never>) {
+        self.coreData = coreData
         self.action = action
         self.isEditShown = isEditShown
+        dataSource = DataSource(context: coreData.viewContext, fetchRequest: SchemeEntity.sortedFetchRequest, map: {
+            SchemeListItem(entity: $0, canEdit: isEditShown)
+        })
+        super.init()
+        dataSource.$items.assign(to: &$items)
     }
 
     func add() {
@@ -29,9 +36,7 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
 
     func fetch() {
         run {
-            let fetchRequest = SchemeEntity.sortedFetchRequest
-            let entities = try context.fetch(fetchRequest)
-            items = entities.map({ SchemeListItem(entity: $0, canEdit: isEditShown) })
+            try dataSource.fetch()
         }
     }
 
