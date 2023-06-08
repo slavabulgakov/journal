@@ -47,6 +47,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     }
 
     func updated(_ entity: TemplateEntity) {
+        guard entity.objectID == self.entity.objectID else { return }
         self.entity = entity
     }
 

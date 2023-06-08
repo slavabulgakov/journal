@@ -113,6 +113,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
     }
     
     func updated(_ entity: CustomFieldEntity) {
+        guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
         title = entity.name
         log(log: "entity.name: \(entity.name)")

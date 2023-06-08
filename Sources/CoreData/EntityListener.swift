@@ -18,7 +18,7 @@ extension EntityListener {
 
 extension EntityListener {
     func updateIfNeeded(_ entity: NSManagedObject) {
-        guard let concreteEntity = entity as? T, concreteEntity.objectID == entity.objectID else { return }
+        guard let concreteEntity = entity as? T else { return }
         updated(concreteEntity)
     }
 

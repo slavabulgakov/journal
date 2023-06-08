@@ -76,6 +76,7 @@ final class NoteViewModel: BaseViewModel, EntityListener {
     }
     
     func updated(_ entity: NoteEntity) {
+        guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
         title = entity.title
         loadFields()

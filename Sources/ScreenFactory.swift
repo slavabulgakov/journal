@@ -119,7 +119,7 @@ final class ScreenFactory {
     }
 
     func makeSchemeView(_ schemeListItem: SchemeListItem?, back: @escaping () -> Void) -> UIViewController {
-        let schemeViewModel = SchemeViewModel(context: context, entity: schemeListItem?.entity, back: back)
+        let schemeViewModel = SchemeViewModel(coreData: coreData, entity: schemeListItem?.entity, back: back)
         return UIHostingController(rootView: SchemeView(viewModel: schemeViewModel), title: schemeViewModel.title)
     }
 

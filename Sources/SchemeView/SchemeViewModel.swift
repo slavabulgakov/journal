@@ -1,18 +1,22 @@
 import CoreData
+import Combine
 
-final class SchemeViewModel: ObservableObject {
-    let entity: SchemeEntity?
-    private let context: NSManagedObjectContext
-    var title: String
-    var url: String
+final class SchemeViewModel: ObservableObject, EntityListener {
+    var entity: SchemeEntity?
+    @Published var title: String
+    @Published var url: String
     private let back: (()) -> Void
+    private let coreData: CoreData
+    private var context: NSManagedObjectContext { coreData.viewContext }
+    private var cancellable: AnyCancellable?
 
-    init(context: NSManagedObjectContext, entity: SchemeEntity?, back: @escaping (()) -> Void) {
-        self.context = context
+    init(coreData: CoreData, entity: SchemeEntity?, back: @escaping (()) -> Void) {
         self.entity = entity
+        self.coreData = coreData
         title = entity?.name ?? ""
         url = entity?.url ?? ""
         self.back = back
+        cancellable = coreData.add(listener: self)
     }
 
     func save() {
@@ -31,5 +35,16 @@ final class SchemeViewModel: ObservableObject {
 
     func cancel() {
         back(())
+    }
+    
+    func updated(_ entity: SchemeEntity) {
+        guard entity.objectID == self.entity?.objectID else { return }
+        self.entity = entity
+        title = entity.name
+        url = entity.url
+    }
+    
+    func deleted(_ entity: SchemeEntity) {
+        NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }
