@@ -21,7 +21,7 @@ struct FieldSection: View {
             ForEach($viewModel.values, id: \.id, content: { value in
                 switch viewModel.kind {
                 case .note:
-                    TextEditor(text: value.text)
+                    TextEditor(text: value.text).frame(minHeight: 50)
                 case .text, .number, .custom, .undefined:
                     TextField("value", text: value.text)
                 }
