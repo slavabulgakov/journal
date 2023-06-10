@@ -6,8 +6,8 @@ struct SchemeView: View {
     var body: some View {
         VStack {
             List {
-                TextField("title", text: $viewModel.title)
-                TextField("url", text: $viewModel.url)
+                TextInput("Title", text: $viewModel.title)
+                TextInput("Url", text: $viewModel.url)
             }
         }
         .navigationTitle("SchemeView")

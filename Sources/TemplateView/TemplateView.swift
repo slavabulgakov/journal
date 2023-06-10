@@ -8,11 +8,11 @@ struct TemplateView: View {
     var body: some View {
         List {
             Section {
-                TextField("title", text: $viewModel.title)
+                TextInput("Title", text: $viewModel.title)
             }
             ForEach(viewModel.fields, content: FieldSection.init)
             Section {
-                Button("add", action: viewModel.add)
+                Button("Add", action: viewModel.add)
             }
         }
         .onAppear(perform: viewModel.loadFields)

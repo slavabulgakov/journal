@@ -18,7 +18,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
     var id: UUID
-    var title: String
+    @Published var title: String
     @Published var values: [Value]
     var value: String { values.map(\.text).joined(separator: ", ") }
     var actions: [Action] {

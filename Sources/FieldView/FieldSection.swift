@@ -7,7 +7,7 @@ struct FieldSection: View {
 
     var body: some View {
         Section {
-            TextField("title", text: $viewModel.title)
+            TextInput("Title", text: $viewModel.title)
             Button(viewModel.kind.description) {
                 showingOptions = true
             }.confirmationDialog("Select", isPresented: $showingOptions) {
@@ -16,14 +16,14 @@ struct FieldSection: View {
                         viewModel.kind = kind
                     }
                 }
-                Button("add field...", action: viewModel.addCustomField)
+                Button("Add field...", action: viewModel.addCustomField)
             }.tint(viewModel.color)
             ForEach($viewModel.values, id: \.id, content: { value in
                 switch viewModel.kind {
                 case .note:
                     TextEditor(text: value.text).frame(minHeight: 50)
                 case .text, .number, .custom, .undefined:
-                    TextField("value", text: value.text)
+                    TextInput("Value", text: value.text)
                 }
             })
         }

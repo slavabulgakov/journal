@@ -15,7 +15,7 @@ struct ListView<T: ListViewModel>: View {
         .onAppear(perform: viewModel.fetch)
         .navigationTitle(viewModel.title)
         .toolbar(content: {
-            Button("add", action: viewModel.add)
+            Button("Add", action: viewModel.add)
         })
         .errorAlert(error: $viewModel.error)
     }

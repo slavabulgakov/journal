@@ -9,13 +9,13 @@ struct NoteView: View {
         List {
             if viewModel.editing {
                 Section {
-                    TextField("title", text: $viewModel.title)
+                    TextInput("Title", text: $viewModel.title)
                 }
                 ForEach(viewModel.fields) { fieldViewModel in
                     FieldSection(viewModel: fieldViewModel).focused($focused)
                 }
                 Section {
-                    Button("add", action: viewModel.add)
+                    Button("Add", action: viewModel.add)
                 }
             } else {
                 Section {

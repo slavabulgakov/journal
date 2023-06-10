@@ -58,6 +58,7 @@
 		76FA976A29C5E36F0031F9F9 /* String+Error.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76FA976929C5E36F0031F9F9 /* String+Error.swift */; };
 		DE4770412A291CE1008B4602 /* JournalWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4770402A291CE1008B4602 /* JournalWindow.swift */; };
 		DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */; };
+		DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED08EFB2A34A0E4004A4177 /* TextInput.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -116,6 +117,7 @@
 		76FA976929C5E36F0031F9F9 /* String+Error.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Error.swift"; sourceTree = "<group>"; };
 		DE4770402A291CE1008B4602 /* JournalWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalWindow.swift; sourceTree = "<group>"; };
 		DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ErrorAlert.swift"; sourceTree = "<group>"; };
+		DED08EFB2A34A0E4004A4177 /* TextInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInput.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -193,6 +195,7 @@
 				76C5EAC529DC836F009AC1C4 /* Presenter.swift */,
 				768053972A1AA8490080598B /* DataSource.swift */,
 				DE4770402A291CE1008B4602 /* JournalWindow.swift */,
+				DED08EFB2A34A0E4004A4177 /* TextInput.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -409,6 +412,7 @@
 				7697911129E17D19004A9BEC /* MainListView.swift in Sources */,
 				7664819E29C2110500F0FE1C /* NotesListViewModel.swift in Sources */,
 				76619B8429F574FE00C78B52 /* TemplateEntity.swift in Sources */,
+				DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */,
 				766481A029C2110500F0FE1C /* MainListViewModel.swift in Sources */,
 				766481A729C2110500F0FE1C /* FieldSection.swift in Sources */,
 				76619B9629F6DC1900C78B52 /* CustomFieldEntity.swift in Sources */,

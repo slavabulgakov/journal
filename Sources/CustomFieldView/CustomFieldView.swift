@@ -8,7 +8,7 @@ struct CustomFieldView: View {
         VStack {
             List {
                 Section {
-                    TextField("title", text: $viewModel.title)
+                    TextInput("Title", text: $viewModel.title)
                 }
                 ForEach(viewModel.schemes) { item in
                     Button(item.title, action: { viewModel.edit(item: item) }).swipeActions {
@@ -20,7 +20,7 @@ struct CustomFieldView: View {
                     }
                 }
                 Section {
-                    Button("add scheme", action: viewModel.addScheme)
+                    Button("Add scheme", action: viewModel.addScheme)
                 }
             }
         }
