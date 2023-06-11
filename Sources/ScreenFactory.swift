@@ -127,7 +127,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let mainViewModel = MainListViewModel()
             let items: [(title: String, show: () -> Void)] = [
-                ("Templates", { presenter.show(self.makeTemplatesListView()) }),
+                ("Folders", { presenter.show(self.makeTemplatesListView()) }),
                 ("Fields", { presenter.show(self.makeFieldsView()) }),
                 ("Schemes", { presenter.show(self.makeSchemesListView(selectScheme: nil)) })
             ]

@@ -9,7 +9,7 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     @Published var dataSource: DataSource<TemplateEntity, TemplateListItem>
     var items: [TemplateListItem] { dataSource.items }
     var editTemplate: ((TemplateListItem?) -> Void)
-    var title: String = "TemplatesListViewModel"
+    var title: String = "Folders"
     private var cancellable: AnyCancellable?
 
     init(context: NSManagedObjectContext,
