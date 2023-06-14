@@ -3,30 +3,37 @@ import CoreData
 import Combine
 
 final class TemplatesListViewModel: BaseViewModel, ListViewModel {
-    let showNotes: ((TemplateListItem) -> Void)
+    struct ShowNotesModel {
+        let entity: TemplateEntity
+        let shouldCreateNewNote: Bool
+    }
     let context: NSManagedObjectContext
     let isFolderList = true
     @Published var dataSource: DataSource<TemplateEntity, TemplateListItem>
     var items: [TemplateListItem] { dataSource.items }
-    var editTemplate: ((TemplateListItem?) -> Void)
+    var editTemplate: ((TemplateListItem?) -> AnyPublisher<TemplateEntity, Never>)
     var title: String = "Folders"
-    private var cancellable: AnyCancellable?
+    private let showNotes: ((ShowNotesModel) -> Void)
+    private var cancellables = [AnyCancellable]()
+    @Published var selection: NSManagedObjectID?
 
     init(context: NSManagedObjectContext,
-         showNotes: @escaping ((TemplateListItem) -> Void),
-         editTemplate: @escaping ((TemplateListItem?) -> Void)) {
+         showNotes: @escaping ((ShowNotesModel) -> Void),
+         editTemplate: @escaping ((TemplateListItem?) -> AnyPublisher<TemplateEntity, Never>)) {
         self.context = context
         self.showNotes = showNotes
         self.editTemplate = editTemplate
         dataSource = DataSource(context: context, fetchRequest: TemplateEntity.sortedFetchRequest, map: TemplateListItem.init)
         super.init()
-        cancellable = dataSource.objectWillChange.sink { _ in
+        dataSource.objectWillChange.sink { _ in
             self.objectWillChange.send()
-        }
+        }.store(in: &cancellables)
     }
 
     func add() {
-        editTemplate(nil)
+        editTemplate(nil).sink(receiveValue: { entity in
+            self.showNotes(ShowNotesModel(entity: entity, shouldCreateNewNote: true))
+        }).store(in: &cancellables)
     }
 
     func fetch() {
@@ -37,10 +44,10 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func tap(item: TemplateListItem) {
-        showNotes(item)
+        showNotes(ShowNotesModel(entity: item.entity, shouldCreateNewNote: false))
     }
 
     func edit(item: TemplateListItem) {
-        editTemplate(item)
+        _ = editTemplate(item)
     }
 }

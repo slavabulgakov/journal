@@ -8,7 +8,7 @@ final class NoteViewModel: BaseViewModel, EntityListener {
     @Published var editing: Bool
     private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
     private let coreData: CoreData
-    private let templateListItem: TemplateListItem
+    private let template: TemplateEntity
     private var context: NSManagedObjectContext { coreData.viewContext }
     private var entity: NoteEntity?
     private var cancellable: AnyCancellable?
@@ -16,14 +16,14 @@ final class NoteViewModel: BaseViewModel, EntityListener {
     init(
         coreData: CoreData,
         entity: NoteEntity?,
-        templateListItem: TemplateListItem,
+        template: TemplateEntity,
         editing: Bool,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
     ) {
         self.coreData = coreData
         self.entity = entity
         title = entity?.title ?? ""
-        self.templateListItem = templateListItem
+        self.template = template
         self.editing = editing
         self.addCustomField = addCustomField
         super.init()
@@ -43,7 +43,7 @@ final class NoteViewModel: BaseViewModel, EntityListener {
     func save() {
         run {
             let data = try JSONEncoder().encode(fields.map(FieldDTO.init))
-            let entity = entity ?? NoteEntity.insert(context: context, template: templateListItem.entity)
+            let entity = entity ?? NoteEntity.insert(context: context, template: template)
             entity.change(title: title, data: data)
             self.entity = entity
             if context.hasChanges {
@@ -59,7 +59,7 @@ final class NoteViewModel: BaseViewModel, EntityListener {
 
     func loadFields() {
         run {
-            let data = try (entity?.data ?? templateListItem.entity.data).unwrap()
+            let data = try (entity?.data ?? template.data).unwrap()
             fields = try JSONDecoder()
                 .decode([FieldDTO].self, from: data)
                 .map({

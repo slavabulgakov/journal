@@ -30,7 +30,8 @@ struct TemplateView_Previews: PreviewProvider {
         let viewModel = TemplateViewModel(
             coreData: CoreData(),
             entity: nil,
-            back: {},
+            edit: { _ in },
+            back: { _ in },
             addCustomField: { Empty().eraseToAnyPublisher() }
         )
 

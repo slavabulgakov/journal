@@ -26,6 +26,10 @@ final class Presenter {
     func dismiss() {
         source?.dismiss(animated: true)
     }
+    
+    func dismiss(completion: @escaping () -> Void) {
+        source?.dismiss(animated: true, completion: completion)
+    }
 
     func back() {
         source?.navigationController?.popViewController(animated: true)
