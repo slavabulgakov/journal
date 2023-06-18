@@ -18,7 +18,12 @@ struct TemplateView: View {
         .onAppear(perform: viewModel.loadFields)
         .navigationTitle("TemplateView")
         .toolbar(content: {
-            Button("save", action: viewModel.save)
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Save", action: viewModel.save)
+            }
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button("Cancel", action: viewModel.cancel)
+            }
         })
         .errorAlert(error: $viewModel.error)
     }

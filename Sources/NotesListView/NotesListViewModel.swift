@@ -12,7 +12,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     private let addNewNote: (() -> Void)
     private let back: () -> Void
     private let coreData: CoreData
-    private let shouldCreateNewNote: Bool
+    private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
     init(coreData: CoreData, template: TemplateEntity, shouldCreateNewNote: Bool, show: @escaping ((NoteListItem) -> Void), addNewNote: @escaping () -> Void, back: @escaping () -> Void) {
@@ -42,6 +42,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
             try dataSource.fetch()
         }
         if shouldCreateNewNote {
+            shouldCreateNewNote = false
             addNewNote()
         }
     }

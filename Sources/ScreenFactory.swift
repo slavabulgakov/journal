@@ -26,18 +26,19 @@ final class ScreenFactory {
         })
     }
 
-    func makeNoteView(_ template: TemplateEntity, noteListItem: NoteListItem?, editing: Bool) -> UIViewController {
+    func makeNoteView(_ template: TemplateEntity, noteListItem: NoteListItem?, mode: NoteViewModel.Mode) -> UIViewController {
         withPresenter { presenter in
             let noteViewModel = NoteViewModel(
                 coreData: coreData,
                 entity: noteListItem?.entity,
                 template: template,
-                editing: editing,
+                mode: mode,
                 addCustomField: {
                     presenter.presentPicker { selectItem in
                         self.makeCustomFieldView(nil, selectItem: selectItem)
                     }
-                }
+                },
+                close: presenter.dismiss
             )
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
@@ -50,10 +51,10 @@ final class ScreenFactory {
                 template: template,
                 shouldCreateNewNote: shouldCreateNewNote,
                 show: { noteListItem in
-                    presenter.show(self.makeNoteView(template, noteListItem: noteListItem, editing: false))
+                    presenter.show(self.makeNoteView(template, noteListItem: noteListItem, mode: .view))
                 },
                 addNewNote: {
-                    presenter.present(UINavigationController(rootViewController: self.makeNoteView(template, noteListItem: nil, editing: true)))
+                    presenter.present(UINavigationController(rootViewController: self.makeNoteView(template, noteListItem: nil, mode: .add)))
                 },
                 back: presenter.back
             )

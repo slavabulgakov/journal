@@ -3,10 +3,16 @@ import CoreData
 import Combine
 
 final class NoteViewModel: BaseViewModel, EntityListener {
+    enum Mode {
+        case add
+        case edit
+        case view
+    }
     @Published var fields = [FieldViewModel]()
     @Published var title: String
-    @Published var editing: Bool
+    @Published var mode: Mode
     private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
+    private let close: () -> Void
     private let coreData: CoreData
     private let template: TemplateEntity
     private var context: NSManagedObjectContext { coreData.viewContext }
@@ -17,15 +23,17 @@ final class NoteViewModel: BaseViewModel, EntityListener {
         coreData: CoreData,
         entity: NoteEntity?,
         template: TemplateEntity,
-        editing: Bool,
-        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
+        mode: Mode,
+        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
+        close: @escaping () -> Void
     ) {
         self.coreData = coreData
         self.entity = entity
         title = entity?.title ?? ""
         self.template = template
-        self.editing = editing
+        self.mode = mode
         self.addCustomField = addCustomField
+        self.close = close
         super.init()
         cancellable = coreData.add(listener: self)
     }
@@ -49,12 +57,33 @@ final class NoteViewModel: BaseViewModel, EntityListener {
             if context.hasChanges {
                 try context.save()
             }
-            editing = false
+            if mode == .add {
+                close()
+            }
+            switch mode {
+            case .add:
+                close()
+            case .edit:
+                mode = .view
+            case .view:
+                assertionFailure()
+            }
         }
     }
 
     func edit() {
-        editing = true
+        mode = .edit
+    }
+    
+    func cancel() {
+        switch mode {
+        case .add:
+            close()
+        case .edit:
+            mode = .view
+        case .view:
+            assertionFailure()
+        }
     }
 
     func loadFields() {

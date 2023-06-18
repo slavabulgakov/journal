@@ -7,7 +7,13 @@ struct NoteView: View {
 
     var body: some View {
         List {
-            if viewModel.editing {
+            switch viewModel.mode {
+            case .view:
+                Section {
+                    Text(viewModel.title)
+                }
+                ForEach(viewModel.fields, content: FieldView.init)
+            case .add, .edit:
                 Section {
                     TextInput("Title", text: $viewModel.title)
                 }
@@ -17,24 +23,31 @@ struct NoteView: View {
                 Section {
                     Button("Add", action: viewModel.add)
                 }
-            } else {
-                Section {
-                    Text(viewModel.title)
-                }
-                ForEach(viewModel.fields, content: FieldView.init)
             }
         }
         .onAppear(perform: viewModel.loadFields)
-        .toolbar {
-            if viewModel.editing {
-                Button("save", action: {
-                    focused = false
-                    viewModel.save()
-                })
-            } else {
-                Button("edit", action: viewModel.edit)
+        .navigationBarBackButtonHidden(viewModel.mode == .edit)
+        .toolbar(content: {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                switch viewModel.mode {
+                case .add, .edit:
+                    Button("Save", action: {
+                        focused = false
+                        viewModel.save()
+                    })
+                case .view:
+                    Button("Edit", action: viewModel.edit)
+                }
             }
-        }
+            ToolbarItem(placement: .navigationBarLeading) {
+                switch viewModel.mode {
+                case .add, .edit:
+                    Button("Cancel", action: viewModel.cancel)
+                case .view:
+                    EmptyView()
+                }
+            }
+        })
         .errorAlert(error: $viewModel.error)
     }
 }

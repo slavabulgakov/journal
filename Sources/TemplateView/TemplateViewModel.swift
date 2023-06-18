@@ -53,6 +53,10 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
             })
         }
     }
+    
+    func cancel() {
+        back({})
+    }
 
     func loadFields() {
         guard let data = entity?.data else { return }
