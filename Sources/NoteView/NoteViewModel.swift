@@ -3,37 +3,42 @@ import CoreData
 import Combine
 
 final class NoteViewModel: BaseViewModel, EntityListener {
-    enum Mode {
-        case add
+    enum Mode: Equatable {
+        case add(onAdded: (NoteEntity) -> Void, dismiss: (@escaping () -> Void) -> Void)
         case edit
         case view
+        
+        static func == (lhs: NoteViewModel.Mode, rhs: NoteViewModel.Mode) -> Bool {
+            switch (lhs, rhs) {
+            case (.view, .view), (.edit, .edit), (.add, .add):
+                return true
+            default:
+                return false
+            }
+        }
     }
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     @Published var mode: Mode
     private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
-    private let close: () -> Void
-    private let coreData: CoreData
     private let template: TemplateEntity
-    private var context: NSManagedObjectContext { coreData.viewContext }
-    private var entity: NoteEntity?
+    private let context: NSManagedObjectContext
+    private var note: NoteEntity?
     private var cancellable: AnyCancellable?
 
     init(
         coreData: CoreData,
-        entity: NoteEntity?,
+        note: NoteEntity?,
         template: TemplateEntity,
         mode: Mode,
-        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
-        close: @escaping () -> Void
+        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
     ) {
-        self.coreData = coreData
-        self.entity = entity
-        title = entity?.title ?? ""
+        context = coreData.viewContext
+        self.note = note
+        title = note?.title ?? ""
         self.template = template
         self.mode = mode
         self.addCustomField = addCustomField
-        self.close = close
         super.init()
         cancellable = coreData.add(listener: self)
     }
@@ -51,18 +56,15 @@ final class NoteViewModel: BaseViewModel, EntityListener {
     func save() {
         run {
             let data = try JSONEncoder().encode(fields.map(FieldDTO.init))
-            let entity = entity ?? NoteEntity.insert(context: context, template: template)
-            entity.change(title: title, data: data)
-            self.entity = entity
+            let note = note ?? NoteEntity.insert(context: context, template: template)
+            note.change(title: title, data: data)
+            self.note = note
             if context.hasChanges {
                 try context.save()
             }
-            if mode == .add {
-                close()
-            }
             switch mode {
-            case .add:
-                close()
+            case .add(let onAdded, let dismiss):
+                dismiss({ onAdded(note) })
             case .edit:
                 mode = .view
             case .view:
@@ -77,8 +79,8 @@ final class NoteViewModel: BaseViewModel, EntityListener {
     
     func cancel() {
         switch mode {
-        case .add:
-            close()
+        case .add(_, let dismiss):
+            dismiss({})
         case .edit:
             mode = .view
         case .view:
@@ -88,7 +90,7 @@ final class NoteViewModel: BaseViewModel, EntityListener {
 
     func loadFields() {
         run {
-            let data = try (entity?.data ?? template.data).unwrap()
+            let data = try (note?.data ?? template.data).unwrap()
             fields = try JSONDecoder()
                 .decode([FieldDTO].self, from: data)
                 .map({
@@ -104,10 +106,10 @@ final class NoteViewModel: BaseViewModel, EntityListener {
         }
     }
     
-    func updated(_ entity: NoteEntity) {
-        guard entity.objectID == self.entity?.objectID else { return }
-        self.entity = entity
-        title = entity.title
+    func updated(_ note: NoteEntity) {
+        guard note.objectID == self.note?.objectID else { return }
+        self.note = note
+        title = note.title
         loadFields()
     }
     

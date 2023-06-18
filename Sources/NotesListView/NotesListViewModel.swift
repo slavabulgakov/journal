@@ -8,14 +8,14 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     @Published var dataSource: DataSource<NoteEntity, NoteListItem>
     @Published var template: TemplateEntity
     var title: String { template.title }
-    private let show: ((NoteListItem) -> Void)
-    private let addNewNote: (() -> Void)
+    private let show: ((NoteEntity) -> Void)
+    private let addNewNote: (() -> AnyPublisher<NoteEntity, Never>)
     private let back: () -> Void
     private let coreData: CoreData
     private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
-    init(coreData: CoreData, template: TemplateEntity, shouldCreateNewNote: Bool, show: @escaping ((NoteListItem) -> Void), addNewNote: @escaping () -> Void, back: @escaping () -> Void) {
+    init(coreData: CoreData, template: TemplateEntity, shouldCreateNewNote: Bool, show: @escaping ((NoteEntity) -> Void), addNewNote: @escaping () -> AnyPublisher<NoteEntity, Never>, back: @escaping () -> Void) {
         self.coreData = coreData
         self.template = template
         self.show = show
@@ -33,7 +33,9 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     }
 
     func add() {
-        addNewNote()
+        addNewNote().sink(receiveValue: { [weak self] note in
+            self?.show(note)
+        }).store(in: &cancellables)
     }
 
     func fetch() {
@@ -43,12 +45,12 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
         }
         if shouldCreateNewNote {
             shouldCreateNewNote = false
-            addNewNote()
+            add()
         }
     }
 
     func tap(item: NoteListItem) {
-        show(item)
+        show(item.entity)
     }
 
     func edit(item: NoteListItem) {

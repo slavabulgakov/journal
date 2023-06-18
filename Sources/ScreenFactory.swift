@@ -26,19 +26,18 @@ final class ScreenFactory {
         })
     }
 
-    func makeNoteView(_ template: TemplateEntity, noteListItem: NoteListItem?, mode: NoteViewModel.Mode) -> UIViewController {
+    func makeNoteView(_ template: TemplateEntity, note: NoteEntity?, onAdded: ((NoteEntity) -> Void)?) -> UIViewController {
         withPresenter { presenter in
             let noteViewModel = NoteViewModel(
                 coreData: coreData,
-                entity: noteListItem?.entity,
+                note: note,
                 template: template,
-                mode: mode,
+                mode: onAdded.map({ .add(onAdded: $0, dismiss: presenter.dismiss) }) ?? .view,
                 addCustomField: {
                     presenter.presentPicker { selectItem in
                         self.makeCustomFieldView(nil, selectItem: selectItem)
                     }
-                },
-                close: presenter.dismiss
+                }
             )
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
@@ -50,11 +49,13 @@ final class ScreenFactory {
                 coreData: coreData,
                 template: template,
                 shouldCreateNewNote: shouldCreateNewNote,
-                show: { noteListItem in
-                    presenter.show(self.makeNoteView(template, noteListItem: noteListItem, mode: .view))
+                show: { note in
+                    presenter.show(self.makeNoteView(template, note: note, onAdded: nil))
                 },
                 addNewNote: {
-                    presenter.present(UINavigationController(rootViewController: self.makeNoteView(template, noteListItem: nil, mode: .add)))
+                    presenter.presentPicker(make: { onAdded in
+                        self.makeNoteView(template, note: nil, onAdded: onAdded)
+                    })
                 },
                 back: presenter.back
             )
@@ -63,7 +64,7 @@ final class ScreenFactory {
     }
 
     func makeTemplateView(_ templateListItem: TemplateListItem?, onEdited: @escaping (TemplateEntity) -> Void) -> UIViewController {
-        return withPresenter { presenter in
+        withPresenter { presenter in
             let templateViewModel = TemplateViewModel(
                 coreData: coreData,
                 entity: templateListItem?.entity,
