@@ -1,0 +1,44 @@
+import SwiftUI
+import CoreData
+import Combine
+
+final class FieldsViewModel: ObservableObject {
+    @Published var fields = [FieldViewModel]()
+    var data: Data {
+        get throws {
+            try JSONEncoder().encode(fields.map(FieldDTO.init))
+        }
+    }
+    private let context: NSManagedObjectContext
+    private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
+    
+    init(_ context: NSManagedObjectContext, addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>) {
+        self.context = context
+        self.addCustomField = addCustomField
+    }
+    
+    func add() {
+        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, values: [""], context: context, addCustomField: addCustomField, delete: { [weak self] in
+            self?.delete(item: $0)
+        }))
+    }
+
+    private func delete(item: FieldViewModel) {
+        fields.removeAll(where: { $0.id == item.id })
+    }
+    
+    func load(data: Data) throws {
+        fields = try JSONDecoder()
+            .decode([FieldDTO].self, from: data)
+            .map({
+                FieldViewModel(
+                    field: $0,
+                    context: context,
+                    addCustomField: addCustomField,
+                    delete: { [weak self] in
+                        self?.delete(item: $0)
+                    }
+                )
+            })
+    }
+}

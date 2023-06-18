@@ -1,19 +1,13 @@
 import SwiftUI
 import CoreData
 
-struct NoteView: View {
-    @ObservedObject var viewModel: NoteViewModel
+struct NoteView<T: NoteViewModel>: View {
+    @ObservedObject var viewModel: T
     @FocusState private var focused: Bool
 
     var body: some View {
         List {
-            switch viewModel.mode {
-            case .view:
-                Section {
-                    Text(viewModel.title)
-                }
-                ForEach(viewModel.fields, content: FieldView.init)
-            case .add, .edit:
+            if viewModel.isEditMode {
                 Section {
                     TextInput("Title", text: $viewModel.title)
                 }
@@ -23,28 +17,29 @@ struct NoteView: View {
                 Section {
                     Button("Add", action: viewModel.add)
                 }
+            } else {
+                Section {
+                    Text(viewModel.title)
+                }
+                ForEach(viewModel.fields, content: FieldView.init)
             }
         }
         .onAppear(perform: viewModel.loadFields)
-        .navigationBarBackButtonHidden(viewModel.mode == .edit)
+        .navigationBarBackButtonHidden(viewModel.navigationBarBackButtonHidden)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                switch viewModel.mode {
-                case .add, .edit:
+                if viewModel.isEditMode {
                     Button("Save", action: {
                         focused = false
                         viewModel.save()
                     })
-                case .view:
+                } else {
                     Button("Edit", action: viewModel.edit)
                 }
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                switch viewModel.mode {
-                case .add, .edit:
+                if viewModel.isEditMode {
                     Button("Cancel", action: viewModel.cancel)
-                case .view:
-                    EmptyView()
                 }
             }
         })

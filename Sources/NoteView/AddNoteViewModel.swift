@@ -1,0 +1,58 @@
+import SwiftUI
+import CoreData
+import Combine
+
+final class AddNoteViewModel: BaseViewModel, NoteViewModel {
+    let navigationBarBackButtonHidden: Bool = false
+    var isEditMode: Bool { true }
+    var title: String = ""
+    @Published var fields = [FieldViewModel]()
+    private let fieldsViewModel: FieldsViewModel
+    private let template: TemplateEntity
+    private let onAdded: (NoteEntity) -> Void
+    private let dismiss: (@escaping () -> Void) -> Void
+    private let context: NSManagedObjectContext
+    
+    init(
+        coreData: CoreData,
+        template: TemplateEntity,
+        onAdded: @escaping (NoteEntity) -> Void,
+        dismiss: @escaping (@escaping () -> Void) -> Void,
+        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
+    ) {
+        self.template = template
+        self.context = coreData.viewContext
+        self.onAdded = onAdded
+        self.dismiss = dismiss
+        fieldsViewModel = FieldsViewModel(context, addCustomField: addCustomField)
+        super.init()
+        fieldsViewModel.$fields.assign(to: &$fields)
+    }
+    
+    func add() {
+        fieldsViewModel.add()
+    }
+    
+    func save() {
+        run {
+            let note = NoteEntity.insert(context: context, template: template)
+            note.change(title: title, data: try fieldsViewModel.data)
+            if context.hasChanges {
+                try context.save()
+            }
+            dismiss({ [weak self] in self?.onAdded(note) })
+        }
+    }
+    
+    func edit() {}
+    
+    func cancel() {
+        dismiss({})
+    }
+    
+    func loadFields() {
+        run {
+            try fieldsViewModel.load(data: template.data)
+        }
+    }
+}

@@ -26,23 +26,6 @@ final class ScreenFactory {
         })
     }
 
-    func makeNoteView(_ template: TemplateEntity, note: NoteEntity?, onAdded: ((NoteEntity) -> Void)?) -> UIViewController {
-        withPresenter { presenter in
-            let noteViewModel = NoteViewModel(
-                coreData: coreData,
-                note: note,
-                template: template,
-                mode: onAdded.map({ .add(onAdded: $0, dismiss: presenter.dismiss) }) ?? .view,
-                addCustomField: {
-                    presenter.presentPicker { selectItem in
-                        self.makeCustomFieldView(nil, selectItem: selectItem)
-                    }
-                }
-            )
-            return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
-        }
-    }
-
     func makeNotesView(_ template: TemplateEntity, shouldCreateNewNote: Bool) -> UIViewController {
         withPresenter(make: { presenter in
             let notesViewModel = NotesListViewModel(
@@ -50,17 +33,39 @@ final class ScreenFactory {
                 template: template,
                 shouldCreateNewNote: shouldCreateNewNote,
                 show: { note in
-                    presenter.show(self.makeNoteView(template, note: note, onAdded: nil))
+                    presenter.show(self.makeEditNoteView(note))
                 },
                 addNewNote: {
                     presenter.presentPicker(make: { onAdded in
-                        self.makeNoteView(template, note: nil, onAdded: onAdded)
+                        self.makeAddNoteView(template, onAdded: onAdded)
                     })
                 },
                 back: presenter.back
             )
             return UIHostingController(rootView: ListView(viewModel: notesViewModel), title: notesViewModel.title)
         })
+    }
+    
+    func makeEditNoteView(_ note: NoteEntity) -> UIViewController {
+        withPresenter { presenter in
+            let noteViewModel = EditNoteViewModel(coreData: coreData, note: note, addCustomField: {
+                presenter.presentPicker { selectItem in
+                    self.makeCustomFieldView(nil, selectItem: selectItem)
+                }
+            })
+            return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
+        }
+    }
+    
+    func makeAddNoteView(_ template: TemplateEntity, onAdded: @escaping (NoteEntity) -> Void) -> UIViewController {
+        withPresenter { presenter in
+            let noteViewModel = AddNoteViewModel(coreData: coreData, template: template, onAdded: onAdded, dismiss: presenter.dismiss, addCustomField: {
+                presenter.presentPicker { selectItem in
+                    self.makeCustomFieldView(nil, selectItem: selectItem)
+                }
+            })
+            return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
+        }
     }
 
     func makeTemplateView(_ templateListItem: TemplateListItem?, onEdited: @escaping (TemplateEntity) -> Void) -> UIViewController {

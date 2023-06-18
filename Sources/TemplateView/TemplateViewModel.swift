@@ -5,6 +5,7 @@ import Combine
 final class TemplateViewModel: BaseViewModel, EntityListener {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
+    private let fieldsViewModel: FieldsViewModel
     private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
     private let onEdited: (TemplateEntity) -> Void
     private let back: (@escaping () -> Void) -> Void
@@ -26,24 +27,20 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
         self.onEdited = onEdited
         self.back = back
         self.addCustomField = addCustomField
+        fieldsViewModel = FieldsViewModel(coreData.viewContext, addCustomField: addCustomField)
         super.init()
         cancellable = coreData.add(listener: self)
+        fieldsViewModel.$fields.assign(to: &$fields)
     }
 
     func add() {
-        fields.append(FieldViewModel(id: UUID(), title: "", kind: .text, values: [""], context: context, addCustomField: addCustomField, delete: { [weak self] in
-            self?.delete(item: $0)
-        }))
-    }
-
-    private func delete(item: FieldViewModel) {
-        fields.removeAll(where: { $0.id == item.id })
+        fieldsViewModel.add()
     }
 
     func save() {
         run {
             let entity = self.entity ?? TemplateEntity.insert(into: context)
-            entity.change(title: title, data: try JSONEncoder().encode(fields.map(FieldDTO.init)))
+            entity.change(title: title, data: try fieldsViewModel.data)
             self.entity = entity
             if context.hasChanges {
                 try context.save()
@@ -61,18 +58,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
     func loadFields() {
         guard let data = entity?.data else { return }
         run {
-            fields = try JSONDecoder()
-                .decode([FieldDTO].self, from: data)
-                .map({
-                    FieldViewModel(
-                        field: $0,
-                        context: context,
-                        addCustomField: addCustomField,
-                        delete: { [weak self] in
-                            self?.delete(item: $0)
-                        }
-                    )
-                })
+            try fieldsViewModel.load(data: data)
         }
     }
     
