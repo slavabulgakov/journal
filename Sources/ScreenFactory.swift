@@ -18,8 +18,8 @@ final class ScreenFactory {
                 showNotes: { showNotesModel in
                     presenter.show(self.makeNotesView(showNotesModel.entity, shouldCreateNewNote: showNotesModel.shouldCreateNewNote))
                 }, editTemplate: { templateListItem in
-                    presenter.presentPicker { edit in
-                        self.makeTemplateView(templateListItem, edit: edit)
+                    presenter.presentPicker { onEdited in
+                        self.makeTemplateView(templateListItem, onEdited: onEdited)
                     }
                 })
             return UIHostingController(rootView: ListView(viewModel: templatesListViewModel), title: templatesListViewModel.title)
@@ -62,12 +62,12 @@ final class ScreenFactory {
         })
     }
 
-    func makeTemplateView(_ templateListItem: TemplateListItem?, edit: @escaping (TemplateEntity) -> Void) -> UIViewController {
+    func makeTemplateView(_ templateListItem: TemplateListItem?, onEdited: @escaping (TemplateEntity) -> Void) -> UIViewController {
         return withPresenter { presenter in
             let templateViewModel = TemplateViewModel(
                 coreData: coreData,
                 entity: templateListItem?.entity,
-                edit: edit,
+                onEdited: onEdited,
                 back: presenter.dismiss,
                 addCustomField: {
                     presenter.presentPicker { selectItem in

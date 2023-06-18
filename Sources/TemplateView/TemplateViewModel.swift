@@ -6,7 +6,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
-    private let edit: (TemplateEntity) -> Void
+    private let onEdited: (TemplateEntity) -> Void
     private let back: (@escaping () -> Void) -> Void
     private let coreData: CoreData
     private(set) var entity: TemplateEntity?
@@ -16,14 +16,14 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
     init(
         coreData: CoreData,
         entity: TemplateEntity?,
-        edit: @escaping (TemplateEntity) -> Void,
+        onEdited: @escaping (TemplateEntity) -> Void,
         back: @escaping (@escaping () -> Void) -> Void,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
     ) {
         self.coreData = coreData
         title = entity?.title ?? ""
         self.entity = entity
-        self.edit = edit
+        self.onEdited = onEdited
         self.back = back
         self.addCustomField = addCustomField
         super.init()
@@ -49,7 +49,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
                 try context.save()
             }
             back({
-                self.edit(entity)
+                self.onEdited(entity)
             })
         }
     }
