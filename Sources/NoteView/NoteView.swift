@@ -9,10 +9,10 @@ struct NoteView<T: NoteViewModel>: View {
         List {
             if viewModel.isEditMode {
                 Section {
-                    TextInput("Title", text: $viewModel.title)
+                    TextInput("Title", text: $viewModel.title).focused($focused)
                 }
                 ForEach(viewModel.fields) { fieldViewModel in
-                    FieldSection(viewModel: fieldViewModel).focused($focused)
+                    FieldSection(viewModel: fieldViewModel)
                 }
                 Section {
                     Button("Add", action: viewModel.add)
@@ -24,15 +24,15 @@ struct NoteView<T: NoteViewModel>: View {
                 ForEach(viewModel.fields, content: FieldView.init)
             }
         }
-        .onAppear(perform: viewModel.loadFields)
+        .onAppear(perform: {
+            viewModel.loadFields()
+            focused = viewModel.isEditMode
+        })
         .navigationBarBackButtonHidden(viewModel.navigationBarBackButtonHidden)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 if viewModel.isEditMode {
-                    Button("Save", action: {
-                        focused = false
-                        viewModel.save()
-                    })
+                    Button("Save", action: viewModel.save)
                 } else {
                     Button("Edit", action: viewModel.edit)
                 }
