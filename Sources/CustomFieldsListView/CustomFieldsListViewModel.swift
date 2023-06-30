@@ -6,13 +6,15 @@ final class CustomFieldsListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
     @Published var dataSource: DataSource<CustomFieldEntity, CustomFieldsListItem>
     var items: [CustomFieldsListItem] { dataSource.items }
-    var show: (CustomFieldsListItem?) -> AnyPublisher<CustomFieldsListItem, Never>
+    var show: (CustomFieldsListItem) -> Void
+    var _add: () -> AnyPublisher<CustomFieldsListItem, Never>
     var title: String = "CustomFieldsListViewModel"
     private var cancellables = [AnyCancellable]()
 
-    init(context: NSManagedObjectContext, show: @escaping (CustomFieldsListItem?) -> AnyPublisher<CustomFieldsListItem, Never>) {
+    init(context: NSManagedObjectContext, show: @escaping (CustomFieldsListItem) -> Void, add: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>) {
         self.context = context
         self.show = show
+        self._add = add
         dataSource = DataSource(context: context, fetchRequest: CustomFieldEntity.sortedFetchRequest, map: CustomFieldsListItem.init)
         super.init()
         dataSource.objectWillChange.sink { _ in
@@ -21,8 +23,8 @@ final class CustomFieldsListViewModel: BaseViewModel, ListViewModel {
     }
 
     func add() {
-        show(nil).sink(receiveValue: { [weak self] _ in
-            self?.fetch()
+        _add().sink(receiveValue: { [weak self] item in
+            self?.show(item)
         }).store(in: &cancellables)
     }
 
@@ -33,7 +35,7 @@ final class CustomFieldsListViewModel: BaseViewModel, ListViewModel {
     }
 
     func tap(item: CustomFieldsListItem) {
-        _ = show(item)
+        show(item)
     }
 
     func edit(item: CustomFieldsListItem) {

@@ -31,7 +31,9 @@ struct CustomFieldView: View {
                 Button("Save", action: viewModel.saveButtonTap).disabled(viewModel.isSaved)
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: viewModel.cancel)
+                if !viewModel.isEditMode {
+                    Button("Cancel", action: viewModel.cancel)
+                }
             }
         })
         .errorAlert(error: $viewModel.error)

@@ -2,9 +2,10 @@ import CoreData
 import Combine
 
 final class CustomFieldViewModel: BaseViewModel, EntityListener {
+    let isEditMode: Bool
     let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
-    let selectItem: (CustomFieldsListItem) -> Void
-    let back: () -> Void
+    let onAdded: (CustomFieldsListItem) -> Void
+    let dismiss: (@escaping () -> Void) -> Void
     @Published var schemes = [SchemeListItem]() {
         didSet {
             checkIsSaved()
@@ -33,17 +34,19 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
 
     init(coreData: CoreData,
          item: CustomFieldsListItem?,
+         isEditMode: Bool,
          selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>,
          editScheme: @escaping (SchemeListItem) -> AnyPublisher<Void, Never>,
-         back: @escaping () -> Void,
-         selectItem: @escaping (CustomFieldsListItem) -> Void) {
+         dismiss: @escaping (@escaping () -> Void) -> Void,
+         onAdded: @escaping (CustomFieldsListItem) -> Void) {
         title = item?.entity.name ?? ""
         self.entity = item?.entity
+        self.isEditMode = isEditMode
         self.coreData = coreData
         self.selectScheme = selectScheme
         self.editScheme = editScheme
-        self.back = back
-        self.selectItem = selectItem
+        self.dismiss = dismiss
+        self.onAdded = onAdded
         if let entity = entity {
             let fetchRequest = SchemeEntity.sortedFetchRequest
             fetchRequest.predicate = NSPredicate(format: "ANY fields.id == %@", entity.id as CVarArg)
@@ -81,13 +84,14 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
                 try context.save()
             }
             checkIsSaved()
-            selectItem(CustomFieldsListItem(entity: entity))
-            back()
+            dismiss({ [weak self] in
+                self?.onAdded(CustomFieldsListItem(entity: entity))
+            })
         }
     }
 
     func cancel() {
-        back()
+        dismiss({})
     }
 
     func addScheme() {
