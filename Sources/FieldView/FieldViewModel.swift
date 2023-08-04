@@ -12,88 +12,133 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
     let context: NSManagedObjectContext
-    @Published var kind: KindFull {
+    @Published var kind: FullKind {
         didSet {
             updateNumberOfValuesIfNeeded()
         }
     }
-    var id: UUID
     @Published var title: String
-    @Published var values: [Value]
-    var value: String { values.map(\.text).joined(separator: ", ") }
+    @Published var values = [Value]()
+    @Published var text: String = ""
+    @Published var attachment: Attachment?
+    var id: UUID
+    var value: String {
+        guard !isEmpty else { return "Empty" }
+        switch kind {
+        case .text, .number, .note:
+            return text
+        case .custom:
+            return values.map(\.text).joined(separator: ", ")
+        case .attachment:
+            return attachment?.fileName ?? ""
+        case .undefined:
+            return ""
+        }
+    }
     var actions: [Action] {
         var actions = [Action]()
         switch kind {
-        case .text, .number, .note, .undefined:
-            break
+        case .text, .number, .note:
+            actions.append(CopyAction(value: value))
         case .custom(let customFieldEntity):
             let x = customFieldEntity
                 .schemes
                 .enumerated()
-                .map(URLSchemeAction.init)
+                .map({ id, element in URLSchemeAction(entity: element, values: values.map(\.text)) })
             actions.append(contentsOf: x)
+            actions.append(CopyAction(value: value))
+        case .attachment:
+            if let attachment = attachment {
+                actions.append(AttachmentShowAction(attachment: attachment, showFile: showFile))
+            }
+        case .undefined:
+            break
         }
-        actions.append(CopyAction(id: actions.count))
         return actions
+    }
+    var isEmpty: Bool {
+        switch kind {
+        case .text, .number, .note:
+            return text.isEmpty
+        case .custom:
+            return values.isEmpty
+        case .attachment:
+            return attachment == nil
+        case .undefined:
+            return true
+        }
     }
     var color: Color {
         switch kind {
-        case .text, .number, .note, .custom:
+        case .text, .number, .note, .custom, .attachment:
             return .blue
         case .undefined:
             return .red
         }
     }
-    var kinds: [KindFull] {
+    var kinds: [FullKind] {
         run {
             let fetchRequest = CustomFieldEntity.sortedFetchRequest
             let entities = try context.fetch(fetchRequest)
-            return [.text, .number, .note] + entities.map(KindFull.custom)
+            return [.text, .number, .note, .attachment] + entities.map(FullKind.custom)
         } ?? []
     }
-    private var numberOfValues: Int {
+    private var slotsNumberForValues: Int {
         switch kind {
-        case .text, .number, .note, .undefined:
-            return 1
+        case .text, .number, .note, .undefined, .attachment:
+            return 0
         case .custom(let customFieldEntity):
             return nodesNumber(among: customFieldEntity.orderedSchemes)
         }
     }
     private let _delete: (FieldViewModel) -> Void
     private let _addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
+    private let showFile: (URL) -> Void
     private var cancellable: AnyCancellable?
 
     init(
-        field: FieldDTO,
+        field: Field,
         context: NSManagedObjectContext,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
-        delete: @escaping (FieldViewModel) -> Void
-    ) {
+        delete: @escaping (FieldViewModel) -> Void,
+        showFile: @escaping (URL) -> Void
+    ) throws {
         self.id = field.id
         self.title = field.title
-        self.kind = KindFull(field.kind, context: context)
-        self.values = field.values.map(Value.init)
+        self.kind = FullKind(field.kind, context: context)
+        switch field.kind {
+        case .custom(_, let values):
+            self.values = values.map(Value.init)
+        case .number(let text), .text(let text), .note(let text):
+            self.text = text
+        case .attachment(let attachmentId):
+            if let attachmentId = attachmentId {
+                let fetchRequest = Attachment.sortedFetchRequest
+                fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)
+                let entities = try context.fetch(fetchRequest)
+                let attachment = entities.first
+                self.attachment = attachment
+            }
+        }
         self.context = context
         self._addCustomField = addCustomField
         self._delete = delete
+        self.showFile = showFile
     }
 
-    init(
-        id: UUID,
-        title: String,
-        kind: KindFull,
-        values: [String],
-        context: NSManagedObjectContext,
-        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
-        delete: @escaping (FieldViewModel) -> Void
+    init(context: NSManagedObjectContext,
+         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
+         delete: @escaping (FieldViewModel) -> Void,
+         showFile: @escaping (URL) -> Void
     ) {
-        self.id = id
-        self.title = title
-        self.kind = kind
-        self.values = values.map(Value.init)
+        self.id = UUID()
+        self.title = ""
+        self.kind = .text
+        self.values = []
         self.context = context
         self._addCustomField = addCustomField
         self._delete = delete
+        self.showFile = showFile
     }
 
     func delete() {
@@ -103,6 +148,16 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     func addCustomField() {
         cancellable = _addCustomField().sink { [weak self] item in
             self?.kind = .custom(item.entity)
+        }
+    }
+    
+    func addAttachment(url: URL) {
+        run {
+            let data = try Data(contentsOf: url)
+            if let attachment = attachment {
+                context.delete(attachment)
+            }
+            attachment = Attachment.insert(context: context, data: data, fileName: url.lastPathComponent)
         }
     }
 
@@ -119,11 +174,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
 
     private func updateNumberOfValuesIfNeeded() {
-        if values.count < numberOfValues {
-            values.append(contentsOf: (0 ..< numberOfValues - values.count).map({ _ in Value(text: "") }))
+        guard values.count != slotsNumberForValues else { return }
+        if values.count < slotsNumberForValues {
+            values.append(contentsOf: (0 ..< slotsNumberForValues - values.count).map({ _ in Value(text: "") }))
         } else {
             let index = values.lastIndex(where: { !$0.text.isEmpty }) ?? 0
-            values.removeLast(values.count - max(numberOfValues, index + 1))
+            values.removeLast(values.count - max(slotsNumberForValues, index + 1))
         }
     }
 }

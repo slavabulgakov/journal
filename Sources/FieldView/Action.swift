@@ -1,36 +1,67 @@
 import UIKit
 
 protocol Action {
-    var id: Int { get }
+    var id: UUID { get }
     var title: String { get }
-    func execute(values: [String]) throws
+    func execute() throws
 }
 
 struct CopyAction: Action {
-    let id: Int
-    var title: String { "Copy" }
+    let id = UUID()
+    let title: String = "Copy"
+    private let value: String
+    
+    init(value: String) {
+        self.value = value
+    }
 
-    func execute(values: [String]) throws {
-        UIPasteboard.general.string = values.joined(separator: ", ")
+    func execute() throws {
+        UIPasteboard.general.string = value
     }
 }
 
 struct URLSchemeAction: Action {
-    let id: Int
+    let id = UUID()
     var title: String { entity.name }
     private let entity: SchemeEntity
+    private let values: [String]
 
-    init(id: Int, entity: SchemeEntity) {
-        self.id = id
+    init(entity: SchemeEntity, values: [String]) {
         self.entity = entity
+        self.values = values
     }
 
-    func execute(values: [String]) throws {
+    func execute() throws {
         var result = entity.url
         for (index, value) in values.enumerated() {
             result = result.replacingOccurrences(of: "<\(index)>", with: value)
         }
         let url = try URL(string: result).unwrap()
         UIApplication.shared.open(url)
+    }
+}
+
+struct AttachmentShowAction: Action {
+    let id = UUID()
+    let title: String = "Show"
+    private let attachment: Attachment
+    private let showFile: (URL) -> Void
+
+    init(attachment: Attachment, showFile: @escaping (URL) -> Void) {
+        self.attachment = attachment
+        self.showFile = showFile
+    }
+    
+    func execute() throws {
+        let directoryPath = NSTemporaryDirectory() + "\(attachment.id)/"
+        let filePath = directoryPath + attachment.fileName
+        let url = URL(fileURLWithPath: filePath)
+        if !FileManager.default.fileExists(atPath: filePath) {
+            try FileManager.default.createDirectory(atPath: directoryPath, withIntermediateDirectories: true)
+            if !FileManager.default.fileExists(atPath: filePath) {
+                try attachment.data.write(to: url, options: .noFileProtection)
+            }
+        }
+        showFile(url)
     }
 }

@@ -52,6 +52,8 @@ final class ScreenFactory {
                 presenter.presentPicker { onAdded in
                     self.makeCustomFieldView(nil, isEditMode: false, onAdded: onAdded)
                 }
+            }, showFile: { url in
+                presenter.present(self.makeQuickLookPreviewController(url: url))
             })
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
@@ -158,5 +160,9 @@ final class ScreenFactory {
     
     func makeInitialViewControllers() -> [UIViewController] {
         [makeMainView(), makeTemplatesListView()]
+    }
+    
+    func makeQuickLookPreviewController(url: URL) -> UIViewController {
+        QuickLookPreviewController(url: url)
     }
 }

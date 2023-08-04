@@ -27,7 +27,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
         self.onEdited = onEdited
         self.back = back
         self.addCustomField = addCustomField
-        fieldsViewModel = FieldsViewModel(coreData.viewContext, addCustomField: addCustomField)
+        fieldsViewModel = FieldsViewModel(coreData.viewContext, addCustomField: addCustomField, showFile: { _ in })
         super.init()
         cancellable = coreData.add(listener: self)
         fieldsViewModel.$fields.assign(to: &$fields)

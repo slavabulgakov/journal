@@ -4,7 +4,7 @@ import Combine
 
 final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     let navigationBarBackButtonHidden: Bool = false
-    var isEditMode: Bool { true }
+    let isEditMode = true
     var title: String = ""
     @Published var fields = [FieldViewModel]()
     private let fieldsViewModel: FieldsViewModel
@@ -24,7 +24,7 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
         self.context = coreData.viewContext
         self.onAdded = onAdded
         self.dismiss = dismiss
-        fieldsViewModel = FieldsViewModel(context, addCustomField: addCustomField)
+        fieldsViewModel = FieldsViewModel(context, addCustomField: addCustomField, showFile: { _ in })
         super.init()
         fieldsViewModel.$fields.assign(to: &$fields)
     }

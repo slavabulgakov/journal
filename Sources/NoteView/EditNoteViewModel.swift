@@ -16,13 +16,14 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     init(
         coreData: CoreData,
         note: NoteEntity,
-        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
+        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
+        showFile: @escaping (URL) -> Void
     ) {
         context = coreData.viewContext
         self.note = note
         title = note.title
         self.addCustomField = addCustomField
-        fieldsViewModel = FieldsViewModel(context, addCustomField: addCustomField)
+        fieldsViewModel = FieldsViewModel(context, addCustomField: addCustomField, showFile: showFile)
         super.init()
         cancellable = coreData.add(listener: self)
         fieldsViewModel.$fields.assign(to: &$fields)
@@ -47,6 +48,9 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     }
     
     func cancel() {
+        if context.hasChanges {
+            context.rollback()
+        }
         isEditMode.toggle()
     }
 
