@@ -51,6 +51,7 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
         if context.hasChanges {
             context.rollback()
         }
+        loadFields()
         isEditMode.toggle()
     }
 

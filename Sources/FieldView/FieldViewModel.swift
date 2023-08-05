@@ -142,6 +142,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
 
     func delete() {
+        if let attachment = attachment {
+            context.delete(attachment)
+        }
         _delete(self)
     }
 
