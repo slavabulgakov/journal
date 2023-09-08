@@ -5,57 +5,86 @@ struct FieldSection: View {
     @ObservedObject var viewModel: FieldViewModel
     @State private var actionSheetIsShown = false
     @State private var filePickerIsShown = false
+    @State private var attachmentActionSheetIsShown = false
+    @State private var photoPickerIsShown = false
+    @State private var settingsAlertIsShown = false
 
     var body: some View {
         Section {
             TextInput("Title", text: $viewModel.title)
-            Button(viewModel.kind.description) {
-                actionSheetIsShown = true
-            }.confirmationDialog("Select", isPresented: $actionSheetIsShown) {
-                ForEach(viewModel.kinds, id: \.self) { kind in
-                    Button(kind.description) {
-                        viewModel.kind = kind
-                    }
-                }
-                Button("Add field...", action: viewModel.addCustomField)
-            }.tint(viewModel.color)
-            switch viewModel.kind {
-            case .custom:
-                if $viewModel.values.count == 0 {
-                    Text("There is no slots for values.")
-                } else {
-                    ForEach($viewModel.values, id: \.id, content: { value in
-                        TextInput("Value", text: value.text)
-                    })
-                }
-            case .text:
-                TextInput("Text", text: $viewModel.text)
-            case .number:
-                TextInput("Number", text: $viewModel.text)
-            case .note:
-                TextEditor(text: $viewModel.text).frame(minHeight: 50)
-            case .attachment:
-                Button {
-                    filePickerIsShown.toggle()
-                } label: {
-                    Text(viewModel.isEmpty ? "Add attachment..." : viewModel.value)
-                }.fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: { result in
-                    switch result {
-                    case .success(let urls):
-                        if let url = urls.first {
-                            viewModel.addAttachment(url: url)
-                        }
-                    case .failure:
-                        break
-                    }
-                })
-            case .undefined:
-                Text("undefined")
-            }
+            makeSelectKindButton()
+            makeValueView()
         }
         .swipeActions {
             Button(role: .destructive, action: viewModel.delete, label: { Label("delete", systemImage: "trash") })
         }
         .errorAlert(error: $viewModel.error)
+    }
+    
+    @ViewBuilder
+    private func makeSelectKindButton() -> some View {
+        Button(viewModel.kind.description) {
+            actionSheetIsShown = true
+        }.confirmationDialog("Select", isPresented: $actionSheetIsShown) {
+            ForEach(viewModel.kinds, id: \.self) { kind in
+                Button(kind.description) {
+                    viewModel.kind = kind
+                }
+            }
+            Button("Add field...", action: viewModel.addCustomField)
+        }.tint(viewModel.color)
+    }
+    
+    @ViewBuilder
+    private func makeValueView() -> some View {
+        switch viewModel.kind {
+        case .custom:
+            if $viewModel.values.count == 0 {
+                Text("There is no slots for values.")
+            } else {
+                ForEach($viewModel.values, id: \.id, content: { value in
+                    TextInput("Value", text: value.text)
+                })
+            }
+        case .text:
+            TextInput("Text", text: $viewModel.text)
+        case .number:
+            TextInput("Number", text: $viewModel.text)
+        case .note:
+            TextEditor(text: $viewModel.text).frame(minHeight: 50)
+        case .attachment:
+            if #available(iOS 16.0, *) {
+                makeImportAttachmentButton()
+            } else {
+                Text("Not supported")
+            }
+        case .undefined:
+            Text("Undefined")
+        }
+    }
+    
+    @available(iOS 16.0, *)
+    @ViewBuilder
+    private func makeImportAttachmentButton() -> some View {
+        Button {
+            attachmentActionSheetIsShown.toggle()
+        } label: {
+            Text(viewModel.isEmpty ? "Add attachment..." : viewModel.value)
+        }.confirmationDialog("Add attachment", isPresented: $attachmentActionSheetIsShown) {
+            Button("File...") {
+                filePickerIsShown.toggle()
+            }
+            Button("Photo...") {
+                viewModel.requestGalleryAuthorizationIfNeeded(onSuccess: { photoPickerIsShown.toggle() }, onDenied: { settingsAlertIsShown.toggle() })
+            }
+        }
+        .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.addAttachmentIfNeeded)
+        .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachmentIfNeeded)
+        .alert("The gallery access required", isPresented: $settingsAlertIsShown, actions: {
+            Button("Yes", action: viewModel.openSettingsApp)
+            Button("No", action: {})
+        }, message: {
+            Text("You have not given permission to access the gallery. To be able to use this function, you must reactivate the permission in your settings. Please note that the app will restart after changing the authorization and your previous entries will be lost. Do you want to go to the settings?")
+        })
     }
 }

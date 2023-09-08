@@ -15,5 +15,7 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>You may provide access to the gallery to share content.</string>
 </dict>
 </plist>

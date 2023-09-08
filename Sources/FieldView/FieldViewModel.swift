@@ -1,6 +1,7 @@
 import SwiftUI
 import CoreData
 import Combine
+import PhotosUI
 
 final class FieldViewModel: BaseViewModel, Identifiable {
     struct Value {
@@ -94,7 +95,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private let _delete: (FieldViewModel) -> Void
     private let _addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
     private let showFile: (URL) -> Void
-    private var cancellable: AnyCancellable?
+    private var cancellables = [AnyCancellable]()
 
     init(
         field: Field,
@@ -121,22 +122,24 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             }
         }
         self.context = context
-        self._addCustomField = addCustomField
+        _addCustomField = addCustomField
         self._delete = delete
         self.showFile = showFile
+        super.init()
     }
 
-    init(context: NSManagedObjectContext,
-         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
-         delete: @escaping (FieldViewModel) -> Void,
-         showFile: @escaping (URL) -> Void
+    init(
+        context: NSManagedObjectContext,
+        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
+        delete: @escaping (FieldViewModel) -> Void,
+        showFile: @escaping (URL) -> Void
     ) {
         self.id = UUID()
         self.title = ""
         self.kind = .text
         self.values = []
         self.context = context
-        self._addCustomField = addCustomField
+        _addCustomField = addCustomField
         self._delete = delete
         self.showFile = showFile
     }
@@ -149,19 +152,58 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
 
     func addCustomField() {
-        cancellable = _addCustomField().sink { [weak self] item in
+        _addCustomField().sink { [weak self] item in
             self?.kind = .custom(item.entity)
-        }
+        }.store(in: &cancellables)
     }
     
-    func addAttachment(url: URL) {
+    func addAttachmentIfNeeded(from result: Result<[URL], Error>) {
         run {
-            let data = try Data(contentsOf: url)
+            let urls = try annotateError(result.get())
+            let url = try annotateError(urls.first.unwrap())
+            let data = try annotateError(Data(contentsOf: url))
             if let attachment = attachment {
                 context.delete(attachment)
             }
             attachment = Attachment.insert(context: context, data: data, fileName: url.lastPathComponent)
         }
+    }
+    
+    func addAttachmentIfNeeded(from result: Result<PhotoData, Error>) {
+        run {
+            let photoData = try result.get()
+            if let attachment = attachment {
+                context.delete(attachment)
+            }
+            attachment = Attachment.insert(context: context, data: photoData.data, fileName: photoData.fileName)
+        }
+    }
+    
+    func requestGalleryAuthorizationIfNeeded(onSuccess: @escaping () -> Void, onDenied: @escaping () -> Void) {
+        switch PHPhotoLibrary.authorizationStatus(for: .readWrite) {
+        case .authorized, .limited:
+            onSuccess()
+        case .notDetermined:
+            PHPhotoLibrary.requestAuthorization(for: .readWrite) { status in
+                switch status {
+                case .authorized, .limited:
+                    onSuccess()
+                case .notDetermined, .restricted, .denied:
+                    break
+                @unknown default:
+                    break
+                }
+            }
+        case .denied, .restricted:
+            onDenied()
+        @unknown default:
+            break
+        }
+    }
+    
+    func openSettingsApp() {
+        guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else { return }
+        UIApplication.shared.open(settingsUrl)
     }
 
     private func nodesNumber(among schemes: [SchemeEntity]) -> Int {

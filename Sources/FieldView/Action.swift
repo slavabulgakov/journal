@@ -57,6 +57,8 @@ struct AttachmentShowAction: Action {
         let filePath = directoryPath + attachment.fileName
         let url = URL(fileURLWithPath: filePath)
         if !FileManager.default.fileExists(atPath: filePath) {
+            // надо бы изучить вопрос какой способ выбрать
+//            FileManager.default.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
             try FileManager.default.createDirectory(atPath: directoryPath, withIntermediateDirectories: true)
             if !FileManager.default.fileExists(atPath: filePath) {
                 try attachment.data.write(to: url, options: .noFileProtection)
