@@ -171,7 +171,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     
     func addAttachmentIfNeeded(from result: Result<PhotoData, Error>) {
         run {
-            let photoData = try result.get()
+            let photoData = try annotateError(result.get())
             if let attachment = attachment {
                 context.delete(attachment)
             }
