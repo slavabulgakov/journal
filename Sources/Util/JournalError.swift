@@ -4,7 +4,10 @@ enum JournalError: Error, LocalizedError {
     case unexpected
     
     var errorDescription: String? {
-        "Unexpected error happened. We are solving the issue"
+        switch self {
+        case .unexpected:
+            return "Unexpected error happened. We are solving the issue"
+        }
     }
 }
 

@@ -8,6 +8,7 @@ struct FieldSection: View {
     @State private var attachmentActionSheetIsShown = false
     @State private var photoPickerIsShown = false
     @State private var settingsAlertIsShown = false
+    @State private var cameraIsShown = false
 
     var body: some View {
         Section {
@@ -77,9 +78,13 @@ struct FieldSection: View {
             Button("Photo...") {
                 viewModel.requestGalleryAuthorizationIfNeeded(onSuccess: { photoPickerIsShown.toggle() }, onDenied: { settingsAlertIsShown.toggle() })
             }
+            Button("Camera...") {
+                cameraIsShown.toggle()
+            }
         }
         .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.addAttachmentIfNeeded)
         .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachmentIfNeeded)
+        .fullScreenCover(isPresented: $cameraIsShown, content: { ImagePicker(completion: viewModel.addAttachmentIfNeeded).ignoresSafeArea(.all) })
         .alert("The gallery access required", isPresented: $settingsAlertIsShown, actions: {
             Button("Yes", action: viewModel.openSettingsApp)
             Button("No", action: {})
