@@ -24,7 +24,9 @@ struct ImagePicker: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIImagePickerController, context: UIViewControllerRepresentableContext<ImagePicker>) {}
     
     class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        var completion: ((Result<PhotoData, Error>) -> Void) = { _ in assertionFailure() }
+        var completion: ((Result<PhotoData, Error>) -> Void) = { _ in
+            log(log: "Completion closure should be assigned", type: .error)
+        }
         
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
             do {
