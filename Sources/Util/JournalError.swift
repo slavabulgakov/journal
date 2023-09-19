@@ -15,24 +15,26 @@ struct SourceLocationError<T: Error>: Error, LocalizedError {
     let file: String
     let path: String
     let line: Int
+    let function: String
     let error: T
     
     var errorDescription: String? {
         error.localizedDescription
     }
     
-    init(path: String = #file, line: Int = #line, error: T) {
+    init(path: String = #file, line: Int = #line, function: String = #function, error: T) {
         file = path.split(separator: "/").map(String.init).last ?? path
         self.path = path
         self.line = line
+        self.function = function
         self.error = error
     }
 }
 
-func annotateError<T>(_ execute: @autoclosure () throws -> T, path: String = #file, line: Int = #line) throws -> T {
+func annotateError<T>(_ execute: @autoclosure () throws -> T, path: String = #file, line: Int = #line, function: String = #function) throws -> T {
     do {
         return try execute()
     } catch {
-        throw SourceLocationError(path: path, line: line, error: error)
+        throw SourceLocationError(path: path, line: line, function: function, error: error)
     }
 }

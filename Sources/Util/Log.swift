@@ -1,11 +1,9 @@
 import Foundation
+import os.log
 
-#if DEBUG
-let dateFormatter = {
-    let d = DateFormatter()
-    d.dateFormat = "yy-MM-dd HH:mm:ss SSSS"
-    return d
-}()
+extension Logger {
+    static let logger = Logger(subsystem: "Journal", category: "Journal")
+}
 
 enum LogType {
     case debug
@@ -20,16 +18,18 @@ enum LogType {
         }
     }
 }
-#endif
 
-func log(log: String = "", path: String = #file, function: String = #function, type: LogType = .debug) {
-    #if DEBUG
+func log(log: String = "", path: String = #file, line: Int = #line, function: String = #function, type: LogType = .debug) {
     let file = path.split(separator: "/").map(String.init).last ?? path
-    let date = Date()
-    if log.isEmpty {
-        print("\(type.prefix) BSM: #: \(dateFormatter.string(from: date)), #: \(file), #: \(function)")
-    } else {
-        print("\(type.prefix) BSM: #: \(dateFormatter.string(from: date)), #: \(file), #: \(function), #: \(log)")
+    var message = "\(type.prefix)BSM: #: \(file):\(line), #: \(function)"
+    if !log.isEmpty {
+        message += ", #: \(log)"
     }
-    #endif
+    switch type {
+    case .debug:
+        Logger.logger.debug("\(message)")
+    case .error:
+        Logger.logger.critical("\(message)")
+        assertionFailure(message)
+    }
 }
