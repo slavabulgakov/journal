@@ -110,11 +110,25 @@ final class CoreData {
 
     private func makePersistentContainer() -> NSPersistentCloudKitContainer {
         let container = NSPersistentCloudKitContainer(name: "Journal")
-        if let description = container.persistentStoreDescriptions.first {
+        let storeURL = FileManager.default
+            .containerURL(forSecurityApplicationGroupIdentifier: "group.com.slavabulgakov.Journal")!
+            .appendingPathComponent("Library")
+            .appendingPathComponent("Application Support")
+            .appendingPathComponent("Journal.sqlite")
+        let description = NSPersistentStoreDescription(url: storeURL)
+        let allowCloudKitSync: Bool = {
+            let arguments = ProcessInfo.processInfo.arguments
+            guard let index = arguments.firstIndex(where: {$0 == "-allowCloudKitSync"}),
+                  index + 1 < arguments.count - 1 else {return true}
+            return arguments[index + 1] == "1"
+        }()
+        
+        if allowCloudKitSync {
+            description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: "iCloud.com.slavabulgakov.Journal1")
             description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
             description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
         }
-
+        container.persistentStoreDescriptions = [description]
         container.loadPersistentStores(completionHandler: { storeDescription, error in
             if let error = error as NSError? {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
