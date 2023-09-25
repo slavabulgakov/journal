@@ -56,7 +56,7 @@ final class CoreData {
         do {
             try await fetchPersistentHistoryTransactionsAndChanges()
         } catch {
-            log(log: error.localizedDescription, type: .error)
+            log(log: "\(error)", type: .error)
         }
     }
 

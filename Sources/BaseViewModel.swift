@@ -8,9 +8,7 @@ class BaseViewModel: ObservableObject {
             return try catching()
         } catch {
             self.error = error
-            if let error = error as? SourceLocationError<Error> {
-                log(log: "\(error)", path: error.path, line: error.line, function: error.function, type: .error)
-            }
+            log(log: "\(error)", type: .error)
             return nil
         }
     }

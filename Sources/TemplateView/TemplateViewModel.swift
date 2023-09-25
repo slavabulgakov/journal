@@ -43,7 +43,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
             entity.change(title: title, data: try fieldsViewModel.data)
             self.entity = entity
             if context.hasChanges {
-                try context.save()
+                try annotateError(context.save())
             }
             back({
                 self.onEdited(entity)
