@@ -1,19 +1,19 @@
 import Foundation
 
 enum JournalError: Error, LocalizedError, CustomStringConvertible {
-    case unexpected
+    case unexpected(String? = nil)
     
     var errorDescription: String? {
         switch self {
-        case .unexpected:
-            return "Unexpected error happened. We are solving the issue"
+        case .unexpected(let message):
+            return message ?? "Unexpected error happened. We are solving the issue"
         }
     }
     
     var description: String {
         switch self {
-        case .unexpected:
-            return "JournalError.unexpected"
+        case .unexpected(let message):
+            return "JournalError.unexpected: \(String(describing: message))"
         }
     }
 }

@@ -71,7 +71,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
     func saveButtonTap() {
         run {
             if title.isEmpty {
-                throw "Title cannot be empty"
+                throw SourceLocationError(error: JournalError.unexpected("Title cannot be empty")) 
             }
             let entity = entity ?? CustomFieldEntity.insert(into: context)
             entity.name = title

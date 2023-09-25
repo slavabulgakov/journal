@@ -40,7 +40,7 @@ struct ImagePicker: UIViewControllerRepresentable {
                     let fileName = url.lastPathComponent
                     result = .success(PhotoData(fileName: fileName, data: data))
                 } else {
-                    throw SourceLocationError(error: JournalError.unexpected)
+                    throw SourceLocationError(error: JournalError.unexpected())
                 }
                 completion(result)
             } catch {

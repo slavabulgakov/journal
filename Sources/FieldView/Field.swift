@@ -20,7 +20,7 @@ final class Field: Identifiable, ObservableObject, Codable {
         case .note: kind = .note(field.text)
         case .custom(let entity): kind = .custom(fieldId: entity.id, values: field.values.map(\.text))
         case .attachment: kind = .attachment(attachmentId: field.attachment?.id)
-        case .undefined: throw "Cannot save `undefined` kind"
+        case .undefined: throw SourceLocationError(error: JournalError.unexpected("Cannot save `undefined` kind"))    
         }
     }
 }
