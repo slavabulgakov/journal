@@ -1,6 +1,6 @@
 import Foundation
 
-enum JournalError: Error, LocalizedError {
+enum JournalError: Error, LocalizedError, CustomStringConvertible {
     case unexpected
     
     var errorDescription: String? {
@@ -9,9 +9,16 @@ enum JournalError: Error, LocalizedError {
             return "Unexpected error happened. We are solving the issue"
         }
     }
+    
+    var description: String {
+        switch self {
+        case .unexpected:
+            return "JournalError.unexpected"
+        }
+    }
 }
 
-struct SourceLocationError<T: Error>: Error, LocalizedError {
+struct SourceLocationError<T: Error>: Error, LocalizedError, CustomStringConvertible {
     let file: String
     let path: String
     let line: Int
