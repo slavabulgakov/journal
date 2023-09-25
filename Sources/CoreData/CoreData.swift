@@ -6,7 +6,7 @@ final class CoreData {
     private let lastHistoryTokenKey = "last_history_token"
     private let defaults = UserDefaults.standard
     private var listeners = [RefBox<(AnyEntityListener)?>]()
-    private lazy var persistentContainer: NSPersistentCloudKitContainer = {
+    private lazy var persistentContainer: NSPersistentContainer = {
         makePersistentContainer()
     }()
     private lazy var lastHistoryToken: NSPersistentHistoryToken? = loadLastHistoryToken() {
@@ -95,7 +95,7 @@ final class CoreData {
         do {
             return try NSKeyedUnarchiver.unarchivedObject(ofClass: NSPersistentHistoryToken.self, from: data)
         } catch {
-            assertionFailure(error.localizedDescription)
+            assertionFailure("\(error)")
             return nil
         }
     }
@@ -108,27 +108,20 @@ final class CoreData {
         defaults.set(data, forKey: lastHistoryTokenKey)
     }
 
-    private func makePersistentContainer() -> NSPersistentCloudKitContainer {
-        let container = NSPersistentCloudKitContainer(name: Constants.dbName)
-        let storeURL = FileManager.default
-            .containerURL(forSecurityApplicationGroupIdentifier: Constants.appGroupIdentifier)!
-            .appendingPathComponent("Library")
-            .appendingPathComponent("Application Support")
-            .appendingPathComponent("\(Constants.dbName).sqlite")
-        let description = NSPersistentStoreDescription(url: storeURL)
+    private func makePersistentContainer() -> NSPersistentContainer {
         let allowCloudKitSync: Bool = {
             let arguments = ProcessInfo.processInfo.arguments
             guard let index = arguments.firstIndex(where: { $0 == "-allowCloudKitSync" }),
                   index + 1 < arguments.count - 1 else { return true }
             return arguments[index + 1] == "1"
         }()
-        
+        let container: NSPersistentContainer
         if allowCloudKitSync {
-            description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: Constants.cloudKitContainerIdentifier)
-            description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
-            description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
+            container = NSPersistentCloudKitContainer(name: Constants.dbName)
+        } else {
+            container = NSPersistentContainer(name: Constants.dbName)
         }
-        container.persistentStoreDescriptions = [description]
+        container.persistentStoreDescriptions = [makePersistentStoreDescription(online: allowCloudKitSync)]
         container.loadPersistentStores(completionHandler: { storeDescription, error in
             if let error = error as NSError? {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
@@ -136,5 +129,21 @@ final class CoreData {
         })
         container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
         return container
+    }
+    
+    private func makePersistentStoreDescription(online: Bool) -> NSPersistentStoreDescription {
+        let storeURL = FileManager.default
+            .containerURL(forSecurityApplicationGroupIdentifier: Constants.appGroupIdentifier)!
+            .appendingPathComponent("Library")
+            .appendingPathComponent("Application Support")
+            .appendingPathComponent(online ? "online" : "offline")
+            .appendingPathComponent("\(Constants.dbName).sqlite")
+        let description = NSPersistentStoreDescription(url: storeURL)
+        if online {
+            description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: Constants.cloudKitContainerIdentifier)
+            description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
+            description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
+        }
+        return description
     }
 }
