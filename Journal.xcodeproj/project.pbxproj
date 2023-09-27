@@ -67,6 +67,9 @@
 		DECD3E002A3F975A001B98BE /* NoteViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECD3DFF2A3F975A001B98BE /* NoteViewModel.swift */; };
 		DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED08EFB2A34A0E4004A4177 /* TextInput.swift */; };
 		DEF41A2F2A50BE1300589C6B /* Attachment.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF41A2E2A50BE1300589C6B /* Attachment.swift */; };
+		DEF4B5F92AC40AA000A06A94 /* DebugPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */; };
+		DEF4B5FC2AC416CC00A06A94 /* DebugPanelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */; };
+		DEF4B5FE2AC41BC000A06A94 /* UserDefaults+appGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5FD2AC41BC000A06A94 /* UserDefaults+appGroup.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -134,6 +137,9 @@
 		DECD3DFF2A3F975A001B98BE /* NoteViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewModel.swift; sourceTree = "<group>"; };
 		DED08EFB2A34A0E4004A4177 /* TextInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInput.swift; sourceTree = "<group>"; };
 		DEF41A2E2A50BE1300589C6B /* Attachment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Attachment.swift; sourceTree = "<group>"; };
+		DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelView.swift; sourceTree = "<group>"; };
+		DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewModel.swift; sourceTree = "<group>"; };
+		DEF4B5FD2AC41BC000A06A94 /* UserDefaults+appGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UserDefaults+appGroup.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -214,6 +220,7 @@
 				DE4770402A291CE1008B4602 /* JournalWindow.swift */,
 				DED08EFB2A34A0E4004A4177 /* TextInput.swift */,
 				DE8BA0CB2A764A1E003E9467 /* QuickLookPreviewController.swift */,
+				DEF4B5FA2AC416C000A06A94 /* DebugPanel */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -258,6 +265,7 @@
 				DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */,
 				DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */,
 				DE51DB492ABEF08A009B9E4B /* Constants.swift */,
+				DEF4B5FD2AC41BC000A06A94 /* UserDefaults+appGroup.swift */,
 			);
 			path = Util;
 			sourceTree = "<group>";
@@ -353,6 +361,15 @@
 			path = FieldView;
 			sourceTree = "<group>";
 		};
+		DEF4B5FA2AC416C000A06A94 /* DebugPanel */ = {
+			isa = PBXGroup;
+			children = (
+				DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */,
+				DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */,
+			);
+			path = DebugPanel;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -427,7 +444,9 @@
 				764F8C882A24D4470078F237 /* UIHostingController+title.swift in Sources */,
 				76B614572A0FE0E1002DC470 /* Log.swift in Sources */,
 				76DE5C6529C2350700923F0D /* Action.swift in Sources */,
+				DEF4B5FE2AC41BC000A06A94 /* UserDefaults+appGroup.swift in Sources */,
 				764F8C832A24C4AA0078F237 /* RefBox.swift in Sources */,
+				DEF4B5F92AC40AA000A06A94 /* DebugPanelView.swift in Sources */,
 				DE4770412A291CE1008B4602 /* JournalWindow.swift in Sources */,
 				763127EB2A111A54002DD2A2 /* ListItemView.swift in Sources */,
 				76C5EAC629DC836F009AC1C4 /* Presenter.swift in Sources */,
@@ -469,6 +488,7 @@
 				DE0ADEDF2AA9D1DF009FB6B8 /* JournalError.swift in Sources */,
 				DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */,
 				7664819C29C2110500F0FE1C /* SchemeView.swift in Sources */,
+				DEF4B5FC2AC416CC00A06A94 /* DebugPanelViewModel.swift in Sources */,
 				76DE5C5B29C232A200923F0D /* FieldView.swift in Sources */,
 				76619B8929F5A7F000C78B52 /* Managed.swift in Sources */,
 				7664819D29C2110500F0FE1C /* SchemesListViewModel.swift in Sources */,

@@ -4,7 +4,7 @@ import Combine
 final class CoreData {
     var viewContext: NSManagedObjectContext { persistentContainer.viewContext }
     private let lastHistoryTokenKey = "last_history_token"
-    private let defaults = UserDefaults.standard
+    private let defaults = UserDefaults.appGroup
     private var listeners = [RefBox<(AnyEntityListener)?>]()
     private lazy var persistentContainer: NSPersistentContainer = {
         makePersistentContainer()
@@ -109,12 +109,7 @@ final class CoreData {
     }
 
     private func makePersistentContainer() -> NSPersistentContainer {
-        let allowCloudKitSync: Bool = {
-            let arguments = ProcessInfo.processInfo.arguments
-            guard let index = arguments.firstIndex(where: { $0 == "-allowCloudKitSync" }),
-                  index + 1 < arguments.count - 1 else { return true }
-            return arguments[index + 1] == "1"
-        }()
+        let allowCloudKitSync = !UserDefaults.appGroup.bool(forKey: Constants.cloudKitSyncIsOff)
         let container: NSPersistentContainer
         if allowCloudKitSync {
             container = NSPersistentCloudKitContainer(name: Constants.dbName)
@@ -130,14 +125,17 @@ final class CoreData {
         container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
         return container
     }
-    
-    private func makePersistentStoreDescription(online: Bool) -> NSPersistentStoreDescription {
-        let storeURL = FileManager.default
+
+    private func makeDBDirectoryURL(online: Bool) -> URL {
+        FileManager.default
             .containerURL(forSecurityApplicationGroupIdentifier: Constants.appGroupIdentifier)!
             .appendingPathComponent("Library")
             .appendingPathComponent("Application Support")
             .appendingPathComponent(online ? "online" : "offline")
-            .appendingPathComponent("\(Constants.dbName).sqlite")
+    }
+    
+    private func makePersistentStoreDescription(online: Bool) -> NSPersistentStoreDescription {
+        let storeURL = makeDBDirectoryURL(online: online).appendingPathComponent("\(Constants.dbName).sqlite")
         let description = NSPersistentStoreDescription(url: storeURL)
         if online {
             description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: Constants.cloudKitContainerIdentifier)
@@ -145,5 +143,9 @@ final class CoreData {
             description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
         }
         return description
+    }
+    
+    func removeOfflineDB() throws {
+        try FileManager.default.removeItem(at: makeDBDirectoryURL(online: false))
     }
 }

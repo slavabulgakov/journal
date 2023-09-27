@@ -20,10 +20,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             nc.dismiss(animated: false)
             nc.setViewControllers(self.factory.makeInitialViewControllers(), animated: false)
         }
+        setupDebug()
         return true
+    }
+    
+    func setupDebug() {
+        #if !PRODUCTION
+        NotificationCenter.default.addObserver(forName: .detectedMotionShake, object: nil, queue: .main, using: { [weak window, weak factory] _ in
+            guard let vc = factory?.makeDebugPanel() else { return }
+            window?.rootViewController?.present(vc, animated: true)
+        })
+        #endif
     }
 }
 
 extension NSNotification.Name {
     static let displayableEntityHasBeenDeleted = NSNotification.Name(rawValue: "\(Bundle.main.bundleIdentifier ?? "").reset")
+    static let detectedMotionShake = NSNotification.Name(rawValue: "\(Bundle.main.bundleIdentifier ?? "").motionShake")
 }

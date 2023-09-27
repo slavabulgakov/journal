@@ -165,4 +165,8 @@ final class ScreenFactory {
     func makeQuickLookPreviewController(url: URL) -> UIViewController {
         QuickLookPreviewController(url: url)
     }
+    
+    func makeDebugPanel() -> UIViewController {
+        UIHostingController(rootView: DebugPanelView(viewModel: DebugPanelViewModel(coreData)))
+    }
 }
