@@ -12,6 +12,9 @@ struct DebugPanelView: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Apply and close", action: viewModel.applyAndClose)
                 }
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button("Cancel", action: viewModel.cancel)
+                }
             })
         }.errorAlert(error: $viewModel.error)
     }
@@ -20,7 +23,7 @@ struct DebugPanelView: View {
 #if DEBUG
 struct DebugPanelView_Previews: PreviewProvider {
     static var previews: some View {
-        DebugPanelView(viewModel: DebugPanelViewModel(CoreData()))
+        DebugPanelView(viewModel: DebugPanelViewModel(CoreData(), dismiss: {}))
     }
 }
 #endif

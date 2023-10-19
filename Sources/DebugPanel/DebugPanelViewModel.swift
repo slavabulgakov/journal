@@ -4,9 +4,11 @@ final class DebugPanelViewModel: BaseViewModel {
     @Published var allowCloudKitSync = !UserDefaults.appGroup.bool(forKey: Constants.cloudKitSyncIsOff)
     @Published var shouldClearLocalDB = false
     private let coreData: CoreData
+    private let dismiss: () -> Void
     
-    init(_ coreData: CoreData) {
+    init(_ coreData: CoreData, dismiss: @escaping () -> Void) {
         self.coreData = coreData
+        self.dismiss = dismiss
     }
     
     func applyAndClose() {
@@ -17,5 +19,9 @@ final class DebugPanelViewModel: BaseViewModel {
             }
             exit(0)
         }
+    }
+    
+    func cancel() {
+        dismiss()
     }
 }

@@ -167,6 +167,8 @@ final class ScreenFactory {
     }
     
     func makeDebugPanel() -> UIViewController {
-        UIHostingController(rootView: DebugPanelView(viewModel: DebugPanelViewModel(coreData)))
+        withPresenter { presenter in
+            UIHostingController(rootView: DebugPanelView(viewModel: DebugPanelViewModel(coreData, dismiss: presenter.dismiss)))
+        }
     }
 }
