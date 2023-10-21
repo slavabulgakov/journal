@@ -124,7 +124,7 @@ final class CoreData {
         } else {
             container = NSPersistentCloudKitContainer(name: Constants.dbName)
         }
-        container.persistentStoreDescriptions = [makePersistentStoreDescription(online: disableCloudKitSync)]
+        container.persistentStoreDescriptions = [makePersistentStoreDescription(online: !disableCloudKitSync)]
         container.loadPersistentStores(completionHandler: { storeDescription, error in
             if let error = error as NSError? {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
