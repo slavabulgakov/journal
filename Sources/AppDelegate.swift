@@ -10,15 +10,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let window = JournalWindow()
-        let nc = UINavigationController()
-        nc.viewControllers = factory.makeInitialViewControllers()
-        window.rootViewController = nc
+        window.rootViewController = factory.makeInitialViewController()
         window.makeKeyAndVisible()
         self.window = window
         NotificationCenter.default.addObserver(forName: .displayableEntityHasBeenDeleted, object: nil, queue: .main) { [weak self] _ in
-            guard let self = self else { return }
-            nc.dismiss(animated: false)
-            nc.setViewControllers(self.factory.makeInitialViewControllers(), animated: false)
+            guard let self else { return }
+            window.rootViewController = self.factory.makeInitialViewController()
         }
         setupDebug()
         return true

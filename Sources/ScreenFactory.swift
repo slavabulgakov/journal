@@ -158,8 +158,11 @@ final class ScreenFactory {
         })
     }
     
-    func makeInitialViewControllers() -> [UIViewController] {
-        [makeMainView(), makeTemplatesListView()]
+    func makeInitialViewController() -> UIViewController {
+        let viewControllers = [makeMainView(), makeTemplatesListView()]
+        let nc = UINavigationController()
+        nc.setViewControllers(viewControllers, animated: false)
+        return nc
     }
     
     func makeQuickLookPreviewController(url: URL) -> UIViewController {
