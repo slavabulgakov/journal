@@ -1,5 +1,6 @@
 import CoreData
 import Combine
+import CloudKit
 
 final class CoreData {
     var viewContext: NSManagedObjectContext { persistentContainer.viewContext }
@@ -40,6 +41,13 @@ final class CoreData {
                 }
             }
         }
+    }
+    
+    private var disableCloudKitSync: Bool {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(where: { $0 == "-disableCloudKitSync" }),
+              index + 1 < arguments.count - 1 else { return false }
+        return arguments[index + 1] == "1"
     }
 
     func add(listener: AnyEntityListener) -> AnyCancellable {
@@ -109,14 +117,14 @@ final class CoreData {
     }
 
     private func makePersistentContainer() -> NSPersistentContainer {
-        let allowCloudKitSync = !UserDefaults.appGroup.bool(forKey: Constants.cloudKitSyncIsOff)
+        let disableCloudKitSync = UserDefaults.appGroup.bool(forKey: Constants.disableCloudKitSync) || disableCloudKitSync
         let container: NSPersistentContainer
-        if allowCloudKitSync {
-            container = NSPersistentCloudKitContainer(name: Constants.dbName)
-        } else {
+        if disableCloudKitSync {
             container = NSPersistentContainer(name: Constants.dbName)
+        } else {
+            container = NSPersistentCloudKitContainer(name: Constants.dbName)
         }
-        container.persistentStoreDescriptions = [makePersistentStoreDescription(online: allowCloudKitSync)]
+        container.persistentStoreDescriptions = [makePersistentStoreDescription(online: disableCloudKitSync)]
         container.loadPersistentStores(completionHandler: { storeDescription, error in
             if let error = error as NSError? {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
