@@ -43,11 +43,9 @@ final class CoreData {
         }
     }
     
-    private var disableCloudKitSync: Bool {
-        let arguments = ProcessInfo.processInfo.arguments
-        guard let index = arguments.firstIndex(where: { $0 == "-disableCloudKitSync" }),
-              index + 1 < arguments.count - 1 else { return false }
-        return arguments[index + 1] == "1"
+    var isCloudKitSyncDisabled: Bool {
+        Constants.isCloudKitSyncDisabledByProcessArgument || 
+        UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
     }
 
     func add(listener: AnyEntityListener) -> AnyCancellable {
@@ -117,14 +115,13 @@ final class CoreData {
     }
 
     private func makePersistentContainer() -> NSPersistentContainer {
-        let disableCloudKitSync = UserDefaults.appGroup.bool(forKey: Constants.disableCloudKitSync) || disableCloudKitSync
         let container: NSPersistentContainer
-        if disableCloudKitSync {
+        if isCloudKitSyncDisabled {
             container = NSPersistentContainer(name: Constants.dbName)
         } else {
             container = NSPersistentCloudKitContainer(name: Constants.dbName)
         }
-        container.persistentStoreDescriptions = [makePersistentStoreDescription(online: !disableCloudKitSync)]
+        container.persistentStoreDescriptions = [makePersistentStoreDescription(online: !isCloudKitSyncDisabled)]
         container.loadPersistentStores(completionHandler: { storeDescription, error in
             if let error = error as NSError? {
                 fatalError("Unresolved error \(error), \(error.userInfo)")

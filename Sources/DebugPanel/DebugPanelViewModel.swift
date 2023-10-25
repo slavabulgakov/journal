@@ -1,19 +1,22 @@
 import SwiftUI
 
 final class DebugPanelViewModel: BaseViewModel {
-    @Published var allowCloudKitSync = !UserDefaults.appGroup.bool(forKey: Constants.disableCloudKitSync)
+    @Published var allowCloudKitSync: Bool
     @Published var shouldClearLocalDB = false
+    var isCloudKitSyncDisabledByProcessArgument: Bool
     private let coreData: CoreData
     private let dismiss: () -> Void
     
     init(_ coreData: CoreData, dismiss: @escaping () -> Void) {
         self.coreData = coreData
         self.dismiss = dismiss
+        allowCloudKitSync = !coreData.isCloudKitSyncDisabled
+        isCloudKitSyncDisabledByProcessArgument = Constants.isCloudKitSyncDisabledByProcessArgument
     }
     
     func applyAndClose() {
         run {
-            UserDefaults.appGroup.set(!allowCloudKitSync, forKey: Constants.disableCloudKitSync)
+            UserDefaults.appGroup.set(!allowCloudKitSync, forKey: Constants.isCloudKitSyncDisabled)
             if shouldClearLocalDB {
                 try coreData.removeOfflineDB()
             }
