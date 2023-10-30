@@ -7,7 +7,7 @@ struct DebugPanelView: View {
         NavigationView {
             List {
                 Toggle("iCloud sync is on", isOn: $viewModel.allowCloudKitSync).disabled(viewModel.isCloudKitSyncDisabledByProcessArgument)
-                Toggle("Delete the offline db", isOn: $viewModel.shouldClearLocalDB)
+                Toggle("Delete the current db", isOn: $viewModel.shouldRemoveCurrentDB)
             }.toolbar(content: {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Apply and close", action: viewModel.applyAndClose)

@@ -131,16 +131,16 @@ final class CoreData {
         return container
     }
 
-    private func makeDBDirectoryURL(online: Bool) -> URL {
-        FileManager.default
+    private func makeDBDirectoryURL() -> URL {
+        fileManager
             .containerURL(forSecurityApplicationGroupIdentifier: Constants.appGroupIdentifier)!
             .appendingPathComponent("Library")
             .appendingPathComponent("Application Support")
-            .appendingPathComponent(online ? "online" : "offline")
+            .appendingPathComponent(isCloudKitSyncDisabled ? "offline" : "online")
     }
     
     private func makePersistentStoreDescription(online: Bool) -> NSPersistentStoreDescription {
-        let storeURL = makeDBDirectoryURL(online: online).appendingPathComponent("\(Constants.dbName).sqlite")
+        let storeURL = makeStoreURL()
         let description = NSPersistentStoreDescription(url: storeURL)
         if online {
             description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: Constants.cloudKitContainerIdentifier)
@@ -150,7 +150,11 @@ final class CoreData {
         return description
     }
     
-    func removeOfflineDB() throws {
-        try FileManager.default.removeItem(at: makeDBDirectoryURL(online: false))
+    private func makeStoreURL() -> URL {
+        makeDBDirectoryURL().appendingPathComponent("\(Constants.dbName).sqlite")
+    }
+    
+    func removeCurrentDB() throws {
+        try fileManager.removeItem(at: makeDBDirectoryURL())
     }
 }
