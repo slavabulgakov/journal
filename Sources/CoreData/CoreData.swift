@@ -15,6 +15,7 @@ final class CoreData {
             saveLastHistoryToken()
         }
     }
+    private let fileManager = FileManager.default
 
     init() {
         NotificationCenter.default.addObserver(forName: .NSPersistentStoreRemoteChange, object: nil, queue: nil) { _ in
