@@ -5,6 +5,7 @@ import CloudKit
 final class CoreData {
     var viewContext: NSManagedObjectContext { persistentContainer.viewContext }
     private let lastHistoryTokenKey = "last_history_token"
+    private let appTransactionAuthorName = "app"
     private let defaults = UserDefaults.appGroup
     private var listeners = [RefBox<(AnyEntityListener)?>]()
     private lazy var persistentContainer: NSPersistentContainer = {
@@ -18,6 +19,7 @@ final class CoreData {
     private let fileManager = FileManager.default
 
     init() {
+        viewContext.automaticallyMergesChangesFromParent = true
         NotificationCenter.default.addObserver(forName: .NSPersistentStoreRemoteChange, object: nil, queue: nil) { _ in
             Task {
                 await self.fetchPersistentHistory()
@@ -72,31 +74,43 @@ final class CoreData {
         taskContext.name = "persistentHistoryContext"
 
         try await taskContext.perform {
+            let historyFetchRequest = NSPersistentHistoryTransaction.fetchRequest!
+            historyFetchRequest.predicate = NSPredicate(format: "author != %@", self.appTransactionAuthorName)
             let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken)
+            changeRequest.fetchRequest = historyFetchRequest
             let historyResult = try taskContext.execute(changeRequest) as? NSPersistentHistoryResult
-            if let history = historyResult?.result as? [NSPersistentHistoryTransaction], !history.isEmpty {
-                self.mergePersistentHistoryChanges(from: history)
+            if let transactions = historyResult?.result as? [NSPersistentHistoryTransaction], !transactions.isEmpty {
+                log(log: "Received \(transactions.count) persistent history transactions.")
+                var ids = [NSManagedObjectID]()
+                for transaction in transactions {
+                    for change in transaction.changes ?? [] where change.changeType == .insert {
+                        ids.append(change.changedObjectID)
+                    }
+                }
+                try self.deduplicate(ids: ids)
+                self.lastHistoryToken = transactions.last?.token
             }
         }
     }
-
-    private func mergePersistentHistoryChanges(from history: [NSPersistentHistoryTransaction]) {
-        log(log: "Received \(history.count) persistent history transactions.")
-        viewContext.perform {
-            for transaction in history {
-                self.viewContext.mergeChanges(fromContextDidSave: transaction.objectIDNotification())
+    
+    private func deduplicate(ids: [NSManagedObjectID]) throws {
+        let taskContext = newTaskContext()
+        try taskContext.performAndWait {
+            for id in ids {
+                let duplicatable = taskContext.object(with: id) as? any Duplicatable
+                try duplicatable?.deduplicate()
             }
         }
-        lastHistoryToken = history.last?.token
     }
 
     private func newTaskContext() -> NSManagedObjectContext {
         let taskContext = persistentContainer.newBackgroundContext()
         taskContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
         taskContext.undoManager = nil
+        taskContext.transactionAuthor = appTransactionAuthorName
         return taskContext
     }
-
+    
     private func loadLastHistoryToken() -> NSPersistentHistoryToken? {
         guard let data = defaults.data(forKey: lastHistoryTokenKey) else { return nil }
         do {
@@ -116,6 +130,7 @@ final class CoreData {
     }
 
     private func makePersistentContainer() -> NSPersistentContainer {
+        pasteDefaultDBIfNeeded()
         let container: NSPersistentContainer
         if isCloudKitSyncDisabled {
             container = NSPersistentContainer(name: Constants.dbName)
@@ -130,6 +145,20 @@ final class CoreData {
         })
         container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
         return container
+    }
+    
+    private func pasteDefaultDBIfNeeded() {
+        let storeURL = makeStoreURL()
+        guard !fileManager.fileExists(atPath: storeURL.path),
+                let from = Bundle.main.url(forResource: "DefaultDataSet", withExtension: "sqlite") else {
+            return
+        }
+        do {
+            try fileManager.createDirectory(at: makeDBDirectoryURL(), withIntermediateDirectories: true)
+            try fileManager.copyItem(at: from, to: storeURL)
+        } catch {
+            log(log: "\(error)")
+        }
     }
 
     private func makeDBDirectoryURL() -> URL {

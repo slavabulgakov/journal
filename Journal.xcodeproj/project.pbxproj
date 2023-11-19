@@ -56,6 +56,7 @@
 		76DE5C6329C234B500923F0D /* Field.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C6229C234B500923F0D /* Field.swift */; };
 		76DE5C6529C2350700923F0D /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C6429C2350700923F0D /* Action.swift */; };
 		DE0ADEDF2AA9D1DF009FB6B8 /* JournalError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */; };
+		DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20039F2B0ACA80002A6425 /* Duplicatable.swift */; };
 		DE4770412A291CE1008B4602 /* JournalWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4770402A291CE1008B4602 /* JournalWindow.swift */; };
 		DE51DB4A2ABEF08A009B9E4B /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE51DB492ABEF08A009B9E4B /* Constants.swift */; };
 		DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */; };
@@ -66,6 +67,7 @@
 		DECD3DFE2A3F80C5001B98BE /* AddNoteViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECD3DFD2A3F80C5001B98BE /* AddNoteViewModel.swift */; };
 		DECD3E002A3F975A001B98BE /* NoteViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECD3DFF2A3F975A001B98BE /* NoteViewModel.swift */; };
 		DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED08EFB2A34A0E4004A4177 /* TextInput.swift */; };
+		DEED92172AEA477400BFCDDB /* DefaultDataSet.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = DEED92162AE97C3000BFCDDB /* DefaultDataSet.sqlite */; };
 		DEF41A2F2A50BE1300589C6B /* Attachment.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF41A2E2A50BE1300589C6B /* Attachment.swift */; };
 		DEF4B5F92AC40AA000A06A94 /* DebugPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */; };
 		DEF4B5FC2AC416CC00A06A94 /* DebugPanelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */; };
@@ -126,6 +128,7 @@
 		76DE5C6229C234B500923F0D /* Field.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Field.swift; sourceTree = "<group>"; };
 		76DE5C6429C2350700923F0D /* Action.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Action.swift; sourceTree = "<group>"; };
 		DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalError.swift; sourceTree = "<group>"; };
+		DE20039F2B0ACA80002A6425 /* Duplicatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Duplicatable.swift; sourceTree = "<group>"; };
 		DE4770402A291CE1008B4602 /* JournalWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalWindow.swift; sourceTree = "<group>"; };
 		DE51DB492ABEF08A009B9E4B /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ErrorAlert.swift"; sourceTree = "<group>"; };
@@ -136,6 +139,7 @@
 		DECD3DFD2A3F80C5001B98BE /* AddNoteViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddNoteViewModel.swift; sourceTree = "<group>"; };
 		DECD3DFF2A3F975A001B98BE /* NoteViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewModel.swift; sourceTree = "<group>"; };
 		DED08EFB2A34A0E4004A4177 /* TextInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInput.swift; sourceTree = "<group>"; };
+		DEED92162AE97C3000BFCDDB /* DefaultDataSet.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = DefaultDataSet.sqlite; sourceTree = "<group>"; };
 		DEF41A2E2A50BE1300589C6B /* Attachment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Attachment.swift; sourceTree = "<group>"; };
 		DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelView.swift; sourceTree = "<group>"; };
 		DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewModel.swift; sourceTree = "<group>"; };
@@ -186,7 +190,6 @@
 			children = (
 				76619B8329F574FE00C78B52 /* TemplateEntity.swift */,
 				76619B8529F5A7A100C78B52 /* NoteEntity.swift */,
-				76619B8829F5A7F000C78B52 /* Managed.swift */,
 				76619B9329F6DB3E00C78B52 /* SchemeEntity.swift */,
 				76619B9529F6DC1900C78B52 /* CustomFieldEntity.swift */,
 				DEF41A2E2A50BE1300589C6B /* Attachment.swift */,
@@ -228,6 +231,7 @@
 		7664819529C2110500F0FE1C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				DEED92162AE97C3000BFCDDB /* DefaultDataSet.sqlite */,
 				7664819629C2110500F0FE1C /* Journal.xcdatamodeld */,
 				7664819829C2110500F0FE1C /* Assets.xcassets */,
 				7664819929C2110500F0FE1C /* LaunchScreen.storyboard */,
@@ -258,6 +262,8 @@
 		76B614582A0FE102002DC470 /* Util */ = {
 			isa = PBXGroup;
 			children = (
+				DE20039F2B0ACA80002A6425 /* Duplicatable.swift */,
+				76619B8829F5A7F000C78B52 /* Managed.swift */,
 				768573AF29CE175200945BB4 /* Optional.swift */,
 				76B614562A0FE0E1002DC470 /* Log.swift */,
 				764F8C822A24C4AA0078F237 /* RefBox.swift */,
@@ -428,6 +434,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DEED92172AEA477400BFCDDB /* DefaultDataSet.sqlite in Resources */,
 				766481AB29C2110500F0FE1C /* Assets.xcassets in Resources */,
 				766481AC29C2110500F0FE1C /* LaunchScreen.storyboard in Resources */,
 			);
@@ -481,6 +488,7 @@
 				DECD3DFE2A3F80C5001B98BE /* AddNoteViewModel.swift in Sources */,
 				7664819F29C2110500F0FE1C /* CustomFieldViewModel.swift in Sources */,
 				76619B8629F5A7A100C78B52 /* NoteEntity.swift in Sources */,
+				DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */,
 				766481A529C2110500F0FE1C /* ScreenFactory.swift in Sources */,
 				760678AB29FC3A9E000C9B86 /* FullKind.swift in Sources */,
 				76DE5C5829C2323800923F0D /* EditNoteViewModel.swift in Sources */,

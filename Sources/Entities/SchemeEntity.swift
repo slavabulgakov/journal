@@ -1,12 +1,15 @@
 import CoreData
 
-final class SchemeEntity: NSManagedObject, Managed {
+final class SchemeEntity: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var name: String
     @NSManaged fileprivate(set) var url: String
     @NSManaged fileprivate(set) var fields: Set<CustomFieldEntity>
+    @NSManaged fileprivate(set) var id: UUID
 
     static func insert(into context: NSManagedObjectContext) -> SchemeEntity {
-        SchemeEntity(context: context)
+        let object = SchemeEntity(context: context)
+        object.id = UUID()
+        return object
     }
 
     func change(name: String, url: String) {
@@ -16,5 +19,14 @@ final class SchemeEntity: NSManagedObject, Managed {
     
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [NSSortDescriptor(key: #keyPath(name), ascending: true)]
+    }
+    
+    func reconnectRelationships(to winner: SchemeEntity) {
+        for field in fields {
+            if field.schemes.contains(self) {
+                field.remove(self)
+                field.insert(winner)
+            }
+        }
     }
 }

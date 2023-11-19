@@ -77,7 +77,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
             entity.name = title
             entity.removeAllSchemes()
             for scheme in schemes {
-                entity.add(scheme.entity)
+                entity.insert(scheme.entity)
             }
             self.entity = entity
             if context.hasChanges {

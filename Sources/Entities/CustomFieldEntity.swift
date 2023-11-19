@@ -18,8 +18,12 @@ final class CustomFieldEntity: NSManagedObject, Managed {
         schemes.removeAll()
     }
 
-    func add(_ scheme: SchemeEntity) {
+    func insert(_ scheme: SchemeEntity) {
         schemes.insert(scheme)
+    }
+    
+    func remove(_ scheme: SchemeEntity) {
+        schemes.remove(scheme)
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
