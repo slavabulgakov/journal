@@ -21,6 +21,14 @@ final class SchemeEntity: NSManagedObject, Managed, Duplicatable {
         [NSSortDescriptor(key: #keyPath(name), ascending: true)]
     }
     
+    func insert(_ field: CustomFieldEntity) {
+        fields.insert(field)
+    }
+    
+    func remove(_ field: CustomFieldEntity) {
+        fields.remove(field)
+    }
+    
     func reconnectRelationships(to winner: SchemeEntity) {
         for field in fields {
             if field.schemes.contains(self) {

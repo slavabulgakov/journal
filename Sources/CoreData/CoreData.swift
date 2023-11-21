@@ -100,6 +100,9 @@ final class CoreData {
                 let duplicatable = taskContext.object(with: id) as? any Duplicatable
                 try duplicatable?.deduplicate()
             }
+            if taskContext.hasChanges {
+                try annotateError(taskContext.save()) 
+            }
         }
     }
 

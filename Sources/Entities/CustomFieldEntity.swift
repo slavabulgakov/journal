@@ -1,6 +1,6 @@
 import CoreData
 
-final class CustomFieldEntity: NSManagedObject, Managed {
+final class CustomFieldEntity: NSManagedObject, Managed, Duplicatable {
     @NSManaged var name: String
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var schemes: Set<SchemeEntity>
@@ -28,5 +28,14 @@ final class CustomFieldEntity: NSManagedObject, Managed {
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [NSSortDescriptor(key: #keyPath(name), ascending: true)]
+    }
+    
+    func reconnectRelationships(to winner: CustomFieldEntity) {
+        for scheme in schemes {
+            if scheme.fields.contains(self) {
+                scheme.remove(self)
+                scheme.insert(winner)
+            }
+        }
     }
 }
