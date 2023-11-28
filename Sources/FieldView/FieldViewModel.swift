@@ -160,7 +160,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     func addAttachmentIfNeeded(from result: Result<[URL], Error>) {
         run {
             let urls = try annotateError(result.get())
-            let url = try annotateError(urls.first.unwrap())
+            let url = try urls.first.unwrap()
             let data = try annotateError(Data(contentsOf: url))
             if let attachment = attachment {
                 context.delete(attachment)

@@ -32,7 +32,7 @@ struct ImagePicker: UIViewControllerRepresentable {
             do {
                 let result: Result<PhotoData, Error>
                 if let image = info[.originalImage] as? UIImage {
-                    let data = try annotateError(image.jpegData(compressionQuality: 0.9).unwrap())
+                    let data = try image.jpegData(compressionQuality: 0.9).unwrap()
                     let fileName = UUID().uuidString + ".jpg"
                     result = .success(PhotoData(fileName: fileName, data: data))
                 } else if let url = info[.mediaURL] as? URL {
