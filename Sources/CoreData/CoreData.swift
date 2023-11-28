@@ -20,11 +20,13 @@ final class CoreData {
 
     init() {
         viewContext.automaticallyMergesChangesFromParent = true
-        NotificationCenter.default.addObserver(forName: .NSPersistentStoreRemoteChange, object: nil, queue: nil) { _ in
-            Task {
-                await self.fetchPersistentHistory()
-            }
+        
+        let queue = OperationQueue()
+        queue.maxConcurrentOperationCount = 1
+        NotificationCenter.default.addObserver(forName: .NSPersistentStoreRemoteChange, object: nil, queue: queue) { [weak self] _ in
+            self?.fetchPersistentHistory()
         }
+        
         NotificationCenter.default.addObserver(forName: .NSManagedObjectContextObjectsDidChange, object: viewContext, queue: nil) { [weak self] notification in
             guard let self = self else { return }
             let listeners = self.listeners.compactMap(\.value)
@@ -61,19 +63,19 @@ final class CoreData {
         })
     }
 
-    private func fetchPersistentHistory() async {
+    private func fetchPersistentHistory() {
         do {
-            try await fetchPersistentHistoryTransactionsAndChanges()
+            try fetchPersistentHistoryTransactionsAndChanges()
         } catch {
             log(log: "\(error)", type: .error)
         }
     }
 
-    private func fetchPersistentHistoryTransactionsAndChanges() async throws {
+    private func fetchPersistentHistoryTransactionsAndChanges() throws {
         let taskContext = newTaskContext()
         taskContext.name = "persistentHistoryContext"
 
-        try await taskContext.perform {
+        try taskContext.performAndWait {
             let historyFetchRequest = NSPersistentHistoryTransaction.fetchRequest!
             historyFetchRequest.predicate = NSPredicate(format: "author != %@", self.appTransactionAuthorName)
             let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken)

@@ -21,7 +21,7 @@ final class SchemeViewModel: ObservableObject, EntityListener {
 
     func save() {
         guard !title.isEmpty && !url.isEmpty else { return }
-        let entity: SchemeEntity = self.entity ?? SchemeEntity(context: context)
+        let entity: SchemeEntity = self.entity ?? SchemeEntity.insert(into: context)
         entity.change(name: title, url: url)
         if context.hasChanges {
             do {
