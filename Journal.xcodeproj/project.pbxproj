@@ -58,6 +58,8 @@
 		DE0ADEDF2AA9D1DF009FB6B8 /* JournalError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */; };
 		DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20039F2B0ACA80002A6425 /* Duplicatable.swift */; };
 		DE4770412A291CE1008B4602 /* JournalWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4770402A291CE1008B4602 /* JournalWindow.swift */; };
+		DE4E18792B1A45420095A389 /* DebugDuplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4E18782B1A45420095A389 /* DebugDuplicationView.swift */; };
+		DE4E187B2B1A46A70095A389 /* DebugDuplicationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4E187A2B1A46A70095A389 /* DebugDuplicationViewModel.swift */; };
 		DE51DB4A2ABEF08A009B9E4B /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE51DB492ABEF08A009B9E4B /* Constants.swift */; };
 		DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */; };
 		DE8118D12AB09DAC001D5798 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8118D02AB09DAC001D5798 /* CameraView.swift */; };
@@ -130,6 +132,8 @@
 		DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalError.swift; sourceTree = "<group>"; };
 		DE20039F2B0ACA80002A6425 /* Duplicatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Duplicatable.swift; sourceTree = "<group>"; };
 		DE4770402A291CE1008B4602 /* JournalWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalWindow.swift; sourceTree = "<group>"; };
+		DE4E18782B1A45420095A389 /* DebugDuplicationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationView.swift; sourceTree = "<group>"; };
+		DE4E187A2B1A46A70095A389 /* DebugDuplicationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationViewModel.swift; sourceTree = "<group>"; };
 		DE51DB492ABEF08A009B9E4B /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ErrorAlert.swift"; sourceTree = "<group>"; };
 		DE8118D02AB09DAC001D5798 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
@@ -372,6 +376,8 @@
 			children = (
 				DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */,
 				DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */,
+				DE4E18782B1A45420095A389 /* DebugDuplicationView.swift */,
+				DE4E187A2B1A46A70095A389 /* DebugDuplicationViewModel.swift */,
 			);
 			path = DebugPanel;
 			sourceTree = "<group>";
@@ -452,6 +458,7 @@
 				76B614572A0FE0E1002DC470 /* Log.swift in Sources */,
 				76DE5C6529C2350700923F0D /* Action.swift in Sources */,
 				DEF4B5FE2AC41BC000A06A94 /* UserDefaults+appGroup.swift in Sources */,
+				DE4E18792B1A45420095A389 /* DebugDuplicationView.swift in Sources */,
 				764F8C832A24C4AA0078F237 /* RefBox.swift in Sources */,
 				DEF4B5F92AC40AA000A06A94 /* DebugPanelView.swift in Sources */,
 				DE4770412A291CE1008B4602 /* JournalWindow.swift in Sources */,
@@ -487,6 +494,7 @@
 				766481A629C2110500F0FE1C /* TemplateListItem.swift in Sources */,
 				DECD3DFE2A3F80C5001B98BE /* AddNoteViewModel.swift in Sources */,
 				7664819F29C2110500F0FE1C /* CustomFieldViewModel.swift in Sources */,
+				DE4E187B2B1A46A70095A389 /* DebugDuplicationViewModel.swift in Sources */,
 				76619B8629F5A7A100C78B52 /* NoteEntity.swift in Sources */,
 				DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */,
 				766481A529C2110500F0FE1C /* ScreenFactory.swift in Sources */,
