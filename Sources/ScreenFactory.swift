@@ -171,7 +171,16 @@ final class ScreenFactory {
     
     func makeDebugPanel() -> UIViewController {
         withPresenter { presenter in
-            UIHostingController(rootView: DebugPanelView(viewModel: DebugPanelViewModel(coreData, dismiss: presenter.dismiss)))
+            let viewModel = DebugPanelViewModel(coreData, dismiss: presenter.dismiss, showDebugDuplication: {
+                presenter.show(self.makeDebugDuplicationView())
+            })
+            let nc = UINavigationController()
+            nc.setViewControllers([UIHostingController(rootView: DebugPanelView(viewModel: viewModel))], animated: false)
+            return nc
         }
+    }
+    
+    func makeDebugDuplicationView() -> UIViewController {
+        UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
     }
 }
