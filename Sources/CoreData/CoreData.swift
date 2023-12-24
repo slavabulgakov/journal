@@ -154,15 +154,52 @@ final class CoreData {
     
     private func pasteDefaultDBIfNeeded() {
         let storeURL = makeStoreURL()
-        guard !fileManager.fileExists(atPath: storeURL.path),
-                let from = Bundle.main.url(forResource: "DefaultDataSet", withExtension: "sqlite") else {
-            return
-        }
+        guard !fileManager.fileExists(atPath: storeURL.path) else { return }
         do {
-            try fileManager.createDirectory(at: makeDBDirectoryURL(), withIntermediateDirectories: true)
-            try fileManager.copyItem(at: from, to: storeURL)
+            try pasteDefaultDB(to: storeURL)
+            try updateCreatedFields()
         } catch {
             log(log: "\(error)")
+        }
+    }
+    
+    private func pasteDefaultDB(to destination: URL) throws {
+        guard let source = Bundle.main.url(forResource: "DefaultDataSet", withExtension: "sqlite") else { return }
+        try fileManager.createDirectory(at: makeDBDirectoryURL(), withIntermediateDirectories: true)
+        try fileManager.copyItem(at: source, to: destination)
+    }
+    
+    private func updateCreatedFields() throws {
+        let container = NSPersistentContainer(name: Constants.dbName)
+        container.persistentStoreDescriptions = [makePersistentStoreDescription(online: false)]
+        container.loadPersistentStores(completionHandler: { storeDescription, error in
+            if let error = error as NSError? {
+                fatalError("Unresolved error \(error), \(error.userInfo)")
+            }
+        })
+        let context = container.viewContext
+        let now = Date()
+        try container
+            .managedObjectModel
+            .entities
+            .compactMap({ entity in
+                if let className = entity.managedObjectClassName, let `class` = NSClassFromString(className), `class` is any Duplicatable.Type {
+                    return entity
+                } else {
+                    return nil
+                }
+            })
+            .flatMap({ (entity: NSEntityDescription) in
+                try context.fetch(NSFetchRequest<NSFetchRequestResult>(entityName: entity.name!))
+            })
+            .compactMap({ $0 as? any Duplicatable })
+            .forEach({
+                $0.updateCreatedField(now)
+            })
+        
+        if context.hasChanges {
+            try context.save()
+            log(log: "Created fields have updated")
         }
     }
 

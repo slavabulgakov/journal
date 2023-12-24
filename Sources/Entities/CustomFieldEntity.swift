@@ -3,14 +3,19 @@ import CoreData
 final class CustomFieldEntity: NSManagedObject, Managed, Duplicatable {
     @NSManaged var name: String
     @NSManaged fileprivate(set) var id: UUID
+    @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var schemes: Set<SchemeEntity>
     var orderedSchemes: [SchemeEntity] {
         schemes.sorted { $0.name.caseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+    static var defaultSortDescriptors: [NSSortDescriptor] {
+        [NSSortDescriptor(key: #keyPath(name), ascending: true)]
     }
 
     static func insert(into context: NSManagedObjectContext) -> CustomFieldEntity {
         let object = CustomFieldEntity(context: context)
         object.id = UUID()
+        object.created = Date()
         return object
     }
 
@@ -25,10 +30,6 @@ final class CustomFieldEntity: NSManagedObject, Managed, Duplicatable {
     func remove(_ scheme: SchemeEntity) {
         schemes.remove(scheme)
     }
-
-    static var defaultSortDescriptors: [NSSortDescriptor] {
-        [NSSortDescriptor(key: #keyPath(name), ascending: true)]
-    }
     
     func reconnectRelationships(to winner: CustomFieldEntity) {
         for scheme in schemes {
@@ -37,5 +38,9 @@ final class CustomFieldEntity: NSManagedObject, Managed, Duplicatable {
                 scheme.insert(winner)
             }
         }
+    }
+    
+    func updateCreatedField(_ date: Date) {
+        created = date
     }
 }

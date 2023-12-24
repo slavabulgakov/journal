@@ -2,7 +2,9 @@ import CoreData
 
 protocol Duplicatable: NSManagedObject {
     var id: UUID { get }
+    var created: Date { get }
     func reconnectRelationships(to winner: Self)
+    func updateCreatedField(_ date: Date)
 }
 
 extension Duplicatable {
@@ -10,9 +12,10 @@ extension Duplicatable {
         let fetchRequest = NSFetchRequest<Self>(entityName: try entity.name.unwrap())
         fetchRequest.predicate = NSPredicate(format: "id == %@", id as CVarArg)
         let context = try managedObjectContext.unwrap()
-        var duplicates = try annotateError(context.fetch(fetchRequest))
+        var duplicates = try annotateError(context.fetch(fetchRequest)).sorted(by: { $0.created > $1.created })
         guard duplicates.count > 1 else { return }
         let winner = duplicates.removeFirst()
+        log(log: "Winner with date: \(winner.created)")
         for duplicate in duplicates {
             duplicate.reconnectRelationships(to: winner)
             log(log: "Delete duplicate of `\(try entity.name.unwrap())` with id \(id)")
