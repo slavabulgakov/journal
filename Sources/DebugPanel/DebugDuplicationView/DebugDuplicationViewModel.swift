@@ -8,6 +8,22 @@ final class DebugDuplicationViewModel: BaseViewModel {
     var items: [DebugCustomFieldsListItem] { dataSource.items }
     private var cancellables = [AnyCancellable]()
     private var colors: [String: Color]
+    private static let allColors: [Color] = [
+        .black,
+        .blue,
+        .brown,
+        .cyan,
+        .gray,
+        .green,
+        .indigo,
+        .mint,
+        .orange,
+        .pink,
+        .purple,
+        .red,
+        .teal,
+        .yellow
+    ]
     
     init(_ context: NSManagedObjectContext) {
         self.context = context
@@ -19,23 +35,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
                 var attributedText = AttributedString(scheme)
                 var color = colors[scheme]
                 if color == nil {
-                    let allColors: [Color] = [
-                        .black,
-                        .blue,
-                        .brown,
-                        .cyan,
-                        .gray,
-                        .green,
-                        .indigo,
-                        .mint,
-                        .orange,
-                        .pink,
-                        .purple,
-                        .red,
-                        .teal,
-                        .yellow
-                    ]
-                    let selectedColor = allColors[scheme.hash % allColors.count]
+                    let selectedColor = Self.allColors[scheme.hash % Self.allColors.count]
                     colors[scheme] = selectedColor
                     color = selectedColor
                 }
@@ -58,10 +58,10 @@ final class DebugDuplicationViewModel: BaseViewModel {
         }
     }
     
-    func add() {
+    func generate() {
         var schemes = [SchemeEntity]()
         var fields = [CustomFieldEntity]()
-        let max = 30
+        let max = 100
         for index in 0 ..< max {
             let name = index < 10 ? "0\(index)" : "\(index)"
             let scheme = SchemeEntity.insert(into: context)

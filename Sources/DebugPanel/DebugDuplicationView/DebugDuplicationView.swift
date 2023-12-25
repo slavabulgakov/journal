@@ -13,7 +13,7 @@ struct DebugDuplicationView: View {
         })
         .onAppear(perform: viewModel.fetch)
         .toolbar(content: {
-            Button("Add", action: viewModel.add)
+            Button("Generate", action: viewModel.generate)
         })
         .errorAlert(error: $viewModel.error)
     }
