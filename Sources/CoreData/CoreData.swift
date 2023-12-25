@@ -178,24 +178,22 @@ final class CoreData {
             }
         })
         let context = container.viewContext
-        let now = Date()
-        try container
+        let allDuplicatable = container
             .managedObjectModel
             .entities
-            .compactMap({ entity in
-                if let className = entity.managedObjectClassName, let `class` = NSClassFromString(className), `class` is any Duplicatable.Type {
-                    return entity
-                } else {
-                    return nil
-                }
+            .filter({ entity in
+                entity.managedObjectClassName.flatMap(NSClassFromString).map({ $0 is any Duplicatable.Type }) ?? false
             })
-            .flatMap({ (entity: NSEntityDescription) in
-                try context.fetch(NSFetchRequest<NSFetchRequestResult>(entityName: entity.name!))
+        let allDuplicatableEntities = try allDuplicatable
+            .flatMap({ entity in
+                let request = NSFetchRequest<NSFetchRequestResult>(entityName: try entity.name.unwrap())
+                return try context.fetch(request)
             })
             .compactMap({ $0 as? any Duplicatable })
-            .forEach({
-                $0.updateCreatedField(now)
-            })
+        let now = Date()
+        for entity in allDuplicatableEntities {
+            entity.updateCreatedField(now)
+        }
         
         if context.hasChanges {
             try context.save()
