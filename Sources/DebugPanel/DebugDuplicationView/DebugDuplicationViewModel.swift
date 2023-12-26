@@ -30,7 +30,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
         var colors = [String: Color]()
         self.colors = colors
         dataSource = DataSource(context: context, fetchRequest: CustomFieldEntity.sortedFetchRequest, map: { field in
-            var title = AttributedString(field.name + ": ")
+            var title = AttributedString("\(field.schemes.count) | \(field.name): ")
             for scheme in field.schemes.map(\.name).sorted() {
                 var attributedText = AttributedString(scheme)
                 var color = colors[scheme]
@@ -43,7 +43,6 @@ final class DebugDuplicationViewModel: BaseViewModel {
                 title.append(attributedText)
                 title.append(AttributedString(", "))
             }
-            title.append(AttributedString(" | c: \(field.schemes.count)"))
             return DebugCustomFieldsListItem(title: title)
         })
         super.init()
@@ -61,9 +60,11 @@ final class DebugDuplicationViewModel: BaseViewModel {
     func generate() {
         var schemes = [SchemeEntity]()
         var fields = [CustomFieldEntity]()
-        let max = 100
+        let max = 200
+        let count = "\(max)".count
         for index in 0 ..< max {
-            let name = index < 10 ? "0\(index)" : "\(index)"
+            let zeros = (0 ..< (count - "\(index)".count)).map({ _ in "0" }).joined()
+            let name = "\(zeros)\(index)"
             let scheme = SchemeEntity.insert(into: context)
             scheme.change(name: name, url: name)
             schemes.append(scheme)

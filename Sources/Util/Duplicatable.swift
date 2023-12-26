@@ -12,7 +12,7 @@ extension Duplicatable {
         let fetchRequest = NSFetchRequest<Self>(entityName: try entity.name.unwrap())
         fetchRequest.predicate = NSPredicate(format: "id == %@", id as CVarArg)
         let context = try managedObjectContext.unwrap()
-        var duplicates = try annotateError(context.fetch(fetchRequest)).sorted(by: { $0.created > $1.created })
+        var duplicates = try annotateError(context.fetch(fetchRequest)).sorted(by: { $0.created < $1.created })
         guard duplicates.count > 1 else { return }
         let winner = duplicates.removeFirst()
         log(log: "Winner with date: \(winner.created)")
