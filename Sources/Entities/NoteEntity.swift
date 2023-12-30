@@ -8,7 +8,7 @@ final class NoteEntity: NSManagedObject, Managed {
 
     static func insert(context: NSManagedObjectContext, template: TemplateEntity) -> NoteEntity {
         let object = NoteEntity(context: context)
-        object.created = Date()
+        object.created = .now
         object.template = template
         return object
     }

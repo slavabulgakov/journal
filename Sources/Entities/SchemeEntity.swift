@@ -13,7 +13,7 @@ final class SchemeEntity: NSManagedObject, Managed, Duplicatable {
     static func insert(into context: NSManagedObjectContext) -> SchemeEntity {
         let object = SchemeEntity(context: context)
         object.id = UUID()
-        object.created = Date()
+        object.created = .now
         return object
     }
 

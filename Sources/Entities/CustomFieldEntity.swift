@@ -15,7 +15,7 @@ final class CustomFieldEntity: NSManagedObject, Managed, Duplicatable {
     static func insert(into context: NSManagedObjectContext) -> CustomFieldEntity {
         let object = CustomFieldEntity(context: context)
         object.id = UUID()
-        object.created = Date()
+        object.created = .now
         return object
     }
 

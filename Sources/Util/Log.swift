@@ -27,7 +27,7 @@ enum LogType {
 
 func log(log: String = "", path: String = #file, line: Int = #line, function: String = #function, type: LogType = .debug) {
     let file = path.split(separator: "/").map(String.init).last ?? path
-    var message = "BSM\(type.prefix) => \(dateFormatter.string(from: Date())), `\(function)@\(file):\(line)`"
+    var message = "BSM\(type.prefix) => \(dateFormatter.string(from: .now)), `\(function)@\(file):\(line)`"
     if !log.isEmpty {
         message += ", reason: `\(log)`"
     }

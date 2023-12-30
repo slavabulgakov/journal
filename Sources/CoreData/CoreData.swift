@@ -190,7 +190,7 @@ final class CoreData {
                 return try context.fetch(request)
             })
             .compactMap({ $0 as? any Duplicatable })
-        let now = Date()
+        let now = Date.now
         for entity in allDuplicatableEntities {
             entity.updateCreatedField(now)
         }

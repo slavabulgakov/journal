@@ -9,7 +9,7 @@ final class TemplateEntity: NSManagedObject, Managed {
 
     static func insert(into context: NSManagedObjectContext) -> TemplateEntity {
         let object = TemplateEntity(context: context)
-        object.created = Date()
+        object.created = .now
         return object
     }
 
