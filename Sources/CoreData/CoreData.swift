@@ -46,11 +46,61 @@ final class CoreData {
                 }
             }
         }
+        
+        NotificationCenter.default.addObserver(forName: NSPersistentCloudKitContainer.eventChangedNotification, object: persistentContainer, queue: nil) { [weak self] notification in
+            self?.cloudKitContainerEventChanged(notification)
+        }
+    }
+    
+    private func cloudKitContainerEventChanged(_ notification: Notification) {
+        guard let value = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey],
+              let event = value as? NSPersistentCloudKitContainer.Event,
+              event.succeeded else {
+            return
+        }
+        if let endDate = event.endDate {
+            switch event.type {
+            case .export:
+                defaults.set(endDate, forKey: Constants.cloudKitLastExportDateKey)
+            case .import:
+                defaults.set(endDate, forKey: Constants.cloudKitLastImportDateKey)
+            default:
+                return
+            }
+        }
+        guard let date = defaults.value(forKey: Constants.lastRemoveDeduplicatedRecordsDateKey) as? Date,
+           Date.now.timeIntervalSince(date) >= Constants.removeDeduplicatedRecordsInterval else {
+            return
+        }
+        if let lastExportDate = defaults.value(forKey: Constants.cloudKitLastExportDateKey) as? Date,
+           let lastImportDate = defaults.value(forKey: Constants.cloudKitLastImportDateKey) as? Date {
+            let earlierDate = min(lastExportDate, lastImportDate)
+            let beforeDate = Date(timeInterval: -Constants.removeDeduplicatedRecordsInterval, since: earlierDate)
+            let taskContext = newTaskContext()
+            taskContext.perform {
+                do {
+                    try self.removeDeduplicatedRecords(before: beforeDate, context: taskContext)
+                } catch {
+                    log(log: "\(error)")
+                }
+            }
+            defaults.set(Date.now, forKey: Constants.lastRemoveDeduplicatedRecordsDateKey)
+        }
+    }
+    
+    private func removeDeduplicatedRecords(before date: Date, context: NSManagedObjectContext) throws {
+        let predicate = NSPredicate(format: "deletedDate != nil AND deletedDate < %@", date as CVarArg)
+        let duplicatableEntities = try fetchDuplicatableEntities(persistentContainer.managedObjectModel.entities, context: context, predicate: predicate)
+        duplicatableEntities.forEach(context.delete)
+        if context.hasChanges {
+            try context.save()
+        }
+        log(log: "Removed \(duplicatableEntities.count) duplicates")
     }
     
     var isCloudKitSyncDisabled: Bool {
         Constants.isCloudKitSyncDisabledByProcessArgument || 
-        UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
+        defaults.bool(forKey: Constants.isCloudKitSyncDisabled)
     }
 
     func add(listener: AnyEntityListener) -> AnyCancellable {
@@ -177,28 +227,32 @@ final class CoreData {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
         })
-        let context = container.viewContext
-        let allDuplicatable = container
-            .managedObjectModel
-            .entities
+        let context = container.newBackgroundContext()
+        try context.performAndWait {
+            let duplicatableEntities = try fetchDuplicatableEntities(persistentContainer.managedObjectModel.entities, context: context, predicate: nil)
+            let now = Date.now
+            for entity in duplicatableEntities {
+                entity.updateCreatedField(now)
+            }
+            if context.hasChanges {
+                try context.save()
+                log(log: "Created fields have updated")
+            }
+        }
+    }
+    
+    private func fetchDuplicatableEntities(_ entities: [NSEntityDescription], context: NSManagedObjectContext, predicate: NSPredicate?) throws -> [any Duplicatable] {
+        let allDuplicatable = entities
             .filter({ entity in
                 entity.managedObjectClassName.flatMap(NSClassFromString).map({ $0 is any Duplicatable.Type }) ?? false
             })
-        let allDuplicatableEntities = try allDuplicatable
+        return try allDuplicatable
             .flatMap({ entity in
                 let request = NSFetchRequest<NSFetchRequestResult>(entityName: try entity.name.unwrap())
+                request.predicate = predicate
                 return try context.fetch(request)
             })
             .compactMap({ $0 as? any Duplicatable })
-        let now = Date.now
-        for entity in allDuplicatableEntities {
-            entity.updateCreatedField(now)
-        }
-        
-        if context.hasChanges {
-            try context.save()
-            log(log: "Created fields have updated")
-        }
     }
 
     private func makeDBDirectoryURL() -> URL {

@@ -1,6 +1,7 @@
 import CoreData
 
 final class SchemeEntity: NSManagedObject, Managed, Duplicatable {
+    @NSManaged var deletedDate: Date?
     @NSManaged fileprivate(set) var name: String
     @NSManaged fileprivate(set) var url: String
     @NSManaged fileprivate(set) var fields: Set<CustomFieldEntity>

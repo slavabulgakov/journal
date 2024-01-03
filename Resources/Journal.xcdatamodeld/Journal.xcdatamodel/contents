@@ -7,6 +7,7 @@
     </entity>
     <entity name="CustomFieldEntity" representedClassName=".CustomFieldEntity" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <relationship name="schemes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="SchemeEntity" inverseName="fields" inverseEntity="SchemeEntity"/>
@@ -19,6 +20,7 @@
     </entity>
     <entity name="SchemeEntity" representedClassName=".SchemeEntity" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="url" optional="YES" attributeType="String"/>
