@@ -79,7 +79,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var kinds: [FullKind] {
         run {
-            let fetchRequest = CustomFieldEntity.sortedFetchRequest
+            let fetchRequest = CustomFieldEntity.makeSortedUndeletedFetchRequest()
             let entities = try context.fetch(fetchRequest)
             return [.text, .number, .note, .attachment] + entities.map(FullKind.custom)
         } ?? []

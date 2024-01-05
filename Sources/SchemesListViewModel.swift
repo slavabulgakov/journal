@@ -21,7 +21,7 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
         self.coreData = coreData
         self.action = action
         self.isEditShown = isEditShown
-        dataSource = DataSource(context: coreData.viewContext, fetchRequest: SchemeEntity.sortedFetchRequest, map: {
+        dataSource = DataSource(context: coreData.viewContext, fetchRequest: SchemeEntity.makeSortedUndeletedFetchRequest(), map: {
             SchemeListItem(entity: $0, canEdit: isEditShown)
         })
         super.init()

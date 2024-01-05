@@ -29,7 +29,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
         self.context = context
         var colors = [String: Color]()
         self.colors = colors
-        dataSource = DataSource(context: context, fetchRequest: CustomFieldEntity.sortedFetchRequest, map: { field in
+        dataSource = DataSource(context: context, fetchRequest: CustomFieldEntity.makeSortedUndeletedFetchRequest(), map: { field in
             var title = AttributedString("\(field.schemes.count) | \(field.name): ")
             for scheme in field.schemes.map(\.name).sorted() {
                 var attributedText = AttributedString(scheme)

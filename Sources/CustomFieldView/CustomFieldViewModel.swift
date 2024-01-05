@@ -48,8 +48,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
         self.dismiss = dismiss
         self.onAdded = onAdded
         if let entity = entity {
-            let fetchRequest = SchemeEntity.sortedFetchRequest
-            fetchRequest.predicate = NSPredicate(format: "ANY fields.id == %@", entity.id as CVarArg)
+            let fetchRequest = SchemeEntity.makeSortedUndeletedFetchRequest(format: "ANY fields.id == %@", entity.id as CVarArg)
             dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: SchemeListItem.init)
         }
         super.init()

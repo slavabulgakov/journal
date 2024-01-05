@@ -15,7 +15,7 @@ final class CustomFieldsListViewModel: BaseViewModel, ListViewModel {
         self.context = context
         self.show = show
         self._add = add
-        dataSource = DataSource(context: context, fetchRequest: CustomFieldEntity.sortedFetchRequest, map: CustomFieldsListItem.init)
+        dataSource = DataSource(context: context, fetchRequest: CustomFieldEntity.makeSortedUndeletedFetchRequest(), map: CustomFieldsListItem.init)
         super.init()
         dataSource.objectWillChange.sink { _ in
             self.objectWillChange.send()

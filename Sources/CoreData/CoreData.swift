@@ -47,12 +47,12 @@ final class CoreData {
             }
         }
         
-        NotificationCenter.default.addObserver(forName: NSPersistentCloudKitContainer.eventChangedNotification, object: persistentContainer, queue: nil) { [weak self] notification in
-            self?.cloudKitContainerEventChanged(notification)
+        NotificationCenter.default.addObserver(forName: NSPersistentCloudKitContainer.eventChangedNotification, object: persistentContainer, queue: queue) { [weak self] notification in
+            self?.removeOldDeduplicatedRecords(notification)
         }
     }
     
-    private func cloudKitContainerEventChanged(_ notification: Notification) {
+    private func removeOldDeduplicatedRecords(_ notification: Notification) {
         guard let value = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey],
               let event = value as? NSPersistentCloudKitContainer.Event,
               event.succeeded else {
@@ -68,8 +68,8 @@ final class CoreData {
                 return
             }
         }
-        guard let date = defaults.value(forKey: Constants.lastRemoveDeduplicatedRecordsDateKey) as? Date,
-           Date.now.timeIntervalSince(date) >= Constants.removeDeduplicatedRecordsInterval else {
+        if let date = defaults.value(forKey: Constants.lastRemoveDeduplicatedRecordsDateKey) as? Date,
+           Date.now.timeIntervalSince(date) < Constants.removeDeduplicatedRecordsInterval {
             return
         }
         if let lastExportDate = defaults.value(forKey: Constants.cloudKitLastExportDateKey) as? Date,
@@ -229,7 +229,7 @@ final class CoreData {
         })
         let context = container.newBackgroundContext()
         try context.performAndWait {
-            let duplicatableEntities = try fetchDuplicatableEntities(persistentContainer.managedObjectModel.entities, context: context, predicate: nil)
+            let duplicatableEntities = try fetchDuplicatableEntities(container.managedObjectModel.entities, context: context, predicate: nil)
             let now = Date.now
             for entity in duplicatableEntities {
                 entity.updateCreatedField(now)
