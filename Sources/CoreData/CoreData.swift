@@ -7,10 +7,8 @@ final class CoreData {
     private let lastHistoryTokenKey = "last_history_token"
     private let appTransactionAuthorName = "app"
     private let defaults = UserDefaults.appGroup
+    private var persistentContainer: NSPersistentContainer!
     private var listeners = [RefBox<(AnyEntityListener)?>]()
-    private lazy var persistentContainer: NSPersistentContainer = {
-        makePersistentContainer()
-    }()
     private lazy var lastHistoryToken: NSPersistentHistoryToken? = loadLastHistoryToken() {
         didSet {
             saveLastHistoryToken()
@@ -19,7 +17,8 @@ final class CoreData {
     private let fileManager = FileManager.default
 
     init() {
-        viewContext.automaticallyMergesChangesFromParent = true
+        pasteDefaultDBIfNeeded()
+        persistentContainer = makePersistentContainer()
         
         let queue = OperationQueue()
         queue.maxConcurrentOperationCount = 1
@@ -185,7 +184,6 @@ final class CoreData {
     }
 
     private func makePersistentContainer() -> NSPersistentContainer {
-        pasteDefaultDBIfNeeded()
         let container: NSPersistentContainer
         if isCloudKitSyncDisabled {
             container = NSPersistentContainer(name: Constants.dbName)
@@ -199,6 +197,7 @@ final class CoreData {
             }
         })
         container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+        container.viewContext.automaticallyMergesChangesFromParent = true
         return container
     }
     
