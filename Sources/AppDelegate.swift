@@ -5,17 +5,20 @@ import SwiftUI
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
-    private let coreData = CoreData()
-    private lazy var factory = ScreenFactory(coreData: coreData)
+    private var coreData: CoreData?
+    private var factory: ScreenFactory?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let coreData = CoreData.inFileSystem()
+        self.coreData = coreData
+        let factory = ScreenFactory(coreData: coreData)
+        self.factory = factory
         let window = JournalWindow()
         window.rootViewController = factory.makeInitialViewController()
         window.makeKeyAndVisible()
         self.window = window
-        NotificationCenter.default.addObserver(forName: .displayableEntityHasBeenDeleted, object: nil, queue: .main) { [weak self] _ in
-            guard let self else { return }
-            window.rootViewController = self.factory.makeInitialViewController()
+        NotificationCenter.default.addObserver(forName: .displayableEntityHasBeenDeleted, object: nil, queue: .main) { [weak factory] _ in
+            window.rootViewController = factory?.makeInitialViewController()
         }
         setupDebug()
         return true

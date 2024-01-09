@@ -1,0 +1,73 @@
+import CoreData
+
+final class PersistentContainerProvider {
+    private let fileManager: CoreData.FileManager
+    private let isCloudKitSyncDisabled: Bool
+    
+    init(fileManager: CoreData.FileManager, isCloudKitSyncDisabled: Bool) {
+        self.fileManager = fileManager
+        self.isCloudKitSyncDisabled = isCloudKitSyncDisabled
+    }
+    
+    func setupDefaultDBIfNeeded() {
+        guard !fileManager.dbExist else { return }
+        do {
+            try fileManager.pasteDefaultDB()
+            try updateCreatedFields()
+        } catch {
+            log(log: "\(error)")
+        }
+    }
+    
+    private func updateCreatedFields() throws {
+        let container = NSPersistentContainer(name: Constants.dbName)
+        let description = NSPersistentStoreDescription(url: fileManager.makeStoreURL())
+        container.persistentStoreDescriptions = [description]
+        container.loadPersistentStores(completionHandler: { storeDescription, error in
+            if let error = error as NSError? {
+                fatalError("Unresolved error \(error), \(error.userInfo)")
+            }
+        })
+        let context = container.newBackgroundContext()
+        try context.performAndWait {
+            let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: nil)
+            let now = Date.now
+            for entity in duplicatableEntities {
+                entity.updateCreatedField(now)
+            }
+            if context.hasChanges {
+                try context.save()
+                log(log: "Created fields have updated")
+            }
+        }
+    }
+    
+    func makePersistentContainer() -> NSPersistentContainer {
+        let container: NSPersistentContainer
+        if isCloudKitSyncDisabled {
+            container = NSPersistentContainer(name: Constants.dbName)
+        } else {
+            container = NSPersistentCloudKitContainer(name: Constants.dbName)
+        }
+        container.persistentStoreDescriptions = [makePersistentStoreDescription()]
+        container.loadPersistentStores(completionHandler: { storeDescription, error in
+            if let error = error as NSError? {
+                fatalError("Unresolved error \(error), \(error.userInfo)")
+            }
+        })
+        container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+        container.viewContext.automaticallyMergesChangesFromParent = true
+        return container
+    }
+    
+    private func makePersistentStoreDescription() -> NSPersistentStoreDescription {
+        let storeURL = fileManager.makeStoreURL()
+        let description = NSPersistentStoreDescription(url: storeURL)
+        if !isCloudKitSyncDisabled {
+            description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: Constants.cloudKitContainerIdentifier)
+            description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
+            description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
+        }
+        return description
+    }
+}

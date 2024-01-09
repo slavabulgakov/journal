@@ -22,7 +22,7 @@ struct DebugPanelView: View {
 #if DEBUG
 struct DebugPanelView_Previews: PreviewProvider {
     static var previews: some View {
-        DebugPanelView(viewModel: DebugPanelViewModel(CoreData(), dismiss: {}, showDebugDuplication: {}))
+        DebugPanelView(viewModel: DebugPanelViewModel(CoreData.inMemory(), dismiss: {}, showDebugDuplication: {}))
     }
 }
 #endif

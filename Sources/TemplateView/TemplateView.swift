@@ -37,7 +37,7 @@ struct TemplateView: View {
 struct TemplateView_Previews: PreviewProvider {
     static var previews: some View {
         let viewModel = TemplateViewModel(
-            coreData: CoreData(),
+            coreData: CoreData.inMemory(),
             entity: nil,
             onEdited: { _ in },
             back: { _ in },
