@@ -13,7 +13,7 @@ final class CoreData {
     init() {
         isCloudKitSyncDisabled = Constants.isCloudKitSyncDisabledByProcessArgument || UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
         fileManager = FileManager(online: !isCloudKitSyncDisabled)
-        let provider = PersistentContainerProvider(fileManager: fileManager, isCloudKitSyncDisabled: isCloudKitSyncDisabled)
+        let provider = PersistentContainerProvider(fileManager, isCloudKitSyncDisabled: isCloudKitSyncDisabled)
         provider.setupDefaultDBIfNeeded()
         persistentContainer = provider.makePersistentContainer()
         duplicatesEliminator = DuplicatesEliminator.start(persistentContainer)

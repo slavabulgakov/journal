@@ -10,7 +10,7 @@ extension CoreData {
         }
         
         var dbExist: Bool {
-            !fileManager.fileExists(atPath: makeStoreURL().path)
+            fileManager.fileExists(atPath: makeStoreURL().path)
         }
         
         func makeStoreURL() -> URL {
