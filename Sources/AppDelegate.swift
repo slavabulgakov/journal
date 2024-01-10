@@ -9,7 +9,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private var factory: ScreenFactory?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let coreData = CoreData.inFileSystem()
+        let coreData = CoreData()
         self.coreData = coreData
         let factory = ScreenFactory(coreData: coreData)
         self.factory = factory
