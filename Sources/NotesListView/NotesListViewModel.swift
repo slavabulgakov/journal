@@ -26,8 +26,8 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
         fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(NoteEntity.template), template)
         dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: NoteListItem.init)
         super.init()
-        dataSource.objectWillChange.sink(receiveValue: { _ in
-            self.objectWillChange.send()
+        dataSource.objectWillChange.sink(receiveValue: { [objectWillChange] _ in
+            objectWillChange.send()
         }).store(in: &cancellables)
         coreData.add(listener: self).store(in: &cancellables)
     }

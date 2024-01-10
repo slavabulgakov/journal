@@ -25,8 +25,8 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
         self.editTemplate = editTemplate
         dataSource = DataSource(context: context, fetchRequest: TemplateEntity.sortedFetchRequest, map: TemplateListItem.init)
         super.init()
-        dataSource.objectWillChange.sink { _ in
-            self.objectWillChange.send()
+        dataSource.objectWillChange.sink { [objectWillChange] _ in
+            objectWillChange.send()
         }.store(in: &cancellables)
     }
 

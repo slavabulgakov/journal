@@ -35,7 +35,8 @@ final class DebugDuplicationViewModel: BaseViewModel {
                 var attributedText = AttributedString(scheme)
                 var color = colors[scheme]
                 if color == nil {
-                    let selectedColor = Self.allColors[scheme.hash % Self.allColors.count]
+                    let index = abs(scheme.hash % Self.allColors.count)
+                    let selectedColor = Self.allColors[index]
                     colors[scheme] = selectedColor
                     color = selectedColor
                 }
@@ -46,8 +47,8 @@ final class DebugDuplicationViewModel: BaseViewModel {
             return DebugCustomFieldsListItem(title: title)
         })
         super.init()
-        dataSource.objectWillChange.sink { _ in
-            self.objectWillChange.send()
+        dataSource.objectWillChange.sink { [objectWillChange] _ in
+            objectWillChange.send()
         }.store(in: &cancellables)
     }
     
@@ -60,7 +61,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
     func generate() {
         var schemes = [SchemeEntity]()
         var fields = [CustomFieldEntity]()
-        let max = 200
+        let max = 20
         let count = "\(max)".count
         for index in 0 ..< max {
             let zeros = (0 ..< (count - "\(index)".count)).map({ _ in "0" }).joined()
