@@ -8,14 +8,14 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     var title: String = ""
     @Published var fields = [FieldViewModel]()
     private let fieldsViewModel: FieldsViewModel
-    private let template: TemplateEntity
+    private let template: Template
     private let onAdded: (NoteEntity) -> Void
     private let dismiss: (@escaping () -> Void) -> Void
     private let context: NSManagedObjectContext
     
     init(
         coreData: CoreData,
-        template: TemplateEntity,
+        template: Template,
         onAdded: @escaping (NoteEntity) -> Void,
         dismiss: @escaping (@escaping () -> Void) -> Void,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>

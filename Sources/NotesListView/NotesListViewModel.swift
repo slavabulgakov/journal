@@ -6,7 +6,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     var context: NSManagedObjectContext { coreData.viewContext }
     var items: [NoteListItem] { dataSource.items }
     @Published var dataSource: DataSource<NoteEntity, NoteListItem>
-    @Published var template: TemplateEntity
+    @Published var template: Template
     var title: String { template.title }
     private let show: ((NoteEntity) -> Void)
     private let addNewNote: (() -> AnyPublisher<NoteEntity, Never>)
@@ -15,7 +15,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
-    init(coreData: CoreData, template: TemplateEntity, shouldCreateNewNote: Bool, show: @escaping ((NoteEntity) -> Void), addNewNote: @escaping () -> AnyPublisher<NoteEntity, Never>, back: @escaping () -> Void) {
+    init(coreData: CoreData, template: Template, shouldCreateNewNote: Bool, show: @escaping ((NoteEntity) -> Void), addNewNote: @escaping () -> AnyPublisher<NoteEntity, Never>, back: @escaping () -> Void) {
         self.coreData = coreData
         self.template = template
         self.show = show
@@ -55,12 +55,12 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     func edit(item: NoteListItem) {
     }
 
-    func updated(_ template: TemplateEntity) {
+    func updated(_ template: Template) {
         guard template.objectID == self.template.objectID else { return }
         self.template = template
     }
 
-    func deleted(_ entity: TemplateEntity) {
+    func deleted(_ entity: Template) {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

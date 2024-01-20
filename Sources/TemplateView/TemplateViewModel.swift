@@ -7,17 +7,17 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
     @Published var title: String
     private let fieldsViewModel: FieldsViewModel
     private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
-    private let onEdited: (TemplateEntity) -> Void
+    private let onEdited: (Template) -> Void
     private let back: (@escaping () -> Void) -> Void
     private let coreData: CoreData
-    private(set) var entity: TemplateEntity?
+    private(set) var entity: Template?
     private var cancellable: AnyCancellable?
     private var context: NSManagedObjectContext { coreData.viewContext }
 
     init(
         coreData: CoreData,
-        entity: TemplateEntity?,
-        onEdited: @escaping (TemplateEntity) -> Void,
+        entity: Template?,
+        onEdited: @escaping (Template) -> Void,
         back: @escaping (@escaping () -> Void) -> Void,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
     ) {
@@ -39,7 +39,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
 
     func save() {
         run {
-            let entity = self.entity ?? TemplateEntity.insert(into: context)
+            let entity = self.entity ?? Template.insert(into: context)
             entity.change(title: title, data: try fieldsViewModel.data)
             self.entity = entity
             if context.hasChanges {
@@ -62,14 +62,14 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
         }
     }
     
-    func updated(_ entity: TemplateEntity) {
+    func updated(_ entity: Template) {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
         title = entity.title
         loadFields()
     }
     
-    func deleted(_ entity: TemplateEntity) {
+    func deleted(_ entity: Template) {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

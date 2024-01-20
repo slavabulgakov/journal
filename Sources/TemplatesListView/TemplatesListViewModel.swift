@@ -4,14 +4,14 @@ import Combine
 
 final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     struct ShowNotesModel {
-        let entity: TemplateEntity
+        let entity: Template
         let shouldCreateNewNote: Bool
     }
     let context: NSManagedObjectContext
     let isFolderList = true
-    @Published var dataSource: DataSource<TemplateEntity, TemplateListItem>
+    @Published var dataSource: DataSource<Template, TemplateListItem>
     var items: [TemplateListItem] { dataSource.items }
-    var editTemplate: ((TemplateListItem?) -> AnyPublisher<TemplateEntity, Never>)
+    var editTemplate: ((TemplateListItem?) -> AnyPublisher<Template, Never>)
     var title: String = "Folders"
     private let showNotes: ((ShowNotesModel) -> Void)
     private var cancellables = [AnyCancellable]()
@@ -19,11 +19,11 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
 
     init(context: NSManagedObjectContext,
          showNotes: @escaping ((ShowNotesModel) -> Void),
-         editTemplate: @escaping ((TemplateListItem?) -> AnyPublisher<TemplateEntity, Never>)) {
+         editTemplate: @escaping ((TemplateListItem?) -> AnyPublisher<Template, Never>)) {
         self.context = context
         self.showNotes = showNotes
         self.editTemplate = editTemplate
-        dataSource = DataSource(context: context, fetchRequest: TemplateEntity.makeSortedUndeletedFetchRequest(), map: TemplateListItem.init)
+        dataSource = DataSource(context: context, fetchRequest: Template.makeSortedUndeletedFetchRequest(), map: TemplateListItem.init)
         super.init()
         dataSource.objectWillChange.sink { [objectWillChange] _ in
             objectWillChange.send()

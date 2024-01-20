@@ -5,10 +5,10 @@ final class NoteEntity: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var title: String
-    @NSManaged fileprivate(set) var template: TemplateEntity
+    @NSManaged fileprivate(set) var template: Template
     @NSManaged fileprivate(set) var id: UUID
 
-    static func insert(context: NSManagedObjectContext, template: TemplateEntity) -> NoteEntity {
+    static func insert(context: NSManagedObjectContext, template: Template) -> NoteEntity {
         let object = NoteEntity(context: context)
         object.id = UUID()
         object.created = .now
@@ -21,7 +21,7 @@ final class NoteEntity: NSManagedObject, Managed, Duplicatable {
         self.data = data
     }
     
-    func changeTemplate(to: TemplateEntity) {
+    func changeTemplate(to: Template) {
         self.template = template
     }
 
