@@ -14,7 +14,7 @@
         <attribute name="name" optional="YES" attributeType="String"/>
         <relationship name="schemes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="SchemeEntity" inverseName="fields" inverseEntity="SchemeEntity"/>
     </entity>
-    <entity name="NoteEntity" representedClassName=".NoteEntity" syncable="YES">
+    <entity name="Note" representedClassName=".Note" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="data" optional="YES" attributeType="Binary"/>
         <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
@@ -36,6 +36,6 @@
         <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="title" optional="YES" attributeType="String"/>
-        <relationship name="notes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="NoteEntity" inverseName="template" inverseEntity="NoteEntity"/>
+        <relationship name="notes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Note" inverseName="template" inverseEntity="Note"/>
     </entity>
 </model>

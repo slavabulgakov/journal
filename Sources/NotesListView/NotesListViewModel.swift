@@ -5,24 +5,24 @@ import Combine
 final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     var context: NSManagedObjectContext { coreData.viewContext }
     var items: [NoteListItem] { dataSource.items }
-    @Published var dataSource: DataSource<NoteEntity, NoteListItem>
+    @Published var dataSource: DataSource<Note, NoteListItem>
     @Published var template: Template
     var title: String { template.title }
-    private let show: ((NoteEntity) -> Void)
-    private let addNewNote: (() -> AnyPublisher<NoteEntity, Never>)
+    private let show: ((Note) -> Void)
+    private let addNewNote: (() -> AnyPublisher<Note, Never>)
     private let back: () -> Void
     private let coreData: CoreData
     private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
-    init(coreData: CoreData, template: Template, shouldCreateNewNote: Bool, show: @escaping ((NoteEntity) -> Void), addNewNote: @escaping () -> AnyPublisher<NoteEntity, Never>, back: @escaping () -> Void) {
+    init(coreData: CoreData, template: Template, shouldCreateNewNote: Bool, show: @escaping ((Note) -> Void), addNewNote: @escaping () -> AnyPublisher<Note, Never>, back: @escaping () -> Void) {
         self.coreData = coreData
         self.template = template
         self.show = show
         self.addNewNote = addNewNote
         self.back = back
         self.shouldCreateNewNote = shouldCreateNewNote
-        let fetchRequest = NoteEntity.makeSortedUndeletedFetchRequest(format: "%K == %@", args: #keyPath(NoteEntity.template), template)
+        let fetchRequest = Note.makeSortedUndeletedFetchRequest(format: "%K == %@", args: #keyPath(Note.template), template)
         dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: NoteListItem.init)
         super.init()
         dataSource.objectWillChange.sink(receiveValue: { [objectWillChange] _ in

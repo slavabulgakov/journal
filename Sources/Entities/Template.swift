@@ -5,7 +5,7 @@ final class Template: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var title: String
-    @NSManaged fileprivate(set) var notes: Set<NoteEntity>
+    @NSManaged fileprivate(set) var notes: Set<Note>
     @NSManaged fileprivate(set) var id: UUID
     static let defaultSortDescriptors = [NSSortDescriptor(key: #keyPath(created), ascending: false)]
 
@@ -37,11 +37,11 @@ final class Template: NSManagedObject, Managed, Duplicatable {
         deletedDate = .now
     }
     
-    func insert(_ note: NoteEntity) {
+    func insert(_ note: Note) {
         notes.insert(note)
     }
     
-    func remove(_ note: NoteEntity) {
+    func remove(_ note: Note) {
         notes.remove(note)
     }
 }

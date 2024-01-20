@@ -46,7 +46,7 @@ final class ScreenFactory {
         })
     }
     
-    func makeEditNoteView(_ note: NoteEntity) -> UIViewController {
+    func makeEditNoteView(_ note: Note) -> UIViewController {
         withPresenter { presenter in
             let noteViewModel = EditNoteViewModel(coreData: coreData, note: note, addCustomField: {
                 presenter.presentPicker { onAdded in
@@ -59,7 +59,7 @@ final class ScreenFactory {
         }
     }
     
-    func makeAddNoteView(_ template: Template, onAdded: @escaping (NoteEntity) -> Void) -> UIViewController {
+    func makeAddNoteView(_ template: Template, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let noteViewModel = AddNoteViewModel(coreData: coreData, template: template, onAdded: onAdded, dismiss: presenter.dismiss, addCustomField: {
                 presenter.presentPicker { onAdded in

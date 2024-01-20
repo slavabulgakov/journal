@@ -1,6 +1,6 @@
 import CoreData
 
-final class NoteEntity: NSManagedObject, Managed, Duplicatable {
+final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deletedDate: Date?
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var data: Data
@@ -8,8 +8,8 @@ final class NoteEntity: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var template: Template
     @NSManaged fileprivate(set) var id: UUID
 
-    static func insert(context: NSManagedObjectContext, template: Template) -> NoteEntity {
-        let object = NoteEntity(context: context)
+    static func insert(context: NSManagedObjectContext, template: Template) -> Note {
+        let object = Note(context: context)
         object.id = UUID()
         object.created = .now
         object.template = template
@@ -29,7 +29,7 @@ final class NoteEntity: NSManagedObject, Managed, Duplicatable {
         [NSSortDescriptor(key: #keyPath(created), ascending: false)]
     }
     
-    func reconnectRelationships(to winner: NoteEntity) {
+    func reconnectRelationships(to winner: Note) {
         if template.notes.contains(self) {
             template.remove(self)
             template.insert(winner)

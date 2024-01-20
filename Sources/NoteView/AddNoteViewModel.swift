@@ -9,14 +9,14 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     @Published var fields = [FieldViewModel]()
     private let fieldsViewModel: FieldsViewModel
     private let template: Template
-    private let onAdded: (NoteEntity) -> Void
+    private let onAdded: (Note) -> Void
     private let dismiss: (@escaping () -> Void) -> Void
     private let context: NSManagedObjectContext
     
     init(
         coreData: CoreData,
         template: Template,
-        onAdded: @escaping (NoteEntity) -> Void,
+        onAdded: @escaping (Note) -> Void,
         dismiss: @escaping (@escaping () -> Void) -> Void,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
     ) {
@@ -35,7 +35,7 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     
     func save() {
         run {
-            let note = NoteEntity.insert(context: context, template: template)
+            let note = Note.insert(context: context, template: template)
             note.change(title: title, data: try fieldsViewModel.data)
             if context.hasChanges {
                 try context.save()

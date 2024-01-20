@@ -10,12 +10,12 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     private let fieldsViewModel: FieldsViewModel
     private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
     private let context: NSManagedObjectContext
-    private var note: NoteEntity
+    private var note: Note
     private var cancellable: AnyCancellable?
 
     init(
         coreData: CoreData,
-        note: NoteEntity,
+        note: Note,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
         showFile: @escaping (URL) -> Void
     ) {
@@ -61,14 +61,14 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
         }
     }
     
-    func updated(_ note: NoteEntity) {
+    func updated(_ note: Note) {
         guard note.objectID == self.note.objectID else { return }
         self.note = note
         title = note.title
         loadFields()
     }
     
-    func deleted(_ entity: NoteEntity) {
+    func deleted(_ entity: Note) {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }
