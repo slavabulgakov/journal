@@ -3,9 +3,10 @@ import CoreData
 protocol Duplicatable: NSManagedObject {
     var id: UUID { get }
     var created: Date { get }
-    var deletedDate: Date? { get set }
+    var deletedDate: Date? { get }
     func reconnectRelationships(to winner: Self)
-    func updateCreatedField(_ date: Date)
+    func updateCreated(_ date: Date)
+    func markAsDeleted()
 }
 
 extension Duplicatable {
@@ -17,11 +18,11 @@ extension Duplicatable {
         var duplicates = try annotateError(context.fetch(fetchRequest))
         guard duplicates.count > 1, let index = duplicates.firstIndex(where: { $0.deletedDate == nil }) else { return }
         let winner = duplicates.remove(at: index)
-        log(log: "Winner with date: \(winner.created)")
+        log(log: "Winner `\(try entity.name.unwrap())` with date: \(winner.created)")
         for duplicate in duplicates {
             duplicate.reconnectRelationships(to: winner)
             log(log: "Delete duplicate of `\(try entity.name.unwrap())` with id \(id)")
-            duplicate.deletedDate = .now
+            duplicate.markAsDeleted()
         }
     }
 }

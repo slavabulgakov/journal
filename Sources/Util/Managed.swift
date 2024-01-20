@@ -17,7 +17,7 @@ extension Managed {
 }
 
 extension Managed where Self: Duplicatable {
-    static func makeSortedUndeletedFetchRequest(format: String = "", _ args: CVarArg...) -> NSFetchRequest<Self> {
+    static func makeSortedUndeletedFetchRequest(format: String = "", args: CVarArg...) -> NSFetchRequest<Self> {
         let request = sortedFetchRequest
         var predicate = NSPredicate(format: "deletedDate == nil")
         if !format.isEmpty {

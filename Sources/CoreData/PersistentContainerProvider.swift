@@ -33,7 +33,7 @@ final class PersistentContainerProvider {
             let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: nil)
             let now = Date.now
             for entity in duplicatableEntities {
-                entity.updateCreatedField(now)
+                entity.updateCreated(now)
             }
             if context.hasChanges {
                 try context.save()

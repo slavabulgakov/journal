@@ -15,8 +15,9 @@ final class Presenter {
     func presentPicker<T>(make: (@escaping (T) -> Void) -> UIViewController) -> AnyPublisher<T, Never> {
         let publisher = PassthroughSubject<T, Never>()
         let vc = make { pickedValue in
-            publisher.send(pickedValue)
-            self.source?.dismiss(animated: true)
+            self.source?.dismiss(animated: true, completion: {
+                publisher.send(pickedValue)
+            })
         }
         let nc = UINavigationController(rootViewController: vc)
         source?.present(nc, animated: true)

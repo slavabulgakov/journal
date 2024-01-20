@@ -1,7 +1,7 @@
 import CoreData
 
 final class SchemeEntity: NSManagedObject, Managed, Duplicatable {
-    @NSManaged var deletedDate: Date?
+    @NSManaged fileprivate(set) var deletedDate: Date?
     @NSManaged fileprivate(set) var name: String
     @NSManaged fileprivate(set) var url: String
     @NSManaged fileprivate(set) var fields: Set<CustomFieldEntity>
@@ -40,7 +40,11 @@ final class SchemeEntity: NSManagedObject, Managed, Duplicatable {
         }
     }
     
-    func updateCreatedField(_ date: Date) {
+    func updateCreated(_ date: Date) {
         created = date
+    }
+    
+    func markAsDeleted() {
+        deletedDate = .now
     }
 }

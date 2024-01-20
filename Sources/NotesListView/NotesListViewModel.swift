@@ -22,8 +22,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
         self.addNewNote = addNewNote
         self.back = back
         self.shouldCreateNewNote = shouldCreateNewNote
-        let fetchRequest = NoteEntity.sortedFetchRequest
-        fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(NoteEntity.template), template)
+        let fetchRequest = NoteEntity.makeSortedUndeletedFetchRequest(format: "%K == %@", args: #keyPath(NoteEntity.template), template)
         dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: NoteListItem.init)
         super.init()
         dataSource.objectWillChange.sink(receiveValue: { [objectWillChange] _ in

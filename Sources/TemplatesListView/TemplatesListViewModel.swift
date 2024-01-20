@@ -23,7 +23,7 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
         self.context = context
         self.showNotes = showNotes
         self.editTemplate = editTemplate
-        dataSource = DataSource(context: context, fetchRequest: TemplateEntity.sortedFetchRequest, map: TemplateListItem.init)
+        dataSource = DataSource(context: context, fetchRequest: TemplateEntity.makeSortedUndeletedFetchRequest(), map: TemplateListItem.init)
         super.init()
         dataSource.objectWillChange.sink { [objectWillChange] _ in
             objectWillChange.send()

@@ -29,10 +29,21 @@ extension CoreData {
         }
         
         func pasteDefaultDB() throws {
-            let destination = makeStoreURL()
-            guard let source = Bundle.main.url(forResource: "DefaultDataSet", withExtension: "sqlite") else { return }
             try makeDBDirectory()
-            try fileManager.copyItem(at: source, to: destination)
+            let baseDestination = makeDBDirectoryURL()
+            let defaultDataSetFolderName = "DefaultDataSet"
+            let source = try Bundle.main.url(forResource: defaultDataSetFolderName, withExtension: nil).unwrap()
+            let enumerator = try fileManager.enumerator(at: source, includingPropertiesForKeys: nil).unwrap()
+            for case let url as URL in enumerator {
+                let relativePath = try url.absoluteString.components(separatedBy: defaultDataSetFolderName).last.unwrap()
+                let destination = baseDestination.appendingPathComponent(relativePath)
+                if try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true {
+                    try fileManager.createDirectory(at: destination, withIntermediateDirectories: true)
+                } else {
+                    try fileManager.copyItem(at: url, to: destination)
+                }
+            }
+            
         }
         
         func removeCurrentDB() throws {
