@@ -206,7 +206,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         UIApplication.shared.open(settingsUrl)
     }
 
-    private func nodesNumber(among schemes: [SchemeEntity]) -> Int {
+    private func nodesNumber(among schemes: [Scheme]) -> Int {
         run {
             var x = 0
             let regex = try NSRegularExpression(pattern: "<\\d>")

@@ -1,6 +1,6 @@
 import CoreData
 
-final class SchemeEntity: NSManagedObject, Managed, Duplicatable {
+final class Scheme: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deletedDate: Date?
     @NSManaged fileprivate(set) var name: String
     @NSManaged fileprivate(set) var url: String
@@ -11,8 +11,8 @@ final class SchemeEntity: NSManagedObject, Managed, Duplicatable {
         [NSSortDescriptor(key: #keyPath(name), ascending: true)]
     }
 
-    static func insert(into context: NSManagedObjectContext) -> SchemeEntity {
-        let object = SchemeEntity(context: context)
+    static func insert(into context: NSManagedObjectContext) -> Scheme {
+        let object = Scheme(context: context)
         object.id = UUID()
         object.created = .now
         return object
@@ -31,7 +31,7 @@ final class SchemeEntity: NSManagedObject, Managed, Duplicatable {
         fields.remove(field)
     }
     
-    func reconnectRelationships(to winner: SchemeEntity) {
+    func reconnectRelationships(to winner: Scheme) {
         for field in fields {
             if field.schemes.contains(self) {
                 field.remove(self)

@@ -3,18 +3,18 @@ import CoreData
 final class SchemeListItem: ListItem, Hashable {
     let title: String
     let id: NSManagedObjectID
-    let entity: SchemeEntity
+    let entity: Scheme
     let canDelete = true
     let canEdit: Bool
 
-    init(entity: SchemeEntity, canEdit: Bool) {
+    init(entity: Scheme, canEdit: Bool) {
         self.entity = entity
         self.canEdit = canEdit
         title = entity.name
         id = entity.objectID
     }
 
-    convenience init(entity: SchemeEntity) {
+    convenience init(entity: Scheme) {
         self.init(entity: entity, canEdit: true)
     }
 

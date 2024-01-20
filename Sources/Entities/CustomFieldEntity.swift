@@ -5,8 +5,8 @@ final class CustomFieldEntity: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deletedDate: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
-    @NSManaged fileprivate(set) var schemes: Set<SchemeEntity>
-    var orderedSchemes: [SchemeEntity] {
+    @NSManaged fileprivate(set) var schemes: Set<Scheme>
+    var orderedSchemes: [Scheme] {
         schemes.sorted { $0.name.caseInsensitiveCompare($1.name) == .orderedAscending }
     }
     static var defaultSortDescriptors: [NSSortDescriptor] {
@@ -24,11 +24,11 @@ final class CustomFieldEntity: NSManagedObject, Managed, Duplicatable {
         schemes.removeAll()
     }
 
-    func insert(_ scheme: SchemeEntity) {
+    func insert(_ scheme: Scheme) {
         schemes.insert(scheme)
     }
     
-    func remove(_ scheme: SchemeEntity) {
+    func remove(_ scheme: Scheme) {
         schemes.remove(scheme)
     }
     

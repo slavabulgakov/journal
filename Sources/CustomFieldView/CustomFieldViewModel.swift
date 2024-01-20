@@ -22,7 +22,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
     private var context: NSManagedObjectContext { coreData.viewContext }
     private var entity: CustomFieldEntity?
     private var cancellables = [AnyCancellable]()
-    private var dataSource: DataSource<SchemeEntity, SchemeListItem>?
+    private var dataSource: DataSource<Scheme, SchemeListItem>?
     private var savedSchemes = [SchemeListItem]() {
         didSet {
             checkIsSaved()
@@ -48,7 +48,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
         self.dismiss = dismiss
         self.onAdded = onAdded
         if let entity = entity {
-            let fetchRequest = SchemeEntity.makeSortedUndeletedFetchRequest(format: "ANY fields.id == %@", args: entity.id as CVarArg)
+            let fetchRequest = Scheme.makeSortedUndeletedFetchRequest(format: "ANY fields.id == %@", args: entity.id as CVarArg)
             dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: SchemeListItem.init)
         }
         super.init()

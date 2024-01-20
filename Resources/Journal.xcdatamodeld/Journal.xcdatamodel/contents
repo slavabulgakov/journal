@@ -12,7 +12,7 @@
         <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="name" optional="YES" attributeType="String"/>
-        <relationship name="schemes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="SchemeEntity" inverseName="fields" inverseEntity="SchemeEntity"/>
+        <relationship name="schemes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Scheme" inverseName="fields" inverseEntity="Scheme"/>
     </entity>
     <entity name="Note" representedClassName=".Note" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
@@ -22,7 +22,7 @@
         <attribute name="title" optional="YES" attributeType="String"/>
         <relationship name="template" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Template" inverseName="notes" inverseEntity="Template"/>
     </entity>
-    <entity name="SchemeEntity" representedClassName=".SchemeEntity" syncable="YES">
+    <entity name="Scheme" representedClassName=".Scheme" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>

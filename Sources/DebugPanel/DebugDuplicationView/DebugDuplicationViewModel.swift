@@ -59,14 +59,14 @@ final class DebugDuplicationViewModel: BaseViewModel {
     }
     
     func generate() {
-        var schemes = [SchemeEntity]()
+        var schemes = [Scheme]()
         var fields = [CustomFieldEntity]()
         let max = 20
         let count = "\(max)".count
         for index in 0 ..< max {
             let zeros = (0 ..< (count - "\(index)".count)).map({ _ in "0" }).joined()
             let name = "\(zeros)\(index)"
-            let scheme = SchemeEntity.insert(into: context)
+            let scheme = Scheme.insert(into: context)
             scheme.change(name: name, url: name)
             schemes.append(scheme)
             

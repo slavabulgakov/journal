@@ -15,13 +15,13 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
     private let isEditShown: Bool
     private let coreData: CoreData
     private var cancellable: AnyCancellable?
-    private var dataSource: DataSource<SchemeEntity, SchemeListItem>
+    private var dataSource: DataSource<Scheme, SchemeListItem>
 
     init(coreData: CoreData, isEditShown: Bool, action: @escaping (Action) -> AnyPublisher<Void, Never>) {
         self.coreData = coreData
         self.action = action
         self.isEditShown = isEditShown
-        dataSource = DataSource(context: coreData.viewContext, fetchRequest: SchemeEntity.makeSortedUndeletedFetchRequest(), map: {
+        dataSource = DataSource(context: coreData.viewContext, fetchRequest: Scheme.makeSortedUndeletedFetchRequest(), map: {
             SchemeListItem(entity: $0, canEdit: isEditShown)
         })
         super.init()

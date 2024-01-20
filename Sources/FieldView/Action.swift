@@ -23,10 +23,10 @@ struct CopyAction: Action {
 struct URLSchemeAction: Action {
     let id = UUID()
     var title: String { entity.name }
-    private let entity: SchemeEntity
+    private let entity: Scheme
     private let values: [String]
 
-    init(entity: SchemeEntity, values: [String]) {
+    init(entity: Scheme, values: [String]) {
         self.entity = entity
         self.values = values
     }
