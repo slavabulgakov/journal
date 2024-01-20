@@ -1,6 +1,6 @@
 import SwiftUI
 
-final class Field: Identifiable, ObservableObject, Codable {
+final class FieldDTO: Codable {
     var id: UUID
     var title: String
     var kind: Kind

@@ -4,7 +4,7 @@ import Combine
 
 final class CustomFieldsListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
-    @Published var dataSource: DataSource<CustomFieldEntity, CustomFieldsListItem>
+    @Published var dataSource: DataSource<Field, CustomFieldsListItem>
     var items: [CustomFieldsListItem] { dataSource.items }
     var show: (CustomFieldsListItem) -> Void
     var _add: () -> AnyPublisher<CustomFieldsListItem, Never>
@@ -15,7 +15,7 @@ final class CustomFieldsListViewModel: BaseViewModel, ListViewModel {
         self.context = context
         self.show = show
         self._add = add
-        dataSource = DataSource(context: context, fetchRequest: CustomFieldEntity.makeSortedUndeletedFetchRequest(), map: CustomFieldsListItem.init)
+        dataSource = DataSource(context: context, fetchRequest: Field.makeSortedUndeletedFetchRequest(), map: CustomFieldsListItem.init)
         super.init()
         dataSource.objectWillChange.sink { [objectWillChange] _ in
             objectWillChange.send()

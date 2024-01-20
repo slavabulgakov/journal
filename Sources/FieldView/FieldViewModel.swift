@@ -79,7 +79,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var kinds: [FullKind] {
         run {
-            let fetchRequest = CustomFieldEntity.makeSortedUndeletedFetchRequest()
+            let fetchRequest = Field.makeSortedUndeletedFetchRequest()
             let entities = try context.fetch(fetchRequest)
             return [.text, .number, .note, .attachment] + entities.map(FullKind.custom)
         } ?? []
@@ -98,7 +98,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private var cancellables = [AnyCancellable]()
 
     init(
-        field: Field,
+        field: FieldDTO,
         context: NSManagedObjectContext,
         addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
         delete: @escaping (FieldViewModel) -> Void,

@@ -4,7 +4,7 @@ enum FullKind: CustomStringConvertible, Hashable {
     case text
     case number
     case note
-    case custom(CustomFieldEntity)
+    case custom(Field)
     case attachment
     case undefined
 
@@ -15,7 +15,7 @@ enum FullKind: CustomStringConvertible, Hashable {
         case .note: self = .note
         case .attachment: self = .attachment
         case .custom(let id, _):
-            self = Self.fetchKindContent(context, idFieldName: #keyPath(CustomFieldEntity.id), id: id, wrapInKindFull: FullKind.custom)
+            self = Self.fetchKindContent(context, idFieldName: #keyPath(Field.id), id: id, wrapInKindFull: FullKind.custom)
         }
     }
     

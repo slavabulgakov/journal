@@ -4,7 +4,7 @@ final class Scheme: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deletedDate: Date?
     @NSManaged fileprivate(set) var name: String
     @NSManaged fileprivate(set) var url: String
-    @NSManaged fileprivate(set) var fields: Set<CustomFieldEntity>
+    @NSManaged fileprivate(set) var fields: Set<Field>
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
     static var defaultSortDescriptors: [NSSortDescriptor] {
@@ -23,11 +23,11 @@ final class Scheme: NSManagedObject, Managed, Duplicatable {
         self.url = url
     }
     
-    func insert(_ field: CustomFieldEntity) {
+    func insert(_ field: Field) {
         fields.insert(field)
     }
     
-    func remove(_ field: CustomFieldEntity) {
+    func remove(_ field: Field) {
         fields.remove(field)
     }
     

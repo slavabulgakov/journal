@@ -7,7 +7,7 @@
         <attribute name="fileName" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
     </entity>
-    <entity name="CustomFieldEntity" representedClassName=".CustomFieldEntity" syncable="YES">
+    <entity name="Field" representedClassName=".Field" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
@@ -28,7 +28,7 @@
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="url" optional="YES" attributeType="String"/>
-        <relationship name="fields" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="CustomFieldEntity" inverseName="schemes" inverseEntity="CustomFieldEntity"/>
+        <relationship name="fields" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Field" inverseName="schemes" inverseEntity="Field"/>
     </entity>
     <entity name="Template" representedClassName=".Template" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>

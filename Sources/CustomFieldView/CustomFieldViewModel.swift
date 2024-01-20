@@ -20,7 +20,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
     private let coreData: CoreData
     private let editScheme: (SchemeListItem) -> AnyPublisher<Void, Never>
     private var context: NSManagedObjectContext { coreData.viewContext }
-    private var entity: CustomFieldEntity?
+    private var entity: Field?
     private var cancellables = [AnyCancellable]()
     private var dataSource: DataSource<Scheme, SchemeListItem>?
     private var savedSchemes = [SchemeListItem]() {
@@ -72,7 +72,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
             if title.isEmpty {
                 throw SourceLocationError(error: JournalError.unexpected("Title cannot be empty")) 
             }
-            let entity = entity ?? CustomFieldEntity.insert(into: context)
+            let entity = entity ?? Field.insert(into: context)
             entity.name = title
             entity.removeAllSchemes()
             for scheme in schemes {
@@ -113,14 +113,14 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
         }.store(in: &cancellables)
     }
     
-    func updated(_ entity: CustomFieldEntity) {
+    func updated(_ entity: Field) {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
         title = entity.name
         log(log: "entity.name: \(entity.name)")
     }
     
-    func deleted(_ entity: CustomFieldEntity) {
+    func deleted(_ entity: Field) {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

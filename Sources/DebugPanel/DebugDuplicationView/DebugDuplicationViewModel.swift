@@ -3,7 +3,7 @@ import CoreData
 import Combine
 
 final class DebugDuplicationViewModel: BaseViewModel {
-    @Published var dataSource: DataSource<CustomFieldEntity, DebugCustomFieldsListItem>
+    @Published var dataSource: DataSource<Field, DebugCustomFieldsListItem>
     let context: NSManagedObjectContext
     var items: [DebugCustomFieldsListItem] { dataSource.items }
     private var cancellables = [AnyCancellable]()
@@ -29,7 +29,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
         self.context = context
         var colors = [String: Color]()
         self.colors = colors
-        dataSource = DataSource(context: context, fetchRequest: CustomFieldEntity.makeSortedUndeletedFetchRequest(), map: { field in
+        dataSource = DataSource(context: context, fetchRequest: Field.makeSortedUndeletedFetchRequest(), map: { field in
             var title = AttributedString("\(field.schemes.count) | \(field.name): ")
             for scheme in field.schemes.map(\.name).sorted() {
                 var attributedText = AttributedString(scheme)
@@ -60,7 +60,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
     
     func generate() {
         var schemes = [Scheme]()
-        var fields = [CustomFieldEntity]()
+        var fields = [Field]()
         let max = 20
         let count = "\(max)".count
         for index in 0 ..< max {
@@ -70,7 +70,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
             scheme.change(name: name, url: name)
             schemes.append(scheme)
             
-            let field = CustomFieldEntity.insert(into: context)
+            let field = Field.insert(into: context)
             field.name = name
             fields.append(field)
         }
