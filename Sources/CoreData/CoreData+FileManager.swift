@@ -35,8 +35,8 @@ extension CoreData {
             let source = try Bundle.main.url(forResource: defaultDataSetFolderName, withExtension: nil).unwrap()
             let enumerator = try fileManager.enumerator(at: source, includingPropertiesForKeys: nil).unwrap()
             for case let url as URL in enumerator {
-                let relativePath = try url.absoluteString.components(separatedBy: defaultDataSetFolderName).last.unwrap()
-                let destination = baseDestination.appendingPathComponent(relativePath)
+                let relativePath = url.absoluteString.removeFirstSubstring(source.absoluteString)
+                let destination = try URL(string: relativePath, relativeTo: baseDestination).unwrap()
                 if try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true {
                     try fileManager.createDirectory(at: destination, withIntermediateDirectories: true)
                 } else {
@@ -49,5 +49,14 @@ extension CoreData {
         func removeCurrentDB() throws {
             try fileManager.removeItem(at: makeDBDirectoryURL())
         }
+    }
+}
+
+extension String {
+    func removeFirstSubstring(_ substring: String) -> String {
+        var string = self
+        guard let range = string.range(of: substring) else { return string }
+        string.removeSubrange(range)
+        return string
     }
 }
