@@ -88,8 +88,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text, .number, .note, .undefined, .attachment:
             return 0
-        case .custom(let customFieldEntity):
-            return nodesNumber(among: customFieldEntity.orderedSchemes)
+        case .custom(let field):
+            return field.maxNodesCount
         }
     }
     private let _delete: (FieldViewModel) -> Void
@@ -106,7 +106,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     ) throws {
         self.id = field.id
         self.title = field.title
-        self.kind = FullKind(field.kind, context: context)
+        kind = FullKind(field.kind, context: context)
         switch field.kind {
         case .custom(_, let values):
             self.values = values.map(Value.init)
@@ -204,18 +204,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     func openSettingsApp() {
         guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else { return }
         UIApplication.shared.open(settingsUrl)
-    }
-
-    private func nodesNumber(among schemes: [Scheme]) -> Int {
-        run {
-            var x = 0
-            let regex = try NSRegularExpression(pattern: "<\\d>")
-            for scheme in schemes {
-                let url = scheme.url
-                x = max(regex.matches(in: url, range: NSRange(location: 0, length: url.count)).count, x)
-            }
-            return x
-        } ?? 1
     }
 
     private func updateNumberOfValuesIfNeeded() {

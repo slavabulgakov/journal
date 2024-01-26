@@ -3,6 +3,7 @@ import CoreData
 
 struct CustomFieldView: View {
     @ObservedObject var viewModel: CustomFieldViewModel
+    @State private var actionSheetIsShown = false
 
     var body: some View {
         VStack {
@@ -21,6 +22,18 @@ struct CustomFieldView: View {
                 }
                 Section {
                     Button("Add scheme", action: viewModel.addScheme)
+                }
+                
+                ForEach(viewModel.keyboards) { item in
+                    Button(item.name, action: {
+                        actionSheetIsShown = true
+                    }).confirmationDialog("Select", isPresented: $actionSheetIsShown) {
+                        ForEach(Field.Keyboard.allCases, id: \.self) { keyboard in
+                            Button(keyboard.name) {
+                                item.keyboard = keyboard
+                            }
+                        }
+                    }
                 }
             }
         }

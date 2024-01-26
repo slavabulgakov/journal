@@ -17,6 +17,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
         }
     }
     @Published var isSaved = true
+    @Published var keyboards: [KeyboardListItem]
     private let coreData: CoreData
     private let editScheme: (SchemeListItem) -> AnyPublisher<Void, Never>
     private var context: NSManagedObjectContext { coreData.viewContext }
@@ -51,6 +52,15 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
             let fetchRequest = Scheme.makeSortedUndeletedFetchRequest(format: "ANY fields.id == %@", args: entity.id as CVarArg)
             dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: SchemeListItem.init)
         }
+        var keyboards = [KeyboardListItem]()
+        if let entity = item?.entity {
+            for index in 0 ..< entity.maxNodesCount {
+                let key = entity.keyboards[index] ?? .default
+                let item = KeyboardListItem(keyboard: key, id: index)
+                keyboards.append(item)
+            }
+        }
+        self.keyboards = keyboards
         super.init()
         coreData.add(listener: self).store(in: &cancellables)
         dataSource?.$items.sink(receiveValue: { [weak self] items in
@@ -78,6 +88,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
             for scheme in schemes {
                 entity.insert(scheme.entity)
             }
+            entity.keyboards = Dictionary(uniqueKeysWithValues: keyboards.enumerated().filter({ $0.element.keyboard != .default }).compactMap({ ($0.offset, $0.element.keyboard) }))
             self.entity = entity
             if context.hasChanges {
                 try context.save()
