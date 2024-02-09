@@ -2,7 +2,7 @@ import CoreData
 import SwiftUI
 
 enum FullKind: CustomStringConvertible, Identifiable {
-    final class ActionLinkValue: Identifiable {
+    final class Value: Identifiable {
         @Binding var text: String
         let keyboard: UIKeyboardType
         let id = UUID()
@@ -22,18 +22,18 @@ enum FullKind: CustomStringConvertible, Identifiable {
         }
     }
 
-    case text(ActionLinkValue)
-    case number(ActionLinkValue)
-    case note(ActionLinkValue)
-    case custom(link: Field, values: [ActionLinkValue])
+    case text(Value)
+    case number(Value)
+    case note(Value)
+    case custom(link: Field, values: [Value])
     case attachment(AttachmentValue)
     case undefined
 
     init(_ kind: Kind, context: NSManagedObjectContext) throws {
         switch kind {
-        case .text(let text): self = .text(ActionLinkValue(text: text))
-        case .number(let text): self = .number(ActionLinkValue(text: text))
-        case .note(let text): self = .note(ActionLinkValue(text: text))
+        case .text(let text): self = .text(Value(text: text))
+        case .number(let text): self = .number(Value(text: text))
+        case .note(let text): self = .note(Value(text: text))
         case .attachment(let attachmentId):
             let value = AttachmentValue(attachment: nil)
             if let attachmentId = attachmentId {
@@ -56,7 +56,7 @@ enum FullKind: CustomStringConvertible, Identifiable {
                 case .email:
                     k = .emailAddress
                 }
-                return ActionLinkValue(index: index, text: value, keyboard: k)
+                return Value(index: index, text: value, keyboard: k)
             })
             self = .custom(link: link, values: values)
         }
