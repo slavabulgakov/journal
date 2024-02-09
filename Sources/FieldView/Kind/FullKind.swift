@@ -1,33 +1,55 @@
 import CoreData
+import SwiftUI
 
-enum FullKind: CustomStringConvertible, Hashable {
-    case text
-    case number
-    case note
-    case custom(Field)
+enum FullKind: CustomStringConvertible, Identifiable {
+    final class ActionLinkValue: Identifiable {
+        @Binding var text: String
+        let keyboard: UIKeyboardType
+        let id = UUID()
+        private var index: Int
+        init(index: Int = 0, text: String, keyboard: UIKeyboardType = .default) {
+            _text = .constant(text)
+            self.index = index
+            self.keyboard = keyboard
+        }
+    }
+
+    case text(ActionLinkValue)
+    case number(ActionLinkValue)
+    case note(ActionLinkValue)
+    case custom(link: Field, values: [ActionLinkValue])
     case attachment
     case undefined
 
-    init(_ kind: Kind, context: NSManagedObjectContext) {
+    init(_ kind: Kind, context: NSManagedObjectContext) throws {
         switch kind {
-        case .text: self = .text
-        case .number: self = .number
-        case .note: self = .note
+        case .text(let text): self = .text(ActionLinkValue(text: text))
+        case .number(let text): self = .number(ActionLinkValue(text: text))
+        case .note(let text): self = .note(ActionLinkValue(text: text))
         case .attachment: self = .attachment
-        case .custom(let id, _):
-            self = Self.fetchKindContent(context, idFieldName: #keyPath(Field.id), id: id, wrapInKindFull: FullKind.custom)
+        case .custom(let linkId, let values):
+            let link = try Self.fetchLink(context, idFieldName: #keyPath(Field.id), id: linkId)
+            let values = values.enumerated().map({ index, value in
+                let keyboard = link.keyboards[index] ?? .default
+                let k: UIKeyboardType
+                switch keyboard {
+                case .default:
+                    k = .default
+                case .url:
+                    k = .URL
+                case .email:
+                    k = .emailAddress
+                }
+                return ActionLinkValue(index: index, text: value, keyboard: k)
+            })
+            self = .custom(link: link, values: values)
         }
     }
     
-    private static func fetchKindContent<T: Managed>(_ context: NSManagedObjectContext, idFieldName: String, id: UUID, wrapInKindFull: (T) -> FullKind) -> FullKind {
-        do {
-            let fetchRequest = T.sortedFetchRequest
-            fetchRequest.predicate = NSPredicate(format: "%K == %@", idFieldName, id as CVarArg)
-            let entity = try context.fetch(fetchRequest).first.unwrap()
-            return wrapInKindFull(entity)
-        } catch {
-            return .undefined
-        }
+    private static func fetchLink(_ context: NSManagedObjectContext, idFieldName: String, id: UUID) throws -> Field {
+        let fetchRequest = Field.sortedFetchRequest
+        fetchRequest.predicate = NSPredicate(format: "%K == %@", idFieldName, id as CVarArg)
+        return try context.fetch(fetchRequest).first.unwrap()
     }
 
     var description: String {
@@ -35,9 +57,11 @@ enum FullKind: CustomStringConvertible, Hashable {
         case .text: return "text"
         case .number: return "number"
         case .note: return "note"
-        case .custom(let entity): return entity.name
+        case .custom(let entity, _): return entity.name
         case .attachment: return "attachment"
         case .undefined: return "undefined"
         }
     }
+
+    var id: String { description }
 }

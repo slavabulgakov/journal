@@ -27,7 +27,7 @@ struct FieldSection: View {
         Button(viewModel.kind.description) {
             actionSheetIsShown = true
         }.confirmationDialog("Select", isPresented: $actionSheetIsShown) {
-            ForEach(viewModel.kinds, id: \.self) { kind in
+            ForEach(viewModel.kinds) { kind in
                 Button(kind.description) {
                     viewModel.kind = kind
                 }
@@ -39,20 +39,20 @@ struct FieldSection: View {
     @ViewBuilder
     private func makeValueView() -> some View {
         switch viewModel.kind {
-        case .custom:
-            if $viewModel.values.count == 0 {
+        case .custom(_, let values):
+            if values.count == 0 {
                 Text("There is no slots for values.")
             } else {
-                ForEach($viewModel.values, id: \.id, content: { value in
-                    TextInput("Value", text: value.text)
+                ForEach(values, content: { value in
+                    TextInput("Value", text: value.$text).keyboardType(value.keyboard)
                 })
             }
-        case .text:
-            TextInput("Text", text: $viewModel.text)
-        case .number:
-            TextInput("Number", text: $viewModel.text)
-        case .note:
-            TextEditor(text: $viewModel.text).frame(minHeight: 50)
+        case .text(let value):
+            TextInput("Text", text: value.$text)
+        case .number(let value):
+            TextInput("Number", text: value.$text)
+        case .note(let value):
+            TextEditor(text: value.$text).frame(minHeight: 50)
         case .attachment:
             if #available(iOS 16.0, *) {
                 makeImportAttachmentButton()

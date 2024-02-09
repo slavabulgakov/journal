@@ -4,31 +4,23 @@ import Combine
 import PhotosUI
 
 final class FieldViewModel: BaseViewModel, Identifiable {
-    struct Value {
-        let id = UUID()
-        var text: String
-
-        init(text: String) {
-            self.text = text
-        }
-    }
     let context: NSManagedObjectContext
     @Published var kind: FullKind {
         didSet {
-            updateNumberOfValuesIfNeeded()
+//            updateNumberOfValuesIfNeeded()
         }
     }
     @Published var title: String
-    @Published var values = [Value]()
-    @Published var text: String = ""
+//    @Published var values = [Value]()
+//    @Published var text: String = ""
     @Published var attachment: Attachment?
     var id: UUID
     var value: String {
         guard !isEmpty else { return "Empty" }
         switch kind {
-        case .text, .number, .note:
-            return text
-        case .custom:
+        case .text(let value), .number(let value), .note(let value):
+            return value.text
+        case .custom(_, let values):
             return values.map(\.text).joined(separator: ", ")
         case .attachment:
             return attachment?.fileName ?? ""
@@ -41,7 +33,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text, .number, .note:
             actions.append(CopyAction(value: value))
-        case .custom(let customFieldEntity):
+        case .custom(let customFieldEntity, let values):
             let x = customFieldEntity
                 .schemes
                 .enumerated()
@@ -59,9 +51,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var isEmpty: Bool {
         switch kind {
-        case .text, .number, .note:
-            return text.isEmpty
-        case .custom:
+        case .text(let value), .number(let value), .note(let value):
+            return value.text.isEmpty
+        case .custom(_, let values):
             return values.isEmpty
         case .attachment:
             return attachment == nil
@@ -80,15 +72,15 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     var kinds: [FullKind] {
         run {
             let fetchRequest = Field.makeSortedUndeletedFetchRequest()
-            let entities = try context.fetch(fetchRequest)
-            return [.text, .number, .note, .attachment] + entities.map(FullKind.custom)
+            let entities = try self.context.fetch(fetchRequest)
+            return [.text(.init(text: "")), .number(.init(text: "")), .note(.init(text: "")), .attachment] + entities.map({ FullKind.custom(link: $0, values: []) })
         } ?? []
     }
     private var slotsNumberForValues: Int {
         switch kind {
         case .text, .number, .note, .undefined, .attachment:
             return 0
-        case .custom(let field):
+        case .custom(let field, _):
             return field.maxNodesCount
         }
     }
@@ -106,12 +98,14 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     ) throws {
         self.id = field.id
         self.title = field.title
-        kind = FullKind(field.kind, context: context)
+        kind = try FullKind(field.kind, context: context)
         switch field.kind {
         case .custom(_, let values):
-            self.values = values.map(Value.init)
+            break
+//            self.values = values.map(Value.init)
         case .number(let text), .text(let text), .note(let text):
-            self.text = text
+            break
+//            self.text = text
         case .attachment(let attachmentId):
             if let attachmentId = attachmentId {
                 let fetchRequest = Attachment.sortedFetchRequest
@@ -136,8 +130,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     ) {
         self.id = UUID()
         self.title = ""
-        self.kind = .text
-        self.values = []
+        self.kind = .text(.init(text: ""))
+//        self.values = []
         self.context = context
         _addCustomField = addCustomField
         self._delete = delete
@@ -153,7 +147,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
 
     func addCustomField() {
         _addCustomField().sink { [weak self] item in
-            self?.kind = .custom(item.entity)
+            self?.kind = .custom(link: item.entity, values: [])
         }.store(in: &cancellables)
     }
     
@@ -206,13 +200,13 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         UIApplication.shared.open(settingsUrl)
     }
 
-    private func updateNumberOfValuesIfNeeded() {
-        guard values.count != slotsNumberForValues else { return }
-        if values.count < slotsNumberForValues {
-            values.append(contentsOf: (0 ..< slotsNumberForValues - values.count).map({ _ in Value(text: "") }))
-        } else {
-            let index = values.lastIndex(where: { !$0.text.isEmpty }) ?? 0
-            values.removeLast(values.count - max(slotsNumberForValues, index + 1))
-        }
-    }
+//    private func updateNumberOfValuesIfNeeded() {
+//        guard values.count != slotsNumberForValues else { return }
+//        if values.count < slotsNumberForValues {
+//            values.append(contentsOf: (0 ..< slotsNumberForValues - values.count).map({ _ in Value(text: "") }))
+//        } else {
+//            let index = values.lastIndex(where: { !$0.text.isEmpty }) ?? 0
+//            values.removeLast(values.count - max(slotsNumberForValues, index + 1))
+//        }
+//    }
 }
