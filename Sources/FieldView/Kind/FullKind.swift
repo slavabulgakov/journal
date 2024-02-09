@@ -14,11 +14,19 @@ enum FullKind: CustomStringConvertible, Identifiable {
         }
     }
 
+    final class AttachmentValue {
+        var attachment: Attachment?
+
+        init(attachment: Attachment?) {
+            self.attachment = attachment
+        }
+    }
+
     case text(ActionLinkValue)
     case number(ActionLinkValue)
     case note(ActionLinkValue)
     case custom(link: Field, values: [ActionLinkValue])
-    case attachment
+    case attachment(AttachmentValue)
     case undefined
 
     init(_ kind: Kind, context: NSManagedObjectContext) throws {
@@ -26,7 +34,15 @@ enum FullKind: CustomStringConvertible, Identifiable {
         case .text(let text): self = .text(ActionLinkValue(text: text))
         case .number(let text): self = .number(ActionLinkValue(text: text))
         case .note(let text): self = .note(ActionLinkValue(text: text))
-        case .attachment: self = .attachment
+        case .attachment(let attachmentId):
+            let value = AttachmentValue(attachment: nil)
+            if let attachmentId = attachmentId {
+                let fetchRequest = Attachment.makeSortedUndeletedFetchRequest()
+                fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)
+                let entities = try context.fetch(fetchRequest)
+                value.attachment = try entities.first.unwrap()
+            }
+            self = .attachment(value)
         case .custom(let linkId, let values):
             let link = try Self.fetchLink(context, idFieldName: #keyPath(Field.id), id: linkId)
             let values = values.enumerated().map({ index, value in
@@ -57,7 +73,7 @@ enum FullKind: CustomStringConvertible, Identifiable {
         case .text: return "text"
         case .number: return "number"
         case .note: return "note"
-        case .custom(let entity, _): return entity.name
+        case .custom(let entity, _): return entity.id.uuidString
         case .attachment: return "attachment"
         case .undefined: return "undefined"
         }

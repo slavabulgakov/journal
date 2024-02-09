@@ -11,9 +11,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
     @Published var title: String
-//    @Published var values = [Value]()
-//    @Published var text: String = ""
-    @Published var attachment: Attachment?
     var id: UUID
     var value: String {
         guard !isEmpty else { return "Empty" }
@@ -22,8 +19,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             return value.text
         case .custom(_, let values):
             return values.map(\.text).joined(separator: ", ")
-        case .attachment:
-            return attachment?.fileName ?? ""
+        case .attachment(let value):
+            return value.attachment?.fileName ?? ""
         case .undefined:
             return ""
         }
@@ -40,8 +37,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
                 .map({ id, element in URLSchemeAction(entity: element, values: values.map(\.text)) })
             actions.append(contentsOf: x)
             actions.append(CopyAction(value: value))
-        case .attachment:
-            if let attachment = attachment {
+        case .attachment(let value):
+            if let attachment = value.attachment {
                 actions.append(AttachmentShowAction(attachment: attachment, showFile: showFile))
             }
         case .undefined:
@@ -55,8 +52,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             return value.text.isEmpty
         case .custom(_, let values):
             return values.isEmpty
-        case .attachment:
-            return attachment == nil
+        case .attachment(let value):
+            return value.attachment == nil
         case .undefined:
             return true
         }
@@ -73,7 +70,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         run {
             let fetchRequest = Field.makeSortedUndeletedFetchRequest()
             let entities = try self.context.fetch(fetchRequest)
-            return [.text(.init(text: "")), .number(.init(text: "")), .note(.init(text: "")), .attachment] + entities.map({ FullKind.custom(link: $0, values: []) })
+            return [.text(.init(text: "")), .number(.init(text: "")), .note(.init(text: "")), .attachment(.init(attachment: nil))] + entities.map({ FullKind.custom(link: $0, values: []) })
         } ?? []
     }
     private var slotsNumberForValues: Int {
@@ -99,22 +96,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.id = field.id
         self.title = field.title
         kind = try FullKind(field.kind, context: context)
-        switch field.kind {
-        case .custom(_, let values):
-            break
-//            self.values = values.map(Value.init)
-        case .number(let text), .text(let text), .note(let text):
-            break
-//            self.text = text
-        case .attachment(let attachmentId):
-            if let attachmentId = attachmentId {
-                let fetchRequest = Attachment.sortedFetchRequest
-                fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)
-                let entities = try context.fetch(fetchRequest)
-                let attachment = entities.first
-                self.attachment = attachment
-            }
-        }
         self.context = context
         _addCustomField = addCustomField
         self._delete = delete
@@ -139,7 +120,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
 
     func delete() {
-        if let attachment = attachment {
+        if case .attachment(let value) = kind, let attachment = value.attachment {
             context.delete(attachment)
         }
         _delete(self)
@@ -153,23 +134,25 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     
     func addAttachmentIfNeeded(from result: Result<[URL], Error>) {
         run {
+            guard case .attachment(let value) = kind else { throw JournalError.unexpected()}
             let urls = try annotateError(result.get())
             let url = try urls.first.unwrap()
             let data = try annotateError(Data(contentsOf: url))
-            if let attachment = attachment {
+            if let attachment = value.attachment {
                 context.delete(attachment)
             }
-            attachment = Attachment.insert(context: context, data: data, fileName: url.lastPathComponent)
+            value.attachment = Attachment.insert(context: context, data: data, fileName: url.lastPathComponent)
         }
     }
     
     func addAttachmentIfNeeded(from result: Result<PhotoData, Error>) {
         run {
+            guard case .attachment(let value) = kind else { throw JournalError.unexpected() }
             let photoData = try annotateError(result.get())
-            if let attachment = attachment {
+            if let attachment = value.attachment {
                 context.delete(attachment)
             }
-            attachment = Attachment.insert(context: context, data: photoData.data, fileName: photoData.fileName)
+            value.attachment = Attachment.insert(context: context, data: photoData.data, fileName: photoData.fileName)
         }
     }
     

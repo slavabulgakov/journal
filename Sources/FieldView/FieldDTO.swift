@@ -19,7 +19,7 @@ final class FieldDTO: Codable {
         case .number(let value): kind = .number(value.text)
         case .note(let value): kind = .note(value.text)
         case .custom(let entity, let values): kind = .custom(fieldId: entity.id, values: values.map(\.text))
-        case .attachment: kind = .attachment(attachmentId: field.attachment?.id)
+        case .attachment(let value): kind = .attachment(attachmentId: value.attachment?.id)
         case .undefined: throw SourceLocationError(error: JournalError.unexpected("Cannot save `undefined` kind"))    
         }
     }
