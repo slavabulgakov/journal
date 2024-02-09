@@ -7,6 +7,7 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     let isEditMode = true
     var title: String = ""
     @Published var fields = [FieldViewModel]()
+    @Published var viewFields = [ViewField]()
     private let fieldsViewModel: FieldsViewModel
     private let template: Template
     private let onAdded: (Note) -> Void
@@ -53,6 +54,12 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     func loadFields() {
         run {
             try fieldsViewModel.load(data: template.data)
+        }
+    }
+
+    func fulfillFields() {
+        run {
+            try fieldsViewModel.fulfill(data: template.data)
         }
     }
 }

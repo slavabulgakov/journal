@@ -8,24 +8,31 @@ struct NoteView<T: NoteViewModel>: View {
     var body: some View {
         List {
             if viewModel.isEditMode {
-                Section {
-                    TextInput("Title", text: $viewModel.title).focused($focused)
-                }
-                ForEach(viewModel.fields) { fieldViewModel in
-                    FieldSection(viewModel: fieldViewModel)
-                }
-                Section {
-                    Button("Add", action: viewModel.add)
-                }
+                Group {
+                    Section {
+                        TextInput("Title", text: $viewModel.title).focused($focused)
+                    }
+                    ForEach(viewModel.fields) { fieldViewModel in
+                        FieldSection(viewModel: fieldViewModel)
+                    }
+                    Section {
+                        Button("Add", action: viewModel.add)
+                    }
+                }.onAppear(perform: {
+                    viewModel.fulfillFields()
+                })
             } else {
-                Section {
-                    Text(viewModel.title)
+                Group {
+                    Section {
+                        Text(viewModel.title)
+                    }
+                    ForEach(viewModel.viewFields, content: FieldView.init)
+                }.onAppear {
+                    viewModel.loadFields()
                 }
-                ForEach(viewModel.fields, content: FieldView.init)
             }
         }
         .onAppear(perform: {
-            viewModel.loadFields()
             focused = viewModel.isEditMode
         })
         .navigationBarBackButtonHidden(viewModel.navigationBarBackButtonHidden)

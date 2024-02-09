@@ -6,6 +6,7 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     @Published var title: String
     @Published var isEditMode: Bool = false
     @Published var fields = [FieldViewModel]()
+    @Published var viewFields = [ViewField]()
     var navigationBarBackButtonHidden: Bool { isEditMode }
     private let fieldsViewModel: FieldsViewModel
     private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
@@ -27,6 +28,7 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
         super.init()
         cancellable = coreData.add(listener: self)
         fieldsViewModel.$fields.assign(to: &$fields)
+        fieldsViewModel.$viewFields.assign(to: &$viewFields)
     }
 
     func add() {
@@ -60,7 +62,13 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
             try fieldsViewModel.load(data: note.data)
         }
     }
-    
+
+    func fulfillFields() {
+        run {
+            try fieldsViewModel.fulfill(data: note.data)
+        }
+    }
+
     func updated(_ note: Note) {
         guard note.objectID == self.note.objectID else { return }
         self.note = note
