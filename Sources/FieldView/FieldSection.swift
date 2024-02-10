@@ -1,7 +1,25 @@
 import SwiftUI
 import CoreData
 
+protocol InputWrapperViewModel: ObservableObject {
+    associatedtype T
+    var value: T { get set }
+}
+
 struct FieldSection: View {
+    struct InputWrapper<InputView: View, ViewModel: InputWrapperViewModel>: View {
+        @ObservedObject var viewModel: ViewModel
+        @ViewBuilder private let makeInputView: (Binding<ViewModel.T>) -> InputView
+
+        init(viewModel: ViewModel, @ViewBuilder makeInputView: @escaping (Binding<ViewModel.T>) -> InputView) {
+            self.viewModel = viewModel
+            self.makeInputView = makeInputView
+        }
+
+        var body: some View {
+            makeInputView($viewModel.value)
+        }
+    }
     @ObservedObject var viewModel: FieldViewModel
     @State private var actionSheetIsShown = false
     @State private var filePickerIsShown = false
@@ -27,7 +45,7 @@ struct FieldSection: View {
         Button(viewModel.kind.description) {
             actionSheetIsShown = true
         }.confirmationDialog("Select", isPresented: $actionSheetIsShown) {
-            ForEach(viewModel.kinds) { kind in
+            ForEach(viewModel.kinds, id: \.self) { kind in
                 Button(kind.description) {
                     viewModel.kind = kind
                 }
@@ -44,20 +62,30 @@ struct FieldSection: View {
                 Text("There is no slots for values.")
             } else {
                 ForEach(values, content: { value in
-                    TextInput("Value", text: value.$text).keyboardType(value.keyboard)
+                    InputWrapper(viewModel: value) { foo in
+                        TextInput("Value", text: foo).keyboardType(value.keyboard)
+                    }
                 })
             }
         case .text(let value):
-            TextInput("Text", text: value.$text)
+            InputWrapper(viewModel: value) {
+                TextInput("Text", text: $0)
+            }
         case .number(let value):
-            TextInput("Number", text: value.$text)
+            InputWrapper(viewModel: value) {
+                TextInput("Number", text: $0)
+            }
         case .note(let value):
-            TextEditor(text: value.$text).frame(minHeight: 50)
-        case .attachment:
-            if #available(iOS 16.0, *) {
-                makeImportAttachmentButton()
-            } else {
-                Text("Not supported")
+            InputWrapper(viewModel: value) {
+                TextEditor(text: $0).frame(minHeight: 50)
+            }
+        case .attachment(let value):
+            InputWrapper(viewModel: value) {
+                if #available(iOS 16.0, *) {
+                    makeImportAttachmentButton(value: $0)
+                } else {
+                    Text("Not supported")
+                }
             }
         case .undefined:
             Text("Undefined")
@@ -66,11 +94,11 @@ struct FieldSection: View {
     
     @available(iOS 16.0, *)
     @ViewBuilder
-    private func makeImportAttachmentButton() -> some View {
+    private func makeImportAttachmentButton(value: Binding<Attachment?>) -> some View {
         Button {
             attachmentActionSheetIsShown.toggle()
         } label: {
-            Text(viewModel.isEmpty ? "Add attachment..." : viewModel.value)
+            Text(value.wrappedValue?.fileName ?? "Add attachment...")
         }.confirmationDialog("Add attachment", isPresented: $attachmentActionSheetIsShown) {
             Button("File...") {
                 filePickerIsShown.toggle()

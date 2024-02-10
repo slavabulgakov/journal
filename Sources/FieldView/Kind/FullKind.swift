@@ -1,24 +1,24 @@
 import CoreData
 import SwiftUI
 
-enum FullKind: CustomStringConvertible, Identifiable {
-    final class Value: Identifiable {
-        @Binding var text: String
+enum FullKind: CustomStringConvertible, Hashable {
+    final class Value: Identifiable, InputWrapperViewModel {
+        @Published var value: String
         let keyboard: UIKeyboardType
         let id = UUID()
         private var index: Int
-        init(index: Int = 0, text: String, keyboard: UIKeyboardType = .default) {
-            _text = .constant(text)
+        init(index: Int = 0, value: String, keyboard: UIKeyboardType = .default) {
+            self.value = value
             self.index = index
             self.keyboard = keyboard
         }
     }
 
-    final class AttachmentValue {
-        var attachment: Attachment?
+    final class AttachmentValue: InputWrapperViewModel {
+        @Published var value: Attachment?
 
         init(attachment: Attachment?) {
-            self.attachment = attachment
+            self.value = attachment
         }
     }
 
@@ -31,16 +31,16 @@ enum FullKind: CustomStringConvertible, Identifiable {
 
     init(_ kind: Kind, context: NSManagedObjectContext) throws {
         switch kind {
-        case .text(let text): self = .text(Value(text: text))
-        case .number(let text): self = .number(Value(text: text))
-        case .note(let text): self = .note(Value(text: text))
+        case .text(let text): self = .text(Value(value: text))
+        case .number(let text): self = .number(Value(value: text))
+        case .note(let text): self = .note(Value(value: text))
         case .attachment(let attachmentId):
             let value = AttachmentValue(attachment: nil)
             if let attachmentId = attachmentId {
                 let fetchRequest = Attachment.makeSortedUndeletedFetchRequest()
                 fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)
                 let entities = try context.fetch(fetchRequest)
-                value.attachment = try entities.first.unwrap()
+                value.value = try entities.first.unwrap()
             }
             self = .attachment(value)
         case .custom(let linkId, let values):
@@ -56,7 +56,7 @@ enum FullKind: CustomStringConvertible, Identifiable {
                 case .email:
                     k = .emailAddress
                 }
-                return Value(index: index, text: value, keyboard: k)
+                return Value(index: index, value: value, keyboard: k)
             })
             self = .custom(link: link, values: values)
         }
@@ -73,11 +73,29 @@ enum FullKind: CustomStringConvertible, Identifiable {
         case .text: return "text"
         case .number: return "number"
         case .note: return "note"
-        case .custom(let entity, _): return entity.id.uuidString
+        case .custom(let entity, _): return entity.name
         case .attachment: return "attachment"
         case .undefined: return "undefined"
         }
     }
 
-    var id: String { description }
+    static func == (lhs: FullKind, rhs: FullKind) -> Bool {
+        switch (lhs, rhs) {
+        case (.text, .text), (.number, .number), (.note, .note), (.attachment, .attachment), (.undefined, .undefined): true
+        case (.custom(let leftLink, _), .custom(let rightLink, _)):
+            leftLink.id == rightLink.id
+        default: false
+        }
+    }
+
+    func hash(into hasher: inout Hasher) {
+        switch self {
+        case .text: return hasher.combine("text")
+        case .number: return hasher.combine("number")
+        case .note: return hasher.combine("note")
+        case .custom(let entity, _): return hasher.combine(entity.id.uuidString)
+        case .attachment: return hasher.combine("attachment")
+        case .undefined: return hasher.combine("undefined")
+        }
+    }
 }
