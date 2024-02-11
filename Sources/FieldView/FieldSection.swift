@@ -50,7 +50,7 @@ struct FieldSection: View {
                     viewModel.kind = kind
                 }
             }
-            Button("Add field...", action: viewModel.addCustomField)
+            Button("Add new field...", action: viewModel.addCustomField)
         }.tint(viewModel.color)
     }
     
@@ -62,8 +62,8 @@ struct FieldSection: View {
                 Text("There is no slots for values.")
             } else {
                 ForEach(values, content: { value in
-                    InputWrapper(viewModel: value) { foo in
-                        TextInput("Value", text: foo).keyboardType(value.keyboard)
+                    InputWrapper(viewModel: value) {
+                        TextInput("Value", text: $0).keyboardType(value.keyboard)
                     }
                 })
             }
@@ -87,8 +87,8 @@ struct FieldSection: View {
                     Text("Not supported")
                 }
             }
-        case .undefined:
-            Text("Undefined")
+        case .unsupported:
+            EmptyView()
         }
     }
     

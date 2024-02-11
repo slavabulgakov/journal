@@ -42,6 +42,7 @@ final class ViewField: BaseViewModel, Identifiable {
         case note(String)
         case actionLink(linkId: UUID, link: ValueFetcher<Field>, values: [String])
         case attachment(attachmentId: UUID?, attachment: ValueFetcher<Attachment?>)
+        case unsupported
     }
 
     var id: UUID
@@ -55,18 +56,15 @@ final class ViewField: BaseViewModel, Identifiable {
         case .actionLink(_, _, let values):
             return values.joined(separator: ", ")
         case .attachment(let attachmentId, _):
-            // TODO надо добавить fileName в кейс и прокинуть сюда
+            // TODO: надо добавить fileName в кейс и прокинуть сюда
             return attachmentId?.uuidString ?? ""
+        case .unsupported: return "Unsupported"
         }
     }
-    var isEmpty: Bool {
+    var isDisabled: Bool {
         switch content {
-        case .text(let text), .number(let text), .note(let text):
-            return text.isEmpty
-        case .actionLink(_, _, let values):
-            return values.isEmpty
-        case .attachment(let attachmentId, _):
-            return attachmentId == nil
+        case .text, .number, .note, .actionLink, .attachment: isEmpty
+        case .unsupported: true
         }
     }
     var actions: [Action] {
@@ -89,10 +87,19 @@ final class ViewField: BaseViewModel, Identifiable {
                     actions.append(AttachmentShowAction(attachment: attachment, showFile: showFile))
                 }
             }
+        case .unsupported: break
         }
         return actions
     }
     private let showFile: (URL) -> Void
+    private var isEmpty: Bool {
+        switch content {
+        case .text(let text), .number(let text), .note(let text): text.isEmpty
+        case .actionLink(_, _, let values): values.isEmpty
+        case .attachment(let attachmentId, _): attachmentId == nil
+        case .unsupported: false
+        }
+    }
 
     init(_ field: FieldDTO, context: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
         id = field.id
@@ -111,6 +118,8 @@ final class ViewField: BaseViewModel, Identifiable {
         case .attachment(let attachmentId):
             let attachment = ValueFetcher<Attachment?>({ try attachmentId.map({ try Self.fetchAttachment(context, id: $0) }) })
             content = .attachment(attachmentId: attachmentId, attachment: attachment)
+        case .unsupported:
+            content = .unsupported
         }
     }
 
@@ -124,11 +133,5 @@ final class ViewField: BaseViewModel, Identifiable {
         let fetchRequest = Attachment.sortedFetchRequest
         fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), id as CVarArg)
         return try context.fetch(fetchRequest).first.unwrap()
-    }
-}
-
-extension Data {
-    init(fields: [ViewField]) throws {
-        self = try JSONEncoder().encode(fields.map(FieldDTO.init))
     }
 }

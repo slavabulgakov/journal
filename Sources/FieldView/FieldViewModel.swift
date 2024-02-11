@@ -28,28 +28,16 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             if let attachment = value.value {
                 actions.append(AttachmentShowAction(attachment: attachment, showFile: showFile))
             }
-        case .undefined:
+        case .unsupported:
             break
         }
         return actions
-    }
-    var isEmpty: Bool {
-        switch kind {
-        case .text(let value), .number(let value), .note(let value):
-            return value.value.isEmpty
-        case .custom(_, let values):
-            return values.isEmpty
-        case .attachment(let value):
-            return value.value == nil
-        case .undefined:
-            return true
-        }
     }
     var color: Color {
         switch kind {
         case .text, .number, .note, .custom, .attachment:
             return .blue
-        case .undefined:
+        case .unsupported:
             return .red
         }
     }
@@ -65,7 +53,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private var _kinds = Set<FullKind>()
     private var slotsNumberForValues: Int {
         switch kind {
-        case .text, .number, .note, .undefined, .attachment:
+        case .text, .number, .note, .unsupported, .attachment:
             return 0
         case .custom(let field, _):
             return field.maxNodesCount

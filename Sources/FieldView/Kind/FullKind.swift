@@ -27,7 +27,7 @@ enum FullKind: CustomStringConvertible, Hashable {
     case note(Value)
     case custom(link: Field, values: [Value])
     case attachment(AttachmentValue)
-    case undefined
+    case unsupported
 
     init(_ kind: Kind, context: NSManagedObjectContext) throws {
         switch kind {
@@ -59,29 +59,31 @@ enum FullKind: CustomStringConvertible, Hashable {
                 return Value(index: index, value: value, keyboard: k)
             })
             self = .custom(link: link, values: values)
+        case .unsupported:
+            self = .unsupported
         }
     }
-    
+
     private static func fetchLink(_ context: NSManagedObjectContext, idFieldName: String, id: UUID) throws -> Field {
-        let fetchRequest = Field.sortedFetchRequest
+        let fetchRequest = Field.makeSortedUndeletedFetchRequest()
         fetchRequest.predicate = NSPredicate(format: "%K == %@", idFieldName, id as CVarArg)
         return try context.fetch(fetchRequest).first.unwrap()
     }
 
     var description: String {
         switch self {
-        case .text: return "text"
-        case .number: return "number"
-        case .note: return "note"
+        case .text: return "Text"
+        case .number: return "Number"
+        case .note: return "Note"
         case .custom(let entity, _): return entity.name
-        case .attachment: return "attachment"
-        case .undefined: return "undefined"
+        case .attachment: return "Attachment"
+        case .unsupported: return "Unsupported type"
         }
     }
 
     static func == (lhs: FullKind, rhs: FullKind) -> Bool {
         switch (lhs, rhs) {
-        case (.text, .text), (.number, .number), (.note, .note), (.attachment, .attachment), (.undefined, .undefined): true
+        case (.text, .text), (.number, .number), (.note, .note), (.attachment, .attachment), (.unsupported, .unsupported): true
         case (.custom(let leftLink, _), .custom(let rightLink, _)):
             leftLink.id == rightLink.id
         default: false
@@ -95,7 +97,7 @@ enum FullKind: CustomStringConvertible, Hashable {
         case .note: return hasher.combine("note")
         case .custom(let entity, _): return hasher.combine(entity.id.uuidString)
         case .attachment: return hasher.combine("attachment")
-        case .undefined: return hasher.combine("undefined")
+        case .unsupported: return hasher.combine("unsupported")
         }
     }
 }

@@ -10,7 +10,7 @@ struct FieldView: View {
             Button(action: { showingOptions = true }) {
                 Text(viewModel.value)
             }
-            .disabled(viewModel.isEmpty)
+            .disabled(viewModel.isDisabled)
             .confirmationDialog(viewModel.value, isPresented: $showingOptions) {
                 ForEach(viewModel.actions, id: \.id) { action in
                     Button(action.title) {
