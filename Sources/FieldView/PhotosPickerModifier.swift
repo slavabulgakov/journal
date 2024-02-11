@@ -39,7 +39,7 @@ final class PhotosPickerModifierViewModel: ObservableObject {
                             if let data = data {
                                 return .success(PhotoData(fileName: resource.originalFilename, data: data))
                             } else {
-                                return .failure(SourceLocationError(error: JournalError.unexpected()))
+                                return .failure(JournalError.unexpected())
                             }
                         })
                     )
