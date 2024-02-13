@@ -57,11 +57,11 @@ struct FieldSection: View {
     @ViewBuilder
     private func makeValueView() -> some View {
         switch viewModel.kind {
-        case .custom(_, let values):
-            if values.count == 0 {
+        case .custom(let link):
+            if link.values.count == 0 {
                 Text("There is no slots for values.")
             } else {
-                ForEach(values, content: { value in
+                ForEach(link.values, content: { value in
                     InputWrapper(viewModel: value) {
                         TextInput("Value", text: $0).keyboardType(value.keyboard)
                     }

@@ -22,10 +22,29 @@ enum FullKind: CustomStringConvertible, Hashable {
         }
     }
 
+    final class ActionLinkValue {
+        let link: Field
+        var values: [FullKind.Value] {
+            guard _values.count != link.maxNodesCount else { return _values }
+            if _values.count < link.maxNodesCount {
+                _values.append(contentsOf: (0 ..< link.maxNodesCount - _values.count).map({ _ in FullKind.Value(value: "") }))
+            } else {
+                _values = Array(_values[0 ..< link.maxNodesCount])
+            }
+            return _values
+        }
+        private var _values: [Value]
+
+        init(link: Field, values: [FullKind.Value]) {
+            self.link = link
+            _values = values
+        }
+    }
+
     case text(Value)
     case number(Value)
     case note(Value)
-    case custom(link: Field, values: [Value])
+    case custom(ActionLinkValue)
     case attachment(AttachmentValue)
     case unsupported
 
@@ -58,7 +77,7 @@ enum FullKind: CustomStringConvertible, Hashable {
                 }
                 return Value(index: index, value: value, keyboard: k)
             })
-            self = .custom(link: link, values: values)
+            self = .custom(.init(link: link, values: values))
         case .unsupported:
             self = .unsupported
         }
@@ -75,7 +94,7 @@ enum FullKind: CustomStringConvertible, Hashable {
         case .text: return "Text"
         case .number: return "Number"
         case .note: return "Note"
-        case .custom(let entity, _): return entity.name
+        case .custom(let link): return link.link.name
         case .attachment: return "Attachment"
         case .unsupported: return "Unsupported type"
         }
@@ -84,8 +103,8 @@ enum FullKind: CustomStringConvertible, Hashable {
     static func == (lhs: FullKind, rhs: FullKind) -> Bool {
         switch (lhs, rhs) {
         case (.text, .text), (.number, .number), (.note, .note), (.attachment, .attachment), (.unsupported, .unsupported): true
-        case (.custom(let leftLink, _), .custom(let rightLink, _)):
-            leftLink.id == rightLink.id
+        case (.custom(let leftLink), .custom(let rightLink)):
+            leftLink.link.id == rightLink.link.id
         default: false
         }
     }
@@ -95,7 +114,7 @@ enum FullKind: CustomStringConvertible, Hashable {
         case .text: return hasher.combine("text")
         case .number: return hasher.combine("number")
         case .note: return hasher.combine("note")
-        case .custom(let entity, _): return hasher.combine(entity.id.uuidString)
+        case .custom(let link): return hasher.combine(link.link.id.uuidString)
         case .attachment: return hasher.combine("attachment")
         case .unsupported: return hasher.combine("unsupported")
         }
