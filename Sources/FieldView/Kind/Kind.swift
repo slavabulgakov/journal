@@ -1,6 +1,11 @@
 import Foundation
 
 enum Kind: CustomStringConvertible, Codable {
+    struct Attachment: Codable {
+        let id: UUID
+        let fileName: String
+    }
+
     enum CodingKeys: CodingKey {
         case text
         case number
@@ -10,15 +15,7 @@ enum Kind: CustomStringConvertible, Codable {
     }
 
     enum TextCodingKeys: CodingKey {
-        case value
-    }
-
-    enum NumberCodingKeys: CodingKey {
-        case value
-    }
-
-    enum NoteCodingKeys: CodingKey {
-        case value
+        case text
     }
 
     enum CustomCodingKeys: CodingKey {
@@ -27,14 +24,14 @@ enum Kind: CustomStringConvertible, Codable {
     }
 
     enum AttachmentCodingKeys: CodingKey {
-        case attachmentId
+        case attachment
     }
 
     case text(String)
     case number(String)
     case note(String)
     case custom(fieldId: UUID, values: [String])
-    case attachment(attachmentId: UUID?)
+    case attachment(Attachment?)
     case unsupported
 
     var description: String {
@@ -57,46 +54,49 @@ enum Kind: CustomStringConvertible, Codable {
             return
         }
         guard allKeys.isEmpty else {
-            throw DecodingError.typeMismatch(Kind.self, DecodingError.Context.init(codingPath: container.codingPath, debugDescription: "Invalid number of keys found, expected one.", underlyingError: nil))
+            // Invalid number of keys found, expected one.
+            throw JournalError.unexpected()
         }
         switch onlyKey {
         case .text:
-            let nestedContainer = try container.nestedContainer(keyedBy: Kind.TextCodingKeys.self, forKey: .text)
-            self = Kind.text(try nestedContainer.decode(String.self, forKey: Kind.TextCodingKeys.value))
+            let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
+            self = .text(try nestedContainer.decode(String.self, forKey: .text))
         case .number:
-            let nestedContainer = try container.nestedContainer(keyedBy: Kind.NumberCodingKeys.self, forKey: .number)
-            self = Kind.number(try nestedContainer.decode(String.self, forKey: Kind.NumberCodingKeys.value))
+            let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .number)
+            self = .number(try nestedContainer.decode(String.self, forKey: .text))
         case .note:
-            let nestedContainer = try container.nestedContainer(keyedBy: Kind.NoteCodingKeys.self, forKey: .note)
-            self = Kind.note(try nestedContainer.decode(String.self, forKey: Kind.NoteCodingKeys.value))
+            let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .note)
+            self = .note(try nestedContainer.decode(String.self, forKey: .text))
         case .custom:
-            let nestedContainer = try container.nestedContainer(keyedBy: Kind.CustomCodingKeys.self, forKey: .custom)
-            self = Kind.custom(fieldId: try nestedContainer.decode(UUID.self, forKey: Kind.CustomCodingKeys.fieldId), values: try nestedContainer.decode([String].self, forKey: Kind.CustomCodingKeys.values))
+            let nestedContainer = try container.nestedContainer(keyedBy: CustomCodingKeys.self, forKey: .custom)
+            let fieldId = try nestedContainer.decode(UUID.self, forKey: .fieldId)
+            let values = try nestedContainer.decode([String].self, forKey: .values)
+            self = .custom(fieldId: fieldId, values: values)
         case .attachment:
-            let nestedContainer = try container.nestedContainer(keyedBy: Kind.AttachmentCodingKeys.self, forKey: .attachment)
-            self = Kind.attachment(attachmentId: try nestedContainer.decodeIfPresent(UUID.self, forKey: Kind.AttachmentCodingKeys.attachmentId))
+            let nestedContainer = try container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)
+            self = .attachment(try nestedContainer.decodeIfPresent(Attachment.self, forKey: .attachment))
         }
     }
 
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         switch self {
-        case .text(let a0):
-            var nestedContainer = container.nestedContainer(keyedBy: Kind.TextCodingKeys.self, forKey: .text)
-            try nestedContainer.encode(a0, forKey: Kind.TextCodingKeys.value)
-        case .number(let a0):
-            var nestedContainer = container.nestedContainer(keyedBy: Kind.NumberCodingKeys.self, forKey: .number)
-            try nestedContainer.encode(a0, forKey: Kind.NumberCodingKeys.value)
-        case .note(let a0):
-            var nestedContainer = container.nestedContainer(keyedBy: Kind.NoteCodingKeys.self, forKey: .note)
-            try nestedContainer.encode(a0, forKey: Kind.NoteCodingKeys.value)
+        case .text(let value):
+            var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
+            try nestedContainer.encode(value, forKey: .text)
+        case .number(let value):
+            var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .number)
+            try nestedContainer.encode(value, forKey: .text)
+        case .note(let value):
+            var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .note)
+            try nestedContainer.encode(value, forKey: .text)
         case .custom(let fieldId, let values):
-            var nestedContainer = container.nestedContainer(keyedBy: Kind.CustomCodingKeys.self, forKey: .custom)
-            try nestedContainer.encode(fieldId, forKey: Kind.CustomCodingKeys.fieldId)
-            try nestedContainer.encode(values, forKey: Kind.CustomCodingKeys.values)
-        case .attachment(let attachmentId):
-            var nestedContainer = container.nestedContainer(keyedBy: Kind.AttachmentCodingKeys.self, forKey: .attachment)
-            try nestedContainer.encodeIfPresent(attachmentId, forKey: Kind.AttachmentCodingKeys.attachmentId)
+            var nestedContainer = container.nestedContainer(keyedBy: CustomCodingKeys.self, forKey: .custom)
+            try nestedContainer.encode(fieldId, forKey: .fieldId)
+            try nestedContainer.encode(values, forKey: .values)
+        case .attachment(let attachment):
+            var nestedContainer = container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)
+            try nestedContainer.encodeIfPresent(attachment, forKey: .attachment)
         case .unsupported:
             throw JournalError.unexpected()
         }

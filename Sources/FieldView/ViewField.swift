@@ -41,7 +41,7 @@ final class ViewField: BaseViewModel, Identifiable {
         case number(String)
         case note(String)
         case actionLink(linkId: UUID, link: ValueFetcher<Field>, values: [String])
-        case attachment(attachmentId: UUID?, attachment: ValueFetcher<Attachment?>)
+        case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
         case unsupported
     }
 
@@ -55,9 +55,8 @@ final class ViewField: BaseViewModel, Identifiable {
             return text
         case .actionLink(_, _, let values):
             return values.joined(separator: ", ")
-        case .attachment(let attachmentId, _):
-            // TODO: надо добавить fileName в кейс и прокинуть сюда
-            return attachmentId?.uuidString ?? ""
+        case .attachment(let fileName, _):
+            return fileName ?? ""
         case .unsupported: return "Unsupported"
         }
     }
@@ -115,9 +114,9 @@ final class ViewField: BaseViewModel, Identifiable {
         case .custom(let fieldId, let values):
             let fetcher = ValueFetcher<Field>({ try Self.fetchField(context, id: fieldId) })
             content = .actionLink(linkId: fieldId, link: fetcher, values: values)
-        case .attachment(let attachmentId):
-            let attachment = ValueFetcher<Attachment?>({ try attachmentId.map({ try Self.fetchAttachment(context, id: $0) }) })
-            content = .attachment(attachmentId: attachmentId, attachment: attachment)
+        case .attachment(let a):
+            let attachment = ValueFetcher<Attachment?>({ try a.map({ try Self.fetchAttachment(context, id: $0.id) }) })
+            content = .attachment(fileName: a?.fileName, attachment: attachment)
         case .unsupported:
             content = .unsupported
         }

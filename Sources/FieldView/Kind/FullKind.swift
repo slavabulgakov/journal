@@ -34,9 +34,9 @@ enum FullKind: CustomStringConvertible, Hashable {
         case .text(let text): self = .text(Value(value: text))
         case .number(let text): self = .number(Value(value: text))
         case .note(let text): self = .note(Value(value: text))
-        case .attachment(let attachmentId):
+        case .attachment(let attachment):
             let value = AttachmentValue(attachment: nil)
-            if let attachmentId = attachmentId {
+            if let attachmentId = attachment?.id {
                 let fetchRequest = Attachment.makeSortedUndeletedFetchRequest()
                 fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)
                 let entities = try context.fetch(fetchRequest)
