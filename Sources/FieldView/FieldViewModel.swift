@@ -1,7 +1,7 @@
 import CoreData
 
 final class FieldViewModel: BaseViewModel, Identifiable {
-    enum Content {
+    enum Kind {
         case text(String)
         case number(String)
         case note(String)
@@ -12,10 +12,10 @@ final class FieldViewModel: BaseViewModel, Identifiable {
 
     var id: UUID
     var title: String
-    var content: Content
+    var kind: Kind
     var value: String {
         guard !isEmpty else { return "Empty" }
-        switch content {
+        switch kind {
         case .text(let text), .number(let text), .note(let text):
             return text
         case .actionLink(_, _, let values):
@@ -26,14 +26,14 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
     var isDisabled: Bool {
-        switch content {
+        switch kind {
         case .text, .number, .note, .actionLink, .attachment: isEmpty
         case .unsupported: true
         }
     }
     var actions: [Action] {
         var actions = [Action]()
-        switch content {
+        switch kind {
         case .text, .number, .note:
             actions.append(CopyAction(value: value))
         case .actionLink(_, let link, let values):
@@ -57,7 +57,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     private let showFile: (URL) -> Void
     private var isEmpty: Bool {
-        switch content {
+        switch kind {
         case .text(let text), .number(let text), .note(let text): text.isEmpty
         case .actionLink(_, _, let values): values.isEmpty
         case .attachment(let attachmentId, _): attachmentId == nil
@@ -71,19 +71,19 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.showFile = showFile
         switch field.kind {
         case .text(let string):
-            content = .text(string)
+            kind = .text(string)
         case .number(let string):
-            content = .number(string)
+            kind = .number(string)
         case .note(let string):
-            content = .note(string)
+            kind = .note(string)
         case .actionLink(let linkId, let values):
             let fetcher = ValueFetcher<ActionLink>({ try Self.fetchActionLink(context, id: linkId) })
-            content = .actionLink(linkId: linkId, link: fetcher, values: values)
+            kind = .actionLink(linkId: linkId, link: fetcher, values: values)
         case .attachment(let a):
             let attachment = ValueFetcher<Attachment?>({ try a.map({ try Self.fetchAttachment(context, id: $0.id) }) })
-            content = .attachment(fileName: a?.fileName, attachment: attachment)
+            kind = .attachment(fileName: a?.fileName, attachment: attachment)
         case .unsupported:
-            content = .unsupported
+            kind = .unsupported
         }
     }
 
