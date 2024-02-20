@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760678AA29FC3A9E000C9B86 /* EditFieldViewModel+Content.swift */; };
+		760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760678AA29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift */; };
 		760678AD29FC3AFA000C9B86 /* Field+Kind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760678AC29FC3AFA000C9B86 /* Field+Kind.swift */; };
 		7623AA8D29C880310023B133 /* ListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7623AA8C29C880310023B133 /* ListViewModel.swift */; };
 		7623AA9029C884DF0023B133 /* BaseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7623AA8F29C884DF0023B133 /* BaseViewModel.swift */; };
@@ -87,7 +87,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		760678AA29FC3A9E000C9B86 /* EditFieldViewModel+Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldViewModel+Content.swift"; sourceTree = "<group>"; };
+		760678AA29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldViewModel+Kind.swift"; sourceTree = "<group>"; };
 		760678AC29FC3AFA000C9B86 /* Field+Kind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Field+Kind.swift"; sourceTree = "<group>"; };
 		760678B02A00187C000C9B86 /* Journal.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Journal.entitlements; sourceTree = "<group>"; };
 		7623AA8C29C880310023B133 /* ListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewModel.swift; sourceTree = "<group>"; };
@@ -394,7 +394,7 @@
 			children = (
 				7664819229C2110500F0FE1C /* EditFieldView.swift */,
 				76DE5C5F29C2338900923F0D /* EditFieldViewModel.swift */,
-				760678AA29FC3A9E000C9B86 /* EditFieldViewModel+Content.swift */,
+				760678AA29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift */,
 			);
 			path = EditFieldView;
 			sourceTree = "<group>";
@@ -553,7 +553,7 @@
 				76619B8629F5A7A100C78B52 /* Note.swift in Sources */,
 				DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */,
 				766481A529C2110500F0FE1C /* ScreenFactory.swift in Sources */,
-				760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Content.swift in Sources */,
+				760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift in Sources */,
 				76DE5C5829C2323800923F0D /* EditNoteViewModel.swift in Sources */,
 				766481A129C2110500F0FE1C /* TemplatesListViewModel.swift in Sources */,
 				DE0ADEDF2AA9D1DF009FB6B8 /* JournalError.swift in Sources */,

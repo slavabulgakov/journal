@@ -2,7 +2,7 @@ import CoreData
 import SwiftUI
 
 extension EditFieldViewModel {
-    enum Content: CustomStringConvertible, Hashable {
+    enum Kind: CustomStringConvertible, Hashable {
         final class Value: Identifiable, InputWrapperViewModel {
             @Published var value: String
             let keyboard: UIKeyboardType
@@ -25,10 +25,10 @@ extension EditFieldViewModel {
 
         final class ActionLinkValue {
             let link: ActionLink
-            var values: [Content.Value] {
+            var values: [Kind.Value] {
                 guard _values.count != link.maxNodesCount else { return _values }
                 if _values.count < link.maxNodesCount {
-                    _values.append(contentsOf: (0 ..< link.maxNodesCount - _values.count).map({ _ in Content.Value(value: "") }))
+                    _values.append(contentsOf: (0 ..< link.maxNodesCount - _values.count).map({ _ in Kind.Value(value: "") }))
                 } else {
                     _values = Array(_values[0 ..< link.maxNodesCount])
                 }
@@ -36,7 +36,7 @@ extension EditFieldViewModel {
             }
             private var _values: [Value]
 
-            init(link: ActionLink, values: [Content.Value]) {
+            init(link: ActionLink, values: [Kind.Value]) {
                 self.link = link
                 _values = values
             }
@@ -101,7 +101,7 @@ extension EditFieldViewModel {
             }
         }
 
-        static func == (lhs: Content, rhs: Content) -> Bool {
+        static func == (lhs: Kind, rhs: Kind) -> Bool {
             switch (lhs, rhs) {
             case (.text, .text), (.number, .number), (.note, .note), (.attachment, .attachment), (.unsupported, .unsupported): true
             case (.actionLink(let leftLink), .actionLink(let rightLink)):
