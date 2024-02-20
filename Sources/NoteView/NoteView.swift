@@ -13,7 +13,7 @@ struct NoteView<T: NoteViewModel>: View {
                         TextInput("Title", text: $viewModel.title).focused($focused)
                     }
                     ForEach(viewModel.fields) { fieldViewModel in
-                        FieldSection(viewModel: fieldViewModel)
+                        EditFieldView(viewModel: fieldViewModel)
                     }
                     Section {
                         Button("Add", action: viewModel.add)

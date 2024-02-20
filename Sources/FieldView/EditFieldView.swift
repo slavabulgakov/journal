@@ -6,7 +6,7 @@ protocol InputWrapperViewModel: ObservableObject {
     var value: T { get set }
 }
 
-struct FieldSection: View {
+struct EditFieldView: View {
     struct InputWrapper<InputView: View, ViewModel: InputWrapperViewModel>: View {
         @ObservedObject var viewModel: ViewModel
         @ViewBuilder private let makeInputView: (Binding<ViewModel.T>) -> InputView
