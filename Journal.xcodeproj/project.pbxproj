@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760678AA29FC3A9E000C9B86 /* EditFieldViewModel+Content.swift */; };
-		760678AD29FC3AFA000C9B86 /* Kind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760678AC29FC3AFA000C9B86 /* Kind.swift */; };
+		760678AD29FC3AFA000C9B86 /* FieldDTO+Kind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760678AC29FC3AFA000C9B86 /* FieldDTO+Kind.swift */; };
 		7623AA8D29C880310023B133 /* ListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7623AA8C29C880310023B133 /* ListViewModel.swift */; };
 		7623AA9029C884DF0023B133 /* BaseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7623AA8F29C884DF0023B133 /* BaseViewModel.swift */; };
 		763127EB2A111A54002DD2A2 /* ListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763127EA2A111A54002DD2A2 /* ListItemView.swift */; };
@@ -88,7 +88,7 @@
 
 /* Begin PBXFileReference section */
 		760678AA29FC3A9E000C9B86 /* EditFieldViewModel+Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldViewModel+Content.swift"; sourceTree = "<group>"; };
-		760678AC29FC3AFA000C9B86 /* Kind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Kind.swift; sourceTree = "<group>"; };
+		760678AC29FC3AFA000C9B86 /* FieldDTO+Kind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FieldDTO+Kind.swift"; sourceTree = "<group>"; };
 		760678B02A00187C000C9B86 /* Journal.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Journal.entitlements; sourceTree = "<group>"; };
 		7623AA8C29C880310023B133 /* ListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewModel.swift; sourceTree = "<group>"; };
 		7623AA8F29C884DF0023B133 /* BaseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseViewModel.swift; sourceTree = "<group>"; };
@@ -181,14 +181,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		760678AE29FC3B08000C9B86 /* Kind */ = {
-			isa = PBXGroup;
-			children = (
-				760678AC29FC3AFA000C9B86 /* Kind.swift */,
-			);
-			path = Kind;
-			sourceTree = "<group>";
-		};
 		7623AA8E29C8804D0023B133 /* ListView */ = {
 			isa = PBXGroup;
 			children = (
@@ -389,8 +381,8 @@
 				DE53D61F2B74ED620070F2B8 /* FieldViewModel.swift */,
 				DE1C942A2B848C5A002B07B4 /* EditFieldView */,
 				76DE5C6229C234B500923F0D /* FieldDTO.swift */,
+				760678AC29FC3AFA000C9B86 /* FieldDTO+Kind.swift */,
 				76DE5C6429C2350700923F0D /* Action.swift */,
-				760678AE29FC3B08000C9B86 /* Kind */,
 				DE87D2D82A9B897E00AE0244 /* PhotosPickerModifier.swift */,
 				DE8118D02AB09DAC001D5798 /* CameraView.swift */,
 			);
@@ -580,7 +572,7 @@
 				DE8BA0CC2A764A1E003E9467 /* QuickLookPreviewController.swift in Sources */,
 				764F8C862A24C4ED0078F237 /* EntityListener.swift in Sources */,
 				76DE5C6029C2338900923F0D /* EditFieldViewModel.swift in Sources */,
-				760678AD29FC3AFA000C9B86 /* Kind.swift in Sources */,
+				760678AD29FC3AFA000C9B86 /* FieldDTO+Kind.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -49,7 +49,7 @@ extension EditFieldViewModel {
         case attachment(AttachmentValue)
         case unsupported
 
-        init(_ kind: Kind, context: NSManagedObjectContext) throws {
+        init(_ kind: FieldDTO.Kind, context: NSManagedObjectContext) throws {
             switch kind {
             case .text(let text): self = .text(Value(value: text))
             case .number(let text): self = .number(Value(value: text))
