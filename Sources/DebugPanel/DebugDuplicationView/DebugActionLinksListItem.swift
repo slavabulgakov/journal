@@ -1,6 +1,6 @@
 import SwiftUI
 
-class DebugCustomFieldsListItem: ObservableObject, Identifiable {
+final class DebugActionLinksListItem: ObservableObject, Identifiable {
     let title: AttributedString
 
     init(title: AttributedString) {

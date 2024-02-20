@@ -50,14 +50,14 @@ struct FieldSection: View {
                     viewModel.kind = kind
                 }
             }
-            Button("Add new field...", action: viewModel.addCustomField)
+            Button("Add new Action Link...", action: viewModel.addActionLink)
         }.tint(viewModel.color)
     }
     
     @ViewBuilder
     private func makeValueView() -> some View {
         switch viewModel.kind {
-        case .custom(let link):
+        case .actionLink(let link):
             if link.values.count == 0 {
                 Text("There is no slots for values.")
             } else {

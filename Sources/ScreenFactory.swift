@@ -48,9 +48,9 @@ final class ScreenFactory {
     
     func makeEditNoteView(_ note: Note) -> UIViewController {
         withPresenter { presenter in
-            let noteViewModel = EditNoteViewModel(coreData: coreData, note: note, addCustomField: {
+            let noteViewModel = EditNoteViewModel(coreData: coreData, note: note, addActionLink: {
                 presenter.presentPicker { onAdded in
-                    self.makeCustomFieldView(nil, isEditMode: false, onAdded: onAdded)
+                    self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
                 }
             }, showFile: { url in
                 presenter.present(self.makeQuickLookPreviewController(url: url))
@@ -61,9 +61,9 @@ final class ScreenFactory {
     
     func makeAddNoteView(_ template: Template, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let noteViewModel = AddNoteViewModel(coreData: coreData, template: template, onAdded: onAdded, dismiss: presenter.dismiss, addCustomField: {
+            let noteViewModel = AddNoteViewModel(coreData: coreData, template: template, onAdded: onAdded, dismiss: presenter.dismiss, addActionLink: {
                 presenter.presentPicker { onAdded in
-                    self.makeCustomFieldView(nil, isEditMode: false, onAdded: onAdded)
+                    self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
                 }
             })
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
@@ -77,9 +77,9 @@ final class ScreenFactory {
                 entity: templateListItem?.entity,
                 onEdited: onEdited,
                 back: presenter.dismiss,
-                addCustomField: {
+                addActionLink: {
                     presenter.presentPicker { onAdded in
-                        self.makeCustomFieldView(nil, isEditMode: false, onAdded: onAdded)
+                        self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
                     }
                 }
             )
@@ -87,30 +87,30 @@ final class ScreenFactory {
         }
     }
 
-    func makeFieldsView() -> UIViewController {
+    func makeActionLinksView() -> UIViewController {
         withPresenter { presenter in
-            let viewModel = CustomFieldsListViewModel(context: context, show: { entity in
-                presenter.show(self.makeCustomFieldView(entity, isEditMode: true, onAdded: { _ in }))
+            let viewModel = ActionLinksListViewModel(context: context, show: { entity in
+                presenter.show(self.makeActionLinkView(entity, isEditMode: true, onAdded: { _ in }))
             }, add: {
                 presenter.presentPicker(make: { onAdded in
-                    self.makeCustomFieldView(nil, isEditMode: false, onAdded: onAdded)
+                    self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
                 })
             })
             return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
         }
     }
 
-    func makeCustomFieldView(_ item: CustomFieldsListItem?, isEditMode: Bool, onAdded: @escaping (CustomFieldsListItem) -> Void) -> UIViewController {
+    func makeActionLinkView(_ item: ActionLinksListItem?, isEditMode: Bool, onAdded: @escaping (ActionLinksListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let viewModel = CustomFieldViewModel(coreData: coreData, item: item, isEditMode: isEditMode, selectScheme: {
+            let viewModel = ActionLinkViewModel(coreData: coreData, item: item, isEditMode: isEditMode, selectScheme: {
                 presenter.presentPicker(make: self.makeSchemesListView)
             }, editScheme: { schemeListItem in
                 presenter.presentPicker(make: { back in
                     self.makeSchemeView(schemeListItem, back: { back(()) })
                 })
             }, dismiss: presenter.dismiss, onAdded: onAdded)
-            let customFieldView = CustomFieldView(viewModel: viewModel)
-            return UIHostingController(rootView: customFieldView, title: viewModel.title)
+            let actionLinkView = ActionLinkView(viewModel: viewModel)
+            return UIHostingController(rootView: actionLinkView, title: viewModel.title)
         }
     }
 
@@ -148,7 +148,7 @@ final class ScreenFactory {
             let mainViewModel = MainListViewModel()
             let items: [(title: String, show: () -> Void)] = [
                 ("Folders", { presenter.show(self.makeTemplatesListView()) }),
-                ("Fields", { presenter.show(self.makeFieldsView()) }),
+                ("Action Links", { presenter.show(self.makeActionLinksView()) }),
                 ("Schemes", { presenter.show(self.makeSchemesListView(selectScheme: nil)) })
             ]
             for (id, item) in items.enumerated() {

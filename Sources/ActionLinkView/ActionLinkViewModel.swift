@@ -1,10 +1,10 @@
 import CoreData
 import Combine
 
-final class CustomFieldViewModel: BaseViewModel, EntityListener {
+final class ActionLinkViewModel: BaseViewModel, EntityListener {
     let isEditMode: Bool
     let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
-    let onAdded: (CustomFieldsListItem) -> Void
+    let onAdded: (ActionLinksListItem) -> Void
     let dismiss: (@escaping () -> Void) -> Void
     @Published var schemes = [SchemeListItem]() {
         didSet {
@@ -21,7 +21,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
     private let coreData: CoreData
     private let editScheme: (SchemeListItem) -> AnyPublisher<Void, Never>
     private var context: NSManagedObjectContext { coreData.viewContext }
-    private var entity: Field?
+    private var entity: ActionLink?
     private var cancellables = [AnyCancellable]()
     private var dataSource: DataSource<Scheme, SchemeListItem>?
     private var savedSchemes = [SchemeListItem]() {
@@ -34,12 +34,12 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
     }
 
     init(coreData: CoreData,
-         item: CustomFieldsListItem?,
+         item: ActionLinksListItem?,
          isEditMode: Bool,
          selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>,
          editScheme: @escaping (SchemeListItem) -> AnyPublisher<Void, Never>,
          dismiss: @escaping (@escaping () -> Void) -> Void,
-         onAdded: @escaping (CustomFieldsListItem) -> Void) {
+         onAdded: @escaping (ActionLinksListItem) -> Void) {
         title = item?.entity.name ?? ""
         self.entity = item?.entity
         self.isEditMode = isEditMode
@@ -49,7 +49,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
         self.dismiss = dismiss
         self.onAdded = onAdded
         if let entity = entity {
-            let fetchRequest = Scheme.makeSortedUndeletedFetchRequest(format: "ANY fields.id == %@", args: entity.id as CVarArg)
+            let fetchRequest = Scheme.makeSortedUndeletedFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
             dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: SchemeListItem.init)
         }
         var keyboards = [KeyboardListItem]()
@@ -82,7 +82,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
             if title.isEmpty {
                 throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
             }
-            let entity = entity ?? Field.insert(into: context)
+            let entity = entity ?? ActionLink.insert(into: context)
             entity.name = title
             entity.removeAllSchemes()
             for scheme in schemes {
@@ -94,7 +94,7 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
                 try context.save()
             }
             checkIsSaved()
-            onAdded(CustomFieldsListItem(entity: entity))
+            onAdded(ActionLinksListItem(entity: entity))
         }
     }
 
@@ -124,14 +124,14 @@ final class CustomFieldViewModel: BaseViewModel, EntityListener {
         }.store(in: &cancellables)
     }
     
-    func updated(_ entity: Field) {
+    func updated(_ entity: ActionLink) {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
         title = entity.name
         log(log: "entity.name: \(entity.name)")
     }
     
-    func deleted(_ entity: Field) {
+    func deleted(_ entity: ActionLink) {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

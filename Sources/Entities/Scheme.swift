@@ -4,7 +4,7 @@ final class Scheme: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deletedDate: Date?
     @NSManaged fileprivate(set) var name: String
     @NSManaged fileprivate(set) var url: String
-    @NSManaged fileprivate(set) var fields: Set<Field>
+    @NSManaged fileprivate(set) var actionLinks: Set<ActionLink>
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
     static var defaultSortDescriptors: [NSSortDescriptor] {
@@ -23,19 +23,19 @@ final class Scheme: NSManagedObject, Managed, Duplicatable {
         self.url = url
     }
     
-    func insert(_ field: Field) {
-        fields.insert(field)
+    func insert(_ actionLink: ActionLink) {
+        actionLinks.insert(actionLink)
     }
     
-    func remove(_ field: Field) {
-        fields.remove(field)
+    func remove(_ actionLink: ActionLink) {
+        actionLinks.remove(actionLink)
     }
     
     func reconnectRelationships(to winner: Scheme) {
-        for field in fields {
-            if field.schemes.contains(self) {
-                field.remove(self)
-                field.insert(winner)
+        for actionLink in actionLinks {
+            if actionLink.schemes.contains(self) {
+                actionLink.remove(self)
+                actionLink.insert(winner)
             }
         }
     }

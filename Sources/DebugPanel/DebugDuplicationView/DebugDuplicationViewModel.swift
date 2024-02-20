@@ -3,9 +3,9 @@ import CoreData
 import Combine
 
 final class DebugDuplicationViewModel: BaseViewModel {
-    @Published var dataSource: DataSource<Field, DebugCustomFieldsListItem>
+    @Published var dataSource: DataSource<ActionLink, DebugActionLinksListItem>
     let context: NSManagedObjectContext
-    var items: [DebugCustomFieldsListItem] { dataSource.items }
+    var items: [DebugActionLinksListItem] { dataSource.items }
     private var cancellables = [AnyCancellable]()
     private var colors: [String: Color]
     private static let allColors: [Color] = [
@@ -29,9 +29,9 @@ final class DebugDuplicationViewModel: BaseViewModel {
         self.context = context
         var colors = [String: Color]()
         self.colors = colors
-        dataSource = DataSource(context: context, fetchRequest: Field.makeSortedUndeletedFetchRequest(), map: { field in
-            var title = AttributedString("\(field.schemes.count) | \(field.name): ")
-            for scheme in field.schemes.map(\.name).sorted() {
+        dataSource = DataSource(context: context, fetchRequest: ActionLink.makeSortedUndeletedFetchRequest(), map: { actionLink in
+            var title = AttributedString("\(actionLink.schemes.count) | \(actionLink.name): ")
+            for scheme in actionLink.schemes.map(\.name).sorted() {
                 var attributedText = AttributedString(scheme)
                 var color = colors[scheme]
                 if color == nil {
@@ -44,7 +44,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
                 title.append(attributedText)
                 title.append(AttributedString(", "))
             }
-            return DebugCustomFieldsListItem(title: title)
+            return DebugActionLinksListItem(title: title)
         })
         super.init()
         dataSource.objectWillChange.sink { [objectWillChange] _ in
@@ -60,7 +60,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
     
     func generate() {
         var schemes = [Scheme]()
-        var fields = [Field]()
+        var actionLinks = [ActionLink]()
         let max = 20
         let count = "\(max)".count
         for index in 0 ..< max {
@@ -70,12 +70,12 @@ final class DebugDuplicationViewModel: BaseViewModel {
             scheme.change(name: name, url: name)
             schemes.append(scheme)
             
-            let field = Field.insert(into: context)
-            field.name = name
-            fields.append(field)
+            let actionLink = ActionLink.insert(into: context)
+            actionLink.name = name
+            actionLinks.append(actionLink)
         }
-        for field in fields {
-            schemes.shuffled().prefix(5).forEach(field.insert)
+        for actionLink in actionLinks {
+            schemes.shuffled().prefix(5).forEach(actionLink.insert)
         }
         if context.hasChanges {
             run {

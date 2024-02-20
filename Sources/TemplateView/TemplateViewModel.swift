@@ -6,7 +6,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
     @Published var fields = [FieldViewModel]()
     @Published var title: String
     private let fieldsViewModel: FieldsViewModel
-    private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
+    private let addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
     private let onEdited: (Template) -> Void
     private let back: (@escaping () -> Void) -> Void
     private let coreData: CoreData
@@ -19,15 +19,15 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
         entity: Template?,
         onEdited: @escaping (Template) -> Void,
         back: @escaping (@escaping () -> Void) -> Void,
-        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
+        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>
     ) {
         self.coreData = coreData
         title = entity?.title ?? ""
         self.entity = entity
         self.onEdited = onEdited
         self.back = back
-        self.addCustomField = addCustomField
-        fieldsViewModel = FieldsViewModel(coreData.viewContext, addCustomField: addCustomField, showFile: { _ in })
+        self.addActionLink = addActionLink
+        fieldsViewModel = FieldsViewModel(coreData.viewContext, addActionLink: addActionLink, showFile: { _ in })
         super.init()
         cancellable = coreData.add(listener: self)
         fieldsViewModel.$fields.assign(to: &$fields)

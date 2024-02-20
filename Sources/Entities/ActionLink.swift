@@ -1,6 +1,6 @@
 import CoreData
 
-final class Field: NSManagedObject, Managed, Duplicatable {
+final class ActionLink: NSManagedObject, Managed, Duplicatable {
     enum Keyboard: Int8, CaseIterable, Hashable {
         case `default`
         case url
@@ -44,8 +44,8 @@ final class Field: NSManagedObject, Managed, Duplicatable {
         [NSSortDescriptor(key: #keyPath(name), ascending: true)]
     }
 
-    static func insert(into context: NSManagedObjectContext) -> Field {
-        let object = Field(context: context)
+    static func insert(into context: NSManagedObjectContext) -> ActionLink {
+        let object = ActionLink(context: context)
         object.id = UUID()
         object.created = .now
         return object
@@ -63,9 +63,9 @@ final class Field: NSManagedObject, Managed, Duplicatable {
         schemes.remove(scheme)
     }
     
-    func reconnectRelationships(to winner: Field) {
+    func reconnectRelationships(to winner: ActionLink) {
         for scheme in schemes {
-            if scheme.fields.contains(self) {
+            if scheme.actionLinks.contains(self) {
                 scheme.remove(self)
                 scheme.insert(winner)
             }

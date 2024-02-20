@@ -40,7 +40,7 @@ final class ViewField: BaseViewModel, Identifiable {
         case text(String)
         case number(String)
         case note(String)
-        case actionLink(linkId: UUID, link: ValueFetcher<Field>, values: [String])
+        case actionLink(linkId: UUID, link: ValueFetcher<ActionLink>, values: [String])
         case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
         case unsupported
     }
@@ -111,9 +111,9 @@ final class ViewField: BaseViewModel, Identifiable {
             content = .number(string)
         case .note(let string):
             content = .note(string)
-        case .custom(let fieldId, let values):
-            let fetcher = ValueFetcher<Field>({ try Self.fetchField(context, id: fieldId) })
-            content = .actionLink(linkId: fieldId, link: fetcher, values: values)
+        case .actionLink(let linkId, let values):
+            let fetcher = ValueFetcher<ActionLink>({ try Self.fetchActionLink(context, id: linkId) })
+            content = .actionLink(linkId: linkId, link: fetcher, values: values)
         case .attachment(let a):
             let attachment = ValueFetcher<Attachment?>({ try a.map({ try Self.fetchAttachment(context, id: $0.id) }) })
             content = .attachment(fileName: a?.fileName, attachment: attachment)
@@ -122,9 +122,9 @@ final class ViewField: BaseViewModel, Identifiable {
         }
     }
 
-    private static func fetchField(_ context: NSManagedObjectContext, id: UUID) throws -> Field {
-        let fetchRequest = Field.sortedFetchRequest
-        fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Journal.Field.id), id as CVarArg)
+    private static func fetchActionLink(_ context: NSManagedObjectContext, id: UUID) throws -> ActionLink {
+        let fetchRequest = ActionLink.sortedFetchRequest
+        fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Journal.ActionLink.id), id as CVarArg)
         return try context.fetch(fetchRequest).first.unwrap()
     }
 

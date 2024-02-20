@@ -1,9 +1,9 @@
 final class KeyboardListItem: Identifiable, Equatable {
     let id: Int
-    var keyboard: Field.Keyboard
+    var keyboard: ActionLink.Keyboard
     var name: String { keyboard.name }
     
-    init(keyboard: Field.Keyboard, id: Int) {
+    init(keyboard: ActionLink.Keyboard, id: Int) {
         self.keyboard = keyboard
         self.id = id
     }

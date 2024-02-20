@@ -19,13 +19,13 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
         template: Template,
         onAdded: @escaping (Note) -> Void,
         dismiss: @escaping (@escaping () -> Void) -> Void,
-        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>
+        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>
     ) {
         self.template = template
         self.context = coreData.viewContext
         self.onAdded = onAdded
         self.dismiss = dismiss
-        fieldsViewModel = FieldsViewModel(context, addCustomField: addCustomField, showFile: { _ in })
+        fieldsViewModel = FieldsViewModel(context, addActionLink: addActionLink, showFile: { _ in })
         super.init()
         fieldsViewModel.$fields.assign(to: &$fields)
     }

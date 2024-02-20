@@ -23,7 +23,7 @@ enum FullKind: CustomStringConvertible, Hashable {
     }
 
     final class ActionLinkValue {
-        let link: Field
+        let link: ActionLink
         var values: [FullKind.Value] {
             guard _values.count != link.maxNodesCount else { return _values }
             if _values.count < link.maxNodesCount {
@@ -35,7 +35,7 @@ enum FullKind: CustomStringConvertible, Hashable {
         }
         private var _values: [Value]
 
-        init(link: Field, values: [FullKind.Value]) {
+        init(link: ActionLink, values: [FullKind.Value]) {
             self.link = link
             _values = values
         }
@@ -44,7 +44,7 @@ enum FullKind: CustomStringConvertible, Hashable {
     case text(Value)
     case number(Value)
     case note(Value)
-    case custom(ActionLinkValue)
+    case actionLink(ActionLinkValue)
     case attachment(AttachmentValue)
     case unsupported
 
@@ -62,8 +62,8 @@ enum FullKind: CustomStringConvertible, Hashable {
                 value.value = try entities.first.unwrap()
             }
             self = .attachment(value)
-        case .custom(let linkId, let values):
-            let link = try Self.fetchLink(context, idFieldName: #keyPath(Field.id), id: linkId)
+        case .actionLink(let linkId, let values):
+            let link = try Self.fetchLink(context, idFieldName: #keyPath(ActionLink.id), id: linkId)
             let values = values.enumerated().map({ index, value in
                 let keyboard = link.keyboards[index] ?? .default
                 let k: UIKeyboardType
@@ -77,14 +77,14 @@ enum FullKind: CustomStringConvertible, Hashable {
                 }
                 return Value(index: index, value: value, keyboard: k)
             })
-            self = .custom(.init(link: link, values: values))
+            self = .actionLink(.init(link: link, values: values))
         case .unsupported:
             self = .unsupported
         }
     }
 
-    private static func fetchLink(_ context: NSManagedObjectContext, idFieldName: String, id: UUID) throws -> Field {
-        let fetchRequest = Field.makeSortedUndeletedFetchRequest()
+    private static func fetchLink(_ context: NSManagedObjectContext, idFieldName: String, id: UUID) throws -> ActionLink {
+        let fetchRequest = ActionLink.makeSortedUndeletedFetchRequest()
         fetchRequest.predicate = NSPredicate(format: "%K == %@", idFieldName, id as CVarArg)
         return try context.fetch(fetchRequest).first.unwrap()
     }
@@ -94,7 +94,7 @@ enum FullKind: CustomStringConvertible, Hashable {
         case .text: return "Text"
         case .number: return "Number"
         case .note: return "Note"
-        case .custom(let link): return link.link.name
+        case .actionLink(let link): return link.link.name
         case .attachment: return "Attachment"
         case .unsupported: return "Unsupported type"
         }
@@ -103,7 +103,7 @@ enum FullKind: CustomStringConvertible, Hashable {
     static func == (lhs: FullKind, rhs: FullKind) -> Bool {
         switch (lhs, rhs) {
         case (.text, .text), (.number, .number), (.note, .note), (.attachment, .attachment), (.unsupported, .unsupported): true
-        case (.custom(let leftLink), .custom(let rightLink)):
+        case (.actionLink(let leftLink), .actionLink(let rightLink)):
             leftLink.link.id == rightLink.link.id
         default: false
         }
@@ -114,7 +114,7 @@ enum FullKind: CustomStringConvertible, Hashable {
         case .text: return hasher.combine("text")
         case .number: return hasher.combine("number")
         case .note: return hasher.combine("note")
-        case .custom(let link): return hasher.combine(link.link.id.uuidString)
+        case .actionLink(let link): return hasher.combine(link.link.id)
         case .attachment: return hasher.combine("attachment")
         case .unsupported: return hasher.combine("unsupported")
         }

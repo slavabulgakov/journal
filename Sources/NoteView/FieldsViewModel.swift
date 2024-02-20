@@ -11,21 +11,21 @@ final class FieldsViewModel: ObservableObject {
         }
     }
     private let context: NSManagedObjectContext
-    private let addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
+    private let addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
     private let showFile: (URL) -> Void
     
     init(
         _ context: NSManagedObjectContext,
-        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
+        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
         showFile: @escaping (URL) -> Void
     ) {
         self.context = context
-        self.addCustomField = addCustomField
+        self.addActionLink = addActionLink
         self.showFile = showFile
     }
     
     func add() {
-        fields.append(FieldViewModel(context: context, addCustomField: addCustomField, delete: { [weak self] in
+        fields.append(FieldViewModel(context: context, addActionLink: addActionLink, delete: { [weak self] in
             self?.delete(item: $0)
         }, showFile: showFile))
     }
@@ -43,7 +43,7 @@ final class FieldsViewModel: ObservableObject {
             try FieldViewModel(
                 field: $0,
                 context: context,
-                addCustomField: addCustomField,
+                addActionLink: addActionLink,
                 delete: { [weak self] in
                     self?.delete(item: $0)
                 },

@@ -13,7 +13,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text(let value), .number(let value), .note(let value):
             actions.append(CopyAction(value: value.value))
-        case .custom(let link):
+        case .actionLink(let link):
             let x = link
                 .link
                 .schemes
@@ -32,7 +32,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var color: Color {
         switch kind {
-        case .text, .number, .note, .custom, .attachment:
+        case .text, .number, .note, .actionLink, .attachment:
             return .blue
         case .unsupported:
             return .red
@@ -40,23 +40,23 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var kinds: [FullKind] {
         run {
-            let fetchRequest = Field.makeSortedUndeletedFetchRequest()
+            let fetchRequest = ActionLink.makeSortedUndeletedFetchRequest()
             let entities = try self.context.fetch(fetchRequest)
-            let array = [.text(.init(value: "")), .number(.init(value: "")), .note(.init(value: "")), .attachment(.init(attachment: nil))] + entities.map({ FullKind.custom(.init(link: $0, values: [])) })
+            let array = [.text(.init(value: "")), .number(.init(value: "")), .note(.init(value: "")), .attachment(.init(attachment: nil))] + entities.map({ FullKind.actionLink(.init(link: $0, values: [])) })
             _kinds.formUnion(Set<FullKind>(array))
             return Array(_kinds)
         } ?? []
     }
     private var _kinds = Set<FullKind>()
     private let _delete: (FieldViewModel) -> Void
-    private let _addCustomField: () -> AnyPublisher<CustomFieldsListItem, Never>
+    private let _addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
     private let showFile: (URL) -> Void
     private var cancellables = [AnyCancellable]()
 
     init(
         field: FieldDTO,
         context: NSManagedObjectContext,
-        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
+        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
         delete: @escaping (FieldViewModel) -> Void,
         showFile: @escaping (URL) -> Void
     ) throws {
@@ -64,7 +64,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.title = field.title
         kind = try FullKind(field.kind, context: context)
         self.context = context
-        _addCustomField = addCustomField
+        _addActionLink = addActionLink
         self._delete = delete
         self.showFile = showFile
         super.init()
@@ -73,7 +73,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
 
     init(
         context: NSManagedObjectContext,
-        addCustomField: @escaping () -> AnyPublisher<CustomFieldsListItem, Never>,
+        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
         delete: @escaping (FieldViewModel) -> Void,
         showFile: @escaping (URL) -> Void
     ) {
@@ -81,7 +81,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.title = ""
         self.kind = .text(.init(value: ""))
         self.context = context
-        _addCustomField = addCustomField
+        _addActionLink = addActionLink
         self._delete = delete
         self.showFile = showFile
     }
@@ -93,9 +93,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         _delete(self)
     }
 
-    func addCustomField() {
-        _addCustomField().sink { [weak self] item in
-            self?.kind = .custom(.init(link: item.entity, values: []))
+    func addActionLink() {
+        _addActionLink().sink { [weak self] item in
+            self?.kind = .actionLink(.init(link: item.entity, values: []))
         }.store(in: &cancellables)
     }
     

@@ -10,7 +10,7 @@ enum Kind: CustomStringConvertible, Codable {
         case text
         case number
         case note
-        case custom
+        case actionLink
         case attachment
     }
 
@@ -18,8 +18,8 @@ enum Kind: CustomStringConvertible, Codable {
         case text
     }
 
-    enum CustomCodingKeys: CodingKey {
-        case fieldId
+    enum ActionLinkCodingKeys: CodingKey {
+        case linkId
         case values
     }
 
@@ -30,7 +30,7 @@ enum Kind: CustomStringConvertible, Codable {
     case text(String)
     case number(String)
     case note(String)
-    case custom(fieldId: UUID, values: [String])
+    case actionLink(linkId: UUID, values: [String])
     case attachment(Attachment?)
     case unsupported
 
@@ -39,7 +39,7 @@ enum Kind: CustomStringConvertible, Codable {
         case .text: return "text"
         case .number: return "number"
         case .note: return "note"
-        case .custom(let id, _): return "custom(\(id))"
+        case .actionLink(let id, _): return "actionLink(\(id))"
         case .attachment: return "attachment"
         case .unsupported: return "unsupported"
         }
@@ -49,7 +49,7 @@ enum Kind: CustomStringConvertible, Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         var allKeys = ArraySlice(container.allKeys)
         guard let onlyKey = allKeys.popFirst() else {
-            log(log: "Opened the field with unsupported type.", type: .debug)
+            log(log: "Unsupported type field was opened.", type: .debug)
             self = .unsupported
             return
         }
@@ -67,11 +67,11 @@ enum Kind: CustomStringConvertible, Codable {
         case .note:
             let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .note)
             self = .note(try nestedContainer.decode(String.self, forKey: .text))
-        case .custom:
-            let nestedContainer = try container.nestedContainer(keyedBy: CustomCodingKeys.self, forKey: .custom)
-            let fieldId = try nestedContainer.decode(UUID.self, forKey: .fieldId)
+        case .actionLink:
+            let nestedContainer = try container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
+            let linkId = try nestedContainer.decode(UUID.self, forKey: .linkId)
             let values = try nestedContainer.decode([String].self, forKey: .values)
-            self = .custom(fieldId: fieldId, values: values)
+            self = .actionLink(linkId: linkId, values: values)
         case .attachment:
             let nestedContainer = try container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)
             self = .attachment(try nestedContainer.decodeIfPresent(Attachment.self, forKey: .attachment))
@@ -90,9 +90,9 @@ enum Kind: CustomStringConvertible, Codable {
         case .note(let value):
             var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .note)
             try nestedContainer.encode(value, forKey: .text)
-        case .custom(let fieldId, let values):
-            var nestedContainer = container.nestedContainer(keyedBy: CustomCodingKeys.self, forKey: .custom)
-            try nestedContainer.encode(fieldId, forKey: .fieldId)
+        case .actionLink(let linkId, let values):
+            var nestedContainer = container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
+            try nestedContainer.encode(linkId, forKey: .linkId)
             try nestedContainer.encode(values, forKey: .values)
         case .attachment(let attachment):
             var nestedContainer = container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)

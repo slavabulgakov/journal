@@ -1,8 +1,8 @@
 import SwiftUI
 import CoreData
 
-struct CustomFieldView: View {
-    @ObservedObject var viewModel: CustomFieldViewModel
+struct ActionLinkView: View {
+    @ObservedObject var viewModel: ActionLinkViewModel
     @State private var actionSheetIsShown = false
 
     var body: some View {
@@ -28,7 +28,7 @@ struct CustomFieldView: View {
                     Button(item.name, action: {
                         actionSheetIsShown = true
                     }).confirmationDialog("Select", isPresented: $actionSheetIsShown) {
-                        ForEach(Field.Keyboard.allCases, id: \.self) { keyboard in
+                        ForEach(ActionLink.Keyboard.allCases, id: \.self) { keyboard in
                             Button(keyboard.name) {
                                 item.keyboard = keyboard
                             }
@@ -38,7 +38,7 @@ struct CustomFieldView: View {
             }
         }
         .onAppear(perform: viewModel.fetch)
-        .navigationTitle("Custom field")
+        .navigationTitle("Action Link")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Save", action: viewModel.saveButtonTap).disabled(viewModel.isSaved)

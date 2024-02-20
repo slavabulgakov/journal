@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22225" systemVersion="23D56" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="ActionLink" representedClassName=".ActionLink" syncable="YES">
+        <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="keyboardsRaw" optional="YES" attributeType="Transformable" valueTransformerName="" customClassName="[Int: Int8]"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <relationship name="schemes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Scheme" inverseName="actionLinks" inverseEntity="Scheme"/>
+    </entity>
     <entity name="Attachment" representedClassName=".Attachment" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="data" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
         <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="fileName" optional="YES" attributeType="String"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-    </entity>
-    <entity name="Field" representedClassName=".Field" syncable="YES">
-        <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <attribute name="deletedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
-        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <attribute name="keyboardsRaw" optional="YES" attributeType="Transformable" valueTransformerName="" customClassName="[Int: Int8]"/>
-        <attribute name="name" optional="YES" attributeType="String"/>
-        <relationship name="schemes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Scheme" inverseName="fields" inverseEntity="Scheme"/>
     </entity>
     <entity name="Note" representedClassName=".Note" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
@@ -29,7 +29,7 @@
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="url" optional="YES" attributeType="String"/>
-        <relationship name="fields" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Field" inverseName="schemes" inverseEntity="Field"/>
+        <relationship name="actionLinks" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="ActionLink" inverseName="schemes" inverseEntity="ActionLink"/>
     </entity>
     <entity name="Template" representedClassName=".Template" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>

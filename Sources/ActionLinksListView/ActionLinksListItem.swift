@@ -1,14 +1,14 @@
 import CoreData
 import SwiftUI
 
-class CustomFieldsListItem: ObservableObject, ListItem {
-    let entity: Field
+final class ActionLinksListItem: ObservableObject, ListItem {
+    let entity: ActionLink
     let canDelete = true
     let canEdit = false
     var id: NSManagedObjectID { entity.objectID }
     var title: String { entity.name }
 
-    init(entity: Field) {
+    init(entity: ActionLink) {
         self.entity = entity
     }
 }

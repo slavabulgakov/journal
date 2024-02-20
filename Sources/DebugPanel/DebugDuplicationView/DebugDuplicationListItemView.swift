@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct DebugDuplicationListItemView: View {
-    @ObservedObject var item: DebugCustomFieldsListItem
+    @ObservedObject var item: DebugActionLinksListItem
 
-    init(item: DebugCustomFieldsListItem) {
+    init(item: DebugActionLinksListItem) {
         self.item = item
     }
 

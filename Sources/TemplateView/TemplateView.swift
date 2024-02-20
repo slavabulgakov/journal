@@ -41,7 +41,7 @@ struct TemplateView_Previews: PreviewProvider {
             entity: nil,
             onEdited: { _ in },
             back: { _ in },
-            addCustomField: { Empty().eraseToAnyPublisher() }
+            addActionLink: { Empty().eraseToAnyPublisher() }
         )
 
         NavigationView {
