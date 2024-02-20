@@ -20,7 +20,7 @@ struct FieldSection: View {
             makeInputView($viewModel.value)
         }
     }
-    @ObservedObject var viewModel: FieldViewModel
+    @ObservedObject var viewModel: EditFieldViewModel
     @State private var actionSheetIsShown = false
     @State private var filePickerIsShown = false
     @State private var attachmentActionSheetIsShown = false

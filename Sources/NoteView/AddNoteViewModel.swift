@@ -6,7 +6,7 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     let navigationBarBackButtonHidden: Bool = false
     let isEditMode = true
     var title: String = ""
-    @Published var fields = [FieldViewModel]()
+    @Published var fields = [EditFieldViewModel]()
     @Published var viewFields = [ViewField]()
     private let fieldsViewModel: FieldsViewModel
     private let template: Template

@@ -3,7 +3,7 @@ import CoreData
 import Combine
 
 final class TemplateViewModel: BaseViewModel, EntityListener {
-    @Published var fields = [FieldViewModel]()
+    @Published var fields = [EditFieldViewModel]()
     @Published var title: String
     private let fieldsViewModel: FieldsViewModel
     private let addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>

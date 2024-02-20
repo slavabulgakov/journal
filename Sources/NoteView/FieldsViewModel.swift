@@ -3,7 +3,7 @@ import CoreData
 import Combine
 
 final class FieldsViewModel: ObservableObject {
-    @Published var fields = [FieldViewModel]()
+    @Published var fields = [EditFieldViewModel]()
     @Published var viewFields = [ViewField]()
     var data: Data {
         get throws {
@@ -25,12 +25,12 @@ final class FieldsViewModel: ObservableObject {
     }
     
     func add() {
-        fields.append(FieldViewModel(context: context, addActionLink: addActionLink, delete: { [weak self] in
+        fields.append(EditFieldViewModel(context: context, addActionLink: addActionLink, delete: { [weak self] in
             self?.delete(item: $0)
         }, showFile: showFile))
     }
 
-    private func delete(item: FieldViewModel) {
+    private func delete(item: EditFieldViewModel) {
         fields.removeAll(where: { $0.id == item.id })
     }
     
@@ -40,7 +40,7 @@ final class FieldsViewModel: ObservableObject {
 
     func fulfill(data: Data) throws {
         fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({
-            try FieldViewModel(
+            try EditFieldViewModel(
                 field: $0,
                 context: context,
                 addActionLink: addActionLink,

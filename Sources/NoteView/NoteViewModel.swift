@@ -1,7 +1,7 @@
 protocol NoteViewModel: BaseViewModel {
     var isEditMode: Bool { get }
     var title: String { get set }
-    var fields: [FieldViewModel] { get }
+    var fields: [EditFieldViewModel] { get }
     var viewFields: [ViewField] { get }
     var navigationBarBackButtonHidden: Bool { get }
     func add()

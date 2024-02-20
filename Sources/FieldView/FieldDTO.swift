@@ -11,7 +11,7 @@ final class FieldDTO: Codable {
         self.kind = kind
     }
 
-    init(_ field: FieldViewModel) throws {
+    init(_ field: EditFieldViewModel) throws {
         id = field.id
         title = field.title
         switch field.kind {

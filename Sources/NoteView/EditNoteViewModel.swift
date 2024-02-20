@@ -5,7 +5,7 @@ import Combine
 final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     @Published var title: String
     @Published var isEditMode: Bool = false
-    @Published var fields = [FieldViewModel]()
+    @Published var fields = [EditFieldViewModel]()
     @Published var viewFields = [ViewField]()
     var navigationBarBackButtonHidden: Bool { isEditMode }
     private let fieldsViewModel: FieldsViewModel

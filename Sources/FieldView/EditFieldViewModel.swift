@@ -3,7 +3,7 @@ import CoreData
 import Combine
 import PhotosUI
 
-final class FieldViewModel: BaseViewModel, Identifiable {
+final class EditFieldViewModel: BaseViewModel, Identifiable {
     let context: NSManagedObjectContext
     @Published var kind: FullKind
     @Published var title: String
@@ -48,7 +48,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         } ?? []
     }
     private var _kinds = Set<FullKind>()
-    private let _delete: (FieldViewModel) -> Void
+    private let _delete: (EditFieldViewModel) -> Void
     private let _addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
     private let showFile: (URL) -> Void
     private var cancellables = [AnyCancellable]()
@@ -57,7 +57,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         field: FieldDTO,
         context: NSManagedObjectContext,
         addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
-        delete: @escaping (FieldViewModel) -> Void,
+        delete: @escaping (EditFieldViewModel) -> Void,
         showFile: @escaping (URL) -> Void
     ) throws {
         self.id = field.id
@@ -74,7 +74,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     init(
         context: NSManagedObjectContext,
         addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
-        delete: @escaping (FieldViewModel) -> Void,
+        delete: @escaping (EditFieldViewModel) -> Void,
         showFile: @escaping (URL) -> Void
     ) {
         self.id = UUID()
