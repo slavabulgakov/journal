@@ -54,7 +54,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     private var cancellables = [AnyCancellable]()
 
     init(
-        field: FieldDTO,
+        field: Field,
         context: NSManagedObjectContext,
         addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
         delete: @escaping (EditFieldViewModel) -> Void,

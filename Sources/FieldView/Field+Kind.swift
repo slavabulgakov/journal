@@ -1,6 +1,6 @@
 import Foundation
 
-extension FieldDTO {
+extension Field {
     enum Kind: CustomStringConvertible, Codable {
         struct Attachment: Codable {
             let id: UUID

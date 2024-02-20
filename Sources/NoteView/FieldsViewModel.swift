@@ -7,7 +7,7 @@ final class FieldsViewModel: ObservableObject {
     @Published var fields = [FieldViewModel]()
     var data: Data {
         get throws {
-            try JSONEncoder().encode(editFields.map(FieldDTO.init))
+            try JSONEncoder().encode(editFields.map(Field.init))
         }
     }
     private let context: NSManagedObjectContext
@@ -35,11 +35,11 @@ final class FieldsViewModel: ObservableObject {
     }
     
     func loadFields(data: Data) throws {
-        fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ FieldViewModel($0, context: context, showFile: showFile) })
+        fields = try JSONDecoder().decode([Field].self, from: data).map({ FieldViewModel($0, context: context, showFile: showFile) })
     }
 
     func loadEditFields(data: Data) throws {
-        editFields = try JSONDecoder().decode([FieldDTO].self, from: data).map({
+        editFields = try JSONDecoder().decode([Field].self, from: data).map({
             try EditFieldViewModel(
                 field: $0,
                 context: context,

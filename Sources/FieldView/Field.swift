@@ -1,9 +1,9 @@
 import SwiftUI
 
-final class FieldDTO: Codable {
-    var id: UUID
-    var title: String
-    var kind: Kind
+struct Field: Codable {
+    let id: UUID
+    let title: String
+    let kind: Kind
 
     init(id: UUID, title: String, kind: Kind) {
         self.id = id
