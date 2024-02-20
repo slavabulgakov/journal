@@ -3,11 +3,11 @@ import CoreData
 import Combine
 
 final class FieldsViewModel: ObservableObject {
-    @Published var fields = [EditFieldViewModel]()
-    @Published var viewFields = [ViewField]()
+    @Published var editFields = [EditFieldViewModel]()
+    @Published var fields = [FieldViewModel]()
     var data: Data {
         get throws {
-            try JSONEncoder().encode(fields.map(FieldDTO.init))
+            try JSONEncoder().encode(editFields.map(FieldDTO.init))
         }
     }
     private let context: NSManagedObjectContext
@@ -25,21 +25,21 @@ final class FieldsViewModel: ObservableObject {
     }
     
     func add() {
-        fields.append(EditFieldViewModel(context: context, addActionLink: addActionLink, delete: { [weak self] in
+        editFields.append(EditFieldViewModel(context: context, addActionLink: addActionLink, delete: { [weak self] in
             self?.delete(item: $0)
         }, showFile: showFile))
     }
 
     private func delete(item: EditFieldViewModel) {
-        fields.removeAll(where: { $0.id == item.id })
+        editFields.removeAll(where: { $0.id == item.id })
     }
     
-    func load(data: Data) throws {
-        viewFields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ ViewField($0, context: context, showFile: showFile) })
+    func loadFields(data: Data) throws {
+        fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({ FieldViewModel($0, context: context, showFile: showFile) })
     }
 
-    func fulfill(data: Data) throws {
-        fields = try JSONDecoder().decode([FieldDTO].self, from: data).map({
+    func loadEditFields(data: Data) throws {
+        editFields = try JSONDecoder().decode([FieldDTO].self, from: data).map({
             try EditFieldViewModel(
                 field: $0,
                 context: context,

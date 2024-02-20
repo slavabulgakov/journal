@@ -3,7 +3,7 @@ import CoreData
 import Combine
 
 final class TemplateViewModel: BaseViewModel, EntityListener {
-    @Published var fields = [EditFieldViewModel]()
+    @Published var editFields = [EditFieldViewModel]()
     @Published var title: String
     private let fieldsViewModel: FieldsViewModel
     private let addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
@@ -30,7 +30,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
         fieldsViewModel = FieldsViewModel(coreData.viewContext, addActionLink: addActionLink, showFile: { _ in })
         super.init()
         cancellable = coreData.add(listener: self)
-        fieldsViewModel.$fields.assign(to: &$fields)
+        fieldsViewModel.$editFields.assign(to: &$editFields)
     }
 
     func add() {
@@ -58,7 +58,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
     func loadFields() {
         guard let data = entity?.data else { return }
         run {
-            try fieldsViewModel.load(data: data)
+            try fieldsViewModel.loadFields(data: data)
         }
     }
     

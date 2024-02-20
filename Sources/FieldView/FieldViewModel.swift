@@ -1,6 +1,6 @@
 import CoreData
 
-final class ViewField: BaseViewModel, Identifiable {
+final class FieldViewModel: BaseViewModel, Identifiable {
     enum Content {
         case text(String)
         case number(String)

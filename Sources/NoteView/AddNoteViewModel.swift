@@ -6,8 +6,8 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     let navigationBarBackButtonHidden: Bool = false
     let isEditMode = true
     var title: String = ""
-    @Published var fields = [EditFieldViewModel]()
-    @Published var viewFields = [ViewField]()
+    @Published var editFields = [EditFieldViewModel]()
+    @Published var fields = [FieldViewModel]()
     private let fieldsViewModel: FieldsViewModel
     private let template: Template
     private let onAdded: (Note) -> Void
@@ -27,7 +27,7 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
         self.dismiss = dismiss
         fieldsViewModel = FieldsViewModel(context, addActionLink: addActionLink, showFile: { _ in })
         super.init()
-        fieldsViewModel.$fields.assign(to: &$fields)
+        fieldsViewModel.$editFields.assign(to: &$editFields)
     }
     
     func add() {
@@ -53,13 +53,13 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     
     func loadFields() {
         run {
-            try fieldsViewModel.load(data: template.data)
+            try fieldsViewModel.loadFields(data: template.data)
         }
     }
 
-    func fulfillFields() {
+    func loadEditFields() {
         run {
-            try fieldsViewModel.fulfill(data: template.data)
+            try fieldsViewModel.loadEditFields(data: template.data)
         }
     }
 }

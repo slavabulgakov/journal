@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct FieldView: View {
-    @ObservedObject var viewModel: ViewField
+    @ObservedObject var viewModel: FieldViewModel
     @State private var showingOptions = false
 
     var body: some View {

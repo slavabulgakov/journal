@@ -5,8 +5,8 @@ import Combine
 final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     @Published var title: String
     @Published var isEditMode: Bool = false
-    @Published var fields = [EditFieldViewModel]()
-    @Published var viewFields = [ViewField]()
+    @Published var editFields = [EditFieldViewModel]()
+    @Published var fields = [FieldViewModel]()
     var navigationBarBackButtonHidden: Bool { isEditMode }
     private let fieldsViewModel: FieldsViewModel
     private let addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
@@ -27,8 +27,8 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
         fieldsViewModel = FieldsViewModel(context, addActionLink: addActionLink, showFile: showFile)
         super.init()
         cancellable = coreData.add(listener: self)
+        fieldsViewModel.$editFields.assign(to: &$editFields)
         fieldsViewModel.$fields.assign(to: &$fields)
-        fieldsViewModel.$viewFields.assign(to: &$viewFields)
     }
 
     func add() {
@@ -59,13 +59,13 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
 
     func loadFields() {
         run {
-            try fieldsViewModel.load(data: note.data)
+            try fieldsViewModel.loadFields(data: note.data)
         }
     }
 
-    func fulfillFields() {
+    func loadEditFields() {
         run {
-            try fieldsViewModel.fulfill(data: note.data)
+            try fieldsViewModel.loadEditFields(data: note.data)
         }
     }
 

@@ -11,7 +11,7 @@ struct TemplateView: View {
             Section {
                 TextInput("Title", text: $viewModel.title).focused($focused)
             }
-            ForEach(viewModel.fields, content: EditFieldView.init)
+            ForEach(viewModel.editFields, content: EditFieldView.init)
             Section {
                 Button("Add", action: viewModel.add)
             }

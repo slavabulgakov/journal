@@ -12,21 +12,21 @@ struct NoteView<T: NoteViewModel>: View {
                     Section {
                         TextInput("Title", text: $viewModel.title).focused($focused)
                     }
-                    ForEach(viewModel.fields) { fieldViewModel in
+                    ForEach(viewModel.editFields) { fieldViewModel in
                         EditFieldView(viewModel: fieldViewModel)
                     }
                     Section {
                         Button("Add", action: viewModel.add)
                     }
                 }.onAppear(perform: {
-                    viewModel.fulfillFields()
+                    viewModel.loadEditFields()
                 })
             } else {
                 Group {
                     Section {
                         Text(viewModel.title)
                     }
-                    ForEach(viewModel.viewFields, content: FieldView.init)
+                    ForEach(viewModel.fields, content: FieldView.init)
                 }.onAppear {
                     viewModel.loadFields()
                 }
