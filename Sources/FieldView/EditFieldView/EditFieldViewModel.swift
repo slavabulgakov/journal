@@ -5,7 +5,7 @@ import PhotosUI
 
 final class EditFieldViewModel: BaseViewModel, Identifiable {
     let context: NSManagedObjectContext
-    @Published var kind: FullKind
+    @Published var kind: Content
     @Published var title: String
     var id: UUID
     var actions: [Action] {
@@ -38,16 +38,16 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             return .red
         }
     }
-    var kinds: [FullKind] {
+    var kinds: [Content] {
         run {
             let fetchRequest = ActionLink.makeSortedUndeletedFetchRequest()
             let entities = try self.context.fetch(fetchRequest)
-            let array = [.text(.init(value: "")), .number(.init(value: "")), .note(.init(value: "")), .attachment(.init(attachment: nil))] + entities.map({ FullKind.actionLink(.init(link: $0, values: [])) })
-            _kinds.formUnion(Set<FullKind>(array))
+            let array = [.text(.init(value: "")), .number(.init(value: "")), .note(.init(value: "")), .attachment(.init(attachment: nil))] + entities.map({ Content.actionLink(.init(link: $0, values: [])) })
+            _kinds.formUnion(Set<Content>(array))
             return Array(_kinds)
         } ?? []
     }
-    private var _kinds = Set<FullKind>()
+    private var _kinds = Set<Content>()
     private let _delete: (EditFieldViewModel) -> Void
     private let _addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
     private let showFile: (URL) -> Void
@@ -62,7 +62,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     ) throws {
         self.id = field.id
         self.title = field.title
-        kind = try FullKind(field.kind, context: context)
+        kind = try Content(field.kind, context: context)
         self.context = context
         _addActionLink = addActionLink
         self._delete = delete
