@@ -17,7 +17,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }
     }
     @Published var isSaved = true
-    @Published var keyboards: [KeyboardListItem]
+    @Published var keyboardPickers: [KeyboardPickerViewModel]
     private let coreData: CoreData
     private let editScheme: (SchemeListItem) -> AnyPublisher<Void, Never>
     private var context: NSManagedObjectContext { coreData.viewContext }
@@ -31,6 +31,9 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
     private var savedTitle: String {
         entity?.name ?? ""
+    }
+    private var savedKeyboards: [ActionLink.Keyboard] {
+        entity?.keyboards ?? []
     }
 
     init(coreData: CoreData,
@@ -52,21 +55,26 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             let fetchRequest = Scheme.makeSortedUndeletedFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
             dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: SchemeListItem.init)
         }
-        var keyboards = [KeyboardListItem]()
-        if let entity = item?.entity {
-            for index in 0 ..< entity.maxNodesCount {
-                let key = entity.keyboards[index] ?? .default
-                let item = KeyboardListItem(keyboard: key, id: index)
-                keyboards.append(item)
-            }
-        }
-        self.keyboards = keyboards
+        keyboardPickers = entity?.keyboards.enumerated().map(KeyboardPickerViewModel.init) ?? []
         super.init()
         coreData.add(listener: self).store(in: &cancellables)
         dataSource?.$items.sink(receiveValue: { [weak self] items in
             guard let self = self else { return }
             self.schemes = items
             self.savedSchemes = items
+        }).store(in: &cancellables)
+        $keyboardPickers.flatMap({ keyboards in
+            Publishers
+                .MergeMany(keyboards.map(\.objectWillChange))
+                .receive(on: DispatchQueue.main)
+        }).sink(receiveValue: { [weak self] _ in
+            self?.checkIsSaved()
+        }).store(in: &cancellables)
+        $schemes.dropFirst().sink(receiveValue: { [weak self] schemes in
+            guard let self else { return }
+            self.keyboardPickers = (0 ..< schemes.map(\.entity).maxNodesCount).map({
+                self.keyboardPickers[safe: $0] ?? KeyboardPickerViewModel(id: $0, keyboard: .default)
+            })
         }).store(in: &cancellables)
     }
 
@@ -88,7 +96,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             for scheme in schemes {
                 entity.insert(scheme.entity)
             }
-            entity.keyboards = Dictionary(uniqueKeysWithValues: keyboards.enumerated().filter({ $0.element.keyboard != .default }).compactMap({ ($0.offset, $0.element.keyboard) }))
+            entity.keyboards = keyboardPickers.map(\.keyboard)
             self.entity = entity
             if context.hasChanges {
                 try context.save()
@@ -111,7 +119,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     private func checkIsSaved() {
-        isSaved = (savedTitle == title && Set(schemes) == Set(savedSchemes)) || title.isEmpty
+        isSaved = (savedTitle == title && Set(schemes) == Set(savedSchemes) && keyboardPickers.map(\.keyboard) == savedKeyboards) || title.isEmpty
     }
 
     func deleteScheme(item: SchemeListItem) {

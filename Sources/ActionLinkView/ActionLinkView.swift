@@ -3,7 +3,6 @@ import CoreData
 
 struct ActionLinkView: View {
     @ObservedObject var viewModel: ActionLinkViewModel
-    @State private var actionSheetIsShown = false
 
     var body: some View {
         VStack {
@@ -24,16 +23,8 @@ struct ActionLinkView: View {
                     Button("Add scheme", action: viewModel.addScheme)
                 }
                 
-                ForEach(viewModel.keyboards) { item in
-                    Button(item.name, action: {
-                        actionSheetIsShown = true
-                    }).confirmationDialog("Select", isPresented: $actionSheetIsShown) {
-                        ForEach(ActionLink.Keyboard.allCases, id: \.self) { keyboard in
-                            Button(keyboard.name) {
-                                item.keyboard = keyboard
-                            }
-                        }
-                    }
+                Section {
+                    ForEach(viewModel.keyboardPickers, content: KeyboardPickerView.init)
                 }
             }
         }

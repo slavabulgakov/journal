@@ -26,11 +26,12 @@ extension EditFieldViewModel {
         final class ActionLinkValue {
             let link: ActionLink
             var values: [Kind.Value] {
-                guard _values.count != link.maxNodesCount else { return _values }
-                if _values.count < link.maxNodesCount {
-                    _values.append(contentsOf: (0 ..< link.maxNodesCount - _values.count).map({ _ in Kind.Value(value: "") }))
+                let maxNodesCount = link.orderedSchemes.maxNodesCount
+                guard _values.count != maxNodesCount else { return _values }
+                if _values.count < maxNodesCount {
+                    _values.append(contentsOf: (0 ..< maxNodesCount - _values.count).map({ _ in Kind.Value(value: "") }))
                 } else {
-                    _values = Array(_values[0 ..< link.maxNodesCount])
+                    _values = Array(_values[0 ..< maxNodesCount])
                 }
                 return _values
             }
@@ -66,7 +67,7 @@ extension EditFieldViewModel {
             case .actionLink(let linkId, let values):
                 let link = try Self.fetchLink(context, idFieldName: #keyPath(ActionLink.id), id: linkId)
                 let values = values.enumerated().map({ index, value in
-                    let keyboard = link.keyboards[index] ?? .default
+                    let keyboard = link.keyboards[safe: index] ?? .default
                     let k: UIKeyboardType
                     switch keyboard {
                     case .default:

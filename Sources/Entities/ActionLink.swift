@@ -5,7 +5,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         case `default`
         case url
         case email
-        
+
         var name: String {
             switch self {
             case .default:
@@ -23,19 +23,18 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var schemes: Set<Scheme>
     @NSManaged fileprivate var keyboardsRaw: [Int: Int8]
-    lazy var keyboards: [Int: Keyboard] = keyboardsRaw.compactMapValues(Keyboard.init) {
-        didSet {
-            keyboardsRaw = keyboards.mapValues(\.rawValue)
+    var keyboards: [Keyboard] {
+        get {
+            let keyboards = keyboardsRaw.mapValues({
+                if let keyboard = Keyboard(rawValue: $0) { return keyboard }
+                log(log: "Unsupported keyboard type: \($0)", type: .error)
+                return .default
+            })
+            return (0 ..< orderedSchemes.maxNodesCount).map({ keyboards[$0] ?? .default })
         }
-    }
-    var maxNodesCount: Int {
-        var x = 0
-        let regex = try! NSRegularExpression(pattern: "<\\d>")
-        for scheme in orderedSchemes {
-            let url = scheme.url
-            x = max(regex.matches(in: url, range: NSRange(location: 0, length: url.count)).count, x)
+        set {
+            keyboardsRaw = Dictionary(uniqueKeysWithValues: newValue.enumerated().filter({ $0.element != .default })).mapValues(\.rawValue)
         }
-        return x
     }
     var orderedSchemes: [Scheme] {
         schemes.sorted { $0.name.caseInsensitiveCompare($1.name) == .orderedAscending }
