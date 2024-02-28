@@ -5,13 +5,9 @@ struct KeyboardPickerView: View {
     @State private var actionSheetIsShown = false
 
     var body: some View {
-        Button(viewModel.name, action: {
-            actionSheetIsShown = true
-        }).confirmationDialog("Select", isPresented: $actionSheetIsShown) {
+        Picker(viewModel.title, selection: $viewModel.keyboard) {
             ForEach(ActionLink.Keyboard.allCases, id: \.self) { keyboard in
-                Button(keyboard.name) {
-                    viewModel.keyboard = keyboard
-                }
+                Text(keyboard.name)
             }
         }
     }

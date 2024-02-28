@@ -1,12 +1,13 @@
 import SwiftUI
 
 final class KeyboardPickerViewModel: Identifiable, ObservableObject {
-    let id: Int
     @Published var keyboard: ActionLink.Keyboard
-    var name: String { keyboard.name }
+    var title: String { "Value \(valueNumber + 1)" }
+    var id: Int { valueNumber }
+    private let valueNumber: Int
 
-    init(id: Int, keyboard: ActionLink.Keyboard) {
+    init(valueNumber: Int, keyboard: ActionLink.Keyboard) {
+        self.valueNumber = valueNumber
         self.keyboard = keyboard
-        self.id = id
     }
 }

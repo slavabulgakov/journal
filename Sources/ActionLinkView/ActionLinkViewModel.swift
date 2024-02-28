@@ -73,7 +73,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         $schemes.dropFirst().sink(receiveValue: { [weak self] schemes in
             guard let self else { return }
             self.keyboardPickers = (0 ..< schemes.map(\.entity).maxNodesCount).map({
-                self.keyboardPickers[safe: $0] ?? KeyboardPickerViewModel(id: $0, keyboard: .default)
+                self.keyboardPickers[safe: $0] ?? KeyboardPickerViewModel(valueNumber: $0, keyboard: .default)
             })
         }).store(in: &cancellables)
     }
