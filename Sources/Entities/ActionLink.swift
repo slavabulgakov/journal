@@ -1,39 +1,24 @@
 import CoreData
+import UIKit
 
 final class ActionLink: NSManagedObject, Managed, Duplicatable {
-    enum Keyboard: Int8, CaseIterable, Hashable {
-        case `default`
-        case url
-        case email
-
-        var name: String {
-            switch self {
-            case .default:
-                "Default"
-            case .url:
-                "URL"
-            case .email:
-                "Email"
-            }
-        }
-    }
     @NSManaged var name: String
     @NSManaged fileprivate(set) var deletedDate: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var schemes: Set<Scheme>
     @NSManaged fileprivate var keyboardsRaw: [Int: Int8]
-    var keyboards: [Keyboard] {
+    var keyboards: [UIKeyboardType] {
         get {
             let keyboards = keyboardsRaw.mapValues({
-                if let keyboard = Keyboard(rawValue: $0) { return keyboard }
+                if let keyboard = UIKeyboardType(rawValue: Int($0)) { return keyboard }
                 log(log: "Unsupported keyboard type: \($0)", type: .error)
                 return .default
             })
             return (0 ..< orderedSchemes.maxNodesCount).map({ keyboards[$0] ?? .default })
         }
         set {
-            keyboardsRaw = Dictionary(uniqueKeysWithValues: newValue.enumerated().filter({ $0.element != .default })).mapValues(\.rawValue)
+            keyboardsRaw = Dictionary(uniqueKeysWithValues: newValue.enumerated().filter({ $0.element != .default })).mapValues({ Int8($0.rawValue) })
         }
     }
     var orderedSchemes: [Scheme] {

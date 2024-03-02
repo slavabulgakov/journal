@@ -68,16 +68,7 @@ extension EditFieldViewModel {
                 let link = try Self.fetchLink(context, idFieldName: #keyPath(ActionLink.id), id: linkId)
                 let values = values.enumerated().map({ index, value in
                     let keyboard = link.keyboards[safe: index] ?? .default
-                    let k: UIKeyboardType
-                    switch keyboard {
-                    case .default:
-                        k = .default
-                    case .url:
-                        k = .URL
-                    case .email:
-                        k = .emailAddress
-                    }
-                    return Value(index: index, value: value, keyboard: k)
+                    return Value(index: index, value: value, keyboard: keyboard)
                 })
                 self = .actionLink(.init(link: link, values: values))
             case .unsupported:

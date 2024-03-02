@@ -1,4 +1,5 @@
 import CoreData
+import UIKit
 import Combine
 
 final class ActionLinkViewModel: BaseViewModel, EntityListener {
@@ -32,7 +33,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     private var savedTitle: String {
         entity?.name ?? ""
     }
-    private var savedKeyboards: [ActionLink.Keyboard] {
+    private var savedKeyboards: [UIKeyboardType] {
         entity?.keyboards ?? []
     }
 
