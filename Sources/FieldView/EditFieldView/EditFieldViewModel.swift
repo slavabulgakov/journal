@@ -47,10 +47,10 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             return Array(_kinds)
         } ?? []
     }
-    private var _kinds = Set<Kind>()
     private let _delete: (EditFieldViewModel) -> Void
     private let _addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
     private let showFile: (URL) -> Void
+    private var _kinds = Set<Kind>()
     private var cancellables = [AnyCancellable]()
 
     init(
