@@ -55,7 +55,7 @@ final class PersistentContainerProvider {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
         })
-        container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+        container.viewContext.mergePolicy = NSMergePolicyType.mergeByPropertyObjectTrumpMergePolicyType
         container.viewContext.automaticallyMergesChangesFromParent = true
         return container
     }

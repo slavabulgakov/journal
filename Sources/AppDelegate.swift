@@ -18,7 +18,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         window.makeKeyAndVisible()
         self.window = window
         NotificationCenter.default.addObserver(forName: .displayableEntityHasBeenDeleted, object: nil, queue: .main) { [weak factory] _ in
-            window.rootViewController = factory?.makeInitialViewController()
+            MainActor.assumeOn {
+                window.rootViewController = factory?.makeInitialViewController()
+            }
         }
         setupDebug()
         return true
@@ -27,8 +29,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func setupDebug() {
         #if !PRODUCTION
         NotificationCenter.default.addObserver(forName: .detectedMotionShake, object: nil, queue: .main, using: { [weak window, weak factory] _ in
-            guard let vc = factory?.makeDebugPanel() else { return }
-            window?.rootViewController?.present(vc, animated: true)
+            MainActor.assumeOn {
+                guard let vc = factory?.makeDebugPanel() else { return }
+                window?.rootViewController?.present(vc, animated: true)
+            }
         })
         #endif
     }

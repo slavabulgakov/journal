@@ -15,6 +15,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
+    @MainActor
     init(coreData: CoreData, template: Template, shouldCreateNewNote: Bool, show: @escaping ((Note) -> Void), addNewNote: @escaping () -> AnyPublisher<Note, Never>, back: @escaping () -> Void) {
         self.coreData = coreData
         self.template = template

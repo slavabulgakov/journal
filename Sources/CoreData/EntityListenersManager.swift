@@ -1,35 +1,51 @@
-import CoreData
+@preconcurrency import CoreData
 import Combine
 
+@MainActor
 final class EntityListenersManager {
     private var listeners = [RefBox<(AnyEntityListener)?>]()
-    
+    private var task: Task<Void, Never>?
+
     static func start(context: NSManagedObjectContext) -> EntityListenersManager {
         EntityListenersManager(context: context)
     }
-    
-    private init(context: NSManagedObjectContext) {
-        NotificationCenter.default.addObserver(forName: .NSManagedObjectContextObjectsDidChange, object: context, queue: nil) { [weak self] notification in
-            guard let self = self else { return }
-            let listeners = self.listeners.compactMap(\.value)
-            let updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> ?? []
-            let refreshed = notification.userInfo?[NSRefreshedObjectsKey] as? Set<NSManagedObject> ?? []
-            let updatedAndRefreshed = updated.union(refreshed)
-            for managedObject in updatedAndRefreshed {
-                for listener in listeners {
-                    listener.updateIfNeeded(managedObject)
-                }
-            }
 
-            let deleted = notification.userInfo?[NSDeletedObjectsKey] as? Set<NSManagedObject> ?? []
-            for managedObject in deleted {
-                for listener in listeners {
-                    listener.deleteIfNeeded(managedObject)
+    struct Changes {
+        let updated: Set<NSManagedObject>
+        let refreshed: Set<NSManagedObject>
+        let deleted: Set<NSManagedObject>
+
+        init(_ notification: NotificationCenter.Notifications.Element) {
+            updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> ?? []
+            refreshed = notification.userInfo?[NSRefreshedObjectsKey] as? Set<NSManagedObject> ?? []
+            deleted = notification.userInfo?[NSDeletedObjectsKey] as? Set<NSManagedObject> ?? []
+        }
+    }
+
+    private init(context: NSManagedObjectContext) {
+        task = Task {
+            for await foo in NotificationCenter.default.notifications(named: .NSManagedObjectContextObjectsDidChange, object: context).map({ Changes($0) }) {
+                let listeners = self.listeners.compactMap(\.value)
+                let updatedAndRefreshed = foo.updated.union(foo.refreshed)
+                for managedObject in updatedAndRefreshed {
+                    for listener in listeners {
+                        listener.updateIfNeeded(managedObject)
+                    }
+                }
+
+                for managedObject in foo.deleted {
+                    for listener in listeners {
+                        listener.deleteIfNeeded(managedObject)
+                    }
                 }
             }
         }
     }
-    
+
+    deinit {
+        task?.cancel()
+    }
+
     func add(listener: AnyEntityListener) -> AnyCancellable {
         let box = RefBox({ [weak listener] in listener })
         listeners.append(box)

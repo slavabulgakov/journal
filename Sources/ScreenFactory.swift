@@ -3,6 +3,7 @@ import UIKit
 import SwiftUI
 import Combine
 
+@MainActor
 final class ScreenFactory {
     private let coreData: CoreData
     private var context: NSManagedObjectContext { coreData.viewContext }
@@ -40,7 +41,7 @@ final class ScreenFactory {
                         self.makeAddNoteView(template, onAdded: onAdded)
                     })
                 },
-                back: presenter.back
+                back: { presenter.back() }
             )
             return UIHostingController(rootView: ListView(viewModel: notesViewModel), title: notesViewModel.title)
         })
@@ -61,7 +62,7 @@ final class ScreenFactory {
     
     func makeAddNoteView(_ template: Template, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let noteViewModel = AddNoteViewModel(coreData: coreData, template: template, onAdded: onAdded, dismiss: presenter.dismiss, addActionLink: {
+            let noteViewModel = AddNoteViewModel(coreData: coreData, template: template, onAdded: onAdded, dismiss: { presenter.dismiss(completion: $0) }, addActionLink: {
                 presenter.presentPicker { onAdded in
                     self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
                 }
@@ -76,7 +77,7 @@ final class ScreenFactory {
                 coreData: coreData,
                 entity: templateListItem?.entity,
                 onEdited: onEdited,
-                back: presenter.dismiss,
+                back: { presenter.dismiss(completion: $0) },
                 addActionLink: {
                     presenter.presentPicker { onAdded in
                         self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
@@ -103,12 +104,12 @@ final class ScreenFactory {
     func makeActionLinkView(_ item: ActionLinksListItem?, isEditMode: Bool, onAdded: @escaping (ActionLinksListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
             let viewModel = ActionLinkViewModel(coreData: coreData, item: item, isEditMode: isEditMode, selectScheme: {
-                presenter.presentPicker(make: self.makeSchemesListView)
+                presenter.presentPicker(make: { self.makeSchemesListView(selectScheme: $0) })
             }, editScheme: { schemeListItem in
                 presenter.presentPicker(make: { back in
                     self.makeSchemeView(schemeListItem, back: { back(()) })
                 })
-            }, dismiss: presenter.dismiss, onAdded: onAdded)
+            }, dismiss: { presenter.dismiss(completion: $0) }, onAdded: onAdded)
             let actionLinkView = ActionLinkView(viewModel: viewModel)
             return UIHostingController(rootView: actionLinkView, title: viewModel.title)
         }
@@ -171,7 +172,7 @@ final class ScreenFactory {
     
     func makeDebugPanel() -> UIViewController {
         withPresenter { presenter in
-            let viewModel = DebugPanelViewModel(coreData, dismiss: presenter.dismiss, showDebugDuplication: {
+            let viewModel = DebugPanelViewModel(coreData, dismiss: { presenter.dismiss() }, showDebugDuplication: {
                 presenter.show(self.makeDebugDuplicationView())
             })
             let nc = UINavigationController()

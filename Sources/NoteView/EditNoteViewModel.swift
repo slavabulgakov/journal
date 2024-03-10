@@ -14,6 +14,7 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     private var note: Note
     private var cancellable: AnyCancellable?
 
+    @MainActor
     init(
         coreData: CoreData,
         note: Note,

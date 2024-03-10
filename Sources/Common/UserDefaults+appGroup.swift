@@ -2,7 +2,7 @@ import Foundation
 extension UserDefaults {
     
     // Shared between a host app and its app extension in app group
-    static var appGroup: UserDefaults = {
+    static let appGroup: UserDefaults = {
         guard let defaults = UserDefaults(suiteName: Constants.appGroupIdentifier) else {
             fatalError("Cannot create UserDefaults with appGroupIdentifier")
         }

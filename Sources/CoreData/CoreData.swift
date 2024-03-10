@@ -10,6 +10,7 @@ final class CoreData {
     private let persistentContainer: NSPersistentContainer
     private let entityListenersManager: EntityListenersManager
     
+    @MainActor
     init() {
         isCloudKitSyncDisabled = Constants.isCloudKitSyncDisabledByProcessArgument || UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
         fileManager = FileManager(online: !isCloudKitSyncDisabled)
@@ -20,6 +21,7 @@ final class CoreData {
         entityListenersManager = EntityListenersManager.start(context: persistentContainer.viewContext)
     }
 
+    @MainActor 
     func add(listener: AnyEntityListener) -> AnyCancellable {
         entityListenersManager.add(listener: listener)
     }

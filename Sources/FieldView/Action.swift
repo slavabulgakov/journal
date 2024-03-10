@@ -3,6 +3,7 @@ import UIKit
 protocol Action {
     var id: UUID { get }
     var title: String { get }
+    @MainActor
     func execute() throws
 }
 

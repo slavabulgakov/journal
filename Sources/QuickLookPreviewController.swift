@@ -1,4 +1,4 @@
-import QuickLook
+@preconcurrency import QuickLook
 
 final class QuickLookPreviewController: QLPreviewController, QLPreviewControllerDataSource {
     private final class PreviewItem: NSObject, QLPreviewItem {
@@ -24,11 +24,11 @@ final class QuickLookPreviewController: QLPreviewController, QLPreviewController
         super.init(coder: aDecoder)
     }
 
-    func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
+    nonisolated func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
         1
     }
 
-    func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
+    nonisolated func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
         previewDocumentItem
     }
 }

@@ -1,6 +1,7 @@
 import UIKit
 import Combine
 
+@MainActor
 final class Presenter {
     weak var source: UIViewController?
 
@@ -37,6 +38,7 @@ final class Presenter {
     }
 }
 
+@MainActor
 func withPresenter(make: (Presenter) -> UIViewController) -> UIViewController {
     let presenter = Presenter()
     let target = make(presenter)

@@ -23,6 +23,7 @@ final class PhotosPickerModifierViewModel: ObservableObject {
     @Published var item: PhotosPickerItem?
     var cancellable: AnyCancellable?
     
+    @MainActor
     init(photoPickerIsShown: Binding<Bool>, completion: @escaping (Result<PhotoData, Error>) -> Void) {
         self.photoPickerIsShown = photoPickerIsShown
         cancellable = $item.sink { item in
@@ -51,6 +52,7 @@ final class PhotosPickerModifierViewModel: ObservableObject {
 
 @available(iOS 16.0, *)
 extension View {
+    @MainActor 
     func photosPicker(isPresented: Binding<Bool>, onCompletion: @escaping (Result<PhotoData, Error>) -> Void) -> some View {
         modifier(PhotosPickerModifier(viewModel: PhotosPickerModifierViewModel(photoPickerIsShown: isPresented, completion: onCompletion)))
     }

@@ -10,6 +10,7 @@ final class SchemeViewModel: ObservableObject, EntityListener {
     private var context: NSManagedObjectContext { coreData.viewContext }
     private var cancellable: AnyCancellable?
 
+    @MainActor
     init(coreData: CoreData, entity: Scheme?, back: @escaping (()) -> Void) {
         self.entity = entity
         self.coreData = coreData

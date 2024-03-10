@@ -14,6 +14,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
     private var cancellable: AnyCancellable?
     private var context: NSManagedObjectContext { coreData.viewContext }
 
+    @MainActor
     init(
         coreData: CoreData,
         entity: Template?,

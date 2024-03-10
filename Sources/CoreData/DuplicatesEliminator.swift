@@ -1,4 +1,5 @@
 import CoreData
+import Combine
 
 final class DuplicatesEliminator {
     private let appTransactionAuthorName = "app"
@@ -10,23 +11,48 @@ final class DuplicatesEliminator {
             saveLastHistoryToken()
         }
     }
-    
+    private var cancellables: Set<AnyCancellable> = []
+
+    @MainActor
     static func start(_ persistentContainer: NSPersistentContainer) -> DuplicatesEliminator {
         Self.init(persistentContainer)
     }
-    
+
+    struct PersistentCloudKitContainerEvent {
+        let endDate: Date?
+        let type: NSPersistentCloudKitContainer.EventType
+        let succeeded: Bool
+
+        init?(_ notification: NotificationCenter.Notifications.Element) {
+            guard let value = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey],
+                    let event = value as? NSPersistentCloudKitContainer.Event else { return nil }
+            endDate = event.endDate
+            type = event.type
+            succeeded = event.succeeded
+        }
+    }
+
+    @MainActor
     private init(_ persistentContainer: NSPersistentContainer) {
         self.persistentContainer = persistentContainer
-        
-        let queue = OperationQueue()
-        queue.maxConcurrentOperationCount = 1
-        NotificationCenter.default.addObserver(forName: .NSPersistentStoreRemoteChange, object: nil, queue: queue) { [weak self] _ in
-            self?.fetchPersistentHistory()
+
+        let persistentStoreRemoteChangeTask = Task {
+            for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
+                fetchPersistentHistory()
+            }
         }
-        
-        NotificationCenter.default.addObserver(forName: NSPersistentCloudKitContainer.eventChangedNotification, object: persistentContainer, queue: queue) { [weak self] notification in
-            self?.removeOldDeduplicatedRecords(notification)
+        cancellables.insert(AnyCancellable(persistentStoreRemoteChangeTask.cancel))
+
+        let eventChangedNotificationTask = Task {
+            let notifications = NotificationCenter
+                .default
+                .notifications(named: NSPersistentCloudKitContainer.eventChangedNotification, object: persistentContainer)
+                .compactMap({ PersistentCloudKitContainerEvent($0) })
+            for await event in notifications {
+                removeOldDeduplicatedRecords(event)
+            }
         }
+        cancellables.insert(AnyCancellable(eventChangedNotificationTask.cancel))
     }
     
     private func fetchPersistentHistory() {
@@ -76,7 +102,7 @@ final class DuplicatesEliminator {
     
     private func newTaskContext() -> NSManagedObjectContext {
         let taskContext = persistentContainer.newBackgroundContext()
-        taskContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+        taskContext.mergePolicy = NSMergePolicyType.mergeByPropertyObjectTrumpMergePolicyType
         taskContext.undoManager = nil
         taskContext.transactionAuthor = appTransactionAuthorName
         return taskContext
@@ -100,10 +126,8 @@ final class DuplicatesEliminator {
         defaults.set(data, forKey: lastHistoryTokenKey)
     }
     
-    private func removeOldDeduplicatedRecords(_ notification: Notification) {
-        guard let value = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey],
-              let event = value as? NSPersistentCloudKitContainer.Event,
-              event.succeeded else {
+    private func removeOldDeduplicatedRecords(_ event: PersistentCloudKitContainerEvent) {
+        guard event.succeeded else {
             return
         }
         if let endDate = event.endDate {
