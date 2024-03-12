@@ -10,7 +10,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case unsupported
     }
 
-    var id: UUID
+    let id: UUID
     var title: String
     var kind: Kind
     var value: String {

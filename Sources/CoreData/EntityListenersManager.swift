@@ -24,16 +24,16 @@ final class EntityListenersManager {
 
     private init(context: NSManagedObjectContext) {
         task = Task {
-            for await foo in NotificationCenter.default.notifications(named: .NSManagedObjectContextObjectsDidChange, object: context).map({ Changes($0) }) {
+            for await changes in NotificationCenter.default.notifications(named: .NSManagedObjectContextObjectsDidChange, object: context).map({ Changes($0) }) {
                 let listeners = self.listeners.compactMap(\.value)
-                let updatedAndRefreshed = foo.updated.union(foo.refreshed)
+                let updatedAndRefreshed = changes.updated.union(changes.refreshed)
                 for managedObject in updatedAndRefreshed {
                     for listener in listeners {
                         listener.updateIfNeeded(managedObject)
                     }
                 }
 
-                for managedObject in foo.deleted {
+                for managedObject in changes.deleted {
                     for listener in listeners {
                         listener.deleteIfNeeded(managedObject)
                     }

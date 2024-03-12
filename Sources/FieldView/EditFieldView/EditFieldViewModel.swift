@@ -7,7 +7,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     let context: NSManagedObjectContext
     @Published var kind: Kind
     @Published var title: String
-    var id: UUID
+    let id: UUID
     var actions: [Action] {
         var actions = [Action]()
         switch kind {
