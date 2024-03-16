@@ -102,7 +102,7 @@ final class DuplicatesEliminator {
     
     private func newTaskContext() -> NSManagedObjectContext {
         let taskContext = persistentContainer.newBackgroundContext()
-        taskContext.mergePolicy = NSMergePolicyType.mergeByPropertyObjectTrumpMergePolicyType
+        taskContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         taskContext.undoManager = nil
         taskContext.transactionAuthor = appTransactionAuthorName
         return taskContext
