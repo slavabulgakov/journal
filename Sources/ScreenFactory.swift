@@ -104,7 +104,7 @@ final class ScreenFactory {
     func makeActionLinkView(_ item: ActionLinksListItem?, isEditMode: Bool, onAdded: @escaping (ActionLinksListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
             let viewModel = ActionLinkViewModel(coreData: coreData, item: item, isEditMode: isEditMode, selectScheme: {
-                presenter.presentPicker(make: { self.makeSchemesListView(selectScheme: $0) })
+                presenter.presentPicker(make: self.makeSchemesListView)
             }, editScheme: { schemeListItem in
                 presenter.presentPicker(make: { back in
                     self.makeSchemeView(schemeListItem, back: { back(()) })

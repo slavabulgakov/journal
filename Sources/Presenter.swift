@@ -13,7 +13,7 @@ final class Presenter {
         source?.present(target, animated: true)
     }
 
-    func presentPicker<T>(make: (@escaping (T) -> Void) -> UIViewController) -> AnyPublisher<T, Never> {
+    func presentPicker<T>(make: @MainActor (@escaping (T) -> Void) -> UIViewController) -> AnyPublisher<T, Never> {
         let publisher = PassthroughSubject<T, Never>()
         let vc = make { pickedValue in
             self.source?.dismiss(animated: true, completion: {
