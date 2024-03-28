@@ -8,20 +8,16 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     @Published var dataSource: DataSource<Note, NoteListItem>
     @Published var template: Template
     var title: String { template.title }
-    private let show: ((Note) -> Void)
-    private let addNewNote: (() -> AnyPublisher<Note, Never>)
-    private let back: () -> Void
+    private let coordinator: NotesListViewCoordinator
     private let coreData: CoreData
     private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
     @MainActor
-    init(coreData: CoreData, template: Template, shouldCreateNewNote: Bool, show: @escaping ((Note) -> Void), addNewNote: @escaping () -> AnyPublisher<Note, Never>, back: @escaping () -> Void) {
+    init(coreData: CoreData, template: Template, shouldCreateNewNote: Bool, coordinator: NotesListViewCoordinator) {
         self.coreData = coreData
         self.template = template
-        self.show = show
-        self.addNewNote = addNewNote
-        self.back = back
+        self.coordinator = coordinator
         self.shouldCreateNewNote = shouldCreateNewNote
         let fetchRequest = Note.makeSortedUndeletedFetchRequest(format: "%K == %@", args: #keyPath(Note.template), template)
         dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: NoteListItem.init)
@@ -32,12 +28,14 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
         coreData.add(listener: self).store(in: &cancellables)
     }
 
+    @MainActor
     func add() {
-        addNewNote().sink(receiveValue: { [weak self] note in
-            self?.show(note)
+        coordinator.addNewNote(template).sink(receiveValue: { [weak coordinator] note in
+            coordinator?.show(note)
         }).store(in: &cancellables)
     }
 
+    @MainActor 
     func fetch() {
         log()
         run {
@@ -50,7 +48,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     }
 
     func tap(item: NoteListItem) {
-        show(item.entity)
+        coordinator.show(item.entity)
     }
 
     func edit(item: NoteListItem) {

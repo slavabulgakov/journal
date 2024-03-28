@@ -11,18 +11,15 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     let isFolderList = true
     @Published var dataSource: DataSource<Template, TemplateListItem>
     var items: [TemplateListItem] { dataSource.items }
-    var editTemplate: ((TemplateListItem?) -> AnyPublisher<Template, Never>)
     var title: String = "Folders"
-    private let showNotes: ((ShowNotesModel) -> Void)
+    private let coordinator: TemplatesListViewCoordinator
     private var cancellables = [AnyCancellable]()
     @Published var selection: NSManagedObjectID?
 
     init(context: NSManagedObjectContext,
-         showNotes: @escaping ((ShowNotesModel) -> Void),
-         editTemplate: @escaping ((TemplateListItem?) -> AnyPublisher<Template, Never>)) {
+         coordinator: TemplatesListViewCoordinator) {
         self.context = context
-        self.showNotes = showNotes
-        self.editTemplate = editTemplate
+        self.coordinator = coordinator
         dataSource = DataSource(context: context, fetchRequest: Template.makeSortedUndeletedFetchRequest(), map: TemplateListItem.init)
         super.init()
         dataSource.objectWillChange.sink { [objectWillChange] _ in
@@ -31,8 +28,8 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func add() {
-        editTemplate(nil).sink(receiveValue: { entity in
-            self.showNotes(ShowNotesModel(entity: entity, shouldCreateNewNote: true))
+        coordinator.editTemplate(nil).sink(receiveValue: { [coordinator] entity in
+            coordinator.showNotes(ShowNotesModel(entity: entity, shouldCreateNewNote: true))
         }).store(in: &cancellables)
     }
 
@@ -44,10 +41,10 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func tap(item: TemplateListItem) {
-        showNotes(ShowNotesModel(entity: item.entity, shouldCreateNewNote: false))
+        coordinator.showNotes(ShowNotesModel(entity: item.entity, shouldCreateNewNote: false))
     }
 
     func edit(item: TemplateListItem) {
-        _ = editTemplate(item)
+        _ = coordinator.editTemplate(item)
     }
 }

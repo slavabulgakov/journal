@@ -20,7 +20,7 @@ struct ActionLinkView: View {
                     }
                 }
                 Section {
-                    Button("Add scheme", action: viewModel.addScheme)
+                    Button("Add scheme", action: { viewModel.addScheme() })
                 }
                 
                 Section {
@@ -32,11 +32,11 @@ struct ActionLinkView: View {
         .navigationTitle("Action Link")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Save", action: viewModel.saveButtonTap).disabled(viewModel.isSaved)
+                Button("Save", action: { viewModel.saveButtonTap() }).disabled(viewModel.isSaved)
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 if !viewModel.isEditMode {
-                    Button("Cancel", action: viewModel.cancel)
+                    Button("Cancel", action: { viewModel.cancel() })
                 }
             }
         })

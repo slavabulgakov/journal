@@ -4,14 +4,12 @@ final class DebugPanelViewModel: BaseViewModel {
     @Published var allowCloudKitSync: Bool
     @Published var shouldRemoveCurrentDB = false
     var isCloudKitSyncDisabledByProcessArgument: Bool
-    let showDebugDuplication: () -> Void
     private let coreData: CoreData
-    private let dismiss: () -> Void
+    private let coordinator: DebugPanelViewCoordinator
     
-    init(_ coreData: CoreData, dismiss: @escaping () -> Void, showDebugDuplication: @escaping () -> Void) {
+    init(_ coreData: CoreData, coordinator: DebugPanelViewCoordinator) {
         self.coreData = coreData
-        self.dismiss = dismiss
-        self.showDebugDuplication = showDebugDuplication
+        self.coordinator = coordinator
         allowCloudKitSync = !coreData.isCloudKitSyncDisabled
         isCloudKitSyncDisabledByProcessArgument = Constants.isCloudKitSyncDisabledByProcessArgument
     }
@@ -25,8 +23,14 @@ final class DebugPanelViewModel: BaseViewModel {
             exit(0)
         }
     }
-    
+
+    @MainActor 
+    func showDebugDuplication() {
+        coordinator.showDebugDuplicationView()
+    }
+
+    @MainActor 
     func cancel() {
-        dismiss()
+        coordinator.dismiss()
     }
 }

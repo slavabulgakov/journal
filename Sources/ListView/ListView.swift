@@ -9,13 +9,13 @@ struct ListView<T: ListViewModel>: View {
 
     var body: some View {
         List(viewModel.items, rowContent: { item in
-            ListItemView(item: item, systemImage: viewModel.isFolderList ? "folder" : nil, tap: viewModel.tap)
+            ListItemView(item: item, systemImage: viewModel.isFolderList ? "folder" : nil, tap: { viewModel.tap(item: $0) })
                 .swipeActions(content: { swipeActions(item: item) })
         })
         .onAppear(perform: viewModel.fetch)
         .navigationTitle(viewModel.title)
         .toolbar(content: {
-            Button("Add", action: viewModel.add)
+            Button("Add", action: { viewModel.add() })
         })
         .errorAlert(error: $viewModel.error)
     }

@@ -2,9 +2,9 @@ import SwiftUI
 
 final class MainListItem: ObservableObject, Identifiable {
     @Published var title: String
-    var id: Int
+    var id: UUID
 
-    init(id: Int, title: String) {
+    init(id: UUID, title: String) {
         self.id = id
         self.title = title
     }

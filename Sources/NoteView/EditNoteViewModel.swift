@@ -9,8 +9,8 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     @Published var fields = [FieldViewModel]()
     var navigationBarBackButtonHidden: Bool { isEditMode }
     private let fieldsViewModel: FieldsViewModel
-    private let addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
     private let context: NSManagedObjectContext
+    private let coordinator: EditNoteViewCoordinator
     private var note: Note
     private var cancellable: AnyCancellable?
 
@@ -18,14 +18,13 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     init(
         coreData: CoreData,
         note: Note,
-        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
-        showFile: @escaping (URL) -> Void
+        coordinator: EditNoteViewCoordinator
     ) {
         context = coreData.viewContext
         self.note = note
         title = note.title
-        self.addActionLink = addActionLink
-        fieldsViewModel = FieldsViewModel(context, addActionLink: addActionLink, showFile: showFile)
+        fieldsViewModel = FieldsViewModel(context, addActionLink: coordinator.addActionLink, showFile: coordinator.showFile)
+        self.coordinator = coordinator
         super.init()
         cancellable = coreData.add(listener: self)
         fieldsViewModel.$editFields.assign(to: &$editFields)

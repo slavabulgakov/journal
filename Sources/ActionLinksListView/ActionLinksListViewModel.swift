@@ -6,15 +6,13 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
     @Published var dataSource: DataSource<ActionLink, ActionLinksListItem>
     var items: [ActionLinksListItem] { dataSource.items }
-    var show: (ActionLinksListItem) -> Void
-    var _add: () -> AnyPublisher<ActionLinksListItem, Never>
     var title: String = "ActionLinksListViewModel"
+    private let coordinator: ActionLinksListViewCoordinator
     private var cancellables = [AnyCancellable]()
 
-    init(context: NSManagedObjectContext, show: @escaping (ActionLinksListItem) -> Void, add: @escaping () -> AnyPublisher<ActionLinksListItem, Never>) {
+    init(context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
         self.context = context
-        self.show = show
-        self._add = add
+        self.coordinator = coordinator
         dataSource = DataSource(context: context, fetchRequest: ActionLink.makeSortedUndeletedFetchRequest(), map: ActionLinksListItem.init)
         super.init()
         dataSource.objectWillChange.sink { [objectWillChange] _ in
@@ -22,9 +20,10 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
         }.store(in: &cancellables)
     }
 
+    @MainActor
     func add() {
-        _add().sink(receiveValue: { [weak self] item in
-            self?.show(item)
+        coordinator.add().sink(receiveValue: { [weak coordinator] item in
+            coordinator?.show(item)
         }).store(in: &cancellables)
     }
 
@@ -34,8 +33,9 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
         }
     }
 
+    @MainActor 
     func tap(item: ActionLinksListItem) {
-        show(item)
+        coordinator.show(item)
     }
 
     func edit(item: ActionLinksListItem) {

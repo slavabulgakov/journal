@@ -4,9 +4,7 @@ import Combine
 
 final class ActionLinkViewModel: BaseViewModel, EntityListener {
     let isEditMode: Bool
-    let selectScheme: () -> AnyPublisher<SchemeListItem, Never>
     let onAdded: (ActionLinksListItem) -> Void
-    let dismiss: (@escaping () -> Void) -> Void
     @Published var schemes = [SchemeListItem]() {
         didSet {
             checkIsSaved()
@@ -20,7 +18,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     @Published var isSaved = true
     @Published var keyboardPickers: [KeyboardPickerViewModel]
     private let coreData: CoreData
-    private let editScheme: (SchemeListItem) -> AnyPublisher<Void, Never>
+    private let coordinator: ActionLinkViewCoordinator
     private var context: NSManagedObjectContext { coreData.viewContext }
     private var entity: ActionLink?
     private var cancellables = [AnyCancellable]()
@@ -40,17 +38,13 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     init(coreData: CoreData,
          item: ActionLinksListItem?,
          isEditMode: Bool,
-         selectScheme: @escaping () -> AnyPublisher<SchemeListItem, Never>,
-         editScheme: @escaping (SchemeListItem) -> AnyPublisher<Void, Never>,
-         dismiss: @escaping (@escaping () -> Void) -> Void,
+         coordinator: ActionLinkViewCoordinator,
          onAdded: @escaping (ActionLinksListItem) -> Void) {
         title = item?.entity.name ?? ""
         self.entity = item?.entity
         self.isEditMode = isEditMode
         self.coreData = coreData
-        self.selectScheme = selectScheme
-        self.editScheme = editScheme
-        self.dismiss = dismiss
+        self.coordinator = coordinator
         self.onAdded = onAdded
         if let entity = entity {
             let fetchRequest = Scheme.makeSortedUndeletedFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
@@ -107,12 +101,14 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }
     }
 
+    @MainActor 
     func cancel() {
-        dismiss({})
+        coordinator.dismiss()
     }
 
+    @MainActor 
     func addScheme() {
-        selectScheme().sink(receiveValue: { schemeViewModel in
+        coordinator.selectScheme().sink(receiveValue: { schemeViewModel in
             if !self.schemes.contains(where: { $0.id == schemeViewModel.id }) {
                 self.schemes.append(SchemeListItem(entity: schemeViewModel.entity))
             }
@@ -127,8 +123,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         schemes.removeAll(where: { $0 == item })
     }
 
-    func edit(item: SchemeListItem) {
-        editScheme(item).sink { [weak self] in
+    @MainActor func edit(item: SchemeListItem) {
+        coordinator.editScheme(item).sink { [weak self] in
             self?.fetch()
         }.store(in: &cancellables)
     }

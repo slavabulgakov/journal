@@ -11,25 +11,25 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
     @Published var items = [SchemeListItem]()
     var title: String = "SchemesListViewModel"
     var context: NSManagedObjectContext { coreData.viewContext }
-    private let action: (Action) -> AnyPublisher<Void, Never>
-    private let isEditShown: Bool
     private let coreData: CoreData
+    private let selectScheme: ((SchemeListItem) -> Void)?
+    private let coordinator: SchemePickerListViewCoordinator
     private var cancellable: AnyCancellable?
     private var dataSource: DataSource<Scheme, SchemeListItem>
 
-    init(coreData: CoreData, isEditShown: Bool, action: @escaping (Action) -> AnyPublisher<Void, Never>) {
+    init(coreData: CoreData, coordinator: SchemePickerListViewCoordinator, selectScheme: ((SchemeListItem) -> Void)?) {
         self.coreData = coreData
-        self.action = action
-        self.isEditShown = isEditShown
+        self.coordinator = coordinator
+        self.selectScheme = selectScheme
         dataSource = DataSource(context: coreData.viewContext, fetchRequest: Scheme.makeSortedUndeletedFetchRequest(), map: {
-            SchemeListItem(entity: $0, canEdit: isEditShown)
+            SchemeListItem(entity: $0, canEdit: selectScheme != nil)
         })
         super.init()
         dataSource.$items.assign(to: &$items)
     }
 
     func add() {
-        cancellable = action(.add).sink { [weak self] in
+        cancellable = coordinator.edit(item: nil).sink { [weak self] in
             self?.fetch()
         }
     }
@@ -41,13 +41,16 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func tap(item: SchemeListItem) {
-        cancellable = action(.select(item)).sink { [weak self] in
-            self?.fetch()
+        if let selectScheme {
+            selectScheme(item)
+        } else {
+            edit(item: item)
         }
     }
 
+    @MainActor
     func edit(item: SchemeListItem) {
-        cancellable = action(.edit(item)).sink { [weak self] in
+        cancellable = coordinator.edit(item: item).sink { [weak self] in
             self?.fetch()
         }
     }

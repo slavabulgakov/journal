@@ -16,7 +16,7 @@ struct NoteView<T: NoteViewModel>: View {
                         EditFieldView(viewModel: fieldViewModel)
                     }
                     Section {
-                        Button("Add", action: viewModel.add)
+                        Button("Add", action: { viewModel.add() })
                     }
                 }.onAppear(perform: {
                     viewModel.loadEditFields()
@@ -39,14 +39,14 @@ struct NoteView<T: NoteViewModel>: View {
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 if viewModel.isEditMode {
-                    Button("Save", action: viewModel.save)
+                    Button("Save", action: { viewModel.save() })
                 } else {
-                    Button("Edit", action: viewModel.edit)
+                    Button("Edit", action: { viewModel.edit() })
                 }
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 if viewModel.isEditMode {
-                    Button("Cancel", action: viewModel.cancel)
+                    Button("Cancel", action: { viewModel.cancel() })
                 }
             }
         })

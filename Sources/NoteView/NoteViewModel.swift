@@ -1,3 +1,4 @@
+@MainActor
 protocol NoteViewModel: BaseViewModel {
     var isEditMode: Bool { get }
     var title: String { get set }

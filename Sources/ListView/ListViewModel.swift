@@ -9,21 +9,31 @@ protocol ListItem: ObservableObject, Identifiable {
     var canEdit: Bool { get }
 }
 
+@MainActor
 protocol ListViewModel: BaseViewModel, ObservableObject {
     associatedtype Item: ListItem
     var items: [Item] { get }
     var title: String { get }
     var context: NSManagedObjectContext { get }
     var isFolderList: Bool { get }
+
+    @MainActor
     func add()
+
+    @MainActor
     func fetch()
+    
+    @MainActor
     func tap(item: Item)
+
+    @MainActor
     func edit(item: Item)
 }
 
 extension ListViewModel {
     var isFolderList: Bool { false }
     
+    @MainActor
     func delete(item: Item) {
         run {
             context.delete(item.entity)

@@ -2,10 +2,19 @@ import SwiftUI
 import UIKit
 
 final class MainListViewModel {
-    @Published var items = [MainListItem]()
-    var showCallbacks = [Int: () -> Void]()
+    private(set) var items = [MainListItem]()
+    private var showCallbacks = [UUID: () -> Void]()
     var title: String = "MainListViewModel"
-    func add(id: Int, title: String, show: @escaping () -> Void) {
+
+    @MainActor
+    init(coordinator: MainListViewCoordinator) {
+        add(title: "Folders", show: coordinator.showTemplatesList)
+        add(title: "Action Links", show: coordinator.showActionLinks)
+        add(title: "Schemes", show: coordinator.showSchemesList)
+    }
+
+    private func add(title: String, show: @escaping () -> Void) {
+        let id = UUID()
         items.append(MainListItem(id: id, title: title))
         showCallbacks[id] = show
     }

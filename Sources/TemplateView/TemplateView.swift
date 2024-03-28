@@ -13,7 +13,7 @@ struct TemplateView: View {
             }
             ForEach(viewModel.editFields, content: EditFieldView.init)
             Section {
-                Button("Add", action: viewModel.add)
+                Button("Add", action: { viewModel.add() })
             }
         }
         .onAppear(perform: {
@@ -23,10 +23,10 @@ struct TemplateView: View {
         .navigationTitle("TemplateView")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Save", action: viewModel.save)
+                Button("Save", action: { viewModel.save() })
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: viewModel.cancel)
+                Button("Cancel", action: { viewModel.cancel() })
             }
         })
         .errorAlert(error: $viewModel.error)
@@ -36,12 +36,12 @@ struct TemplateView: View {
 #if DEBUG
 struct TemplateView_Previews: PreviewProvider {
     static var previews: some View {
+        let coordinator = TemplateViewCoordinatorMock()
         let viewModel = TemplateViewModel(
             coreData: CoreData(),
             entity: nil,
             onEdited: { _ in },
-            back: { _ in },
-            addActionLink: { Empty().eraseToAnyPublisher() }
+            coordinator: coordinator
         )
 
         NavigationView {

@@ -11,21 +11,20 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
     private let fieldsViewModel: FieldsViewModel
     private let template: Template
     private let onAdded: (Note) -> Void
-    private let dismiss: (@escaping () -> Void) -> Void
     private let context: NSManagedObjectContext
-    
+    private let coordinator: AddNoteViewCoordinator
+
     init(
         coreData: CoreData,
         template: Template,
         onAdded: @escaping (Note) -> Void,
-        dismiss: @escaping (@escaping () -> Void) -> Void,
-        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>
+        coordinator: AddNoteViewCoordinator
     ) {
         self.template = template
         self.context = coreData.viewContext
         self.onAdded = onAdded
-        self.dismiss = dismiss
-        fieldsViewModel = FieldsViewModel(context, addActionLink: addActionLink, showFile: { _ in })
+        self.coordinator = coordinator
+        fieldsViewModel = FieldsViewModel(context, addActionLink: coordinator.addActionLink, showFile: { _ in })
         super.init()
         fieldsViewModel.$editFields.assign(to: &$editFields)
     }
@@ -34,6 +33,7 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
         fieldsViewModel.add()
     }
     
+    @MainActor
     func save() {
         run {
             let note = Note.insert(context: context, template: template)
@@ -41,14 +41,15 @@ final class AddNoteViewModel: BaseViewModel, NoteViewModel {
             if context.hasChanges {
                 try context.save()
             }
-            dismiss({ [weak self] in self?.onAdded(note) })
+            coordinator.dismiss({ [weak self] in self?.onAdded(note) })
         }
     }
     
     func edit() {}
     
+    @MainActor 
     func cancel() {
-        dismiss({})
+        coordinator.dismiss({})
     }
     
     func loadFields() {

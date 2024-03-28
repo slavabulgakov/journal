@@ -14,34 +14,20 @@ final class ScreenFactory {
 
     func makeTemplatesListView() -> UIViewController {
         withPresenter(make: { presenter in
-            let templatesListViewModel = TemplatesListViewModel(
-                context: context,
-                showNotes: { showNotesModel in
-                    presenter.show(self.makeNotesView(showNotesModel.entity, shouldCreateNewNote: showNotesModel.shouldCreateNewNote))
-                }, editTemplate: { templateListItem in
-                    presenter.presentPicker { onEdited in
-                        self.makeTemplateView(templateListItem, onEdited: onEdited)
-                    }
-                })
+            let coordinator = TemplatesListViewCoordinator(presenter: presenter, screenFactory: self)
+            let templatesListViewModel = TemplatesListViewModel(context: context, coordinator: coordinator)
             return UIHostingController(rootView: ListView(viewModel: templatesListViewModel), title: templatesListViewModel.title)
         })
     }
 
     func makeNotesView(_ template: Template, shouldCreateNewNote: Bool) -> UIViewController {
         withPresenter(make: { presenter in
+            let coordinator = NotesListViewCoordinator(presenter: presenter, screenFactory: self)
             let notesViewModel = NotesListViewModel(
                 coreData: coreData,
                 template: template,
                 shouldCreateNewNote: shouldCreateNewNote,
-                show: { note in
-                    presenter.show(self.makeEditNoteView(note))
-                },
-                addNewNote: {
-                    presenter.presentPicker(make: { onAdded in
-                        self.makeAddNoteView(template, onAdded: onAdded)
-                    })
-                },
-                back: { presenter.back() }
+                coordinator: coordinator
             )
             return UIHostingController(rootView: ListView(viewModel: notesViewModel), title: notesViewModel.title)
         })
@@ -49,40 +35,28 @@ final class ScreenFactory {
     
     func makeEditNoteView(_ note: Note) -> UIViewController {
         withPresenter { presenter in
-            let noteViewModel = EditNoteViewModel(coreData: coreData, note: note, addActionLink: {
-                presenter.presentPicker { onAdded in
-                    self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
-                }
-            }, showFile: { url in
-                presenter.present(self.makeQuickLookPreviewController(url: url))
-            })
+            let coordinator = EditNoteViewCoordinator(presenter: presenter, screenFactory: self)
+            let noteViewModel = EditNoteViewModel(coreData: coreData, note: note, coordinator: coordinator)
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
     }
     
     func makeAddNoteView(_ template: Template, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let noteViewModel = AddNoteViewModel(coreData: coreData, template: template, onAdded: onAdded, dismiss: { presenter.dismiss(completion: $0) }, addActionLink: {
-                presenter.presentPicker { onAdded in
-                    self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
-                }
-            })
+            let coordinator = AddNoteViewCoordinator(presenter: presenter, screenFactory: self)
+            let noteViewModel = AddNoteViewModel(coreData: coreData, template: template, onAdded: onAdded, coordinator: coordinator)
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
     }
 
     func makeTemplateView(_ templateListItem: TemplateListItem?, onEdited: @escaping (Template) -> Void) -> UIViewController {
         withPresenter { presenter in
+            let coordinator = TemplateViewCoordinatorImplementation(presenter: presenter, screenFactory: self)
             let templateViewModel = TemplateViewModel(
                 coreData: coreData,
                 entity: templateListItem?.entity,
                 onEdited: onEdited,
-                back: { presenter.dismiss(completion: $0) },
-                addActionLink: {
-                    presenter.presentPicker { onAdded in
-                        self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
-                    }
-                }
+                coordinator: coordinator
             )
             return UIHostingController(rootView: TemplateView(viewModel: templateViewModel), title: templateViewModel.title)
         }
@@ -90,26 +64,16 @@ final class ScreenFactory {
 
     func makeActionLinksView() -> UIViewController {
         withPresenter { presenter in
-            let viewModel = ActionLinksListViewModel(context: context, show: { entity in
-                presenter.show(self.makeActionLinkView(entity, isEditMode: true, onAdded: { _ in }))
-            }, add: {
-                presenter.presentPicker(make: { onAdded in
-                    self.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
-                })
-            })
+            let coordinator = ActionLinksListViewCoordinator(presenter: presenter, screenFactory: self)
+            let viewModel = ActionLinksListViewModel(context: context, coordinator: coordinator)
             return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
         }
     }
 
     func makeActionLinkView(_ item: ActionLinksListItem?, isEditMode: Bool, onAdded: @escaping (ActionLinksListItem) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let viewModel = ActionLinkViewModel(coreData: coreData, item: item, isEditMode: isEditMode, selectScheme: {
-                presenter.presentPicker(make: self.makeSchemesListView)
-            }, editScheme: { schemeListItem in
-                presenter.presentPicker(make: { back in
-                    self.makeSchemeView(schemeListItem, back: { back(()) })
-                })
-            }, dismiss: { presenter.dismiss(completion: $0) }, onAdded: onAdded)
+            let coordinator = ActionLinkViewCoordinator(presenter: presenter, screenFactory: self)
+            let viewModel = ActionLinkViewModel(coreData: coreData, item: item, isEditMode: isEditMode, coordinator: coordinator, onAdded: onAdded)
             let actionLinkView = ActionLinkView(viewModel: viewModel)
             return UIHostingController(rootView: actionLinkView, title: viewModel.title)
         }
@@ -117,24 +81,8 @@ final class ScreenFactory {
 
     func makeSchemesListView(selectScheme: ((SchemeListItem) -> Void)?) -> UIViewController {
         withPresenter { presenter in
-            let viewModel = SchemesListViewModel(coreData: coreData, isEditShown: selectScheme != nil, action: { action in
-                let item: SchemeListItem?
-                switch (action, selectScheme) {
-                case (.select(let schemeListItem), let selectScheme?):
-                    selectScheme(schemeListItem)
-                    return Empty(completeImmediately: true).eraseToAnyPublisher()
-                case (.edit(let schemeListItem), _?), (.select(let schemeListItem), nil):
-                    item = schemeListItem
-                case (.add, _):
-                    item = nil
-                case (.edit, nil):
-                    assertionFailure("selectScheme should be nil")
-                    item = nil
-                }
-                return presenter.presentPicker { back in
-                    self.makeSchemeView(item, back: { back(()) })
-                }
-            })
+            let coordinator = SchemePickerListViewCoordinator(presenter: presenter, screenFactory: self)
+            let viewModel = SchemesListViewModel(coreData: coreData, coordinator: coordinator, selectScheme: selectScheme)
             return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
         }
     }
@@ -146,15 +94,8 @@ final class ScreenFactory {
 
     func makeMainView() -> UIViewController {
         withPresenter(make: { presenter in
-            let mainViewModel = MainListViewModel()
-            let items: [(title: String, show: () -> Void)] = [
-                ("Folders", { presenter.show(self.makeTemplatesListView()) }),
-                ("Action Links", { presenter.show(self.makeActionLinksView()) }),
-                ("Schemes", { presenter.show(self.makeSchemesListView(selectScheme: nil)) })
-            ]
-            for (id, item) in items.enumerated() {
-                mainViewModel.add(id: id, title: item.title, show: item.show)
-            }
+            let coordinator = MainListViewCoordinator(presenter: presenter, screenFactory: self)
+            let mainViewModel = MainListViewModel(coordinator: coordinator)
             return UIHostingController(rootView: MainListView(viewModel: mainViewModel), title: mainViewModel.title)
         })
     }
@@ -172,9 +113,8 @@ final class ScreenFactory {
     
     func makeDebugPanel() -> UIViewController {
         withPresenter { presenter in
-            let viewModel = DebugPanelViewModel(coreData, dismiss: { presenter.dismiss() }, showDebugDuplication: {
-                presenter.show(self.makeDebugDuplicationView())
-            })
+            let coordinator = DebugPanelViewCoordinatorImplementation(presenter: presenter, screenFactory: self)
+            let viewModel = DebugPanelViewModel(coreData, coordinator: coordinator)
             let nc = UINavigationController()
             nc.setViewControllers([UIHostingController(rootView: DebugPanelView(viewModel: viewModel))], animated: false)
             return nc

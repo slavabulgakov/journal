@@ -1,10 +1,12 @@
 import CoreData
 
+@MainActor
 protocol AnyEntityListener: AnyObject {
     func updateIfNeeded(_ entity: NSManagedObject)
     func deleteIfNeeded(_ entity: NSManagedObject)
 }
 
+@MainActor
 protocol EntityListener: AnyEntityListener {
     associatedtype T: NSManagedObject
     func updated(_ entity: T)

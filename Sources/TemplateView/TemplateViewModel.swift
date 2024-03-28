@@ -6,10 +6,9 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
     @Published var editFields = [EditFieldViewModel]()
     @Published var title: String
     private let fieldsViewModel: FieldsViewModel
-    private let addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
     private let onEdited: (Template) -> Void
-    private let back: (@escaping () -> Void) -> Void
     private let coreData: CoreData
+    private let coordinator: TemplateViewCoordinator
     private(set) var entity: Template?
     private var cancellable: AnyCancellable?
     private var context: NSManagedObjectContext { coreData.viewContext }
@@ -19,16 +18,14 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
         coreData: CoreData,
         entity: Template?,
         onEdited: @escaping (Template) -> Void,
-        back: @escaping (@escaping () -> Void) -> Void,
-        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>
+        coordinator: TemplateViewCoordinator
     ) {
         self.coreData = coreData
         title = entity?.title ?? ""
         self.entity = entity
         self.onEdited = onEdited
-        self.back = back
-        self.addActionLink = addActionLink
-        fieldsViewModel = FieldsViewModel(coreData.viewContext, addActionLink: addActionLink, showFile: { _ in })
+        self.coordinator = coordinator
+        fieldsViewModel = FieldsViewModel(coreData.viewContext, addActionLink: coordinator.addActionLink, showFile: { _ in })
         super.init()
         cancellable = coreData.add(listener: self)
         fieldsViewModel.$editFields.assign(to: &$editFields)
@@ -46,14 +43,14 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
             if context.hasChanges {
                 try annotateError(context.save())
             }
-            back({
+            coordinator.back({
                 self.onEdited(entity)
             })
         }
     }
     
     func cancel() {
-        back({})
+        coordinator.back({})
     }
 
     func loadFields() {
