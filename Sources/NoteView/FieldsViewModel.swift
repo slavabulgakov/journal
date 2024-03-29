@@ -27,7 +27,7 @@ final class FieldsViewModel: ObservableObject {
     func add() {
         editFields.append(EditFieldViewModel(context: context, addActionLink: addActionLink, delete: { [weak self] in
             self?.delete(item: $0)
-        }, showFile: showFile))
+        }))
     }
 
     private func delete(item: EditFieldViewModel) {
@@ -46,8 +46,7 @@ final class FieldsViewModel: ObservableObject {
                 addActionLink: addActionLink,
                 delete: { [weak self] in
                     self?.delete(item: $0)
-                },
-                showFile: showFile
+                }
             )
         })
     }

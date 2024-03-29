@@ -45,7 +45,7 @@ final class SchemeViewModel: ObservableObject, EntityListener {
         url = entity.url
     }
     
-    func deleted(_ entity: Scheme) {
+    func deleted() {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

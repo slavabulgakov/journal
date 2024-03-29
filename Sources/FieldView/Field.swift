@@ -5,12 +5,6 @@ struct Field: Codable {
     let title: String
     let kind: Kind
 
-    init(id: UUID, title: String, kind: Kind) {
-        self.id = id
-        self.title = title
-        self.kind = kind
-    }
-
     init(_ field: EditFieldViewModel) throws {
         id = field.id
         title = field.title

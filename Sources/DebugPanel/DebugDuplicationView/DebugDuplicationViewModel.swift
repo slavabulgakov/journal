@@ -7,7 +7,6 @@ final class DebugDuplicationViewModel: BaseViewModel {
     let context: NSManagedObjectContext
     var items: [DebugActionLinksListItem] { dataSource.items }
     private var cancellables = [AnyCancellable]()
-    private var colors: [String: Color]
     private static let allColors: [Color] = [
         .black,
         .blue,
@@ -28,7 +27,6 @@ final class DebugDuplicationViewModel: BaseViewModel {
     init(_ context: NSManagedObjectContext) {
         self.context = context
         var colors = [String: Color]()
-        self.colors = colors
         dataSource = DataSource(context: context, fetchRequest: ActionLink.makeSortedUndeletedFetchRequest(), map: { actionLink in
             var title = AttributedString("\(actionLink.schemes.count) | \(actionLink.name): ")
             for scheme in actionLink.schemes.map(\.name).sorted() {

@@ -5,13 +5,10 @@ import SwiftUI
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
-    private var coreData: CoreData?
     private var factory: ScreenFactory?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let coreData = CoreData()
-        self.coreData = coreData
-        let factory = ScreenFactory(coreData: coreData)
+        let factory = ScreenFactory(coreData: CoreData())
         self.factory = factory
         let window = JournalWindow()
         window.rootViewController = factory.makeInitialViewController()

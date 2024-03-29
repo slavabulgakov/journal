@@ -3,12 +3,10 @@ import CoreData
 
 final class DataSource<T: NSManagedObject, S>: NSObject, ObservableObject, NSFetchedResultsControllerDelegate {
     @Published var items = [S]()
-    private let context: NSManagedObjectContext
     private let fetchedResultsController: NSFetchedResultsController<T>
     private let map: (T) -> S
 
     init(context: NSManagedObjectContext, fetchRequest: NSFetchRequest<T>, map: @escaping (T) -> S) {
-        self.context = context
         self.map = map
         fetchedResultsController = NSFetchedResultsController(
             fetchRequest: fetchRequest,

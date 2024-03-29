@@ -1,15 +1,15 @@
-public final class RefBox<T> {
+final class RefBox<T> {
     private let box: () -> T
 
-    public init(_ f: @escaping () -> T) {
+    init(_ f: @escaping () -> T) {
         box = f
     }
 
-    public init(retain value: T) {
+    init(retain value: T) {
         box = { value }
     }
 
-    public var value: T {
+    var value: T {
         box()
     }
 }

@@ -8,9 +8,9 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     @Published var editFields = [EditFieldViewModel]()
     @Published var fields = [FieldViewModel]()
     var navigationBarBackButtonHidden: Bool { isEditMode }
+    var entity: Note? { note }
     private let fieldsViewModel: FieldsViewModel
     private let context: NSManagedObjectContext
-    private let coordinator: EditNoteViewCoordinator
     private var note: Note
     private var cancellable: AnyCancellable?
 
@@ -24,7 +24,6 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
         self.note = note
         title = note.title
         fieldsViewModel = FieldsViewModel(context, addActionLink: coordinator.addActionLink, showFile: coordinator.showFile)
-        self.coordinator = coordinator
         super.init()
         cancellable = coreData.add(listener: self)
         fieldsViewModel.$editFields.assign(to: &$editFields)
@@ -76,7 +75,7 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
         loadFields()
     }
     
-    func deleted(_ entity: Note) {
+    func deleted() {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

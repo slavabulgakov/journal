@@ -17,10 +17,10 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
     @Published var isSaved = true
     @Published var keyboardPickers: [KeyboardPickerViewModel]
+    var entity: ActionLink?
     private let coreData: CoreData
     private let coordinator: ActionLinkViewCoordinator
     private var context: NSManagedObjectContext { coreData.viewContext }
-    private var entity: ActionLink?
     private var cancellables = [AnyCancellable]()
     private var dataSource: DataSource<Scheme, SchemeListItem>?
     private var savedSchemes = [SchemeListItem]() {
@@ -136,7 +136,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         log(log: "entity.name: \(entity.name)")
     }
     
-    func deleted(_ entity: ActionLink) {
+    func deleted() {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

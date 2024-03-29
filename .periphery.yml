@@ -1,0 +1,5 @@
+project: Journal.xcodeproj
+schemes:
+- Journal
+targets:
+- Journal

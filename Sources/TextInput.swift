@@ -29,13 +29,11 @@ struct TextInput: View {
 }
 
 #if DEBUG
-struct TextInput_Previews: PreviewProvider {
-    static var previews: some View {
-        List {
-            TextInput("label1 asdf adfa dfasd", text: .constant("text1 asdf asdfsdf dfdf "))
-            TextInput("lable2", text: .constant("text2"))
-            TextInput("lable3", text: .constant(""))
-        }
+#Preview {
+    List {
+        TextInput("label1 asdf adfa dfasd", text: .constant("text1 asdf asdfsdf dfdf "))
+        TextInput("lable2", text: .constant("text2"))
+        TextInput("lable3", text: .constant(""))
     }
 }
 #endif

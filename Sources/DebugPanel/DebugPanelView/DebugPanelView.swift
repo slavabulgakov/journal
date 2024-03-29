@@ -20,9 +20,7 @@ struct DebugPanelView: View {
 }
 
 #if DEBUG
-struct DebugPanelView_Previews: PreviewProvider {
-    static var previews: some View {
-        DebugPanelView(viewModel: DebugPanelViewModel(CoreData(), coordinator: DebugPanelViewCoordinatorMock()))
-    }
+#Preview {
+    DebugPanelView(viewModel: DebugPanelViewModel(CoreData(), coordinator: DebugPanelViewCoordinatorMock()))
 }
 #endif

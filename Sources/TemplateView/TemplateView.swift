@@ -34,19 +34,16 @@ struct TemplateView: View {
 }
 
 #if DEBUG
-struct TemplateView_Previews: PreviewProvider {
-    static var previews: some View {
-        let coordinator = TemplateViewCoordinatorMock()
-        let viewModel = TemplateViewModel(
-            coreData: CoreData(),
-            entity: nil,
-            onEdited: { _ in },
-            coordinator: coordinator
+#Preview {
+    NavigationView {
+        TemplateView(
+            viewModel: TemplateViewModel(
+                coreData: CoreData(),
+                entity: nil,
+                onEdited: { _ in },
+                coordinator: TemplateViewCoordinatorMock()
+            )
         )
-
-        NavigationView {
-            TemplateView(viewModel: viewModel)
-        }
     }
 }
 #endif

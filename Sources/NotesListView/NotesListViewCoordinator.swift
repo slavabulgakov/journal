@@ -12,9 +12,4 @@ final class NotesListViewCoordinator: BaseCoordinator {
             screenFactory.makeAddNoteView(template, onAdded: onAdded)
         })
     }
-    
-    @MainActor 
-    func back() {
-        presenter.back()
-    }
 }

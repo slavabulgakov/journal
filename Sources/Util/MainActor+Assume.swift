@@ -20,19 +20,4 @@ public extension MainActor {
             try unsafeBitCast(escapingClosure, to: (() throws -> T).self)()
         }
     }
-
-    /// Synchronously run a `@MainActor` closure on the main thread and return the result.
-    ///
-    /// If called on the main thread will call the block immediately, otherwise will use `DispatchQueue.main.sync`
-    @_unavailableFromAsync
-    @inlinable
-    static func sync<T>(_ block: @Sendable @MainActor () throws -> T) rethrows -> T {
-        if Thread.isMainThread {
-            return try assumeOn(block)
-        }
-
-        return try DispatchQueue.main.sync {
-            try assumeOn(block)
-        }
-    }
 }

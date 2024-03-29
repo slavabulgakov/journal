@@ -8,28 +8,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     @Published var kind: Kind
     @Published var title: String
     let id: UUID
-    var actions: [Action] {
-        var actions = [Action]()
-        switch kind {
-        case .text(let value), .number(let value), .note(let value):
-            actions.append(CopyAction(value: value.value))
-        case .actionLink(let link):
-            let x = link
-                .link
-                .schemes
-                .enumerated()
-                .map({ id, element in URLSchemeAction(entity: element, values: link.values.map(\.value)) })
-            actions.append(contentsOf: x)
-            actions.append(CopyAction(value: link.values.map(\.value).joined(separator: ", ")))
-        case .attachment(let value):
-            if let attachment = value.value {
-                actions.append(AttachmentShowAction(attachment: attachment, showFile: showFile))
-            }
-        case .unsupported:
-            break
-        }
-        return actions
-    }
     var color: Color {
         switch kind {
         case .text, .number, .note, .actionLink, .attachment:
@@ -49,7 +27,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     }
     private let _delete: (EditFieldViewModel) -> Void
     private let _addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
-    private let showFile: (URL) -> Void
     private var _kinds = Set<Kind>()
     private var cancellables = [AnyCancellable]()
 
@@ -57,8 +34,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         field: Field,
         context: NSManagedObjectContext,
         addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
-        delete: @escaping (EditFieldViewModel) -> Void,
-        showFile: @escaping (URL) -> Void
+        delete: @escaping (EditFieldViewModel) -> Void
     ) throws {
         self.id = field.id
         self.title = field.title
@@ -66,7 +42,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         self.context = context
         _addActionLink = addActionLink
         self._delete = delete
-        self.showFile = showFile
         super.init()
         _kinds.update(with: kind)
     }
@@ -74,8 +49,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     init(
         context: NSManagedObjectContext,
         addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
-        delete: @escaping (EditFieldViewModel) -> Void,
-        showFile: @escaping (URL) -> Void
+        delete: @escaping (EditFieldViewModel) -> Void
     ) {
         self.id = UUID()
         self.title = ""
@@ -83,7 +57,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         self.context = context
         _addActionLink = addActionLink
         self._delete = delete
-        self.showFile = showFile
     }
 
     func delete() {

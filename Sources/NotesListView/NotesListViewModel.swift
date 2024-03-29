@@ -8,6 +8,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     @Published var dataSource: DataSource<Note, NoteListItem>
     @Published var template: Template
     var title: String { template.title }
+    var entity: Template? { template }
     private let coordinator: NotesListViewCoordinator
     private let coreData: CoreData
     private var shouldCreateNewNote: Bool
@@ -59,7 +60,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
         self.template = template
     }
 
-    func deleted(_ entity: Template) {
+    func deleted() {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

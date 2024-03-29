@@ -21,7 +21,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         self.data = data
     }
     
-    func changeTemplate(to: Template) {
+    func changeTemplate(to template: Template) {
         self.template = template
     }
 

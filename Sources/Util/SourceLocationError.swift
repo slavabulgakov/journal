@@ -2,7 +2,6 @@ import Foundation
 
 struct SourceLocationError<T: Error>: Error, LocalizedError, CustomStringConvertible {
     let file: String
-    let path: String
     let line: Int
     let function: String
     let error: T
@@ -17,7 +16,6 @@ struct SourceLocationError<T: Error>: Error, LocalizedError, CustomStringConvert
 
     init(path: String = #file, line: Int = #line, function: String = #function, error: T) {
         file = path.split(separator: "/").map(String.init).last ?? path
-        self.path = path
         self.line = line
         self.function = function
         self.error = error

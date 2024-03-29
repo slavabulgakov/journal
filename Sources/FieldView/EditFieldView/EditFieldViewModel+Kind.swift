@@ -7,10 +7,8 @@ extension EditFieldViewModel {
             @Published var value: String
             let keyboard: UIKeyboardType
             let id = UUID()
-            private var index: Int
-            init(index: Int = 0, value: String, keyboard: UIKeyboardType = .default) {
+            init(value: String, keyboard: UIKeyboardType = .default) {
                 self.value = value
-                self.index = index
                 self.keyboard = keyboard
             }
         }
@@ -25,11 +23,11 @@ extension EditFieldViewModel {
 
         final class ActionLinkValue {
             let link: ActionLink
-            var values: [Kind.Value] {
+            var values: [Value] {
                 let maxNodesCount = link.orderedSchemes.maxNodesCount
                 guard _values.count != maxNodesCount else { return _values }
                 if _values.count < maxNodesCount {
-                    _values.append(contentsOf: (0 ..< maxNodesCount - _values.count).map({ _ in Kind.Value(value: "") }))
+                    _values.append(contentsOf: (0 ..< maxNodesCount - _values.count).map({ _ in Value(value: "") }))
                 } else {
                     _values = Array(_values[0 ..< maxNodesCount])
                 }
@@ -37,7 +35,7 @@ extension EditFieldViewModel {
             }
             private var _values: [Value]
 
-            init(link: ActionLink, values: [Kind.Value]) {
+            init(link: ActionLink, values: [Value]) {
                 self.link = link
                 _values = values
             }
@@ -68,7 +66,7 @@ extension EditFieldViewModel {
                 let link = try Self.fetchLink(context, idFieldName: #keyPath(ActionLink.id), id: linkId)
                 let values = values.enumerated().map({ index, value in
                     let keyboard = link.keyboards[safe: index] ?? .default
-                    return Value(index: index, value: value, keyboard: keyboard)
+                    return Value(value: value, keyboard: keyboard)
                 })
                 self = .actionLink(.init(link: link, values: values))
             case .unsupported:

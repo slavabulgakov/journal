@@ -14,7 +14,6 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     var title: String = "Folders"
     private let coordinator: TemplatesListViewCoordinator
     private var cancellables = [AnyCancellable]()
-    @Published var selection: NSManagedObjectID?
 
     init(context: NSManagedObjectContext,
          coordinator: TemplatesListViewCoordinator) {

@@ -3,11 +3,6 @@ import CoreData
 import Combine
 
 final class SchemesListViewModel: BaseViewModel, ListViewModel {
-    enum Action {
-        case select(SchemeListItem)
-        case edit(SchemeListItem)
-        case add
-    }
     @Published var items = [SchemeListItem]()
     var title: String = "SchemesListViewModel"
     var context: NSManagedObjectContext { coreData.viewContext }

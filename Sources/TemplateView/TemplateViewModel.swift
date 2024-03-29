@@ -67,7 +67,7 @@ final class TemplateViewModel: BaseViewModel, EntityListener {
         loadFields()
     }
     
-    func deleted(_ entity: Template) {
+    func deleted() {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }
