@@ -2,7 +2,7 @@
 import Combine
 
 final class EntityListenersManager {
-    private var listeners = [RefBox<(AnyEntityListener)?>]()
+    private var listeners = [RefBox<(any EntityListener)?>]()
     private var task: Task<Void, Never>?
 
     @MainActor
@@ -47,7 +47,7 @@ final class EntityListenersManager {
         task?.cancel()
     }
 
-    func add(listener: AnyEntityListener) -> AnyCancellable {
+    func add(listener: any EntityListener) -> AnyCancellable {
         let box = RefBox({ [weak listener] in listener })
         listeners.append(box)
         return AnyCancellable({ [weak self] in

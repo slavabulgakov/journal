@@ -21,7 +21,7 @@ final class CoreData {
         entityListenersManager = EntityListenersManager.start(context: persistentContainer.viewContext)
     }
 
-    func add(listener: AnyEntityListener) -> AnyCancellable {
+    func add(listener: any EntityListener) -> AnyCancellable {
         entityListenersManager.add(listener: listener)
     }
     
