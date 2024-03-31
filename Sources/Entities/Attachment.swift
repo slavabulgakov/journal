@@ -6,7 +6,7 @@ final class Attachment: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var fileName: String
     @NSManaged fileprivate(set) var created: Date
-    @NSManaged fileprivate(set) var deletedDate: Date?
+    @NSManaged fileprivate(set) var deduplicated: Date?
     
     static func insert(context: NSManagedObjectContext, data: Data, fileName: String) -> Attachment {
         let object = Attachment(context: context)
@@ -24,7 +24,7 @@ final class Attachment: NSManagedObject, Managed, Duplicatable {
         created = date
     }
     
-    func markAsDeleted() {
-        deletedDate = .now
+    func markAsDeduplicated() {
+        deduplicated = .now
     }
 }

@@ -1,7 +1,7 @@
 import CoreData
 
 final class Template: NSManagedObject, Managed, Duplicatable {
-    @NSManaged fileprivate(set) var deletedDate: Date?
+    @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var title: String
@@ -33,8 +33,8 @@ final class Template: NSManagedObject, Managed, Duplicatable {
         created = date
     }
     
-    func markAsDeleted() {
-        deletedDate = .now
+    func markAsDeduplicated() {
+        deduplicated = .now
     }
     
     func insert(_ note: Note) {

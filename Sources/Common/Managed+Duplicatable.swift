@@ -3,7 +3,7 @@ import CoreData
 extension Managed where Self: Duplicatable {
     static func makeSortedUndeletedFetchRequest(format: String = "", args: CVarArg...) -> NSFetchRequest<Self> {
         let request = sortedFetchRequest
-        var predicate = NSPredicate(format: "deletedDate == nil")
+        var predicate = NSPredicate(format: "\(Constants.deduplicatedFieldName) == nil")
         if !format.isEmpty {
             predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
                 predicate,

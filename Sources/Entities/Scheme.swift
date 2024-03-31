@@ -1,7 +1,7 @@
 import CoreData
 
 final class Scheme: NSManagedObject, Managed, Duplicatable {
-    @NSManaged fileprivate(set) var deletedDate: Date?
+    @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var name: String
     @NSManaged fileprivate(set) var url: String
     @NSManaged fileprivate(set) var actionLinks: Set<ActionLink>
@@ -44,7 +44,7 @@ final class Scheme: NSManagedObject, Managed, Duplicatable {
         created = date
     }
     
-    func markAsDeleted() {
-        deletedDate = .now
+    func markAsDeduplicated() {
+        deduplicated = .now
     }
 }
