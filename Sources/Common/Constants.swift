@@ -6,6 +6,7 @@ enum Constants {
     static let cloudKitContainerIdentifier = "iCloud.com.slavabulgakov.Journal1"
     static let isCloudKitSyncDisabled = "is_cloud_kit_sync_disabled"
     static let isCloudKitSyncDisabledByProcessArgument = processArgumentValue(for: "-isCloudKitSyncDisabled") == "1"
+    static let isSettingUpDefaultDBDisabled = processArgumentValue(for: "-isSettingUpDefaultDBDisabled") == "1"
 #if PRODUCTION
     static let removeDeduplicatedRecordsInterval = TimeInterval(2 * 30 * 24 * 60 * 60) // 2 months
 #else

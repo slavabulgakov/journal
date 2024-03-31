@@ -10,7 +10,7 @@ final class PersistentContainerProvider {
     }
     
     func setupDefaultDBIfNeeded() {
-        guard !fileManager.dbExist else { return }
+        guard !Constants.isSettingUpDefaultDBDisabled, !fileManager.dbExist else { return }
         do {
             try fileManager.pasteDefaultDB()
             try updateCreatedFields()
