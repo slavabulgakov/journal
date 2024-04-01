@@ -18,7 +18,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     }
     var kinds: [Kind] {
         run {
-            let fetchRequest = ActionLink.makeSortedUndeletedFetchRequest()
+            let fetchRequest = ActionLink.makeDefaultFetchRequest()
             let entities = try self.context.fetch(fetchRequest)
             let array = [.text(.init(value: "")), .number(.init(value: "")), .note(.init(value: "")), .attachment(.init(attachment: nil))] + entities.map({ Kind.actionLink(.init(link: $0, values: [])) })
             _kinds.formUnion(Set<Kind>(array))

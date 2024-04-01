@@ -16,7 +16,7 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
         self.coreData = coreData
         self.coordinator = coordinator
         self.selectScheme = selectScheme
-        dataSource = DataSource(context: coreData.viewContext, fetchRequest: Scheme.makeSortedUndeletedFetchRequest(), map: {
+        dataSource = DataSource(context: coreData.viewContext, fetchRequest: Scheme.makeDefaultFetchRequest(), map: {
             SchemeListItem(entity: $0, canEdit: selectScheme != nil)
         })
         super.init()

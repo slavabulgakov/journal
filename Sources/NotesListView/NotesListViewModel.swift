@@ -20,7 +20,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
         self.template = template
         self.coordinator = coordinator
         self.shouldCreateNewNote = shouldCreateNewNote
-        let fetchRequest = Note.makeSortedUndeletedFetchRequest(format: "%K == %@", args: #keyPath(Note.template), template)
+        let fetchRequest = Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.template), template)
         dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: NoteListItem.init)
         super.init()
         dataSource.objectWillChange.sink(receiveValue: { [objectWillChange] _ in
@@ -62,5 +62,16 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
 
     func deleted() {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
+    }
+
+    @MainActor
+    func delete(item: NoteListItem) {
+        run {
+            item.entity.markAsDeletedByUser()
+            if context.hasChanges {
+                try context.save()
+                fetch()
+            }
+        }
     }
 }

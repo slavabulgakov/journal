@@ -13,7 +13,7 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     init(context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
-        dataSource = DataSource(context: context, fetchRequest: ActionLink.makeSortedUndeletedFetchRequest(), map: ActionLinksListItem.init)
+        dataSource = DataSource(context: context, fetchRequest: ActionLink.makeDefaultFetchRequest(), map: ActionLinksListItem.init)
         super.init()
         dataSource.objectWillChange.sink { [objectWillChange] _ in
             objectWillChange.send()

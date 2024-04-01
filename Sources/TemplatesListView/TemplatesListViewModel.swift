@@ -19,7 +19,7 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
          coordinator: TemplatesListViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
-        dataSource = DataSource(context: context, fetchRequest: Template.makeSortedUndeletedFetchRequest(), map: TemplateListItem.init)
+        dataSource = DataSource(context: context, fetchRequest: Template.makeDefaultFetchRequest(), map: TemplateListItem.init)
         super.init()
         dataSource.objectWillChange.sink { [objectWillChange] _ in
             objectWillChange.send()

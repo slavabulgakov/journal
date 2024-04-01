@@ -16,6 +16,7 @@ enum Constants {
     static let cloudKitLastImportDateKey = "cloud_kit_last_import_date"
     static let lastRemoveDeduplicatedRecordsDateKey = "last_remove_deduplicated_records_date"
     static let deduplicatedFieldName = "deduplicated"
+    static let deletedByUserFieldName = "deletedByUser"
 }
 
 private func processArgumentValue(for key: String) -> String? {

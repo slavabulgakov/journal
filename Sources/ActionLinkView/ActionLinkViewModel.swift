@@ -47,7 +47,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         self.coordinator = coordinator
         self.onAdded = onAdded
         if let entity = entity {
-            let fetchRequest = Scheme.makeSortedUndeletedFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
+            let fetchRequest = Scheme.makeDefaultFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
             dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: SchemeListItem.init)
         }
         keyboardPickers = entity?.keyboards.enumerated().map(KeyboardPickerViewModel.init) ?? []

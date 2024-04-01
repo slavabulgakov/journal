@@ -1,7 +1,8 @@
 import CoreData
 
-final class Note: NSManagedObject, Managed, Duplicatable {
+final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     @NSManaged fileprivate(set) var deduplicated: Date?
+    @NSManaged fileprivate(set) var deletedByUser: Date?
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var title: String
@@ -42,5 +43,9 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     
     func markAsDeduplicated() {
         deduplicated = .now
+    }
+
+    func markAsDeletedByUser() {
+        deletedByUser = .now
     }
 }

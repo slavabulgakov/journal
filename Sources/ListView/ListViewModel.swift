@@ -28,12 +28,14 @@ protocol ListViewModel: BaseViewModel, ObservableObject {
 
     @MainActor
     func edit(item: Item)
+
+    @MainActor
+    func delete(item: Item)
 }
 
 extension ListViewModel {
     var isFolderList: Bool { false }
     
-    @MainActor
     func delete(item: Item) {
         run {
             context.delete(item.entity)

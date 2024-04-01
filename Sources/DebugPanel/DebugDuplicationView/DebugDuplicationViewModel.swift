@@ -27,7 +27,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
     init(_ context: NSManagedObjectContext) {
         self.context = context
         var colors = [String: Color]()
-        dataSource = DataSource(context: context, fetchRequest: ActionLink.makeSortedUndeletedFetchRequest(), map: { actionLink in
+        dataSource = DataSource(context: context, fetchRequest: ActionLink.makeDefaultFetchRequest(), map: { actionLink in
             var title = AttributedString("\(actionLink.schemes.count) | \(actionLink.name): ")
             for scheme in actionLink.schemes.map(\.name).sorted() {
                 var attributedText = AttributedString(scheme)

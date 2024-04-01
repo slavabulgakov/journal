@@ -56,7 +56,7 @@ extension EditFieldViewModel {
             case .attachment(let attachment):
                 let value = AttachmentValue(attachment: nil)
                 if let attachmentId = attachment?.id {
-                    let fetchRequest = Attachment.makeSortedUndeletedFetchRequest()
+                    let fetchRequest = Attachment.makeDefaultFetchRequest()
                     fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)
                     let entities = try context.fetch(fetchRequest)
                     value.value = try entities.first.unwrap()
@@ -75,7 +75,7 @@ extension EditFieldViewModel {
         }
 
         private static func fetchLink(_ context: NSManagedObjectContext, idFieldName: String, id: UUID) throws -> ActionLink {
-            let fetchRequest = ActionLink.makeSortedUndeletedFetchRequest()
+            let fetchRequest = ActionLink.makeDefaultFetchRequest()
             fetchRequest.predicate = NSPredicate(format: "%K == %@", idFieldName, id as CVarArg)
             return try context.fetch(fetchRequest).first.unwrap()
         }
