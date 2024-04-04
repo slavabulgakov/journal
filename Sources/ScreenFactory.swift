@@ -32,7 +32,14 @@ final class ScreenFactory {
             return UIHostingController(rootView: ListView(viewModel: notesViewModel), title: notesViewModel.title)
         })
     }
-    
+
+    func makeTrashView() -> UIViewController {
+        withPresenter(make: { presenter in
+            let viewModel = TrashViewModel(context: coreData.viewContext)
+            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+        })
+    }
+
     func makeEditNoteView(_ note: Note) -> UIViewController {
         withPresenter { presenter in
             let coordinator = EditNoteViewCoordinator(presenter: presenter, screenFactory: self)

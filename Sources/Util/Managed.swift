@@ -14,9 +14,17 @@ extension Managed {
         .init()
     }
 
-    static func makeDefaultFetchRequest(format: String = "", args: CVarArg...) -> NSFetchRequest<Self> {
+    static func makeBaseFetchRequest(format: String = "", args: CVarArg...) -> NSFetchRequest<Self> {
         let request = NSFetchRequest<Self>(entityName: String(describing: self))
         request.sortDescriptors = defaultSortDescriptors
+        if !format.isEmpty {
+            request.predicate = NSPredicate(format: format, args)
+        }
+        return request
+    }
+
+    static func makeDefaultFetchRequest(format: String = "", args: CVarArg...) -> NSFetchRequest<Self> {
+        let request = makeBaseFetchRequest()
         var predicate = defaultPredicate
         if !format.isEmpty {
             predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
