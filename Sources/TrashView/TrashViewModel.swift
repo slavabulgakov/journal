@@ -9,10 +9,12 @@ final class TrashViewModel: BaseViewModel, ListViewModel {
         dataSource.items
     }
     @Published var dataSource: DataSource<Note, TrashItem>
+    private let coordinator: TrashViewCoordinator
     private var cancellables = [AnyCancellable]()
 
-    init(context: NSManagedObjectContext) {
+    init(context: NSManagedObjectContext, coordinator: TrashViewCoordinator) {
         self.context = context
+        self.coordinator = coordinator
         let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) != nil")
         dataSource = DataSource(context: context, fetchRequest: request, map: TrashItem.init)
         super.init()
@@ -33,6 +35,7 @@ final class TrashViewModel: BaseViewModel, ListViewModel {
     }
 
     func tap(item: TrashItem) {
+        coordinator.show(item.entity)
     }
 
     func edit(item: TrashItem) {
