@@ -19,6 +19,7 @@ final class CoreData {
         persistentContainer = provider.makePersistentContainer()
         duplicatesEliminator = DuplicatesEliminator.start(persistentContainer)
         entityListenersManager = EntityListenersManager.start(context: persistentContainer.viewContext)
+        deleteExpiredRemovedNotes()
     }
 
     func add(listener: any EntityListener) -> AnyCancellable {
@@ -27,5 +28,28 @@ final class CoreData {
     
     func removeCurrentDB() throws {
         try fileManager.removeCurrentDB()
+    }
+
+    private func deleteExpiredRemovedNotes() {
+        #if PRODUCTION
+        let interval: TimeInterval = -30 * 24 * 60 * 60
+        #else
+        let interval: TimeInterval = -30
+        #endif
+        let deleteDate = Date(timeIntervalSinceNow: interval)
+        let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) <= %@", args: deleteDate as CVarArg)
+        do {
+            try viewContext.performAndWait {
+                let notes = try viewContext.fetch(request)
+                for note in notes {
+                    viewContext.delete(note)
+                }
+                if viewContext.hasChanges {
+                    try viewContext.save()
+                }
+            }
+        } catch {
+            log(log: "\(error)")
+        }
     }
 }
