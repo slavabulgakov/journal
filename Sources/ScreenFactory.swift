@@ -37,7 +37,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = TrashViewCoordinator(presenter: presenter, screenFactory: self)
             let viewModel = TrashViewModel(context: coreData.viewContext, coordinator: coordinator)
-            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            return UIHostingController(rootView: TrashListView(viewModel: viewModel), title: viewModel.title)
         })
     }
 

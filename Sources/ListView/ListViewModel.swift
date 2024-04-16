@@ -17,19 +17,10 @@ protocol ListViewModel: BaseViewModel, ObservableObject {
     var context: NSManagedObjectContext { get }
     var isFolderList: Bool { get }
 
-    @MainActor
     func add()
-
-    @MainActor
     func fetch()
-    
-    @MainActor
     func tap(item: Item)
-
-    @MainActor
     func edit(item: Item)
-
-    @MainActor
     func delete(item: Item)
 }
 

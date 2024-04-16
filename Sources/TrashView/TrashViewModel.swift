@@ -1,7 +1,7 @@
 import CoreData
 import Combine
 
-final class TrashViewModel: BaseViewModel, ListViewModel {
+final class TrashViewModel: BaseViewModel {
     typealias Item = TrashItem
     var title: String = "Trash"
     var context: NSManagedObjectContext
@@ -23,21 +23,34 @@ final class TrashViewModel: BaseViewModel, ListViewModel {
         }).store(in: &cancellables)
     }
 
-    @MainActor
-    func add() {
-    }
-
-    @MainActor
     func fetch() {
         run {
             try dataSource.fetch()
         }
     }
 
+    @MainActor 
     func tap(item: TrashItem) {
         coordinator.show(item.entity)
     }
 
-    func edit(item: TrashItem) {
+    func recover(item: TrashItem) {
+        run {
+            item.entity.recoverUserDeletion()
+            if context.hasChanges {
+                try context.save()
+                fetch()
+            }
+        }
+    }
+
+    func delete(item: TrashItem) {
+        run {
+            context.delete(item.entity)
+            if context.hasChanges {
+                try context.save()
+                fetch()
+            }
+        }
     }
 }

@@ -48,4 +48,8 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     func markAsDeletedByUser() {
         deletedByUser = .now
     }
+
+    func recoverUserDeletion() {
+        deletedByUser = nil
+    }
 }

@@ -1,8 +1,6 @@
 import CoreData
 
-final class TrashItem: ListItem {
-    let canDelete: Bool = true
-    let canEdit: Bool = false
+final class TrashItem: Identifiable {
     var entity: Note
     var title: String = ""
     let id: NSManagedObjectID

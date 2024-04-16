@@ -34,7 +34,7 @@ final class CoreData {
         #if PRODUCTION
         let interval: TimeInterval = -30 * 24 * 60 * 60
         #else
-        let interval: TimeInterval = -30
+        let interval: TimeInterval = -30 * 24 * 60 * 60
         #endif
         let deleteDate = Date(timeIntervalSinceNow: interval)
         let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) <= %@", args: deleteDate as CVarArg)
