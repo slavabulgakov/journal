@@ -9,8 +9,16 @@ struct TrashListView: View {
 
     var body: some View {
         List(viewModel.items, rowContent: { item in
-            Button(item.title, action: { viewModel.tap(item: item) })
-                .swipeActions(content: { swipeActions(item: item) })
+            Button(action: { viewModel.tap(item: item) }, label: {
+                VStack(alignment: .leading) {
+                    Text(item.title)
+                    HStack {
+                        Image(systemName: "folder")
+                        Text(item.templateName)
+                    }
+                }
+            })
+            .swipeActions(content: { swipeActions(item: item) })
         })
         .onAppear(perform: viewModel.fetch)
         .navigationTitle(viewModel.title)
