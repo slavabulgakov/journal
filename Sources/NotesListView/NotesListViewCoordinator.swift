@@ -7,9 +7,9 @@ final class NotesListViewCoordinator: BaseCoordinator {
     }
     
     @MainActor
-    func addNewNote(_ template: Template) -> AnyPublisher<Note, Never> {
+    func addNewNote(_ folder: Folder) -> AnyPublisher<Note, Never> {
         presenter.presentPicker(make: { onAdded in
-            screenFactory.makeAddNoteView(template, onAdded: onAdded)
+            screenFactory.makeAddNoteView(folder, onAdded: onAdded)
         })
     }
 }

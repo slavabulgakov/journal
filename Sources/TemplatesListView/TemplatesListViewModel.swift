@@ -11,7 +11,7 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     let isFolderList = true
     @Published var dataSource: DataSource<Template, TemplateListItem>
     var items: [TemplateListItem] { dataSource.items }
-    var title: String = "Folders"
+    var title: String = "Templates"
     private let coordinator: TemplatesListViewCoordinator
     private var cancellables = [AnyCancellable]()
 

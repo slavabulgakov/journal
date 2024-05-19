@@ -9,8 +9,8 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     @Published var fields = [FieldViewModel]()
     var navigationBarBackButtonHidden: Bool { isEditMode }
     var entity: Note? { note }
-    private let fieldsViewModel: FieldsViewModel
     private let context: NSManagedObjectContext
+    private let coordinator: EditNoteViewCoordinator
     private var note: Note
     private var cancellable: AnyCancellable?
 
@@ -23,20 +23,20 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
         context = coreData.viewContext
         self.note = note
         title = note.title
-        fieldsViewModel = FieldsViewModel(context, addActionLink: coordinator.addActionLink, showFile: coordinator.showFile)
+        self.coordinator = coordinator
         super.init()
         cancellable = coreData.add(listener: self)
-        fieldsViewModel.$editFields.assign(to: &$editFields)
-        fieldsViewModel.$fields.assign(to: &$fields)
     }
 
     func add() {
-        fieldsViewModel.add()
+        editFields.append(EditFieldViewModel(context: context, addActionLink: coordinator.addActionLink, delete: { [weak self] in
+            self?.delete(item: $0)
+        }))
     }
 
     func save() {
         run {
-            note.change(title: title, data: try fieldsViewModel.data)
+            note.change(title: title, data: try makeData())
             if context.hasChanges {
                 try context.save()
             }
@@ -58,13 +58,22 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
 
     func loadFields() {
         run {
-            try fieldsViewModel.loadFields(data: note.data)
+            fields = try JSONDecoder().decode([Field].self, from: note.data).map({ FieldViewModel($0, context: context, showFile: coordinator.showFile) })
         }
     }
 
     func loadEditFields() {
         run {
-            try fieldsViewModel.loadEditFields(data: note.data)
+            editFields = try JSONDecoder().decode([Field].self, from: note.data).map({
+                try EditFieldViewModel(
+                    field: $0,
+                    context: context,
+                    addActionLink: coordinator.addActionLink,
+                    delete: { [weak self] in
+                        self?.delete(item: $0)
+                    }
+                )
+            })
         }
     }
 
@@ -77,5 +86,13 @@ final class EditNoteViewModel: BaseViewModel, NoteViewModel, EntityListener {
     
     func deleted() {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
+    }
+
+    private func delete(item: EditFieldViewModel) {
+        editFields.removeAll(where: { $0.id == item.id })
+    }
+
+    private func makeData() throws -> Data {
+        try JSONEncoder().encode(editFields.map(Field.init))
     }
 }

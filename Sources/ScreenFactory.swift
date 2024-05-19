@@ -20,12 +20,20 @@ final class ScreenFactory {
         })
     }
 
-    func makeNotesView(_ template: Template, shouldCreateNewNote: Bool) -> UIViewController {
+    func makeFoldersListView() -> UIViewController {
+        withPresenter(make: { presenter in
+            let coordinator = FoldersListViewCoordinator(presenter: presenter, screenFactory: self)
+            let viewModel = FoldersListViewModel(context: context, coordinator: coordinator)
+            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+        })
+    }
+
+    func makeNotesView(_ folder: Folder, shouldCreateNewNote: Bool) -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = NotesListViewCoordinator(presenter: presenter, screenFactory: self)
             let notesViewModel = NotesListViewModel(
                 coreData: coreData,
-                template: template,
+                folder: folder,
                 shouldCreateNewNote: shouldCreateNewNote,
                 coordinator: coordinator
             )
@@ -49,10 +57,10 @@ final class ScreenFactory {
         }
     }
     
-    func makeAddNoteView(_ template: Template, onAdded: @escaping (Note) -> Void) -> UIViewController {
+    func makeAddNoteView(_ folder: Folder, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = AddNoteViewCoordinator(presenter: presenter, screenFactory: self)
-            let noteViewModel = AddNoteViewModel(coreData: coreData, template: template, onAdded: onAdded, coordinator: coordinator)
+            let noteViewModel = AddNoteViewModel(coreData: coreData, folder: folder, onAdded: onAdded, coordinator: coordinator)
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
     }
@@ -67,6 +75,19 @@ final class ScreenFactory {
                 coordinator: coordinator
             )
             return UIHostingController(rootView: TemplateView(viewModel: templateViewModel), title: templateViewModel.title)
+        }
+    }
+
+    func makeFolderView(_ folderListItem: FolderListItem?, onEdited: @escaping (Folder) -> Void) -> UIViewController {
+        withPresenter { presenter in
+            let coordinator = FolderViewCoordinator(presenter: presenter, screenFactory: self)
+            let viewModel = FolderViewModel(
+                context: coreData.viewContext,
+                coordinator: coordinator, 
+                entity: folderListItem?.entity,
+                onEdited: onEdited
+            )
+            return UIHostingController(rootView: FolderView(viewModel: viewModel), title: viewModel.folderName)
         }
     }
 
@@ -109,7 +130,7 @@ final class ScreenFactory {
     }
     
     func makeInitialViewController() -> UIViewController {
-        let viewControllers = [makeMainView(), makeTemplatesListView()]
+        let viewControllers = [makeMainView(), makeFoldersListView()]
         let nc = UINavigationController()
         nc.setViewControllers(viewControllers, animated: false)
         return nc

@@ -6,21 +6,21 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     var context: NSManagedObjectContext { coreData.viewContext }
     var items: [NoteListItem] { dataSource.items }
     @Published var dataSource: DataSource<Note, NoteListItem>
-    @Published var template: Template
-    var title: String { template.title }
-    var entity: Template? { template }
+    @Published var folder: Folder
+    var title: String { folder.title }
+    var entity: Folder? { folder }
     private let coordinator: NotesListViewCoordinator
     private let coreData: CoreData
     private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
     @MainActor
-    init(coreData: CoreData, template: Template, shouldCreateNewNote: Bool, coordinator: NotesListViewCoordinator) {
+    init(coreData: CoreData, folder: Folder, shouldCreateNewNote: Bool, coordinator: NotesListViewCoordinator) {
         self.coreData = coreData
-        self.template = template
+        self.folder = folder
         self.coordinator = coordinator
         self.shouldCreateNewNote = shouldCreateNewNote
-        let fetchRequest = Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.template), template)
+        let fetchRequest = Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.folder), folder)
         dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: NoteListItem.init)
         super.init()
         dataSource.objectWillChange.sink(receiveValue: { [objectWillChange] _ in
@@ -31,7 +31,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
 
     @MainActor
     func add() {
-        coordinator.addNewNote(template).sink(receiveValue: { [weak coordinator] note in
+        coordinator.addNewNote(folder).sink(receiveValue: { [weak coordinator] note in
             coordinator?.show(note)
         }).store(in: &cancellables)
     }
@@ -55,9 +55,8 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     func edit(item: NoteListItem) {
     }
 
-    func updated(_ template: Template) {
-        guard template.objectID == self.template.objectID else { return }
-        self.template = template
+    func updated(_ template: Folder) {
+        self.folder = folder
     }
 
     func deleted() {

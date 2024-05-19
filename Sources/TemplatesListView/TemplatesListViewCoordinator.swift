@@ -3,7 +3,6 @@ import Combine
 final class TemplatesListViewCoordinator: BaseCoordinator {
     @MainActor
     func showNotes(_ showNotesModel: TemplatesListViewModel.ShowNotesModel) {
-        presenter.show(screenFactory.makeNotesView(showNotesModel.entity, shouldCreateNewNote: showNotesModel.shouldCreateNewNote))
     }
 
     @MainActor
