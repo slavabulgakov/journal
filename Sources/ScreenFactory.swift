@@ -52,7 +52,8 @@ final class ScreenFactory {
     func makeEditNoteView(_ note: Note) -> UIViewController {
         withPresenter { presenter in
             let coordinator = EditNoteViewCoordinator(presenter: presenter, screenFactory: self)
-            let noteViewModel = EditNoteViewModel(coreData: coreData, note: note, coordinator: coordinator)
+            let operation = EditNoteViewModelOperation(coreData: coreData, note: note, coordinator: coordinator)
+            let noteViewModel = EditNoteViewModel(context: context, operation: operation)
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
     }
@@ -60,7 +61,8 @@ final class ScreenFactory {
     func makeAddNoteView(_ folder: Folder, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = AddNoteViewCoordinator(presenter: presenter, screenFactory: self)
-            let noteViewModel = AddNoteViewModel(coreData: coreData, folder: folder, onAdded: onAdded, coordinator: coordinator)
+            let operation = AddNoteViewModelOperation(context: context, folder: folder, coordinator: coordinator, onAdded: onAdded)
+            let noteViewModel = EditNoteViewModel(context: context, operation: operation)
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
     }
