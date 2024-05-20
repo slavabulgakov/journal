@@ -1,6 +1,7 @@
 import Combine
+import Foundation
 
-final class AddNoteViewCoordinator: BaseCoordinator {
+final class NoteViewCoordinator: BaseCoordinator {
     @MainActor 
     func dismiss(_ completion: @escaping () -> Void) {
         presenter.dismiss(completion: completion)
@@ -11,5 +12,10 @@ final class AddNoteViewCoordinator: BaseCoordinator {
         presenter.presentPicker { onAdded in
             screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
         }
+    }
+
+    @MainActor
+    func showFile(_ url: URL) -> Void {
+        presenter.present(screenFactory.makeQuickLookPreviewController(url: url))
     }
 }

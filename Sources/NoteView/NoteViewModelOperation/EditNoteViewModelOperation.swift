@@ -1,25 +1,36 @@
 import Combine
 import Foundation
+import CoreData
 
 final class EditNoteViewModelOperation: NoteViewModelOperation, EntityListener, ObservableObject {
-    var isEditMode = CurrentValueSubject<Bool, Never>(false)
+    var mode: CurrentValueSubject<NoteViewModel.Mode, Never>
     var title: String { note.title }
     var entity: Note? { note }
     var data: Data? { note.data }
-    var noteDidUpdate: (() -> Void)?
-    private let coordinator: EditNoteViewCoordinator
+    private let coordinator: NoteViewCoordinator
+    private let coreData: CoreData
     private var note: Note
     private var cancellable: AnyCancellable?
+    private var context: NSManagedObjectContext { coreData.viewContext }
 
-    init(coreData: CoreData, note: Note, coordinator: EditNoteViewCoordinator) {
+    init(coreData: CoreData, note: Note, coordinator: NoteViewCoordinator) {
         self.note = note
         self.coordinator = coordinator
+        self.coreData = coreData
+        mode = CurrentValueSubject(.view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator)))
         cancellable = coreData.add(listener: self)
     }
 
     func updated(_ entity: Note) {
         self.note = entity
-        noteDidUpdate?()
+        switch mode.value {
+        case .edit(let viewModel):
+            viewModel.title = note.title
+            viewModel.input = note.data
+        case .view(let viewModel):
+            viewModel.title = note.title
+            viewModel.input = note.data
+        }
     }
 
     func deleted() {
@@ -27,23 +38,27 @@ final class EditNoteViewModelOperation: NoteViewModelOperation, EntityListener, 
     }
 
     func edit() {
-        isEditMode.value = true
+        mode.value = .edit(NoteViewModel.EditNoteViewModel(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator))
     }
 
-    func save() -> Note {
-        isEditMode.value = false
-        return note
+    func save() throws  {
+        guard case .edit(let viewModel) = mode.value else {
+            throw JournalError.unexpected()
+        }
+
+        note.change(title: viewModel.title, data: try viewModel.output)
+        if context.hasChanges {
+            try context.save()
+        }
+
+        mode.value = .view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator))
     }
 
     func cancel() {
-        isEditMode.value = false
-    }
+        if context.hasChanges {
+            context.rollback()
+        }
 
-    func addActionLink() -> AnyPublisher<ActionLinksListItem, Never> {
-        coordinator.addActionLink()
-    }
-
-    func showFile(_ url: URL) -> Void {
-        coordinator.showFile(url)
+        mode.value = .view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator))
     }
 }

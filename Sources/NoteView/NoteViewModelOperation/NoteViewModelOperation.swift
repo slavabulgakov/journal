@@ -5,11 +5,8 @@ import Foundation
 protocol NoteViewModelOperation: AnyObject {
     var title: String { get }
     var data: Data? { get }
-    var isEditMode: CurrentValueSubject<Bool, Never> { get }
-    var noteDidUpdate: (() -> Void)? { get set }
+    var mode: CurrentValueSubject<NoteViewModel.Mode, Never> { get }
     func edit()
-    func save() -> Note
+    func save() throws
     func cancel()
-    func addActionLink() -> AnyPublisher<ActionLinksListItem, Never>
-    func showFile(_ url: URL) -> Void
 }
