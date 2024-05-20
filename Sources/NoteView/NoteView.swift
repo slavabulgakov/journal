@@ -1,8 +1,8 @@
 import SwiftUI
 import CoreData
 
-struct NoteView<T: NoteViewModel>: View {
-    @ObservedObject var viewModel: T
+struct NoteView: View {
+    @ObservedObject var viewModel: NoteViewModel
     @FocusState private var focused: Bool
 
     var body: some View {
