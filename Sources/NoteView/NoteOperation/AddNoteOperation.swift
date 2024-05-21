@@ -1,7 +1,7 @@
 import Combine
 import CoreData
 
-final class AddNoteViewModelOperation: NoteViewModelOperation {
+final class AddNoteOperation: NoteOperation {
     var mode: CurrentValueSubject<NoteViewModel.Mode, Never>
     let title = ""
     let folder: Folder

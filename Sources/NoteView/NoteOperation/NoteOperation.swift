@@ -2,7 +2,7 @@ import Combine
 import Foundation
 
 @MainActor
-protocol NoteViewModelOperation: AnyObject {
+protocol NoteOperation: AnyObject {
     var title: String { get }
     var data: Data? { get }
     var mode: CurrentValueSubject<NoteViewModel.Mode, Never> { get }

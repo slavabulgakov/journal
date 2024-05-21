@@ -8,10 +8,10 @@ final class NoteViewModel: BaseViewModel {
     var navigationBarBackButtonHidden: Bool {
         mode.isEditMode
     }
-    private let operation: NoteViewModelOperation
+    private let operation: NoteOperation
 
     @MainActor
-    init(operation: NoteViewModelOperation) {
+    init(operation: NoteOperation) {
         self.operation = operation
         mode = operation.mode.value
         super.init()

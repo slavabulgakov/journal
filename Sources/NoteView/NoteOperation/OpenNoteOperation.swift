@@ -2,7 +2,7 @@ import Combine
 import Foundation
 import CoreData
 
-final class EditNoteViewModelOperation: NoteViewModelOperation, EntityListener, ObservableObject {
+final class OpenNoteOperation: NoteOperation, EntityListener, ObservableObject {
     var mode: CurrentValueSubject<NoteViewModel.Mode, Never>
     var title: String { note.title }
     var entity: Note? { note }
