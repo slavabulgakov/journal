@@ -17,7 +17,7 @@ final class OpenNoteOperation: NoteOperation, EntityListener, ObservableObject {
         self.note = note
         self.coordinator = coordinator
         self.coreData = coreData
-        mode = CurrentValueSubject(.view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator)))
+        mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator)))
         cancellable = coreData.add(listener: self)
     }
 
@@ -38,7 +38,7 @@ final class OpenNoteOperation: NoteOperation, EntityListener, ObservableObject {
     }
 
     func edit() {
-        mode.value = .edit(NoteViewModel.EditNoteViewModel(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator))
+        mode.value = .edit(NoteViewModel.EditNoteViewModel(title: note.title, data: note.data, context: context, coordinator: coordinator))
     }
 
     func save() throws  {
@@ -51,7 +51,7 @@ final class OpenNoteOperation: NoteOperation, EntityListener, ObservableObject {
             try context.save()
         }
 
-        mode.value = .view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator))
+        mode.value = .view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: context, coordinator: coordinator))
     }
 
     func cancel() {
@@ -59,6 +59,6 @@ final class OpenNoteOperation: NoteOperation, EntityListener, ObservableObject {
             context.rollback()
         }
 
-        mode.value = .view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator))
+        mode.value = .view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: context, coordinator: coordinator))
     }
 }

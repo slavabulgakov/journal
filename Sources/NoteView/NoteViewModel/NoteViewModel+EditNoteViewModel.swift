@@ -18,7 +18,7 @@ extension NoteViewModel {
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
 
-        init(title: String, data: Data? = nil, context: NSManagedObjectContext, coordinator: NoteViewCoordinator) {
+        init(title: String, data: Data?, context: NSManagedObjectContext, coordinator: NoteViewCoordinator) {
             self.title = title
             self.input = data
             self.context = context
