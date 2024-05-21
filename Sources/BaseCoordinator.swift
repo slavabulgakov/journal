@@ -1,3 +1,4 @@
+@MainActor
 class BaseCoordinator {
     let presenter: Presenter
     let screenFactory: ScreenFactory

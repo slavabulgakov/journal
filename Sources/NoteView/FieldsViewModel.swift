@@ -2,12 +2,13 @@ import SwiftUI
 import CoreData
 import Combine
 
+@MainActor
 final class FieldsViewModel: ObservableObject {
     @Published var editFields = [EditFieldViewModel]()
     @Published var fields = [FieldViewModel]()
     var data: Data {
         get throws {
-            try JSONEncoder().encode(editFields.map(Field.init))
+            try JSONEncoder().encode(editFields.map(makeField))
         }
     }
     private let context: NSManagedObjectContext
@@ -49,5 +50,19 @@ final class FieldsViewModel: ObservableObject {
                 }
             )
         })
+    }
+
+    private func makeField(_ field: EditFieldViewModel) throws -> Field {
+        let kind: Field.Kind
+        switch field.kind {
+        case .text(let value): kind = .text(value.value)
+        case .number(let value): kind = .number(value.value)
+        case .note(let value): kind = .note(value.value)
+        case .actionLink(let link): kind = .actionLink(linkId: link.link.id, values: link.values.map(\.value))
+        case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
+        case .unsupported: throw JournalError.unexpected(localizedDescription: "Cannot save the field with unsupported type.")
+        }
+
+        return Field(id: field.id, title: field.title, kind: kind)
     }
 }

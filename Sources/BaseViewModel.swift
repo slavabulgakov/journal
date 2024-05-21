@@ -1,5 +1,6 @@
 import SwiftUI
 
+@MainActor
 class BaseViewModel: ObservableObject {
     @Published var error: Error?
 
