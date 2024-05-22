@@ -8,30 +8,30 @@ final class NoteViewModel: BaseViewModel {
     var navigationBarBackButtonHidden: Bool {
         mode.isEditMode
     }
-    private let operation: NoteOperation
+    private let strategy: NoteStrategy
 
     @MainActor
-    init(operation: NoteOperation) {
-        self.operation = operation
-        mode = operation.mode.value
+    init(strategy: NoteStrategy) {
+        self.strategy = strategy
+        mode = strategy.mode.value
         super.init()
-        operation.mode.assign(to: &$mode)
+        strategy.mode.assign(to: &$mode)
     }
 
     @MainActor
     func save() {
         run {
-            try operation.save()
+            try strategy.save()
         }
     }
 
     @MainActor
     func edit() {
-        operation.edit()
+        strategy.edit()
     }
     
     @MainActor
     func cancel() {
-        operation.cancel()
+        strategy.cancel()
     }
 }

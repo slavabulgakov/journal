@@ -2,7 +2,7 @@ import Combine
 import Foundation
 import CoreData
 
-final class OpenNoteOperation: NoteOperation, EntityListener, ObservableObject {
+final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
     let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
     var title: String { note.title }
     var entity: Note? { note }

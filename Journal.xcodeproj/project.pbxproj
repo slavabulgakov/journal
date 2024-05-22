@@ -63,9 +63,9 @@
 		DE1C94292B8487A9002B07B4 /* ValueFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */; };
 		DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20039F2B0ACA80002A6425 /* Duplicatable.swift */; };
 		DE256EA02B4DBC31001344CD /* EntityListenersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE256E9F2B4DBC31001344CD /* EntityListenersManager.swift */; };
-		DE2713B72BF9D31B00C378DD /* OpenNoteOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713B62BF9D31B00C378DD /* OpenNoteOperation.swift */; };
-		DE2713B92BF9F54400C378DD /* NoteOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713B82BF9F54400C378DD /* NoteOperation.swift */; };
-		DE2713BB2BF9F58200C378DD /* AddNoteOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713BA2BF9F58200C378DD /* AddNoteOperation.swift */; };
+		DE2713B72BF9D31B00C378DD /* OpenNoteStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713B62BF9D31B00C378DD /* OpenNoteStrategy.swift */; };
+		DE2713B92BF9F54400C378DD /* NoteStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713B82BF9F54400C378DD /* NoteStrategy.swift */; };
+		DE2713BB2BF9F58200C378DD /* AddNoteStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713BA2BF9F58200C378DD /* AddNoteStrategy.swift */; };
 		DE2713BE2BFB3BA400C378DD /* NoteViewModel+Mode.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713BD2BFB3BA400C378DD /* NoteViewModel+Mode.swift */; };
 		DE2713C12BFB3BE400C378DD /* NoteViewModel+ViewNoteViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713C02BFB3BE400C378DD /* NoteViewModel+ViewNoteViewModel.swift */; };
 		DE2713C32BFB3C1900C378DD /* NoteViewModel+EditNoteViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713C22BFB3C1800C378DD /* NoteViewModel+EditNoteViewModel.swift */; };
@@ -181,9 +181,9 @@
 		DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueFetcher.swift; sourceTree = "<group>"; };
 		DE20039F2B0ACA80002A6425 /* Duplicatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Duplicatable.swift; sourceTree = "<group>"; };
 		DE256E9F2B4DBC31001344CD /* EntityListenersManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityListenersManager.swift; sourceTree = "<group>"; };
-		DE2713B62BF9D31B00C378DD /* OpenNoteOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenNoteOperation.swift; sourceTree = "<group>"; };
-		DE2713B82BF9F54400C378DD /* NoteOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteOperation.swift; sourceTree = "<group>"; };
-		DE2713BA2BF9F58200C378DD /* AddNoteOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddNoteOperation.swift; sourceTree = "<group>"; };
+		DE2713B62BF9D31B00C378DD /* OpenNoteStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenNoteStrategy.swift; sourceTree = "<group>"; };
+		DE2713B82BF9F54400C378DD /* NoteStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteStrategy.swift; sourceTree = "<group>"; };
+		DE2713BA2BF9F58200C378DD /* AddNoteStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddNoteStrategy.swift; sourceTree = "<group>"; };
 		DE2713BD2BFB3BA400C378DD /* NoteViewModel+Mode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NoteViewModel+Mode.swift"; sourceTree = "<group>"; };
 		DE2713C02BFB3BE400C378DD /* NoteViewModel+ViewNoteViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NoteViewModel+ViewNoteViewModel.swift"; sourceTree = "<group>"; };
 		DE2713C22BFB3C1800C378DD /* NoteViewModel+EditNoteViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NoteViewModel+EditNoteViewModel.swift"; sourceTree = "<group>"; };
@@ -502,9 +502,9 @@
 		DE2713BC2BF9F5B600C378DD /* NoteOperation */ = {
 			isa = PBXGroup;
 			children = (
-				DE2713B62BF9D31B00C378DD /* OpenNoteOperation.swift */,
-				DE2713B82BF9F54400C378DD /* NoteOperation.swift */,
-				DE2713BA2BF9F58200C378DD /* AddNoteOperation.swift */,
+				DE2713B62BF9D31B00C378DD /* OpenNoteStrategy.swift */,
+				DE2713B82BF9F54400C378DD /* NoteStrategy.swift */,
+				DE2713BA2BF9F58200C378DD /* AddNoteStrategy.swift */,
 			);
 			path = NoteOperation;
 			sourceTree = "<group>";
@@ -723,7 +723,7 @@
 				76DE5C4D29C230D200923F0D /* SchemeViewModel.swift in Sources */,
 				766481A629C2110500F0FE1C /* TemplateListItem.swift in Sources */,
 				7664819F29C2110500F0FE1C /* ActionLinkViewModel.swift in Sources */,
-				DE2713BB2BF9F58200C378DD /* AddNoteOperation.swift in Sources */,
+				DE2713BB2BF9F58200C378DD /* AddNoteStrategy.swift in Sources */,
 				DE4E187B2B1A46A70095A389 /* DebugDuplicationViewModel.swift in Sources */,
 				DE2882572BE0D0DD003D27CD /* FolderViewModel.swift in Sources */,
 				DE4753952B20625F0011B319 /* DebugActionLinksListItem.swift in Sources */,
@@ -741,7 +741,7 @@
 				DEF4B5FC2AC416CC00A06A94 /* DebugPanelViewModel.swift in Sources */,
 				DE5AD4B32BA57E4F000CE14E /* ActionLinkViewCoordinator.swift in Sources */,
 				76DE5C5B29C232A200923F0D /* FieldView.swift in Sources */,
-				DE2713B92BF9F54400C378DD /* NoteOperation.swift in Sources */,
+				DE2713B92BF9F54400C378DD /* NoteStrategy.swift in Sources */,
 				DE2713CA2BFB3CBA00C378DD /* NoteView+ViewNoteView.swift in Sources */,
 				76619B8929F5A7F000C78B52 /* Managed.swift in Sources */,
 				DE041C0A2BBDBFC50092D8DF /* TrashItem.swift in Sources */,
@@ -757,7 +757,7 @@
 				DE126DD82BE0D2D200EFE479 /* FolderViewCoordinator.swift in Sources */,
 				76DE5C5029C2316900923F0D /* NoteListItem.swift in Sources */,
 				DE2713C82BFB3CAF00C378DD /* NoteView.swift in Sources */,
-				DE2713B72BF9D31B00C378DD /* OpenNoteOperation.swift in Sources */,
+				DE2713B72BF9D31B00C378DD /* OpenNoteStrategy.swift in Sources */,
 				7697911329E2EB32004A9BEC /* SchemeListItem.swift in Sources */,
 				DE8BA0CC2A764A1E003E9467 /* QuickLookPreviewController.swift in Sources */,
 				DEDFB1BC2BDABB7100FD4B76 /* FolderListItem.swift in Sources */,
