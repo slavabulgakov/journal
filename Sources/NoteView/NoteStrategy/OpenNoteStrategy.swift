@@ -13,7 +13,7 @@ final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
     private var cancellable: AnyCancellable?
     private var context: NSManagedObjectContext { coreData.viewContext }
 
-    init(coreData: CoreData, note: Note, coordinator: NoteViewCoordinator) {
+    init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator) {
         self.note = note
         self.coordinator = coordinator
         self.coreData = coreData
@@ -38,7 +38,7 @@ final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
     }
 
     func edit() {
-        mode.value = .edit(NoteViewModel.EditNoteViewModel(title: note.title, data: note.data, context: context, coordinator: coordinator))
+        mode.value = .edit(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
     }
 
     func save() throws  {
@@ -51,7 +51,7 @@ final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
             try context.save()
         }
 
-        mode.value = .view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: context, coordinator: coordinator))
+        mode.value = .view(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
     }
 
     func cancel() {
@@ -59,6 +59,6 @@ final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
             context.rollback()
         }
 
-        mode.value = .view(NoteViewModel.ViewNoteViewModel(title: note.title, data: note.data, context: context, coordinator: coordinator))
+        mode.value = .view(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
     }
 }

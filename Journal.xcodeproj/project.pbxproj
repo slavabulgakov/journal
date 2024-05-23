@@ -439,7 +439,7 @@
 				DE2713BF2BFB3BC900C378DD /* NoteViewModel */,
 				DE5AD4BE2BA5CD8F000CE14E /* NoteViewCoordinator.swift */,
 				DECD3DFB2A3F77BB001B98BE /* FieldsViewModel.swift */,
-				DE2713BC2BF9F5B600C378DD /* NoteOperation */,
+				DE2713BC2BF9F5B600C378DD /* NoteStrategy */,
 			);
 			path = NoteView;
 			sourceTree = "<group>";
@@ -499,14 +499,14 @@
 			path = EditFieldView;
 			sourceTree = "<group>";
 		};
-		DE2713BC2BF9F5B600C378DD /* NoteOperation */ = {
+		DE2713BC2BF9F5B600C378DD /* NoteStrategy */ = {
 			isa = PBXGroup;
 			children = (
 				DE2713B62BF9D31B00C378DD /* OpenNoteStrategy.swift */,
 				DE2713B82BF9F54400C378DD /* NoteStrategy.swift */,
 				DE2713BA2BF9F58200C378DD /* AddNoteStrategy.swift */,
 			);
-			path = NoteOperation;
+			path = NoteStrategy;
 			sourceTree = "<group>";
 		};
 		DE2713BF2BFB3BC900C378DD /* NoteViewModel */ = {

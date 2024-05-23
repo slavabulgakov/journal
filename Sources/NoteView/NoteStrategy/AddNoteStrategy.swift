@@ -10,12 +10,13 @@ final class AddNoteStrategy: NoteStrategy {
     private let coordinator: NoteViewCoordinator
     private let onAdded: (Note) -> Void
 
-    init(context: NSManagedObjectContext, folder: Folder, coordinator: NoteViewCoordinator, onAdded: @escaping (Note) -> Void) {
+    init(_ context: NSManagedObjectContext, folder: Folder, coordinator: NoteViewCoordinator, onAdded: @escaping (Note) -> Void) {
         self.folder = folder
         self.context = context
         self.coordinator = coordinator
         self.onAdded = onAdded
-        mode = CurrentValueSubject(.edit(.init(title: folder.template?.title ?? "", data: folder.template?.data, context: context, coordinator: coordinator)))
+        let template = folder.template
+        mode = CurrentValueSubject(.edit(.init(title: template?.title ?? "", data: template?.data, context: context, coordinator: coordinator)))
     }
 
     func edit() {}

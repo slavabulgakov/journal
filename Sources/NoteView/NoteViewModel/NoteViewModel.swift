@@ -11,7 +11,7 @@ final class NoteViewModel: BaseViewModel {
     private let strategy: NoteStrategy
 
     @MainActor
-    init(strategy: NoteStrategy) {
+    init(_ strategy: NoteStrategy) {
         self.strategy = strategy
         mode = strategy.mode.value
         super.init()
