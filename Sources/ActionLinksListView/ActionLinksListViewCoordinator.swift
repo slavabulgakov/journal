@@ -2,12 +2,12 @@ import Combine
 
 final class ActionLinksListViewCoordinator: BaseCoordinator {
     @MainActor 
-    func show(_ item: ActionLinksListItem) {
-        presenter.show(screenFactory.makeActionLinkView(item, isEditMode: true, onAdded: { _ in }))
+    func show(_ actionLink: ActionLink) {
+        presenter.show(screenFactory.makeActionLinkView(actionLink, isEditMode: true, onAdded: { _ in }))
     }
 
     @MainActor 
-    func add() -> AnyPublisher<ActionLinksListItem, Never> {
+    func add() -> AnyPublisher<ActionLink, Never> {
         presenter.presentPicker(make: { onAdded in
             screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
         })

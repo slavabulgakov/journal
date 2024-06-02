@@ -2,14 +2,14 @@ import Combine
 
 final class ActionLinkViewCoordinator: BaseCoordinator {
     @MainActor 
-    func selectScheme() -> AnyPublisher<SchemeListItem, Never> {
+    func selectScheme() -> AnyPublisher<Scheme, Never> {
         presenter.presentPicker(make: screenFactory.makeSchemesListView)
     }
 
     @MainActor 
-    func editScheme(_ schemeListItem: SchemeListItem) -> AnyPublisher<Void, Never> {
+    func editScheme(_ scheme: Scheme) -> AnyPublisher<Void, Never> {
         presenter.presentPicker(make: { back in
-            screenFactory.makeSchemeView(schemeListItem, back: { back(()) })
+            screenFactory.makeSchemeView(scheme, back: { back(()) })
         })
     }
 

@@ -1,21 +1,33 @@
 import SwiftUI
 
 struct ListItemView<T: ListItem>: View {
-    @ObservedObject var item: T
-    private let systemImage: String?
-    private let tap: (T) -> Void
+    private let item: T
 
-    init(item: T, systemImage: String?, tap: @escaping (T) -> Void) {
-        self.systemImage = systemImage
-        self.tap = tap
+    init(item: T) {
         self.item = item
     }
 
     var body: some View {
-        if let systemImage = systemImage {
-            Button(action: { tap(item) }, label: { Label(item.title, systemImage: systemImage)})
-        } else {
-            Button(item.title, action: { tap(item) })
+        Group {
+            if let systemImage = item.systemImage {
+                Button(action: { item.tap() }, label: { Label(item.title, systemImage: systemImage)})
+            } else {
+                Button(item.title, action: { item.tap() })
+            }
+        }.swipeActions(content: { swipeActions(item: item) })
+    }
+
+    @ViewBuilder
+    private func swipeActions(item: T) -> some View {
+        if let delete = item.delete {
+            Button(role: .destructive, action: {
+                delete()
+            }, label: { Label("delete", systemImage: "trash") })
+        }
+        if let edit = item.edit {
+            Button(action: {
+                edit()
+            }, label: { Label("edit", systemImage: "pencil") }).tint(.orange)
         }
     }
 }

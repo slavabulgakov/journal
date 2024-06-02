@@ -26,14 +26,14 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         } ?? []
     }
     private let _delete: (EditFieldViewModel) -> Void
-    private let _addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
+    private let _addActionLink: () -> AnyPublisher<ActionLink, Never>
     private var _kinds = Set<Kind>()
     private var cancellables = [AnyCancellable]()
 
     init(
         field: Field,
         context: NSManagedObjectContext,
-        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
+        addActionLink: @escaping () -> AnyPublisher<ActionLink, Never>,
         delete: @escaping (EditFieldViewModel) -> Void
     ) throws {
         self.id = field.id
@@ -48,7 +48,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
 
     init(
         context: NSManagedObjectContext,
-        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
+        addActionLink: @escaping () -> AnyPublisher<ActionLink, Never>,
         delete: @escaping (EditFieldViewModel) -> Void
     ) {
         self.id = UUID()
@@ -67,8 +67,8 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     }
 
     func addActionLink() {
-        _addActionLink().sink { [weak self] item in
-            self?.kind = .actionLink(.init(link: item.entity, values: []))
+        _addActionLink().sink { [weak self] entity in
+            self?.kind = .actionLink(.init(link: entity, values: []))
         }.store(in: &cancellables)
     }
     

@@ -40,21 +40,21 @@
 		768053982A1AA8490080598B /* DataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768053972A1AA8490080598B /* DataSource.swift */; };
 		768573B029CE175200945BB4 /* Optional.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768573AF29CE175200945BB4 /* Optional.swift */; };
 		7697911129E17D19004A9BEC /* MainListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7697911029E17D19004A9BEC /* MainListView.swift */; };
-		7697911329E2EB32004A9BEC /* SchemeListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7697911229E2EB32004A9BEC /* SchemeListItem.swift */; };
+		7697911329E2EB32004A9BEC /* ActionLinkViewModel+SchemeListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7697911229E2EB32004A9BEC /* ActionLinkViewModel+SchemeListItem.swift */; };
 		76B614572A0FE0E1002DC470 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B614562A0FE0E1002DC470 /* Log.swift */; };
 		76C5EAC629DC836F009AC1C4 /* Presenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C5EAC529DC836F009AC1C4 /* Presenter.swift */; };
 		76DE5C4A29C2307B00923F0D /* TemplateViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C4929C2307B00923F0D /* TemplateViewModel.swift */; };
 		76DE5C4D29C230D200923F0D /* SchemeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C4C29C230D200923F0D /* SchemeViewModel.swift */; };
-		76DE5C5029C2316900923F0D /* NoteListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C4F29C2316900923F0D /* NoteListItem.swift */; };
+		76DE5C5029C2316900923F0D /* NotesListViewModel+NoteListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C4F29C2316900923F0D /* NotesListViewModel+NoteListItem.swift */; };
 		76DE5C5429C231F000923F0D /* MainListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C5329C231F000923F0D /* MainListItem.swift */; };
 		76DE5C5829C2323800923F0D /* NoteViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C5729C2323800923F0D /* NoteViewModel.swift */; };
 		76DE5C5B29C232A200923F0D /* FieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C5A29C232A200923F0D /* FieldView.swift */; };
-		76DE5C5D29C232E200923F0D /* ActionLinksListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C5C29C232E200923F0D /* ActionLinksListItem.swift */; };
+		76DE5C5D29C232E200923F0D /* ActionLinksListViewModel+ActionLinksListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C5C29C232E200923F0D /* ActionLinksListViewModel+ActionLinksListItem.swift */; };
 		76DE5C6029C2338900923F0D /* EditFieldViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C5F29C2338900923F0D /* EditFieldViewModel.swift */; };
 		76DE5C6329C234B500923F0D /* Field.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C6229C234B500923F0D /* Field.swift */; };
 		76DE5C6529C2350700923F0D /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C6429C2350700923F0D /* Action.swift */; };
 		DE041C082BBDBF6B0092D8DF /* TrashViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE041C072BBDBF6B0092D8DF /* TrashViewModel.swift */; };
-		DE041C0A2BBDBFC50092D8DF /* TrashItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE041C092BBDBFC50092D8DF /* TrashItem.swift */; };
+		DE041C0A2BBDBFC50092D8DF /* TrashViewModel+TrashItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE041C092BBDBFC50092D8DF /* TrashViewModel+TrashItem.swift */; };
 		DE0ADEDF2AA9D1DF009FB6B8 /* JournalError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */; };
 		DE0B81432B89C910009D0030 /* Collection+safe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0B81422B89C910009D0030 /* Collection+safe.swift */; };
 		DE0B81452B8A07E6009D0030 /* KeyboardPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0B81442B8A07E6009D0030 /* KeyboardPickerView.swift */; };
@@ -77,7 +77,7 @@
 		DE2E51262BDA38E80042F4D9 /* Folder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2E51252BDA38E80042F4D9 /* Folder.swift */; };
 		DE4359902BBB29A100061986 /* Deletable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE43598F2BBB29A100061986 /* Deletable.swift */; };
 		DE4359922BBB2A1200061986 /* Managed+Duplicatable&Deletable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4359912BBB2A1200061986 /* Managed+Duplicatable&Deletable.swift */; };
-		DE4753952B20625F0011B319 /* DebugActionLinksListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4753942B20625F0011B319 /* DebugActionLinksListItem.swift */; };
+		DE4753952B20625F0011B319 /* DebugDuplicationViewModel+DebugActionLinksListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4753942B20625F0011B319 /* DebugDuplicationViewModel+DebugActionLinksListItem.swift */; };
 		DE4770412A291CE1008B4602 /* JournalWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4770402A291CE1008B4602 /* JournalWindow.swift */; };
 		DE4E187B2B1A46A70095A389 /* DebugDuplicationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4E187A2B1A46A70095A389 /* DebugDuplicationViewModel.swift */; };
 		DE51BBFA2BBF1412001784AA /* TrashViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE51BBF92BBF1412001784AA /* TrashViewCoordinator.swift */; };
@@ -101,13 +101,14 @@
 		DE87D2D92A9B897E00AE0244 /* PhotosPickerModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE87D2D82A9B897E00AE0244 /* PhotosPickerModifier.swift */; };
 		DE8BA0CC2A764A1E003E9467 /* QuickLookPreviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8BA0CB2A764A1E003E9467 /* QuickLookPreviewController.swift */; };
 		DE8FB27D2B4A9C6B001E0318 /* DuplicatesEliminator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8FB27C2B4A9C6B001E0318 /* DuplicatesEliminator.swift */; };
+		DEAA0EB22C0CA32C00A3619E /* SchemesListViewModel+SchemeListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA0EB12C0CA32C00A3619E /* SchemesListViewModel+SchemeListItem.swift */; };
 		DEB831982B9C38E000966944 /* MainActor+Assume.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB831972B9C38E000966944 /* MainActor+Assume.swift */; };
 		DECAF8022BA6CBC400C7C89F /* TemplateViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECAF8012BA6CBC400C7C89F /* TemplateViewCoordinator.swift */; };
 		DECAF8042BA6DE7900C7C89F /* SchemesListViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECAF8032BA6DE7900C7C89F /* SchemesListViewCoordinator.swift */; };
 		DECD3DFC2A3F77BB001B98BE /* FieldsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECD3DFB2A3F77BB001B98BE /* FieldsViewModel.swift */; };
 		DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED08EFB2A34A0E4004A4177 /* TextInput.swift */; };
 		DEDFB1BA2BDABB1C00FD4B76 /* FoldersListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDFB1B92BDABB1C00FD4B76 /* FoldersListViewModel.swift */; };
-		DEDFB1BC2BDABB7100FD4B76 /* FolderListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDFB1BB2BDABB7100FD4B76 /* FolderListItem.swift */; };
+		DEDFB1BC2BDABB7100FD4B76 /* FoldersListViewModel+FolderListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDFB1BB2BDABB7100FD4B76 /* FoldersListViewModel+FolderListItem.swift */; };
 		DEDFB1BF2BDABBF900FD4B76 /* FoldersListViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDFB1BE2BDABBF900FD4B76 /* FoldersListViewCoordinator.swift */; };
 		DEE6C66E2B299A07008445A1 /* DebugDuplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66D2B299A07008445A1 /* DebugDuplicationView.swift */; };
 		DEE6C6702B299A92008445A1 /* DebugDuplicationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */; };
@@ -158,21 +159,21 @@
 		768573AF29CE175200945BB4 /* Optional.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Optional.swift; sourceTree = "<group>"; };
 		7692D2FE293D33D6003FCC13 /* Journal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Journal.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7697911029E17D19004A9BEC /* MainListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainListView.swift; sourceTree = "<group>"; };
-		7697911229E2EB32004A9BEC /* SchemeListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemeListItem.swift; sourceTree = "<group>"; };
+		7697911229E2EB32004A9BEC /* ActionLinkViewModel+SchemeListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ActionLinkViewModel+SchemeListItem.swift"; sourceTree = "<group>"; };
 		76B614562A0FE0E1002DC470 /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
 		76C5EAC529DC836F009AC1C4 /* Presenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Presenter.swift; sourceTree = "<group>"; };
 		76DE5C4929C2307B00923F0D /* TemplateViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateViewModel.swift; sourceTree = "<group>"; };
 		76DE5C4C29C230D200923F0D /* SchemeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemeViewModel.swift; sourceTree = "<group>"; };
-		76DE5C4F29C2316900923F0D /* NoteListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteListItem.swift; sourceTree = "<group>"; };
+		76DE5C4F29C2316900923F0D /* NotesListViewModel+NoteListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotesListViewModel+NoteListItem.swift"; sourceTree = "<group>"; };
 		76DE5C5329C231F000923F0D /* MainListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainListItem.swift; sourceTree = "<group>"; };
 		76DE5C5729C2323800923F0D /* NoteViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewModel.swift; sourceTree = "<group>"; };
 		76DE5C5A29C232A200923F0D /* FieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldView.swift; sourceTree = "<group>"; };
-		76DE5C5C29C232E200923F0D /* ActionLinksListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionLinksListItem.swift; sourceTree = "<group>"; };
+		76DE5C5C29C232E200923F0D /* ActionLinksListViewModel+ActionLinksListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ActionLinksListViewModel+ActionLinksListItem.swift"; sourceTree = "<group>"; };
 		76DE5C5F29C2338900923F0D /* EditFieldViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditFieldViewModel.swift; sourceTree = "<group>"; };
 		76DE5C6229C234B500923F0D /* Field.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Field.swift; sourceTree = "<group>"; };
 		76DE5C6429C2350700923F0D /* Action.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Action.swift; sourceTree = "<group>"; };
 		DE041C072BBDBF6B0092D8DF /* TrashViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrashViewModel.swift; sourceTree = "<group>"; };
-		DE041C092BBDBFC50092D8DF /* TrashItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrashItem.swift; sourceTree = "<group>"; };
+		DE041C092BBDBFC50092D8DF /* TrashViewModel+TrashItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TrashViewModel+TrashItem.swift"; sourceTree = "<group>"; };
 		DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalError.swift; sourceTree = "<group>"; };
 		DE0B81422B89C910009D0030 /* Collection+safe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collection+safe.swift"; sourceTree = "<group>"; };
 		DE0B81442B8A07E6009D0030 /* KeyboardPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardPickerView.swift; sourceTree = "<group>"; };
@@ -195,7 +196,7 @@
 		DE2E51252BDA38E80042F4D9 /* Folder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folder.swift; sourceTree = "<group>"; };
 		DE43598F2BBB29A100061986 /* Deletable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deletable.swift; sourceTree = "<group>"; };
 		DE4359912BBB2A1200061986 /* Managed+Duplicatable&Deletable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Managed+Duplicatable&Deletable.swift"; sourceTree = "<group>"; };
-		DE4753942B20625F0011B319 /* DebugActionLinksListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugActionLinksListItem.swift; sourceTree = "<group>"; };
+		DE4753942B20625F0011B319 /* DebugDuplicationViewModel+DebugActionLinksListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DebugDuplicationViewModel+DebugActionLinksListItem.swift"; sourceTree = "<group>"; };
 		DE4770402A291CE1008B4602 /* JournalWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalWindow.swift; sourceTree = "<group>"; };
 		DE4E187A2B1A46A70095A389 /* DebugDuplicationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationViewModel.swift; sourceTree = "<group>"; };
 		DE51BBF92BBF1412001784AA /* TrashViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrashViewCoordinator.swift; sourceTree = "<group>"; };
@@ -219,13 +220,14 @@
 		DE87D2D82A9B897E00AE0244 /* PhotosPickerModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotosPickerModifier.swift; sourceTree = "<group>"; };
 		DE8BA0CB2A764A1E003E9467 /* QuickLookPreviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLookPreviewController.swift; sourceTree = "<group>"; };
 		DE8FB27C2B4A9C6B001E0318 /* DuplicatesEliminator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicatesEliminator.swift; sourceTree = "<group>"; };
+		DEAA0EB12C0CA32C00A3619E /* SchemesListViewModel+SchemeListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SchemesListViewModel+SchemeListItem.swift"; sourceTree = "<group>"; };
 		DEB831972B9C38E000966944 /* MainActor+Assume.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MainActor+Assume.swift"; sourceTree = "<group>"; };
 		DECAF8012BA6CBC400C7C89F /* TemplateViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateViewCoordinator.swift; sourceTree = "<group>"; };
 		DECAF8032BA6DE7900C7C89F /* SchemesListViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemesListViewCoordinator.swift; sourceTree = "<group>"; };
 		DECD3DFB2A3F77BB001B98BE /* FieldsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldsViewModel.swift; sourceTree = "<group>"; };
 		DED08EFB2A34A0E4004A4177 /* TextInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInput.swift; sourceTree = "<group>"; };
 		DEDFB1B92BDABB1C00FD4B76 /* FoldersListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersListViewModel.swift; sourceTree = "<group>"; };
-		DEDFB1BB2BDABB7100FD4B76 /* FolderListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderListItem.swift; sourceTree = "<group>"; };
+		DEDFB1BB2BDABB7100FD4B76 /* FoldersListViewModel+FolderListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FoldersListViewModel+FolderListItem.swift"; sourceTree = "<group>"; };
 		DEDFB1BE2BDABBF900FD4B76 /* FoldersListViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersListViewCoordinator.swift; sourceTree = "<group>"; };
 		DEE6C66D2B299A07008445A1 /* DebugDuplicationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationView.swift; sourceTree = "<group>"; };
 		DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationListItemView.swift; sourceTree = "<group>"; };
@@ -304,9 +306,7 @@
 				76619B8729F5A7D600C78B52 /* Entities */,
 				764F8C842A24C4E20078F237 /* CoreData */,
 				7664819029C2110500F0FE1C /* ScreenFactory.swift */,
-				7664818829C2110500F0FE1C /* SchemesListViewModel.swift */,
-				DECAF8032BA6DE7900C7C89F /* SchemesListViewCoordinator.swift */,
-				7697911229E2EB32004A9BEC /* SchemeListItem.swift */,
+				DEAA0EB02C0CA31800A3619E /* SchemesListView */,
 				7664819329C2110500F0FE1C /* AppDelegate.swift */,
 				7623AA8F29C884DF0023B133 /* BaseViewModel.swift */,
 				DE5AD4BA2BA59C52000CE14E /* BaseCoordinator.swift */,
@@ -393,7 +393,7 @@
 			isa = PBXGroup;
 			children = (
 				7664818929C2110500F0FE1C /* NotesListViewModel.swift */,
-				76DE5C4F29C2316900923F0D /* NoteListItem.swift */,
+				76DE5C4F29C2316900923F0D /* NotesListViewModel+NoteListItem.swift */,
 				DE5AD4B82BA59B7D000CE14E /* NotesListViewCoordinator.swift */,
 			);
 			path = NotesListView;
@@ -403,6 +403,7 @@
 			isa = PBXGroup;
 			children = (
 				7664818A29C2110500F0FE1C /* ActionLinkViewModel.swift */,
+				7697911229E2EB32004A9BEC /* ActionLinkViewModel+SchemeListItem.swift */,
 				7664818F29C2110500F0FE1C /* ActionLinkView.swift */,
 				DE8034CE2B5D03B100B1085D /* KeyboardPickerViewModel.swift */,
 				DE0B81442B8A07E6009D0030 /* KeyboardPickerView.swift */,
@@ -448,7 +449,7 @@
 			isa = PBXGroup;
 			children = (
 				7664819429C2110500F0FE1C /* ActionLinksListViewModel.swift */,
-				76DE5C5C29C232E200923F0D /* ActionLinksListItem.swift */,
+				76DE5C5C29C232E200923F0D /* ActionLinksListViewModel+ActionLinksListItem.swift */,
 				DE5AD4B42BA5861B000CE14E /* ActionLinksListViewCoordinator.swift */,
 			);
 			path = ActionLinksListView;
@@ -473,7 +474,7 @@
 			children = (
 				DE86A78F2BCE5B420052A160 /* TrashListView.swift */,
 				DE041C072BBDBF6B0092D8DF /* TrashViewModel.swift */,
-				DE041C092BBDBFC50092D8DF /* TrashItem.swift */,
+				DE041C092BBDBFC50092D8DF /* TrashViewModel+TrashItem.swift */,
 				DE51BBF92BBF1412001784AA /* TrashViewCoordinator.swift */,
 			);
 			path = TrashView;
@@ -544,18 +545,28 @@
 			isa = PBXGroup;
 			children = (
 				DE4E187A2B1A46A70095A389 /* DebugDuplicationViewModel.swift */,
-				DE4753942B20625F0011B319 /* DebugActionLinksListItem.swift */,
+				DE4753942B20625F0011B319 /* DebugDuplicationViewModel+DebugActionLinksListItem.swift */,
 				DEE6C66D2B299A07008445A1 /* DebugDuplicationView.swift */,
 				DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */,
 			);
 			path = DebugDuplicationView;
 			sourceTree = "<group>";
 		};
+		DEAA0EB02C0CA31800A3619E /* SchemesListView */ = {
+			isa = PBXGroup;
+			children = (
+				7664818829C2110500F0FE1C /* SchemesListViewModel.swift */,
+				DECAF8032BA6DE7900C7C89F /* SchemesListViewCoordinator.swift */,
+				DEAA0EB12C0CA32C00A3619E /* SchemesListViewModel+SchemeListItem.swift */,
+			);
+			path = SchemesListView;
+			sourceTree = "<group>";
+		};
 		DEDFB1BD2BDABB9200FD4B76 /* FoldersListView */ = {
 			isa = PBXGroup;
 			children = (
 				DEDFB1B92BDABB1C00FD4B76 /* FoldersListViewModel.swift */,
-				DEDFB1BB2BDABB7100FD4B76 /* FolderListItem.swift */,
+				DEDFB1BB2BDABB7100FD4B76 /* FoldersListViewModel+FolderListItem.swift */,
 				DEDFB1BE2BDABBF900FD4B76 /* FoldersListViewCoordinator.swift */,
 			);
 			path = FoldersListView;
@@ -695,7 +706,7 @@
 				76619B9629F6DC1900C78B52 /* ActionLink.swift in Sources */,
 				DE5AD4B72BA59A14000CE14E /* TemplatesListViewCoordinator.swift in Sources */,
 				7623AA8D29C880310023B133 /* ListViewModel.swift in Sources */,
-				76DE5C5D29C232E200923F0D /* ActionLinksListItem.swift in Sources */,
+				76DE5C5D29C232E200923F0D /* ActionLinksListViewModel+ActionLinksListItem.swift in Sources */,
 				DE730A112B4D13E3009EA7B3 /* CoreData+FileManager.swift in Sources */,
 				DECAF8022BA6CBC400C7C89F /* TemplateViewCoordinator.swift in Sources */,
 				768053982A1AA8490080598B /* DataSource.swift in Sources */,
@@ -715,6 +726,7 @@
 				DE8034CF2B5D03B100B1085D /* KeyboardPickerViewModel.swift in Sources */,
 				DEE6C66E2B299A07008445A1 /* DebugDuplicationView.swift in Sources */,
 				DE86A7902BCE5B420052A160 /* TrashListView.swift in Sources */,
+				DEAA0EB22C0CA32C00A3619E /* SchemesListViewModel+SchemeListItem.swift in Sources */,
 				DEE6C6702B299A92008445A1 /* DebugDuplicationListItemView.swift in Sources */,
 				766481AA29C2110500F0FE1C /* Journal.xcdatamodeld in Sources */,
 				76DE5C5429C231F000923F0D /* MainListItem.swift in Sources */,
@@ -726,7 +738,7 @@
 				DE2713BB2BF9F58200C378DD /* AddNoteStrategy.swift in Sources */,
 				DE4E187B2B1A46A70095A389 /* DebugDuplicationViewModel.swift in Sources */,
 				DE2882572BE0D0DD003D27CD /* FolderViewModel.swift in Sources */,
-				DE4753952B20625F0011B319 /* DebugActionLinksListItem.swift in Sources */,
+				DE4753952B20625F0011B319 /* DebugDuplicationViewModel+DebugActionLinksListItem.swift in Sources */,
 				76619B8629F5A7A100C78B52 /* Note.swift in Sources */,
 				DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */,
 				766481A529C2110500F0FE1C /* ScreenFactory.swift in Sources */,
@@ -744,7 +756,7 @@
 				DE2713B92BF9F54400C378DD /* NoteStrategy.swift in Sources */,
 				DE2713CA2BFB3CBA00C378DD /* NoteView+ViewNoteView.swift in Sources */,
 				76619B8929F5A7F000C78B52 /* Managed.swift in Sources */,
-				DE041C0A2BBDBFC50092D8DF /* TrashItem.swift in Sources */,
+				DE041C0A2BBDBFC50092D8DF /* TrashViewModel+TrashItem.swift in Sources */,
 				7664819D29C2110500F0FE1C /* SchemesListViewModel.swift in Sources */,
 				DE256EA02B4DBC31001344CD /* EntityListenersManager.swift in Sources */,
 				766481A429C2110500F0FE1C /* ActionLinkView.swift in Sources */,
@@ -755,12 +767,12 @@
 				DE2882552BE0CF46003D27CD /* FolderView.swift in Sources */,
 				DE0B81472B8A085E009D0030 /* Sequence+Scheme.swift in Sources */,
 				DE126DD82BE0D2D200EFE479 /* FolderViewCoordinator.swift in Sources */,
-				76DE5C5029C2316900923F0D /* NoteListItem.swift in Sources */,
+				76DE5C5029C2316900923F0D /* NotesListViewModel+NoteListItem.swift in Sources */,
 				DE2713C82BFB3CAF00C378DD /* NoteView.swift in Sources */,
 				DE2713B72BF9D31B00C378DD /* OpenNoteStrategy.swift in Sources */,
-				7697911329E2EB32004A9BEC /* SchemeListItem.swift in Sources */,
+				7697911329E2EB32004A9BEC /* ActionLinkViewModel+SchemeListItem.swift in Sources */,
 				DE8BA0CC2A764A1E003E9467 /* QuickLookPreviewController.swift in Sources */,
-				DEDFB1BC2BDABB7100FD4B76 /* FolderListItem.swift in Sources */,
+				DEDFB1BC2BDABB7100FD4B76 /* FoldersListViewModel+FolderListItem.swift in Sources */,
 				764F8C862A24C4ED0078F237 /* EntityListener.swift in Sources */,
 				76DE5C6029C2338900923F0D /* EditFieldViewModel.swift in Sources */,
 				DEF777C12B8E590D00E0A61E /* Managed+Duplicatable.swift in Sources */,

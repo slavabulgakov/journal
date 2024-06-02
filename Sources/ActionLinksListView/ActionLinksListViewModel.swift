@@ -3,9 +3,9 @@ import CoreData
 import Combine
 
 final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
-    let context: NSManagedObjectContext
-    @Published var dataSource: DataSource<ActionLink, ActionLinksListItem>
-    var items: [ActionLinksListItem] { dataSource.items }
+    private let context: NSManagedObjectContext
+    private let dataSource: DataSource<ActionLink>
+    @Published var items = [ActionLinksListItem]()
     var title: String = "ActionLinksListViewModel"
     private let coordinator: ActionLinksListViewCoordinator
     private var cancellables = [AnyCancellable]()
@@ -13,17 +13,22 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     init(context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
-        dataSource = DataSource(context: context, fetchRequest: ActionLink.makeDefaultFetchRequest(), map: ActionLinksListItem.init)
+        dataSource = DataSource(context, fetchRequest: ActionLink.makeDefaultFetchRequest())
         super.init()
-        dataSource.objectWillChange.sink { [objectWillChange] _ in
-            objectWillChange.send()
-        }.store(in: &cancellables)
+        dataSource.mapPublishedItems({ entity in
+            ActionLinksListItem(
+                id: entity.id,
+                title: entity.name,
+                tap: { [weak self] in self?.coordinator.show(entity) },
+                delete: { [weak self] in self?.delete(actionLink: entity) }
+            )
+        }).assign(to: &$items)
     }
 
     @MainActor
     func add() {
-        coordinator.add().sink(receiveValue: { [weak coordinator] item in
-            coordinator?.show(item)
+        coordinator.add().sink(receiveValue: { [weak coordinator] entity in
+            coordinator?.show(entity)
         }).store(in: &cancellables)
     }
 
@@ -33,11 +38,13 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
         }
     }
 
-    @MainActor 
-    func tap(item: ActionLinksListItem) {
-        coordinator.show(item)
-    }
-
-    func edit(item: ActionLinksListItem) {
+    private func delete(actionLink: ActionLink) {
+        run {
+            context.delete(actionLink)
+            if context.hasChanges {
+                try context.save()
+                fetch()
+            }
+        }
     }
 }

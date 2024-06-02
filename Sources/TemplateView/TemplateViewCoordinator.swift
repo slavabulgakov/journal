@@ -3,7 +3,7 @@ import Combine
 @MainActor
 protocol TemplateViewCoordinator {
     func back(_ completion: @escaping () -> Void)
-    func addActionLink() -> AnyPublisher<ActionLinksListItem, Never>
+    func addActionLink() -> AnyPublisher<ActionLink, Never>
 }
 
 final class TemplateViewCoordinatorImplementation: BaseCoordinator, TemplateViewCoordinator {
@@ -13,7 +13,7 @@ final class TemplateViewCoordinatorImplementation: BaseCoordinator, TemplateView
     }
 
     @MainActor
-    func addActionLink() -> AnyPublisher<ActionLinksListItem, Never> {
+    func addActionLink() -> AnyPublisher<ActionLink, Never> {
         presenter.presentPicker { onAdded in
             screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
         }
@@ -23,7 +23,7 @@ final class TemplateViewCoordinatorImplementation: BaseCoordinator, TemplateView
 final class TemplateViewCoordinatorMock: TemplateViewCoordinator {
     func back(_ completion: @escaping () -> Void) {}
     
-    func addActionLink() -> AnyPublisher<ActionLinksListItem, Never> {
+    func addActionLink() -> AnyPublisher<ActionLink, Never> {
         Empty().eraseToAnyPublisher()
     }
 }

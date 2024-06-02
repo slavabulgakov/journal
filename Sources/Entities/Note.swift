@@ -9,9 +9,9 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     @NSManaged fileprivate(set) var template: Template
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var templateForFolders: Set<Folder>
-    @NSManaged fileprivate(set) var folder: Folder
+    @NSManaged fileprivate(set) var folder: Folder?
 
-    static func insert(context: NSManagedObjectContext, folder: Folder) -> Note {
+    static func insert(context: NSManagedObjectContext, folder: Folder?) -> Note {
         let object = Note(context: context)
         object.id = UUID()
         object.created = .now
@@ -37,7 +37,7 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
             template.remove(self)
             template.insert(winner)
         }
-        if folder.notes.contains(self) {
+        if let folder, folder.notes.contains(self) {
             folder.remove(self)
             folder.insert(winner)
         }

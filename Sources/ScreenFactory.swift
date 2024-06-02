@@ -28,7 +28,7 @@ final class ScreenFactory {
         })
     }
 
-    func makeNotesView(_ folder: Folder, shouldCreateNewNote: Bool) -> UIViewController {
+    func makeNotesView(_ folder: Folder?, shouldCreateNewNote: Bool) -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
             let notesViewModel = NotesListViewModel(
@@ -58,7 +58,7 @@ final class ScreenFactory {
         }
     }
     
-    func makeAddNoteView(_ folder: Folder, onAdded: @escaping (Note) -> Void) -> UIViewController {
+    func makeAddNoteView(_ folder: Folder?, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
             let strategy = AddNoteStrategy(context, folder: folder, coordinator: coordinator, onAdded: onAdded)
@@ -67,12 +67,12 @@ final class ScreenFactory {
         }
     }
 
-    func makeTemplateView(_ templateListItem: TemplateListItem?, onEdited: @escaping (Template) -> Void) -> UIViewController {
+    func makeTemplateView(_ template: Template?, onEdited: @escaping (Template) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = TemplateViewCoordinatorImplementation(presenter, screenFactory: self)
             let templateViewModel = TemplateViewModel(
                 coreData: coreData,
-                entity: templateListItem?.entity,
+                entity: template,
                 onEdited: onEdited,
                 coordinator: coordinator
             )
@@ -80,13 +80,13 @@ final class ScreenFactory {
         }
     }
 
-    func makeFolderView(_ folderListItem: FolderListItem?, onEdited: @escaping (Folder) -> Void) -> UIViewController {
+    func makeFolderView(_ folder: Folder?, onEdited: @escaping (Folder) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = FolderViewCoordinator(presenter, screenFactory: self)
             let viewModel = FolderViewModel(
                 context: coreData.viewContext,
                 coordinator: coordinator, 
-                entity: folderListItem?.entity,
+                entity: folder,
                 onEdited: onEdited
             )
             return UIHostingController(rootView: FolderView(viewModel: viewModel), title: viewModel.folderName)
@@ -101,16 +101,16 @@ final class ScreenFactory {
         }
     }
 
-    func makeActionLinkView(_ item: ActionLinksListItem?, isEditMode: Bool, onAdded: @escaping (ActionLinksListItem) -> Void) -> UIViewController {
+    func makeActionLinkView(_ actionLink: ActionLink?, isEditMode: Bool, onAdded: @escaping (ActionLink) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = ActionLinkViewCoordinator(presenter, screenFactory: self)
-            let viewModel = ActionLinkViewModel(coreData: coreData, item: item, isEditMode: isEditMode, coordinator: coordinator, onAdded: onAdded)
+            let viewModel = ActionLinkViewModel(coreData: coreData, actionLink: actionLink, isEditMode: isEditMode, coordinator: coordinator, onAdded: onAdded)
             let actionLinkView = ActionLinkView(viewModel: viewModel)
             return UIHostingController(rootView: actionLinkView, title: viewModel.title)
         }
     }
 
-    func makeSchemesListView(selectScheme: ((SchemeListItem) -> Void)?) -> UIViewController {
+    func makeSchemesListView(selectScheme: ((Scheme) -> Void)?) -> UIViewController {
         withPresenter { presenter in
             let coordinator = SchemePickerListViewCoordinator(presenter, screenFactory: self)
             let viewModel = SchemesListViewModel(coreData: coreData, coordinator: coordinator, selectScheme: selectScheme)
@@ -118,8 +118,8 @@ final class ScreenFactory {
         }
     }
 
-    func makeSchemeView(_ schemeListItem: SchemeListItem?, back: @escaping () -> Void) -> UIViewController {
-        let schemeViewModel = SchemeViewModel(coreData: coreData, entity: schemeListItem?.entity, back: back)
+    func makeSchemeView(_ scheme: Scheme?, back: @escaping () -> Void) -> UIViewController {
+        let schemeViewModel = SchemeViewModel(coreData: coreData, entity: scheme, back: back)
         return UIHostingController(rootView: SchemeView(viewModel: schemeViewModel), title: schemeViewModel.title)
     }
 

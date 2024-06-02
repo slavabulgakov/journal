@@ -1,15 +1,19 @@
-import CoreData
+import Foundation
 
-final class TemplateListItem: ListItem {
-    @Published var title: String
-    let entity: Template
-    let id: NSManagedObjectID
-    let canDelete = true
-    let canEdit = true
+extension TemplatesListViewModel {
+    final class TemplateListItem: ListItem {
+        let systemImage: String? = nil
+        let tap: () -> Void
+        let delete: (() -> Void)? = nil
+        let edit: (() -> Void)?
+        let title: String
+        let id: UUID
 
-    init(entity: Template) {
-        self.entity = entity
-        id = entity.objectID
-        title = entity.title
+        init(id: UUID, title: String, tap: @escaping () -> Void, edit: @escaping () -> Void) {
+            self.id = id
+            self.title = title
+            self.tap = tap
+            self.edit = edit
+        }
     }
 }

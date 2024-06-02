@@ -6,7 +6,7 @@ final class NoteViewCoordinator: BaseCoordinator {
         presenter.dismiss(completion: completion)
     }
 
-    func addActionLink() -> AnyPublisher<ActionLinksListItem, Never> {
+    func addActionLink() -> AnyPublisher<ActionLink, Never> {
         presenter.presentPicker { onAdded in
             screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
         }

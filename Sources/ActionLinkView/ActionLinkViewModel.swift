@@ -4,10 +4,27 @@ import Combine
 
 final class ActionLinkViewModel: BaseViewModel, EntityListener {
     let isEditMode: Bool
-    let onAdded: (ActionLinksListItem) -> Void
-    @Published var schemes = [SchemeListItem]() {
+    private let onAdded: (ActionLink) -> Void
+    @Published var schemes = [Scheme]() {
         didSet {
             checkIsSaved()
+        }
+    }
+    var schemeListItems: [SchemeListItem] {
+        schemes.map { entity in
+            SchemeListItem(
+                id: entity.id,
+                title: entity.name,
+                tap: { [weak self] in
+                    guard let self else { return }
+                    coordinator.editScheme(entity).sink { [weak self] in
+                        self?.fetch()
+                    }.store(in: &cancellables)
+                },
+                delete: { [weak self] in
+                    self?.schemes.removeAll(where: { $0.id == entity.id })
+                }
+            )
         }
     }
     @Published var title: String {
@@ -18,12 +35,11 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     @Published var isSaved = true
     @Published var keyboardPickers: [KeyboardPickerViewModel]
     var entity: ActionLink?
-    private let coreData: CoreData
     private let coordinator: ActionLinkViewCoordinator
-    private var context: NSManagedObjectContext { coreData.viewContext }
+    private let context: NSManagedObjectContext
     private var cancellables = [AnyCancellable]()
-    private var dataSource: DataSource<Scheme, SchemeListItem>?
-    private var savedSchemes = [SchemeListItem]() {
+    private var dataSource: DataSource<Scheme>?
+    private var savedSchemes = [Scheme]() {
         didSet {
             checkIsSaved()
         }
@@ -36,19 +52,20 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     init(coreData: CoreData,
-         item: ActionLinksListItem?,
+         actionLink: ActionLink?,
          isEditMode: Bool,
          coordinator: ActionLinkViewCoordinator,
-         onAdded: @escaping (ActionLinksListItem) -> Void) {
-        title = item?.entity.name ?? ""
-        self.entity = item?.entity
+         onAdded: @escaping (ActionLink) -> Void
+    ) {
+        title = actionLink?.name ?? ""
+        context = coreData.viewContext
+        self.entity = actionLink
         self.isEditMode = isEditMode
-        self.coreData = coreData
         self.coordinator = coordinator
         self.onAdded = onAdded
         if let entity = entity {
             let fetchRequest = Scheme.makeDefaultFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
-            dataSource = DataSource(context: coreData.viewContext, fetchRequest: fetchRequest, map: SchemeListItem.init)
+            dataSource = DataSource(coreData.viewContext, fetchRequest: fetchRequest)
         }
         keyboardPickers = entity?.keyboards.enumerated().map(KeyboardPickerViewModel.init) ?? []
         super.init()
@@ -67,7 +84,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }).store(in: &cancellables)
         $schemes.dropFirst().sink(receiveValue: { [weak self] schemes in
             guard let self else { return }
-            self.keyboardPickers = (0 ..< schemes.map(\.entity).maxNodesCount).map({
+            self.keyboardPickers = (0 ..< schemes.maxNodesCount).map({
                 self.keyboardPickers[safe: $0] ?? KeyboardPickerViewModel(valueNumber: $0, keyboard: .default)
             })
         }).store(in: &cancellables)
@@ -89,7 +106,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             entity.name = title
             entity.removeAllSchemes()
             for scheme in schemes {
-                entity.insert(scheme.entity)
+                entity.insert(scheme)
             }
             entity.keyboards = keyboardPickers.map(\.keyboard)
             self.entity = entity
@@ -97,7 +114,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 try context.save()
             }
             checkIsSaved()
-            onAdded(ActionLinksListItem(entity: entity))
+            onAdded(entity)
         }
     }
 
@@ -108,27 +125,17 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     @MainActor 
     func addScheme() {
-        coordinator.selectScheme().sink(receiveValue: { schemeViewModel in
-            if !self.schemes.contains(where: { $0.id == schemeViewModel.id }) {
-                self.schemes.append(SchemeListItem(entity: schemeViewModel.entity))
+        coordinator.selectScheme().sink(receiveValue: { scheme in
+            if !self.schemes.contains(where: { $0.id == scheme.id }) {
+                self.schemes.append(scheme)
             }
         }).store(in: &cancellables)
     }
 
     private func checkIsSaved() {
-        isSaved = (savedTitle == title && Set(schemes) == Set(savedSchemes) && keyboardPickers.map(\.keyboard) == savedKeyboards) || title.isEmpty
+        isSaved = (savedTitle == title && Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) && keyboardPickers.map(\.keyboard) == savedKeyboards) || title.isEmpty
     }
 
-    func deleteScheme(item: SchemeListItem) {
-        schemes.removeAll(where: { $0 == item })
-    }
-
-    @MainActor func edit(item: SchemeListItem) {
-        coordinator.editScheme(item).sink { [weak self] in
-            self?.fetch()
-        }.store(in: &cancellables)
-    }
-    
     func updated(_ entity: ActionLink) {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity

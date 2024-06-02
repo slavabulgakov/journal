@@ -9,8 +9,8 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     }
     let context: NSManagedObjectContext
     let isFolderList = true
-    @Published var dataSource: DataSource<Template, TemplateListItem>
-    var items: [TemplateListItem] { dataSource.items }
+    private let dataSource: DataSource<Template>
+    @Published var items = [TemplateListItem]()
     var title: String = "Templates"
     private let coordinator: TemplatesListViewCoordinator
     private var cancellables = [AnyCancellable]()
@@ -19,11 +19,9 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
          coordinator: TemplatesListViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
-        dataSource = DataSource(context: context, fetchRequest: Template.makeDefaultFetchRequest(), map: TemplateListItem.init)
+        dataSource = DataSource(context, fetchRequest: Template.makeDefaultFetchRequest())
         super.init()
-        dataSource.objectWillChange.sink { [objectWillChange] _ in
-            objectWillChange.send()
-        }.store(in: &cancellables)
+        dataSource.mapPublishedItems({ TemplateListItem($0, coordinator: coordinator) }).assign(to: &$items)
     }
 
     func add() {
@@ -38,12 +36,16 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
             log()
         }
     }
+}
 
-    func tap(item: TemplateListItem) {
-        coordinator.showNotes(ShowNotesModel(entity: item.entity, shouldCreateNewNote: false))
-    }
-
-    func edit(item: TemplateListItem) {
-        _ = coordinator.editTemplate(item)
+@MainActor
+private extension TemplatesListViewModel.TemplateListItem {
+    convenience init(_ entity: Template, coordinator: TemplatesListViewCoordinator) {
+        self.init(
+            id: entity.id,
+            title: entity.title,
+            tap: { coordinator.showNotes(TemplatesListViewModel.ShowNotesModel(entity: entity, shouldCreateNewNote: false)) },
+            edit: { _ = coordinator.editTemplate(entity) }
+        )
     }
 }

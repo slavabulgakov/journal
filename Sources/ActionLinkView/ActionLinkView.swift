@@ -10,11 +10,11 @@ struct ActionLinkView: View {
                 Section {
                     TextInput("Title", text: $viewModel.title)
                 }
-                ForEach(viewModel.schemes) { item in
-                    Button(item.title, action: { viewModel.edit(item: item) }).swipeActions {
+                ForEach(viewModel.schemeListItems) { item in
+                    Button(item.title, action: { item.tap() }).swipeActions {
                         Button("delete", action: {
                             withAnimation {
-                                viewModel.deleteScheme(item: item)
+                                item.delete()
                             }
                         }).tint(.red)
                     }

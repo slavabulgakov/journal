@@ -26,7 +26,7 @@ struct TrashListView: View {
     }
 
     @ViewBuilder
-    private func swipeActions(item: TrashItem) -> some View {
+    private func swipeActions(item: TrashViewModel.TrashItem) -> some View {
         Button(role: .destructive, action: {
             viewModel.delete(item: item)
         }, label: { Label("delete", systemImage: "trash") })

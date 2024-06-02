@@ -1,13 +1,12 @@
 import SwiftUI
 import CoreData
+import Combine
 
-final class DataSource<T: NSManagedObject, S>: NSObject, ObservableObject, NSFetchedResultsControllerDelegate {
-    @Published var items = [S]()
+final class DataSource<T: NSManagedObject>: NSObject, ObservableObject, NSFetchedResultsControllerDelegate {
+    @Published var items = [T]()
     private let fetchedResultsController: NSFetchedResultsController<T>
-    private let map: (T) -> S
 
-    init(context: NSManagedObjectContext, fetchRequest: NSFetchRequest<T>, map: @escaping (T) -> S) {
-        self.map = map
+    init(_ context: NSManagedObjectContext, fetchRequest: NSFetchRequest<T>) {
         fetchedResultsController = NSFetchedResultsController(
             fetchRequest: fetchRequest,
             managedObjectContext: context,
@@ -20,12 +19,15 @@ final class DataSource<T: NSManagedObject, S>: NSObject, ObservableObject, NSFet
 
     func fetch() throws {
         try fetchedResultsController.performFetch()
-        let entities = fetchedResultsController.fetchedObjects ?? []
-        items = entities.map(map)
+        items = fetchedResultsController.fetchedObjects ?? []
     }
 
     func controllerDidChangeContent(_ controller: NSFetchedResultsController<NSFetchRequestResult>) {
         guard let entities = controller.fetchedObjects as? [T] else { return }
-        items = entities.map(map)
+        items = entities
+    }
+
+    func mapPublishedItems<Output>(_ map: @escaping (T) -> Output) -> Publishers.Map<Published<[T]>.Publisher, [Output]> {
+        $items.map({ entities in entities.map(map) })
     }
 }

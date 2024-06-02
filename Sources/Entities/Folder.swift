@@ -44,4 +44,10 @@ final class Folder: NSManagedObject, Managed, Duplicatable {
     func change(title: String) {
         self.title = title
     }
+
+    override func prepareForDeletion() {
+        for note in notes {
+            note.markAsDeletedByUser()
+        }
+    }
 }

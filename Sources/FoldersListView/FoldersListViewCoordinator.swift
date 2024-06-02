@@ -7,9 +7,9 @@ final class FoldersListViewCoordinator: BaseCoordinator {
     }
 
     @MainActor
-    func editTemplate(_ listItem: FolderListItem?) -> AnyPublisher<Folder, Never> {
+    func showFolder(_ folder: Folder?) -> AnyPublisher<Folder, Never> {
         presenter.presentPicker { onEdited in
-            screenFactory.makeFolderView(listItem, onEdited: onEdited)
+            screenFactory.makeFolderView(folder, onEdited: onEdited)
         }
     }
 }

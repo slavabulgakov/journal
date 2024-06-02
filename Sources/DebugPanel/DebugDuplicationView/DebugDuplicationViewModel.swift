@@ -3,10 +3,9 @@ import CoreData
 import Combine
 
 final class DebugDuplicationViewModel: BaseViewModel {
-    @Published var dataSource: DataSource<ActionLink, DebugActionLinksListItem>
+    private let dataSource: DataSource<ActionLink>
     let context: NSManagedObjectContext
-    var items: [DebugActionLinksListItem] { dataSource.items }
-    private var cancellables = [AnyCancellable]()
+    @Published var items = [DebugActionLinksListItem]()
     private static let allColors: [Color] = [
         .black,
         .blue,
@@ -26,8 +25,10 @@ final class DebugDuplicationViewModel: BaseViewModel {
     
     init(_ context: NSManagedObjectContext) {
         self.context = context
+        dataSource = DataSource(context, fetchRequest: ActionLink.makeDefaultFetchRequest())
+        super.init()
         var colors = [String: Color]()
-        dataSource = DataSource(context: context, fetchRequest: ActionLink.makeDefaultFetchRequest(), map: { actionLink in
+        dataSource.mapPublishedItems({ actionLink in
             var title = AttributedString("\(actionLink.schemes.count) | \(actionLink.name): ")
             for scheme in actionLink.schemes.map(\.name).sorted() {
                 var attributedText = AttributedString(scheme)
@@ -43,11 +44,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
                 title.append(AttributedString(", "))
             }
             return DebugActionLinksListItem(title: title)
-        })
-        super.init()
-        dataSource.objectWillChange.sink { [objectWillChange] _ in
-            objectWillChange.send()
-        }.store(in: &cancellables)
+        }).assign(to: &$items)
     }
     
     func fetch() {

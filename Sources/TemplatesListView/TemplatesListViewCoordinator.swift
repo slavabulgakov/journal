@@ -6,9 +6,9 @@ final class TemplatesListViewCoordinator: BaseCoordinator {
     }
 
     @MainActor
-    func editTemplate(_ templateListItem: TemplateListItem?) -> AnyPublisher<Template, Never> {
+    func editTemplate(_ template: Template?) -> AnyPublisher<Template, Never> {
         presenter.presentPicker { onEdited in
-            screenFactory.makeTemplateView(templateListItem, onEdited: onEdited)
+            screenFactory.makeTemplateView(template, onEdited: onEdited)
         }
     }
 }

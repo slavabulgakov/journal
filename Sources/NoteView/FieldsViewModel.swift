@@ -12,12 +12,12 @@ final class FieldsViewModel: ObservableObject {
         }
     }
     private let context: NSManagedObjectContext
-    private let addActionLink: () -> AnyPublisher<ActionLinksListItem, Never>
+    private let addActionLink: () -> AnyPublisher<ActionLink, Never>
     private let showFile: (URL) -> Void
     
     init(
         _ context: NSManagedObjectContext,
-        addActionLink: @escaping () -> AnyPublisher<ActionLinksListItem, Never>,
+        addActionLink: @escaping () -> AnyPublisher<ActionLink, Never>,
         showFile: @escaping (URL) -> Void
     ) {
         self.context = context
