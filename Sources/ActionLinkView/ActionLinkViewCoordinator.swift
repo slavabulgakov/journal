@@ -3,7 +3,7 @@ import Combine
 final class ActionLinkViewCoordinator: BaseCoordinator {
     @MainActor 
     func selectScheme() -> AnyPublisher<Scheme, Never> {
-        presenter.presentPicker(make: screenFactory.makeSchemesListView)
+        presenter.presentPicker(make: screenFactory.makePickSchemesListView)
     }
 
     @MainActor 

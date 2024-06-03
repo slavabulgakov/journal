@@ -14,24 +14,18 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     private var cancellables = [AnyCancellable]()
 
     @MainActor
-    init(coreData: CoreData, folder: Folder?, shouldCreateNewNote: Bool, coordinator: NotesListViewCoordinator) {
-        self.context = coreData.viewContext
-        self.folder = folder
+    init(coreData: CoreData, coordinator: NotesListViewCoordinator, strategy: NotesListViewStrategy) {
+        context = coreData.viewContext
+        folder = strategy.folder
         self.coordinator = coordinator
-        self.shouldCreateNewNote = shouldCreateNewNote
-        let fetchRequest: NSFetchRequest<Note>
-        if let folder {
-            fetchRequest = Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.folder), folder)
-        } else {
-            fetchRequest = Note.makeDefaultFetchRequest()
-        }
-        dataSource = DataSource(coreData.viewContext, fetchRequest: fetchRequest)
+        shouldCreateNewNote = strategy.shouldCreateNewNote
+        dataSource = DataSource(coreData.viewContext, fetchRequest: strategy.fetchRequest)
         super.init()
         dataSource.mapPublishedItems({ entity in
             NoteListItem(
                 id: entity.id,
                 title: entity.title,
-                tap: { coordinator.show(entity) },
+                tap: { strategy.tap(entity) },
                 delete: { [weak self] in self?.delete(note: entity) }
             )
         }).assign(to: &$items)

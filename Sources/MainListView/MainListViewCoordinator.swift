@@ -16,7 +16,7 @@ final class MainListViewCoordinator: BaseCoordinator {
 
     @MainActor
     func showSchemesList() {
-        presenter.show(screenFactory.makeSchemesListView(selectScheme: nil))
+        presenter.show(screenFactory.makeOpenSchemesListView())
     }
 
     @MainActor

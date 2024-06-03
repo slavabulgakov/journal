@@ -1,6 +1,6 @@
 import Combine
 
-final class SchemePickerListViewCoordinator: BaseCoordinator {
+final class SchemeListViewCoordinator: BaseCoordinator {
     @MainActor
     func edit(item: Scheme?) -> AnyPublisher<Void, Never> {
         presenter.presentPicker { back in

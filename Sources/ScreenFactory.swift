@@ -28,14 +28,27 @@ final class ScreenFactory {
         })
     }
 
-    func makeNotesView(_ folder: Folder?, shouldCreateNewNote: Bool) -> UIViewController {
+    func makeOpenNotesListView(_ folder: Folder?, shouldCreateNewNote: Bool) -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
+            let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder, shouldCreateNewNote: shouldCreateNewNote)
             let notesViewModel = NotesListViewModel(
                 coreData: coreData,
-                folder: folder,
-                shouldCreateNewNote: shouldCreateNewNote,
-                coordinator: coordinator
+                coordinator: coordinator,
+                strategy: strategy
+            )
+            return UIHostingController(rootView: ListView(viewModel: notesViewModel), title: notesViewModel.title)
+        })
+    }
+
+    func makePickNotesView(selectNote: @escaping (Note) -> Void) -> UIViewController {
+        withPresenter(make: { presenter in
+            let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
+            let strategy = NotesListViewModel.PickNoteStrategy(selectNote: selectNote)
+            let notesViewModel = NotesListViewModel(
+                coreData: coreData,
+                coordinator: coordinator,
+                strategy: strategy
             )
             return UIHostingController(rootView: ListView(viewModel: notesViewModel), title: notesViewModel.title)
         })
@@ -52,7 +65,7 @@ final class ScreenFactory {
     func makeEditNoteView(_ note: Note) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
-            let strategy = OpenNoteStrategy(coreData, note: note, coordinator: coordinator)
+            let strategy = NoteViewModel.OpenNoteStrategy(coreData, note: note, coordinator: coordinator)
             let noteViewModel = NoteViewModel(strategy)
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
@@ -61,7 +74,7 @@ final class ScreenFactory {
     func makeAddNoteView(_ folder: Folder?, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
-            let strategy = AddNoteStrategy(context, folder: folder, coordinator: coordinator, onAdded: onAdded)
+            let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator, onAdded: onAdded)
             let noteViewModel = NoteViewModel(strategy)
             return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
         }
@@ -110,10 +123,20 @@ final class ScreenFactory {
         }
     }
 
-    func makeSchemesListView(selectScheme: ((Scheme) -> Void)?) -> UIViewController {
+    func makePickSchemesListView(selectScheme: @escaping (Scheme) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = SchemePickerListViewCoordinator(presenter, screenFactory: self)
-            let viewModel = SchemesListViewModel(coreData: coreData, coordinator: coordinator, selectScheme: selectScheme)
+            let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self)
+            let strategy = SchemesListViewModel.PickSchemeStrategy(selectScheme: selectScheme)
+            let viewModel = SchemesListViewModel(context: context, coordinator: coordinator, strategy: strategy)
+            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+        }
+    }
+
+    func makeOpenSchemesListView() -> UIViewController {
+        withPresenter { presenter in
+            let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self)
+            let strategy = SchemesListViewModel.EditSchemeStrategy(coordinator: coordinator)
+            let viewModel = SchemesListViewModel(context: context, coordinator: coordinator, strategy: strategy)
             return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
         }
     }

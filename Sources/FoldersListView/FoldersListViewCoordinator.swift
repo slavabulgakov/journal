@@ -3,7 +3,7 @@ import Combine
 final class FoldersListViewCoordinator: BaseCoordinator {
     @MainActor
     func showNotes(_ showNotesModel: FoldersListViewModel.ShowNotesModel) {
-        presenter.show(screenFactory.makeNotesView(showNotesModel.entity, shouldCreateNewNote: showNotesModel.shouldCreateNewNote))
+        presenter.show(screenFactory.makeOpenNotesListView(showNotesModel.entity, shouldCreateNewNote: showNotesModel.shouldCreateNewNote))
     }
 
     @MainActor

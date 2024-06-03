@@ -5,13 +5,13 @@ import Combine
 final class SchemesListViewModel: BaseViewModel, ListViewModel {
     @Published var items = [SchemeListItem]()
     var title: String = "SchemesListViewModel"
-    private let coordinator: SchemePickerListViewCoordinator
+    private let coordinator: SchemeListViewCoordinator
     private var cancellable: AnyCancellable?
     private var dataSource: DataSource<Scheme>
 
-    init(coreData: CoreData, coordinator: SchemePickerListViewCoordinator, selectScheme: ((Scheme) -> Void)?) {
+    init(context: NSManagedObjectContext, coordinator: SchemeListViewCoordinator, strategy: SchemesListStrategy) {
         self.coordinator = coordinator
-        dataSource = DataSource(coreData.viewContext, fetchRequest: Scheme.makeDefaultFetchRequest())
+        dataSource = DataSource(context, fetchRequest: Scheme.makeDefaultFetchRequest())
         super.init()
         dataSource.mapPublishedItems({ entity in
             SchemeListItem(
@@ -19,12 +19,8 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
                 title: entity.name,
                 tap: { [weak self] in
                     guard let self else { return }
-                    if let selectScheme {
-                        selectScheme(entity)
-                    } else {
-                        self.cancellable = coordinator.edit(item: entity).sink { [weak self] in
-                            self?.fetch()
-                        }
+                    self.cancellable = strategy.tap(entity).sink { [weak self] in
+                        self?.fetch()
                     }
                 }
             )
