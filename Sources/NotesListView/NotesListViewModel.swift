@@ -5,11 +5,12 @@ import Combine
 final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     @Published var items = [NoteListItem]()
     @Published var folder: Folder?
-    var title: String { folder?.title ?? "" }
+    var title: String { folder?.title ?? "All notes" }
     var entity: Folder? { folder }
     private let context: NSManagedObjectContext
     private let dataSource: DataSource<Note>
     private let coordinator: NotesListViewCoordinator
+    private let strategy: NotesListViewStrategy
     private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
@@ -20,6 +21,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
         self.coordinator = coordinator
         shouldCreateNewNote = strategy.shouldCreateNewNote
         dataSource = DataSource(coreData.viewContext, fetchRequest: strategy.fetchRequest)
+        self.strategy = strategy
         super.init()
         dataSource.mapPublishedItems({ entity in
             NoteListItem(
@@ -34,9 +36,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
 
     @MainActor
     func add() {
-        coordinator.addNewNote(folder).sink(receiveValue: { [weak coordinator] note in
-            coordinator?.show(note)
-        }).store(in: &cancellables)
+        coordinator.addNewNote(to: folder).sink(receiveValue: strategy.onNewNoteAdded).store(in: &cancellables)
     }
 
     @MainActor 

@@ -5,7 +5,6 @@ import CoreData
 extension NoteViewModel {
     final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
-        var title: String { note.title }
         var entity: Note? { note }
         var data: Data? { note.data }
         private let coordinator: NoteViewCoordinator

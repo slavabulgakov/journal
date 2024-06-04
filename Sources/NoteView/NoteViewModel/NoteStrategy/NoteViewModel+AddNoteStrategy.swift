@@ -4,7 +4,6 @@ import CoreData
 extension NoteViewModel {
     final class AddNoteStrategy: NoteStrategy {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
-        let title = ""
         let folder: Folder?
         var data: Data? { folder?.template?.data }
         private let context: NSManagedObjectContext
@@ -17,7 +16,7 @@ extension NoteViewModel {
             self.coordinator = coordinator
             self.onAdded = onAdded
             let template = folder?.template
-            mode = CurrentValueSubject(.edit(.init(title: template?.title ?? "", data: template?.data, context: context, coordinator: coordinator)))
+            mode = CurrentValueSubject(.edit(.init(title: template?.title ?? "New note", data: template?.data, context: context, coordinator: coordinator)))
         }
 
         func edit() {}
@@ -33,7 +32,7 @@ extension NoteViewModel {
                 try context.save()
             }
 
-            coordinator.dismiss({ [weak self] in self?.onAdded(note) })
+            onAdded(note)
         }
 
         func cancel() {

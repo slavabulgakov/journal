@@ -22,5 +22,9 @@ extension NotesListViewModel {
         func tap(_ note: Note) {
             coordinator.show(note)
         }
+
+        func onNewNoteAdded(_ note: Note) {
+            coordinator.show(note)
+        }
     }
 }

@@ -16,5 +16,7 @@ extension NotesListViewModel {
         func tap(_ note: Note) {
             selectNote(note)
         }
+
+        func onNewNoteAdded(_ note: Note) {}
     }
 }
