@@ -41,8 +41,9 @@ final class Folder: NSManagedObject, Managed, Duplicatable {
         notes.remove(note)
     }
 
-    func change(title: String) {
+    func change(title: String, template: Note?) {
         self.title = title
+        self.template = template
     }
 
     override func prepareForDeletion() {

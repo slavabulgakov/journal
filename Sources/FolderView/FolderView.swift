@@ -8,6 +8,7 @@ struct FolderView: View {
         List {
             TextInput("Folder name", text: $viewModel.folderName)
                 .focused($focused)
+            Button(viewModel.templateName, action: { viewModel.showTemplatePicker() })
         }
         .navigationTitle("FolderView")
         .toolbar(content: {

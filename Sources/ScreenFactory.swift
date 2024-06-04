@@ -99,7 +99,7 @@ final class ScreenFactory {
             let viewModel = FolderViewModel(
                 context: coreData.viewContext,
                 coordinator: coordinator, 
-                entity: folder,
+                folder: folder,
                 onEdited: onEdited
             )
             return UIHostingController(rootView: FolderView(viewModel: viewModel), title: viewModel.folderName)
