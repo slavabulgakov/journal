@@ -6,9 +6,7 @@ final class ActionLinkViewCoordinator: BaseCoordinator {
 
     @MainActor 
     func editScheme(_ scheme: Scheme, onFinish: @escaping (Bool) -> Void) {
-        presenter.presentAutoDismissModal(onFinish: onFinish, make: { back in
-            screenFactory.makeSchemeView(scheme, back: back)
-        })
+        presenter.presentModal(screenFactory.makeSchemeView(scheme, onFinish: onFinish))
     }
 
     @MainActor 

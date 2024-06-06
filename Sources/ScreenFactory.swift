@@ -139,9 +139,12 @@ final class ScreenFactory {
         }
     }
 
-    func makeSchemeView(_ scheme: Scheme?, back: @escaping (_ saved: Bool) -> Void) -> UIViewController {
-        let schemeViewModel = SchemeViewModel(coreData: coreData, entity: scheme, back: back)
-        return UIHostingController(rootView: SchemeView(viewModel: schemeViewModel), title: schemeViewModel.title)
+    func makeSchemeView(_ scheme: Scheme?, onFinish: @escaping (_ saved: Bool) -> Void) -> UIViewController {
+        withPresenter { presenter in
+            let coordinator = SchemeViewCoordinator(presenter, screenFactory: self, onFinish: onFinish)
+            let schemeViewModel = SchemeViewModel(coreData: coreData, entity: scheme, coordinator: coordinator)
+            return UIHostingController(rootView: SchemeView(viewModel: schemeViewModel), title: schemeViewModel.title)
+        }
     }
 
     func makeMainView() -> UIViewController {
