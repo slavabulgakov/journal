@@ -1,5 +1,3 @@
-import Combine
-
 final class ActionLinksListViewCoordinator: BaseCoordinator {
     @MainActor 
     func show(_ actionLink: ActionLink) {
@@ -7,8 +5,8 @@ final class ActionLinksListViewCoordinator: BaseCoordinator {
     }
 
     @MainActor 
-    func add() -> AnyPublisher<ActionLink, Never> {
-        presenter.presentPicker(make: { onAdded in
+    func add(onFinish: @escaping (ActionLink) -> Void) {
+        presenter.presentAutoDismissModal(onFinish: onFinish, make: { onAdded in
             screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
         })
     }

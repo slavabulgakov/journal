@@ -1,5 +1,3 @@
-import Combine
-
 final class FoldersListViewCoordinator: BaseCoordinator {
     @MainActor
     func showNotes(_ showNotesModel: FoldersListViewModel.ShowNotesModel) {
@@ -7,9 +5,7 @@ final class FoldersListViewCoordinator: BaseCoordinator {
     }
 
     @MainActor
-    func showFolder(_ folder: Folder?) -> AnyPublisher<Folder, Never> {
-        presenter.presentPicker { onEdited in
-            screenFactory.makeFolderView(folder, onEdited: onEdited)
-        }
+    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void){
+        presenter.presentModal(screenFactory.makeFolderView(folder, onEdited: onFinish))
     }
 }

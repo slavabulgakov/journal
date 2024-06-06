@@ -1,6 +1,5 @@
 import SwiftUI
 import CoreData
-import Combine
 
 final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     private let context: NSManagedObjectContext
@@ -8,7 +7,6 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     @Published var items = [ActionLinksListItem]()
     var title: String = "ActionLinksListViewModel"
     private let coordinator: ActionLinksListViewCoordinator
-    private var cancellables = [AnyCancellable]()
 
     init(context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
         self.context = context
@@ -27,9 +25,9 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
 
     @MainActor
     func add() {
-        coordinator.add().sink(receiveValue: { [weak coordinator] entity in
+        coordinator.add { [weak coordinator] entity in
             coordinator?.show(entity)
-        }).store(in: &cancellables)
+        }
     }
 
     func fetch() {

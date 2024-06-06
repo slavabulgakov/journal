@@ -5,13 +5,13 @@ final class SchemeViewModel: ObservableObject, EntityListener {
     var entity: Scheme?
     @Published var title: String
     @Published var url: String
-    private let back: (()) -> Void
+    private let back: (_ saved: Bool) -> Void
     private let coreData: CoreData
     private var context: NSManagedObjectContext { coreData.viewContext }
     private var cancellable: AnyCancellable?
 
     @MainActor
-    init(coreData: CoreData, entity: Scheme?, back: @escaping (()) -> Void) {
+    init(coreData: CoreData, entity: Scheme?, back: @escaping (_ saved: Bool) -> Void) {
         self.entity = entity
         self.coreData = coreData
         title = entity?.name ?? ""
@@ -30,12 +30,14 @@ final class SchemeViewModel: ObservableObject, EntityListener {
             } catch {
                 print("error: \(error)")
             }
+            back(true)
+        } else {
+            back(false)
         }
-        back(())
     }
 
     func cancel() {
-        back(())
+        back(false)
     }
     
     func updated(_ entity: Scheme) {

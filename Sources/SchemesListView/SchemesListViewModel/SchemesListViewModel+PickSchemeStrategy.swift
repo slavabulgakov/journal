@@ -8,9 +8,8 @@ extension SchemesListViewModel {
             self.selectScheme = selectScheme
         }
 
-        func tap(_ scheme: Scheme) -> AnyPublisher<Void, Never> {
+        func tap(_ scheme: Scheme, onFinish: @escaping (_ saved: Bool) -> Void) {
             selectScheme(scheme)
-            return Empty().eraseToAnyPublisher()
         }
     }
 }

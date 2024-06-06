@@ -1,5 +1,3 @@
-import Combine
-
 final class NotesListViewCoordinator: BaseCoordinator {
     @MainActor 
     func show(_ note: Note) {
@@ -7,8 +5,8 @@ final class NotesListViewCoordinator: BaseCoordinator {
     }
     
     @MainActor
-    func addNewNote(to folder: Folder?) -> AnyPublisher<Note, Never> {
-        presenter.presentPicker(make: { onAdded in
+    func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
+        presenter.presentAutoDismissModal(onFinish: onFinish, make: { onAdded in
             screenFactory.makeAddNoteView(folder, onAdded: onAdded)
         })
     }

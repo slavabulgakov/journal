@@ -1,7 +1,6 @@
 import CoreData
 import UIKit
 import SwiftUI
-import Combine
 
 @MainActor
 final class ScreenFactory {
@@ -95,12 +94,11 @@ final class ScreenFactory {
 
     func makeFolderView(_ folder: Folder?, onEdited: @escaping (Folder) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = FolderViewCoordinator(presenter, screenFactory: self)
+            let coordinator = FolderViewCoordinator(presenter, screenFactory: self, onEdited: onEdited)
             let viewModel = FolderViewModel(
                 context: coreData.viewContext,
                 coordinator: coordinator, 
-                folder: folder,
-                onEdited: onEdited
+                folder: folder
             )
             return UIHostingController(rootView: FolderView(viewModel: viewModel), title: viewModel.folderName)
         }
@@ -141,7 +139,7 @@ final class ScreenFactory {
         }
     }
 
-    func makeSchemeView(_ scheme: Scheme?, back: @escaping () -> Void) -> UIViewController {
+    func makeSchemeView(_ scheme: Scheme?, back: @escaping (_ saved: Bool) -> Void) -> UIViewController {
         let schemeViewModel = SchemeViewModel(coreData: coreData, entity: scheme, back: back)
         return UIHostingController(rootView: SchemeView(viewModel: schemeViewModel), title: schemeViewModel.title)
     }

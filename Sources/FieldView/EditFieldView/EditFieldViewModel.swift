@@ -1,6 +1,5 @@
 import SwiftUI
 import CoreData
-import Combine
 import PhotosUI
 
 final class EditFieldViewModel: BaseViewModel, Identifiable {
@@ -26,14 +25,13 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         } ?? []
     }
     private let _delete: (EditFieldViewModel) -> Void
-    private let _addActionLink: () -> AnyPublisher<ActionLink, Never>
+    private let _addActionLink: (@escaping (ActionLink) -> Void) -> Void
     private var _kinds = Set<Kind>()
-    private var cancellables = [AnyCancellable]()
 
     init(
         field: Field,
         context: NSManagedObjectContext,
-        addActionLink: @escaping () -> AnyPublisher<ActionLink, Never>,
+        addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
         delete: @escaping (EditFieldViewModel) -> Void
     ) throws {
         self.id = field.id
@@ -48,7 +46,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
 
     init(
         context: NSManagedObjectContext,
-        addActionLink: @escaping () -> AnyPublisher<ActionLink, Never>,
+        addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
         delete: @escaping (EditFieldViewModel) -> Void
     ) {
         self.id = UUID()
@@ -67,9 +65,9 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     }
 
     func addActionLink() {
-        _addActionLink().sink { [weak self] entity in
+        _addActionLink { [weak self] entity in
             self?.kind = .actionLink(.init(link: entity, values: []))
-        }.store(in: &cancellables)
+        }
     }
     
     func addAttachmentIfNeeded(from result: Result<[URL], Error>) {

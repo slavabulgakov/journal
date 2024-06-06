@@ -8,8 +8,8 @@ extension SchemesListViewModel {
             self.coordinator = coordinator
         }
 
-        func tap(_ scheme: Scheme) -> AnyPublisher<Void, Never> {
-            coordinator.edit(item: scheme)
+        func tap(_ scheme: Scheme, onFinish: @escaping (_ saved: Bool) -> Void) {
+            coordinator.edit(item: scheme, onFinish: onFinish)
         }
     }
 }

@@ -1,4 +1,3 @@
-import Combine
 import Foundation
 
 final class NoteViewCoordinator: BaseCoordinator {
@@ -6,8 +5,8 @@ final class NoteViewCoordinator: BaseCoordinator {
         presenter.dismiss(completion: completion)
     }
 
-    func addActionLink() -> AnyPublisher<ActionLink, Never> {
-        presenter.presentPicker { onAdded in
+    func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
+        presenter.presentAutoDismissModal(onFinish: onFinish) { onAdded in
             screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
         }
     }

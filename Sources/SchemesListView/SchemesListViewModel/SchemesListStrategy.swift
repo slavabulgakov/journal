@@ -1,6 +1,5 @@
-import Combine
 
 @MainActor
 protocol SchemesListStrategy {
-    func tap(_ scheme: Scheme) -> AnyPublisher<Void, Never>
+    func tap(_ scheme: Scheme, onFinish: @escaping (_ saved: Bool) -> Void)
 }

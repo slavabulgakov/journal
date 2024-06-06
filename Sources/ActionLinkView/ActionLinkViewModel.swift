@@ -17,9 +17,11 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 title: entity.name,
                 tap: { [weak self] in
                     guard let self else { return }
-                    coordinator.editScheme(entity).sink { [weak self] in
-                        self?.fetch()
-                    }.store(in: &cancellables)
+                    coordinator.editScheme(entity) { [weak self] saved in
+                        if saved {
+                            self?.fetch()
+                        }
+                    }
                 },
                 delete: { [weak self] in
                     self?.schemes.removeAll(where: { $0.id == entity.id })
@@ -125,11 +127,11 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     @MainActor 
     func addScheme() {
-        coordinator.selectScheme().sink(receiveValue: { scheme in
+        coordinator.selectScheme() { scheme in
             if !self.schemes.contains(where: { $0.id == scheme.id }) {
                 self.schemes.append(scheme)
             }
-        }).store(in: &cancellables)
+        }
     }
 
     private func checkIsSaved() {

@@ -1,6 +1,5 @@
 import SwiftUI
 import CoreData
-import Combine
 
 final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     struct ShowNotesModel {
@@ -13,7 +12,6 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     @Published var items = [TemplateListItem]()
     var title: String = "Templates"
     private let coordinator: TemplatesListViewCoordinator
-    private var cancellables = [AnyCancellable]()
 
     init(context: NSManagedObjectContext,
          coordinator: TemplatesListViewCoordinator) {
@@ -25,9 +23,9 @@ final class TemplatesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func add() {
-        coordinator.editTemplate(nil).sink(receiveValue: { [coordinator] entity in
+        coordinator.editTemplate(nil) { [coordinator] entity in
             coordinator.showNotes(ShowNotesModel(entity: entity, shouldCreateNewNote: true))
-        }).store(in: &cancellables)
+        }
     }
 
     func fetch() {
@@ -45,7 +43,7 @@ private extension TemplatesListViewModel.TemplateListItem {
             id: entity.id,
             title: entity.title,
             tap: { coordinator.showNotes(TemplatesListViewModel.ShowNotesModel(entity: entity, shouldCreateNewNote: false)) },
-            edit: { _ = coordinator.editTemplate(entity) }
+            edit: { _ = coordinator.editTemplate(entity, onFinish: { _ in }) }
         )
     }
 }

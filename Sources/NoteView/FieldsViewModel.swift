@@ -1,6 +1,5 @@
 import SwiftUI
 import CoreData
-import Combine
 
 @MainActor
 final class FieldsViewModel: ObservableObject {
@@ -12,12 +11,12 @@ final class FieldsViewModel: ObservableObject {
         }
     }
     private let context: NSManagedObjectContext
-    private let addActionLink: () -> AnyPublisher<ActionLink, Never>
+    private let addActionLink: (@escaping (ActionLink) -> Void) -> Void
     private let showFile: (URL) -> Void
     
     init(
         _ context: NSManagedObjectContext,
-        addActionLink: @escaping () -> AnyPublisher<ActionLink, Never>,
+        addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
         showFile: @escaping (URL) -> Void
     ) {
         self.context = context

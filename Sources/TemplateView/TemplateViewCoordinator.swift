@@ -1,9 +1,7 @@
-import Combine
-
 @MainActor
 protocol TemplateViewCoordinator {
     func back(_ completion: @escaping () -> Void)
-    func addActionLink() -> AnyPublisher<ActionLink, Never>
+    func addActionLink(onFinish: @escaping (ActionLink) -> Void)
 }
 
 final class TemplateViewCoordinatorImplementation: BaseCoordinator, TemplateViewCoordinator {
@@ -13,8 +11,8 @@ final class TemplateViewCoordinatorImplementation: BaseCoordinator, TemplateView
     }
 
     @MainActor
-    func addActionLink() -> AnyPublisher<ActionLink, Never> {
-        presenter.presentPicker { onAdded in
+    func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
+        presenter.presentAutoDismissModal(onFinish: onFinish) { onAdded in
             screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
         }
     }
@@ -23,7 +21,5 @@ final class TemplateViewCoordinatorImplementation: BaseCoordinator, TemplateView
 final class TemplateViewCoordinatorMock: TemplateViewCoordinator {
     func back(_ completion: @escaping () -> Void) {}
     
-    func addActionLink() -> AnyPublisher<ActionLink, Never> {
-        Empty().eraseToAnyPublisher()
-    }
+    func addActionLink(onFinish: @escaping (ActionLink) -> Void) {}
 }

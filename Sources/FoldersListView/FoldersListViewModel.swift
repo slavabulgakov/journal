@@ -27,7 +27,7 @@ final class FoldersListViewModel: BaseViewModel, ListViewModel {
                 title: entity.title,
                 tap: { [weak self] in self?.coordinator.showNotes(ShowNotesModel(entity: entity, shouldCreateNewNote: false)) },
                 delete: { [weak self] in self?.delete(folder: entity) },
-                edit: { [weak self] in _ = self?.coordinator.showFolder(entity) }
+                edit: { [weak self] in self?.coordinator.showFolder(entity, onFinish: { _ in }) }
             )
         })
     }
@@ -46,9 +46,9 @@ final class FoldersListViewModel: BaseViewModel, ListViewModel {
     }
 
     func add() {
-        coordinator.showFolder(nil).sink(receiveValue: { [coordinator] entity in
+        coordinator.showFolder(nil) { [coordinator] entity in
             coordinator.showNotes(ShowNotesModel(entity: entity, shouldCreateNewNote: true))
-        }).store(in: &cancellables)
+        }
     }
 
     func fetch() {

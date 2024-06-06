@@ -36,7 +36,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
 
     @MainActor
     func add() {
-        coordinator.addNewNote(to: folder).sink(receiveValue: strategy.onNewNoteAdded).store(in: &cancellables)
+        coordinator.addNewNote(to: folder, onFinish: strategy.onNewNoteAdded)
     }
 
     @MainActor 

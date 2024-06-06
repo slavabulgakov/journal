@@ -6,7 +6,6 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
     @Published var items = [SchemeListItem]()
     var title: String = "SchemesListViewModel"
     private let coordinator: SchemeListViewCoordinator
-    private var cancellable: AnyCancellable?
     private var dataSource: DataSource<Scheme>
 
     init(context: NSManagedObjectContext, coordinator: SchemeListViewCoordinator, strategy: SchemesListStrategy) {
@@ -18,9 +17,10 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
                 id: entity.id,
                 title: entity.name,
                 tap: { [weak self] in
-                    guard let self else { return }
-                    self.cancellable = strategy.tap(entity).sink { [weak self] in
-                        self?.fetch()
+                    strategy.tap(entity) { [weak self] saved in
+                        if saved {
+                            self?.fetch()
+                        }
                     }
                 }
             )
@@ -28,8 +28,10 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func add() {
-        cancellable = coordinator.edit(item: nil).sink { [weak self] in
-            self?.fetch()
+        coordinator.edit(item: nil) { [weak self] saved in
+            if saved {
+                self?.fetch()
+            }
         }
     }
 
