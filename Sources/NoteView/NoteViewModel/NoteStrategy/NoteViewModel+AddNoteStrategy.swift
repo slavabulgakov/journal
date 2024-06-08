@@ -5,7 +5,6 @@ extension NoteViewModel {
     final class AddNoteStrategy: NoteStrategy {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
         let folder: Folder?
-        var data: Data? { folder?.template?.data }
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
 

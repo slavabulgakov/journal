@@ -2,13 +2,11 @@ import CoreData
 import Combine
 
 final class TrashViewModel: BaseViewModel {
-    typealias Item = TrashItem
     var title: String = "Trash"
     var context: NSManagedObjectContext
     @Published var items = [TrashItem]()
     private let dataSource: DataSource<Note>
     private let coordinator: TrashViewCoordinator
-    private var cancellables = [AnyCancellable]()
 
     init(_ context: NSManagedObjectContext, coordinator: TrashViewCoordinator) {
         self.context = context

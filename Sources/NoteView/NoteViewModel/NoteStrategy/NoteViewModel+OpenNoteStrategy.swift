@@ -6,7 +6,6 @@ extension NoteViewModel {
     final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
         var entity: Note? { note }
-        var data: Data? { note.data }
         private let coordinator: NoteViewCoordinator
         private let coreData: CoreData
         private var note: Note
