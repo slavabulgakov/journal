@@ -25,7 +25,7 @@ final class FolderViewModel: BaseViewModel {
             if context.hasChanges {
                 try annotateError(context.save())
             }
-            coordinator.dismiss(entity)
+            coordinator.dismissAndReturn(entity)
         }
     }
 

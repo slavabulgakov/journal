@@ -14,7 +14,7 @@ extension NotesListViewModel {
         }
 
         func tap(_ note: Note) {
-            coordinator.dismiss(note)
+            coordinator.dismissAndReturn(note)
         }
 
         func onNewNoteAdded(_ note: Note) {}

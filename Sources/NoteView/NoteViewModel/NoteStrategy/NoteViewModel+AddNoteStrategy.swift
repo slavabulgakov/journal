@@ -28,7 +28,7 @@ extension NoteViewModel {
             if context.hasChanges {
                 try context.save()
             }
-            coordinator.dismiss(note)
+            coordinator.dismissAndReturn(note)
         }
 
         func cancel() {

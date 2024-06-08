@@ -30,14 +30,14 @@ final class SchemeViewModel: ObservableObject, EntityListener {
             } catch {
                 print("error: \(error)")
             }
-            coordinator.dismiss(saved: true)
+            coordinator.dismissAndCallback()
         } else {
-            coordinator.dismiss(saved: false)
+            coordinator.dismiss()
         }
     }
 
     func cancel() {
-        coordinator.dismiss(saved: false)
+        coordinator.dismiss()
     }
     
     func updated(_ entity: Scheme) {

@@ -17,10 +17,8 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
                 id: entity.id,
                 title: entity.name,
                 tap: { [weak self] in
-                    strategy.tap(entity) { [weak self] saved in
-                        if saved {
-                            self?.fetch()
-                        }
+                    strategy.tap(entity) { [weak self] in
+                        self?.fetch()
                     }
                 }
             )
@@ -28,10 +26,8 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
     }
 
     func add() {
-        coordinator.edit(item: nil) { [weak self] saved in
-            if saved {
-                self?.fetch()
-            }
+        coordinator.edit(item: nil) { [weak self] in
+            self?.fetch()
         }
     }
 

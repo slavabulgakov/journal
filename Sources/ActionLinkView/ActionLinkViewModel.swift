@@ -16,10 +16,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 title: entity.name,
                 tap: { [weak self] in
                     guard let self else { return }
-                    coordinator.editScheme(entity) { [weak self] saved in
-                        if saved {
-                            self?.fetch()
-                        }
+                    coordinator.editScheme(entity) { [weak self] in
+                        self?.fetch()
                     }
                 },
                 delete: { [weak self] in
@@ -113,7 +111,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 try context.save()
             }
             checkIsSaved()
-            coordinator.dismiss(entity)
+            coordinator.dismissAndReturn(entity)
         }
     }
 

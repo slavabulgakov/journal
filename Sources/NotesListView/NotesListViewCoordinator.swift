@@ -16,7 +16,7 @@ final class NotesListViewCoordinator: BaseCoordinator {
         presenter.presentModal(screenFactory.makeAddNoteView(folder, onAdded: onFinish))
     }
 
-    func dismiss(_ note: Note) {
+    func dismissAndReturn(_ note: Note) {
         presenter.dismiss { [weak self] in
             self?.selectNote(note)
         }

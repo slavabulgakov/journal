@@ -117,7 +117,7 @@ final class ScreenFactory {
         }
     }
 
-    func makeSchemeView(_ scheme: Scheme?, onFinish: @escaping (_ saved: Bool) -> Void) -> UIViewController {
+    func makeSchemeView(_ scheme: Scheme?, onFinish: @escaping () -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = SchemeViewCoordinator(presenter, screenFactory: self, onFinish: onFinish)
             let schemeViewModel = SchemeViewModel(coreData, entity: scheme, coordinator: coordinator)

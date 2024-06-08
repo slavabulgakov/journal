@@ -7,7 +7,7 @@ final class FolderViewCoordinator: BaseCoordinator {
     }
 
     @MainActor
-    func dismiss(_ entity: Folder) {
+    func dismissAndReturn(_ entity: Folder) {
         presenter.dismiss(completion: { [weak self] in
             self?.onEdited(entity)
         })

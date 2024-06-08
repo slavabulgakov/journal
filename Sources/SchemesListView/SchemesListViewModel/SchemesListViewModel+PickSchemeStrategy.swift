@@ -8,8 +8,8 @@ extension SchemesListViewModel {
             self.coordinator = coordinator
         }
 
-        func tap(_ scheme: Scheme, onFinish: @escaping (_ saved: Bool) -> Void) {
-            coordinator.dismiss(andPick: scheme)
+        func tap(_ scheme: Scheme, onFinish: @escaping () -> Void) {
+            coordinator.dismissAndReturn(scheme)
         }
     }
 }

@@ -7,11 +7,11 @@ final class SchemeListViewCoordinator: BaseCoordinator {
     }
 
     @MainActor
-    func edit(item: Scheme?, onFinish: @escaping (_ saved: Bool) -> Void) {
+    func edit(item: Scheme?, onFinish: @escaping () -> Void) {
         presenter.presentModal(screenFactory.makeSchemeView(item, onFinish: onFinish))
     }
 
-    func dismiss(andPick scheme: Scheme) {
+    func dismissAndReturn(_ scheme: Scheme) {
         presenter.dismiss { [weak self] in
             self?.selectScheme(scheme)
         }

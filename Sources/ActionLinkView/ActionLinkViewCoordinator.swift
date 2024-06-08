@@ -12,7 +12,7 @@ final class ActionLinkViewCoordinator: BaseCoordinator {
     }
 
     @MainActor 
-    func editScheme(_ scheme: Scheme, onFinish: @escaping (Bool) -> Void) {
+    func editScheme(_ scheme: Scheme, onFinish: @escaping () -> Void) {
         presenter.presentModal(screenFactory.makeSchemeView(scheme, onFinish: onFinish))
     }
 
@@ -21,7 +21,7 @@ final class ActionLinkViewCoordinator: BaseCoordinator {
         presenter.dismiss()
     }
 
-    func dismiss(_ actionLink: ActionLink) {
+    func dismissAndReturn(_ actionLink: ActionLink) {
         presenter.dismiss { [weak self] in
             self?.onAdded(actionLink)
         }

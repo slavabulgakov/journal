@@ -12,7 +12,7 @@ final class NoteViewCoordinator: BaseCoordinator {
         presenter.dismiss()
     }
 
-    func dismiss(_ note: Note) {
+    func dismissAndReturn(_ note: Note) {
         presenter.dismiss { [weak self] in
             self?.onAdded(note)
         }
