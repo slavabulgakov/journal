@@ -290,32 +290,12 @@
 		7664818529C2110500F0FE1C /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				76DE5C5529C2320E00923F0D /* MainListView */,
-				76DE5C5129C2318E00923F0D /* NotesListView */,
-				76DE5C5929C2325700923F0D /* NoteView */,
-				76DE5C5E29C2330500923F0D /* ActionLinksListView */,
-				76DE5C5229C231D800923F0D /* ActionLinkView */,
-				76DE5C4E29C230F500923F0D /* SchemeView */,
-				7623AA8E29C8804D0023B133 /* ListView */,
-				76DE5C6129C2345900923F0D /* FieldView */,
+				DEBAE6952C14E605008D89F0 /* UI */,
 				DEF777BD2B8E583C00E0A61E /* Common */,
 				76B614582A0FE102002DC470 /* Util */,
 				76619B8729F5A7D600C78B52 /* Entities */,
 				764F8C842A24C4E20078F237 /* CoreData */,
-				7664819029C2110500F0FE1C /* ScreenFactory.swift */,
-				DEAA0EB02C0CA31800A3619E /* SchemesListView */,
 				7664819329C2110500F0FE1C /* AppDelegate.swift */,
-				7623AA8F29C884DF0023B133 /* BaseViewModel.swift */,
-				DE5AD4BA2BA59C52000CE14E /* BaseCoordinator.swift */,
-				76C5EAC529DC836F009AC1C4 /* Presenter.swift */,
-				768053972A1AA8490080598B /* DataSource.swift */,
-				DE4770402A291CE1008B4602 /* JournalWindow.swift */,
-				DED08EFB2A34A0E4004A4177 /* TextInput.swift */,
-				DE8BA0CB2A764A1E003E9467 /* QuickLookPreviewController.swift */,
-				DEF4B5FA2AC416C000A06A94 /* DebugPanel */,
-				DE041C0B2BBE86640092D8DF /* TrashView */,
-				DEDFB1BD2BDABB9200FD4B76 /* FoldersListView */,
-				DE126DD62BE0D1AF00EFE479 /* FolderView */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -570,6 +550,48 @@
 			path = FieldView;
 			sourceTree = "<group>";
 		};
+		DEBAE6942C14E52B008D89F0 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				DE126DD62BE0D1AF00EFE479 /* FolderView */,
+				DEDFB1BD2BDABB9200FD4B76 /* FoldersListView */,
+				DEF4B5FA2AC416C000A06A94 /* DebugPanel */,
+				DE041C0B2BBE86640092D8DF /* TrashView */,
+				76C5EAC529DC836F009AC1C4 /* Presenter.swift */,
+				7664819029C2110500F0FE1C /* ScreenFactory.swift */,
+				76DE5C5529C2320E00923F0D /* MainListView */,
+				76DE5C5129C2318E00923F0D /* NotesListView */,
+				76DE5C5929C2325700923F0D /* NoteView */,
+				76DE5C5E29C2330500923F0D /* ActionLinksListView */,
+				76DE5C5229C231D800923F0D /* ActionLinkView */,
+				76DE5C4E29C230F500923F0D /* SchemeView */,
+				DEAA0EB02C0CA31800A3619E /* SchemesListView */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		DEBAE6952C14E605008D89F0 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				DEBAE6942C14E52B008D89F0 /* Screens */,
+				DEBAE6962C14E642008D89F0 /* Components */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		DEBAE6962C14E642008D89F0 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				7623AA8E29C8804D0023B133 /* ListView */,
+				76DE5C6129C2345900923F0D /* FieldView */,
+				7623AA8F29C884DF0023B133 /* BaseViewModel.swift */,
+				DE5AD4BA2BA59C52000CE14E /* BaseCoordinator.swift */,
+				DED08EFB2A34A0E4004A4177 /* TextInput.swift */,
+				DE8BA0CB2A764A1E003E9467 /* QuickLookPreviewController.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		DEDFB1BD2BDABB9200FD4B76 /* FoldersListView */ = {
 			isa = PBXGroup;
 			children = (
@@ -592,6 +614,8 @@
 		DEF777BD2B8E583C00E0A61E /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				DE4770402A291CE1008B4602 /* JournalWindow.swift */,
+				768053972A1AA8490080598B /* DataSource.swift */,
 				DEF4B5FD2AC41BC000A06A94 /* UserDefaults+appGroup.swift */,
 				76B614562A0FE0E1002DC470 /* Log.swift */,
 				DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */,
