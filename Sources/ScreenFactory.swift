@@ -42,8 +42,8 @@ final class ScreenFactory {
 
     func makePickNotesView(selectNote: @escaping (Note) -> Void) -> UIViewController {
         withPresenter(make: { presenter in
-            let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
-            let strategy = NotesListViewModel.PickNoteStrategy(selectNote: selectNote)
+            let coordinator = NotesListViewCoordinator(presenter, screenFactory: self, selectNote: selectNote)
+            let strategy = NotesListViewModel.PickNoteStrategy(coordinator: coordinator)
             let notesViewModel = NotesListViewModel(
                 coreData: coreData,
                 coordinator: coordinator,

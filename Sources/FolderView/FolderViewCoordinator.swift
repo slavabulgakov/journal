@@ -19,8 +19,6 @@ final class FolderViewCoordinator: BaseCoordinator {
     }
 
     func showTemplatePicker(onFinish: @escaping (Note) -> Void) {
-        presenter.presentAutoDismissModal(onFinish: onFinish) { onPicked in
-            screenFactory.makePickNotesView(selectNote: onPicked)
-        }
+        presenter.presentModal(screenFactory.makePickNotesView(selectNote: onFinish))
     }
 }

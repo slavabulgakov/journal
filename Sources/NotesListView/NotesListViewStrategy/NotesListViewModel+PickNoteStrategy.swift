@@ -7,14 +7,14 @@ extension NotesListViewModel {
             Note.makeDefaultFetchRequest()
         }
         let folder: Folder? = nil
-        private let selectNote: (Note) -> Void
+        private let coordinator: NotesListViewCoordinator
 
-        init(selectNote: @escaping (Note) -> Void) {
-            self.selectNote = selectNote
+        init(coordinator: NotesListViewCoordinator) {
+            self.coordinator = coordinator
         }
 
         func tap(_ note: Note) {
-            selectNote(note)
+            coordinator.dismiss(note)
         }
 
         func onNewNoteAdded(_ note: Note) {}
