@@ -1,7 +1,8 @@
 import SwiftUI
 
-struct ListView<T: ListViewModel>: View {
+struct ListView<T: ListViewModel>: View, TitleView {
     @ObservedObject var viewModel: T
+    var title: String { viewModel.title }
 
     init(viewModel: T) {
         self.viewModel = viewModel

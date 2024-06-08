@@ -15,7 +15,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = TemplatesListViewCoordinator(presenter, screenFactory: self)
             let templatesListViewModel = TemplatesListViewModel(context: context, coordinator: coordinator)
-            return UIHostingController(rootView: ListView(viewModel: templatesListViewModel), title: templatesListViewModel.title)
+            return ListView(viewModel: templatesListViewModel)
         })
     }
 
@@ -23,7 +23,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
             let viewModel = FoldersListViewModel(context: context, coordinator: coordinator)
-            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            return ListView(viewModel: viewModel)
         })
     }
 
@@ -36,7 +36,7 @@ final class ScreenFactory {
                 coordinator: coordinator,
                 strategy: strategy
             )
-            return UIHostingController(rootView: ListView(viewModel: notesViewModel), title: notesViewModel.title)
+            return ListView(viewModel: notesViewModel)
         })
     }
 
@@ -49,7 +49,7 @@ final class ScreenFactory {
                 coordinator: coordinator,
                 strategy: strategy
             )
-            return UIHostingController(rootView: ListView(viewModel: notesViewModel), title: notesViewModel.title)
+            return ListView(viewModel: notesViewModel)
         })
     }
 
@@ -57,7 +57,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = TrashViewCoordinator(presenter, screenFactory: self)
             let viewModel = TrashViewModel(context: coreData.viewContext, coordinator: coordinator)
-            return UIHostingController(rootView: TrashListView(viewModel: viewModel), title: viewModel.title)
+            return TrashListView(viewModel: viewModel)
         })
     }
 
@@ -66,7 +66,7 @@ final class ScreenFactory {
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
             let strategy = NoteViewModel.OpenNoteStrategy(coreData, note: note, coordinator: coordinator)
             let noteViewModel = NoteViewModel(strategy)
-            return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
+            return NoteView(viewModel: noteViewModel)
         }
     }
     
@@ -75,7 +75,7 @@ final class ScreenFactory {
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
             let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator, onAdded: onAdded)
             let noteViewModel = NoteViewModel(strategy)
-            return UIHostingController(rootView: NoteView(viewModel: noteViewModel), title: noteViewModel.title)
+            return NoteView(viewModel: noteViewModel)
         }
     }
 
@@ -88,7 +88,7 @@ final class ScreenFactory {
                 onEdited: onEdited,
                 coordinator: coordinator
             )
-            return UIHostingController(rootView: TemplateView(viewModel: templateViewModel), title: templateViewModel.title)
+            return TemplateView(viewModel: templateViewModel)
         }
     }
 
@@ -100,7 +100,7 @@ final class ScreenFactory {
                 coordinator: coordinator, 
                 folder: folder
             )
-            return UIHostingController(rootView: FolderView(viewModel: viewModel), title: viewModel.folderName)
+            return FolderView(viewModel: viewModel)
         }
     }
 
@@ -108,7 +108,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = ActionLinksListViewCoordinator(presenter, screenFactory: self)
             let viewModel = ActionLinksListViewModel(context: context, coordinator: coordinator)
-            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            return ListView(viewModel: viewModel)
         }
     }
 
@@ -116,8 +116,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = ActionLinkViewCoordinator(presenter, screenFactory: self)
             let viewModel = ActionLinkViewModel(coreData: coreData, actionLink: actionLink, isEditMode: isEditMode, coordinator: coordinator, onAdded: onAdded)
-            let actionLinkView = ActionLinkView(viewModel: viewModel)
-            return UIHostingController(rootView: actionLinkView, title: viewModel.title)
+            return ActionLinkView(viewModel: viewModel)
         }
     }
 
@@ -126,7 +125,7 @@ final class ScreenFactory {
             let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self)
             let strategy = SchemesListViewModel.PickSchemeStrategy(selectScheme: selectScheme)
             let viewModel = SchemesListViewModel(context: context, coordinator: coordinator, strategy: strategy)
-            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            return ListView(viewModel: viewModel)
         }
     }
 
@@ -135,7 +134,7 @@ final class ScreenFactory {
             let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self)
             let strategy = SchemesListViewModel.EditSchemeStrategy(coordinator: coordinator)
             let viewModel = SchemesListViewModel(context: context, coordinator: coordinator, strategy: strategy)
-            return UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            return ListView(viewModel: viewModel)
         }
     }
 
@@ -143,7 +142,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = SchemeViewCoordinator(presenter, screenFactory: self, onFinish: onFinish)
             let schemeViewModel = SchemeViewModel(coreData: coreData, entity: scheme, coordinator: coordinator)
-            return UIHostingController(rootView: SchemeView(viewModel: schemeViewModel), title: schemeViewModel.title)
+            return SchemeView(viewModel: schemeViewModel)
         }
     }
 
@@ -151,7 +150,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = MainListViewCoordinator(presenter, screenFactory: self)
             let mainViewModel = MainListViewModel(coordinator: coordinator)
-            return UIHostingController(rootView: MainListView(viewModel: mainViewModel), title: mainViewModel.title)
+            return MainListView(viewModel: mainViewModel)
         })
     }
     
@@ -167,13 +166,12 @@ final class ScreenFactory {
     }
     
     func makeDebugPanel() -> UIViewController {
-        withPresenter { presenter in
+        let vc = withPresenter { presenter in
             let coordinator = DebugPanelViewCoordinatorImplementation(presenter, screenFactory: self)
             let viewModel = DebugPanelViewModel(coreData, coordinator: coordinator)
-            let nc = UINavigationController()
-            nc.setViewControllers([UIHostingController(rootView: DebugPanelView(viewModel: viewModel))], animated: false)
-            return nc
+            return DebugPanelView(viewModel: viewModel)
         }
+        return UINavigationController(rootViewController: vc)
     }
     
     func makeDebugDuplicationView() -> UIViewController {

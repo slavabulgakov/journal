@@ -2,9 +2,10 @@ import SwiftUI
 import CoreData
 import Combine
 
-struct TemplateView: View {
+struct TemplateView: View, TitleView {
     @ObservedObject var viewModel: TemplateViewModel
     @FocusState private var focused: Bool
+    var title: String { viewModel.title }
 
     var body: some View {
         List {

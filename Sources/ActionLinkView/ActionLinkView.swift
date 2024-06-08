@@ -1,8 +1,9 @@
 import SwiftUI
 import CoreData
 
-struct ActionLinkView: View {
+struct ActionLinkView: View, TitleView {
     @ObservedObject var viewModel: ActionLinkViewModel
+    var title: String { viewModel.title }
 
     var body: some View {
         VStack {

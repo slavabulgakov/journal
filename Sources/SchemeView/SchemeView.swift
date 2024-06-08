@@ -1,7 +1,8 @@
 import SwiftUI
 
-struct SchemeView: View {
+struct SchemeView: View, TitleView {
     @ObservedObject var viewModel: SchemeViewModel
+    var title: String { viewModel.title }
 
     var body: some View {
         VStack {

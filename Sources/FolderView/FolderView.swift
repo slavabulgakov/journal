@@ -1,8 +1,9 @@
 import SwiftUI
 
-struct FolderView: View {
+struct FolderView: View, TitleView {
     @ObservedObject var viewModel: FolderViewModel
     @FocusState private var focused: Bool
+    var title: String { viewModel.folderName }
 
     var body: some View {
         List {

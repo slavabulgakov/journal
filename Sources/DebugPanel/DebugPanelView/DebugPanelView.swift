@@ -1,8 +1,9 @@
 import SwiftUI
 
-struct DebugPanelView: View {
+struct DebugPanelView: View, TitleView {
     @ObservedObject var viewModel: DebugPanelViewModel
-    
+    let title = "DebugPanelViewModel"
+
     var body: some View {
         List {
             Toggle("iCloud sync is on", isOn: $viewModel.allowCloudKitSync).disabled(viewModel.isCloudKitSyncDisabledByProcessArgument)

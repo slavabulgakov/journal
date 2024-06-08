@@ -1,4 +1,5 @@
 import UIKit
+import SwiftUI
 
 @MainActor
 final class Presenter {
@@ -37,9 +38,15 @@ final class Presenter {
 }
 
 @MainActor
-func withPresenter(make: (Presenter) -> UIViewController) -> UIViewController {
+protocol TitleView: View {
+    var title: String { get }
+}
+
+@MainActor
+func withPresenter<T: TitleView>(make: (Presenter) -> T) -> UIViewController {
     let presenter = Presenter()
-    let target = make(presenter)
+    let view = make(presenter)
+    let target = UIHostingController(rootView: view, title: view.title)
     presenter.source = target
     return target
 }
