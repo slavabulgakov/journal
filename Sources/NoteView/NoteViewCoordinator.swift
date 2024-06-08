@@ -1,8 +1,21 @@
 import Foundation
 
 final class NoteViewCoordinator: BaseCoordinator {
-    func dismiss(_ completion: @escaping () -> Void) {
-        presenter.dismiss(completion: completion)
+    private let onAdded: (Note) -> Void
+
+    init(_ presenter: Presenter, screenFactory: ScreenFactory, onAdded: @escaping (Note) -> Void = { _ in }) {
+        self.onAdded = onAdded
+        super.init(presenter, screenFactory: screenFactory)
+    }
+
+    func dismiss() {
+        presenter.dismiss()
+    }
+
+    func dismiss(_ note: Note) {
+        presenter.dismiss { [weak self] in
+            self?.onAdded(note)
+        }
     }
 
     func addActionLink(onFinish: @escaping (ActionLink) -> Void) {

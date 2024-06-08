@@ -13,9 +13,7 @@ final class NotesListViewCoordinator: BaseCoordinator {
     
     @MainActor
     func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
-        presenter.presentAutoDismissModal(onFinish: onFinish, make: { onAdded in
-            screenFactory.makeAddNoteView(folder, onAdded: onAdded)
-        })
+        presenter.presentModal(screenFactory.makeAddNoteView(folder, onAdded: onFinish))
     }
 
     func dismiss(_ note: Note) {

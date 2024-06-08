@@ -8,13 +8,11 @@ extension NoteViewModel {
         var data: Data? { folder?.template?.data }
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
-        private let onAdded: (Note) -> Void
 
-        init(_ context: NSManagedObjectContext, folder: Folder?, coordinator: NoteViewCoordinator, onAdded: @escaping (Note) -> Void) {
+        init(_ context: NSManagedObjectContext, folder: Folder?, coordinator: NoteViewCoordinator) {
             self.folder = folder
             self.context = context
             self.coordinator = coordinator
-            self.onAdded = onAdded
             let template = folder?.template
             mode = CurrentValueSubject(.edit(.init(title: template?.title ?? "New note", data: template?.data, context: context, coordinator: coordinator)))
         }
@@ -31,12 +29,11 @@ extension NoteViewModel {
             if context.hasChanges {
                 try context.save()
             }
-
-            onAdded(note)
+            coordinator.dismiss(note)
         }
 
         func cancel() {
-            coordinator.dismiss({})
+            coordinator.dismiss()
         }
     }
 }
