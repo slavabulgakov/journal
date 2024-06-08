@@ -1,9 +1,4 @@
 final class MainListViewCoordinator: BaseCoordinator {
-    @MainActor 
-    func showTemplatesList() {
-        presenter.show(screenFactory.makeTemplatesListView())
-    }
-
     @MainActor
     func showFoldersList() {
         presenter.show(screenFactory.makeFoldersListView())

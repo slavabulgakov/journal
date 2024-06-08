@@ -6,7 +6,6 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var title: String
-    @NSManaged fileprivate(set) var template: Template
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var templateForFolders: Set<Folder>
     @NSManaged fileprivate(set) var folder: Folder?
@@ -24,19 +23,11 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
         self.data = data
     }
     
-    func changeTemplate(to template: Template) {
-        self.template = template
-    }
-
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [NSSortDescriptor(key: #keyPath(created), ascending: false)]
     }
     
     func reconnectRelationships(to winner: Note) {
-        if template.notes.contains(self) {
-            template.remove(self)
-            template.insert(winner)
-        }
         if let folder, folder.notes.contains(self) {
             folder.remove(self)
             folder.insert(winner)

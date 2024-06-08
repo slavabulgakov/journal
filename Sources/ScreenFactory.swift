@@ -11,14 +11,6 @@ final class ScreenFactory {
         self.coreData = coreData
     }
 
-    func makeTemplatesListView() -> UIViewController {
-        withPresenter(make: { presenter in
-            let coordinator = TemplatesListViewCoordinator(presenter, screenFactory: self)
-            let templatesListViewModel = TemplatesListViewModel(context: context, coordinator: coordinator)
-            return ListView(viewModel: templatesListViewModel)
-        })
-    }
-
     func makeFoldersListView() -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
@@ -76,19 +68,6 @@ final class ScreenFactory {
             let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator)
             let noteViewModel = NoteViewModel(strategy)
             return NoteView(viewModel: noteViewModel)
-        }
-    }
-
-    func makeTemplateView(_ template: Template?, onEdited: @escaping (Template) -> Void) -> UIViewController {
-        withPresenter { presenter in
-            let coordinator = TemplateViewCoordinatorImplementation(presenter, screenFactory: self)
-            let templateViewModel = TemplateViewModel(
-                coreData: coreData,
-                entity: template,
-                onEdited: onEdited,
-                coordinator: coordinator
-            )
-            return TemplateView(viewModel: templateViewModel)
         }
     }
 
