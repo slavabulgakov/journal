@@ -9,7 +9,13 @@ struct FolderView: View, TitleView {
         List {
             TextInput("Folder name", text: $viewModel.folderName)
                 .focused($focused)
-            Button(viewModel.templateName, action: { viewModel.showTemplatePicker() })
+            HStack {
+                Button(viewModel.templateName, action: { viewModel.showTemplatePicker() })
+                if viewModel.isRemoveTemplateButtonShown {
+                    Spacer()
+                    Button(action: viewModel.removeTemplate, label: { Image(systemName: "delete.left") }).buttonStyle(.bordered)
+                }
+            }
         }
         .navigationTitle("FolderView")
         .toolbar(content: {

@@ -2,7 +2,8 @@ import CoreData
 
 final class FolderViewModel: BaseViewModel {
     @Published var folderName: String
-    var templateName: String { template?.title ?? "Select template note..." }
+    var templateName: String { template?.title ?? "No template" }
+    var isRemoveTemplateButtonShown: Bool { template != nil }
     private let coordinator: FolderViewCoordinator
     private let context: NSManagedObjectContext
     private var folder: Folder?
@@ -37,5 +38,9 @@ final class FolderViewModel: BaseViewModel {
         coordinator.showTemplatePicker() { [weak self] template in
             self?.template = template
         }
+    }
+
+    func removeTemplate() {
+        template = nil
     }
 }
