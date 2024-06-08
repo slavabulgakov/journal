@@ -6,8 +6,6 @@ final class ActionLinksListViewCoordinator: BaseCoordinator {
 
     @MainActor 
     func add(onFinish: @escaping (ActionLink) -> Void) {
-        presenter.presentAutoDismissModal(onFinish: onFinish, make: { onAdded in
-            screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
-        })
+        presenter.presentModal(screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onFinish))
     }
 }

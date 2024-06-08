@@ -4,7 +4,6 @@ import Combine
 
 final class ActionLinkViewModel: BaseViewModel, EntityListener {
     let isEditMode: Bool
-    private let onAdded: (ActionLink) -> Void
     @Published var schemes = [Scheme]() {
         didSet {
             checkIsSaved()
@@ -56,15 +55,13 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     init(coreData: CoreData,
          actionLink: ActionLink?,
          isEditMode: Bool,
-         coordinator: ActionLinkViewCoordinator,
-         onAdded: @escaping (ActionLink) -> Void
+         coordinator: ActionLinkViewCoordinator
     ) {
         title = actionLink?.name ?? ""
         context = coreData.viewContext
         self.entity = actionLink
         self.isEditMode = isEditMode
         self.coordinator = coordinator
-        self.onAdded = onAdded
         if let entity = entity {
             let fetchRequest = Scheme.makeDefaultFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
             dataSource = DataSource(coreData.viewContext, fetchRequest: fetchRequest)
@@ -116,7 +113,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 try context.save()
             }
             checkIsSaved()
-            onAdded(entity)
+            coordinator.dismiss(entity)
         }
     }
 

@@ -1,5 +1,12 @@
 final class ActionLinkViewCoordinator: BaseCoordinator {
-    @MainActor 
+    private let onAdded: (ActionLink) -> Void
+
+    init(_ presenter: Presenter, screenFactory: ScreenFactory, onAdded: @escaping (ActionLink) -> Void) {
+        self.onAdded = onAdded
+        super.init(presenter, screenFactory: screenFactory)
+    }
+
+    @MainActor
     func selectScheme(onFinish: @escaping (Scheme) -> Void) {
         presenter.presentModal(screenFactory.makePickSchemesListView(selectScheme: onFinish))
     }
@@ -11,6 +18,12 @@ final class ActionLinkViewCoordinator: BaseCoordinator {
 
     @MainActor 
     func dismiss() {
-        presenter.dismiss(completion: {})
+        presenter.dismiss()
+    }
+
+    func dismiss(_ actionLink: ActionLink) {
+        presenter.dismiss { [weak self] in
+            self?.onAdded(actionLink)
+        }
     }
 }
