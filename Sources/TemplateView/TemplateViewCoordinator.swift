@@ -12,9 +12,6 @@ final class TemplateViewCoordinatorImplementation: BaseCoordinator, TemplateView
 
     @MainActor
     func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
-        presenter.presentAutoDismissModal(onFinish: onFinish) { onAdded in
-            screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
-        }
     }
 }
 

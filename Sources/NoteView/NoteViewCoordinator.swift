@@ -6,9 +6,7 @@ final class NoteViewCoordinator: BaseCoordinator {
     }
 
     func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
-        presenter.presentAutoDismissModal(onFinish: onFinish) { onAdded in
-            screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onAdded)
-        }
+        presenter.presentModal(screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onFinish))
     }
 
     func showFile(_ url: URL) -> Void {

@@ -7,8 +7,5 @@ final class TemplatesListViewCoordinator: BaseCoordinator {
 
     @MainActor
     func editTemplate(_ template: Template?, onFinish: @escaping (Template) -> Void) {
-        presenter.presentAutoDismissModal(onFinish: onFinish) { onEdited in
-            screenFactory.makeTemplateView(template, onEdited: onEdited)
-        }
     }
 }
