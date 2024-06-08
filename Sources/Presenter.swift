@@ -13,16 +13,6 @@ final class Presenter {
         source?.present(target, animated: true)
     }
 
-    func presentAutoDismissModal<T>(onFinish: @escaping (T) -> Void, make: @MainActor (@escaping (T) -> Void) -> UIViewController) {
-        let vc = make { pickedValue in
-            self.source?.dismiss(animated: true, completion: {
-                onFinish(pickedValue)
-            })
-        }
-        let nc = UINavigationController(rootViewController: vc)
-        source?.present(nc, animated: true)
-    }
-
     func presentModal(_ target: UIViewController) {
         let nc = UINavigationController(rootViewController: target)
         source?.present(nc, animated: true)
