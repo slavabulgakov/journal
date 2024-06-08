@@ -1,7 +1,7 @@
 final class ActionLinkViewCoordinator: BaseCoordinator {
     @MainActor 
     func selectScheme(onFinish: @escaping (Scheme) -> Void) {
-        presenter.presentAutoDismissModal(onFinish: onFinish, make: screenFactory.makePickSchemesListView)
+        presenter.presentModal(screenFactory.makePickSchemesListView(selectScheme: onFinish))
     }
 
     @MainActor 

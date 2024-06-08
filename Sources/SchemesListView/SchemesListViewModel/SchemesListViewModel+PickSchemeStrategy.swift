@@ -2,14 +2,14 @@ import Combine
 
 extension SchemesListViewModel {
     final class PickSchemeStrategy: SchemesListStrategy {
-        private let selectScheme: (Scheme) -> Void
+        private let coordinator: SchemeListViewCoordinator
 
-        init(selectScheme: @escaping (Scheme) -> Void) {
-            self.selectScheme = selectScheme
+        init(coordinator: SchemeListViewCoordinator) {
+            self.coordinator = coordinator
         }
 
         func tap(_ scheme: Scheme, onFinish: @escaping (_ saved: Bool) -> Void) {
-            selectScheme(scheme)
+            coordinator.dismiss(andPick: scheme)
         }
     }
 }

@@ -122,8 +122,8 @@ final class ScreenFactory {
 
     func makePickSchemesListView(selectScheme: @escaping (Scheme) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self)
-            let strategy = SchemesListViewModel.PickSchemeStrategy(selectScheme: selectScheme)
+            let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self, selectScheme: selectScheme)
+            let strategy = SchemesListViewModel.PickSchemeStrategy(coordinator: coordinator)
             let viewModel = SchemesListViewModel(context: context, coordinator: coordinator, strategy: strategy)
             return ListView(viewModel: viewModel)
         }
