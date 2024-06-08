@@ -1,0 +1,65 @@
+import CoreData
+
+final class FieldViewModel: BaseViewModel, Identifiable {
+    let id: UUID
+    var title: String
+    var kind: Kind
+    var value: String {
+        guard !isEmpty else { return "Empty" }
+        switch kind {
+        case .text(let text), .number(let text), .note(let text):
+            return text
+        case .actionLink(_, _, let values):
+            return values.joined(separator: ", ")
+        case .attachment(let fileName, _):
+            return fileName ?? ""
+        case .unsupported: return "Unsupported"
+        }
+    }
+    var isDisabled: Bool {
+        switch kind {
+        case .text, .number, .note, .actionLink, .attachment: isEmpty
+        case .unsupported: true
+        }
+    }
+    var actions: [Action] {
+        var actions = [Action]()
+        switch kind {
+        case .text, .number, .note:
+            actions.append(CopyAction(value: value))
+        case .actionLink(_, let link, let values):
+            let x = run {
+                try link.value
+                    .schemes
+                    .enumerated()
+                    .map({ id, element in URLSchemeAction(entity: element, values: values) })
+            } ?? []
+            actions.append(contentsOf: x)
+            actions.append(CopyAction(value: value))
+        case .attachment(_, let attachment):
+            run {
+                if let attachment = try attachment.value {
+                    actions.append(AttachmentShowAction(attachment: attachment, showFile: showFile))
+                }
+            }
+        case .unsupported: break
+        }
+        return actions
+    }
+    private let showFile: (URL) -> Void
+    private var isEmpty: Bool {
+        switch kind {
+        case .text(let text), .number(let text), .note(let text): text.isEmpty
+        case .actionLink(_, _, let values): values.isEmpty
+        case .attachment(let attachmentId, _): attachmentId == nil
+        case .unsupported: false
+        }
+    }
+
+    init(_ field: Field, context: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
+        id = field.id
+        title = field.title
+        self.showFile = showFile
+        kind = Kind(field.kind, context: context)
+    }
+}

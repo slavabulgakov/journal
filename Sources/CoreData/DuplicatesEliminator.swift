@@ -161,7 +161,7 @@ final class DuplicatesEliminator {
     }
     
     private func removeDeduplicatedRecords(before date: Date, context: NSManagedObjectContext) throws {
-        let predicate = NSPredicate(format: "deletedDate != nil AND deletedDate < %@", date as CVarArg)
+        let predicate = NSPredicate(format: "\(Constants.deduplicatedFieldName) != nil AND \(Constants.deduplicatedFieldName) < %@", date as CVarArg)
         let duplicatableEntities = try persistentContainer.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: predicate)
         duplicatableEntities.forEach(context.delete)
         if context.hasChanges {

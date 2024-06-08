@@ -56,6 +56,10 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
+            argument = "-isSettingUpDefaultDBDisabled 1"
+            isEnabled = "NO">
+         </CommandLineArgument>
+         <CommandLineArgument
             argument = "-isCloudKitSyncDisabled 1"
             isEnabled = "NO">
          </CommandLineArgument>

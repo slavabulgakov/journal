@@ -8,7 +8,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private var factory: ScreenFactory?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let factory = ScreenFactory(coreData: CoreData())
+        let factory = ScreenFactory(CoreData())
         self.factory = factory
         let window = JournalWindow()
         window.rootViewController = factory.makeInitialViewController()
