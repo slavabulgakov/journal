@@ -1,15 +1,6 @@
 import CoreData
 
 final class FieldViewModel: BaseViewModel, Identifiable {
-    enum Kind {
-        case text(String)
-        case number(String)
-        case note(String)
-        case actionLink(linkId: UUID, link: ValueFetcher<ActionLink>, values: [String])
-        case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
-        case unsupported
-    }
-
     let id: UUID
     var title: String
     var kind: Kind
@@ -69,33 +60,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         id = field.id
         title = field.title
         self.showFile = showFile
-        switch field.kind {
-        case .text(let string):
-            kind = .text(string)
-        case .number(let string):
-            kind = .number(string)
-        case .note(let string):
-            kind = .note(string)
-        case .actionLink(let linkId, let values):
-            let fetcher = ValueFetcher<ActionLink>({ try Self.fetchActionLink(context, id: linkId) })
-            kind = .actionLink(linkId: linkId, link: fetcher, values: values)
-        case .attachment(let a):
-            let attachment = ValueFetcher<Attachment?>({ try a.map({ try Self.fetchAttachment(context, id: $0.id) }) })
-            kind = .attachment(fileName: a?.fileName, attachment: attachment)
-        case .unsupported:
-            kind = .unsupported
-        }
-    }
-
-    private static func fetchActionLink(_ context: NSManagedObjectContext, id: UUID) throws -> ActionLink {
-        let fetchRequest = ActionLink.makeDefaultFetchRequest()
-        fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Journal.ActionLink.id), id as CVarArg)
-        return try context.fetch(fetchRequest).first.unwrap()
-    }
-
-    private static func fetchAttachment(_ context: NSManagedObjectContext, id: UUID) throws -> Attachment {
-        let fetchRequest = Attachment.makeDefaultFetchRequest()
-        fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), id as CVarArg)
-        return try context.fetch(fetchRequest).first.unwrap()
+        kind = Kind(field.kind, context: context)
     }
 }
