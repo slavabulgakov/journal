@@ -8,7 +8,7 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     var title: String = "ActionLinksListViewModel"
     private let coordinator: ActionLinksListViewCoordinator
 
-    init(context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
+    init(_ context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
         dataSource = DataSource(context, fetchRequest: ActionLink.makeDefaultFetchRequest())

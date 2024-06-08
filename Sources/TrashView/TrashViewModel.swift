@@ -10,7 +10,7 @@ final class TrashViewModel: BaseViewModel {
     private let coordinator: TrashViewCoordinator
     private var cancellables = [AnyCancellable]()
 
-    init(context: NSManagedObjectContext, coordinator: TrashViewCoordinator) {
+    init(_ context: NSManagedObjectContext, coordinator: TrashViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
         let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) != nil")

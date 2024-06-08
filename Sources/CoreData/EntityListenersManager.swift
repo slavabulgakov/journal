@@ -7,7 +7,7 @@ final class EntityListenersManager {
 
     @MainActor
     static func start(context: NSManagedObjectContext) -> EntityListenersManager {
-        EntityListenersManager(context: context)
+        EntityListenersManager(context)
     }
 
     struct Changes {
@@ -23,7 +23,7 @@ final class EntityListenersManager {
     }
 
     @MainActor
-    private init(context: NSManagedObjectContext) {
+    private init(_ context: NSManagedObjectContext) {
         task = Task {
             for await changes in NotificationCenter.default.notifications(named: .NSManagedObjectContextObjectsDidChange, object: context).map({ Changes($0) }) {
                 let listeners = listeners.compactMap(\.value)

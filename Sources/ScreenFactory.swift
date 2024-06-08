@@ -7,14 +7,14 @@ final class ScreenFactory {
     private let coreData: CoreData
     private var context: NSManagedObjectContext { coreData.viewContext }
 
-    init(coreData: CoreData) {
+    init(_ coreData: CoreData) {
         self.coreData = coreData
     }
 
     func makeFoldersListView() -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
-            let viewModel = FoldersListViewModel(context: context, coordinator: coordinator)
+            let viewModel = FoldersListViewModel(context, coordinator: coordinator)
             return ListView(viewModel: viewModel)
         })
     }
@@ -24,7 +24,7 @@ final class ScreenFactory {
             let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
             let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder, shouldCreateNewNote: shouldCreateNewNote)
             let notesViewModel = NotesListViewModel(
-                coreData: coreData,
+                coreData,
                 coordinator: coordinator,
                 strategy: strategy
             )
@@ -37,7 +37,7 @@ final class ScreenFactory {
             let coordinator = NotesListViewCoordinator(presenter, screenFactory: self, selectNote: selectNote)
             let strategy = NotesListViewModel.PickNoteStrategy(coordinator: coordinator)
             let notesViewModel = NotesListViewModel(
-                coreData: coreData,
+                coreData,
                 coordinator: coordinator,
                 strategy: strategy
             )
@@ -48,7 +48,7 @@ final class ScreenFactory {
     func makeTrashView() -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = TrashViewCoordinator(presenter, screenFactory: self)
-            let viewModel = TrashViewModel(context: coreData.viewContext, coordinator: coordinator)
+            let viewModel = TrashViewModel(coreData.viewContext, coordinator: coordinator)
             return TrashListView(viewModel: viewModel)
         })
     }
@@ -75,7 +75,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = FolderViewCoordinator(presenter, screenFactory: self, onEdited: onEdited)
             let viewModel = FolderViewModel(
-                context: coreData.viewContext,
+                coreData.viewContext,
                 coordinator: coordinator, 
                 folder: folder
             )
@@ -86,7 +86,7 @@ final class ScreenFactory {
     func makeActionLinksView() -> UIViewController {
         withPresenter { presenter in
             let coordinator = ActionLinksListViewCoordinator(presenter, screenFactory: self)
-            let viewModel = ActionLinksListViewModel(context: context, coordinator: coordinator)
+            let viewModel = ActionLinksListViewModel(context, coordinator: coordinator)
             return ListView(viewModel: viewModel)
         }
     }
@@ -94,7 +94,7 @@ final class ScreenFactory {
     func makeActionLinkView(_ actionLink: ActionLink?, isEditMode: Bool, onAdded: @escaping (ActionLink) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = ActionLinkViewCoordinator(presenter, screenFactory: self, onAdded: onAdded)
-            let viewModel = ActionLinkViewModel(coreData: coreData, actionLink: actionLink, isEditMode: isEditMode, coordinator: coordinator)
+            let viewModel = ActionLinkViewModel(coreData, actionLink: actionLink, isEditMode: isEditMode, coordinator: coordinator)
             return ActionLinkView(viewModel: viewModel)
         }
     }
@@ -103,7 +103,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self, selectScheme: selectScheme)
             let strategy = SchemesListViewModel.PickSchemeStrategy(coordinator: coordinator)
-            let viewModel = SchemesListViewModel(context: context, coordinator: coordinator, strategy: strategy)
+            let viewModel = SchemesListViewModel(context, coordinator: coordinator, strategy: strategy)
             return ListView(viewModel: viewModel)
         }
     }
@@ -112,7 +112,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self)
             let strategy = SchemesListViewModel.EditSchemeStrategy(coordinator: coordinator)
-            let viewModel = SchemesListViewModel(context: context, coordinator: coordinator, strategy: strategy)
+            let viewModel = SchemesListViewModel(context, coordinator: coordinator, strategy: strategy)
             return ListView(viewModel: viewModel)
         }
     }
@@ -120,7 +120,7 @@ final class ScreenFactory {
     func makeSchemeView(_ scheme: Scheme?, onFinish: @escaping (_ saved: Bool) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = SchemeViewCoordinator(presenter, screenFactory: self, onFinish: onFinish)
-            let schemeViewModel = SchemeViewModel(coreData: coreData, entity: scheme, coordinator: coordinator)
+            let schemeViewModel = SchemeViewModel(coreData, entity: scheme, coordinator: coordinator)
             return SchemeView(viewModel: schemeViewModel)
         }
     }

@@ -8,7 +8,7 @@ final class SchemesListViewModel: BaseViewModel, ListViewModel {
     private let coordinator: SchemeListViewCoordinator
     private var dataSource: DataSource<Scheme>
 
-    init(context: NSManagedObjectContext, coordinator: SchemeListViewCoordinator, strategy: SchemesListStrategy) {
+    init(_ context: NSManagedObjectContext, coordinator: SchemeListViewCoordinator, strategy: SchemesListStrategy) {
         self.coordinator = coordinator
         dataSource = DataSource(context, fetchRequest: Scheme.makeDefaultFetchRequest())
         super.init()

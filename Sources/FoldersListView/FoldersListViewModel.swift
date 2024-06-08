@@ -35,7 +35,7 @@ final class FoldersListViewModel: BaseViewModel, ListViewModel {
     private let coordinator: FoldersListViewCoordinator
     private var cancellables = [AnyCancellable]()
 
-    init(context: NSManagedObjectContext, coordinator: FoldersListViewCoordinator) {
+    init(_ context: NSManagedObjectContext, coordinator: FoldersListViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
         dataSource = DataSource(context, fetchRequest: Folder.makeDefaultFetchRequest())

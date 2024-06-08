@@ -11,7 +11,7 @@ final class SchemeViewModel: ObservableObject, EntityListener {
     private var coordinator: SchemeViewCoordinator
 
     @MainActor
-    init(coreData: CoreData, entity: Scheme?, coordinator: SchemeViewCoordinator) {
+    init(_ coreData: CoreData, entity: Scheme?, coordinator: SchemeViewCoordinator) {
         self.entity = entity
         self.coreData = coreData
         title = entity?.name ?? ""

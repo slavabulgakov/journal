@@ -52,7 +52,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity?.keyboards ?? []
     }
 
-    init(coreData: CoreData,
+    init(_ coreData: CoreData,
          actionLink: ActionLink?,
          isEditMode: Bool,
          coordinator: ActionLinkViewCoordinator

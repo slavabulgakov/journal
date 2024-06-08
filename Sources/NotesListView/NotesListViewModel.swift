@@ -15,7 +15,7 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
     private var cancellables = [AnyCancellable]()
 
     @MainActor
-    init(coreData: CoreData, coordinator: NotesListViewCoordinator, strategy: NotesListViewStrategy) {
+    init(_ coreData: CoreData, coordinator: NotesListViewCoordinator, strategy: NotesListViewStrategy) {
         context = coreData.viewContext
         folder = strategy.folder
         self.coordinator = coordinator

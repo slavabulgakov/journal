@@ -9,7 +9,7 @@ final class FolderViewModel: BaseViewModel {
     private var folder: Folder?
     @Published var template: Note?
 
-    init(context: NSManagedObjectContext, coordinator: FolderViewCoordinator, folder: Folder?) {
+    init(_ context: NSManagedObjectContext, coordinator: FolderViewCoordinator, folder: Folder?) {
         self.context = context
         self.coordinator = coordinator
         self.folder = folder
