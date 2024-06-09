@@ -12,12 +12,25 @@ final class ScreenFactory {
     }
 
     func makeFoldersListView() -> UIViewController {
-        withPresenter(make: { presenter in
+        let vc = withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
             let viewModel = FoldersListViewModel(context, coordinator: coordinator)
             presenter.title = viewModel.title
             return ListView(viewModel: viewModel)
         })
+        vc.navigationItem.searchController = makeSearchController()
+        return vc
+    }
+
+    func makeSearchController() -> UISearchController {
+        let searchController = SearchController(context)
+        let vc = UISearchController(searchResultsController: searchController)
+        searchController.navigationItem.hidesSearchBarWhenScrolling = false
+        searchController.definesPresentationContext = true
+        vc.searchBar.placeholder = "Search notes"
+        vc.searchBar.delegate = searchController
+        vc.searchResultsUpdater = searchController
+        return vc
     }
 
     func makeOpenNotesListView(_ folder: Folder?, shouldCreateNewNote: Bool) -> UIViewController {
@@ -149,6 +162,7 @@ final class ScreenFactory {
     func makeInitialViewController() -> UIViewController {
         let viewControllers = [makeMainView(), makeFoldersListView()]
         let nc = UINavigationController()
+        nc.navigationBar.prefersLargeTitles = true
         nc.setViewControllers(viewControllers, animated: false)
         return nc
     }
