@@ -1,8 +1,7 @@
 import SwiftUI
 
-struct MainListView: View, TitleView {
+struct MainListView: View {
     private let viewModel: MainListViewModel
-    var title: String { viewModel.title }
 
     init(viewModel: MainListViewModel) {
         self.viewModel = viewModel
