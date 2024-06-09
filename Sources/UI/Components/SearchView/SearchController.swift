@@ -1,11 +1,11 @@
 import SwiftUI
 import CoreData
 
-final class SearchController: UIHostingController<ListView<SearchViewModel>>, UISearchBarDelegate, UISearchResultsUpdating {
+final class SearchController: UIHostingController<SearchView>, UISearchBarDelegate, UISearchResultsUpdating {
     private let searchViewModel: SearchViewModel
     init(_ context: NSManagedObjectContext) {
         searchViewModel = SearchViewModel(context)
-        super.init(rootView: ListView(viewModel: searchViewModel))
+        super.init(rootView: SearchView(viewModel: searchViewModel))
     }
 
     @MainActor required dynamic init?(coder aDecoder: NSCoder) {
