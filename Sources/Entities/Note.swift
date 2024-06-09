@@ -9,6 +9,7 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var templateForFolders: Set<Folder>
     @NSManaged fileprivate(set) var folder: Folder?
+    @NSManaged fileprivate(set) var content: String
 
     static func insert(context: NSManagedObjectContext, folder: Folder?) -> Note {
         let object = Note(context: context)
@@ -18,9 +19,10 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
         return object
     }
 
-    func change(title: String, data: Data) {
+    func change(title: String, data: Data, content: String) {
         self.title = title
         self.data = data
+        self.content = content
     }
     
     static var defaultSortDescriptors: [NSSortDescriptor] {

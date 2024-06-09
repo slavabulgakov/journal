@@ -15,6 +15,13 @@ extension NoteViewModel {
                 try JSONEncoder().encode(fields.map(makeField))
             }
         }
+
+        var content: String {
+            get throws {
+                return "\(title)\n\(try String(data: try output, encoding: .utf8).unwrap())" 
+            }
+        }
+
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
 

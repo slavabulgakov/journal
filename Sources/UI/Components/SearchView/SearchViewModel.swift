@@ -24,7 +24,7 @@ final class SearchViewModel: BaseViewModel, ListViewModel {
     }
 
     func fetch(_ text: String) {
-        request.predicate = NSPredicate(format: "%K CONTAINS %@", #keyPath(Note.title), text)
+        request.predicate = NSPredicate(format: "%K CONTAINS %@", #keyPath(Note.content), text)
         fetch()
     }
 }
