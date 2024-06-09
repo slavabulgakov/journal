@@ -1,34 +1,32 @@
 import CoreData
+import Combine
 
 final class SearchViewModel: BaseViewModel {
     @Published var items = [SearchListItem]()
     private let dataSource: DataSource<Note>
-    private let request = NSFetchRequest<Note>(entityName: "Note")
-    private var searchText: String?
+    private let request = Note.makeDefaultFetchRequest()
+    private var cancellable: AnyCancellable?
 
-    init(_ context: NSManagedObjectContext, coordinator: SearchViewCoordinator) {
-        request.sortDescriptors = []
+    init(_ context: NSManagedObjectContext, coordinator: SearchViewCoordinator, searchTextSource: SearchTextSource) {
         dataSource = DataSource(context, fetchRequest: request)
         super.init()
-        dataSource.mapPublishedItems { [weak self] note in
+        dataSource.mapPublishedItems { [searchTextSource] note in
             SearchListItem(
                 note,
-                searchText: self?.searchText,
+                searchText: searchTextSource.searchText,
                 tap: { coordinator.showNote(note) }
             )
         }.assign(to: &$items)
+        cancellable = searchTextSource.$searchText.sink { [weak self] searchText in
+            self?.request.predicate = NSPredicate(format: "%K CONTAINS %@", #keyPath(Note.content), searchText ?? "")
+            self?.fetch()
+        }
     }
 
     func fetch() {
         run {
             try dataSource.fetch()
         }
-    }
-
-    func fetch(_ searchText: String) {
-        self.searchText = searchText
-        request.predicate = NSPredicate(format: "%K CONTAINS %@", #keyPath(Note.content), searchText)
-        fetch()
     }
 }
 

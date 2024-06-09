@@ -38,7 +38,7 @@ func withPresenter<T: View>(make: (Presenter) -> T) -> UIViewController {
 }
 
 @MainActor
-func withPresenter2(make: (Presenter) -> UIViewController) -> UIViewController {
+func withPresenter<T: UIViewController>(make: (Presenter) -> T) -> T {
     let presenter = Presenter()
     let target = make(presenter)
     presenter.source = target
