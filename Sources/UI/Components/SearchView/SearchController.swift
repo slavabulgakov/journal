@@ -3,8 +3,8 @@ import CoreData
 
 final class SearchController: UIHostingController<SearchView>, UISearchBarDelegate, UISearchResultsUpdating {
     private let searchViewModel: SearchViewModel
-    init(_ context: NSManagedObjectContext) {
-        searchViewModel = SearchViewModel(context)
+    init(_ context: NSManagedObjectContext, coordinator: SearchViewCoordinator) {
+        searchViewModel = SearchViewModel(context, coordinator: coordinator)
         super.init(rootView: SearchView(viewModel: searchViewModel))
     }
 

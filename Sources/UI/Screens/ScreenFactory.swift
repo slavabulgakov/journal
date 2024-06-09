@@ -12,18 +12,18 @@ final class ScreenFactory {
     }
 
     func makeFoldersListView() -> UIViewController {
-        let vc = withPresenter(make: { presenter in
+        withPresenter2(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
             let viewModel = FoldersListViewModel(context, coordinator: coordinator)
-            presenter.title = viewModel.title
-            return ListView(viewModel: viewModel)
+            let vc = UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            vc.navigationItem.searchController = makeSearchController(presenter: presenter)
+            return vc
         })
-        vc.navigationItem.searchController = makeSearchController()
-        return vc
     }
 
-    func makeSearchController() -> UISearchController {
-        let searchController = SearchController(context)
+    func makeSearchController(presenter: Presenter) -> UISearchController {
+        let coordinator = SearchViewCoordinator(presenter, screenFactory: self)
+        let searchController = SearchController(context, coordinator: coordinator)
         let vc = UISearchController(searchResultsController: searchController)
         searchController.navigationItem.hidesSearchBarWhenScrolling = false
         searchController.definesPresentationContext = true

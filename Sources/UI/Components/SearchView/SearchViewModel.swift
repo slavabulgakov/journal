@@ -6,12 +6,16 @@ final class SearchViewModel: BaseViewModel {
     private let request = NSFetchRequest<Note>(entityName: "Note")
     private var searchText: String?
 
-    init(_ context: NSManagedObjectContext) {
+    init(_ context: NSManagedObjectContext, coordinator: SearchViewCoordinator) {
         request.sortDescriptors = []
         dataSource = DataSource(context, fetchRequest: request)
         super.init()
         dataSource.mapPublishedItems { [weak self] note in
-            SearchListItem(note, searchText: self?.searchText, tap: {})
+            SearchListItem(
+                note,
+                searchText: self?.searchText,
+                tap: { coordinator.showNote(note) }
+            )
         }.assign(to: &$items)
     }
 
