@@ -18,7 +18,8 @@ extension NoteViewModel {
 
         var content: String {
             get throws {
-                return "\(title)\n\(try String(data: try output, encoding: .utf8).unwrap())" 
+                let fields = encode(try fields.map(makeField))
+                return "\(title)\n\(fields)"
             }
         }
 
@@ -73,6 +74,28 @@ extension NoteViewModel {
             }
 
             return Field(id: field.id, title: field.title, kind: kind)
+        }
+
+        private func encode(_ fields: [Field]) -> String {
+            fields.map({
+                "\($0.title): \($0.kind.values.joined(separator: ", "))"
+            })
+            .joined(separator: "\n")
+        }
+    }
+}
+
+private extension Field.Kind {
+    var values: [String] {
+        switch self {
+        case .text(let string), .number(let string), .note(let string):
+            [string]
+        case .actionLink(_, let values):
+            values
+        case .attachment(let attachment):
+            [attachment?.fileName ?? ""]
+        case .unsupported:
+            [""]
         }
     }
 }
