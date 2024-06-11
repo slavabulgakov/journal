@@ -17,6 +17,7 @@ extension ListItem {
 protocol ListViewModel: BaseViewModel, ObservableObject {
     associatedtype Item: ListItem
     var items: [Item] { get }
+    var title: String { get }
 
     func add()
     func fetch()

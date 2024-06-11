@@ -7,7 +7,7 @@ final class SearchViewModel: BaseViewModel {
     private let request = Note.makeDefaultFetchRequest()
     private var cancellable: AnyCancellable?
 
-    init(_ context: NSManagedObjectContext, coordinator: SearchViewCoordinator, searchTextSource: SearchTextSource) {
+    init(_ context: NSManagedObjectContext, coordinator: SearchViewCoordinator, searchTextSource: SearchTextSource, folder: Folder?) {
         dataSource = DataSource(context, fetchRequest: request)
         super.init()
         dataSource.mapPublishedItems { [searchTextSource] note in
@@ -18,7 +18,11 @@ final class SearchViewModel: BaseViewModel {
             )
         }.assign(to: &$items)
         cancellable = searchTextSource.$searchText.sink { [weak self] searchText in
-            self?.request.predicate = NSPredicate(format: "%K CONTAINS %@", #keyPath(Note.content), searchText ?? "")
+            var predicates = [NSPredicate(format: "%K CONTAINS %@", #keyPath(Note.content), searchText ?? "")]
+            if let folder {
+                predicates.append(NSPredicate(format: "%K == %@", #keyPath(Note.folder.id), folder.id as CVarArg))
+            }
+            self?.request.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
             self?.fetch()
         }
     }

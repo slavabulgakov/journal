@@ -16,15 +16,15 @@ final class ScreenFactory {
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
             let viewModel = FoldersListViewModel(context, coordinator: coordinator)
             let vc = UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
-            vc.navigationItem.searchController = makeSearchController(presenter)
+            vc.navigationItem.searchController = makeSearchController(presenter, folder: nil)
             return vc
         })
     }
 
-    func makeSearchController(_ screenRootPresenter: Presenter) -> UISearchController {
+    func makeSearchController(_ screenRootPresenter: Presenter, folder: Folder?) -> UISearchController {
         let coordinator = SearchViewCoordinator(screenRootPresenter, screenFactory: self)
         let searchTextSource = SearchTextSource()
-        let searchViewModel = SearchViewModel(context, coordinator: coordinator, searchTextSource: searchTextSource)
+        let searchViewModel = SearchViewModel(context, coordinator: coordinator, searchTextSource: searchTextSource, folder: folder)
         let searchController = UIHostingController(rootView: SearchView(viewModel: searchViewModel))
         let vc = UISearchController(searchResultsController: searchController)
         searchController.navigationItem.hidesSearchBarWhenScrolling = false
@@ -45,7 +45,9 @@ final class ScreenFactory {
                 strategy: strategy
             )
             presenter.title = notesViewModel.title
-            return ListView(viewModel: notesViewModel)
+            let vc = UIHostingController(rootView: ListView(viewModel: notesViewModel))
+            vc.navigationItem.searchController = makeSearchController(presenter, folder: folder)
+            return vc
         })
     }
 
