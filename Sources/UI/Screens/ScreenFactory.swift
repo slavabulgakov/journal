@@ -17,6 +17,7 @@ final class ScreenFactory {
             let viewModel = FoldersListViewModel(context, coordinator: coordinator)
             let vc = UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
             vc.navigationItem.searchController = makeSearchController(presenter, folder: nil)
+            vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
         })
     }
@@ -27,7 +28,6 @@ final class ScreenFactory {
         let searchViewModel = SearchViewModel(context, coordinator: coordinator, searchTextSource: searchTextSource, folder: folder)
         let searchController = UIHostingController(rootView: SearchView(viewModel: searchViewModel))
         let vc = UISearchController(searchResultsController: searchController)
-        searchController.navigationItem.hidesSearchBarWhenScrolling = false
         searchController.definesPresentationContext = true
         vc.searchBar.placeholder = "Search notes"
         vc.searchBar.delegate = searchTextSource
@@ -47,6 +47,7 @@ final class ScreenFactory {
             presenter.title = notesViewModel.title
             let vc = UIHostingController(rootView: ListView(viewModel: notesViewModel))
             vc.navigationItem.searchController = makeSearchController(presenter, folder: folder)
+            vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
         })
     }
