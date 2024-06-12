@@ -1,9 +1,14 @@
 import UIKit
+import Combine
 
 final class SearchTextSource: NSObject, ObservableObject, UISearchBarDelegate, UISearchResultsUpdating {
-    @Published var searchText: String?
+    let searchTextPublisher = CurrentValueSubject<String?, Never>(nil)
+    var searchText: String? {
+        get { searchTextPublisher.value }
+        set { searchTextPublisher.value = newValue }
+    }
 
     func updateSearchResults(for searchController: UISearchController) {
-        searchText = searchController.searchBar.text
+        searchTextPublisher.value = searchController.searchBar.text
     }
 }

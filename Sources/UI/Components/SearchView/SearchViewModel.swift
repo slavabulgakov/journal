@@ -17,7 +17,7 @@ final class SearchViewModel: BaseViewModel {
                 tap: { coordinator.showNote(note) }
             )
         }.assign(to: &$items)
-        cancellable = searchTextSource.$searchText.sink { [weak self] searchText in
+        cancellable = searchTextSource.searchTextPublisher.sink { [weak self] searchText in
             var predicates = [NSPredicate(format: "%K CONTAINS %@", #keyPath(Note.content), searchText ?? "")]
             if let folder {
                 predicates.append(NSPredicate(format: "%K == %@", #keyPath(Note.folder.id), folder.id as CVarArg))
