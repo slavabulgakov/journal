@@ -12,7 +12,7 @@ struct SearchListItemView: View {
             VStack(alignment: .leading) {
                 Text(item.title)
                 if let foundFragment = item.foundFragment {
-                    Text(foundFragment)
+                    Text(foundFragment).lineLimit(1)
                 }
                 if let folderName = item.folderName {
                     HStack {

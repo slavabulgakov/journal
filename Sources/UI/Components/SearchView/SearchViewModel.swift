@@ -14,7 +14,7 @@ final class SearchViewModel: BaseViewModel {
         }.assign(to: &$sections)
         searchTextSource.onChange = { [weak self] searchText in
             guard let self else { return }
-            self.request.predicate = NSPredicate(format: "%K CONTAINS %@", #keyPath(Note.content), searchText)
+            self.request.predicate = NSPredicate(format: "%K CONTAINS[c] %@", #keyPath(Note.content), searchText)
             self.fetch()
         }
     }
@@ -51,11 +51,14 @@ final class SearchViewModel: BaseViewModel {
 @MainActor
 private extension SearchViewModel.SearchListItem {
     init(_ note: Note, searchText: String?, coordinator: SearchViewCoordinator) {
-        let components = note.content.components(separatedBy: "\n")
-        let foundFragment = components.first(where: { text in
-            guard let searchText else { return false }
-            return text.range(of: searchText, options: .caseInsensitive) != nil
-        })
+        var foundFragment: AttributedString?
+        if let searchText {
+            let components = note.content.components(separatedBy: "\n")
+            foundFragment = components.first(where: { text in
+                text.range(of: searchText, options: .caseInsensitive) != nil
+            })?.trim(around: searchText).bold(fragment: searchText)
+        }
+
         self.init(
             id: note.id,
             title: note.title,
@@ -63,5 +66,32 @@ private extension SearchViewModel.SearchListItem {
             foundFragment: foundFragment,
             tap: { coordinator.showNote(note) }
         )
+    }
+}
+
+private extension String {
+    func trim(around text: String) -> String {
+        guard let range = self.range(of: text, options: .caseInsensitive) else { return "" }
+        var prefix = ""
+        var suffix = ""
+        var startIndex = self.startIndex
+        var endIndex = self.endIndex
+        if let index = self.index(range.lowerBound, offsetBy: -3, limitedBy: self.startIndex) {
+            prefix = "..."
+            startIndex = index
+        }
+        if let index = self.index(range.upperBound, offsetBy: 100, limitedBy: self.endIndex) {
+            suffix = "..."
+            endIndex = index
+        }
+        return prefix + self[startIndex ..< endIndex].trimmingCharacters(in: [" "]) + suffix
+    }
+
+    func bold(fragment: String) -> AttributedString {
+        var result = AttributedString(self)
+        if let range = result.range(of: fragment, options: .caseInsensitive) {
+            result[range].font = .system(size: 16, weight: .bold)
+        }
+        return result
     }
 }
