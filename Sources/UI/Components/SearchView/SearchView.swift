@@ -8,8 +8,14 @@ struct SearchView: View {
     }
 
     var body: some View {
-        List(viewModel.items, rowContent: SearchListItemView.init)
-            .onAppear(perform: viewModel.fetch)
-            .errorAlert(error: $viewModel.error)
+        List(viewModel.sections, rowContent: { section in
+            Section(section.title) {
+                ForEach(section.items) { item in
+                    SearchListItemView(item: item)
+                }
+            }
+        })
+        .onAppear(perform: viewModel.fetch)
+        .errorAlert(error: $viewModel.error)
     }
 }

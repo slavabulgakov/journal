@@ -1,17 +1,19 @@
+import Foundation
+
 extension SearchViewModel {
-    final class SearchListItem: ListItem {
+    struct SearchListSection: Identifiable {
+        let id: Int
+        let title: String
+        let items: [SearchListItem]
+    }
+    
+    struct SearchListItem: Identifiable {
+        let id: UUID
         let title: String
         let folderName: String?
         let foundFragment: String?
         let tap: () -> Void
         let delete: (() -> Void)? = nil
         let edit: (() -> Void)? = nil
-
-        init(title: String, folderName: String?, foundFragment: String?, tap: @escaping () -> Void) {
-            self.title = title
-            self.folderName = folderName
-            self.foundFragment = foundFragment
-            self.tap = tap
-        }
     }
 }
