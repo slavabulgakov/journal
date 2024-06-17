@@ -13,7 +13,5 @@ extension SearchViewModel {
         let folderName: String?
         let foundFragment: AttributedString?
         let tap: () -> Void
-        let delete: (() -> Void)? = nil
-        let edit: (() -> Void)? = nil
     }
 }
