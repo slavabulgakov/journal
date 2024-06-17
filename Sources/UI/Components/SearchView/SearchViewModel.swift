@@ -35,9 +35,11 @@ final class SearchViewModel: BaseViewModel {
         var allOtherSectionTitle = "Notes from all folders"
         if let folder {
             allOtherSectionTitle = "Notes from all other folders"
-            sections.append(SearchListSection(id: 0, title: "Notes from \(folder.title) folder", items: currentFolderNotes))
+            let title = "Notes from \(folder.title) folder - \(currentFolderNotes.count) found"
+            sections.append(SearchListSection(id: 0, title: title, items: currentFolderNotes))
         }
-        sections.append(SearchListSection(id: 1, title: allOtherSectionTitle, items: otherFolderNotes))
+        let title = allOtherSectionTitle + " - \(otherFolderNotes.count) found"
+        sections.append(SearchListSection(id: 1, title: title, items: otherFolderNotes))
         return sections
     }
 
