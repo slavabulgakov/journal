@@ -3,6 +3,7 @@ import SwiftUI
 
 @MainActor
 final class Presenter {
+    var title: String?
     weak var source: UIViewController?
 
     func show(_ target: UIViewController) {
@@ -28,15 +29,18 @@ final class Presenter {
 }
 
 @MainActor
-protocol TitleView: View {
-    var title: String { get }
+func withPresenter<T: View>(make: (Presenter) -> T) -> UIViewController {
+    let presenter = Presenter()
+    let view = make(presenter)
+    let target = UIHostingController(rootView: view, title: presenter.title)
+    presenter.source = target
+    return target
 }
 
 @MainActor
-func withPresenter<T: TitleView>(make: (Presenter) -> T) -> UIViewController {
+func withPresenter<T: UIViewController>(make: (Presenter) -> T) -> T {
     let presenter = Presenter()
-    let view = make(presenter)
-    let target = UIHostingController(rootView: view, title: view.title)
+    let target = make(presenter)
     presenter.source = target
     return target
 }

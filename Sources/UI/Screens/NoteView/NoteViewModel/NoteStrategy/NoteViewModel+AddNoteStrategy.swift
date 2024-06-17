@@ -24,7 +24,7 @@ extension NoteViewModel {
             }
 
             let note = Note.insert(context: context, folder: folder)
-            note.change(title: viewModel.title, data: try viewModel.output)
+            note.change(title: viewModel.title, data: try viewModel.output, content: try viewModel.content)
             if context.hasChanges {
                 try context.save()
             }

@@ -1,8 +1,7 @@
 import SwiftUI
 
-struct DebugPanelView: View, TitleView {
+struct DebugPanelView: View {
     @ObservedObject var viewModel: DebugPanelViewModel
-    let title = "DebugPanelViewModel"
 
     var body: some View {
         List {

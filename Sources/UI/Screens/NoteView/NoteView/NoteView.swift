@@ -1,9 +1,8 @@
 import SwiftUI
 import CoreData
 
-struct NoteView: View, TitleView {
+struct NoteView: View {
     @ObservedObject var viewModel: NoteViewModel
-    var title: String { viewModel.title }
 
     var body: some View {
         Group {

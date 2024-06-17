@@ -1,8 +1,7 @@
 import SwiftUI
 
-struct TrashListView: View, TitleView {
+struct TrashListView: View {
     @ObservedObject var viewModel: TrashViewModel
-    var title: String { viewModel.title }
 
     init(viewModel: TrashViewModel) {
         self.viewModel = viewModel

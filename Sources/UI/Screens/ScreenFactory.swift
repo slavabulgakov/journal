@@ -15,7 +15,10 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
             let viewModel = FoldersListViewModel(context, coordinator: coordinator)
-            return ListView(viewModel: viewModel)
+            let vc = UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            vc.navigationItem.searchController = makeSearchController(presenter, folder: nil)
+            vc.navigationItem.hidesSearchBarWhenScrolling = false
+            return vc
         })
     }
 
@@ -28,8 +31,25 @@ final class ScreenFactory {
                 coordinator: coordinator,
                 strategy: strategy
             )
-            return ListView(viewModel: notesViewModel)
+            presenter.title = notesViewModel.title
+            let vc = UIHostingController(rootView: ListView(viewModel: notesViewModel))
+            vc.navigationItem.searchController = makeSearchController(presenter, folder: folder)
+            vc.navigationItem.hidesSearchBarWhenScrolling = false
+            return vc
         })
+    }
+
+    func makeSearchController(_ screenRootPresenter: Presenter, folder: Folder?) -> UISearchController {
+        let coordinator = SearchViewCoordinator(screenRootPresenter, screenFactory: self)
+        let searchTextSource = SearchTextSource()
+        let searchViewModel = SearchViewModel(context, coordinator: coordinator, searchTextSource: searchTextSource, folder: folder)
+        let searchController = UIHostingController(rootView: SearchView(viewModel: searchViewModel))
+        let vc = UISearchController(searchResultsController: searchController)
+        searchController.definesPresentationContext = true
+        vc.searchBar.placeholder = "Search notes"
+        vc.searchBar.delegate = searchTextSource
+        vc.searchResultsUpdater = searchTextSource
+        return vc
     }
 
     func makePickNotesView(selectNote: @escaping (Note) -> Void) -> UIViewController {
@@ -41,6 +61,7 @@ final class ScreenFactory {
                 coordinator: coordinator,
                 strategy: strategy
             )
+            presenter.title = notesViewModel.title
             return ListView(viewModel: notesViewModel)
         })
     }
@@ -49,6 +70,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = TrashViewCoordinator(presenter, screenFactory: self)
             let viewModel = TrashViewModel(coreData.viewContext, coordinator: coordinator)
+            presenter.title = viewModel.title
             return TrashListView(viewModel: viewModel)
         })
     }
@@ -58,6 +80,7 @@ final class ScreenFactory {
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
             let strategy = NoteViewModel.OpenNoteStrategy(coreData, note: note, coordinator: coordinator)
             let noteViewModel = NoteViewModel(strategy)
+            presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
         }
     }
@@ -67,6 +90,7 @@ final class ScreenFactory {
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self, onAdded: onAdded)
             let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator)
             let noteViewModel = NoteViewModel(strategy)
+            presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
         }
     }
@@ -79,6 +103,7 @@ final class ScreenFactory {
                 coordinator: coordinator, 
                 folder: folder
             )
+            presenter.title = viewModel.folderName
             return FolderView(viewModel: viewModel)
         }
     }
@@ -87,6 +112,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = ActionLinksListViewCoordinator(presenter, screenFactory: self)
             let viewModel = ActionLinksListViewModel(context, coordinator: coordinator)
+            presenter.title = viewModel.title
             return ListView(viewModel: viewModel)
         }
     }
@@ -95,6 +121,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = ActionLinkViewCoordinator(presenter, screenFactory: self, onAdded: onAdded)
             let viewModel = ActionLinkViewModel(coreData, actionLink: actionLink, isEditMode: isEditMode, coordinator: coordinator)
+            presenter.title = viewModel.title
             return ActionLinkView(viewModel: viewModel)
         }
     }
@@ -104,6 +131,7 @@ final class ScreenFactory {
             let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self, selectScheme: selectScheme)
             let strategy = SchemesListViewModel.PickSchemeStrategy(coordinator: coordinator)
             let viewModel = SchemesListViewModel(context, coordinator: coordinator, strategy: strategy)
+            presenter.title = viewModel.title
             return ListView(viewModel: viewModel)
         }
     }
@@ -113,6 +141,7 @@ final class ScreenFactory {
             let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self)
             let strategy = SchemesListViewModel.EditSchemeStrategy(coordinator: coordinator)
             let viewModel = SchemesListViewModel(context, coordinator: coordinator, strategy: strategy)
+            presenter.title = viewModel.title
             return ListView(viewModel: viewModel)
         }
     }
@@ -121,6 +150,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = SchemeViewCoordinator(presenter, screenFactory: self, onFinish: onFinish)
             let schemeViewModel = SchemeViewModel(coreData, entity: scheme, coordinator: coordinator)
+            presenter.title = schemeViewModel.title
             return SchemeView(viewModel: schemeViewModel)
         }
     }
@@ -129,6 +159,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = MainListViewCoordinator(presenter, screenFactory: self)
             let mainViewModel = MainListViewModel(coordinator: coordinator)
+            presenter.title = mainViewModel.title
             return MainListView(viewModel: mainViewModel)
         })
     }
@@ -136,6 +167,7 @@ final class ScreenFactory {
     func makeInitialViewController() -> UIViewController {
         let viewControllers = [makeMainView(), makeFoldersListView()]
         let nc = UINavigationController()
+        nc.navigationBar.prefersLargeTitles = true
         nc.setViewControllers(viewControllers, animated: false)
         return nc
     }
@@ -148,6 +180,7 @@ final class ScreenFactory {
         let vc = withPresenter { presenter in
             let coordinator = DebugPanelViewCoordinatorImplementation(presenter, screenFactory: self)
             let viewModel = DebugPanelViewModel(coreData, coordinator: coordinator)
+            presenter.title = viewModel.title
             return DebugPanelView(viewModel: viewModel)
         }
         return UINavigationController(rootViewController: vc)
