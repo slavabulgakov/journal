@@ -22,19 +22,6 @@ final class ScreenFactory {
         })
     }
 
-    func makeSearchController(_ screenRootPresenter: Presenter, folder: Folder?) -> UISearchController {
-        let coordinator = SearchViewCoordinator(screenRootPresenter, screenFactory: self)
-        let searchTextSource = SearchTextSource()
-        let searchViewModel = SearchViewModel(context, coordinator: coordinator, searchTextSource: searchTextSource, folder: folder)
-        let searchController = UIHostingController(rootView: SearchView(viewModel: searchViewModel))
-        let vc = UISearchController(searchResultsController: searchController)
-        searchController.definesPresentationContext = true
-        vc.searchBar.placeholder = "Search notes"
-        vc.searchBar.delegate = searchTextSource
-        vc.searchResultsUpdater = searchTextSource
-        return vc
-    }
-
     func makeOpenNotesListView(_ folder: Folder?, shouldCreateNewNote: Bool) -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
@@ -50,6 +37,19 @@ final class ScreenFactory {
             vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
         })
+    }
+
+    func makeSearchController(_ screenRootPresenter: Presenter, folder: Folder?) -> UISearchController {
+        let coordinator = SearchViewCoordinator(screenRootPresenter, screenFactory: self)
+        let searchTextSource = SearchTextSource()
+        let searchViewModel = SearchViewModel(context, coordinator: coordinator, searchTextSource: searchTextSource, folder: folder)
+        let searchController = UIHostingController(rootView: SearchView(viewModel: searchViewModel))
+        let vc = UISearchController(searchResultsController: searchController)
+        searchController.definesPresentationContext = true
+        vc.searchBar.placeholder = "Search notes"
+        vc.searchBar.delegate = searchTextSource
+        vc.searchResultsUpdater = searchTextSource
+        return vc
     }
 
     func makePickNotesView(selectNote: @escaping (Note) -> Void) -> UIViewController {

@@ -95,6 +95,7 @@
 		DE730A112B4D13E3009EA7B3 /* CoreData+FileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A102B4D13E3009EA7B3 /* CoreData+FileManager.swift */; };
 		DE730A132B4D3245009EA7B3 /* PersistentContainerProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A122B4D3245009EA7B3 /* PersistentContainerProvider.swift */; };
 		DE730A152B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */; };
+		DE7AE9352C20A3E80091A81A /* SearchViewModel+SearchListSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7AE9342C20A3E80091A81A /* SearchViewModel+SearchListSection.swift */; };
 		DE8034CF2B5D03B100B1085D /* KeyboardPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8034CE2B5D03B100B1085D /* KeyboardPickerViewModel.swift */; };
 		DE8118D12AB09DAC001D5798 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8118D02AB09DAC001D5798 /* CameraView.swift */; };
 		DE86A7902BCE5B420052A160 /* TrashListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE86A78F2BCE5B420052A160 /* TrashListView.swift */; };
@@ -220,6 +221,7 @@
 		DE730A102B4D13E3009EA7B3 /* CoreData+FileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CoreData+FileManager.swift"; sourceTree = "<group>"; };
 		DE730A122B4D3245009EA7B3 /* PersistentContainerProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentContainerProvider.swift; sourceTree = "<group>"; };
 		DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectModel+fetchDuplicatableEntities.swift"; sourceTree = "<group>"; };
+		DE7AE9342C20A3E80091A81A /* SearchViewModel+SearchListSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SearchViewModel+SearchListSection.swift"; sourceTree = "<group>"; };
 		DE8034CE2B5D03B100B1085D /* KeyboardPickerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardPickerViewModel.swift; sourceTree = "<group>"; };
 		DE8118D02AB09DAC001D5798 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
 		DE86A78F2BCE5B420052A160 /* TrashListView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrashListView.swift; sourceTree = "<group>"; };
@@ -542,6 +544,16 @@
 			path = SchemesListViewModel;
 			sourceTree = "<group>";
 		};
+		DE7AE9362C20A46A0091A81A /* SearchViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				DEBAE6972C15D640008D89F0 /* SearchViewModel.swift */,
+				DEBAE69B2C15E868008D89F0 /* SearchViewModel+SearchListItem.swift */,
+				DE7AE9342C20A3E80091A81A /* SearchViewModel+SearchListSection.swift */,
+			);
+			path = SearchViewModel;
+			sourceTree = "<group>";
+		};
 		DEAA0EB02C0CA31800A3619E /* SchemesListView */ = {
 			isa = PBXGroup;
 			children = (
@@ -608,8 +620,7 @@
 		DEBAE69D2C15E8A7008D89F0 /* SearchView */ = {
 			isa = PBXGroup;
 			children = (
-				DEBAE6972C15D640008D89F0 /* SearchViewModel.swift */,
-				DEBAE69B2C15E868008D89F0 /* SearchViewModel+SearchListItem.swift */,
+				DE7AE9362C20A46A0091A81A /* SearchViewModel */,
 				DED8FE0C2C16399100ACE60F /* SearchView.swift */,
 				DED8FE0E2C163EB900ACE60F /* SearchListItemView.swift */,
 				DED8FE102C1643D900ACE60F /* SearchViewCoordinator.swift */,
@@ -784,6 +795,7 @@
 				DE8034CF2B5D03B100B1085D /* KeyboardPickerViewModel.swift in Sources */,
 				DEE6C66E2B299A07008445A1 /* DebugDuplicationView.swift in Sources */,
 				DE86A7902BCE5B420052A160 /* TrashListView.swift in Sources */,
+				DE7AE9352C20A3E80091A81A /* SearchViewModel+SearchListSection.swift in Sources */,
 				DEAA0EB22C0CA32C00A3619E /* SchemesListViewModel+SchemeListItem.swift in Sources */,
 				DEE6C6702B299A92008445A1 /* DebugDuplicationListItemView.swift in Sources */,
 				766481AA29C2110500F0FE1C /* Journal.xcdatamodeld in Sources */,

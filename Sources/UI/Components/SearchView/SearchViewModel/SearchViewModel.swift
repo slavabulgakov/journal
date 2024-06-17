@@ -19,7 +19,12 @@ final class SearchViewModel: BaseViewModel {
         }
     }
 
-    private static func makeItems(notes: [Note], folder: Folder?, coordinator: SearchViewCoordinator, searchTextSource: SearchTextSource) -> (currentFolderNotes: [SearchListItem], otherFolderNotes: [SearchListItem]) {
+    private static func makeItems(
+        notes: [Note],
+        folder: Folder?,
+        coordinator: SearchViewCoordinator,
+        searchTextSource: SearchTextSource
+    ) -> (currentFolderNotes: [SearchListItem], otherFolderNotes: [SearchListItem]) {
         notes.reduce(([SearchListItem](), [SearchListItem]())) { partialResult, note in
             let item = SearchListItem(note, searchText: searchTextSource.searchText, coordinator: coordinator)
             if let folder, folder.id == note.folder?.id {
@@ -30,7 +35,11 @@ final class SearchViewModel: BaseViewModel {
         }
     }
 
-    private static func makeSections(folder: Folder?, currentFolderNotes: [SearchListItem], otherFolderNotes: [SearchListItem]) -> [SearchListSection] {
+    private static func makeSections(
+        folder: Folder?,
+        currentFolderNotes: [SearchListItem],
+        otherFolderNotes: [SearchListItem]
+    ) -> [SearchListSection] {
         var sections = [SearchListSection]()
         var allOtherSectionTitle = "Notes from all folders"
         if let folder {
