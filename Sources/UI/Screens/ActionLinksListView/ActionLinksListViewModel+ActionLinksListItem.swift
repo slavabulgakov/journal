@@ -2,7 +2,7 @@ import CoreData
 import SwiftUI
 
 extension ActionLinksListViewModel {
-    final class ActionLinksListItem: ListItem {
+    struct ActionLinksListItem: ListItem {
         let id: UUID
         let title: String
         let tap: () -> Void
