@@ -7,6 +7,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     @Published var kind: Kind
     @Published var title: String
     let id: UUID
+    let fill: () -> Void
     var color: Color {
         switch kind {
         case .text, .number, .note, .actionLink, .attachment:
@@ -32,10 +33,12 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         field: Field,
         context: NSManagedObjectContext,
         addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
+        fill: @escaping () -> Void,
         delete: @escaping (EditFieldViewModel) -> Void
     ) throws {
         self.id = field.id
         self.title = field.title
+        self.fill = fill
         kind = try Kind(field.kind, context: context)
         self.context = context
         _addActionLink = addActionLink
@@ -47,6 +50,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     init(
         context: NSManagedObjectContext,
         addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
+        fill: @escaping () -> Void,
         delete: @escaping (EditFieldViewModel) -> Void
     ) {
         self.id = UUID()
@@ -55,6 +59,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         self.context = context
         _addActionLink = addActionLink
         self._delete = delete
+        self.fill = fill
     }
 
     func delete() {

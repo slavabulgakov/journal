@@ -31,7 +31,13 @@ struct EditFieldView: View {
     var body: some View {
         Section {
             TextInput("Title", text: $viewModel.title)
-            makeSelectKindButton()
+            HStack {
+                makeSelectKindButton()
+                Spacer()
+                if case .actionLink = viewModel.kind {
+                    Button(action: viewModel.fill, label: { Image(systemName: "doc.on.clipboard") }).buttonStyle(.bordered)
+                }
+            }
             makeValueView()
         }
         .swipeActions {

@@ -44,6 +44,7 @@ extension NoteViewModel {
                         field: $0,
                         context: context,
                         addActionLink: coordinator.addActionLink,
+                        fill: coordinator.showDataExtractor,
                         delete: { [weak self] in
                             self?.delete(item: $0)
                         }
@@ -53,9 +54,16 @@ extension NoteViewModel {
         }
 
         func add() {
-            fields.append(EditFieldViewModel(context: context, addActionLink: coordinator.addActionLink, delete: { [weak self] in
-                self?.delete(item: $0)
-            }))
+            fields.append(
+                EditFieldViewModel(
+                    context: context,
+                    addActionLink: coordinator.addActionLink,
+                    fill: coordinator.showDataExtractor,
+                    delete: { [weak self] in
+                        self?.delete(item: $0)
+                    }
+                )
+            )
         }
 
         private func delete(item: EditFieldViewModel) {

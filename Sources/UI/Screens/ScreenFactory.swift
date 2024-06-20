@@ -95,6 +95,13 @@ final class ScreenFactory {
         }
     }
 
+    func makeDataExtractorView() -> UIViewController {
+        withPresenter { presenter in
+            presenter.title = "DataExtractorView"
+            return DataExtractorView(viewModel: DataExtractorViewModel())
+        }
+    }
+
     func makeFolderView(_ folder: Folder?, onEdited: @escaping (Folder) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = FolderViewCoordinator(presenter, screenFactory: self, onEdited: onEdited)

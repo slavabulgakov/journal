@@ -25,4 +25,8 @@ final class NoteViewCoordinator: BaseCoordinator {
     func showFile(_ url: URL) -> Void {
         presenter.present(screenFactory.makeQuickLookPreviewController(url: url))
     }
+
+    func showDataExtractor() {
+        presenter.presentModal(screenFactory.makeDataExtractorView())
+    }
 }
