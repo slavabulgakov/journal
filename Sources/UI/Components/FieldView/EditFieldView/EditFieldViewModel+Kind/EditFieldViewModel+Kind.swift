@@ -3,44 +3,6 @@ import SwiftUI
 
 extension EditFieldViewModel {
     enum Kind: CustomStringConvertible, Hashable {
-        final class Value: Identifiable, InputWrapperViewModel {
-            @Published var value: String
-            let keyboard: UIKeyboardType
-            let id = UUID()
-            init(value: String, keyboard: UIKeyboardType = .default) {
-                self.value = value
-                self.keyboard = keyboard
-            }
-        }
-
-        final class AttachmentValue: InputWrapperViewModel {
-            @Published var value: Attachment?
-
-            init(attachment: Attachment?) {
-                self.value = attachment
-            }
-        }
-
-        final class ActionLinkValue {
-            let link: ActionLink
-            var values: [Value] {
-                let maxNodesCount = link.orderedSchemes.maxNodesCount
-                guard _values.count != maxNodesCount else { return _values }
-                if _values.count < maxNodesCount {
-                    _values.append(contentsOf: (0 ..< maxNodesCount - _values.count).map({ _ in Value(value: "") }))
-                } else {
-                    _values = Array(_values[0 ..< maxNodesCount])
-                }
-                return _values
-            }
-            private var _values: [Value]
-
-            init(link: ActionLink, values: [Value]) {
-                self.link = link
-                _values = values
-            }
-        }
-
         case text(Value)
         case number(Value)
         case note(Value)
