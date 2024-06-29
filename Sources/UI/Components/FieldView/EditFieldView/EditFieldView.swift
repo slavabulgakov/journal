@@ -35,7 +35,7 @@ struct EditFieldView: View {
                 makeSelectKindButton()
                 Spacer()
                 if case .actionLink = viewModel.kind {
-                    Button(action: { viewModel.fill?() }, label: { Image(systemName: "doc.on.clipboard") }).buttonStyle(.bordered)
+                    Button(action: viewModel.fill, label: { Image(systemName: "doc.on.clipboard") }).buttonStyle(.bordered)
                 }
             }
             makeValueView()

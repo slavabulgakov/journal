@@ -7,7 +7,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     @Published var kind: Kind
     @Published var title: String
     let id: UUID
-    var fill: (() -> Void)?
     var color: Color {
         switch kind {
         case .text, .number, .note, .actionLink, .attachment:
@@ -25,62 +24,53 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             return Array(_kinds)
         } ?? []
     }
-    private let _delete: (EditFieldViewModel) -> Void
-    private let _addActionLink: (@escaping (ActionLink) -> Void) -> Void
     private var _kinds = Set<Kind>()
+    private weak var delegate: EditFieldViewModelDelegate?
 
     init(
         field: Field,
         context: NSManagedObjectContext,
-        addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
-        showDataExtractor: @escaping ([String], @escaping ([String: String]) -> Void) -> Void,
-        delete: @escaping (EditFieldViewModel) -> Void
+        delegate: EditFieldViewModelDelegate
     ) throws {
         self.id = field.id
         self.title = field.title
         kind = try Kind(field.kind, context: context)
         self.context = context
-        _addActionLink = addActionLink
-        self._delete = delete
+        self.delegate = delegate
         super.init()
         _kinds.update(with: kind)
-        fill = { [weak self] in self?.showDataExtractorIfNeeded(show: showDataExtractor) }
     }
 
     init(
         context: NSManagedObjectContext,
-        addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
-        showDataExtractor: @escaping ([String], @escaping ([String: String]) -> Void) -> Void,
-        delete: @escaping (EditFieldViewModel) -> Void
+        delegate: EditFieldViewModelDelegate
     ) {
         self.id = UUID()
         self.title = ""
         kind = .text(.init(value: ""))
         self.context = context
-        _addActionLink = addActionLink
-        self._delete = delete
+        self.delegate = delegate
         super.init()
-        fill = { [weak self] in self?.showDataExtractorIfNeeded(show: showDataExtractor) }
     }
 
-    private func showDataExtractorIfNeeded(show: ([String], @escaping ([String: String]) -> Void) -> Void) {
+    func fill() {
         guard case .actionLink(let actionLinkValue) = kind else { return }
-        show(actionLinkValue.link.regexes) { result in
+        delegate?.showDataExtractor(regexes: actionLinkValue.link.regexes, onExtracted: { result in
             print(result)
-        }
+        })
     }
 
     func delete() {
         if case .attachment(let value) = kind, let attachment = value.value {
             context.delete(attachment)
         }
-        _delete(self)
+        delegate?.delete(self)
     }
 
     func addActionLink() {
-        _addActionLink { [weak self] entity in
+        delegate?.addActionLink(onAdded: { [weak self] entity in
             self?.kind = .actionLink(.init(link: entity, values: []))
-        }
+        })
     }
     
     func addAttachmentIfNeeded(from result: Result<[URL], Error>) {

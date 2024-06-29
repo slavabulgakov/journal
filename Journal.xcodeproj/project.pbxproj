@@ -136,6 +136,7 @@
 		DEE6C66E2B299A07008445A1 /* DebugDuplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66D2B299A07008445A1 /* DebugDuplicationView.swift */; };
 		DEE6C6702B299A92008445A1 /* DebugDuplicationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */; };
 		DEEF5D882C3050B2001D1871 /* DataExtractorViewModel+Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEF5D872C3050B2001D1871 /* DataExtractorViewModel+Backports.swift */; };
+		DEEF5D8A2C30B15D001D1871 /* EditFieldViewModelDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEF5D892C30B15D001D1871 /* EditFieldViewModelDelegate.swift */; };
 		DEF41A2F2A50BE1300589C6B /* Attachment.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF41A2E2A50BE1300589C6B /* Attachment.swift */; };
 		DEF4879B2B55671E00559456 /* DefaultDataSet in Resources */ = {isa = PBXBuildFile; fileRef = DEF4879A2B55671E00559456 /* DefaultDataSet */; };
 		DEF4B5F92AC40AA000A06A94 /* DebugPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */; };
@@ -279,6 +280,7 @@
 		DEE6C66D2B299A07008445A1 /* DebugDuplicationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationView.swift; sourceTree = "<group>"; };
 		DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationListItemView.swift; sourceTree = "<group>"; };
 		DEEF5D872C3050B2001D1871 /* DataExtractorViewModel+Backports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DataExtractorViewModel+Backports.swift"; sourceTree = "<group>"; };
+		DEEF5D892C30B15D001D1871 /* EditFieldViewModelDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditFieldViewModelDelegate.swift; sourceTree = "<group>"; };
 		DEF41A2E2A50BE1300589C6B /* Attachment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Attachment.swift; sourceTree = "<group>"; };
 		DEF4879A2B55671E00559456 /* DefaultDataSet */ = {isa = PBXFileReference; lastKnownFileType = folder; path = DefaultDataSet; sourceTree = "<group>"; };
 		DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelView.swift; sourceTree = "<group>"; };
@@ -499,6 +501,7 @@
 				7664819229C2110500F0FE1C /* EditFieldView.swift */,
 				76DE5C5F29C2338900923F0D /* EditFieldViewModel.swift */,
 				DE231FE92C240EC400CCF303 /* EditFieldViewModel+Kind */,
+				DEEF5D892C30B15D001D1871 /* EditFieldViewModelDelegate.swift */,
 			);
 			path = EditFieldView;
 			sourceTree = "<group>";
@@ -954,6 +957,7 @@
 				76619B8929F5A7F000C78B52 /* Managed.swift in Sources */,
 				DE041C0A2BBDBFC50092D8DF /* TrashViewModel+TrashItem.swift in Sources */,
 				7664819D29C2110500F0FE1C /* SchemesListViewModel.swift in Sources */,
+				DEEF5D8A2C30B15D001D1871 /* EditFieldViewModelDelegate.swift in Sources */,
 				DE256EA02B4DBC31001344CD /* EntityListenersManager.swift in Sources */,
 				DE231FF42C24B81800CCF303 /* RegexViewModel.swift in Sources */,
 				766481A429C2110500F0FE1C /* ActionLinkView.swift in Sources */,

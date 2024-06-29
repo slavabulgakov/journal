@@ -40,34 +40,15 @@ extension NoteViewModel {
                     return
                 }
                 fields = try JSONDecoder().decode([Field].self, from: input).map({
-                    try EditFieldViewModel(
-                        field: $0,
-                        context: context,
-                        addActionLink: coordinator.addActionLink,
-                        showDataExtractor: coordinator.showDataExtractor,
-                        delete: { [weak self] in
-                            self?.delete(item: $0)
-                        }
-                    )
+                    try EditFieldViewModel(field: $0, context: context, delegate: self)
                 })
             }
         }
 
         func add() {
             fields.append(
-                EditFieldViewModel(
-                    context: context,
-                    addActionLink: coordinator.addActionLink,
-                    showDataExtractor: coordinator.showDataExtractor,
-                    delete: { [weak self] in
-                        self?.delete(item: $0)
-                    }
-                )
+                EditFieldViewModel(context: context, delegate: self)
             )
-        }
-
-        private func delete(item: EditFieldViewModel) {
-            fields.removeAll(where: { $0.id == item.id })
         }
 
         private func makeField(_ field: EditFieldViewModel) throws -> Field {
@@ -90,6 +71,20 @@ extension NoteViewModel {
             })
             .joined(separator: "\n")
         }
+    }
+}
+
+extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
+    func addActionLink(onAdded: @escaping (ActionLink) -> Void) {
+        coordinator.addActionLink(onFinish: onAdded)
+    }
+
+    func delete(_ viewModel: EditFieldViewModel) {
+        fields.removeAll(where: { $0.id == viewModel.id })
+    }
+
+    func showDataExtractor(regexes: [String], onExtracted: @escaping ([String : String]) -> Void) {
+        coordinator.showDataExtractor(regexes: regexes, onFill: onExtracted)
     }
 }
 
