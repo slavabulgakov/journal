@@ -26,4 +26,8 @@ final class ActionLinkViewCoordinator: BaseCoordinator {
             self?.onAdded(actionLink)
         }
     }
+
+    func editRegex(_ regex: String, onChanged: @escaping (String) -> Void) {
+        presenter.presentModal(screenFactory.makeRegexView(regex: regex, onChanged: onChanged))
+    }
 }

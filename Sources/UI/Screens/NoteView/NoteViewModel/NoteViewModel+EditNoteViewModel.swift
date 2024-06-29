@@ -44,7 +44,7 @@ extension NoteViewModel {
                         field: $0,
                         context: context,
                         addActionLink: coordinator.addActionLink,
-                        fill: coordinator.showDataExtractor,
+                        showDataExtractor: coordinator.showDataExtractor,
                         delete: { [weak self] in
                             self?.delete(item: $0)
                         }
@@ -58,7 +58,7 @@ extension NoteViewModel {
                 EditFieldViewModel(
                     context: context,
                     addActionLink: coordinator.addActionLink,
-                    fill: coordinator.showDataExtractor,
+                    showDataExtractor: coordinator.showDataExtractor,
                     delete: { [weak self] in
                         self?.delete(item: $0)
                     }

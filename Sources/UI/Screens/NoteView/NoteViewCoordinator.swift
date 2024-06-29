@@ -26,7 +26,7 @@ final class NoteViewCoordinator: BaseCoordinator {
         presenter.present(screenFactory.makeQuickLookPreviewController(url: url))
     }
 
-    func showDataExtractor() {
-        presenter.presentModal(screenFactory.makeDataExtractorView())
+    func showDataExtractor(regexes: [String], onFill: @escaping ([String: String]) -> Void) {
+        presenter.presentModal(screenFactory.makeDataExtractorView(regexes: regexes, onFill: onFill))
     }
 }

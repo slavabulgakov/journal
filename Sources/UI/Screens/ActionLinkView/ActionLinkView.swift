@@ -10,20 +10,31 @@ struct ActionLinkView: View {
                 Section {
                     TextInput("Title", text: $viewModel.title)
                 }
-                ForEach(viewModel.schemeListItems) { item in
-                    Button(item.title, action: { item.tap() }).swipeActions {
-                        Button("delete", action: {
-                            withAnimation {
-                                item.delete()
-                            }
-                        }).tint(.red)
+                Section("Schemes") {
+                    ForEach(viewModel.schemeListItems) { item in
+                        Button(item.title, action: { item.tap() }).swipeActions {
+                            Button("delete", action: {
+                                withAnimation {
+                                    item.delete()
+                                }
+                            }).tint(.red)
+                        }
                     }
+                    Button("Add scheme", systemImage: "plus", role: nil, action: viewModel.addScheme)
                 }
-                Section {
-                    Button("Add scheme", action: { viewModel.addScheme() })
+                Section("Regexes") {
+                    ForEach(viewModel.regexListItems) { item in
+                        Button(item.regex, action: item.tap).swipeActions {
+                            Button("delete", action: {
+                                withAnimation {
+                                    item.delete()
+                                }
+                            }).tint(.red)
+                        }
+                    }
+                    Button("Add regex", systemImage: "plus", role: nil, action: { viewModel.addRegex("") })
                 }
-                
-                Section {
+                Section("Keyboard type of fields") {
                     ForEach(viewModel.keyboardPickers, content: KeyboardPickerView.init)
                 }
             }

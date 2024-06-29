@@ -95,10 +95,11 @@ final class ScreenFactory {
         }
     }
 
-    func makeDataExtractorView() -> UIViewController {
+    func makeDataExtractorView(regexes: [String], onFill: @escaping ([String: String]) -> Void) -> UIViewController {
         withPresenter { presenter in
             presenter.title = "DataExtractorView"
-            return DataExtractorView(viewModel: DataExtractorViewModel())
+            let coordinator = DataExtractorViewCoordinator(presenter, screenFactory: self, onFill: onFill)
+            return DataExtractorView(viewModel: DataExtractorViewModel(regexes: regexes, coordinator: coordinator))
         }
     }
 
@@ -195,5 +196,14 @@ final class ScreenFactory {
     
     func makeDebugDuplicationView() -> UIViewController {
         UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
+    }
+
+    func makeRegexView(regex: String, onChanged: @escaping (String) -> Void) -> UIViewController {
+        withPresenter { presenter in
+            let coordinator = RegexViewCoordinator(presenter, screenFactory: self, onChanged: onChanged)
+            let viewModel = RegexViewModel(regex: regex, coordinator: coordinator)
+            presenter.title = "Regex"
+            return RegexView(viewModel: viewModel)
+        }
     }
 }

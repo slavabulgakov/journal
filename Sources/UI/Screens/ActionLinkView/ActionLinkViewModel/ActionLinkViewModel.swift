@@ -36,6 +36,16 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     var entity: ActionLink?
     private let coordinator: ActionLinkViewCoordinator
     private let context: NSManagedObjectContext
+    @Published private(set) var regexListItems = [RegexListItem]() {
+        didSet {
+            checkIsSaved()
+        }
+    }
+    private var savedRegexListItems = [RegexListItem]() {
+        didSet {
+            checkIsSaved()
+        }
+    }
     private var cancellables = [AnyCancellable]()
     private var dataSource: DataSource<Scheme>?
     private var savedSchemes = [Scheme]() {
@@ -85,6 +95,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 self.keyboardPickers[safe: $0] ?? KeyboardPickerViewModel(valueNumber: $0, keyboard: .default)
             })
         }).store(in: &cancellables)
+        regexListItems = (actionLink?.regexes ?? []).map({ makeRegexListItem(regex: $0) })
+        savedRegexListItems = regexListItems
     }
 
     func fetch() {
@@ -106,6 +118,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 entity.insert(scheme)
             }
             entity.keyboards = keyboardPickers.map(\.keyboard)
+            entity.setRegexes(regexListItems.map(\.regex))
+            savedRegexListItems = regexListItems
             self.entity = entity
             if context.hasChanges {
                 try context.save()
@@ -130,7 +144,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     private func checkIsSaved() {
-        isSaved = (savedTitle == title && Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) && keyboardPickers.map(\.keyboard) == savedKeyboards) || title.isEmpty
+        isSaved = (savedTitle == title && Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) && keyboardPickers.map(\.keyboard) == savedKeyboards && Set(regexListItems.map(\.id)) == Set(savedRegexListItems.map(\.id))) || title.isEmpty
     }
 
     func updated(_ entity: ActionLink) {
@@ -142,5 +156,29 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     
     func deleted() {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
+    }
+
+    func addRegex(_ regex: String) {
+        coordinator.editRegex(regex) { [weak self] regex in
+            guard let self else { return }
+            regexListItems.append(makeRegexListItem(regex: regex))
+        }
+    }
+
+    private func makeRegexListItem(regex: String, id: UUID = UUID()) -> RegexListItem {
+        RegexListItem(id: id, regex: regex, tap: { [weak self] in self?.editRegex(regex, id: id) }, delete: { [weak self] in
+            self?.regexListItems.removeAll(where: { $0.id == id })
+        })
+    }
+
+    private func editRegex(_ regex: String, id: UUID) {
+        coordinator.editRegex(regex) { [weak self] regex in
+            guard let self else { return }
+            if let index = regexListItems.firstIndex(where: { $0.id == id }) {
+                var item = regexListItems.remove(at: index)
+                item.regex = regex
+                regexListItems.insert(item, at: index)
+            }
+        }
     }
 }

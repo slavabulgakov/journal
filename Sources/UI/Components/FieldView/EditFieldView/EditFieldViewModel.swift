@@ -7,7 +7,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     @Published var kind: Kind
     @Published var title: String
     let id: UUID
-    let fill: () -> Void
+    var fill: (() -> Void)?
     var color: Color {
         switch kind {
         case .text, .number, .note, .actionLink, .attachment:
@@ -33,33 +33,41 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         field: Field,
         context: NSManagedObjectContext,
         addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
-        fill: @escaping () -> Void,
+        showDataExtractor: @escaping ([String], @escaping ([String: String]) -> Void) -> Void,
         delete: @escaping (EditFieldViewModel) -> Void
     ) throws {
         self.id = field.id
         self.title = field.title
-        self.fill = fill
         kind = try Kind(field.kind, context: context)
         self.context = context
         _addActionLink = addActionLink
         self._delete = delete
         super.init()
         _kinds.update(with: kind)
+        fill = { [weak self] in self?.showDataExtractorIfNeeded(show: showDataExtractor) }
     }
 
     init(
         context: NSManagedObjectContext,
         addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
-        fill: @escaping () -> Void,
+        showDataExtractor: @escaping ([String], @escaping ([String: String]) -> Void) -> Void,
         delete: @escaping (EditFieldViewModel) -> Void
     ) {
         self.id = UUID()
         self.title = ""
-        self.kind = .text(.init(value: ""))
+        kind = .text(.init(value: ""))
         self.context = context
         _addActionLink = addActionLink
         self._delete = delete
-        self.fill = fill
+        super.init()
+        fill = { [weak self] in self?.showDataExtractorIfNeeded(show: showDataExtractor) }
+    }
+
+    private func showDataExtractorIfNeeded(show: ([String], @escaping ([String: String]) -> Void) -> Void) {
+        guard case .actionLink(let actionLinkValue) = kind else { return }
+        show(actionLinkValue.link.regexes) { result in
+            print(result)
+        }
     }
 
     func delete() {

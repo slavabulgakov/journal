@@ -9,7 +9,7 @@ class BaseViewModel: ObservableObject {
             return try catching()
         } catch {
             self.error = error
-            log(log: "\(error)", type: .error)
+            log(error, type: .error)
             return nil
         }
     }
