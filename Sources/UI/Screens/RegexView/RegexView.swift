@@ -5,7 +5,7 @@ struct RegexView: View {
 
     var body: some View {
         List {
-            TextInput("Regex", text: $viewModel.regex)
+            TextEditor(text: $viewModel.regex).frame(height: 100)
         }
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {

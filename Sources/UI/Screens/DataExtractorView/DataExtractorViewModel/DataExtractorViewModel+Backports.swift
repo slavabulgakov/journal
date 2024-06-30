@@ -30,7 +30,7 @@ extension DataExtractorViewModel {
     @available(iOS 16.0, *)
     private func newNamedGroups(ofRegex regex: String) -> [String] {
         let pattern = try! Regex("<[a-zA-Z0-9]+>")
-        return regex.matches(of: pattern).map({ String(regex[$0.range]) })
+        return regex.matches(of: pattern).map({ String(regex[$0.range]).trimmingCharacters(in: ["<", ">"]) })
     }
 
     func values(forNamedGroups namedGroups: [String], text: String, regex: String) throws -> [String: [String]] {
@@ -65,9 +65,8 @@ extension DataExtractorViewModel {
 
     @available(iOS 16.0, *)
     private func newValues(forNamedGroups namedGroups: [String], text: String, regex: String) throws -> [String: [String]] {
-        let pattern = try Regex(regex)
         var result = [String: [String]]()
-        for match in regex.matches(of: pattern) {
+        for match in text.matches(of: try Regex(regex)) {
             for name in namedGroups {
                 guard let value = match[name]?.substring else { continue }
                 result[name] = (result[name] ?? []) + [String(value)]

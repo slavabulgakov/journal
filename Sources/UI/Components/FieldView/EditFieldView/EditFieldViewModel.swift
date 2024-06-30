@@ -41,10 +41,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         _kinds.update(with: kind)
     }
 
-    init(
-        context: NSManagedObjectContext,
-        delegate: EditFieldViewModelDelegate
-    ) {
+    init(context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
         self.id = UUID()
         self.title = ""
         kind = .text(.init(value: ""))
