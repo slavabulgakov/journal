@@ -1,37 +1,7 @@
 import Foundation
 
 extension DataExtractorViewModel {
-    func namedGroups(ofRegex regex: String) -> [String] {
-        if #available(iOS 16.0, *) {
-            return newNamedGroups(ofRegex: regex)
-        } else {
-            return oldNamedGroups(ofRegex: regex)
-        }
-    }
-
-    @available(iOS, obsoleted: 16.0)
-    private func oldNamedGroups(ofRegex regex: String) -> [String] {
-        let stringRange = NSRange(location: 0, length: regex.utf16.count)
-        let pattern = "<[a-zA-Z0-9]+>"
-        let matches = try! NSRegularExpression(pattern: pattern, options: .anchorsMatchLines)
-            .matches(in: regex, range: stringRange)
-        var result = [String]()
-        for match in matches {
-            for rangeIndex in 0 ..< match.numberOfRanges {
-                let range = match.range(at: rangeIndex)
-                guard !NSEqualRanges(range, NSMakeRange(NSNotFound, 0)) else { continue }
-                let string = (regex as NSString).substring(with: range)
-                result.append(string)
-            }
-        }
-        return result.map { $0.trimmingCharacters(in: ["<", ">"]) }
-    }
-
-    @available(iOS 16.0, *)
-    private func newNamedGroups(ofRegex regex: String) -> [String] {
-        let pattern = try! Regex("<[a-zA-Z0-9]+>")
-        return regex.matches(of: pattern).map({ String(regex[$0.range]).trimmingCharacters(in: ["<", ">"]) })
-    }
+    
 
     func values(forNamedGroups namedGroups: [String], text: String, regex: String) throws -> [String: [String]] {
         do {

@@ -54,7 +54,7 @@ final class DataExtractorViewModel: BaseViewModel {
         var result = Set<FoundField>()
         foundFields.forEach({ $0.resetFoundValues() })
         for regex in regexes {
-            let namedGroups = namedGroups(ofRegex: regex)
+            let namedGroups = regex.tags
             log(namedGroups, type: .debug)
             let fields = try values(forNamedGroups: namedGroups, text: text, regex: regex)
             print(fields)
