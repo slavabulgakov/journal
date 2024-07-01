@@ -1,0 +1,32 @@
+import SwiftUI
+
+struct DataExtractorView: View {
+    @ObservedObject var viewModel: DataExtractorViewModel
+
+    var body: some View {
+        VStack(alignment: .leading) {
+            if #available(iOS 16.0, *) {
+                VariablesList(viewModel: viewModel)
+                    .scrollDisabled(viewModel.variablesListScrollDisabled)
+            } else {
+                VariablesList(viewModel: viewModel)
+            }
+            Button(action: { viewModel.isTextViewShown.toggle() }, label: {
+                Image(systemName: viewModel.isTextViewShown ? "safari" : "text.alignleft")
+            })
+            if viewModel.isTextViewShown {
+                TextView(text: $viewModel.text, selectedURL: $viewModel.currentURL)
+            } else {
+                WebView(url: $viewModel.currentURL)
+            }
+        }
+        .toolbar(content: {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Done", action: viewModel.done)
+            }
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button("Cancel", action: viewModel.cancel)
+            }
+        }).errorAlert(error: $viewModel.error)
+    }
+}

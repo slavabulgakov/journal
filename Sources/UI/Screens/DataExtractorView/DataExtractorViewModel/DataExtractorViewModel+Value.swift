@@ -1,11 +1,11 @@
 import Foundation
 
 extension DataExtractorViewModel {
-    struct FoundValue: Identifiable, Hashable {
+    struct Value: Identifiable, Hashable {
         let id = UUID()
         let value: String?
         var title: String { value ?? "Not selected" }
-        static let notSelectedValue = FoundValue(value: nil)
+        static let notSelectedValue = Value(value: nil)
 
         private init(value: String?) {
             self.value = value
@@ -19,7 +19,7 @@ extension DataExtractorViewModel {
             hasher.combine(value)
         }
 
-        static func == (lhs: FoundValue, rhs: FoundValue) -> Bool {
+        static func == (lhs: Value, rhs: Value) -> Bool {
             lhs.value == rhs.value
         }
     }

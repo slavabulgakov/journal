@@ -3,12 +3,12 @@ import Combine
 import SwiftUI
 
 final class DataExtractorViewModel: BaseViewModel {
-    @Published var fullText = "" {
+    @Published var text = "" {
         didSet {
             onChangeValues()
         }
     }
-    @Published var foundFields = [FoundField]()
+    @Published var variableViewModels = [VariableViewModel]()
     @Published var isTextViewShown = true
     @Published var currentURL: URL? {
         didSet {
@@ -18,8 +18,8 @@ final class DataExtractorViewModel: BaseViewModel {
             onChangeValues()
         }
     }
-    var foundFieldsListScrollDisabled: Bool { foundFields.count <= 3 }
-    var foundFieldsListHeight: CGFloat { min(CGFloat(foundFields.count), 3.5) * 44.0 }
+    var variablesListScrollDisabled: Bool { variableViewModels.count <= 3 }
+    var variablesListHeight: CGFloat { min(CGFloat(variableViewModels.count), 3.5) * 44.0 }
     private let regexes: [String]
     private let coordinator: DataExtractorViewCoordinator
 
@@ -30,9 +30,9 @@ final class DataExtractorViewModel: BaseViewModel {
 
     @MainActor
     func done() {
-        let result: [(String, String)] = foundFields.compactMap({ field in
-            guard let value = field.selectedValue.value else { return nil }
-            return (field.name, value)
+        let result: [(String, String)] = variableViewModels.compactMap({ viewModel in
+            guard let value = viewModel.selectedValue.value else { return nil }
+            return (viewModel.variable, value)
         })
         coordinator.dismissAndReturn(Dictionary(result, uniquingKeysWith: { first, _ in first }))
     }
@@ -43,27 +43,27 @@ final class DataExtractorViewModel: BaseViewModel {
     }
 
     private func onChangeValues() {
-        let allText = [fullText, (currentURL?.absoluteString ?? "")].joined(separator: "\n")
+        let allText = [text, (currentURL?.absoluteString ?? "")].joined(separator: "\n")
         run {
             try parse(text: allText)
         }
     }
 
     private func parse(text: String) throws {
-        var result = Set<FoundField>()
-        foundFields.forEach({ $0.resetFoundValues() })
+        var result = Set<VariableViewModel>()
+        variableViewModels.forEach({ $0.resetValues() })
         for regex in regexes {
-            let namedGroups = regex.variables
-            log(namedGroups, type: .debug)
-            let fields = try values(forNamedGroups: namedGroups, text: text, regex: regex)
-            print(fields)
-            for (name, values) in fields {
-                let field = foundFields.first(where: { $0.name == name }) ?? FoundField(name: name)
-                field.append(values: values)
-                result.insert(field)
+            let variables = regex.variables
+            log(variables, type: .debug)
+            let variableValues = try values(forVariables: variables, text: text, regex: regex)
+            log(variableValues, type: .debug)
+            for (variable, values) in variableValues {
+                let viewModel = variableViewModels.first(where: { $0.variable == variable }) ?? VariableViewModel(variable: variable)
+                viewModel.append(values: values)
+                result.insert(viewModel)
             }
         }
-        foundFields.forEach({ $0.resetSelectedValueIfNeeded() })
-        foundFields = Array(result).sorted(by: { $0.name.compare($1.name) == .orderedAscending })
+        variableViewModels.forEach({ $0.resetSelectedValueIfNeeded() })
+        variableViewModels = Array(result).sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
     }
 }
