@@ -69,7 +69,7 @@ struct EditFieldView: View {
             } else {
                 ForEach(link.values, content: { value in
                     InputWrapper(viewModel: value) {
-                        TextInput("Value", text: $0).keyboardType(value.keyboard)
+                        TextInput(value.variable, text: $0).keyboardType(value.keyboard)
                     }
                 })
             }

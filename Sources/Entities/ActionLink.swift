@@ -8,18 +8,21 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var schemes: Set<Scheme>
     @NSManaged fileprivate(set) var regexes: [String]
-    @NSManaged fileprivate var keyboardsRaw: [Int: Int8]
-    var keyboards: [UIKeyboardType] {
+    @NSManaged fileprivate var keyboardsRaw: [String: Int8]
+    var keyboards: [String: UIKeyboardType] {
         get {
-            let keyboards = keyboardsRaw.mapValues({
+            keyboardsRaw.mapValues({
                 if let keyboard = UIKeyboardType(rawValue: Int($0)) { return keyboard }
                 log(log: "Unsupported keyboard type: \($0)", type: .error)
                 return .default
             })
-            return (0 ..< orderedSchemes.maxNodesCount).map({ keyboards[$0] ?? .default })
         }
         set {
-            keyboardsRaw = Dictionary(uniqueKeysWithValues: newValue.enumerated().filter({ $0.element != .default })).mapValues({ Int8($0.rawValue) })
+            var result = [String: Int8]()
+            for variable in schemes.variables {
+                result[variable] = Int8((newValue[variable] ?? .default).rawValue)
+            }
+            keyboardsRaw = result
         }
     }
     var orderedSchemes: [Scheme] {

@@ -56,8 +56,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     private var savedTitle: String {
         entity?.name ?? ""
     }
-    private var savedKeyboards: [UIKeyboardType] {
-        entity?.keyboards ?? []
+    private var savedKeyboards: [String: UIKeyboardType] {
+        entity?.keyboards ?? [:]
     }
 
     init(_ coreData: CoreData,
@@ -74,7 +74,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             let fetchRequest = Scheme.makeDefaultFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
             dataSource = DataSource(coreData.viewContext, fetchRequest: fetchRequest)
         }
-        keyboardPickers = entity?.keyboards.enumerated().map(KeyboardPickerViewModel.init) ?? []
+        keyboardPickers = entity?.keyboards.map(KeyboardPickerViewModel.init) ?? []
         super.init()
         coreData.add(listener: self).store(in: &cancellables)
         dataSource?.$items.sink(receiveValue: { [weak self] items in
@@ -91,8 +91,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }).store(in: &cancellables)
         $schemes.dropFirst().sink(receiveValue: { [weak self] schemes in
             guard let self else { return }
-            self.keyboardPickers = (0 ..< schemes.maxNodesCount).map({
-                self.keyboardPickers[safe: $0] ?? KeyboardPickerViewModel(valueNumber: $0, keyboard: .default)
+            self.keyboardPickers = schemes.variables.map({ variable in
+                self.keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: .default)
             })
         }).store(in: &cancellables)
         regexListItems = (actionLink?.regexes ?? []).map({ makeRegexListItem(regex: $0) })
@@ -117,7 +117,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             for scheme in schemes {
                 entity.insert(scheme)
             }
-            entity.keyboards = keyboardPickers.map(\.keyboard)
+            entity.keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
             entity.setRegexes(regexListItems.map(\.regex))
             savedRegexListItems = regexListItems
             self.entity = entity
@@ -144,7 +144,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     private func checkIsSaved() {
-        isSaved = (savedTitle == title && Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) && keyboardPickers.map(\.keyboard) == savedKeyboards && Set(regexListItems.map(\.id)) == Set(savedRegexListItems.map(\.id))) || title.isEmpty
+        let keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
+        isSaved = (savedTitle == title && Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) && keyboards == savedKeyboards && Set(regexListItems.map(\.id)) == Set(savedRegexListItems.map(\.id))) || title.isEmpty
     }
 
     func updated(_ entity: ActionLink) {

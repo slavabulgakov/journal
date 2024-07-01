@@ -25,17 +25,17 @@ struct URLSchemeAction: Action {
     let id = UUID()
     var title: String { entity.name }
     private let entity: Scheme
-    private let values: [String]
+    private let variableValues: [String: String]
 
-    init(entity: Scheme, values: [String]) {
+    init(entity: Scheme, variableValues: [String: String]) {
         self.entity = entity
-        self.values = values
+        self.variableValues = variableValues
     }
 
     func execute() throws {
         var result = entity.url
-        for (index, value) in values.enumerated() {
-            result = result.replacingOccurrences(of: "<\(index)>", with: value)
+        for (variable, value) in variableValues {
+            result = result.replacingOccurrences(of: "<\(variable)>", with: value)
         }
         let url = try URL(string: result).unwrap()
         UIApplication.shared.open(url)

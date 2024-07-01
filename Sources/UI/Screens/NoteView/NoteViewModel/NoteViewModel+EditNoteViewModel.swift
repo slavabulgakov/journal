@@ -57,7 +57,9 @@ extension NoteViewModel {
             case .text(let value): kind = .text(value.value)
             case .number(let value): kind = .number(value.value)
             case .note(let value): kind = .note(value.value)
-            case .actionLink(let link): kind = .actionLink(linkId: link.link.id, values: link.values.map(\.value))
+            case .actionLink(let link): 
+                let variableValues = Dictionary(link.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
+                kind = .actionLink(linkId: link.link.id, variableValues: variableValues)
             case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
             case .unsupported: throw JournalError.unexpected(localizedDescription: "Cannot save the field with unsupported type.")
             }
@@ -67,7 +69,7 @@ extension NoteViewModel {
 
         private func encode(_ fields: [Field]) -> String {
             fields.map({
-                "\($0.title): \($0.kind.values.joined(separator: ", "))"
+                "\($0.title): \($0.kind.content.joined(separator: ", "))"
             })
             .joined(separator: "\n")
         }
@@ -89,12 +91,12 @@ extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
 }
 
 private extension Field.Kind {
-    var values: [String] {
+    var content: [String] {
         switch self {
         case .text(let string), .number(let string), .note(let string):
             [string]
-        case .actionLink(_, let values):
-            values
+        case .actionLink(_, let variableValues):
+            variableValues.map { variable, value in "\(variable): \(value)" }
         case .attachment(let attachment):
             [attachment?.fileName ?? ""]
         case .unsupported:

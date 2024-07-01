@@ -5,7 +5,10 @@ extension EditFieldViewModel.Kind {
         @Published var value: String
         let keyboard: UIKeyboardType
         let id = UUID()
-        init(value: String, keyboard: UIKeyboardType = .default) {
+        let variable: String
+        
+        init(variable: String = "", value: String, keyboard: UIKeyboardType = .default) {
+            self.variable = variable
             self.value = value
             self.keyboard = keyboard
         }

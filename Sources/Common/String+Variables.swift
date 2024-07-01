@@ -1,18 +1,20 @@
 import Foundation
 
 extension String {
-    var tags: [String] {
+    var variables: [String] {
+        let pattern = "<[a-zA-Z0-9]+>"
+        let variables: [String]
         if #available(iOS 16.0, *) {
-            return newNamedGroups
+            variables = newVariables(pattern: pattern)
         } else {
-            return oldNamedGroups
+            variables = oldVariables(pattern: pattern)
         }
+        return variables.map({ $0.trimmingCharacters(in: ["<", ">"]) })
     }
 
     @available(iOS, obsoleted: 16.0)
-    private var oldNamedGroups: [String] {
+    private func oldVariables(pattern: String) -> [String] {
         let stringRange = NSRange(location: 0, length: utf16.count)
-        let pattern = "<[a-zA-Z0-9]+>"
         let matches = try! NSRegularExpression(pattern: pattern, options: .anchorsMatchLines)
             .matches(in: self, range: stringRange)
         var result = [String]()
@@ -24,12 +26,12 @@ extension String {
                 result.append(string)
             }
         }
-        return result.map { $0.trimmingCharacters(in: ["<", ">"]) }
+        return result
     }
 
     @available(iOS 16.0, *)
-    private var newNamedGroups: [String] {
-        let pattern = try! Regex("<[a-zA-Z0-9]+>")
-        return matches(of: pattern).map({ String(self[$0.range]).trimmingCharacters(in: ["<", ">"]) })
+    private func newVariables(pattern: String) -> [String] {
+        let regex = try! Regex(pattern)
+        return matches(of: regex).map({ String(self[$0.range]) })
     }
 }

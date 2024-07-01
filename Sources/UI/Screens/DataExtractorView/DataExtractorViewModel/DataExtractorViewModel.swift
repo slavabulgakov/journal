@@ -3,7 +3,6 @@ import Combine
 import SwiftUI
 
 final class DataExtractorViewModel: BaseViewModel {
-    // "value1-89991327913-value3 value11-89196054120-value31 https://maps.app.goo.gl/UXodM5Tf2PMCVNJr8?g_st=com.google.maps.preview.copy https://ru.wikipedia.org/wiki"
     @Published var fullText = "" {
         didSet {
             onChangeValues()
@@ -35,7 +34,7 @@ final class DataExtractorViewModel: BaseViewModel {
             guard let value = field.selectedValue.value else { return nil }
             return (field.name, value)
         })
-        coordinator.dismissAndReturn(Dictionary(uniqueKeysWithValues: result))
+        coordinator.dismissAndReturn(Dictionary(result, uniquingKeysWith: { first, _ in first }))
     }
 
     @MainActor
@@ -54,7 +53,7 @@ final class DataExtractorViewModel: BaseViewModel {
         var result = Set<FoundField>()
         foundFields.forEach({ $0.resetFoundValues() })
         for regex in regexes {
-            let namedGroups = regex.tags
+            let namedGroups = regex.variables
             log(namedGroups, type: .debug)
             let fields = try values(forNamedGroups: namedGroups, text: text, regex: regex)
             print(fields)

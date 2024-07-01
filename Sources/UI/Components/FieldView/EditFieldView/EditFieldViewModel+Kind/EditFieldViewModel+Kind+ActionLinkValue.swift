@@ -2,13 +2,11 @@ extension EditFieldViewModel.Kind {
     final class ActionLinkValue {
         let link: ActionLink
         var values: [Value] {
-            let maxNodesCount = link.orderedSchemes.maxNodesCount
-            guard _values.count != maxNodesCount else { return _values }
-            if _values.count < maxNodesCount {
-                _values.append(contentsOf: (0 ..< maxNodesCount - _values.count).map({ _ in Value(value: "") }))
-            } else {
-                _values = Array(_values[0 ..< maxNodesCount])
+            var result = [Value]()
+            for variable in link.schemes.variables {
+                result.append(_values.first(where: { $0.variable == variable }) ?? Value(variable: variable, value: ""))
             }
+            _values = result
             return _values
         }
         private var _values: [Value]

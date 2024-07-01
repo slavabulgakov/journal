@@ -2,12 +2,12 @@ import SwiftUI
 
 final class KeyboardPickerViewModel: Identifiable, ObservableObject {
     @Published var keyboard: UIKeyboardType
-    var title: String { "Value \(valueNumber + 1)" }
-    var id: Int { valueNumber }
-    private let valueNumber: Int
+    var title: String { variable }
+    var id: String { variable }
+    let variable: String
 
-    init(valueNumber: Int, keyboard: UIKeyboardType) {
-        self.valueNumber = valueNumber
+    init(variable: String, keyboard: UIKeyboardType) {
+        self.variable = variable
         self.keyboard = keyboard
     }
 }

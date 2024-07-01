@@ -9,8 +9,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text(let text), .number(let text), .note(let text):
             return text
-        case .actionLink(_, _, let values):
-            return values.joined(separator: ", ")
+        case .actionLink(_, _, let variableValues):
+            return variableValues.map({ variable, value in "\(variable): \(value)" }).joined(separator: ", ")
         case .attachment(let fileName, _):
             return fileName ?? ""
         case .unsupported: return "Unsupported"
@@ -27,14 +27,13 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text, .number, .note:
             actions.append(CopyAction(value: value))
-        case .actionLink(_, let link, let values):
-            let x = run {
+        case .actionLink(_, let link, let variableValues):
+            let schemeActions = run {
                 try link.value
                     .schemes
-                    .enumerated()
-                    .map({ id, element in URLSchemeAction(entity: element, values: values) })
+                    .map({ scheme in URLSchemeAction(entity: scheme, variableValues: variableValues) })
             } ?? []
-            actions.append(contentsOf: x)
+            actions.append(contentsOf: schemeActions)
             actions.append(CopyAction(value: value))
         case .attachment(_, let attachment):
             run {

@@ -6,7 +6,7 @@ extension FieldViewModel {
         case text(String)
         case number(String)
         case note(String)
-        case actionLink(linkId: UUID, link: ValueFetcher<ActionLink>, values: [String])
+        case actionLink(linkId: UUID, link: ValueFetcher<ActionLink>, variableValues: [String: String])
         case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
         case unsupported
 
@@ -18,9 +18,9 @@ extension FieldViewModel {
                 self = .number(string)
             case .note(let string):
                 self = .note(string)
-            case .actionLink(let linkId, let values):
+            case .actionLink(let linkId, let variableValues):
                 let fetcher = ValueFetcher<ActionLink>({ try Self.fetchActionLink(context, id: linkId) })
-                self = .actionLink(linkId: linkId, link: fetcher, values: values)
+                self = .actionLink(linkId: linkId, link: fetcher, variableValues: variableValues)
             case .attachment(let a):
                 let attachment = ValueFetcher<Attachment?>({ try a.map({ try Self.fetchAttachment(context, id: $0.id) }) })
                 self = .attachment(fileName: a?.fileName, attachment: attachment)

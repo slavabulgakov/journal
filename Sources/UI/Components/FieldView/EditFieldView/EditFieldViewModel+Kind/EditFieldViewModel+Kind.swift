@@ -24,11 +24,11 @@ extension EditFieldViewModel {
                     value.value = try entities.first.unwrap()
                 }
                 self = .attachment(value)
-            case .actionLink(let linkId, let values):
+            case .actionLink(let linkId, let variableValues):
                 let link = try Self.fetchLink(context, idFieldName: #keyPath(ActionLink.id), id: linkId)
-                let values = values.enumerated().map({ index, value in
-                    let keyboard = link.keyboards[safe: index] ?? .default
-                    return Value(value: value, keyboard: keyboard)
+                let values = variableValues.map({ variable, value in
+                    let keyboard = link.keyboards[variable] ?? .default
+                    return Value(variable: variable, value: value, keyboard: keyboard)
                 })
                 self = .actionLink(.init(link: link, values: values))
             case .unsupported:
