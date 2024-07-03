@@ -24,6 +24,15 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             return Array(_kinds)
         } ?? []
     }
+    var isFillButtonShown: Bool {
+        if case .actionLink(let link) = kind {
+            let regexes = Set(link.link.regexes.lazy.flatMap(\.variables))
+            let schemes = link.link.schemes.lazy.flatMap(\.url.variables)
+            return regexes.intersection(schemes).count > 0
+        } else {
+            return false
+        }
+    }
     private var _kinds = Set<Kind>()
     private weak var delegate: EditFieldViewModelDelegate?
 

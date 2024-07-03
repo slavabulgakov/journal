@@ -34,7 +34,7 @@ struct EditFieldView: View {
             HStack {
                 makeSelectKindButton()
                 Spacer()
-                if case .actionLink = viewModel.kind {
+                if viewModel.isFillButtonShown {
                     Button(action: viewModel.fill, label: { Image(systemName: "doc.on.clipboard") }).buttonStyle(.bordered)
                 }
             }
