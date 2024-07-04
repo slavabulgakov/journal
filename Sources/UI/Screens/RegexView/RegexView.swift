@@ -9,7 +9,7 @@ struct RegexView: View {
         }
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Save", action: { viewModel.save() })
+                Button("Done", action: { viewModel.done() })
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 Button("Cancel", action: { viewModel.cancel() })

@@ -167,12 +167,18 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     private func makeRegexListItem(regex: String, id: UUID = UUID()) -> RegexListItem {
-        RegexListItem(id: id, regex: regex, tap: { [weak self] in self?.editRegex(regex, id: id) }, delete: { [weak self] in
+        RegexListItem(id: id, regex: regex, tap: { [weak self] in
+            self?.editRegex(id: id)
+        }, delete: { [weak self] in
             self?.regexListItems.removeAll(where: { $0.id == id })
         })
     }
 
-    private func editRegex(_ regex: String, id: UUID) {
+    private func editRegex(id: UUID) {
+        guard let regex = regexListItems.first(where: { $0.id == id })?.regex else {
+            log(log: "Regex item (id = \(id) should be existed", type: .error)
+            return
+        }
         coordinator.editRegex(regex) { [weak self] regex in
             guard let self else { return }
             if let index = regexListItems.firstIndex(where: { $0.id == id }) {

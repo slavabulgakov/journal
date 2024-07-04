@@ -10,7 +10,7 @@ final class RegexViewModel: ObservableObject {
     }
 
     @MainActor 
-    func save() {
+    func done() {
         coordinator.dismissAndReturn(regex: regex)
     }
 
