@@ -20,6 +20,7 @@ struct DataExtractorView: View {
                 WebView(url: $viewModel.currentURL)
             }
         }
+        .animation(.default, value: viewModel.variablesListHeight)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done", action: viewModel.done)
