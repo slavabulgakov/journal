@@ -4,7 +4,7 @@ extension DataExtractorViewModel {
     struct Value: Identifiable, Hashable {
         let id = UUID()
         let value: String?
-        var title: String { value ?? "Not selected" }
+        var title: String { value ?? "Not\(String.nonBreakingSpace)selected" }
         static let notSelectedValue = Value(value: nil)
 
         private init(value: String?) {

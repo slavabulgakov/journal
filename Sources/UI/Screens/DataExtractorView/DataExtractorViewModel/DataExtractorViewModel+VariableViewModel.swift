@@ -18,6 +18,9 @@ extension DataExtractorViewModel {
             for value in values {
                 self.values.insert(Value(value: value))
             }
+            if selectedValue == .notSelectedValue, let value = allValues[safe: 1] {
+                selectedValue = value
+            }
         }
 
         func resetValues() {

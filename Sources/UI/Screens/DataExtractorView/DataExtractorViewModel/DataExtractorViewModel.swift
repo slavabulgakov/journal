@@ -8,7 +8,16 @@ final class DataExtractorViewModel: BaseViewModel {
             onChangeValues()
         }
     }
-    @Published var variableViewModels = [VariableViewModel]()
+    @Published var variableViewModels = [VariableViewModel]() {
+        didSet {
+            cancellables.removeAll()
+            for viewModel in variableViewModels {
+                viewModel.objectWillChange.sink { [objectWillChange] _ in
+                    objectWillChange.send()
+                }.store(in: &cancellables)
+            }
+        }
+    }
     @Published var isTextViewShown = true
     @Published var currentURL: URL? {
         didSet {
@@ -22,7 +31,7 @@ final class DataExtractorViewModel: BaseViewModel {
     var variablesListHeight: CGFloat { min(CGFloat(variableViewModels.count), 3.5) * 44.0 }
     var variablesButtonText: String {
         if variableViewModels.count > 0 {
-            return variableViewModels.map({ "\($0.variable) : \($0.selectedValue.title)" }).joined(separator: ", ")
+            return variableViewModels.map({ "\($0.variable):\(String.nonBreakingSpace)\($0.selectedValue.title)" }).joined(separator: ", ")
         } else {
             return "Values not found"
         }
@@ -34,6 +43,7 @@ final class DataExtractorViewModel: BaseViewModel {
     @Published var isVariablesListScrollHidden: Bool = true
     private let regexes: [String]
     private let coordinator: DataExtractorViewCoordinator
+    private var cancellables = [AnyCancellable]()
 
     init(regexes: [String], coordinator: DataExtractorViewCoordinator) {
         self.regexes = regexes
