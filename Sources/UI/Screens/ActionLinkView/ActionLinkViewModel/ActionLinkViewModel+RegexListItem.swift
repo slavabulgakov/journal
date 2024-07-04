@@ -1,7 +1,7 @@
 import Foundation
 
 extension ActionLinkViewModel {
-    struct RegexListItem: Identifiable {
+    struct RegexListItem: Identifiable, Hashable {
         var regex: String
         let id: UUID
         let tap: () -> Void
@@ -12,6 +12,15 @@ extension ActionLinkViewModel {
             self.id = id
             self.tap = tap
             self.delete = delete
+        }
+
+        static func == (lhs: ActionLinkViewModel.RegexListItem, rhs: ActionLinkViewModel.RegexListItem) -> Bool {
+            lhs.id == rhs.id && lhs.regex == rhs.regex
+        }
+
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(id)
+            hasher.combine(regex)
         }
     }
 }

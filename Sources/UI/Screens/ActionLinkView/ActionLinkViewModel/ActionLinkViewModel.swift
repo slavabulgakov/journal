@@ -145,7 +145,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     private func checkIsSaved() {
         let keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
-        isSaved = (savedTitle == title && Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) && keyboards == savedKeyboards && Set(regexListItems.map(\.id)) == Set(savedRegexListItems.map(\.id))) || title.isEmpty
+        isSaved = (savedTitle == title && Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) && keyboards == savedKeyboards && Set(regexListItems) == Set(savedRegexListItems)) || title.isEmpty
     }
 
     func updated(_ entity: ActionLink) {
