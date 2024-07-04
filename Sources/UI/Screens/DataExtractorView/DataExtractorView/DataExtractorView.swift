@@ -5,6 +5,19 @@ struct DataExtractorView: View {
 
     var body: some View {
         VStack(alignment: .leading) {
+            Button(action: viewModel.toggleVariableButtonVisibility, label: {
+                HStack {
+                    Text(viewModel.variablesButtonText)
+                        .minimumScaleFactor(1)
+                        .multilineTextAlignment(.leading)
+                        .lineLimit(3)
+                    Spacer()
+                    Image(systemName: viewModel.variablesButtonIcon)
+                }
+            })
+            .buttonStyle(.bordered)
+            .disabled(viewModel.isVariablesButtonDisabled)
+            .padding([.leading, .trailing], 8)
             if !viewModel.isVariablesListScrollHidden {
                 if #available(iOS 16.0, *) {
                     VariablesList(viewModel: viewModel)
@@ -13,15 +26,6 @@ struct DataExtractorView: View {
                     VariablesList(viewModel: viewModel)
                 }
             }
-            Button(action: viewModel.toggleVariableButtonVisibility, label: {
-                HStack {
-                    Text(viewModel.variablesButtonText)
-                    Image(systemName: viewModel.variablesButtonIcon)
-                }
-            })
-            .buttonStyle(.bordered)
-            .disabled(viewModel.isVariablesButtonDisabled)
-            .padding([.leading, .trailing], 8)
             Button(action: { viewModel.isTextViewShown.toggle() }, label: {
                 Image(systemName: viewModel.isTextViewShown ? "safari" : "text.alignleft")
             })
