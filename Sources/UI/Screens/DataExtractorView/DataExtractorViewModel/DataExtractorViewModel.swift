@@ -20,6 +20,18 @@ final class DataExtractorViewModel: BaseViewModel {
     }
     var variablesListScrollDisabled: Bool { variableViewModels.count <= 3 }
     var variablesListHeight: CGFloat { min(CGFloat(variableViewModels.count), 3.5) * 44.0 }
+    var variablesButtonText: String {
+        if variableViewModels.count > 0 {
+            return variableViewModels.map({ "\($0.variable) : \($0.selectedValue.title)" }).joined(separator: ", ")
+        } else {
+            return "Values not found"
+        }
+    }
+    var variablesButtonIcon: String {
+        isVariablesListScrollHidden ? "chevron.down" : "chevron.up"
+    }
+    var isVariablesButtonDisabled: Bool { variableViewModels.isEmpty }
+    @Published var isVariablesListScrollHidden: Bool = true
     private let regexes: [String]
     private let coordinator: DataExtractorViewCoordinator
 
@@ -40,6 +52,10 @@ final class DataExtractorViewModel: BaseViewModel {
     @MainActor
     func cancel() {
         coordinator.dismiss()
+    }
+
+    func toggleVariableButtonVisibility() {
+        isVariablesListScrollHidden.toggle()
     }
 
     private func onChangeValues() {

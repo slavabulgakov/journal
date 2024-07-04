@@ -5,12 +5,23 @@ struct DataExtractorView: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            if #available(iOS 16.0, *) {
-                VariablesList(viewModel: viewModel)
-                    .scrollDisabled(viewModel.variablesListScrollDisabled)
-            } else {
-                VariablesList(viewModel: viewModel)
+            if !viewModel.isVariablesListScrollHidden {
+                if #available(iOS 16.0, *) {
+                    VariablesList(viewModel: viewModel)
+                        .scrollDisabled(viewModel.variablesListScrollDisabled)
+                } else {
+                    VariablesList(viewModel: viewModel)
+                }
             }
+            Button(action: viewModel.toggleVariableButtonVisibility, label: {
+                HStack {
+                    Text(viewModel.variablesButtonText)
+                    Image(systemName: viewModel.variablesButtonIcon)
+                }
+            })
+            .buttonStyle(.bordered)
+            .disabled(viewModel.isVariablesButtonDisabled)
+            .padding([.leading, .trailing], 8)
             Button(action: { viewModel.isTextViewShown.toggle() }, label: {
                 Image(systemName: viewModel.isTextViewShown ? "safari" : "text.alignleft")
             })
@@ -20,7 +31,7 @@ struct DataExtractorView: View {
                 WebView(url: $viewModel.currentURL)
             }
         }
-        .animation(.default, value: viewModel.variablesListHeight)
+        .animation(.default, value: viewModel.isVariablesListScrollHidden)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done", action: viewModel.done)
