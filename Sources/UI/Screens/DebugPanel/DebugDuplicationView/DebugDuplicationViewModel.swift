@@ -62,7 +62,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
             let zeros = (0 ..< (count - "\(index)".count)).map({ _ in "0" }).joined()
             let name = "\(zeros)\(index)"
             let scheme = Scheme.insert(into: context)
-            scheme.change(name: name, url: name)
+            scheme.change(name: name, urlPattern: name)
             schemes.append(scheme)
             
             let actionLink = ActionLink.insert(into: context)

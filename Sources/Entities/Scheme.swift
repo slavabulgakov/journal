@@ -3,7 +3,7 @@ import CoreData
 final class Scheme: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var name: String
-    @NSManaged fileprivate(set) var url: String
+    @NSManaged fileprivate(set) var urlPattern: String
     @NSManaged fileprivate(set) var actionLinks: Set<ActionLink>
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
@@ -18,9 +18,9 @@ final class Scheme: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
-    func change(name: String, url: String) {
+    func change(name: String, urlPattern: String) {
         self.name = name
-        self.url = url
+        self.urlPattern = urlPattern
     }
     
     func insert(_ actionLink: ActionLink) {

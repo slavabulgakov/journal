@@ -33,7 +33,7 @@ struct URLSchemeAction: Action {
     }
 
     func execute() throws {
-        var result = entity.url
+        var result = entity.urlPattern
         for (variable, value) in variableValues {
             result = result.replacingOccurrences(of: "<\(variable)>", with: value)
         }

@@ -40,7 +40,7 @@
         <attribute name="deduplicated" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="name" optional="YES" attributeType="String"/>
-        <attribute name="url" optional="YES" attributeType="String"/>
+        <attribute name="urlPattern" optional="YES" attributeType="String"/>
         <relationship name="actionLinks" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="ActionLink" inverseName="schemes" inverseEntity="ActionLink"/>
     </entity>
 </model>
