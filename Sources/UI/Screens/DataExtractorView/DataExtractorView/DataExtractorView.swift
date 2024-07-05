@@ -26,9 +26,6 @@ struct DataExtractorView: View {
                     VariablesList(viewModel: viewModel)
                 }
             }
-            Button(action: { viewModel.isTextViewShown.toggle() }, label: {
-                Image(systemName: viewModel.isTextViewShown ? "safari" : "text.alignleft")
-            })
             if viewModel.isTextViewShown {
                 TextView(text: $viewModel.text, selectedURL: $viewModel.currentURL)
             } else {
@@ -37,6 +34,11 @@ struct DataExtractorView: View {
         }
         .animation(.default, value: viewModel.isVariablesListScrollHidden)
         .toolbar(content: {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button(action: { viewModel.isTextViewShown.toggle() }, label: {
+                    Image(systemName: viewModel.isTextViewShown ? "safari" : "text.alignleft")
+                })
+            }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done", action: viewModel.done)
             }
