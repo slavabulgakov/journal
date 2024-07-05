@@ -36,7 +36,7 @@ struct DataExtractorView: View {
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button(action: { viewModel.isTextViewShown.toggle() }, label: {
-                    Image(systemName: viewModel.isTextViewShown ? "safari" : "text.alignleft")
+                    Image(systemName: viewModel.textViewButtonSystemIconName)
                 })
             }
             ToolbarItem(placement: .navigationBarTrailing) {

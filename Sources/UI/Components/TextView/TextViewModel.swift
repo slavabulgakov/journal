@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 
 final class TextViewModel: ObservableObject {
-    var isClipboardButtonShown: Bool { UIPasteboard.general.hasStrings }
+    var isClipboardButtonEnabled: Bool { UIPasteboard.general.hasStrings }
     @Published var text: String = ""
     @Published var focused: Bool = true
     @Published var isEditable = false {

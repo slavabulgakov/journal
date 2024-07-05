@@ -27,6 +27,7 @@ final class DataExtractorViewModel: BaseViewModel {
             onChangeValues()
         }
     }
+    @Published var isVariablesListScrollHidden: Bool = true
     var variablesListScrollDisabled: Bool { variableViewModels.count <= 3 }
     var variablesListHeight: CGFloat { min(CGFloat(variableViewModels.count), 3.5) * 44.0 }
     var variablesButtonText: String {
@@ -40,7 +41,7 @@ final class DataExtractorViewModel: BaseViewModel {
         isVariablesListScrollHidden ? "chevron.down" : "chevron.up"
     }
     var isVariablesButtonDisabled: Bool { variableViewModels.isEmpty }
-    @Published var isVariablesListScrollHidden: Bool = true
+    var textViewButtonSystemIconName: String { isTextViewShown ? "safari" : "text.alignleft" }
     private let regexes: [String]
     private let coordinator: DataExtractorViewCoordinator
     private var cancellables = [AnyCancellable]()
