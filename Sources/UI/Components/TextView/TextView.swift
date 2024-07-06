@@ -18,7 +18,7 @@ struct TextView: View {
             selectedURL: $selectedURL,
             isEditable: isEditable,
             isClipboardButtonEnabled: viewModel.isClipboardButtonEnabled,
-            onClipboardButtonTap: viewModel.pasteFromClipboard
+            clipboardText: { viewModel.clipboardText }
         )
         .onChange(of: viewModel.text) { text = $0 }
         .onAppear {
@@ -32,7 +32,7 @@ struct TextView: View {
         @Binding var selectedURL: URL?
         let isEditable: Bool
         let isClipboardButtonEnabled: Bool
-        let onClipboardButtonTap: () -> Void
+        let clipboardText: () -> String
 
         func makeUIView(context: Context) -> UITextView {
             let coordinator = context.coordinator
@@ -55,7 +55,14 @@ struct TextView: View {
             coordinator.onTapOnLink = {
                 selectedURL = $0
             }
-            coordinator.onClipboardButtonTap = onClipboardButtonTap
+            coordinator.onClipboardButtonTap = {
+                let text = clipboardText()
+                if let selectedTextRange = textView.selectedTextRange {
+                    textView.replace(selectedTextRange, withText: text)
+                } else {
+                    log(log: "selectedTextRange property of UITextView should not be nil", type: .error)
+                }
+            }
             coordinator.textView = textView
 
             return textView
