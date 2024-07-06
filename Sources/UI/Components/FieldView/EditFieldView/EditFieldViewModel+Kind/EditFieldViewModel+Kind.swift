@@ -3,18 +3,18 @@ import SwiftUI
 
 extension EditFieldViewModel {
     enum Kind: CustomStringConvertible, Hashable {
-        case text(Value)
-        case number(Value)
-        case note(Value)
+        case text(InputValueViewModel)
+        case number(InputValueViewModel)
+        case note(InputValueViewModel)
         case actionLink(ActionLinkValue)
         case attachment(AttachmentValue)
         case unsupported
 
         init(_ kind: Field.Kind, context: NSManagedObjectContext) throws {
             switch kind {
-            case .text(let text): self = .text(Value(value: text))
-            case .number(let text): self = .number(Value(value: text))
-            case .note(let text): self = .note(Value(value: text))
+            case .text(let text): self = .text(InputValueViewModel(value: text))
+            case .number(let text): self = .number(InputValueViewModel(value: text))
+            case .note(let text): self = .note(InputValueViewModel(value: text))
             case .attachment(let attachment):
                 let value = AttachmentValue(attachment: nil)
                 if let attachmentId = attachment?.id {
@@ -28,7 +28,7 @@ extension EditFieldViewModel {
                 let link = try Self.fetchLink(context, idFieldName: #keyPath(ActionLink.id), id: linkId)
                 let values = variableValues.map({ variable, value in
                     let keyboard = link.keyboards[variable] ?? .default
-                    return Value(variable: variable, value: value, keyboard: keyboard)
+                    return InputValueViewModel(variable: variable, value: value, keyboard: keyboard)
                 })
                 self = .actionLink(.init(link: link, values: values))
             case .unsupported:

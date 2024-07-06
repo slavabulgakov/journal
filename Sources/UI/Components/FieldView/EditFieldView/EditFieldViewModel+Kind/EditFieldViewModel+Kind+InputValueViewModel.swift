@@ -1,7 +1,7 @@
 import UIKit
 
 extension EditFieldViewModel.Kind {
-    final class Value: Identifiable, InputWrapperViewModel {
+    final class InputValueViewModel: Identifiable, InputWrapperViewModel {
         @Published var value: String
         let keyboard: UIKeyboardType
         let id = UUID()
