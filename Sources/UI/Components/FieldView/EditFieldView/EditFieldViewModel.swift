@@ -26,7 +26,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     }
     var isFillVariablesButtonShown: Bool {
         if case .actionLink(let link) = kind {
-            let regexes = Set(link.link.regexes.flatMap(\.variables))
+            let regexes = Set(link.link.regexes.flatMap(\.namedCapturingGroup))
             let schemes = link.link.schemes.flatMap(\.urlPattern.variables)
             return regexes.intersection(schemes).count > 0
         } else {

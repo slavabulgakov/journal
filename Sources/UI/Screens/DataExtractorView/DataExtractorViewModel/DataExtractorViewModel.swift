@@ -84,7 +84,7 @@ final class DataExtractorViewModel: BaseViewModel {
     private func parse(text: String) throws {
         var result = Set<VariableViewModel>()
         variableViewModels.forEach({ $0.resetValues() })
-        let variables = Set(regexes.flatMap(\.variables)).intersection(requiredVariables)
+        let variables = Set(regexes.flatMap(\.namedCapturingGroup)).intersection(requiredVariables)
         log(variables, type: .debug)
         for regex in regexes {
             let variableValues = try values(forVariables: variables, text: text, regex: regex)
