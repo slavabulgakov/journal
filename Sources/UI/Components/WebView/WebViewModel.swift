@@ -21,7 +21,7 @@ final class WebViewModel: ObservableObject {
     }
 
     func go() {
-        if let url = url, UIApplication.shared.canOpenURL(url) {
+        if let url = URL(string: urlInputText), UIApplication.shared.canOpenURL(url) {
             self.url = url
         } else {
             url = URL(string: "http://www.google.com/search?q=\(urlInputText)")

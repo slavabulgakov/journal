@@ -55,7 +55,7 @@ final class WebViewDelegate: NSObject {
 
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
         if let newValue = change?[.newKey] as? URL {
-            print(newValue)
+            log(newValue)
             onURLChange(newValue)
         }
     }
