@@ -8,9 +8,21 @@ struct WebView: View {
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
-                TextInput(text: $viewModel.urlInputText)
+                TextField("Search or enter website name", text: $viewModel.urlInputText)
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
+                    .submitLabel(.go)
+                    .onSubmit(viewModel.go)
+                if !viewModel.urlInputText.isEmpty {
+                    Button(action: {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            viewModel.urlInputText = ""
+                        }
+                    }, label: { Image(systemName: "xmark.circle.fill").resizable() })
+                    .frame(width: 14, height: 14)
+                    .buttonStyle(.plain)
+                    .foregroundColor(.gray)
+                }
                 Button(action: viewModel.go, label: { Image(systemName: "arrow.right.circle") })
             }
             WebViewWrapper(viewModel: viewModel)
