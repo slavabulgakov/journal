@@ -11,19 +11,12 @@ struct TextView: View {
     }
 
     var body: some View {
-        VStack {
-            HStack {
-                Spacer()
-                Button(action: viewModel.toggleEdit, label: { Image(systemName: viewModel.isEditable ? "book" : "pencil") })
-            }
-            TextViewWrapper(
-                isEditable: $viewModel.isEditable,
-                text: $viewModel.text,
-                selectedURL: $selectedURL,
-                isClipboardButtonEnabled: viewModel.isClipboardButtonEnabled,
-                onClipboardButtonTap: viewModel.pasteFromClipboard
-            )
-        }
+        TextViewWrapper(
+            text: $viewModel.text,
+            selectedURL: $selectedURL,
+            isClipboardButtonEnabled: viewModel.isClipboardButtonEnabled,
+            onClipboardButtonTap: viewModel.pasteFromClipboard
+        )
         .onChange(of: viewModel.text) { text = $0 }
         .onAppear {
             viewModel.text = text
@@ -32,7 +25,6 @@ struct TextView: View {
 
     @MainActor
     private struct TextViewWrapper: UIViewRepresentable {
-        @Binding var isEditable: Bool
         @Binding var text: String
         @Binding var selectedURL: URL?
         let isClipboardButtonEnabled: Bool
@@ -40,20 +32,22 @@ struct TextView: View {
 
         func makeUIView(context: Context) -> UITextView {
             let coordinator = context.coordinator
+            let textView = UITextView()
+            textView.delegate = coordinator
+            textView.dataDetectorTypes = .all
+            textView.inputAccessoryView = makeKeyboardToolbar(coordinator)
+            textView.addGestureRecognizer(UITapGestureRecognizer(target: coordinator, action: #selector(TextViewCoordinator.textViewTap(_:))))
+            textView.isEditable = false
+
             coordinator.onTextChange = { changedText in
                 text = changedText
             }
             coordinator.onTapOnLink = {
                 selectedURL = $0
             }
-            coordinator.onDone = {
-                isEditable = false
-            }
             coordinator.onClipboardButtonTap = onClipboardButtonTap
-            let textView = UITextView()
-            textView.delegate = coordinator
-            textView.dataDetectorTypes = .all
-            textView.inputAccessoryView = makeKeyboardToolbar(coordinator)
+            coordinator.textView = textView
+
             return textView
         }
 
@@ -84,15 +78,8 @@ struct TextView: View {
         }
 
         func updateUIView(_ textView: UITextView, context: Context) {
-            textView.isEditable = isEditable
             if textView.text != text {
                 textView.text = text
-            }
-
-            if isEditable {
-                textView.becomeFirstResponder()
-            } else {
-                textView.resignFirstResponder()
             }
         }
 
@@ -105,27 +92,64 @@ struct TextView: View {
 private final class TextViewCoordinator: NSObject, UITextViewDelegate {
     var onTextChange: (String) -> Void = { _ in }
     var onTapOnLink: (URL) -> Void = { _ in }
-    var onDone: () -> Void = {}
     var onClipboardButtonTap: () -> Void = {}
+    weak var textView: UITextView?
 
     func textViewDidChange(_ textView: UITextView) {
         onTextChange(textView.text)
     }
 
-    func textView(_ textView: UITextView, shouldInteractWith URL: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool {
-        if interaction == .invokeDefaultAction {
-            onTapOnLink(URL)
-        }
-        return false
-    }
-
     @objc 
     func doneButtonTap(_ button: UIBarButtonItem) {
-        onDone()
+        textView?.isEditable = false
     }
 
     @objc
     func clipboardButtonTap(_ button: UIBarButtonItem) {
         onClipboardButtonTap()
+    }
+
+    @objc
+    func textViewTap(_ recognizer: UITapGestureRecognizer) {
+        guard let textView = recognizer.view as? UITextView else {
+            return
+        }
+        let layoutManager = textView.layoutManager
+        var location = recognizer.location(in: textView)
+        location.x -= textView.textContainerInset.left
+        location.y -= textView.textContainerInset.top
+
+        let glyphIndex = textView.layoutManager.glyphIndex(for: location, in: textView.textContainer, fractionOfDistanceThroughGlyph: nil)
+        let glyphRect = layoutManager.boundingRect(forGlyphRange: NSRange(location: glyphIndex, length: 1), in: textView.textContainer)
+
+        if glyphRect.contains(location) {
+            let characterIndex = layoutManager.characterIndexForGlyph(at: glyphIndex)
+            let attributeName = NSAttributedString.Key.link
+            let attributeValue = textView.textStorage.attribute(attributeName, at: characterIndex, effectiveRange: nil)
+            if let url = attributeValue as? URL {
+                onTapOnLink(url)
+            } else {
+                placeCursor(textView, location: location)
+                changeTextViewToEditableState(textView)
+            }
+        } else {
+            changeTextViewToEditableState(textView)
+        }
+    }
+
+    private func placeCursor(_ textView: UITextView, location: CGPoint) {
+        guard let tapPosition = textView.closestPosition(to: location) else { return }
+        let range = textView.textRange(from: tapPosition, to: tapPosition)
+
+        if let start = range?.start, let end = range?.end {
+            let loc = textView.offset(from: textView.beginningOfDocument, to: tapPosition)
+            let length = textView.offset(from: start, to: end)
+            textView.selectedRange = NSMakeRange(loc, length)
+        }
+    }
+
+    private func changeTextViewToEditableState(_ textView: UITextView) {
+        textView.isEditable = true
+        textView.becomeFirstResponder()
     }
 }
