@@ -7,19 +7,6 @@ protocol InputWrapperViewModel: ObservableObject {
 }
 
 struct EditFieldView: View {
-    struct InputWrapper<InputView: View, ViewModel: InputWrapperViewModel>: View {
-        @ObservedObject var viewModel: ViewModel
-        @ViewBuilder private let makeInputView: (Binding<ViewModel.T>) -> InputView
-
-        init(viewModel: ViewModel, @ViewBuilder makeInputView: @escaping (Binding<ViewModel.T>) -> InputView) {
-            self.viewModel = viewModel
-            self.makeInputView = makeInputView
-        }
-
-        var body: some View {
-            makeInputView($viewModel.value)
-        }
-    }
     @ObservedObject var viewModel: EditFieldViewModel
     @State private var actionSheetIsShown = false
     @State private var filePickerIsShown = false
@@ -68,25 +55,25 @@ struct EditFieldView: View {
                 Text("There is no slots for values.")
             } else {
                 ForEach(link.values, content: { value in
-                    InputWrapper(viewModel: value) {
+                    InputWrapperView(viewModel: value) {
                         TextInput(value.variable, text: $0).keyboardType(value.keyboard)
                     }
                 })
             }
         case .text(let value):
-            InputWrapper(viewModel: value) {
+            InputWrapperView(viewModel: value) {
                 TextInput("Text", text: $0)
             }
         case .number(let value):
-            InputWrapper(viewModel: value) {
+            InputWrapperView(viewModel: value) {
                 TextInput("Number", text: $0)
             }
         case .note(let value):
-            InputWrapper(viewModel: value) {
+            InputWrapperView(viewModel: value) {
                 TextEditor(text: $0).frame(minHeight: 50)
             }
         case .attachment(let value):
-            InputWrapper(viewModel: value) {
+            InputWrapperView(viewModel: value) {
                 if #available(iOS 16.0, *) {
                     makeImportAttachmentButton(value: $0)
                 } else {

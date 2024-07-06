@@ -146,6 +146,7 @@
 		DEF4B5F92AC40AA000A06A94 /* DebugPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */; };
 		DEF4B5FC2AC416CC00A06A94 /* DebugPanelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */; };
 		DEF4B5FE2AC41BC000A06A94 /* UserDefaults+appGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5FD2AC41BC000A06A94 /* UserDefaults+appGroup.swift */; };
+		DEF4BDA92C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4BDA82C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift */; };
 		DEF777BF2B8E589B00E0A61E /* SourceLocationError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF777BE2B8E589B00E0A61E /* SourceLocationError.swift */; };
 		DEF777C12B8E590D00E0A61E /* Managed+Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF777C02B8E590D00E0A61E /* Managed+Duplicatable.swift */; };
 /* End PBXBuildFile section */
@@ -294,6 +295,7 @@
 		DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelView.swift; sourceTree = "<group>"; };
 		DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewModel.swift; sourceTree = "<group>"; };
 		DEF4B5FD2AC41BC000A06A94 /* UserDefaults+appGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UserDefaults+appGroup.swift"; sourceTree = "<group>"; };
+		DEF4BDA82C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldView+InputWrapperView.swift"; sourceTree = "<group>"; };
 		DEF777BE2B8E589B00E0A61E /* SourceLocationError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceLocationError.swift; sourceTree = "<group>"; };
 		DEF777C02B8E590D00E0A61E /* Managed+Duplicatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Managed+Duplicatable.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -507,7 +509,7 @@
 		DE1C942A2B848C5A002B07B4 /* EditFieldView */ = {
 			isa = PBXGroup;
 			children = (
-				7664819229C2110500F0FE1C /* EditFieldView.swift */,
+				DEF4BDAA2C395B070068EF0E /* EditFieldView */,
 				76DE5C5F29C2338900923F0D /* EditFieldViewModel.swift */,
 				DE231FE92C240EC400CCF303 /* EditFieldViewModel+Kind */,
 				DEEF5D892C30B15D001D1871 /* EditFieldViewModelDelegate.swift */,
@@ -777,6 +779,15 @@
 			path = DebugPanel;
 			sourceTree = "<group>";
 		};
+		DEF4BDAA2C395B070068EF0E /* EditFieldView */ = {
+			isa = PBXGroup;
+			children = (
+				7664819229C2110500F0FE1C /* EditFieldView.swift */,
+				DEF4BDA82C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift */,
+			);
+			path = EditFieldView;
+			sourceTree = "<group>";
+		};
 		DEF777BD2B8E583C00E0A61E /* Common */ = {
 			isa = PBXGroup;
 			children = (
@@ -910,6 +921,7 @@
 				76619B9629F6DC1900C78B52 /* ActionLink.swift in Sources */,
 				7623AA8D29C880310023B133 /* ListViewModel.swift in Sources */,
 				DEA9DE582C28711A009F4255 /* WebView.swift in Sources */,
+				DEF4BDA92C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift in Sources */,
 				DEBAE69C2C15E868008D89F0 /* SearchViewModel+SearchListItem.swift in Sources */,
 				76DE5C5D29C232E200923F0D /* ActionLinksListViewModel+ActionLinksListItem.swift in Sources */,
 				DEEF5D8C2C3182A9001D1871 /* String+Variables.swift in Sources */,
