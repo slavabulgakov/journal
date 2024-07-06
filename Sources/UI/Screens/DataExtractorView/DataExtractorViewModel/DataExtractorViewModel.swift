@@ -28,6 +28,7 @@ final class DataExtractorViewModel: BaseViewModel {
         }
     }
     @Published var isVariablesListScrollHidden: Bool = true
+    let isTextViewEditable: Bool
     var variablesListScrollDisabled: Bool { variableViewModels.count <= 3 }
     var variablesListHeight: CGFloat { min(CGFloat(variableViewModels.count), 3.5) * 44.0 }
     var variablesButtonText: String {
@@ -47,10 +48,12 @@ final class DataExtractorViewModel: BaseViewModel {
     private let requiredVariables: [String]
     private var cancellables = [AnyCancellable]()
 
-    init(regexes: [String], requiredVariables: [String], coordinator: DataExtractorViewCoordinator) {
+    init(regexes: [String], requiredVariables: [String], text: String, coordinator: DataExtractorViewCoordinator) {
         self.regexes = regexes
         self.coordinator = coordinator
         self.requiredVariables = requiredVariables
+        self.text = text
+        isTextViewEditable = text.isEmpty
     }
 
     @MainActor

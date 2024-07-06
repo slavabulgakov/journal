@@ -4,16 +4,19 @@ struct TextView: View {
     @Binding var text: String
     @StateObject private var viewModel = TextViewModel()
     @Binding var selectedURL: URL?
+    let isEditable: Bool
 
-    init(text: Binding<String>, selectedURL: Binding<URL?>) {
+    init(text: Binding<String>, selectedURL: Binding<URL?>, isEditable: Bool) {
         _text = text
         _selectedURL = selectedURL
+        self.isEditable = isEditable
     }
 
     var body: some View {
         TextViewWrapper(
             text: $viewModel.text,
             selectedURL: $selectedURL,
+            isEditable: isEditable,
             isClipboardButtonEnabled: viewModel.isClipboardButtonEnabled,
             onClipboardButtonTap: viewModel.pasteFromClipboard
         )
@@ -27,6 +30,7 @@ struct TextView: View {
     private struct TextViewWrapper: UIViewRepresentable {
         @Binding var text: String
         @Binding var selectedURL: URL?
+        let isEditable: Bool
         let isClipboardButtonEnabled: Bool
         let onClipboardButtonTap: () -> Void
 
@@ -37,7 +41,12 @@ struct TextView: View {
             textView.dataDetectorTypes = .all
             textView.inputAccessoryView = makeKeyboardToolbar(coordinator)
             textView.addGestureRecognizer(UITapGestureRecognizer(target: coordinator, action: #selector(TextViewCoordinator.textViewTap(_:))))
-            textView.isEditable = false
+            textView.isEditable = isEditable
+            if isEditable {
+                textView.becomeFirstResponder()
+            } else {
+                textView.resignFirstResponder()
+            }
 
             coordinator.onTextChange = { changedText in
                 text = changedText

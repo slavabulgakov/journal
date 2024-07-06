@@ -99,7 +99,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             presenter.title = "DataExtractorView"
             let coordinator = DataExtractorViewCoordinator(presenter, screenFactory: self, onFill: onFill)
-            let viewModel = DataExtractorViewModel(regexes: regexes, requiredVariables: requiredVariables, coordinator: coordinator)
+            let viewModel = DataExtractorViewModel(regexes: regexes, requiredVariables: requiredVariables, text: "", coordinator: coordinator)
             return DataExtractorView(viewModel: viewModel)
         }
     }
