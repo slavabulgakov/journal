@@ -26,6 +26,7 @@ struct DataExtractorView: View {
                     VariablesList(viewModel: viewModel)
                 }
             }
+            Divider()
             if viewModel.isTextViewShown {
                 TextView(text: $viewModel.text, selectedURL: $viewModel.currentURL, isEditable: viewModel.isTextViewEditable)
             } else {
@@ -33,6 +34,7 @@ struct DataExtractorView: View {
             }
         }
         .animation(.default, value: viewModel.isVariablesListScrollHidden)
+        .animation(.default, value: viewModel.variablesListHeight)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button(action: { viewModel.isTextViewShown.toggle() }, label: {

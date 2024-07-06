@@ -35,7 +35,7 @@ final class DataExtractorViewModel: BaseViewModel {
         if variableViewModels.count > 0 {
             return variableViewModels.map({ "\($0.variable):\(String.nonBreakingSpace)\($0.selectedValue.title)" }).joined(separator: ", ")
         } else {
-            return "Values not found"
+            return "Extracted values will be listed here..."
         }
     }
     var variablesButtonIcon: String {

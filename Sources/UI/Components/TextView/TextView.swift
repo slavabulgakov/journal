@@ -36,7 +36,8 @@ struct TextView: View {
 
         func makeUIView(context: Context) -> UITextView {
             let coordinator = context.coordinator
-            let textView = UITextView()
+            let textView = PlaceholderTextView()
+            textView.placeholder = "The values for the Action Link will be extracted from the text entered here..."
             textView.delegate = coordinator
             textView.dataDetectorTypes = .all
             textView.inputAccessoryView = makeKeyboardToolbar(coordinator)
@@ -120,6 +121,7 @@ private final class TextViewCoordinator: NSObject, UITextViewDelegate {
 
     @objc
     func textViewTap(_ recognizer: UITapGestureRecognizer) {
+        // Copied from https://medium.com/@bokhary/clickable-and-editable-uitextview-8f7c8649a3f0
         guard let textView = recognizer.view as? UITextView else {
             return
         }
