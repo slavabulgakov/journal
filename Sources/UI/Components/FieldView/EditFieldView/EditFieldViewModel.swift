@@ -24,10 +24,10 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             return Array(_kinds)
         } ?? []
     }
-    var isFillButtonShown: Bool {
+    var isFillVariablesButtonShown: Bool {
         if case .actionLink(let link) = kind {
-            let regexes = Set(link.link.regexes.lazy.flatMap(\.variables))
-            let schemes = link.link.schemes.lazy.flatMap(\.urlPattern.variables)
+            let regexes = Set(link.link.regexes.flatMap(\.variables))
+            let schemes = link.link.schemes.flatMap(\.urlPattern.variables)
             return regexes.intersection(schemes).count > 0
         } else {
             return false
@@ -59,9 +59,10 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         super.init()
     }
 
-    func fill() {
+    func fillVariables() {
         guard case .actionLink(let actionLinkValue) = kind else { return }
-        delegate?.showDataExtractor(regexes: actionLinkValue.link.regexes, onExtracted: { result in
+        let requiredVariables = actionLinkValue.values.map(\.variable)
+        delegate?.showDataExtractor(regexes: actionLinkValue.link.regexes, requiredVariables: requiredVariables, onExtracted: { result in
             for (variable, value) in result {
                 actionLinkValue.values.first(where: { $0.variable == variable })?.value = value
             }

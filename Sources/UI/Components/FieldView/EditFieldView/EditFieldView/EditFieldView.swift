@@ -21,8 +21,8 @@ struct EditFieldView: View {
             HStack {
                 makeSelectKindButton()
                 Spacer()
-                if viewModel.isFillButtonShown {
-                    Button(action: viewModel.fill, label: { Image(systemName: "doc.on.clipboard") }).buttonStyle(.bordered)
+                if viewModel.isFillVariablesButtonShown {
+                    Button(action: viewModel.fillVariables, label: { Image(systemName: "doc.on.clipboard") }).buttonStyle(.bordered)
                 }
             }
             makeValueView()

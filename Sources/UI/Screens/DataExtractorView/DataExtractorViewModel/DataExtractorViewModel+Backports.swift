@@ -1,7 +1,7 @@
 import Foundation
 
 extension DataExtractorViewModel {
-    func values(forVariables variables: [String], text: String, regex: String) throws -> [String: [String]] {
+    func values(forVariables variables: Set<String>, text: String, regex: String) throws -> [String: [String]] {
         do {
             if #available(iOS 16.0, *) {
                 return try newValues(forVariables: variables, text: text, regex: regex)
@@ -14,7 +14,7 @@ extension DataExtractorViewModel {
     }
 
     @available(iOS, obsoleted: 16.0)
-    private func oldValues(forVariables variables: [String], text: String, regex: String) throws -> [String: [String]] {
+    private func oldValues(forVariables variables: Set<String>, text: String, regex: String) throws -> [String: [String]] {
         let regex = try NSRegularExpression(pattern: regex, options: .anchorsMatchLines)
         let stringRange = NSRange(location: 0, length: text.utf16.count)
         let matches = regex.matches(in: text, range: stringRange)
@@ -32,7 +32,7 @@ extension DataExtractorViewModel {
     }
 
     @available(iOS 16.0, *)
-    private func newValues(forVariables variables: [String], text: String, regex: String) throws -> [String: [String]] {
+    private func newValues(forVariables variables: Set<String>, text: String, regex: String) throws -> [String: [String]] {
         var result = [String: [String]]()
         for match in text.matches(of: try Regex(regex)) {
             for variable in variables {

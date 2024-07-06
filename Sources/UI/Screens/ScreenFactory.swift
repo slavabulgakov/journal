@@ -95,11 +95,12 @@ final class ScreenFactory {
         }
     }
 
-    func makeDataExtractorView(regexes: [String], onFill: @escaping ([String: String]) -> Void) -> UIViewController {
+    func makeDataExtractorView(regexes: [String], requiredVariables: [String], onFill: @escaping ([String: String]) -> Void) -> UIViewController {
         withPresenter { presenter in
             presenter.title = "DataExtractorView"
             let coordinator = DataExtractorViewCoordinator(presenter, screenFactory: self, onFill: onFill)
-            return DataExtractorView(viewModel: DataExtractorViewModel(regexes: regexes, coordinator: coordinator))
+            let viewModel = DataExtractorViewModel(regexes: regexes, requiredVariables: requiredVariables, coordinator: coordinator)
+            return DataExtractorView(viewModel: viewModel)
         }
     }
 

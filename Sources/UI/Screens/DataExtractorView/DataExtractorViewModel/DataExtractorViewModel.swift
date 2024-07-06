@@ -44,11 +44,13 @@ final class DataExtractorViewModel: BaseViewModel {
     var textViewButtonSystemIconName: String { isTextViewShown ? "safari" : "text.alignleft" }
     private let regexes: [String]
     private let coordinator: DataExtractorViewCoordinator
+    private let requiredVariables: [String]
     private var cancellables = [AnyCancellable]()
 
-    init(regexes: [String], coordinator: DataExtractorViewCoordinator) {
+    init(regexes: [String], requiredVariables: [String], coordinator: DataExtractorViewCoordinator) {
         self.regexes = regexes
         self.coordinator = coordinator
+        self.requiredVariables = requiredVariables
     }
 
     @MainActor
@@ -79,9 +81,9 @@ final class DataExtractorViewModel: BaseViewModel {
     private func parse(text: String) throws {
         var result = Set<VariableViewModel>()
         variableViewModels.forEach({ $0.resetValues() })
+        let variables = Set(regexes.flatMap(\.variables)).intersection(requiredVariables)
+        log(variables, type: .debug)
         for regex in regexes {
-            let variables = regex.variables
-            log(variables, type: .debug)
             let variableValues = try values(forVariables: variables, text: text, regex: regex)
             log(variableValues, type: .debug)
             for (variable, values) in variableValues {
