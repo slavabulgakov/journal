@@ -26,38 +26,52 @@ struct WebView: View {
                 }
                 Button(action: viewModel.go, label: { Image(systemName: "arrow.right.circle") })
             }
-            WebViewWrapper(viewModel: viewModel)
+            WebViewWrapper(url: $viewModel.url, onContentChange: onContentChange)
         }
         .onAppear {
             viewModel.url = url
-            viewModel.onContentChange = onContentChange
         }
         .onChange(of: viewModel.url) { url = $0 }
     }
 
     @MainActor
     private struct WebViewWrapper: UIViewRepresentable {
-        @ObservedObject var viewModel: WebViewModel
+        @Binding var url: URL?
+        let onContentChange: (String) -> Void
 
         func makeUIView(context: Context) -> WKWebView {
+            let coordinator = context.coordinator
             let webView = WKWebView()
-            webView.addObserver(viewModel.webViewDelegate, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
-            webView.navigationDelegate = viewModel.webViewDelegate
+            webView.addObserver(coordinator, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
+            webView.navigationDelegate = coordinator
             return webView
         }
 
         func updateUIView(_ webView: WKWebView, context: Context) {
-            if let url = viewModel.url, webView.url != url {
+            if let url = url, webView.url != url {
                 let request = URLRequest(url: url)
                 webView.load(request)
             }
         }
+
+        func makeCoordinator() -> WebViewCoordinator {
+            WebViewCoordinator(onContentChange: onContentChange, onURLChange: { url in
+                DispatchQueue.main.async {
+                    self.url = url
+                }
+            })
+        }
     }
 }
 
-final class WebViewDelegate: NSObject, WKNavigationDelegate {
-    var onURLChange: (URL) -> Void = { _ in }
-    var onContentChange: (String) -> Void = { _ in }
+final class WebViewCoordinator: NSObject, WKNavigationDelegate {
+    private let onURLChange: (URL) -> Void
+    private let onContentChange: (String) -> Void
+
+    init(onContentChange: @escaping (String) -> Void, onURLChange: @escaping (URL) -> Void) {
+        self.onURLChange = onURLChange
+        self.onContentChange = onContentChange
+    }
 
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
         if let newValue = change?[.newKey] as? URL {
@@ -70,7 +84,10 @@ final class WebViewDelegate: NSObject, WKNavigationDelegate {
         MainActor.assumeOn {
             webView.evaluateJavaScript(
                 "document.documentElement.outerHTML.toString()",
-                completionHandler: { [weak self] html, _ in
+                completionHandler: { [weak self] html, error in
+                    if let error {
+                        log(error, type: .error)
+                    }
                     if let htmlContent = html as? String {
                         self?.onContentChange(htmlContent)
                     } else {

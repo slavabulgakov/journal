@@ -90,10 +90,10 @@ final class DataExtractorViewModel: BaseViewModel {
         var result = Set<VariableViewModel>()
         variableViewModels.forEach({ $0.resetValues() })
         let variables = Set(regexes.flatMap(\.namedCapturingGroup)).intersection(requiredVariables)
-        log(variables, type: .debug)
+        log(variables)
         for regex in regexes {
             let variableValues = try values(forVariables: variables, text: text, regex: regex)
-            log(variableValues, type: .debug)
+            log(variableValues)
             for (variable, values) in variableValues {
                 let viewModel = variableViewModels.first(where: { $0.variable == variable }) ?? VariableViewModel(variable: variable)
                 viewModel.append(values: values)
