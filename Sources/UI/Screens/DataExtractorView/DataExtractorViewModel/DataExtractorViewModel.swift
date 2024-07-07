@@ -27,6 +27,11 @@ final class DataExtractorViewModel: BaseViewModel {
             onChangeValues()
         }
     }
+    var webViewContent: String = "" {
+        didSet {
+            onChangeValues()
+        }
+    }
     @Published var isVariablesListScrollHidden: Bool = true
     let isTextViewEditable: Bool
     var variablesListScrollDisabled: Bool { variableViewModels.count <= 3 }
@@ -75,7 +80,7 @@ final class DataExtractorViewModel: BaseViewModel {
     }
 
     private func onChangeValues() {
-        let allText = [text, (currentURL?.absoluteString ?? "")].joined(separator: "\n")
+        let allText = [text, (currentURL?.absoluteString ?? ""), webViewContent].joined(separator: "\n")
         run {
             try parse(text: allText)
         }

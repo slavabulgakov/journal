@@ -9,6 +9,7 @@ final class WebViewModel: ObservableObject {
         }
     }
     @Published var urlInputText = ""
+    var onContentChange: (String) -> Void = { _ in }
     let webViewDelegate = WebViewDelegate()
 
     init() {
@@ -17,6 +18,9 @@ final class WebViewModel: ObservableObject {
             DispatchQueue.main.async {
                 self?.url = newURL
             }
+        }
+        webViewDelegate.onContentChange = { [weak self] content in
+            self?.onContentChange(content)
         }
     }
 

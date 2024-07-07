@@ -3,6 +3,7 @@ import WebKit
 
 struct WebView: View {
     @Binding var url: URL?
+    let onContentChange: (String) -> Void
     @StateObject private var viewModel = WebViewModel()
 
     var body: some View {
@@ -27,7 +28,10 @@ struct WebView: View {
             }
             WebViewWrapper(viewModel: viewModel)
         }
-        .onAppear { viewModel.url = url }
+        .onAppear {
+            viewModel.url = url
+            viewModel.onContentChange = onContentChange
+        }
         .onChange(of: viewModel.url) { url = $0 }
     }
 
@@ -38,6 +42,7 @@ struct WebView: View {
         func makeUIView(context: Context) -> WKWebView {
             let webView = WKWebView()
             webView.addObserver(viewModel.webViewDelegate, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
+            webView.navigationDelegate = viewModel.webViewDelegate
             return webView
         }
 
@@ -50,13 +55,29 @@ struct WebView: View {
     }
 }
 
-final class WebViewDelegate: NSObject {
+final class WebViewDelegate: NSObject, WKNavigationDelegate {
     var onURLChange: (URL) -> Void = { _ in }
+    var onContentChange: (String) -> Void = { _ in }
 
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
         if let newValue = change?[.newKey] as? URL {
             log(newValue)
             onURLChange(newValue)
+        }
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        MainActor.assumeOn {
+            webView.evaluateJavaScript(
+                "document.documentElement.outerHTML.toString()",
+                completionHandler: { [weak self] html, _ in
+                    if let htmlContent = html as? String {
+                        self?.onContentChange(htmlContent)
+                    } else {
+                        log(log: "html variable should have String type", type: .error)
+                    }
+                }
+            )
         }
     }
 }

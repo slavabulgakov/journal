@@ -30,7 +30,7 @@ struct DataExtractorView: View {
             if viewModel.isTextViewShown {
                 TextView(text: $viewModel.text, selectedURL: $viewModel.currentURL, isEditable: viewModel.isTextViewEditable)
             } else {
-                WebView(url: $viewModel.currentURL)
+                WebView(url: $viewModel.currentURL, onContentChange: { viewModel.webViewContent = $0 })
             }
         }
         .animation(.default, value: viewModel.isVariablesListScrollHidden)
