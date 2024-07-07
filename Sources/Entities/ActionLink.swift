@@ -25,9 +25,6 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
             keyboardsRaw = result
         }
     }
-    var orderedSchemes: [Scheme] {
-        schemes.sorted { $0.name.caseInsensitiveCompare($1.name) == .orderedAscending }
-    }
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [NSSortDescriptor(key: #keyPath(name), ascending: true)]
     }

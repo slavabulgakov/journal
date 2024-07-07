@@ -73,13 +73,13 @@ struct TextView: View {
             doneButton.title = "Done"
             doneButton.style = .done
             doneButton.target = coordinator
-            doneButton.action = #selector(Coordinator.doneButtonTap(_:))
+            doneButton.action = #selector(Coordinator.doneButtonTap)
 
             let clipboardButton = UIBarButtonItem()
             clipboardButton.image = UIImage(systemName: "clipboard")
             clipboardButton.style = .plain
             clipboardButton.target = coordinator
-            clipboardButton.action = #selector(Coordinator.clipboardButtonTap(_:))
+            clipboardButton.action = #selector(Coordinator.clipboardButtonTap)
             clipboardButton.isEnabled = isClipboardButtonEnabled
 
             let flexSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: self, action: nil)
@@ -117,12 +117,12 @@ private final class TextViewCoordinator: NSObject, UITextViewDelegate {
     }
 
     @objc 
-    func doneButtonTap(_ button: UIBarButtonItem) {
+    func doneButtonTap() {
         textView?.isEditable = false
     }
 
     @objc
-    func clipboardButtonTap(_ button: UIBarButtonItem) {
+    func clipboardButtonTap() {
         onClipboardButtonTap()
     }
 
