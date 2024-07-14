@@ -199,10 +199,10 @@ final class ScreenFactory {
         UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
     }
 
-    func makeRegexView(regex: String, onChanged: @escaping (String) -> Void) -> UIViewController {
+    func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = BaseModalCoordinator(presenter, screenFactory: self, onFinish: onChanged)
-            let viewModel = RegexViewModel(regex: regex, coordinator: coordinator)
+            let viewModel = RegexViewModel(regex: regex, regexes: regexes, coordinator: coordinator)
             presenter.title = "Regex"
             return RegexView(viewModel: viewModel)
         }

@@ -9,8 +9,8 @@ final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink> {
         presenter.present(screenFactory.makeSchemeView(scheme, onFinish: onFinish))
     }
 
-    func editRegex(_ regex: String, onChanged: @escaping (String) -> Void) {
-        presenter.present(screenFactory.makeRegexView(regex: regex, onChanged: onChanged))
+    func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
+        presenter.present(screenFactory.makeRegexView(regex: regex, regexes: regexes, onChanged: onChanged))
     }
 
     func showTransformationsView(

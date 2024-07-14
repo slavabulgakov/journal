@@ -24,16 +24,16 @@ struct ActionLinkView: View {
                     Button("Add scheme", systemImage: "plus", role: nil, action: viewModel.addScheme)
                 }
                 Section("Regexes") {
-                    ForEach(viewModel.regexListItems) { item in
-                        Button(item.regex, action: item.tap).swipeActions {
+                    ForEach(viewModel.regexListItems, id: \.self) { regex in
+                        Button(regex, action: { viewModel.editRegex(regex) }).swipeActions {
                             Button("delete", action: {
                                 withAnimation {
-                                    item.delete()
+                                    viewModel.deleteRegex(regex)
                                 }
                             }).tint(.red)
                         }
                     }
-                    Button("Add regex", systemImage: "plus", role: nil, action: { viewModel.addRegex("") })
+                    Button("Add regex", systemImage: "plus", role: nil, action: { viewModel.addRegex() })
                 }
                 Section("Select Keyboard Type for Each Field") {
                     if viewModel.keyboardPickers.isEmpty {

@@ -45,12 +45,12 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     private var savedVariablesTransformations = [ActionLink.VariableTransformations]()
     private let coordinator: ActionLinkViewCoordinator
     private let context: NSManagedObjectContext
-    @Published private(set) var regexListItems = [RegexListItem]() {
+    @Published private(set) var regexListItems = [String]() {
         didSet {
             checkIsSaved()
         }
     }
-    private var savedRegexListItems = [RegexListItem]() {
+    private var savedRegexListItems = [String]() {
         didSet {
             checkIsSaved()
         }
@@ -99,7 +99,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 self.keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: .default)
             })
         }).store(in: &cancellables)
-        regexListItems = (actionLink?.regexes ?? []).map({ makeRegexListItem(regex: $0) })
+        regexListItems = actionLink?.regexes ?? []
         savedRegexListItems = regexListItems
         savedVariablesTransformations = variablesTransformations
         checkIsSaved()
@@ -138,7 +138,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 entity.insert(scheme)
             }
             entity.keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
-            entity.setRegexes(regexListItems.map(\.regex))
+            entity.setRegexes(regexListItems)
             savedRegexListItems = regexListItems
             entity.setVariablesTransformations(variablesTransformations)
             savedVariablesTransformations = variablesTransformations
@@ -187,34 +187,22 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 
-    func addRegex(_ regex: String) {
-        coordinator.editRegex(regex) { [weak self] regex in
+    func addRegex() {
+        coordinator.editRegex(nil, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
-            regexListItems.append(makeRegexListItem(regex: regex))
+            regexListItems = regexes
         }
     }
 
-    private func makeRegexListItem(regex: String, id: UUID = UUID()) -> RegexListItem {
-        RegexListItem(id: id, regex: regex, tap: { [weak self] in
-            self?.editRegex(id: id)
-        }, delete: { [weak self] in
-            self?.regexListItems.removeAll(where: { $0.id == id })
-        })
+    func editRegex(_ regex: String) {
+        coordinator.editRegex(regex, regexes: regexListItems) { [weak self] regexes in
+            guard let self else { return }
+            regexListItems = regexes
+        }
     }
 
-    private func editRegex(id: UUID) {
-        guard let regex = regexListItems.first(where: { $0.id == id })?.regex else {
-            log(log: "Regex item (id = \(id) should be existed", type: .error)
-            return
-        }
-        coordinator.editRegex(regex) { [weak self] regex in
-            guard let self else { return }
-            if let index = regexListItems.firstIndex(where: { $0.id == id }) {
-                var item = regexListItems.remove(at: index)
-                item.regex = regex
-                regexListItems.insert(item, at: index)
-            }
-        }
+    func deleteRegex(_ regex: String) {
+        regexListItems.removeAll(where: { $0 == regex })
     }
 
     func showTransformations() {

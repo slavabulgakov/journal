@@ -67,7 +67,6 @@
 		DE231FE82C240E9100CCF303 /* EditFieldViewModel+Kind+InputValueViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE231FE72C240E9100CCF303 /* EditFieldViewModel+Kind+InputValueViewModel.swift */; };
 		DE231FEB2C240EE000CCF303 /* EditFieldViewModel+Kind+AttachmentValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE231FEA2C240EE000CCF303 /* EditFieldViewModel+Kind+AttachmentValue.swift */; };
 		DE231FED2C240F1400CCF303 /* EditFieldViewModel+Kind+ActionLinkValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE231FEC2C240F1400CCF303 /* EditFieldViewModel+Kind+ActionLinkValue.swift */; };
-		DE231FEF2C24AD4A00CCF303 /* ActionLinkViewModel+RegexListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE231FEE2C24AD4A00CCF303 /* ActionLinkViewModel+RegexListItem.swift */; };
 		DE231FF22C24B7DC00CCF303 /* RegexView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE231FF12C24B7DC00CCF303 /* RegexView.swift */; };
 		DE231FF42C24B81800CCF303 /* RegexViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE231FF32C24B81800CCF303 /* RegexViewModel.swift */; };
 		DE256EA02B4DBC31001344CD /* EntityListenersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE256E9F2B4DBC31001344CD /* EntityListenersManager.swift */; };
@@ -222,7 +221,6 @@
 		DE231FE72C240E9100CCF303 /* EditFieldViewModel+Kind+InputValueViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldViewModel+Kind+InputValueViewModel.swift"; sourceTree = "<group>"; };
 		DE231FEA2C240EE000CCF303 /* EditFieldViewModel+Kind+AttachmentValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldViewModel+Kind+AttachmentValue.swift"; sourceTree = "<group>"; };
 		DE231FEC2C240F1400CCF303 /* EditFieldViewModel+Kind+ActionLinkValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldViewModel+Kind+ActionLinkValue.swift"; sourceTree = "<group>"; };
-		DE231FEE2C24AD4A00CCF303 /* ActionLinkViewModel+RegexListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ActionLinkViewModel+RegexListItem.swift"; sourceTree = "<group>"; };
 		DE231FF12C24B7DC00CCF303 /* RegexView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegexView.swift; sourceTree = "<group>"; };
 		DE231FF32C24B81800CCF303 /* RegexViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegexViewModel.swift; sourceTree = "<group>"; };
 		DE256E9F2B4DBC31001344CD /* EntityListenersManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityListenersManager.swift; sourceTree = "<group>"; };
@@ -592,7 +590,6 @@
 			children = (
 				7664818A29C2110500F0FE1C /* ActionLinkViewModel.swift */,
 				7697911229E2EB32004A9BEC /* ActionLinkViewModel+SchemeListItem.swift */,
-				DE231FEE2C24AD4A00CCF303 /* ActionLinkViewModel+RegexListItem.swift */,
 			);
 			path = ActionLinkViewModel;
 			sourceTree = "<group>";
@@ -1043,7 +1040,6 @@
 				7664819C29C2110500F0FE1C /* SchemeView.swift in Sources */,
 				DE231FF22C24B7DC00CCF303 /* RegexView.swift in Sources */,
 				DEF4B5FC2AC416CC00A06A94 /* DebugPanelViewModel.swift in Sources */,
-				DE231FEF2C24AD4A00CCF303 /* ActionLinkViewModel+RegexListItem.swift in Sources */,
 				DE5AD4B32BA57E4F000CE14E /* ActionLinkViewCoordinator.swift in Sources */,
 				DE507EF92C0DA18D0097F576 /* NotesListViewModel+OpenNoteStrategy.swift in Sources */,
 				76DE5C5B29C232A200923F0D /* FieldView.swift in Sources */,

@@ -15,5 +15,8 @@ struct RegexView: View {
                 Button("Cancel", action: { viewModel.cancel() })
             }
         })
+        .alert(viewModel.alertMessage, isPresented: $viewModel.isAlertShown) {
+            Button("OK", role: .cancel, action: {})
+        }
     }
 }
