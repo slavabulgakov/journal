@@ -568,6 +568,8 @@
 		DE231FE62C23749900CCF303 /* DataExtractorView */ = {
 			isa = PBXGroup;
 			children = (
+				DE475D952C2C851200264433 /* TextView */,
+				DEA9DE5D2C28B9A0009F4255 /* WebView */,
 				DEA1B7752C3338D8005C79A5 /* DataExtractorView */,
 				DEA9DE562C286FEE009F4255 /* DataExtractorViewModel */,
 			);
@@ -800,8 +802,6 @@
 				DED08EFB2A34A0E4004A4177 /* TextInput.swift */,
 				DE8BA0CB2A764A1E003E9467 /* QuickLookPreviewController.swift */,
 				DEBAE69D2C15E8A7008D89F0 /* SearchView */,
-				DE475D952C2C851200264433 /* TextView */,
-				DEA9DE5D2C28B9A0009F4255 /* WebView */,
 			);
 			path = Components;
 			sourceTree = "<group>";
