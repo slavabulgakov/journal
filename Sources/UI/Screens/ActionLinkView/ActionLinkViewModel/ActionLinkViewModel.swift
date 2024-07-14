@@ -3,9 +3,9 @@ import UIKit
 import Combine
 
 final class ActionLinkViewModel: BaseViewModel, EntityListener {
-    let isEditMode: Bool
     @Published var schemes = [Scheme]() {
         didSet {
+            updateVariablesTransformations()
             checkIsSaved()
         }
     }
@@ -17,7 +17,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 tap: { [weak self] in
                     guard let self else { return }
                     coordinator.editScheme(entity) { [weak self] in
-                        self?.fetch()
+                        self?.fetchIfNeeded()
                     }
                 },
                 delete: { [weak self] in
@@ -34,6 +34,15 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     @Published var isSaved = true
     @Published var keyboardPickers: [KeyboardPickerViewModel]
     var entity: ActionLink?
+    var variablesTransformations = [ActionLink.VariableTransformations]() {
+        didSet {
+            checkIsSaved()
+        }
+    }
+    var transformationsRowText: String {
+        "Transformations (\(variablesTransformations.map(\.transformations.count).reduce(0, +)))"
+    }
+    private var savedVariablesTransformations = [ActionLink.VariableTransformations]()
     private let coordinator: ActionLinkViewCoordinator
     private let context: NSManagedObjectContext
     @Published private(set) var regexListItems = [RegexListItem]() {
@@ -60,15 +69,10 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity?.keyboards ?? [:]
     }
 
-    init(_ coreData: CoreData,
-         actionLink: ActionLink?,
-         isEditMode: Bool,
-         coordinator: ActionLinkViewCoordinator
-    ) {
+    init(_ coreData: CoreData, actionLink: ActionLink?, coordinator: ActionLinkViewCoordinator) {
         title = actionLink?.name ?? ""
         context = coreData.viewContext
         self.entity = actionLink
-        self.isEditMode = isEditMode
         self.coordinator = coordinator
         if let entity = entity {
             let fetchRequest = Scheme.makeDefaultFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
@@ -97,9 +101,25 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }).store(in: &cancellables)
         regexListItems = (actionLink?.regexes ?? []).map({ makeRegexListItem(regex: $0) })
         savedRegexListItems = regexListItems
+        savedVariablesTransformations = variablesTransformations
+        checkIsSaved()
     }
 
-    func fetch() {
+    private func updateVariablesTransformations() {
+        var result = Set<ActionLink.VariableTransformations>(variablesTransformations)
+        for variableTransformations in entity?.variablesTransformations ?? [] {
+            guard result.first(where: { $0.variable == variableTransformations.variable }) == nil else { continue }
+            result.insert(variableTransformations)
+        }
+        for variable in entity?.schemes.variables ?? [] {
+            guard result.first(where: { $0.variable == variable }) == nil else { continue }
+            result.insert(ActionLink.VariableTransformations(variable: variable, transformations: []))
+        }
+        variablesTransformations = Array(result)
+    }
+
+    func fetchIfNeeded() {
+        guard isSaved else { return }
         log()
         run {
             try dataSource?.fetch()
@@ -120,6 +140,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             entity.keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
             entity.setRegexes(regexListItems.map(\.regex))
             savedRegexListItems = regexListItems
+            entity.setVariablesTransformations(variablesTransformations)
+            savedVariablesTransformations = variablesTransformations
             self.entity = entity
             if context.hasChanges {
                 try context.save()
@@ -145,7 +167,13 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     private func checkIsSaved() {
         let keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
-        isSaved = (savedTitle == title && Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) && keyboards == savedKeyboards && Set(regexListItems) == Set(savedRegexListItems)) || title.isEmpty
+        isSaved = (
+            savedTitle == title && 
+            Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) &&
+            keyboards == savedKeyboards &&
+            Set(regexListItems) == Set(savedRegexListItems) &&
+            Set(variablesTransformations) == Set(savedVariablesTransformations)
+        ) || title.isEmpty
     }
 
     func updated(_ entity: ActionLink) {
@@ -187,5 +215,14 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 regexListItems.insert(item, at: index)
             }
         }
+    }
+
+    func showTransformations() {
+        coordinator.showTransformationsView(
+            variablesTransformations: variablesTransformations,
+            onVariablesTransformationsChange: {
+                self.variablesTransformations = $0
+            }
+        )
     }
 }

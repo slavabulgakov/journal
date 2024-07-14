@@ -8,10 +8,10 @@ final class SchemeViewModel: ObservableObject, EntityListener {
     private let coreData: CoreData
     private var context: NSManagedObjectContext { coreData.viewContext }
     private var cancellable: AnyCancellable?
-    private var coordinator: SchemeViewCoordinator
+    private var coordinator: BaseModalCoordinator<Void>
 
     @MainActor
-    init(_ coreData: CoreData, entity: Scheme?, coordinator: SchemeViewCoordinator) {
+    init(_ coreData: CoreData, entity: Scheme?, coordinator: BaseModalCoordinator<Void>) {
         self.entity = entity
         self.coreData = coreData
         title = entity?.name ?? ""
@@ -30,7 +30,7 @@ final class SchemeViewModel: ObservableObject, EntityListener {
             } catch {
                 print("error: \(error)")
             }
-            coordinator.dismissAndCallback()
+            coordinator.dismissAndReturn(Void())
         } else {
             coordinator.dismiss()
         }

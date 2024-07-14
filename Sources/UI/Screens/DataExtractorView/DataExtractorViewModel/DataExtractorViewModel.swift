@@ -48,15 +48,13 @@ final class DataExtractorViewModel: BaseViewModel {
     }
     var isVariablesButtonDisabled: Bool { variableViewModels.isEmpty }
     var textViewButtonSystemIconName: String { isTextViewShown ? "safari" : "text.alignleft" }
-    private let regexes: [String]
-    private let coordinator: DataExtractorViewCoordinator
-    private let requiredVariables: [String]
+    private let actionLink: ActionLink
+    private let coordinator: BaseModalCoordinator<[String: String]>
     private var cancellables = [AnyCancellable]()
 
-    init(regexes: [String], requiredVariables: [String], text: String, coordinator: DataExtractorViewCoordinator) {
-        self.regexes = regexes
+    init(actionLink: ActionLink, text: String, coordinator: BaseModalCoordinator<[String: String]>) {
+        self.actionLink = actionLink
         self.coordinator = coordinator
-        self.requiredVariables = requiredVariables
         self.text = text
         isTextViewEditable = text.isEmpty
     }
@@ -87,20 +85,56 @@ final class DataExtractorViewModel: BaseViewModel {
     }
 
     private func parse(text: String) throws {
-        var result = Set<VariableViewModel>()
-        variableViewModels.forEach({ $0.resetValues() })
-        let variables = Set(regexes.flatMap(\.namedCapturingGroup)).intersection(requiredVariables)
+        let variableValues = try parseVariableValues(from: text)
+        let transformedVariableValues = try transform(variableValues: variableValues)
+        refreshVariableViewModels(variableValues: transformedVariableValues)
+    }
+
+    private func parseVariableValues(from text: String) throws -> [String: [String]] {
+        var result = [String: [String]]()
+        let variables = Set(actionLink.regexes.flatMap(\.namedCapturingGroup)).intersection(actionLink.schemes.variables)
         log(variables)
-        for regex in regexes {
+        for regex in actionLink.regexes {
             let variableValues = try values(forVariables: variables, text: text, regex: regex)
             log(variableValues)
             for (variable, values) in variableValues {
-                let viewModel = variableViewModels.first(where: { $0.variable == variable }) ?? VariableViewModel(variable: variable)
-                viewModel.append(values: values)
-                result.insert(viewModel)
+                result[variable] = (result[variable] ?? []) + values
             }
         }
+        return result
+    }
+
+    private func transform(variableValues: [String: [String]]) throws -> [String: [String]] {
+        var result = [String: [String]]()
+        for (variable, values) in variableValues {
+            for value in values {
+                guard let transformations = actionLink.variablesTransformations.first(where: { $0.variable == variable }) else { continue }
+                for transformation in transformations.transformations {
+                    guard let transformedValue = try transform(value: value, regex: transformation.regex, pattern: transformation.pattern) else { continue }
+                    result[variable] = (result[variable] ?? []) + [transformedValue]
+                }
+            }
+        }
+        return result
+    }
+
+    private func transform(value: String, regex: String, pattern: String) throws -> String? {
+        let variables = regex.namedCapturingGroup
+        let variablesValues = try values(forVariables: variables, text: value, regex: regex)
+        let variablesWithOneValue = variablesValues.compactMapValues(\.first)
+        guard variables.count == variablesWithOneValue.count else { return nil }
+        return pattern.replaceVariablesByValues(variablesWithOneValue)
+    }
+
+    private func refreshVariableViewModels(variableValues: [String: [String]]) {
+        var result = Set<VariableViewModel>()
+        variableViewModels.forEach({ $0.resetValues() })
+        for (variable, values) in variableValues {
+            let viewModel = variableViewModels.first(where: { $0.variable == variable }) ?? VariableViewModel(variable: variable)
+            viewModel.append(values: values)
+            result.insert(viewModel)
+        }
         variableViewModels.forEach({ $0.resetSelectedValueIfNeeded() })
-        variableViewModels = Array(result).sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
+        variableViewModels =  Array(result).sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
     }
 }

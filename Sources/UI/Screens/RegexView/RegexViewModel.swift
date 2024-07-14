@@ -2,16 +2,16 @@ import Foundation
 
 final class RegexViewModel: ObservableObject {
     @Published var regex: String
-    private let coordinator: RegexViewCoordinator
+    private let coordinator: BaseModalCoordinator<String>
 
-    init(regex: String, coordinator: RegexViewCoordinator) {
+    init(regex: String, coordinator: BaseModalCoordinator<String>) {
         self.regex = regex
         self.coordinator = coordinator
     }
 
     @MainActor 
     func done() {
-        coordinator.dismissAndReturn(regex: regex)
+        coordinator.dismissAndReturn(regex)
     }
 
     @MainActor 

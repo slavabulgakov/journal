@@ -61,8 +61,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
 
     func fillVariables() {
         guard case .actionLink(let actionLinkValue) = kind else { return }
-        let requiredVariables = actionLinkValue.values.map(\.variable)
-        delegate?.showDataExtractor(regexes: actionLinkValue.link.regexes, requiredVariables: requiredVariables, onExtracted: { result in
+        delegate?.showDataExtractor(actionLink: actionLinkValue.link, onExtracted: { result in
             for (variable, value) in result {
                 actionLinkValue.values.first(where: { $0.variable == variable })?.value = value
             }

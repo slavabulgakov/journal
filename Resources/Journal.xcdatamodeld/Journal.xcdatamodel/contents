@@ -7,6 +7,7 @@
         <attribute name="keyboardsRaw" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String: Int8]"/>
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="regexes" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String]"/>
+        <attribute name="transformationsRaw" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String: [String: String]]"/>
         <relationship name="schemes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Scheme" inverseName="actionLinks" inverseEntity="Scheme"/>
     </entity>
     <entity name="Attachment" representedClassName=".Attachment" syncable="YES">

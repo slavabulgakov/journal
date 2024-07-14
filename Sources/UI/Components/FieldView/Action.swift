@@ -33,10 +33,7 @@ struct URLSchemeAction: Action {
     }
 
     func execute() throws {
-        var result = entity.urlPattern
-        for (variable, value) in variableValues {
-            result = result.replacingOccurrences(of: "<\(variable)>", with: value)
-        }
+        let result = entity.urlPattern.replaceVariablesByValues(variableValues)
         let url = try URL(string: result).unwrap()
         UIApplication.shared.open(url)
     }

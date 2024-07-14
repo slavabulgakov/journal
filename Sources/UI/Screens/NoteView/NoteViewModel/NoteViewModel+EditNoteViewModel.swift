@@ -85,8 +85,8 @@ extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
         fields.removeAll(where: { $0.id == viewModel.id })
     }
 
-    func showDataExtractor(regexes: [String], requiredVariables: [String], onExtracted: @escaping ([String : String]) -> Void) {
-        coordinator.showDataExtractor(regexes: regexes, requiredVariables: requiredVariables, onFill: onExtracted)
+    func showDataExtractor(actionLink: ActionLink, onExtracted: @escaping ([String : String]) -> Void) {
+        coordinator.showDataExtractor(actionLink: actionLink, onFill: onExtracted)
     }
 }
 

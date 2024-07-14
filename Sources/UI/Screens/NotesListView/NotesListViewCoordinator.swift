@@ -1,11 +1,4 @@
-final class NotesListViewCoordinator: BaseCoordinator {
-    private let selectNote: (Note) -> Void
-
-    init(_ presenter: Presenter, screenFactory: ScreenFactory, selectNote: @escaping (Note) -> Void = { _ in }) {
-        self.selectNote = selectNote
-        super.init(presenter, screenFactory: screenFactory)
-    }
-
+final class NotesListViewCoordinator: BaseModalCoordinator<Note> {
     @MainActor
     func show(_ note: Note) {
         presenter.show(screenFactory.makeEditNoteView(note))
@@ -13,12 +6,6 @@ final class NotesListViewCoordinator: BaseCoordinator {
     
     @MainActor
     func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
-        presenter.presentModal(screenFactory.makeAddNoteView(folder, onAdded: onFinish))
-    }
-
-    func dismissAndReturn(_ note: Note) {
-        presenter.dismiss { [weak self] in
-            self?.selectNote(note)
-        }
+        presenter.present(screenFactory.makeAddNoteView(folder, onAdded: onFinish))
     }
 }

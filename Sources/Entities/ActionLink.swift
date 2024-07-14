@@ -8,6 +8,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var schemes: Set<Scheme>
     @NSManaged fileprivate(set) var regexes: [String]
+    @NSManaged fileprivate var transformationsRaw: [String: [String: String]]
     @NSManaged fileprivate var keyboardsRaw: [String: Int8]
     var keyboards: [String: UIKeyboardType] {
         get {
@@ -24,6 +25,13 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
             }
             keyboardsRaw = result
         }
+    }
+    var variablesTransformations: [VariableTransformations] {
+        var result = [VariableTransformations]()
+        for (variable, transformations) in transformationsRaw {
+            result.append(VariableTransformations(variable: variable, transformations: transformations.map(Transformation.init)))
+        }
+        return result
     }
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [NSSortDescriptor(key: #keyPath(name), ascending: true)]
@@ -67,5 +75,44 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
 
     func setRegexes(_ regexes: [String]) {
         self.regexes = regexes
+    }
+
+    func setVariablesTransformations(_ variablesTransformations: [VariableTransformations]) {
+        var result = [String: [String: String]]()
+        for transformations in variablesTransformations {
+            guard !transformations.transformations.isEmpty else { continue }
+            let tuples = transformations.transformations.map({ ($0.regex, $0.pattern) })
+            result[transformations.variable] = Dictionary(tuples, uniquingKeysWith: { first, _ in first })
+        }
+        transformationsRaw = result
+    }
+
+    struct VariableTransformations: Hashable {
+        let variable: String
+        var transformations: [Transformation] {
+            get { _transformations }
+            set {
+                _transformations = newValue.sorted(by: { $0.regex.compare($1.regex) == .orderedAscending })
+            }
+        }
+        private var _transformations: [Transformation]
+
+        init(variable: String, transformations: [Transformation]) {
+            self.variable = variable
+            _transformations = transformations.sorted(by: { $0.regex.compare($1.regex) == .orderedAscending })
+        }
+    }
+
+    struct Transformation: Hashable {
+        let regex: String
+        let pattern: String
+
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(regex)
+        }
+
+        static func == (lhs: Transformation, rhs: Transformation) -> Bool {
+            lhs.regex == rhs.regex
+        }
     }
 }

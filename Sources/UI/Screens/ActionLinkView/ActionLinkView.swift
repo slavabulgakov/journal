@@ -3,6 +3,7 @@ import CoreData
 
 struct ActionLinkView: View {
     @ObservedObject var viewModel: ActionLinkViewModel
+    let isEditMode: Bool
 
     var body: some View {
         VStack {
@@ -34,19 +35,30 @@ struct ActionLinkView: View {
                     }
                     Button("Add regex", systemImage: "plus", role: nil, action: { viewModel.addRegex("") })
                 }
-                Section("Keyboard type of fields") {
-                    ForEach(viewModel.keyboardPickers, content: KeyboardPickerView.init)
+                Section("Select Keyboard Type for Each Field") {
+                    if viewModel.keyboardPickers.isEmpty {
+                        Text("Fields were not found").foregroundStyle(.gray)
+                    } else {
+                        ForEach(viewModel.keyboardPickers, content: KeyboardPickerView.init)
+                    }
+                }
+                Section {
+                    HStack {
+                        Button(viewModel.transformationsRowText, role: nil, action: viewModel.showTransformations)
+                        Spacer()
+                        Image(systemName: "chevron.right").foregroundColor(.gray)
+                    }
                 }
             }
         }
-        .onAppear(perform: viewModel.fetch)
+        .onAppear(perform: viewModel.fetchIfNeeded)
         .navigationTitle("Action Link")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Save", action: { viewModel.saveButtonTap() }).disabled(viewModel.isSaved)
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                if !viewModel.isEditMode {
+                if !isEditMode {
                     Button("Cancel", action: { viewModel.cancel() })
                 }
             }
