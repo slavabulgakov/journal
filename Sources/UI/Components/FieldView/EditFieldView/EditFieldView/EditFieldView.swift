@@ -54,7 +54,7 @@ struct EditFieldView: View {
             if link.values.count == 0 {
                 Text("There is no slots for values.")
             } else {
-                ForEach(link.values, content: { value in
+                ForEach(link.values, id: \.variable, content: { value in
                     InputWrapperView(viewModel: value) {
                         TextInput(value.variable, text: $0).keyboardType(value.keyboard)
                     }
