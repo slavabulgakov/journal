@@ -11,7 +11,11 @@ final class TransformationViewModel: ObservableObject {
     private let transformations: [ActionLink.Transformation]
     private let coordinator: BaseModalCoordinator<[ActionLink.Transformation]>
 
-    init(_ transformation: ActionLink.Transformation?, transformations: [ActionLink.Transformation], coordinator: BaseModalCoordinator<[ActionLink.Transformation]>) {
+    init(
+        _ transformation: ActionLink.Transformation?,
+        transformations: [ActionLink.Transformation], 
+        coordinator: BaseModalCoordinator<[ActionLink.Transformation]>
+    ) {
         self.regex = transformation?.regex ?? ""
         self.pattern = transformation?.pattern ?? ""
         self.transformation = transformation
@@ -31,18 +35,17 @@ final class TransformationViewModel: ObservableObject {
 
     @MainActor
     private func update(force: Bool) {
-        var transformations = transformations
+        var transformations = Set(transformations)
         if let transformation {
-            transformations.removeAll(where: { $0.regex == transformation.regex })
+            transformations.remove(transformation)
         }
         let transformation = ActionLink.Transformation(regex: regex, pattern: pattern)
-        guard force || !transformations.contains(where: { $0.regex == transformation.regex }) else {
+        guard force || !transformations.contains(transformation) else {
             isAlertShown = true
             return
         }
-        var t = Set(transformations)
-        t.update(with: transformation)
-        coordinator.dismissAndReturn(Array(t))
+        transformations.update(with: transformation)
+        coordinator.dismissAndReturn(Array(transformations))
     }
 
     @MainActor

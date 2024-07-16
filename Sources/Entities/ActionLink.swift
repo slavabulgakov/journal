@@ -10,29 +10,48 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var regexes: [String]
     @NSManaged fileprivate var transformationsRaw: [String: [String: String]]
     @NSManaged fileprivate var keyboardsRaw: [String: Int8]
-    var keyboards: [String: UIKeyboardType] {
-        get {
-            keyboardsRaw.mapValues({
-                if let keyboard = UIKeyboardType(rawValue: Int($0)) { return keyboard }
-                log(log: "Unsupported keyboard type: \($0)", type: .error)
-                return .default
-            })
-        }
-        set {
-            var result = [String: Int8]()
-            for variable in schemes.variables {
-                result[variable] = Int8((newValue[variable] ?? .default).rawValue)
-            }
-            keyboardsRaw = result
-        }
+    lazy var keyboards: [String: UIKeyboardType] = makeKeyboards() {
+        didSet { keyboardsRaw = makeKeyboardsRaw() }
     }
-    var variablesTransformations: [VariableTransformations] {
+
+    private func makeKeyboards() -> [String: UIKeyboardType] {
+        keyboardsRaw.mapValues({
+            if let keyboard = UIKeyboardType(rawValue: Int($0)) { return keyboard }
+            log(log: "Unsupported keyboard type: \($0)", type: .error)
+            return .default
+        })
+    }
+
+    private func makeKeyboardsRaw() -> [String: Int8] {
+        var result = [String: Int8]()
+        for variable in schemes.variables {
+            result[variable] = Int8((keyboards[variable] ?? .default).rawValue)
+        }
+        return result
+    }
+
+    lazy var variablesTransformations: [VariableTransformations] = makeVariableTransformations() {
+        didSet { transformationsRaw = makeTransformationsRaw() }
+    }
+
+    private func makeVariableTransformations() -> [VariableTransformations] {
         var result = [VariableTransformations]()
         for (variable, transformations) in transformationsRaw {
             result.append(VariableTransformations(variable: variable, transformations: transformations.map(Transformation.init)))
         }
         return result
     }
+
+    private func makeTransformationsRaw() -> [String: [String: String]] {
+        var result = [String: [String: String]]()
+        for transformations in variablesTransformations {
+            guard !transformations.transformations.isEmpty else { continue }
+            let tuples = transformations.transformations.map({ ($0.regex, $0.pattern) })
+            result[transformations.variable] = Dictionary(tuples, uniquingKeysWith: { first, _ in first })
+        }
+        return result
+    }
+
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [NSSortDescriptor(key: #keyPath(name), ascending: true)]
     }
@@ -75,16 +94,6 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
 
     func setRegexes(_ regexes: [String]) {
         self.regexes = regexes
-    }
-
-    func setVariablesTransformations(_ variablesTransformations: [VariableTransformations]) {
-        var result = [String: [String: String]]()
-        for transformations in variablesTransformations {
-            guard !transformations.transformations.isEmpty else { continue }
-            let tuples = transformations.transformations.map({ ($0.regex, $0.pattern) })
-            result[transformations.variable] = Dictionary(tuples, uniquingKeysWith: { first, _ in first })
-        }
-        transformationsRaw = result
     }
 
     struct VariableTransformations: Hashable {

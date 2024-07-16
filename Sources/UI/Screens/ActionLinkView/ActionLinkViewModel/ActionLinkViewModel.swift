@@ -140,7 +140,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             entity.keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
             entity.setRegexes(regexListItems)
             savedRegexListItems = regexListItems
-            entity.setVariablesTransformations(variablesTransformations)
+            entity.variablesTransformations = variablesTransformations
             savedVariablesTransformations = variablesTransformations
             self.entity = entity
             if context.hasChanges {
