@@ -42,7 +42,9 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     var transformationsRowText: String {
         "Transformations (\(variablesTransformations.map(\.transformations.count).reduce(0, +)))"
     }
-    private var savedVariablesTransformations = [ActionLink.VariableTransformations]()
+    private var savedVariablesTransformations: [ActionLink.VariableTransformations] {
+        entity?.variablesTransformations ?? []
+    }
     private let coordinator: ActionLinkViewCoordinator
     private let context: NSManagedObjectContext
     @Published private(set) var regexListItems = [String]() {
@@ -50,10 +52,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             checkIsSaved()
         }
     }
-    private var savedRegexListItems = [String]() {
-        didSet {
-            checkIsSaved()
-        }
+    private var savedRegexListItems: [String] {
+        entity?.regexes ?? []
     }
     private var cancellables = [AnyCancellable]()
     private var dataSource: DataSource<Scheme>?
@@ -100,8 +100,6 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             })
         }).store(in: &cancellables)
         regexListItems = actionLink?.regexes ?? []
-        savedRegexListItems = regexListItems
-        savedVariablesTransformations = variablesTransformations
         checkIsSaved()
     }
 
@@ -139,9 +137,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             }
             entity.keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
             entity.setRegexes(regexListItems)
-            savedRegexListItems = regexListItems
             entity.variablesTransformations = variablesTransformations
-            savedVariablesTransformations = variablesTransformations
             self.entity = entity
             if context.hasChanges {
                 try context.save()
