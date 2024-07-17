@@ -53,3 +53,11 @@ func log(_ items: Any..., path: String = #file, line: Int = #line, function: Str
     let text = items.map({ "\($0)" }).joined(separator: ", ").replacingOccurrences(of: "\"", with: "'")
     log(log: text, path: path, line: line, function: function, type: type)
 }
+
+func assert(_ expression: Bool,
+                   _ message: @autoclosure () -> String = "",
+            path: String = #file, line: Int = #line, function: String = #function) {
+    if !expression {
+        log(log: message(), path: path, line: line, function: function, type: .error)
+    }
+}
