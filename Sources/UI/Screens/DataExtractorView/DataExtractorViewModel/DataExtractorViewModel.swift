@@ -143,6 +143,6 @@ final class DataExtractorViewModel: BaseViewModel {
             result.insert(viewModel)
         }
         variableViewModels.forEach({ $0.resetSelectedValueIfNeeded() })
-        variableViewModels =  Array(result).sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
+        variableViewModels = Array(result).sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
     }
 }
