@@ -1,8 +1,8 @@
 import CoreData
 
 extension FoldersListViewModel {
-    final class FolderListItem: ListItem {
-        @Published var title: String
+    struct FolderListItem: ListItem {
+        let title: String
         let id: UUID
         let tap: () -> Void
         let delete: (() -> Void)?

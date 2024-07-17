@@ -54,7 +54,7 @@ final class ScreenFactory {
 
     func makePickNotesView(selectNote: @escaping (Note) -> Void) -> UIViewController {
         withPresenter(make: { presenter in
-            let coordinator = NotesListViewCoordinator(presenter, screenFactory: self, selectNote: selectNote)
+            let coordinator = NotesListViewCoordinator(presenter, screenFactory: self, onFinish: selectNote)
             let strategy = NotesListViewModel.PickNoteStrategy(coordinator: coordinator)
             let notesViewModel = NotesListViewModel(
                 coreData,
@@ -87,7 +87,7 @@ final class ScreenFactory {
     
     func makeAddNoteView(_ folder: Folder?, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = NoteViewCoordinator(presenter, screenFactory: self, onAdded: onAdded)
+            let coordinator = NoteViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
             let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
@@ -95,9 +95,18 @@ final class ScreenFactory {
         }
     }
 
+    func makeDataExtractorView(actionLink: ActionLink, onFill: @escaping ([String: String]) -> Void) -> UIViewController {
+        withPresenter { presenter in
+            presenter.title = "DataExtractorView"
+            let coordinator = BaseModalCoordinator<[String: String]>(presenter, screenFactory: self, onFinish: onFill)
+            let viewModel = DataExtractorViewModel(actionLink: actionLink, text: "", coordinator: coordinator)
+            return DataExtractorView(viewModel: viewModel)
+        }
+    }
+
     func makeFolderView(_ folder: Folder?, onEdited: @escaping (Folder) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = FolderViewCoordinator(presenter, screenFactory: self, onEdited: onEdited)
+            let coordinator = FolderViewCoordinator(presenter, screenFactory: self, onFinish: onEdited)
             let viewModel = FolderViewModel(
                 coreData.viewContext,
                 coordinator: coordinator, 
@@ -119,16 +128,16 @@ final class ScreenFactory {
 
     func makeActionLinkView(_ actionLink: ActionLink?, isEditMode: Bool, onAdded: @escaping (ActionLink) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = ActionLinkViewCoordinator(presenter, screenFactory: self, onAdded: onAdded)
-            let viewModel = ActionLinkViewModel(coreData, actionLink: actionLink, isEditMode: isEditMode, coordinator: coordinator)
+            let coordinator = ActionLinkViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
+            let viewModel = ActionLinkViewModel(coreData, actionLink: actionLink, coordinator: coordinator)
             presenter.title = viewModel.title
-            return ActionLinkView(viewModel: viewModel)
+            return ActionLinkView(viewModel: viewModel, isEditMode: isEditMode)
         }
     }
 
     func makePickSchemesListView(selectScheme: @escaping (Scheme) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self, selectScheme: selectScheme)
+            let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self, onFinish: selectScheme)
             let strategy = SchemesListViewModel.PickSchemeStrategy(coordinator: coordinator)
             let viewModel = SchemesListViewModel(context, coordinator: coordinator, strategy: strategy)
             presenter.title = viewModel.title
@@ -148,7 +157,7 @@ final class ScreenFactory {
 
     func makeSchemeView(_ scheme: Scheme?, onFinish: @escaping () -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = SchemeViewCoordinator(presenter, screenFactory: self, onFinish: onFinish)
+            let coordinator = BaseModalCoordinator(presenter, screenFactory: self, onFinish: onFinish)
             let schemeViewModel = SchemeViewModel(coreData, entity: scheme, coordinator: coordinator)
             presenter.title = schemeViewModel.title
             return SchemeView(viewModel: schemeViewModel)
@@ -188,5 +197,43 @@ final class ScreenFactory {
     
     func makeDebugDuplicationView() -> UIViewController {
         UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
+    }
+
+    func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {
+        withPresenter { presenter in
+            let coordinator = BaseModalCoordinator(presenter, screenFactory: self, onFinish: onChanged)
+            let viewModel = RegexViewModel(regex: regex, regexes: regexes, coordinator: coordinator)
+            presenter.title = "Regex"
+            return RegexView(viewModel: viewModel)
+        }
+    }
+
+    func makeTransformationsView(
+        variablesTransformations: [ActionLink.VariableTransformations],
+        onVariablesTransformationsChange: @escaping ([ActionLink.VariableTransformations]) -> Void
+    ) -> UIViewController {
+        withPresenter { presenter in
+            presenter.title = "Transformations"
+            let coordinator = TransformationsViewCoordinator(presenter, screenFactory: self)
+            let viewModel = TransformationsViewModel(
+                coordinator: coordinator,
+                variablesTransformations: variablesTransformations,
+                onVariablesTransformationsChange: onVariablesTransformationsChange
+            )
+            return TransformationsView(viewModel: viewModel)
+        }
+    }
+
+    func makeTransformationView(
+        transformation: ActionLink.Transformation?,
+        transformations: [ActionLink.Transformation],
+        onFinish: @escaping ([ActionLink.Transformation]) -> Void
+    ) -> UIViewController {
+        withPresenter { presenter in
+            presenter.title = "Transformations"
+            let coordinator = BaseModalCoordinator<[ActionLink.Transformation]>(presenter, screenFactory: self, onFinish: onFinish)
+            let viewModel = TransformationViewModel(transformation, transformations: transformations, coordinator: coordinator)
+            return TransformationView(viewModel: viewModel)
+        }
     }
 }

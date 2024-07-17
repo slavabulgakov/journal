@@ -1,7 +1,7 @@
 import CoreData
 
 extension NotesListViewModel {
-    final class NoteListItem: ListItem {
+    struct NoteListItem: ListItem {
         let title: String
         let id: UUID
         let tap: () -> Void

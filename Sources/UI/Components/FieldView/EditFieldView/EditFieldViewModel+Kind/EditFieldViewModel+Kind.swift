@@ -3,56 +3,18 @@ import SwiftUI
 
 extension EditFieldViewModel {
     enum Kind: CustomStringConvertible, Hashable {
-        final class Value: Identifiable, InputWrapperViewModel {
-            @Published var value: String
-            let keyboard: UIKeyboardType
-            let id = UUID()
-            init(value: String, keyboard: UIKeyboardType = .default) {
-                self.value = value
-                self.keyboard = keyboard
-            }
-        }
-
-        final class AttachmentValue: InputWrapperViewModel {
-            @Published var value: Attachment?
-
-            init(attachment: Attachment?) {
-                self.value = attachment
-            }
-        }
-
-        final class ActionLinkValue {
-            let link: ActionLink
-            var values: [Value] {
-                let maxNodesCount = link.orderedSchemes.maxNodesCount
-                guard _values.count != maxNodesCount else { return _values }
-                if _values.count < maxNodesCount {
-                    _values.append(contentsOf: (0 ..< maxNodesCount - _values.count).map({ _ in Value(value: "") }))
-                } else {
-                    _values = Array(_values[0 ..< maxNodesCount])
-                }
-                return _values
-            }
-            private var _values: [Value]
-
-            init(link: ActionLink, values: [Value]) {
-                self.link = link
-                _values = values
-            }
-        }
-
-        case text(Value)
-        case number(Value)
-        case note(Value)
+        case text(InputValueViewModel)
+        case number(InputValueViewModel)
+        case note(InputValueViewModel)
         case actionLink(ActionLinkValue)
         case attachment(AttachmentValue)
         case unsupported
 
         init(_ kind: Field.Kind, context: NSManagedObjectContext) throws {
             switch kind {
-            case .text(let text): self = .text(Value(value: text))
-            case .number(let text): self = .number(Value(value: text))
-            case .note(let text): self = .note(Value(value: text))
+            case .text(let text): self = .text(InputValueViewModel(value: text))
+            case .number(let text): self = .number(InputValueViewModel(value: text))
+            case .note(let text): self = .note(InputValueViewModel(value: text))
             case .attachment(let attachment):
                 let value = AttachmentValue(attachment: nil)
                 if let attachmentId = attachment?.id {
@@ -62,11 +24,11 @@ extension EditFieldViewModel {
                     value.value = try entities.first.unwrap()
                 }
                 self = .attachment(value)
-            case .actionLink(let linkId, let values):
+            case .actionLink(let linkId, let variableValues):
                 let link = try Self.fetchLink(context, idFieldName: #keyPath(ActionLink.id), id: linkId)
-                let values = values.enumerated().map({ index, value in
-                    let keyboard = link.keyboards[safe: index] ?? .default
-                    return Value(value: value, keyboard: keyboard)
+                let values = variableValues.map({ variable, value in
+                    let keyboard = link.keyboards[variable] ?? .default
+                    return InputValueViewModel(variable: variable, value: value, keyboard: keyboard)
                 })
                 self = .actionLink(.init(link: link, values: values))
             case .unsupported:

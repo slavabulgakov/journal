@@ -1,4 +1,4 @@
-import CoreData
+import Foundation
 
 extension ActionLinkViewModel {
     final class SchemeListItem: Identifiable {

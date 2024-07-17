@@ -4,8 +4,10 @@
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="deduplicated" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
-        <attribute name="keyboardsRaw" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[Int: Int8]"/>
+        <attribute name="keyboardsRaw" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String: Int8]"/>
         <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="regexes" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String]"/>
+        <attribute name="transformationsRaw" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String: [String: String]]"/>
         <relationship name="schemes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Scheme" inverseName="actionLinks" inverseEntity="Scheme"/>
     </entity>
     <entity name="Attachment" representedClassName=".Attachment" syncable="YES">
@@ -39,7 +41,7 @@
         <attribute name="deduplicated" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
         <attribute name="name" optional="YES" attributeType="String"/>
-        <attribute name="url" optional="YES" attributeType="String"/>
+        <attribute name="urlPattern" optional="YES" attributeType="String"/>
         <relationship name="actionLinks" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="ActionLink" inverseName="schemes" inverseEntity="ActionLink"/>
     </entity>
 </model>

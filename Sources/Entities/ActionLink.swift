@@ -7,23 +7,51 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var schemes: Set<Scheme>
-    @NSManaged fileprivate var keyboardsRaw: [Int: Int8]
-    var keyboards: [UIKeyboardType] {
-        get {
-            let keyboards = keyboardsRaw.mapValues({
-                if let keyboard = UIKeyboardType(rawValue: Int($0)) { return keyboard }
-                log(log: "Unsupported keyboard type: \($0)", type: .error)
-                return .default
-            })
-            return (0 ..< orderedSchemes.maxNodesCount).map({ keyboards[$0] ?? .default })
-        }
-        set {
-            keyboardsRaw = Dictionary(uniqueKeysWithValues: newValue.enumerated().filter({ $0.element != .default })).mapValues({ Int8($0.rawValue) })
-        }
+    @NSManaged fileprivate(set) var regexes: [String]
+    @NSManaged fileprivate var transformationsRaw: [String: [String: String]]
+    @NSManaged fileprivate var keyboardsRaw: [String: Int8]
+    lazy var keyboards: [String: UIKeyboardType] = makeKeyboards() {
+        didSet { keyboardsRaw = makeKeyboardsRaw() }
     }
-    var orderedSchemes: [Scheme] {
-        schemes.sorted { $0.name.caseInsensitiveCompare($1.name) == .orderedAscending }
+
+    private func makeKeyboards() -> [String: UIKeyboardType] {
+        keyboardsRaw.mapValues({
+            if let keyboard = UIKeyboardType(rawValue: Int($0)) { return keyboard }
+            log(log: "Unsupported keyboard type: \($0)", type: .error)
+            return .default
+        })
     }
+
+    private func makeKeyboardsRaw() -> [String: Int8] {
+        var result = [String: Int8]()
+        for variable in schemes.variables {
+            result[variable] = Int8((keyboards[variable] ?? .default).rawValue)
+        }
+        return result
+    }
+
+    lazy var variablesTransformations: [VariableTransformations] = makeVariableTransformations() {
+        didSet { transformationsRaw = makeTransformationsRaw() }
+    }
+
+    private func makeVariableTransformations() -> [VariableTransformations] {
+        var result = [VariableTransformations]()
+        for (variable, transformations) in transformationsRaw {
+            result.append(VariableTransformations(variable: variable, transformations: transformations.map(Transformation.init)))
+        }
+        return result
+    }
+
+    private func makeTransformationsRaw() -> [String: [String: String]] {
+        var result = [String: [String: String]]()
+        for transformations in variablesTransformations {
+            guard !transformations.transformations.isEmpty else { continue }
+            let tuples = transformations.transformations.map({ ($0.regex, $0.pattern) })
+            result[transformations.variable] = Dictionary(tuples, uniquingKeysWith: { first, _ in first })
+        }
+        return result
+    }
+
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [NSSortDescriptor(key: #keyPath(name), ascending: true)]
     }
@@ -62,5 +90,38 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     
     func markAsDeduplicated() {
         deduplicated = .now
+    }
+
+    func setRegexes(_ regexes: [String]) {
+        self.regexes = regexes
+    }
+
+    struct VariableTransformations: Hashable {
+        let variable: String
+        var transformations: [Transformation] {
+            get { _transformations }
+            set {
+                _transformations = newValue.sorted(by: { $0.regex.compare($1.regex) == .orderedAscending })
+            }
+        }
+        private var _transformations: [Transformation]
+
+        init(variable: String, transformations: [Transformation]) {
+            self.variable = variable
+            _transformations = transformations.sorted(by: { $0.regex.compare($1.regex) == .orderedAscending })
+        }
+    }
+
+    struct Transformation: Hashable {
+        let regex: String
+        let pattern: String
+
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(regex)
+        }
+
+        static func == (lhs: Transformation, rhs: Transformation) -> Bool {
+            lhs.regex == rhs.regex
+        }
     }
 }

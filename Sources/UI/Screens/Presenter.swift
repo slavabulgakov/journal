@@ -10,13 +10,13 @@ final class Presenter {
         source?.show(target, sender: nil)
     }
 
-    func present(_ target: UIViewController) {
-        source?.present(target, animated: true)
-    }
-
-    func presentModal(_ target: UIViewController) {
-        let nc = UINavigationController(rootViewController: target)
-        source?.present(nc, animated: true)
+    func present(_ target: UIViewController, withNavigationController: Bool = true) {
+        let vc = if withNavigationController {
+            UINavigationController(rootViewController: target)
+        } else {
+            target
+        }
+        source?.present(vc, animated: true)
     }
 
     func dismiss() {

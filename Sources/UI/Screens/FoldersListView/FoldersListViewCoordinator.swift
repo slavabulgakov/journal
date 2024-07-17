@@ -6,6 +6,6 @@ final class FoldersListViewCoordinator: BaseCoordinator {
 
     @MainActor
     func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void){
-        presenter.presentModal(screenFactory.makeFolderView(folder, onEdited: onFinish))
+        presenter.present(screenFactory.makeFolderView(folder, onEdited: onFinish))
     }
 }

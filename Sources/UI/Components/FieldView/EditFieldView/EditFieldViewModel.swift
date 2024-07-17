@@ -24,50 +24,61 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             return Array(_kinds)
         } ?? []
     }
-    private let _delete: (EditFieldViewModel) -> Void
-    private let _addActionLink: (@escaping (ActionLink) -> Void) -> Void
+    var isFillVariablesButtonShown: Bool {
+        if case .actionLink(let link) = kind {
+            let regexes = Set(link.link.regexes.flatMap(\.namedCapturingGroup))
+            let schemes = link.link.schemes.flatMap(\.urlPattern.variables)
+            return regexes.intersection(schemes).count > 0
+        } else {
+            return false
+        }
+    }
     private var _kinds = Set<Kind>()
+    private weak var delegate: EditFieldViewModelDelegate?
 
     init(
         field: Field,
         context: NSManagedObjectContext,
-        addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
-        delete: @escaping (EditFieldViewModel) -> Void
+        delegate: EditFieldViewModelDelegate
     ) throws {
         self.id = field.id
         self.title = field.title
         kind = try Kind(field.kind, context: context)
         self.context = context
-        _addActionLink = addActionLink
-        self._delete = delete
+        self.delegate = delegate
         super.init()
         _kinds.update(with: kind)
     }
 
-    init(
-        context: NSManagedObjectContext,
-        addActionLink: @escaping (@escaping (ActionLink) -> Void) -> Void,
-        delete: @escaping (EditFieldViewModel) -> Void
-    ) {
+    init(context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
         self.id = UUID()
         self.title = ""
-        self.kind = .text(.init(value: ""))
+        kind = .text(.init(value: ""))
         self.context = context
-        _addActionLink = addActionLink
-        self._delete = delete
+        self.delegate = delegate
+        super.init()
+    }
+
+    func fillVariables() {
+        guard case .actionLink(let actionLinkValue) = kind else { return }
+        delegate?.showDataExtractor(actionLink: actionLinkValue.link, onExtracted: { result in
+            for (variable, value) in result {
+                actionLinkValue.values.first(where: { $0.variable == variable })?.value = value
+            }
+        })
     }
 
     func delete() {
         if case .attachment(let value) = kind, let attachment = value.value {
             context.delete(attachment)
         }
-        _delete(self)
+        delegate?.delete(self)
     }
 
     func addActionLink() {
-        _addActionLink { [weak self] entity in
+        delegate?.addActionLink(onAdded: { [weak self] entity in
             self?.kind = .actionLink(.init(link: entity, values: []))
-        }
+        })
     }
     
     func addAttachmentIfNeeded(from result: Result<[URL], Error>) {

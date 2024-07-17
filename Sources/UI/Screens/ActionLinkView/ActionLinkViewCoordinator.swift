@@ -1,29 +1,26 @@
-final class ActionLinkViewCoordinator: BaseCoordinator {
-    private let onAdded: (ActionLink) -> Void
-
-    init(_ presenter: Presenter, screenFactory: ScreenFactory, onAdded: @escaping (ActionLink) -> Void) {
-        self.onAdded = onAdded
-        super.init(presenter, screenFactory: screenFactory)
-    }
-
+final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink> {
     @MainActor
     func selectScheme(onFinish: @escaping (Scheme) -> Void) {
-        presenter.presentModal(screenFactory.makePickSchemesListView(selectScheme: onFinish))
+        presenter.present(screenFactory.makePickSchemesListView(selectScheme: onFinish))
     }
 
     @MainActor 
     func editScheme(_ scheme: Scheme, onFinish: @escaping () -> Void) {
-        presenter.presentModal(screenFactory.makeSchemeView(scheme, onFinish: onFinish))
+        presenter.present(screenFactory.makeSchemeView(scheme, onFinish: onFinish))
     }
 
-    @MainActor 
-    func dismiss() {
-        presenter.dismiss()
+    func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
+        presenter.present(screenFactory.makeRegexView(regex: regex, regexes: regexes, onChanged: onChanged))
     }
 
-    func dismissAndReturn(_ actionLink: ActionLink) {
-        presenter.dismiss { [weak self] in
-            self?.onAdded(actionLink)
-        }
+    func showTransformationsView(
+        variablesTransformations: [ActionLink.VariableTransformations],
+        onVariablesTransformationsChange: @escaping ([ActionLink.VariableTransformations]) -> Void
+    ) {
+        let vc = screenFactory.makeTransformationsView(
+            variablesTransformations: variablesTransformations,
+            onVariablesTransformationsChange: onVariablesTransformationsChange
+        )
+        presenter.show(vc)
     }
 }

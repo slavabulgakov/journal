@@ -1,6 +1,5 @@
 import SwiftUI
 import CoreData
-import Combine
 
 final class NoteViewModel: BaseViewModel {
     @Published var mode: Mode

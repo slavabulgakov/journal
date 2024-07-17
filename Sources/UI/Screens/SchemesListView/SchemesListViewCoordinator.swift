@@ -1,19 +1,6 @@
-final class SchemeListViewCoordinator: BaseCoordinator {
-    let selectScheme: (Scheme) -> Void
-
-    init(_ presenter: Presenter, screenFactory: ScreenFactory, selectScheme: @escaping (Scheme) -> Void = { _ in }) {
-        self.selectScheme = selectScheme
-        super.init(presenter, screenFactory: screenFactory)
-    }
-
+final class SchemeListViewCoordinator: BaseModalCoordinator<Scheme> {
     @MainActor
     func edit(item: Scheme?, onFinish: @escaping () -> Void) {
-        presenter.presentModal(screenFactory.makeSchemeView(item, onFinish: onFinish))
-    }
-
-    func dismissAndReturn(_ scheme: Scheme) {
-        presenter.dismiss { [weak self] in
-            self?.selectScheme(scheme)
-        }
+        presenter.present(screenFactory.makeSchemeView(item, onFinish: onFinish))
     }
 }

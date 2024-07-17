@@ -7,7 +7,7 @@ struct SchemeView: View {
         VStack {
             List {
                 TextInput("Title", text: $viewModel.title)
-                TextInput("Url", text: $viewModel.url)
+                TextInput("URL pattern", text: $viewModel.urlPattern)
             }
         }
         .navigationTitle("SchemeView")

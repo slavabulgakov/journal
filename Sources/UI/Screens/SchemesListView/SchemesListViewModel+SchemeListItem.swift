@@ -1,7 +1,7 @@
 import CoreData
 
 extension SchemesListViewModel {
-    final class SchemeListItem: ListItem {
+    struct SchemeListItem: ListItem {
         let title: String
         let id: UUID
         let tap: () -> Void
