@@ -107,12 +107,20 @@ final class DataExtractorViewModel: BaseViewModel {
     private func transform(variableValues: [String: [String]]) throws -> [String: [String]] {
         var result = [String: [String]]()
         for (variable, values) in variableValues {
-            for value in values {
-                guard let transformations = actionLink.variablesTransformations.first(where: { $0.variable == variable }) else { continue }
-                for transformation in transformations.transformations {
-                    guard let transformedValue = try transform(value: value, regex: transformation.regex, pattern: transformation.pattern) else { continue }
-                    result[variable] = (result[variable] ?? []) + [transformedValue]
-                }
+            result[variable] = if let transformations = actionLink.variablesTransformations.first(where: { $0.variable == variable }) {
+                try transform(values: values, by: transformations.transformations)
+            } else {
+                values
+            }
+        }
+        return result
+    }
+
+    private func transform(values: [String], by transformations: [ActionLink.Transformation]) throws -> [String] {
+        var result = [String]()
+        for value in values {
+            for transformation in transformations {
+                result.append(try transform(value: value, regex: transformation.regex, pattern: transformation.pattern) ?? value)
             }
         }
         return result

@@ -2,7 +2,7 @@ import Foundation
 
 extension DataExtractorViewModel {
     struct Value: Identifiable, Hashable {
-        let id = UUID()
+        var id: String? { value }
         let value: String?
         var title: String { value ?? "Not\(String.nonBreakingSpace)selected" }
         static let notSelectedValue = Value(value: nil)
