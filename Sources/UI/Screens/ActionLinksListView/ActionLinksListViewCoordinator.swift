@@ -5,7 +5,7 @@ final class ActionLinksListViewCoordinator: BaseCoordinator {
     }
 
     @MainActor 
-    func add(onFinish: @escaping (ActionLink) -> Void) {
+    func add(onFinish: @escaping (ActionLinkModel) -> Void) {
         presenter.present(screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onFinish))
     }
 }

@@ -2,12 +2,12 @@ import SwiftUI
 import CoreData
 import Combine
 
-final class DataSource<Entity: NSManagedObject, T>: NSObject, ObservableObject, NSFetchedResultsControllerDelegate {
-    @Published var items = [T]()
+final class DataSource<Entity: NSManagedObject, M: Model>: NSObject, ObservableObject, NSFetchedResultsControllerDelegate where Entity == M.Entity {
+    @Published var items = [M]()
     private let fetchedResultsController: NSFetchedResultsController<Entity>
-    private let makeModel: (Entity) -> T
+    private let makeModel: (Entity) -> M
 
-    init(_ context: NSManagedObjectContext, fetchRequest: NSFetchRequest<Entity>, makeModel: @escaping (Entity) -> T) {
+    init(_ context: NSManagedObjectContext, fetchRequest: NSFetchRequest<Entity>, makeModel: @escaping (Entity) -> M = M.init) {
         fetchedResultsController = NSFetchedResultsController(
             fetchRequest: fetchRequest,
             managedObjectContext: context,
@@ -29,7 +29,13 @@ final class DataSource<Entity: NSManagedObject, T>: NSObject, ObservableObject, 
         items = entities.map(makeModel)
     }
 
-    func mapPublishedItems<Output>(_ map: @escaping (T) -> Output) -> Publishers.Map<Published<[T]>.Publisher, [Output]> {
+    func mapPublishedItems<Output>(_ map: @escaping (M) -> Output) -> Publishers.Map<Published<[M]>.Publisher, [Output]> {
         $items.map({ entities in entities.map(map) })
     }
+}
+
+protocol Model {
+    associatedtype Entity: NSManagedObject
+
+    init(entity: Entity)
 }

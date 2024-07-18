@@ -11,9 +11,7 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     init(_ context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
-        dataSource = DataSource(context, fetchRequest: ActionLink.makeDefaultFetchRequest()) { entity in
-            ActionLinkModel(id: entity.id, title: entity.name)
-        }
+        dataSource = DataSource(context, fetchRequest: ActionLink.makeDefaultFetchRequest())
         super.init()
         dataSource.mapPublishedItems({ model in
             ActionLinksListItem(

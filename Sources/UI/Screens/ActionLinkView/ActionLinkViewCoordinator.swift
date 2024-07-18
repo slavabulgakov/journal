@@ -1,4 +1,4 @@
-final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink> {
+final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLinkModel> {
     @MainActor
     func selectScheme(onFinish: @escaping (Scheme) -> Void) {
         presenter.present(screenFactory.makePickSchemesListView(selectScheme: onFinish))
