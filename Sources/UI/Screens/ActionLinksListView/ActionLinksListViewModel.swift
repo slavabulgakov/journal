@@ -3,7 +3,7 @@ import CoreData
 
 final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     private let context: NSManagedObjectContext
-    private let dataSource: DataSource<ActionLink, ActionLinkModel>
+    private let dataSource: DataSource2<ActionLink, ActionLinkModel>
     @Published var items = [ActionLinksListItem]()
     var title: String = "ActionLinksListViewModel"
     private let coordinator: ActionLinksListViewCoordinator
@@ -11,7 +11,7 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     init(_ context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
-        dataSource = DataSource(context, fetchRequest: ActionLink.makeDefaultFetchRequest())
+        dataSource = DataSource2(context, fetchRequest: ActionLink.makeDefaultFetchRequest())
         super.init()
         dataSource.mapPublishedItems({ model in
             ActionLinksListItem(

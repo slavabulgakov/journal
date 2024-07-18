@@ -95,7 +95,7 @@ final class ScreenFactory {
         }
     }
 
-    func makeDataExtractorView(actionLink: ActionLink, onFill: @escaping ([String: String]) -> Void) -> UIViewController {
+    func makeDataExtractorView(actionLink: ActionLinkModel, onFill: @escaping ([String: String]) -> Void) -> UIViewController {
         withPresenter { presenter in
             presenter.title = "DataExtractorView"
             let coordinator = BaseModalCoordinator<[String: String]>(presenter, screenFactory: self, onFinish: onFill)

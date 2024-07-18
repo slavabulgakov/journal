@@ -69,7 +69,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity?.keyboards ?? [:]
     }
 
-    init(_ coreData: CoreData, actionLink: ActionLink?, coordinator: ActionLinkViewCoordinator) {
+    init(_ coreData: CoreData, actionLink: ActionLinkModel?, coordinator: ActionLinkViewCoordinator) {
         title = actionLink?.name ?? ""
         context = coreData.viewContext
         self.entity = actionLink

@@ -3,7 +3,7 @@ import CoreData
 import Combine
 
 final class DebugDuplicationViewModel: BaseViewModel {
-    private let dataSource: DataSource<ActionLink, ActionLinkModel>
+    private let dataSource: DataSource<ActionLink>
     let context: NSManagedObjectContext
     @Published var items = [DebugActionLinksListItem]()
     private static let allColors: [Color] = [

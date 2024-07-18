@@ -77,7 +77,7 @@ extension NoteViewModel {
 }
 
 extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
-    func addActionLink(onAdded: @escaping (ActionLink) -> Void) {
+    func addActionLink(onAdded: @escaping (ActionLinkModel) -> Void) {
         coordinator.addActionLink(onFinish: onAdded)
     }
 
@@ -85,7 +85,7 @@ extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
         fields.removeAll(where: { $0.id == viewModel.id })
     }
 
-    func showDataExtractor(actionLink: ActionLink, onExtracted: @escaping ([String : String]) -> Void) {
+    func showDataExtractor(actionLink: ActionLinkModel, onExtracted: @escaping ([String : String]) -> Void) {
         coordinator.showDataExtractor(actionLink: actionLink, onFill: onExtracted)
     }
 }

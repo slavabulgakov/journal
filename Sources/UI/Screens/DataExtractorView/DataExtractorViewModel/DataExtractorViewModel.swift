@@ -48,11 +48,11 @@ final class DataExtractorViewModel: BaseViewModel {
     }
     var isVariablesButtonDisabled: Bool { variableViewModels.isEmpty }
     var textViewButtonSystemIconName: String { isTextViewShown ? "safari" : "text.alignleft" }
-    private let actionLink: ActionLink
+    private let actionLink: ActionLinkModel
     private let coordinator: BaseModalCoordinator<[String: String]>
     private var cancellables = [AnyCancellable]()
 
-    init(actionLink: ActionLink, text: String, coordinator: BaseModalCoordinator<[String: String]>) {
+    init(actionLink: ActionLinkModel, text: String, coordinator: BaseModalCoordinator<[String: String]>) {
         self.actionLink = actionLink
         self.coordinator = coordinator
         self.text = text

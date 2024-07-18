@@ -1,7 +1,7 @@
 import Foundation
 
 final class NoteViewCoordinator: BaseModalCoordinator<Note> {
-    func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
+    func addActionLink(onFinish: @escaping (ActionLinkModel) -> Void) {
         presenter.present(screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onFinish))
     }
 
@@ -9,7 +9,7 @@ final class NoteViewCoordinator: BaseModalCoordinator<Note> {
         presenter.present(screenFactory.makeQuickLookPreviewController(url: url), withNavigationController: false)
     }
 
-    func showDataExtractor(actionLink: ActionLink, onFill: @escaping ([String: String]) -> Void) {
+    func showDataExtractor(actionLink: ActionLinkModel, onFill: @escaping ([String: String]) -> Void) {
         presenter.present(screenFactory.makeDataExtractorView(actionLink: actionLink, onFill: onFill))
     }
 }
