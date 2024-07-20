@@ -33,7 +33,6 @@ final class DataExtractorViewModel: BaseViewModel {
         }
     }
     @Published var isVariablesListScrollHidden: Bool = true
-    let isTextViewEditable: Bool
     var variablesListScrollDisabled: Bool { variableViewModels.count <= 3 }
     var variablesListHeight: CGFloat { min(CGFloat(variableViewModels.count), 3.5) * 44.0 }
     var variablesButtonText: String {
@@ -50,13 +49,27 @@ final class DataExtractorViewModel: BaseViewModel {
     var textViewButtonSystemIconName: String { isTextViewShown ? "safari" : "text.alignleft" }
     private let actionLink: ActionLink
     private let coordinator: BaseModalCoordinator<[String: String]>
+    private let extensionContext: () -> NSExtensionContext?
     private var cancellables = [AnyCancellable]()
 
-    init(actionLink: ActionLink, text: String, coordinator: BaseModalCoordinator<[String: String]>) {
+    init(actionLink: ActionLink, coordinator: BaseModalCoordinator<[String: String]>, extensionContext: @escaping () -> NSExtensionContext?) {
         self.actionLink = actionLink
         self.coordinator = coordinator
-        self.text = text
-        isTextViewEditable = text.isEmpty
+        self.extensionContext = extensionContext
+    }
+
+    @MainActor
+    func loadData() {
+        guard let extensionItems = extensionContext()?.inputItems as? [NSExtensionItem] else {
+            log(log: "ExtensionContext should be available", type: .error)
+            return
+        }
+
+        let providers = extensionItems.flatMap({ $0.attachments ?? [] })
+        Task {
+            let url = try await providers.first?.loadItem(forTypeIdentifier: "public.url") as? URL
+            text = url?.absoluteString ?? ""
+        }
     }
 
     @MainActor
@@ -145,4 +158,11 @@ final class DataExtractorViewModel: BaseViewModel {
         variableViewModels.forEach({ $0.resetSelectedValueIfNeeded() })
         variableViewModels = Array(result).sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
     }
+}
+
+private enum UTIKey: String, CaseIterable {
+    case text = "public.text"
+    case url = "public.url"
+    case image = "public.image"
+    case movie = "public.movie"
 }

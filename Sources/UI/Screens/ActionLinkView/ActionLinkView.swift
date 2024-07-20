@@ -51,7 +51,7 @@ struct ActionLinkView: View {
                 }
             }
         }
-        .onAppear(perform: viewModel.fetchIfNeeded)
+        .onAppear(perform: viewModel.fetch)
         .navigationTitle("Action Link")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {

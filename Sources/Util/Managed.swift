@@ -2,7 +2,7 @@ import CoreData
 
 protocol Managed: AnyObject, NSFetchRequestResult {
     static var defaultSortDescriptors: [NSSortDescriptor] { get }
-    static var defaultPredicate: NSPredicate { get }
+    static var defaultPredicate: NSPredicate? { get }
 }
 
 extension Managed {
@@ -10,8 +10,8 @@ extension Managed {
         []
     }
 
-    static var defaultPredicate: NSPredicate {
-        .init()
+    static var defaultPredicate: NSPredicate? {
+        nil
     }
 
     static func makeBaseFetchRequest(format: String = "", args: CVarArg...) -> NSFetchRequest<Self> {
@@ -27,10 +27,11 @@ extension Managed {
         let request = makeBaseFetchRequest()
         var predicate = defaultPredicate
         if !format.isEmpty {
-            predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
-                predicate,
-                NSPredicate(format: format, args)
-            ])
+            var subpredicates = [NSPredicate(format: format, args)]
+            if let predicate {
+                subpredicates.append(predicate)
+            }
+            predicate = NSCompoundPredicate(andPredicateWithSubpredicates: subpredicates)
         }
         request.predicate = predicate
         return request

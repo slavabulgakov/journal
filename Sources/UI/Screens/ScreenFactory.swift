@@ -4,7 +4,7 @@ import SwiftUI
 
 @MainActor
 final class ScreenFactory {
-    private let coreData: CoreData
+    let coreData: CoreData
     private var context: NSManagedObjectContext { coreData.viewContext }
 
     init(_ coreData: CoreData) {
@@ -99,7 +99,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             presenter.title = "DataExtractorView"
             let coordinator = BaseModalCoordinator<[String: String]>(presenter, screenFactory: self, onFinish: onFill)
-            let viewModel = DataExtractorViewModel(actionLink: actionLink, text: "", coordinator: coordinator)
+            let viewModel = DataExtractorViewModel(actionLink: actionLink, coordinator: coordinator, extensionContext: { presenter.source?.extensionContext })
             return DataExtractorView(viewModel: viewModel)
         }
     }
@@ -183,20 +183,6 @@ final class ScreenFactory {
     
     func makeQuickLookPreviewController(url: URL) -> UIViewController {
         QuickLookPreviewController(url: url)
-    }
-    
-    func makeDebugPanel() -> UIViewController {
-        let vc = withPresenter { presenter in
-            let coordinator = DebugPanelViewCoordinatorImplementation(presenter, screenFactory: self)
-            let viewModel = DebugPanelViewModel(coreData, coordinator: coordinator)
-            presenter.title = viewModel.title
-            return DebugPanelView(viewModel: viewModel)
-        }
-        return UINavigationController(rootViewController: vc)
-    }
-    
-    func makeDebugDuplicationView() -> UIViewController {
-        UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
     }
 
     func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {

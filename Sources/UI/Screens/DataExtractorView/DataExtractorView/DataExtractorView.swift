@@ -28,7 +28,7 @@ struct DataExtractorView: View {
             }
             Divider()
             if viewModel.isTextViewShown {
-                TextView(text: $viewModel.text, selectedURL: $viewModel.currentURL, isEditable: viewModel.isTextViewEditable)
+                TextView(text: $viewModel.text, selectedURL: $viewModel.currentURL, isEditable: true)
             } else {
                 WebView(url: $viewModel.currentURL, onContentChange: { viewModel.webViewContent = $0 })
             }
@@ -47,6 +47,8 @@ struct DataExtractorView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button("Cancel", action: viewModel.cancel)
             }
-        }).errorAlert(error: $viewModel.error)
+        })
+        .onAppear(perform: viewModel.loadData)
+        .errorAlert(error: $viewModel.error)
     }
 }
