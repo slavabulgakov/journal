@@ -14,17 +14,12 @@ struct TextView: View {
 
     var body: some View {
         TextViewWrapper(
-            text: $viewModel.text,
+            text: $text,
             selectedURL: $selectedURL,
             isEditable: isEditable,
             isClipboardButtonEnabled: viewModel.isClipboardButtonEnabled,
             clipboardText: { viewModel.clipboardText }
         )
-        .onChange(of: viewModel.text) { text = $0 }
-        .onChange(of: text) { viewModel.text = $0 }
-        .onAppear {
-            viewModel.text = text
-        }
     }
 
     @MainActor
