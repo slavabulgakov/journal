@@ -4,9 +4,9 @@ import CoreData
 final class NoteViewModel: BaseViewModel {
     @Published var mode: Mode
     var title: String { mode.title }
-    var navigationBarBackButtonHidden: Bool {
-        mode.isEditMode
-    }
+    var navigationBarBackButtonHidden: Bool { strategy.isCancelButtonShown }
+    var isCancelButtonShown: Bool { strategy.isCancelButtonShown }
+    var isEditMode: Bool { mode.isEditMode }
     private let strategy: NoteStrategy
 
     @MainActor

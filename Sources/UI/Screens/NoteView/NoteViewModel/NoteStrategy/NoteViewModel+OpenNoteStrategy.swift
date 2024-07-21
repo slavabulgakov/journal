@@ -5,6 +5,7 @@ import CoreData
 extension NoteViewModel {
     final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
+        var isCancelButtonShown: Bool { mode.value.isEditMode }
         var entity: Note? { note }
         private let coordinator: NoteViewCoordinator
         private let coreData: CoreData

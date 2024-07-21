@@ -16,14 +16,14 @@ struct NoteView: View {
         .navigationBarBackButtonHidden(viewModel.navigationBarBackButtonHidden)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                if viewModel.mode.isEditMode {
+                if viewModel.isEditMode {
                     Button("Save", action: { viewModel.save() })
                 } else {
                     Button("Edit", action: { viewModel.edit() })
                 }
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                if viewModel.mode.isEditMode {
+                if viewModel.isCancelButtonShown {
                     Button("Cancel", action: { viewModel.cancel() })
                 }
             }
