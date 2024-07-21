@@ -60,10 +60,7 @@ final class DataExtractorViewModel: BaseViewModel {
 
     @MainActor
     func loadData() {
-        guard let extensionItems = extensionContext()?.inputItems as? [NSExtensionItem] else {
-            log(log: "ExtensionContext should be available", type: .error)
-            return
-        }
+        guard let extensionItems = extensionContext()?.inputItems as? [NSExtensionItem] else { return }
 
         let providers = extensionItems.flatMap({ $0.attachments ?? [] })
         Task {
