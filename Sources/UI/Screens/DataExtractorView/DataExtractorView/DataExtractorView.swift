@@ -48,7 +48,6 @@ struct DataExtractorView: View {
                 Button("Cancel", action: viewModel.cancel)
             }
         })
-        .onAppear(perform: viewModel.loadData)
         .errorAlert(error: $viewModel.error)
     }
 }

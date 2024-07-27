@@ -56,17 +56,7 @@ final class DataExtractorViewModel: BaseViewModel {
         self.actionLink = actionLink
         self.coordinator = coordinator
         self.extensionContext = extensionContext
-    }
-
-    @MainActor
-    func loadData() {
-        guard let extensionItems = extensionContext()?.inputItems as? [NSExtensionItem] else { return }
-
-        let providers = extensionItems.flatMap({ $0.attachments ?? [] })
-        Task {
-            let url = try await providers.first?.loadItem(forTypeIdentifier: "public.url") as? URL
-            text = url?.absoluteString ?? ""
-        }
+        text = shareContent?.text ?? ""
     }
 
     @MainActor
@@ -155,11 +145,4 @@ final class DataExtractorViewModel: BaseViewModel {
         variableViewModels.forEach({ $0.resetSelectedValueIfNeeded() })
         variableViewModels = Array(result).sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
     }
-}
-
-private enum UTIKey: String, CaseIterable {
-    case text = "public.text"
-    case url = "public.url"
-    case image = "public.image"
-    case movie = "public.movie"
 }
