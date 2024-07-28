@@ -25,12 +25,14 @@ extension NoteViewModel {
 
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
+        private let shareContent: ShareContent?
 
-        init(title: String, data: Data?, context: NSManagedObjectContext, coordinator: NoteViewCoordinator) {
+        init(title: String, data: Data?, context: NSManagedObjectContext, coordinator: NoteViewCoordinator, shareContent: ShareContent?) {
             self.title = title
             self.input = data
             self.context = context
             self.coordinator = coordinator
+            self.shareContent = shareContent
         }
 
         func loadFields() {
@@ -40,14 +42,14 @@ extension NoteViewModel {
                     return
                 }
                 fields = try JSONDecoder().decode([Field].self, from: input).map({
-                    try EditFieldViewModel(field: $0, context: context, delegate: self)
+                    try EditFieldViewModel(shareContent: shareContent, field: $0, context: context, delegate: self)
                 })
             }
         }
 
         func add() {
             fields.append(
-                EditFieldViewModel(context: context, delegate: self)
+                EditFieldViewModel(shareContent: shareContent, context: context, delegate: self)
             )
         }
 

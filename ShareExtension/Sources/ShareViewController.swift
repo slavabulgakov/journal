@@ -3,13 +3,30 @@ import UIKit
 final class ShareViewController: UINavigationController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        setViewControllers([ShareRootViewController()], animated: false)
+        let shareContent = ShareContentImplementation()
+        let factory = ScreenFactory(CoreData(), shareContent: shareContent)
+        setViewControllers([ShareRootViewController(shareContent: shareContent, rootViewController: factory.makeFoldersListView())], animated: false)
     }
 }
 
-private final class ShareRootViewController: UIViewController {
-    private lazy var factory = ScreenFactory(CoreData())
-    private lazy var viewModel = ShareViewModel()
+final class ShareRootViewController: UIViewController {
+    private let shareContent: ShareContent
+    private let rootViewController: UIViewController
+
+    init(shareContent: ShareContent, rootViewController: UIViewController) {
+        self.shareContent = shareContent
+        self.rootViewController = rootViewController
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        nil
+    }
+
+    deinit {
+        shareContent.stopLoading()
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -23,7 +40,7 @@ private final class ShareRootViewController: UIViewController {
         navigationItem.leftBarButtonItem = UIBarButtonItem(customView: activityIndicator)
         activityIndicator.hidesWhenStopped = true
         activityIndicator.startAnimating()
-        viewModel.load(extensionContext) { [weak self] in
+        shareContent.load(extensionContext) { [weak self] in
             activityIndicator.stopAnimating()
             self?.addContentViewController()
         }
@@ -32,7 +49,7 @@ private final class ShareRootViewController: UIViewController {
     private func addContentViewController() {
         let nc = UINavigationController()
         nc.navigationBar.prefersLargeTitles = true
-        nc.setViewControllers([factory.makeFoldersListView()], animated: false)
+        nc.setViewControllers([rootViewController], animated: false)
         addChild(nc)
         nc.view.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(nc.view)

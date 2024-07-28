@@ -9,14 +9,16 @@ extension NoteViewModel {
         var entity: Note? { note }
         private let coordinator: NoteViewCoordinator
         private let coreData: CoreData
+        private let shareContent: ShareContent?
         private var note: Note
         private var cancellable: AnyCancellable?
         private var context: NSManagedObjectContext { coreData.viewContext }
 
-        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator) {
+        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, shareContent: ShareContent?) {
             self.note = note
             self.coordinator = coordinator
             self.coreData = coreData
+            self.shareContent = shareContent
             mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator)))
             cancellable = coreData.add(listener: self)
         }
@@ -38,7 +40,7 @@ extension NoteViewModel {
         }
 
         func edit() {
-            mode.value = .edit(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
+            mode.value = .edit(.init(title: note.title, data: note.data, context: context, coordinator: coordinator, shareContent: shareContent))
         }
 
         func save() throws  {

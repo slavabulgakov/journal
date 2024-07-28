@@ -9,38 +9,31 @@ enum ShareContentItem {
     }
 
     case url(URL)
+    case file(URL)
     case text(String)
-    case image(data: Data, url: URL?)
-    case video(URL)
-    case data(data: Data, url: URL)
+    case image(UIImage)
 
     init?(_ key: UTI, object: NSSecureCoding) {
         switch key {
         case .image:
-            if let image = object as? UIImage, let data = image.jpegData(compressionQuality: 1) {
-                self = .image(data: data, url: nil)
-            } else if let url = object as? URL,
-                      let image = UIImage(contentsOfFile: url.path),
-                      let data = image.jpegData(compressionQuality: 1) {
-                self = .image(data: data, url: url)
-            } else if let data = object as? Data {
-                self = .image(data: data, url: nil)
+            if let image = object as? UIImage {
+                self = .image(image)
+            } else if let url = object as? URL {
+                self = .file(url)
             } else {
                 return nil
             }
         case .movie:
             if let url = object as? URL {
-                self = .video(url)
+                self = .file(url)
             } else {
                 return nil
             }
         case .text:
             if let text = object as? String {
                 self = .text(text)
-            } else if let url = object as? URL,
-                      let data = try? Data(contentsOf: url),
-                      let text = String(data: data, encoding: .utf8) {
-                self = .text(text)
+            } else if let url = object as? URL {
+                self = .file(url)
             } else {
                 return nil
             }
@@ -48,8 +41,8 @@ enum ShareContentItem {
             guard let url = object as? URL else {
                 return nil
             }
-            if url.isFileURL, let data = try? Data(contentsOf: url) {
-                self = .data(data: data, url: url)
+            if url.isFileURL {
+                self = .file(url)
             } else {
                 self = .url(url)
             }

@@ -49,13 +49,11 @@ final class DataExtractorViewModel: BaseViewModel {
     var textViewButtonSystemIconName: String { isTextViewShown ? "safari" : "text.alignleft" }
     private let actionLink: ActionLink
     private let coordinator: BaseModalCoordinator<[String: String]>
-    private let extensionContext: () -> NSExtensionContext?
     private var cancellables = [AnyCancellable]()
 
-    init(actionLink: ActionLink, coordinator: BaseModalCoordinator<[String: String]>, extensionContext: @escaping () -> NSExtensionContext?) {
+    init(actionLink: ActionLink, coordinator: BaseModalCoordinator<[String: String]>, shareContent: ShareContent?) {
         self.actionLink = actionLink
         self.coordinator = coordinator
-        self.extensionContext = extensionContext
         text = shareContent?.text ?? ""
     }
 

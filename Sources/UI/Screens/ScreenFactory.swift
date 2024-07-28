@@ -5,10 +5,12 @@ import SwiftUI
 @MainActor
 final class ScreenFactory {
     let coreData: CoreData
+    private let shareContent: ShareContent?
     private var context: NSManagedObjectContext { coreData.viewContext }
 
-    init(_ coreData: CoreData) {
+    init(_ coreData: CoreData, shareContent: ShareContent?) {
         self.coreData = coreData
+        self.shareContent = shareContent
     }
 
     func makeFoldersListView() -> UIViewController {
@@ -78,7 +80,7 @@ final class ScreenFactory {
     func makeEditNoteView(_ note: Note) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
-            let strategy = NoteViewModel.OpenNoteStrategy(coreData, note: note, coordinator: coordinator)
+            let strategy = NoteViewModel.OpenNoteStrategy(coreData, note: note, coordinator: coordinator, shareContent: shareContent)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
@@ -88,7 +90,7 @@ final class ScreenFactory {
     func makeAddNoteView(_ folder: Folder?, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
-            let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator)
+            let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator, shareContent: shareContent)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
@@ -99,7 +101,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             presenter.title = "DataExtractorView"
             let coordinator = BaseModalCoordinator<[String: String]>(presenter, screenFactory: self, onFinish: onFill)
-            let viewModel = DataExtractorViewModel(actionLink: actionLink, coordinator: coordinator, extensionContext: { presenter.source?.extensionContext })
+            let viewModel = DataExtractorViewModel(actionLink: actionLink, coordinator: coordinator, shareContent: shareContent)
             return DataExtractorView(viewModel: viewModel)
         }
     }

@@ -2,7 +2,14 @@ import SwiftUI
 import CoreData
 import PhotosUI
 
+enum FilesData {
+    case images([UIImage])
+    case urls([URL])
+    case data(Data, fileName: String)
+}
+
 final class EditFieldViewModel: BaseViewModel, Identifiable {
+    let shareContent: ShareContent?
     let context: NSManagedObjectContext
     @Published var kind: Kind
     @Published var title: String
@@ -24,23 +31,16 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             return Array(_kinds)
         } ?? []
     }
-    var isFillVariablesButtonShown: Bool {
-        if case .actionLink(let link) = kind {
-            let regexes = Set(link.link.regexes.flatMap(\.namedCapturingGroup))
-            let schemes = link.link.schemes.flatMap(\.urlPattern.variables)
-            return regexes.intersection(schemes).count > 0
-        } else {
-            return false
-        }
-    }
     private var _kinds = Set<Kind>()
     private weak var delegate: EditFieldViewModelDelegate?
 
     init(
+        shareContent: ShareContent?,
         field: Field,
         context: NSManagedObjectContext,
         delegate: EditFieldViewModelDelegate
     ) throws {
+        self.shareContent = shareContent
         self.id = field.id
         self.title = field.title
         kind = try Kind(field.kind, context: context)
@@ -50,22 +50,14 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         _kinds.update(with: kind)
     }
 
-    init(context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
+    init(shareContent: ShareContent?, context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
+        self.shareContent = shareContent
         self.id = UUID()
         self.title = ""
         kind = .text(.init(value: ""))
         self.context = context
         self.delegate = delegate
         super.init()
-    }
-
-    func fillVariables() {
-        guard case .actionLink(let actionLinkValue) = kind else { return }
-        delegate?.showDataExtractor(actionLink: actionLinkValue.link, onExtracted: { result in
-            for (variable, value) in result {
-                actionLinkValue.values.first(where: { $0.variable == variable })?.value = value
-            }
-        })
     }
 
     func delete() {
@@ -80,28 +72,34 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             self?.kind = .actionLink(.init(link: entity, values: []))
         })
     }
-    
+
     func addAttachmentIfNeeded(from result: Result<[URL], Error>) {
+        addAttachmentIfNeeded(from: result.map({ .urls($0) }))
+    }
+
+    func addAttachmentIfNeeded(from result: Result<FilesData, Error>) {
         run {
             guard case .attachment(let value) = kind else { throw JournalError.unexpected()}
-            let urls = try annotateError(result.get())
-            let url = try urls.first.unwrap()
-            let data = try annotateError(Data(contentsOf: url))
+            let result = try annotateError(result.get())
+            let data: Data
+            let fileName: String
+            switch result {
+            case .images(let images):
+                let image = try images.first.unwrap()
+                data = try image.jpegData(compressionQuality: 0.9).unwrap()
+                fileName = UUID().uuidString + ".jpg"
+            case .urls(let urls):
+                let url = try urls.first.unwrap()
+                fileName = url.lastPathComponent
+                data = try annotateError(Data(contentsOf: url))
+            case .data(let d, let f):
+                data = d
+                fileName = f
+            }
             if let attachment = value.value {
                 context.delete(attachment)
             }
-            value.value = Attachment.insert(context: context, data: data, fileName: url.lastPathComponent)
-        }
-    }
-    
-    func addAttachmentIfNeeded(from result: Result<PhotoData, Error>) {
-        run {
-            guard case .attachment(let value) = kind else { throw JournalError.unexpected() }
-            let photoData = try annotateError(result.get())
-            if let attachment = value.value {
-                context.delete(attachment)
-            }
-            value.value = Attachment.insert(context: context, data: photoData.data, fileName: photoData.fileName)
+            value.value = Attachment.insert(context: context, data: data, fileName: fileName)
         }
     }
     
@@ -126,10 +124,18 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             break
         }
     }
-    
-    @MainActor
-    func openSettingsApp() {
-        guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else { return }
-        UIApplication.shared.open(settingsUrl)
+
+    func isPasteButtonShown(for link: Kind.ActionLinkValue) -> Bool {
+        let regexes = Set(link.link.regexes.flatMap(\.namedCapturingGroup))
+        let schemes = link.link.schemes.flatMap(\.urlPattern.variables)
+        return regexes.intersection(schemes).count > 0
+    }
+
+    func showDataExtractor(for actionLinkValue: Kind.ActionLinkValue) {
+        delegate?.showDataExtractor(actionLink: actionLinkValue.link, onExtracted: { result in
+            for (variable, value) in result {
+                actionLinkValue.values.first(where: { $0.variable == variable })?.value = value
+            }
+        })
     }
 }
