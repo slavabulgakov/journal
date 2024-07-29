@@ -10,7 +10,7 @@ extension NoteViewModel {
         private var note: Note
         private var cancellable: AnyCancellable?
 
-        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, shareContent: ShareContent?) {
+        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, shareContent: ShareContent) {
             self.note = note
             viewContext = coreData.viewContext
             mode = CurrentValueSubject(.edit(.init(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator, shareContent: shareContent)))

@@ -2,10 +2,6 @@ import UIKit
 
 extension EditFieldViewModel {
     var isPasteButtonShown: Bool {
-        guard let shareContent else {
-            log(log: "Share content should be available", type: .error)
-            return false
-        }
         switch kind {
         case .actionLink(let link):
             return isPasteButtonShown(for: link)
@@ -19,10 +15,6 @@ extension EditFieldViewModel {
     }
 
     func paste() {
-        guard let shareContent else {
-            log(log: "Share content should be available", type: .error)
-            return
-        }
         switch kind {
         case .actionLink(let actionLinkValue):
             showDataExtractor(for: actionLinkValue)

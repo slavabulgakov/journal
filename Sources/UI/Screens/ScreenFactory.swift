@@ -5,10 +5,10 @@ import SwiftUI
 @MainActor
 final class ScreenFactory {
     let coreData: CoreData
-    private let shareContent: ShareContent?
+    private let shareContent: ShareContent
     private var context: NSManagedObjectContext { coreData.viewContext }
 
-    init(_ coreData: CoreData, shareContent: ShareContent?) {
+    init(_ coreData: CoreData, shareContent: ShareContent) {
         self.coreData = coreData
         self.shareContent = shareContent
     }

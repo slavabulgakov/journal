@@ -9,7 +9,7 @@ enum FilesData {
 }
 
 final class EditFieldViewModel: BaseViewModel, Identifiable {
-    let shareContent: ShareContent?
+    let shareContent: ShareContent
     let context: NSManagedObjectContext
     @Published var kind: Kind
     @Published var title: String
@@ -35,7 +35,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     private weak var delegate: EditFieldViewModelDelegate?
 
     init(
-        shareContent: ShareContent?,
+        shareContent: ShareContent,
         field: Field,
         context: NSManagedObjectContext,
         delegate: EditFieldViewModelDelegate
@@ -50,7 +50,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         _kinds.update(with: kind)
     }
 
-    init(shareContent: ShareContent?, context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
+    init(shareContent: ShareContent, context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
         self.shareContent = shareContent
         self.id = UUID()
         self.title = ""

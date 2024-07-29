@@ -1,16 +1,17 @@
 import UIKit
 
-final class ShareContentImplementation: ShareContent {
-    private(set) var text = ""
-    private(set) var fileURLs = [URL]()
-    private(set) var images = [UIImage]()
-    private var loadTask: Task<Void, Never>?
-
-    private func load(_ items: [ShareContentItem]) {
-        text = items.compactMap(\.text).joined(separator: "\n")
-        fileURLs = items.compactMap(\.fileURL)
-        images = items.compactMap(\.image)
+final class ShareContentImplementation: ShareContent, @unchecked Sendable {
+    private struct State {
+        var text = ""
+        var fileURLs = [URL]()
+        var images = [UIImage]()
+        var loadTask: Task<Void, Never>?
     }
+    private var state: ManagedCriticalState<State> = ManagedCriticalState(State())
+    var text: String { state.state.text }
+    var fileURLs: [URL] { state.state.fileURLs }
+    var images: [UIImage] { state.state.images }
+    private var loadTask: Task<Void, Never>?
 
     func load(_ extensionContext: NSExtensionContext?, onLoaded: @escaping @MainActor () -> Void) {
         loadTask = Task {
@@ -35,13 +36,11 @@ final class ShareContentImplementation: ShareContent {
                     items.append(item)
                 }
 
-                do {
-                    try await Task.sleep(nanoseconds: 5 * NSEC_PER_SEC)
-                } catch {
-                    return
+                state.withLock { [items] state in
+                    state.text = items.compactMap(\.text).joined(separator: "\n")
+                    state.fileURLs = items.compactMap(\.fileURL)
+                    state.images = items.compactMap(\.image)
                 }
-
-                load(items)
                 onLoaded()
             }
         }

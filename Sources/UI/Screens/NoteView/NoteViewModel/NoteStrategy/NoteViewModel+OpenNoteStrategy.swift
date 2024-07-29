@@ -9,12 +9,12 @@ extension NoteViewModel {
         var entity: Note? { note }
         private let coordinator: NoteViewCoordinator
         private let coreData: CoreData
-        private let shareContent: ShareContent?
+        private let shareContent: ShareContent
         private var note: Note
         private var cancellable: AnyCancellable?
         private var context: NSManagedObjectContext { coreData.viewContext }
 
-        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, shareContent: ShareContent?) {
+        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, shareContent: ShareContent) {
             self.note = note
             self.coordinator = coordinator
             self.coreData = coreData

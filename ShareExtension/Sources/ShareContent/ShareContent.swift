@@ -1,6 +1,6 @@
 import UIKit
 
-protocol ShareContent {
+protocol ShareContent: Sendable {
     var text: String { get }
     var fileURLs: [URL] { get }
     var images: [UIImage] { get }
@@ -8,4 +8,16 @@ protocol ShareContent {
     @MainActor
     func load(_ extensionContext: NSExtensionContext?, onLoaded: @escaping @MainActor () -> Void)
     func stopLoading()
+}
+
+final class StubShareContent: ShareContent {
+    let text = ""
+    let fileURLs = [URL]()
+    let images = [UIImage]()
+
+    func load(_ extensionContext: NSExtensionContext?, onLoaded: @escaping @MainActor () -> Void) {
+    }
+    
+    func stopLoading() {
+    }
 }

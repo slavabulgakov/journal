@@ -259,6 +259,10 @@
 		DEA9DE5C2C28B982009F4255 /* WebViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA9DE5B2C28B982009F4255 /* WebViewModel.swift */; };
 		DEAA0EB22C0CA32C00A3619E /* SchemesListViewModel+SchemeListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA0EB12C0CA32C00A3619E /* SchemesListViewModel+SchemeListItem.swift */; };
 		DEB831982B9C38E000966944 /* MainActor+Assume.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB831972B9C38E000966944 /* MainActor+Assume.swift */; };
+		DEB99C752C57DCF500A15D15 /* ManagedCriticalState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB99C742C57DCF500A15D15 /* ManagedCriticalState.swift */; };
+		DEB99C762C57DCF500A15D15 /* ManagedCriticalState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB99C742C57DCF500A15D15 /* ManagedCriticalState.swift */; };
+		DEB99C782C57DD5300A15D15 /* os_unfair_lock_t+Convenience.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB99C772C57DD5300A15D15 /* os_unfair_lock_t+Convenience.swift */; };
+		DEB99C792C57DD5300A15D15 /* os_unfair_lock_t+Convenience.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB99C772C57DD5300A15D15 /* os_unfair_lock_t+Convenience.swift */; };
 		DEBAE6922C14E00A008D89F0 /* FieldViewModel+Kind.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBAE6912C14E00A008D89F0 /* FieldViewModel+Kind.swift */; };
 		DEBAE6982C15D640008D89F0 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBAE6972C15D640008D89F0 /* SearchViewModel.swift */; };
 		DEBAE69C2C15E868008D89F0 /* SearchViewModel+SearchListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBAE69B2C15E868008D89F0 /* SearchViewModel+SearchListItem.swift */; };
@@ -457,6 +461,8 @@
 		DEA9DE5B2C28B982009F4255 /* WebViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewModel.swift; sourceTree = "<group>"; };
 		DEAA0EB12C0CA32C00A3619E /* SchemesListViewModel+SchemeListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SchemesListViewModel+SchemeListItem.swift"; sourceTree = "<group>"; };
 		DEB831972B9C38E000966944 /* MainActor+Assume.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MainActor+Assume.swift"; sourceTree = "<group>"; };
+		DEB99C742C57DCF500A15D15 /* ManagedCriticalState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedCriticalState.swift; sourceTree = "<group>"; };
+		DEB99C772C57DD5300A15D15 /* os_unfair_lock_t+Convenience.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "os_unfair_lock_t+Convenience.swift"; sourceTree = "<group>"; };
 		DEBAE6912C14E00A008D89F0 /* FieldViewModel+Kind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FieldViewModel+Kind.swift"; sourceTree = "<group>"; };
 		DEBAE6972C15D640008D89F0 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
 		DEBAE69B2C15E868008D89F0 /* SearchViewModel+SearchListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SearchViewModel+SearchListItem.swift"; sourceTree = "<group>"; };
@@ -609,6 +615,8 @@
 				DEF777BE2B8E589B00E0A61E /* SourceLocationError.swift */,
 				DE22433C2C4064E6007AB5FC /* String+Extensions */,
 				DEF018662C4D5F3300CBEC75 /* URL+IsValid.swift */,
+				DEB99C742C57DCF500A15D15 /* ManagedCriticalState.swift */,
+				DEB99C772C57DD5300A15D15 /* os_unfair_lock_t+Convenience.swift */,
 			);
 			path = Util;
 			sourceTree = "<group>";
@@ -1210,6 +1218,7 @@
 				76DE5C6529C2350700923F0D /* Action.swift in Sources */,
 				DEF4B5FE2AC41BC000A06A94 /* UserDefaults+appGroup.swift in Sources */,
 				DE041C082BBDBF6B0092D8DF /* TrashViewModel.swift in Sources */,
+				DEB99C782C57DD5300A15D15 /* os_unfair_lock_t+Convenience.swift in Sources */,
 				DE2713C12BFB3BE400C378DD /* NoteViewModel+ViewNoteViewModel.swift in Sources */,
 				DEA9DE5C2C28B982009F4255 /* WebViewModel.swift in Sources */,
 				DECAF8042BA6DE7900C7C89F /* SchemesListViewCoordinator.swift in Sources */,
@@ -1225,6 +1234,7 @@
 				DE231FE82C240E9100CCF303 /* EditFieldViewModel+Kind+InputValueViewModel.swift in Sources */,
 				76C5EAC629DC836F009AC1C4 /* Presenter.swift in Sources */,
 				76DE5C6329C234B500923F0D /* Field.swift in Sources */,
+				DEB99C752C57DCF500A15D15 /* ManagedCriticalState.swift in Sources */,
 				DE2713C52BFB3C7A00C378DD /* NoteView+EditNoteView.swift in Sources */,
 				DEC945E52C558933004EE8E5 /* EditFieldView+MakeImportAttachmentButton.swift in Sources */,
 				DEF41A2F2A50BE1300589C6B /* Attachment.swift in Sources */,
@@ -1451,6 +1461,7 @@
 				DE79BD4F2C4BFDFA0008B98B /* String+NonBreakingSpace.swift in Sources */,
 				DE79BCCC2C4BDCA70008B98B /* CoreData.swift in Sources */,
 				DE79BCBF2C4BD2DB0008B98B /* ShareViewController.swift in Sources */,
+				DEB99C792C57DD5300A15D15 /* os_unfair_lock_t+Convenience.swift in Sources */,
 				DE79BCDA2C4BDDCF0008B98B /* String+RemoveFirstSubstring.swift in Sources */,
 				DE79BCE82C4BDE700008B98B /* SearchViewModel.swift in Sources */,
 				DE79BD272C4BF8480008B98B /* SchemesListStrategy.swift in Sources */,
@@ -1477,6 +1488,7 @@
 				DE79BCDC2C4BDDE30008B98B /* FoldersListViewCoordinator.swift in Sources */,
 				DE79BD422C4BFD1A0008B98B /* TextViewModel.swift in Sources */,
 				DE79BD502C4BFDFF0008B98B /* PlaceholderTextView.swift in Sources */,
+				DEB99C762C57DCF500A15D15 /* ManagedCriticalState.swift in Sources */,
 				DE79BCF82C4BDF010008B98B /* FolderView.swift in Sources */,
 				DE79BCF22C4BDEDC0008B98B /* NoteViewModel+AddNoteStrategy.swift in Sources */,
 				DE79BD2B2C4BF8660008B98B /* SearchViewModel+SearchListSection.swift in Sources */,

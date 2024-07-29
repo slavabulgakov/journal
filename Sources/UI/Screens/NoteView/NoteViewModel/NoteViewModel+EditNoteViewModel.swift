@@ -25,9 +25,9 @@ extension NoteViewModel {
 
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
-        private let shareContent: ShareContent?
+        private let shareContent: ShareContent
 
-        init(title: String, data: Data?, context: NSManagedObjectContext, coordinator: NoteViewCoordinator, shareContent: ShareContent?) {
+        init(title: String, data: Data?, context: NSManagedObjectContext, coordinator: NoteViewCoordinator, shareContent: ShareContent) {
             self.title = title
             self.input = data
             self.context = context
