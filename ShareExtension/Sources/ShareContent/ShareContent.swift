@@ -10,7 +10,7 @@ protocol ShareContent: Sendable {
     func stopLoading()
 }
 
-final class StubShareContent: ShareContent {
+final class EmptyShareContent: ShareContent {
     let text = ""
     let fileURLs = [URL]()
     let images = [UIImage]()
