@@ -51,10 +51,10 @@ final class DataExtractorViewModel: BaseViewModel {
     private let coordinator: BaseModalCoordinator<[String: String]>
     private var cancellables = [AnyCancellable]()
 
-    init(actionLink: ActionLink, coordinator: BaseModalCoordinator<[String: String]>, shareContent: ShareContent) {
+    init(actionLink: ActionLink, coordinator: BaseModalCoordinator<[String: String]>, text: String) {
         self.actionLink = actionLink
         self.coordinator = coordinator
-        text = shareContent.text
+        self.text = text
     }
 
     @MainActor

@@ -9,7 +9,7 @@ enum FilesData {
 }
 
 final class EditFieldViewModel: BaseViewModel, Identifiable {
-    let shareContent: ShareContent
+    let externalContent: ExternalContent
     let context: NSManagedObjectContext
     @Published var kind: Kind
     @Published var title: String
@@ -35,12 +35,12 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     private weak var delegate: EditFieldViewModelDelegate?
 
     init(
-        shareContent: ShareContent,
+        externalContent: ExternalContent,
         field: Field,
         context: NSManagedObjectContext,
         delegate: EditFieldViewModelDelegate
     ) throws {
-        self.shareContent = shareContent
+        self.externalContent = externalContent
         self.id = field.id
         self.title = field.title
         kind = try Kind(field.kind, context: context)
@@ -50,8 +50,8 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         _kinds.update(with: kind)
     }
 
-    init(shareContent: ShareContent, context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
-        self.shareContent = shareContent
+    init(externalContent: ExternalContent, context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
+        self.externalContent = externalContent
         self.id = UUID()
         self.title = ""
         kind = .text(.init(value: ""))
@@ -125,14 +125,48 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
-    func isPasteButtonShown(for link: Kind.ActionLinkValue) -> Bool {
+    var isPasteButtonShown: Bool {
+        switch kind {
+        case .actionLink(let link):
+            return isPasteButtonShown(for: link) && externalContent.hasContentConforming(TextRequest())
+        case .attachment:
+            return externalContent.hasContentConforming(FilesRequest())
+        case .text, .note:
+            return externalContent.hasContentConforming(TextRequest())
+        case .number, .unsupported:
+            return false
+        }
+    }
+
+    private func isPasteButtonShown(for link: Kind.ActionLinkValue) -> Bool {
         let regexes = Set(link.link.regexes.flatMap(\.namedCapturingGroup))
         let schemes = link.link.schemes.flatMap(\.urlPattern.variables)
         return regexes.intersection(schemes).count > 0
     }
 
-    func showDataExtractor(for actionLinkValue: Kind.ActionLinkValue) {
-        delegate?.showDataExtractor(actionLink: actionLinkValue.link, onExtracted: { result in
+    func paste() {
+        Task {
+            switch kind {
+            case .actionLink(let actionLinkValue):
+                let text = await externalContent.load(TextRequest())
+                showDataExtractor(for: actionLinkValue, text: text)
+            case .attachment:
+                let (urls, images) = await externalContent.load(FilesRequest())
+                if !urls.isEmpty {
+                    addAttachmentIfNeeded(from: .success(.urls(urls)))
+                } else if !images.isEmpty {
+                    addAttachmentIfNeeded(from: .success(.images(images)))
+                }
+            case .text(let valueViewMode), .note(let valueViewMode):
+                valueViewMode.value = await externalContent.load(TextRequest())
+            case .number, .unsupported:
+                return
+            }
+        }
+    }
+
+    private func showDataExtractor(for actionLinkValue: Kind.ActionLinkValue, text: String) {
+        delegate?.showDataExtractor(actionLink: actionLinkValue.link, text: text, onExtracted: { result in
             for (variable, value) in result {
                 actionLinkValue.values.first(where: { $0.variable == variable })?.value = value
             }

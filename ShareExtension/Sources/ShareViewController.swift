@@ -3,18 +3,16 @@ import UIKit
 final class ShareViewController: UINavigationController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        let shareContent = ShareContentImplementation()
-        let factory = ScreenFactory(CoreData(), shareContent: shareContent)
-        setViewControllers([ShareRootViewController(shareContent: shareContent, rootViewController: factory.makeFoldersListView())], animated: false)
+        let externalContent = ShareExternalContent(extensionContext)
+        let factory = ScreenFactory(CoreData(), externalContent: externalContent)
+        setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
     }
 }
 
 final class ShareRootViewController: UIViewController {
-    private let shareContent: ShareContent
     private let rootViewController: UIViewController
 
-    init(shareContent: ShareContent, rootViewController: UIViewController) {
-        self.shareContent = shareContent
+    init(rootViewController: UIViewController) {
         self.rootViewController = rootViewController
         super.init(nibName: nil, bundle: nil)
     }
@@ -22,10 +20,6 @@ final class ShareRootViewController: UIViewController {
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         nil
-    }
-
-    deinit {
-        shareContent.stopLoading()
     }
 
     override func viewDidLoad() {
@@ -36,14 +30,7 @@ final class ShareRootViewController: UIViewController {
             target: self,
             action: #selector(closeTap)
         )
-        let activityIndicator = UIActivityIndicatorView()
-        navigationItem.leftBarButtonItem = UIBarButtonItem(customView: activityIndicator)
-        activityIndicator.hidesWhenStopped = true
-        activityIndicator.startAnimating()
-        shareContent.load(extensionContext) { [weak self] in
-            activityIndicator.stopAnimating()
-            self?.addContentViewController()
-        }
+        addContentViewController()
     }
 
     private func addContentViewController() {

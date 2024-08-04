@@ -9,7 +9,7 @@ final class NoteViewCoordinator: BaseModalCoordinator<Note> {
         presenter.present(screenFactory.makeQuickLookPreviewController(url: url), withNavigationController: false)
     }
 
-    func showDataExtractor(actionLink: ActionLink, onFill: @escaping ([String: String]) -> Void) {
-        presenter.present(screenFactory.makeDataExtractorView(actionLink: actionLink, onFill: onFill))
+    func showDataExtractor(actionLink: ActionLink, text: String, onFill: @escaping ([String: String]) -> Void) {
+        presenter.present(screenFactory.makeDataExtractorView(actionLink: actionLink, text: text, onFill: onFill))
     }
 }
