@@ -1,11 +1,25 @@
 import UIKit
 
 final class ShareViewController: UINavigationController {
+    private var task: Task<Void, Never>?
+
     override func viewDidLoad() {
         super.viewDidLoad()
         let externalContent = ShareExternalContent(extensionContext)
         let factory = ScreenFactory(CoreData(), externalContent: externalContent)
         setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
+        task = Task { [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in () }) {
+                self?.setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
+            }
+        }
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        task?.cancel()
+        task = nil
+        extensionContext?.cancelRequest(withError: CancelShareExtensionError())
     }
 }
 
@@ -53,6 +67,6 @@ final class ShareRootViewController: UIViewController {
     private func closeTap() {
         extensionContext?.cancelRequest(withError: CancelShareExtensionError())
     }
-
-    private struct CancelShareExtensionError: Error {}
 }
+
+private struct CancelShareExtensionError: Error {}
