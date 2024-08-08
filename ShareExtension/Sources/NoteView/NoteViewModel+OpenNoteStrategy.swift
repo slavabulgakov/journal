@@ -23,8 +23,6 @@ extension NoteViewModel {
             case .edit(let viewModel):
                 viewModel.title = note.title
                 viewModel.input = note.data
-            case .view:
-                break
             }
         }
 
