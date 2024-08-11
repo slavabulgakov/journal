@@ -1,31 +1,29 @@
 import UIKit
 
-struct ExternalContentItem {
-    let text: String?
-    let fileURL: URL?
-    let image: UIImage?
+enum ExternalContentItem {
+    case image(image: UIImage, fileName: String?)
+    case fileURL(URL)
+    case text(String)
+    case data(Data, fileName: String)
 
-    init(_ key: ExternalContentType, object: NSSecureCoding) {
-        var text: String? = nil
-        var fileURL: URL? = nil
-        var image: UIImage? = nil
-        switch key {
-        case .image:
-            image = object as? UIImage
-            fileURL = object as? URL
-        case .movie:
-            fileURL = object as? URL
-        case .text:
-            text = (object as? String) ?? (object as? URL).flatMap({ try? String(contentsOf: $0) })
-        case .url:
-            let url = object as? URL
-            fileURL = url?.isFileURL == true ? url : nil
-            text = url?.isFileURL == false ? url?.absoluteString : nil
-        case .fileURL:
-            fileURL = object as? URL
+    init?(_ type: ExternalContentType, object: NSSecureCoding, fileName: String?) {
+        switch (type, object) {
+        case (.image, let image as UIImage):
+            self = .image(image: image, fileName: fileName)
+        case (.text, let text as String):
+            self = .text(text)
+        case (.text, let url as URL):
+            let text = try? String(contentsOf: url)
+            assert(text != nil)
+            self = .text(text ?? "")
+        case (_, let url as URL):
+            if url.isFileURL {
+                self = .fileURL(url)
+            } else {
+                self = .text(url.absoluteString)
+            }
+        default:
+            return nil
         }
-        self.text = text
-        self.fileURL = fileURL
-        self.image = image
     }
 }

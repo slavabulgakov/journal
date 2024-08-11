@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct ImagePicker: UIViewControllerRepresentable {
-    private let completion: (Result<FilesData, Error>) -> Void
+    private let completion: (Result<AttachmentContent, Error>) -> Void
     
-    init(completion: @escaping (Result<FilesData, Error>) -> Void) {
+    init(completion: @escaping (Result<AttachmentContent, Error>) -> Void) {
         self.completion = completion
     }
     
@@ -24,17 +24,17 @@ struct ImagePicker: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIImagePickerController, context: UIViewControllerRepresentableContext<ImagePicker>) {}
     
     class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        var completion: ((Result<FilesData, Error>) -> Void) = { _ in
+        var completion: ((Result<AttachmentContent, Error>) -> Void) = { _ in
             log(log: "Completion closure should be assigned", type: .error)
         }
         
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
             do {
-                let result: Result<FilesData, Error>
+                let result: Result<AttachmentContent, Error>
                 if let image = info[.originalImage] as? UIImage {
-                    result = .success(.images([image]))
+                    result = .success(.image(image: image, fileName: nil))
                 } else if let url = info[.mediaURL] as? URL {
-                    result = .success(.urls([url]))
+                    result = .success(.fileURL(url))
                 } else {
                     throw JournalError.unexpected()
                 }

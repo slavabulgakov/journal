@@ -298,6 +298,8 @@
 		DEF131462C5FB5C200AAD8A3 /* ExternalContentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF131442C5FB5B300AAD8A3 /* ExternalContentType.swift */; };
 		DEF131482C5FB5DF00AAD8A3 /* ExternalContentRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF131472C5FB5DF00AAD8A3 /* ExternalContentRequest.swift */; };
 		DEF131492C5FB5E800AAD8A3 /* ExternalContentRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF131472C5FB5DF00AAD8A3 /* ExternalContentRequest.swift */; };
+		DEF13F6F2C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF13F6E2C67EE5E00DB4FA3 /* AttachmentContent.swift */; };
+		DEF13F702C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF13F6E2C67EE5E00DB4FA3 /* AttachmentContent.swift */; };
 		DEF2FA7F2C5ECC8200302AEB /* ShareExternalContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF2FA7E2C5ECC8200302AEB /* ShareExternalContent.swift */; };
 		DEF2FA822C5ECDE400302AEB /* ExternalContentItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF2FA812C5ECDE400302AEB /* ExternalContentItem.swift */; };
 		DEF2FA852C5ECE5500302AEB /* PasteboardExternalContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF2FA842C5ECE5500302AEB /* PasteboardExternalContent.swift */; };
@@ -499,6 +501,7 @@
 		DEF131402C5FAEF700AAD8A3 /* FilesRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesRequest.swift; sourceTree = "<group>"; };
 		DEF131442C5FB5B300AAD8A3 /* ExternalContentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalContentType.swift; sourceTree = "<group>"; };
 		DEF131472C5FB5DF00AAD8A3 /* ExternalContentRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalContentRequest.swift; sourceTree = "<group>"; };
+		DEF13F6E2C67EE5E00DB4FA3 /* AttachmentContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentContent.swift; sourceTree = "<group>"; };
 		DEF2FA7E2C5ECC8200302AEB /* ShareExternalContent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShareExternalContent.swift; sourceTree = "<group>"; };
 		DEF2FA812C5ECDE400302AEB /* ExternalContentItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ExternalContentItem.swift; sourceTree = "<group>"; };
 		DEF2FA842C5ECE5500302AEB /* PasteboardExternalContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardExternalContent.swift; sourceTree = "<group>"; };
@@ -1122,6 +1125,7 @@
 				DE4359912BBB2A1200061986 /* Managed+Duplicatable&Deletable.swift */,
 				DE2243372C406400007AB5FC /* String+Extensions */,
 				DE79BD152C4BF6660008B98B /* NSNotification.Name+Extension.swift */,
+				DEF13F6E2C67EE5E00DB4FA3 /* AttachmentContent.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -1335,6 +1339,7 @@
 				766481A529C2110500F0FE1C /* ScreenFactory.swift in Sources */,
 				DE0B81432B89C910009D0030 /* Collection+safe.swift in Sources */,
 				DE32D30F2C566B7E00DA3FFD /* EditFieldViewModel+OpenSettingsApp.swift in Sources */,
+				DEF13F6F2C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */,
 				DE507EF72C0DA15F0097F576 /* NotesListViewStrategy.swift in Sources */,
 				760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift in Sources */,
 				76DE5C5829C2323800923F0D /* NoteViewModel.swift in Sources */,
@@ -1491,6 +1496,7 @@
 				DE79BCFA2C4BDF0D0008B98B /* ActionLinksListViewModel.swift in Sources */,
 				DE79BCF52C4BDEEE0008B98B /* DataExtractorView.swift in Sources */,
 				DE79BCD42C4BDD870008B98B /* CoreData+FileManager.swift in Sources */,
+				DEF13F702C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */,
 				DEF018592C4D309200CBEC75 /* NoteView.swift in Sources */,
 				DE79BD202C4BF7DA0008B98B /* TransformationsViewModel.swift in Sources */,
 				DE79BD122C4BF5F20008B98B /* NotesListViewStrategy.swift in Sources */,

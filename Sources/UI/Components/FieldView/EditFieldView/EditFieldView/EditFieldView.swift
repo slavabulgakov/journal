@@ -77,7 +77,7 @@ struct EditFieldView: View {
             }
         case .attachment(let value):
             InputWrapperView(viewModel: value) {
-                makeImportAttachmentButton(value: $0)
+                makeAttachmentView(value: $0)
             }
         case .unsupported:
             EmptyView()

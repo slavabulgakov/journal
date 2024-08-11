@@ -2,12 +2,6 @@ import SwiftUI
 import CoreData
 import PhotosUI
 
-enum FilesData {
-    case images([UIImage])
-    case urls([URL])
-    case data(Data, fileName: String)
-}
-
 final class EditFieldViewModel: BaseViewModel, Identifiable {
     let externalContent: ExternalContent
     let context: NSManagedObjectContext
@@ -73,23 +67,24 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         })
     }
 
-    func addAttachmentIfNeeded(from result: Result<[URL], Error>) {
-        addAttachmentIfNeeded(from: result.map({ .urls($0) }))
+    func addAttachment(_ result: Result<[URL], Error>) {
+        let result = result.flatMap { urls in
+            urls.first.map(AttachmentContent.fileURL).map(Result.success) ?? .failure(JournalError.unexpected())
+        }
+        addAttachment(result)
     }
 
-    func addAttachmentIfNeeded(from result: Result<FilesData, Error>) {
+    func addAttachment(_ result: Result<AttachmentContent, Error>) {
         run {
+            let attachment = try annotateError(result.get())
             guard case .attachment(let value) = kind else { throw JournalError.unexpected()}
-            let result = try annotateError(result.get())
             let data: Data
             let fileName: String
-            switch result {
-            case .images(let images):
-                let image = try images.first.unwrap()
+            switch attachment {
+            case .image(let image, let name):
                 data = try image.jpegData(compressionQuality: 0.9).unwrap()
-                fileName = UUID().uuidString + ".jpg"
-            case .urls(let urls):
-                let url = try urls.first.unwrap()
+                fileName = name ?? UUID().uuidString + ".jpg"
+            case .fileURL(let url):
                 fileName = url.lastPathComponent
                 data = try annotateError(Data(contentsOf: url))
             case .data(let d, let f):
@@ -151,12 +146,8 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
                 let text = await externalContent.load(TextRequest())
                 showDataExtractor(for: actionLinkValue, text: text)
             case .attachment:
-                let (urls, images) = await externalContent.load(FilesRequest())
-                if !urls.isEmpty {
-                    addAttachmentIfNeeded(from: .success(.urls(urls)))
-                } else if !images.isEmpty {
-                    addAttachmentIfNeeded(from: .success(.images(images)))
-                }
+                let content = await externalContent.load(FilesRequest())
+                addAttachment(content.map(Result.success) ?? .failure(JournalError.unexpected()))
             case .text(let valueViewMode), .note(let valueViewMode):
                 valueViewMode.value = await externalContent.load(TextRequest())
             case .number, .unsupported:

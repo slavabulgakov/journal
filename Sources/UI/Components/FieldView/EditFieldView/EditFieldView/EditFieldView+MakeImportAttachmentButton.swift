@@ -2,7 +2,7 @@ import SwiftUI
 
 extension EditFieldView {
     @ViewBuilder
-    func makeImportAttachmentButton(value: Binding<Attachment?>) -> some View {
+    func makeAttachmentView(value: Binding<Attachment?>) -> some View {
         if #available(iOS 16.0, *) {
             makeButton(value: value)
         } else {
@@ -28,9 +28,9 @@ extension EditFieldView {
                 cameraIsShown.toggle()
             }
         }
-        .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.addAttachmentIfNeeded)
-        .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachmentIfNeeded)
-        .fullScreenCover(isPresented: $cameraIsShown, content: { ImagePicker(completion: viewModel.addAttachmentIfNeeded).ignoresSafeArea(.all) })
+        .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.addAttachment)
+        .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachment)
+        .fullScreenCover(isPresented: $cameraIsShown, content: { ImagePicker(completion: viewModel.addAttachment).ignoresSafeArea(.all) })
         .alert("The gallery access required.", isPresented: $settingsAlertIsShown, actions: {
             Button("Yes", action: { viewModel.openSettingsApp() })
             Button("No", role: .cancel, action: {})

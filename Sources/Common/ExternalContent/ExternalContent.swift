@@ -26,7 +26,7 @@ extension ExternalContent {
                 group.addTask {
                     do {
                         let object = try await provider.loadItem(forTypeIdentifier: type.rawValue)
-                        return ExternalContentItem(type, object: object)
+                        return ExternalContentItem(type, object: object, fileName: provider.suggestedName)
                     } catch {
                         log(error, type: .error)
                         return nil
