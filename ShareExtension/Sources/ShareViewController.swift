@@ -8,8 +8,9 @@ final class ShareViewController: UINavigationController {
         let externalContent = ShareExternalContent(extensionContext)
         let factory = ScreenFactory(CoreData(), externalContent: externalContent)
         setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
-        task = Task { [weak self] in
+        task = Task { [weak self, weak factory] in
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in () }) {
+                guard let factory else { return }
                 self?.setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
             }
         }
