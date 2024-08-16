@@ -19,6 +19,6 @@ enum Constants {
     static let deletedByUserFieldName = "deletedByUser"
 }
 
-func processEnvironmentVariable(for key: String) -> String? {
+private func processEnvironmentVariable(for key: String) -> String? {
     ProcessInfo.processInfo.environment[key]
 }

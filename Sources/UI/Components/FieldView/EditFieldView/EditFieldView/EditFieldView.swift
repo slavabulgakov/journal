@@ -9,11 +9,6 @@ protocol InputWrapperViewModel: ObservableObject {
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
     @State private var actionSheetIsShown = false
-    @State var filePickerIsShown = false
-    @State var attachmentActionSheetIsShown = false
-    @State var photoPickerIsShown = false
-    @State var settingsAlertIsShown = false
-    @State var cameraIsShown = false
 
     var body: some View {
         Section {
@@ -76,9 +71,7 @@ struct EditFieldView: View {
                 TextEditor(text: $0).frame(minHeight: 50)
             }
         case .attachment(let value):
-            InputWrapperView(viewModel: value) {
-                makeAttachmentView(value: $0)
-            }
+            AttachmentView(viewModel: value)
         case .unsupported:
             EmptyView()
         }

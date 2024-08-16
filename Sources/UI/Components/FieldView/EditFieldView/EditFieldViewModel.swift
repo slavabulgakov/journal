@@ -20,7 +20,12 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         run {
             let fetchRequest = ActionLink.makeDefaultFetchRequest()
             let entities = try self.context.fetch(fetchRequest)
-            let array = [.text(.init(value: "")), .number(.init(value: "")), .note(.init(value: "")), .attachment(.init(attachment: nil))] + entities.map({ Kind.actionLink(.init(link: $0, values: [])) })
+            let array = [
+                .text(.init(value: "")),
+                .number(.init(value: "")),
+                .note(.init(value: "")),
+                .attachment(.init(context: context, attachment: nil))
+            ] + entities.map({ Kind.actionLink(.init(link: $0, values: [])) })
             _kinds.formUnion(Set<Kind>(array))
             return Array(_kinds)
         } ?? []
@@ -67,59 +72,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         })
     }
 
-    func addAttachment(_ result: Result<[URL], Error>) {
-        let result = result.flatMap { urls in
-            urls.first.map(AttachmentContent.fileURL).map(Result.success) ?? .failure(JournalError.unexpected())
-        }
-        addAttachment(result)
-    }
-
-    func addAttachment(_ result: Result<AttachmentContent, Error>) {
-        run {
-            let attachment = try annotateError(result.get())
-            guard case .attachment(let value) = kind else { throw JournalError.unexpected()}
-            let data: Data
-            let fileName: String
-            switch attachment {
-            case .image(let image, let name):
-                data = try image.jpegData(compressionQuality: 0.9).unwrap()
-                fileName = name ?? UUID().uuidString + ".jpg"
-            case .fileURL(let url):
-                fileName = url.lastPathComponent
-                data = try annotateError(Data(contentsOf: url))
-            case .data(let d, let f):
-                data = d
-                fileName = f
-            }
-            if let attachment = value.value {
-                context.delete(attachment)
-            }
-            value.value = Attachment.insert(context: context, data: data, fileName: fileName)
-        }
-    }
-    
-    func requestGalleryAuthorizationIfNeeded(onSuccess: @escaping () -> Void, onDenied: @escaping () -> Void) {
-        switch PHPhotoLibrary.authorizationStatus(for: .readWrite) {
-        case .authorized, .limited:
-            onSuccess()
-        case .notDetermined:
-            PHPhotoLibrary.requestAuthorization(for: .readWrite) { status in
-                switch status {
-                case .authorized, .limited:
-                    onSuccess()
-                case .notDetermined, .restricted, .denied:
-                    break
-                @unknown default:
-                    break
-                }
-            }
-        case .denied, .restricted:
-            onDenied()
-        @unknown default:
-            break
-        }
-    }
-
     var isPasteButtonShown: Bool {
         switch kind {
         case .actionLink(let link):
@@ -145,9 +97,9 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             case .actionLink(let actionLinkValue):
                 let text = await externalContent.load(TextRequest())
                 showDataExtractor(for: actionLinkValue, text: text)
-            case .attachment:
+            case .attachment(let value):
                 let content = await externalContent.load(FilesRequest())
-                addAttachment(content.map(Result.success) ?? .failure(JournalError.unexpected()))
+                value.addAttachment(content.map(Result.success) ?? .failure(JournalError.unexpected()))
             case .text(let valueViewMode), .note(let valueViewMode):
                 valueViewMode.value = await externalContent.load(TextRequest())
             case .number, .unsupported:
