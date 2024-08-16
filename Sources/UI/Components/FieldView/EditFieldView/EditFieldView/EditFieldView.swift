@@ -1,11 +1,6 @@
 import SwiftUI
 import CoreData
 
-protocol InputWrapperViewModel: ObservableObject {
-    associatedtype T
-    var value: T { get set }
-}
-
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
     @State private var actionSheetIsShown = false
