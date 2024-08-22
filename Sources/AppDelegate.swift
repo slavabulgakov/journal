@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func setupDebug() {
-        #if !PRODUCTION
+        #if DEBUG
         NotificationCenter.default.addObserver(forName: .detectedMotionShake, object: nil, queue: .main, using: { [weak window, weak factory] _ in
             MainActor.assumeOn {
                 guard let vc = factory?.makeDebugPanel() else { return }

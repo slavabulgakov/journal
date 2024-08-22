@@ -7,10 +7,10 @@ enum Constants {
     static let isCloudKitSyncDisabled = "is_cloud_kit_sync_disabled"
     static let isCloudKitSyncDisabledByProcessArgument = processEnvironmentVariable(for: "isCloudKitSyncDisabled") == "1"
     static let isSettingUpDefaultDBDisabled = processEnvironmentVariable(for: "isSettingUpDefaultDBDisabled") == "1"
-#if PRODUCTION
-    static let removeDeduplicatedRecordsInterval = TimeInterval(2 * 30 * 24 * 60 * 60) // 2 months
-#else
+#if DEBUG
     static let removeDeduplicatedRecordsInterval = TimeInterval(60)
+#else
+    static let removeDeduplicatedRecordsInterval = TimeInterval(2 * 30 * 24 * 60 * 60) // 2 months
 #endif
     static let cloudKitLastExportDateKey = "cloud_kit_last_export_date"
     static let cloudKitLastImportDateKey = "cloud_kit_last_import_date"
