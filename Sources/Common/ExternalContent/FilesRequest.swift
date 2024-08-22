@@ -1,5 +1,3 @@
-import UIKit
-
 struct FilesRequest: ExternalContentRequest {
     let types: [ExternalContentType] = [.image, .movie, .fileURL]
     let excludedTypes = [ExternalContentType]()

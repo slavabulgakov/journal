@@ -3,7 +3,7 @@ import Foundation
 import CoreData
 
 extension NoteViewModel {
-    final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
+    final class OpenNoteStrategy: NoteStrategy, EntityListener {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
         var isCancelButtonShown: Bool { mode.value.isEditMode }
         var entity: Note? { note }
