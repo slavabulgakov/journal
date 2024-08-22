@@ -14,6 +14,15 @@ final class ShareViewController: UINavigationController {
                 self?.setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
             }
         }
+
+        #if DEBUG
+        NotificationCenter.default.addObserver(forName: .detectedMotionShake, object: nil, queue: .main, using: { [weak self, weak factory] _ in
+            MainActor.assumeOn {
+                guard let vc = factory?.makeDebugPanel() else { return }
+                self?.present(vc, animated: true)
+            }
+        })
+        #endif
     }
 
     override func viewDidDisappear(_ animated: Bool) {
@@ -22,6 +31,15 @@ final class ShareViewController: UINavigationController {
         task = nil
         extensionContext?.cancelRequest(withError: CancelShareExtensionError())
     }
+
+    #if DEBUG
+    public override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
+        if motion == .motionShake {
+            NotificationCenter.default.post(name: .detectedMotionShake, object: nil)
+        }
+        super.motionEnded(motion, with: event)
+    }
+    #endif
 }
 
 final class ShareRootViewController: UIViewController {
