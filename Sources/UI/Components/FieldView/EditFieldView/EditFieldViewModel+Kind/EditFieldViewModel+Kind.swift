@@ -7,16 +7,17 @@ extension EditFieldViewModel {
         case number(InputValueViewModel)
         case note(InputValueViewModel)
         case actionLink(ActionLinkValue)
-        case attachment(AttachmentValue)
+        case attachment(AttachmentViewModel)
         case unsupported
 
+        @MainActor
         init(_ kind: Field.Kind, context: NSManagedObjectContext) throws {
             switch kind {
             case .text(let text): self = .text(InputValueViewModel(value: text))
             case .number(let text): self = .number(InputValueViewModel(value: text))
             case .note(let text): self = .note(InputValueViewModel(value: text))
             case .attachment(let attachment):
-                let value = AttachmentValue(attachment: nil)
+                let value = AttachmentViewModel(context: context, attachment: nil)
                 if let attachmentId = attachment?.id {
                     let fetchRequest = Attachment.makeDefaultFetchRequest()
                     fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)

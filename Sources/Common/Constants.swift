@@ -5,12 +5,12 @@ enum Constants {
     static let dbName = "Journal"
     static let cloudKitContainerIdentifier = "iCloud.com.slavabulgakov.Journal1"
     static let isCloudKitSyncDisabled = "is_cloud_kit_sync_disabled"
-    static let isCloudKitSyncDisabledByProcessArgument = processArgumentValue(for: "-isCloudKitSyncDisabled") == "1"
-    static let isSettingUpDefaultDBDisabled = processArgumentValue(for: "-isSettingUpDefaultDBDisabled") == "1"
-#if PRODUCTION
-    static let removeDeduplicatedRecordsInterval = TimeInterval(2 * 30 * 24 * 60 * 60) // 2 months
-#else
+    static let isCloudKitSyncDisabledByProcessArgument = processEnvironmentVariable(for: "isCloudKitSyncDisabled") == "1"
+    static let isSettingUpDefaultDBDisabled = processEnvironmentVariable(for: "isSettingUpDefaultDBDisabled") == "1"
+#if DEBUG
     static let removeDeduplicatedRecordsInterval = TimeInterval(60)
+#else
+    static let removeDeduplicatedRecordsInterval = TimeInterval(2 * 30 * 24 * 60 * 60) // 2 months
 #endif
     static let cloudKitLastExportDateKey = "cloud_kit_last_export_date"
     static let cloudKitLastImportDateKey = "cloud_kit_last_import_date"
@@ -19,9 +19,6 @@ enum Constants {
     static let deletedByUserFieldName = "deletedByUser"
 }
 
-private func processArgumentValue(for key: String) -> String? {
-    let arguments = ProcessInfo.processInfo.arguments
-    guard let index = arguments.firstIndex(where: { $0 == key }),
-          index + 1 < arguments.count - 1 else { return nil }
-    return arguments[index + 1]
+private func processEnvironmentVariable(for key: String) -> String? {
+    ProcessInfo.processInfo.environment[key]
 }

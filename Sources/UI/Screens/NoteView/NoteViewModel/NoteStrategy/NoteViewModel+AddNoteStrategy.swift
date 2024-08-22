@@ -5,15 +5,16 @@ extension NoteViewModel {
     final class AddNoteStrategy: NoteStrategy {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
         let folder: Folder?
+        let isCancelButtonShown = true
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
 
-        init(_ context: NSManagedObjectContext, folder: Folder?, coordinator: NoteViewCoordinator) {
+        init(_ context: NSManagedObjectContext, folder: Folder?, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
             self.folder = folder
             self.context = context
             self.coordinator = coordinator
             let template = folder?.template
-            mode = CurrentValueSubject(.edit(.init(title: template?.title ?? "New note", data: template?.data, context: context, coordinator: coordinator)))
+            mode = CurrentValueSubject(.edit(.init(title: template?.title ?? "New note", data: template?.data, context: context, coordinator: coordinator, externalContent: externalContent)))
         }
 
         func edit() {}

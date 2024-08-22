@@ -4,6 +4,7 @@ import Foundation
 @MainActor
 protocol NoteStrategy: AnyObject {
     var mode: CurrentValueSubject<NoteViewModel.Mode, Never> { get }
+    var isCancelButtonShown: Bool { get }
     func edit()
     func save() throws
     func cancel()

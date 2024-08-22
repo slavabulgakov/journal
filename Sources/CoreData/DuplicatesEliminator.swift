@@ -1,6 +1,8 @@
 import CoreData
 import Combine
 
+// Идея реализации дедупликации взята отсюда  https://developer.apple.com/documentation/coredata/sharing_core_data_objects_between_icloud_users#4336852
+// так же детально описал источники в Obsidian
 final class DuplicatesEliminator {
     private let appTransactionAuthorName = "app"
     private let defaults = UserDefaults.appGroup
@@ -36,20 +38,20 @@ final class DuplicatesEliminator {
     private init(_ persistentContainer: NSPersistentContainer) {
         self.persistentContainer = persistentContainer
 
-        let persistentStoreRemoteChangeTask = Task {
+        let persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
-                fetchPersistentHistory()
+                self?.fetchPersistentHistory()
             }
         }
         cancellables.insert(AnyCancellable(persistentStoreRemoteChangeTask.cancel))
 
-        let eventChangedNotificationTask = Task {
+        let eventChangedNotificationTask = Task { [weak self] in
             let notifications = NotificationCenter
                 .default
                 .notifications(named: NSPersistentCloudKitContainer.eventChangedNotification, object: persistentContainer)
                 .compactMap({ PersistentCloudKitContainerEvent($0) })
             for await event in notifications {
-                removeOldDeduplicatedRecords(event)
+                self?.removeOldDeduplicatedRecords(event)
             }
         }
         cancellables.insert(AnyCancellable(eventChangedNotificationTask.cancel))

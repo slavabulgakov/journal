@@ -17,7 +17,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 tap: { [weak self] in
                     guard let self else { return }
                     coordinator.editScheme(entity) { [weak self] in
-                        self?.fetchIfNeeded()
+                        self?.fetch()
                     }
                 },
                 delete: { [weak self] in
@@ -42,9 +42,6 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     var transformationsRowText: String {
         "Transformations (\(variablesTransformations.map(\.transformations.count).reduce(0, +)))"
     }
-    private var savedVariablesTransformations: [ActionLink.VariableTransformations] {
-        entity?.variablesTransformations ?? []
-    }
     private let coordinator: ActionLinkViewCoordinator
     private let context: NSManagedObjectContext
     @Published private(set) var regexListItems = [String]() {
@@ -57,11 +54,6 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
     private var cancellables = [AnyCancellable]()
     private var dataSource: DataSource<Scheme>?
-    private var savedSchemes = [Scheme]() {
-        didSet {
-            checkIsSaved()
-        }
-    }
     private var savedTitle: String {
         entity?.name ?? ""
     }
@@ -84,7 +76,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         dataSource?.$items.sink(receiveValue: { [weak self] items in
             guard let self = self else { return }
             self.schemes = items
-            self.savedSchemes = items
+            checkIsSaved()
         }).store(in: &cancellables)
         $keyboardPickers.flatMap({ keyboards in
             Publishers
@@ -116,8 +108,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         variablesTransformations = Array(result)
     }
 
-    func fetchIfNeeded() {
-        guard isSaved else { return }
+    func fetch() {
         log()
         run {
             try dataSource?.fetch()
@@ -165,10 +156,10 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         let keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
         isSaved = (
             savedTitle == title && 
-            Set(schemes.map(\.id)) == Set(savedSchemes.map(\.id)) &&
+            Set(schemes.map(\.id)) == Set(entity?.schemes.map(\.id) ?? []) &&
             keyboards == savedKeyboards &&
             Set(regexListItems) == Set(savedRegexListItems) &&
-            Set(variablesTransformations) == Set(savedVariablesTransformations)
+            Set(arrayLiteral: variablesTransformations.flatMap(\.transformations)) == Set(arrayLiteral: entity?.variablesTransformations.flatMap(\.transformations) ?? [])
         ) || title.isEmpty
     }
 

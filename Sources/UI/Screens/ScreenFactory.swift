@@ -5,10 +5,12 @@ import SwiftUI
 @MainActor
 final class ScreenFactory {
     private let coreData: CoreData
+    private let externalContent: ExternalContent
     private var context: NSManagedObjectContext { coreData.viewContext }
 
-    init(_ coreData: CoreData) {
+    init(_ coreData: CoreData, externalContent: ExternalContent) {
         self.coreData = coreData
+        self.externalContent = externalContent
     }
 
     func makeFoldersListView() -> UIViewController {
@@ -78,7 +80,7 @@ final class ScreenFactory {
     func makeEditNoteView(_ note: Note) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
-            let strategy = NoteViewModel.OpenNoteStrategy(coreData, note: note, coordinator: coordinator)
+            let strategy = NoteViewModel.OpenNoteStrategy(coreData, note: note, coordinator: coordinator, externalContent: externalContent)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
@@ -88,18 +90,18 @@ final class ScreenFactory {
     func makeAddNoteView(_ folder: Folder?, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
-            let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator)
+            let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator, externalContent: externalContent)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
         }
     }
 
-    func makeDataExtractorView(actionLink: ActionLink, onFill: @escaping ([String: String]) -> Void) -> UIViewController {
+    func makeDataExtractorView(actionLink: ActionLink, text: String, onFill: @escaping ([String: String]) -> Void) -> UIViewController {
         withPresenter { presenter in
             presenter.title = "DataExtractorView"
             let coordinator = BaseModalCoordinator<[String: String]>(presenter, screenFactory: self, onFinish: onFill)
-            let viewModel = DataExtractorViewModel(actionLink: actionLink, text: "", coordinator: coordinator)
+            let viewModel = DataExtractorViewModel(actionLink: actionLink, coordinator: coordinator, text: text)
             return DataExtractorView(viewModel: viewModel)
         }
     }
@@ -184,7 +186,7 @@ final class ScreenFactory {
     func makeQuickLookPreviewController(url: URL) -> UIViewController {
         QuickLookPreviewController(url: url)
     }
-    
+
     func makeDebugPanel() -> UIViewController {
         let vc = withPresenter { presenter in
             let coordinator = DebugPanelViewCoordinatorImplementation(presenter, screenFactory: self)
@@ -194,7 +196,7 @@ final class ScreenFactory {
         }
         return UINavigationController(rootViewController: vc)
     }
-    
+
     func makeDebugDuplicationView() -> UIViewController {
         UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
     }

@@ -24,8 +24,9 @@ final class EntityListenersManager {
 
     @MainActor
     private init(_ context: NSManagedObjectContext) {
-        task = Task {
+        task = Task { [weak self] in
             for await changes in NotificationCenter.default.notifications(named: .NSManagedObjectContextObjectsDidChange, object: context).map({ Changes($0) }) {
+                guard let self else { return }
                 let listeners = listeners.compactMap(\.value)
                 let updatedAndRefreshed = changes.updated.union(changes.refreshed)
                 for managedObject in updatedAndRefreshed {

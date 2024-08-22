@@ -25,12 +25,14 @@ extension NoteViewModel {
 
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
+        private let externalContent: ExternalContent
 
-        init(title: String, data: Data?, context: NSManagedObjectContext, coordinator: NoteViewCoordinator) {
+        init(title: String, data: Data?, context: NSManagedObjectContext, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
             self.title = title
             self.input = data
             self.context = context
             self.coordinator = coordinator
+            self.externalContent = externalContent
         }
 
         func loadFields() {
@@ -40,14 +42,14 @@ extension NoteViewModel {
                     return
                 }
                 fields = try JSONDecoder().decode([Field].self, from: input).map({
-                    try EditFieldViewModel(field: $0, context: context, delegate: self)
+                    try EditFieldViewModel(externalContent: externalContent, field: $0, context: context, delegate: self)
                 })
             }
         }
 
         func add() {
             fields.append(
-                EditFieldViewModel(context: context, delegate: self)
+                EditFieldViewModel(externalContent: externalContent, context: context, delegate: self)
             )
         }
 
@@ -85,8 +87,8 @@ extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
         fields.removeAll(where: { $0.id == viewModel.id })
     }
 
-    func showDataExtractor(actionLink: ActionLink, onExtracted: @escaping ([String : String]) -> Void) {
-        coordinator.showDataExtractor(actionLink: actionLink, onFill: onExtracted)
+    func showDataExtractor(actionLink: ActionLink, text: String, onExtracted: @escaping ([String: String]) -> Void) {
+        coordinator.showDataExtractor(actionLink: actionLink, text: text, onFill: onExtracted)
     }
 }
 

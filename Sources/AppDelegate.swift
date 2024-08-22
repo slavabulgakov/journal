@@ -8,7 +8,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private var factory: ScreenFactory?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let factory = ScreenFactory(CoreData())
+        let factory = ScreenFactory(CoreData(), externalContent: PasteboardExternalContent())
         self.factory = factory
         let window = JournalWindow()
         window.rootViewController = factory.makeInitialViewController()
@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func setupDebug() {
-        #if !PRODUCTION
+        #if DEBUG
         NotificationCenter.default.addObserver(forName: .detectedMotionShake, object: nil, queue: .main, using: { [weak window, weak factory] _ in
             MainActor.assumeOn {
                 guard let vc = factory?.makeDebugPanel() else { return }
@@ -33,9 +33,4 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         })
         #endif
     }
-}
-
-extension NSNotification.Name {
-    static let displayableEntityHasBeenDeleted = NSNotification.Name(rawValue: "\(Bundle.main.bundleIdentifier ?? "").reset")
-    static let detectedMotionShake = NSNotification.Name(rawValue: "\(Bundle.main.bundleIdentifier ?? "").motionShake")
 }

@@ -2,11 +2,6 @@ import SwiftUI
 import PhotosUI
 import Combine
 
-struct PhotoData {
-    let fileName: String
-    let data: Data
-}
-
 @available(iOS 16.0, *)
 struct PhotosPickerModifier: ViewModifier {
     @ObservedObject var viewModel: PhotosPickerModifierViewModel
@@ -24,7 +19,7 @@ final class PhotosPickerModifierViewModel: ObservableObject {
     var cancellable: AnyCancellable?
     
     @MainActor
-    init(photoPickerIsShown: Binding<Bool>, completion: @escaping (Result<PhotoData, Error>) -> Void) {
+    init(photoPickerIsShown: Binding<Bool>, completion: @escaping (Result<AttachmentContent, Error>) -> Void) {
         self.photoPickerIsShown = photoPickerIsShown
         cancellable = $item.sink { item in
             guard
@@ -38,7 +33,7 @@ final class PhotosPickerModifierViewModel: ObservableObject {
                     completion(
                         result.flatMap({ data in
                             if let data = data {
-                                return .success(PhotoData(fileName: resource.originalFilename, data: data))
+                                return .success(.data(data, fileName: resource.originalFilename))
                             } else {
                                 return .failure(JournalError.unexpected())
                             }
@@ -53,7 +48,7 @@ final class PhotosPickerModifierViewModel: ObservableObject {
 @available(iOS 16.0, *)
 extension View {
     @MainActor 
-    func photosPicker(isPresented: Binding<Bool>, onCompletion: @escaping (Result<PhotoData, Error>) -> Void) -> some View {
+    func photosPicker(isPresented: Binding<Bool>, onCompletion: @escaping (Result<AttachmentContent, Error>) -> Void) -> some View {
         modifier(PhotosPickerModifier(viewModel: PhotosPickerModifierViewModel(photoPickerIsShown: isPresented, completion: onCompletion)))
     }
 }

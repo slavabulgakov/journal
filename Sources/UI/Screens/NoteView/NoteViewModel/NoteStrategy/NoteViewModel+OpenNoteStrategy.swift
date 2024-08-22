@@ -3,19 +3,22 @@ import Foundation
 import CoreData
 
 extension NoteViewModel {
-    final class OpenNoteStrategy: NoteStrategy, EntityListener, ObservableObject {
+    final class OpenNoteStrategy: NoteStrategy, EntityListener {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
+        var isCancelButtonShown: Bool { mode.value.isEditMode }
         var entity: Note? { note }
         private let coordinator: NoteViewCoordinator
         private let coreData: CoreData
+        private let externalContent: ExternalContent
         private var note: Note
         private var cancellable: AnyCancellable?
         private var context: NSManagedObjectContext { coreData.viewContext }
 
-        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator) {
+        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
             self.note = note
             self.coordinator = coordinator
             self.coreData = coreData
+            self.externalContent = externalContent
             mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator)))
             cancellable = coreData.add(listener: self)
         }
@@ -37,7 +40,7 @@ extension NoteViewModel {
         }
 
         func edit() {
-            mode.value = .edit(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
+            mode.value = .edit(.init(title: note.title, data: note.data, context: context, coordinator: coordinator, externalContent: externalContent))
         }
 
         func save() throws  {

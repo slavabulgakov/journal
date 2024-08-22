@@ -5,29 +5,22 @@ struct NoteView: View {
     @ObservedObject var viewModel: NoteViewModel
 
     var body: some View {
-        Group {
-            switch viewModel.mode {
-            case .view(let viewModel):
-                ViewNoteView(viewModel: viewModel)
-            case .edit(let viewModel):
-                EditNoteView(viewModel: viewModel)
-            }
-        }
-        .navigationBarBackButtonHidden(viewModel.navigationBarBackButtonHidden)
-        .toolbar(content: {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                if viewModel.mode.isEditMode {
-                    Button("Save", action: { viewModel.save() })
-                } else {
-                    Button("Edit", action: { viewModel.edit() })
+        Content(viewModel: viewModel)
+            .navigationBarBackButtonHidden(viewModel.navigationBarBackButtonHidden)
+            .toolbar(content: {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    if viewModel.isEditMode {
+                        Button("Save", action: { viewModel.save() })
+                    } else {
+                        Button("Edit", action: { viewModel.edit() })
+                    }
                 }
-            }
-            ToolbarItem(placement: .navigationBarLeading) {
-                if viewModel.mode.isEditMode {
-                    Button("Cancel", action: { viewModel.cancel() })
+                ToolbarItem(placement: .navigationBarLeading) {
+                    if viewModel.isCancelButtonShown {
+                        Button("Cancel", action: { viewModel.cancel() })
+                    }
                 }
-            }
-        })
-        .errorAlert(error: $viewModel.error)
+            })
+            .errorAlert(error: $viewModel.error)
     }
 }

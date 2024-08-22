@@ -31,7 +31,7 @@ extension FieldViewModel {
 
         private static func fetchActionLink(_ context: NSManagedObjectContext, id: UUID) throws -> ActionLink {
             let fetchRequest = ActionLink.makeDefaultFetchRequest()
-            fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Journal.ActionLink.id), id as CVarArg)
+            fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(ActionLink.id), id as CVarArg)
             return try context.fetch(fetchRequest).first.unwrap()
         }
 
