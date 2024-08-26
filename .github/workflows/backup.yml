@@ -1,0 +1,39 @@
+# Sources:
+#   - https://github.com/jenkins-zh/git-backup-actions/blob/master/entrypoint.sh
+#   - https://github.com/jenkins-zh/git-backup-actions/tree/master
+
+on:
+    push:
+        branches:
+            - main
+            - dev
+            - feature/*
+jobs:
+    backup:
+        name: Backup to bitbucket
+        runs-on: ubuntu-latest
+        steps:
+            - name: Create deploy key to push
+              run: |
+                mkdir ~/.ssh
+                ssh-keyscan -t ed25519 bitbucket.org > ~/.ssh/known_hosts && \
+                ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts && \
+                echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519 && \
+                chmod 400 ~/.ssh/id_ed25519
+            - name: Backup repo
+              run: |
+                cd ..
+                git clone git@github.com:slavabulgakov/journal.git
+                cd -
+                git fetch --all
+                for remote in $(git branch -r | grep -v '\->'); do
+                    branch="${remote#origin/}"
+                    if [ "$(git branch --list "$branch")" ]; then
+                        echo "Branch '$branch' already exists, skipping."
+                    else
+                        git branch --track "$branch" "$remote"
+                    fi
+                done
+                git fetch --all
+                git pull --all
+                git push --mirror git@bitbucket.org:velaskes/journal.git
