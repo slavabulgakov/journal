@@ -1,3 +1,7 @@
+# Sources:
+#   - https://github.com/jenkins-zh/git-backup-actions/blob/master/entrypoint.sh
+#   - https://github.com/jenkins-zh/git-backup-actions/tree/master
+
 on:
     push:
         branches:
