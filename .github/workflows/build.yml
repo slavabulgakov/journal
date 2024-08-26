@@ -1,0 +1,13 @@
+on:
+    push:
+        branches:
+            - feature/Z6w8bhi7-build
+jobs:
+    build:
+        name: Build
+        runs-on: macos-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+            - name: Build
+              run: xcodebuild -list -json
