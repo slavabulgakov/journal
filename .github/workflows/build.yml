@@ -42,11 +42,6 @@ jobs:
                 mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
                 cp $PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
       
-            - uses: yanamura/ios-bump-version@v1
-              with:
-                version: 1.0.0
-                build-number: ${{ github.run_number }}
-      
             - name: Build and archive app
               run: |
                 if [ "`ls -A | grep -i \\.xcworkspace\$`" ]; then filetype_parameter="workspace" && file_to_build="`ls -A | grep -i \\.xcworkspace\$`"; else filetype_parameter="project" && file_to_build="`ls -A | grep -i \\.xcodeproj\$`"; fi
@@ -59,5 +54,5 @@ jobs:
                   -destination "generic/platform=iOS" \
                   CODE_SIGN_IDENTITY="iPhone Distribution" \
                   CODE_SIGN_STYLE=Manual \
-                  PROVISIONING_PROFILE_SPECIFIER=Journal Distribution Provisioning Profile \
+                  PROVISIONING_PROFILE_SPECIFIER="Journal Distribution Provisioning Profile" \
                   archive
