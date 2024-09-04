@@ -59,4 +59,5 @@ jobs:
                   -destination "generic/platform=iOS" \
                   CODE_SIGN_IDENTITY="iPhone Distribution" \
                   CODE_SIGN_STYLE=Manual \
+                  PROVISIONING_PROFILE_SPECIFIER=Journal Distribution Provisioning Profile \
                   archive
