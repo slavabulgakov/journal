@@ -18,16 +18,19 @@ jobs:
                 BUILD_CERTIFICATE_BASE64: ${{ secrets.DIST_CERT_BASE64 }}
                 P12_PASSWORD: ${{ secrets.DIST_CERT_P12_PASSWORD }}
                 BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
+                BUILD_SHARE_PROVISION_PROFILE_BASE64: ${{ secrets.SHARE_PROVISIONING_PROFILE_BASE64 }}
                 KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
               run: |
                 # create variables
                 CERTIFICATE_PATH=$RUNNER_TEMP/build_certificate.p12
                 PP_PATH=$RUNNER_TEMP/build_pp.mobileprovision
+                SHARE_PP_PATH=$RUNNER_TEMP/share_build_pp.mobileprovision
                 KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
       
                 # import certificate and provisioning profile from secrets
                 echo -n "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o $CERTIFICATE_PATH
                 echo -n "$BUILD_PROVISION_PROFILE_BASE64" | base64 --decode -o $PP_PATH
+                echo -n "$BUILD_SHARE_PROVISION_PROFILE_BASE64" | base64 --decode -o $SHARE_PP_PATH
       
                 # create temporary keychain
                 security create-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
@@ -41,6 +44,7 @@ jobs:
                 # apply provisioning profile
                 mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
                 cp $PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
+                cp $SHARE_PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
       
             - name: Build and archive app
               run: |
