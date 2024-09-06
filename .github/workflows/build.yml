@@ -22,6 +22,7 @@ jobs:
                 KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
               run: |
                 echo $GITHUB_WORKSPACE/$APP_NAME.xcarchive
+                echo $RUNNER_TEMP
 
             #     # create variables
             #     CERTIFICATE_PATH=$RUNNER_TEMP/build_certificate.p12
