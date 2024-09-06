@@ -21,48 +21,45 @@ jobs:
                 BUILD_SHARE_PROVISION_PROFILE_BASE64: ${{ secrets.SHARE_PROVISIONING_PROFILE_BASE64 }}
                 KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
               run: |
-                echo $GITHUB_WORKSPACE/$APP_NAME.xcarchive
-                echo $RUNNER_TEMP
-
-            #     # create variables
-            #     CERTIFICATE_PATH=$RUNNER_TEMP/build_certificate.p12
-            #     PP_PATH=$RUNNER_TEMP/build_pp.mobileprovision
-            #     SHARE_PP_PATH=$RUNNER_TEMP/share_build_pp.mobileprovision
-            #     KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
+                # create variables
+                CERTIFICATE_PATH=$RUNNER_TEMP/build_certificate.p12
+                PP_PATH=$RUNNER_TEMP/build_pp.mobileprovision
+                SHARE_PP_PATH=$RUNNER_TEMP/share_build_pp.mobileprovision
+                KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
       
-            #     # import certificate and provisioning profile from secrets
-            #     echo -n "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o $CERTIFICATE_PATH
-            #     echo -n "$BUILD_PROVISION_PROFILE_BASE64" | base64 --decode -o $PP_PATH
-            #     echo -n "$BUILD_SHARE_PROVISION_PROFILE_BASE64" | base64 --decode -o $SHARE_PP_PATH
+                # import certificate and provisioning profile from secrets
+                echo -n "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o $CERTIFICATE_PATH
+                echo -n "$BUILD_PROVISION_PROFILE_BASE64" | base64 --decode -o $PP_PATH
+                echo -n "$BUILD_SHARE_PROVISION_PROFILE_BASE64" | base64 --decode -o $SHARE_PP_PATH
       
-            #     # create temporary keychain
-            #     security create-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
-            #     security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
-            #     security unlock-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
+                # create temporary keychain
+                security create-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
+                security set-keychain-settings -lut 21600 $KEYCHAIN_PATH
+                security unlock-keychain -p "$KEYCHAIN_PASSWORD" $KEYCHAIN_PATH
       
-            #     # import certificate to keychain
-            #     security import $CERTIFICATE_PATH -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k $KEYCHAIN_PATH
-            #     security list-keychain -d user -s $KEYCHAIN_PATH
+                # import certificate to keychain
+                security import $CERTIFICATE_PATH -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k $KEYCHAIN_PATH
+                security list-keychain -d user -s $KEYCHAIN_PATH
       
-            #     # apply provisioning profile
-            #     mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-            #     cp $PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
-            #     cp $SHARE_PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
+                # apply provisioning profile
+                mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+                cp $PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
+                cp $SHARE_PP_PATH ~/Library/MobileDevice/Provisioning\ Profiles
       
-            # - name: Build and archive app
-            #   run: |
-            #     xcodebuild \
-            #       -project Journal.xcodeproj \
-            #       -scheme "$ARCHIVE_SCHEME" \
-            #       -archivePath "$APP_NAME" \
-            #       -configuration Release \
-            #       -destination "generic/platform=iOS" \
-            #       archive
-            # - name: Create IPA file
-            #   run: |
-            #     xcodebuild \
-            #       -exportArchive \
-            #       -archivePath $GITHUB_WORKSPACE/$APP_NAME.xcarchive \
-            #       -exportPath $RUNNER_TEMP/build \
-            #       -exportOptionsPlist ExportOptions.plist
-            #     mv "$RUNNER_TEMP/build/$ARCHIVE_SCHEME.ipa" $RUNNER_TEMP/build/$APP_NAME.ipa
+            - name: Build and archive app
+              run: |
+                xcodebuild \
+                  -project Journal.xcodeproj \
+                  -scheme "$ARCHIVE_SCHEME" \
+                  -archivePath "$APP_NAME" \
+                  -configuration Release \
+                  -destination "generic/platform=iOS" \
+                  archive
+            - name: Create IPA file
+              run: |
+                xcodebuild \
+                  -exportArchive \
+                  -archivePath $GITHUB_WORKSPACE/$APP_NAME.xcarchive \
+                  -exportPath $RUNNER_TEMP/build \
+                  -exportOptionsPlist ExportOptions.plist
+                mv "$RUNNER_TEMP/build/$ARCHIVE_SCHEME.ipa" $RUNNER_TEMP/build/$APP_NAME.ipa
