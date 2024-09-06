@@ -59,15 +59,12 @@ jobs:
               run: |
                 pwd
                 ls
-                echo === cat ===
-                cat $RUNNER_TEMP/*.sh
-                echo === cat ===
-                echo === xcdistributionlogs ===
-                cat /var/folders/py/lcjn3y352g1106vf1rqk521r0000gn/T/Journal_2024-09-06_16-16-16.204.xcdistributionlogs
-                echo === xcdistributionlogs ===
                 xcodebuild \
                   -exportArchive \
                   -archivePath $GITHUB_WORKSPACE/$APP_NAME.xcarchive \
                   -exportPath $RUNNER_TEMP/build \
-                  -exportOptionsPlist ExportOptions.plist
+                  -exportOptionsPlist ExportOptions.plist 2>/dev/null
+                echo === xcdistributionlogs ===
+                cat /var/folders/py/lcjn3y352g1106vf1rqk521r0000gn/T/Journal_2024-09*.xcdistributionlogs
+                echo === xcdistributionlogs ===
                 mv "$RUNNER_TEMP/build/$ARCHIVE_SCHEME.ipa" $RUNNER_TEMP/build/$APP_NAME.ipa
