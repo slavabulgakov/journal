@@ -61,5 +61,5 @@ jobs:
                   -exportArchive \
                   -archivePath $GITHUB_WORKSPACE/$APP_NAME.xcarchive \
                   -exportPath $RUNNER_TEMP/build \
-                  -exportOptionsPlist ExportOptions.plist 2>/dev/null
+                  -exportOptionsPlist ExportOptions.plist
                 mv "$RUNNER_TEMP/build/$ARCHIVE_SCHEME.ipa" $RUNNER_TEMP/build/$APP_NAME.ipa
