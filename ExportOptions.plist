@@ -12,5 +12,12 @@
 	<string>manual</string>
 	<key>compileBitcode</key>
 	<false/>
+	<key>provisioningProfiles</key>
+	<dict>
+		<key>com.slavabulgakov.Journal1</key>
+		<string>Journal Distribution Provisioning Profile</string>
+		<key>com.slavabulgakov.Journal1.ShareExtension</key>
+		<string>AppStore Journal ShareExtension</string>
+	</dict>
 </dict>
 </plist>
