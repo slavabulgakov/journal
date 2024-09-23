@@ -3,25 +3,25 @@ import UIKit
 import Combine
 
 final class ActionLinkViewModel: BaseViewModel, EntityListener {
-    @Published var schemes = [Scheme]() {
+    @Published var schemes: [ActionLink.Scheme] {
         didSet {
             updateVariablesTransformations()
+            updateKeyboardPickers()
             checkIsSaved()
         }
     }
     var schemeListItems: [SchemeListItem] {
-        schemes.map { entity in
+        schemes.map { scheme in
             SchemeListItem(
-                id: entity.id,
-                title: entity.name,
-                tap: { [weak self] in
-                    guard let self else { return }
-                    coordinator.editScheme(entity) { [weak self] in
-                        self?.fetch()
+                id: scheme.name,
+                title: scheme.name,
+                tap: {
+                    self.coordinator.show(scheme, schemes: self.schemes) {
+                        self.schemes = $0
                     }
                 },
                 delete: { [weak self] in
-                    self?.schemes.removeAll(where: { $0.id == entity.id })
+                    self?.schemes.removeAll(where: { $0.name == scheme.name })
                 }
             )
         }
@@ -53,7 +53,6 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity?.regexes ?? []
     }
     private var cancellables = [AnyCancellable]()
-    private var dataSource: DataSource<Scheme>?
     private var savedTitle: String {
         entity?.name ?? ""
     }
@@ -66,18 +65,10 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         context = coreData.viewContext
         self.entity = actionLink
         self.coordinator = coordinator
-        if let entity = entity {
-            let fetchRequest = Scheme.makeDefaultFetchRequest(format: "ANY actionLinks.id == %@", args: entity.id as CVarArg)
-            dataSource = DataSource(coreData.viewContext, fetchRequest: fetchRequest)
-        }
         keyboardPickers = entity?.keyboards.map(KeyboardPickerViewModel.init) ?? []
+        schemes = (entity?.schemes).map(Array.init) ?? []
         super.init()
         coreData.add(listener: self).store(in: &cancellables)
-        dataSource?.$items.sink(receiveValue: { [weak self] items in
-            guard let self = self else { return }
-            self.schemes = items
-            checkIsSaved()
-        }).store(in: &cancellables)
         $keyboardPickers.flatMap({ keyboards in
             Publishers
                 .MergeMany(keyboards.map(\.objectWillChange))
@@ -85,14 +76,15 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }).sink(receiveValue: { [weak self] _ in
             self?.checkIsSaved()
         }).store(in: &cancellables)
-        $schemes.dropFirst().sink(receiveValue: { [weak self] schemes in
-            guard let self else { return }
-            self.keyboardPickers = schemes.variables.map({ variable in
-                self.keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: .default)
-            })
-        }).store(in: &cancellables)
         regexListItems = actionLink?.regexes ?? []
+        updateKeyboardPickers()
         checkIsSaved()
+    }
+    
+    private func updateKeyboardPickers() {
+        keyboardPickers = schemes.variables.map({ variable in
+            keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: .default)
+        })
     }
 
     private func updateVariablesTransformations() {
@@ -106,13 +98,6 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             result.insert(ActionLink.VariableTransformations(variable: variable, transformations: []))
         }
         variablesTransformations = Array(result)
-    }
-
-    func fetch() {
-        log()
-        run {
-            try dataSource?.fetch()
-        }
     }
 
     func saveButtonTap() {
@@ -145,10 +130,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     @MainActor 
     func addScheme() {
-        coordinator.selectScheme() { scheme in
-            if !self.schemes.contains(where: { $0.id == scheme.id }) {
-                self.schemes.append(scheme)
-            }
+        coordinator.show(nil, schemes: schemes) {
+            self.schemes = $0
         }
     }
 
@@ -156,7 +139,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         let keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
         isSaved = (
             savedTitle == title && 
-            Set(schemes.map(\.id)) == Set(entity?.schemes.map(\.id) ?? []) &&
+            Set(schemes.map({ $0.name + $0.urlPattern })) == Set(entity?.schemes.map({ $0.name + $0.urlPattern }) ?? []) &&
             keyboards == savedKeyboards &&
             Set(regexListItems) == Set(savedRegexListItems) &&
             Set(arrayLiteral: variablesTransformations.flatMap(\.transformations)) == Set(arrayLiteral: entity?.variablesTransformations.flatMap(\.transformations) ?? [])

@@ -1,53 +1,49 @@
 import CoreData
 import Combine
 
-final class SchemeViewModel: ObservableObject, EntityListener {
-    var entity: Scheme?
-    @Published var title: String
+@MainActor
+final class SchemeViewModel: ObservableObject {
+    @Published var name: String
     @Published var urlPattern: String
-    private let coreData: CoreData
-    private var context: NSManagedObjectContext { coreData.viewContext }
-    private var cancellable: AnyCancellable?
-    private var coordinator: BaseModalCoordinator<Void>
+    @Published var isAlertShown = false
+    var alertMessage: String {
+        "The scheme with name `\(name)` is already exist. Do you want to replace existent transformation?"
+    }
+    private let scheme: ActionLink.Scheme?
+    private let schemes: [ActionLink.Scheme]
+    private var coordinator: BaseModalCoordinator<[ActionLink.Scheme]>
 
-    @MainActor
-    init(_ coreData: CoreData, entity: Scheme?, coordinator: BaseModalCoordinator<Void>) {
-        self.entity = entity
-        self.coreData = coreData
-        title = entity?.name ?? ""
-        urlPattern = entity?.urlPattern ?? ""
+    init(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], coordinator: BaseModalCoordinator<[ActionLink.Scheme]>) {
+        name = scheme?.name ?? ""
+        urlPattern = scheme?.urlPattern ?? ""
+        self.scheme = scheme
+        self.schemes = schemes
         self.coordinator = coordinator
-        cancellable = coreData.add(listener: self)
     }
 
-    func save() {
-        guard !title.isEmpty && !urlPattern.isEmpty else { return }
-        let entity: Scheme = self.entity ?? Scheme.insert(into: context)
-        entity.change(name: title, urlPattern: urlPattern)
-        if context.hasChanges {
-            do {
-                try context.save()
-            } catch {
-                print("error: \(error)")
-            }
-            coordinator.dismissAndReturn(Void())
-        } else {
-            coordinator.dismiss()
+    func done() {
+        update(force: false)
+    }
+
+    func replace() {
+        update(force: true)
+    }
+    
+    private func update(force: Bool) {
+        var schemes = Set(schemes)
+        if let scheme {
+            schemes.remove(scheme)
         }
+        let scheme = ActionLink.Scheme(name: name, urlPattern: urlPattern)
+        guard force || !schemes.contains(scheme) else {
+            isAlertShown = true
+            return
+        }
+        schemes.update(with: scheme)
+        coordinator.dismissAndReturn(Array(schemes))
     }
 
     func cancel() {
         coordinator.dismiss()
-    }
-    
-    func updated(_ entity: Scheme) {
-        guard entity.objectID == self.entity?.objectID else { return }
-        self.entity = entity
-        title = entity.name
-        urlPattern = entity.urlPattern
-    }
-    
-    func deleted() {
-        NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 }

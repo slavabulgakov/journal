@@ -31,14 +31,14 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             let schemeActions = run {
                 try link.value
                     .schemes
-                    .map({ scheme in URLSchemeAction(entity: scheme, variableValues: variableValues) })
+                    .map({ scheme in URLSchemeAction(scheme, variableValues: variableValues) })
             } ?? []
             actions.append(contentsOf: schemeActions)
             actions.append(CopyAction(value: value))
         case .attachment(_, let attachment):
             run {
                 if let attachment = try attachment.value {
-                    actions.append(AttachmentShowAction(attachment: attachment, showFile: showFile))
+                    actions.append(AttachmentShowAction(attachment, showFile: showFile))
                 }
             }
         case .unsupported: break

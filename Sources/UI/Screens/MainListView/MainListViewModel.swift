@@ -10,7 +10,6 @@ final class MainListViewModel {
     init(coordinator: MainListViewCoordinator) {
         add(title: "Folders", show: coordinator.showFoldersList)
         add(title: "Action Links", show: coordinator.showActionLinks)
-        add(title: "Schemes", show: coordinator.showSchemesList)
         add(title: "Trash", show: coordinator.showTrash)
     }
 
