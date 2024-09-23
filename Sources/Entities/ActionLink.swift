@@ -6,7 +6,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
-    @NSManaged fileprivate(set) var schemes: Set<Scheme>
+    @NSManaged fileprivate(set) var schemesRaw: [String: String]
     @NSManaged fileprivate(set) var regexes: [String]
     @NSManaged fileprivate var transformationsRaw: [String: [String: String]]
     @NSManaged fileprivate var keyboardsRaw: [String: Int8]
@@ -26,6 +26,18 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         var result = [String: Int8]()
         for variable in schemes.variables {
             result[variable] = Int8((keyboards[variable] ?? .default).rawValue)
+        }
+        return result
+    }
+    
+    lazy var schemes: Set<Scheme> = Set(schemesRaw.map(Scheme.init)) {
+        didSet { schemesRaw = makeShemesRaw() }
+    }
+    
+    private func makeShemesRaw() -> [String: String] {
+        var result = [String: String]()
+        for scheme in schemes {
+            result[scheme.name] = scheme.urlPattern
         }
         return result
     }
@@ -75,14 +87,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         schemes.remove(scheme)
     }
     
-    func reconnectRelationships(to winner: ActionLink) {
-        for scheme in schemes {
-            if scheme.actionLinks.contains(self) {
-                scheme.remove(self)
-                scheme.insert(winner)
-            }
-        }
-    }
+    func reconnectRelationships(to winner: ActionLink) {}
     
     func updateCreated(_ date: Date) {
         created = date
@@ -122,6 +127,19 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
 
         static func == (lhs: Transformation, rhs: Transformation) -> Bool {
             lhs.regex == rhs.regex
+        }
+    }
+    
+     struct Scheme: Hashable {
+        let name: String
+        let urlPattern: String
+        
+        static func == (lhs: Scheme, rhs: Scheme) -> Bool {
+            lhs.name == rhs.name
+        }
+        
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(name)
         }
     }
 }

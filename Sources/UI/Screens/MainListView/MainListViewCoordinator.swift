@@ -10,11 +10,6 @@ final class MainListViewCoordinator: BaseCoordinator {
     }
 
     @MainActor
-    func showSchemesList() {
-        presenter.show(screenFactory.makeOpenSchemesListView())
-    }
-
-    @MainActor
     func showTrash() {
         presenter.show(screenFactory.makeTrashView())
     }

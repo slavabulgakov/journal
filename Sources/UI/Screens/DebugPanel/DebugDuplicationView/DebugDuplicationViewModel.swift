@@ -54,15 +54,14 @@ final class DebugDuplicationViewModel: BaseViewModel {
     }
     
     func generate() {
-        var schemes = [Scheme]()
+        var schemes = [ActionLink.Scheme]()
         var actionLinks = [ActionLink]()
         let max = 20
         let count = "\(max)".count
         for index in 0 ..< max {
             let zeros = (0 ..< (count - "\(index)".count)).map({ _ in "0" }).joined()
             let name = "\(zeros)\(index)"
-            let scheme = Scheme.insert(into: context)
-            scheme.change(name: name, urlPattern: name)
+            let scheme = ActionLink.Scheme(name: name, urlPattern: name)
             schemes.append(scheme)
             
             let actionLink = ActionLink.insert(into: context)

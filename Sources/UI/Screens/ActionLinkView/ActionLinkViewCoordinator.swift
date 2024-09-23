@@ -1,12 +1,7 @@
 final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink> {
-    @MainActor
-    func selectScheme(onFinish: @escaping (Scheme) -> Void) {
-        presenter.present(screenFactory.makePickSchemesListView(selectScheme: onFinish))
-    }
-
     @MainActor 
-    func editScheme(_ scheme: Scheme, onFinish: @escaping () -> Void) {
-        presenter.present(screenFactory.makeSchemeView(scheme, onFinish: onFinish))
+    func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
+        presenter.present(screenFactory.makeSchemeView(scheme, schemes: schemes, onFinish: onFinish))
     }
 
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {

@@ -1,14 +1,14 @@
 import UIKit
 
 protocol Action {
-    var id: UUID { get }
+    var id: String { get }
     var title: String { get }
     @MainActor
     func execute() throws
 }
 
 struct CopyAction: Action {
-    let id = UUID()
+    let id = "copy"
     let title: String = "Copy"
     private let value: String
     
@@ -22,30 +22,31 @@ struct CopyAction: Action {
 }
 
 struct URLSchemeAction: Action {
-    let id = UUID()
-    var title: String { entity.name }
-    private let entity: Scheme
+    var id: String { "scheme-\(scheme.name)" }
+    let title: String
+    private let scheme: ActionLink.Scheme
     private let variableValues: [String: String]
 
-    init(entity: Scheme, variableValues: [String: String]) {
-        self.entity = entity
+    init(_ scheme: ActionLink.Scheme, variableValues: [String: String]) {
+        title = scheme.name
+        self.scheme = scheme
         self.variableValues = variableValues
     }
 
     func execute() throws {
-        let result = entity.urlPattern.replaceVariablesByValues(variableValues)
+        let result = scheme.urlPattern.replaceVariablesByValues(variableValues)
         let url = try URL(string: result).unwrap()
         UIApplication.shared.open(url)
     }
 }
 
 struct AttachmentShowAction: Action {
-    let id = UUID()
+    let id = "show"
     let title: String = "Show"
     private let attachment: Attachment
     private let showFile: (URL) -> Void
 
-    init(attachment: Attachment, showFile: @escaping (URL) -> Void) {
+    init(_ attachment: Attachment, showFile: @escaping (URL) -> Void) {
         self.attachment = attachment
         self.showFile = showFile
     }

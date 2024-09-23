@@ -6,18 +6,22 @@ struct SchemeView: View {
     var body: some View {
         VStack {
             List {
-                TextInput("Title", text: $viewModel.title)
+                TextInput("Title", text: $viewModel.name)
                 TextInput("URL pattern", text: $viewModel.urlPattern)
             }
         }
         .navigationTitle("SchemeView")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Save", action: { viewModel.save() })
+                Button("Done", action: { viewModel.done() })
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 Button("Cancel", action: { viewModel.cancel() })
             }
         })
+        .alert(viewModel.alertMessage, isPresented: $viewModel.isAlertShown) {
+            Button("OK", role: .destructive, action: viewModel.replace)
+            Button("Cancel", role: .cancel, action: {})
+        }
     }
 }

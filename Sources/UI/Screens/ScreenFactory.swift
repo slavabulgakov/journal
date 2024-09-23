@@ -137,31 +137,11 @@ final class ScreenFactory {
         }
     }
 
-    func makePickSchemesListView(selectScheme: @escaping (Scheme) -> Void) -> UIViewController {
-        withPresenter { presenter in
-            let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self, onFinish: selectScheme)
-            let strategy = SchemesListViewModel.PickSchemeStrategy(coordinator: coordinator)
-            let viewModel = SchemesListViewModel(context, coordinator: coordinator, strategy: strategy)
-            presenter.title = viewModel.title
-            return ListView(viewModel: viewModel)
-        }
-    }
-
-    func makeOpenSchemesListView() -> UIViewController {
-        withPresenter { presenter in
-            let coordinator = SchemeListViewCoordinator(presenter, screenFactory: self)
-            let strategy = SchemesListViewModel.EditSchemeStrategy(coordinator: coordinator)
-            let viewModel = SchemesListViewModel(context, coordinator: coordinator, strategy: strategy)
-            presenter.title = viewModel.title
-            return ListView(viewModel: viewModel)
-        }
-    }
-
-    func makeSchemeView(_ scheme: Scheme?, onFinish: @escaping () -> Void) -> UIViewController {
+    func makeSchemeView(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = BaseModalCoordinator(presenter, screenFactory: self, onFinish: onFinish)
-            let schemeViewModel = SchemeViewModel(coreData, entity: scheme, coordinator: coordinator)
-            presenter.title = schemeViewModel.title
+            let schemeViewModel = SchemeViewModel(scheme, schemes: schemes, coordinator: coordinator)
+            presenter.title = schemeViewModel.name
             return SchemeView(viewModel: schemeViewModel)
         }
     }
