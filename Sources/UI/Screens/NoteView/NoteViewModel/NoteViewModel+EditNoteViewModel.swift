@@ -22,6 +22,10 @@ extension NoteViewModel {
                 return "\(title)\n\(fields)"
             }
         }
+        
+        var kinds: [EditFieldViewModel.Kind] {
+            EditFieldViewModel.fetchAllKinds(context)
+        }
 
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
@@ -47,10 +51,16 @@ extension NoteViewModel {
             }
         }
 
-        func add() {
+        func addField(with kind: EditFieldViewModel.Kind) {
             fields.append(
-                EditFieldViewModel(externalContent: externalContent, context: context, delegate: self)
+                EditFieldViewModel(externalContent: externalContent, context: context, delegate: self, kind: kind)
             )
+        }
+        
+        func addNewActionLinkField() {
+            coordinator.addActionLink { link in
+                self.addField(with: .actionLink(.init(link: link, values: [])))
+            }
         }
 
         private func makeField(_ field: EditFieldViewModel) throws -> Field {
@@ -79,10 +89,6 @@ extension NoteViewModel {
 }
 
 extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
-    func addActionLink(onAdded: @escaping (ActionLink) -> Void) {
-        coordinator.addActionLink(onFinish: onAdded)
-    }
-
     func delete(_ viewModel: EditFieldViewModel) {
         fields.removeAll(where: { $0.id == viewModel.id })
     }

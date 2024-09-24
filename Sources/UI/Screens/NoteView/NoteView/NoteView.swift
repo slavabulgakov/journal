@@ -21,6 +21,7 @@ struct NoteView: View {
                     }
                 }
             })
+            .environment(\.editMode, viewModel.isEditMode ? .constant(.active) : .constant(.inactive))
             .errorAlert(error: $viewModel.error)
     }
 }

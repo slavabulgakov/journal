@@ -16,21 +16,17 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             return .red
         }
     }
-    var kinds: [Kind] {
-        run {
-            let fetchRequest = ActionLink.makeDefaultFetchRequest()
-            let entities = try self.context.fetch(fetchRequest)
-            let array = [
-                .text(.init(value: "")),
-                .number(.init(value: "")),
-                .note(.init(value: "")),
-                .attachment(.init(context: context, attachment: nil))
-            ] + entities.map({ Kind.actionLink(.init(link: $0, values: [])) })
-            _kinds.formUnion(Set<Kind>(array))
-            return Array(_kinds)
-        } ?? []
+    static func fetchAllKinds(_ context: NSManagedObjectContext) -> [Kind] {
+        let fetchRequest = ActionLink.makeDefaultFetchRequest()
+        let entities = (try? context.fetch(fetchRequest)) ?? []
+        let array = [
+            .text(.init(value: "")),
+            .number(.init(value: "")),
+            .note(.init(value: "")),
+            .attachment(.init(context: context, attachment: nil))
+        ] + entities.map({ Kind.actionLink(.init(link: $0, values: [])) })
+        return array
     }
-    private var _kinds = Set<Kind>()
     private weak var delegate: EditFieldViewModelDelegate?
 
     init(
@@ -46,14 +42,13 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         self.context = context
         self.delegate = delegate
         super.init()
-        _kinds.update(with: kind)
     }
 
-    init(externalContent: ExternalContent, context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
+    init(externalContent: ExternalContent, context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate, kind: Kind) {
         self.externalContent = externalContent
         self.id = UUID()
-        self.title = ""
-        kind = .text(.init(value: ""))
+        self.title = kind.description
+        self.kind = kind
         self.context = context
         self.delegate = delegate
         super.init()
@@ -64,12 +59,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             context.delete(attachment)
         }
         delegate?.delete(self)
-    }
-
-    func addActionLink() {
-        delegate?.addActionLink(onAdded: { [weak self] entity in
-            self?.kind = .actionLink(.init(link: entity, values: []))
-        })
     }
 
     var isPasteButtonShown: Bool {
