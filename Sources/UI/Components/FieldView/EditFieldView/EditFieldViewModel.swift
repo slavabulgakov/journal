@@ -16,17 +16,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             return .red
         }
     }
-    static func fetchAllKinds(_ context: NSManagedObjectContext) -> [Kind] {
-        let fetchRequest = ActionLink.makeDefaultFetchRequest()
-        let entities = (try? context.fetch(fetchRequest)) ?? []
-        let array = [
-            .text(.init(value: "")),
-            .number(.init(value: "")),
-            .note(.init(value: "")),
-            .attachment(.init(context: context, attachment: nil))
-        ] + entities.map({ Kind.actionLink(.init(link: $0, values: [])) })
-        return array
-    }
     private weak var delegate: EditFieldViewModelDelegate?
 
     init(
@@ -44,7 +33,12 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         super.init()
     }
 
-    init(externalContent: ExternalContent, context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate, kind: Kind) {
+    init(
+        externalContent: ExternalContent,
+        kind: Kind,
+        context: NSManagedObjectContext,
+        delegate: EditFieldViewModelDelegate
+    ) {
         self.externalContent = externalContent
         self.id = UUID()
         self.title = kind.description

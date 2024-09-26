@@ -5,6 +5,7 @@ extension NoteViewModel {
     final class EditNoteViewModel: BaseViewModel {
         @Published var title: String
         @Published var fields = [EditFieldViewModel]()
+        @Published var areKindsLoaded = false
         var input: Data? {
             didSet {
                 loadFields()
@@ -23,10 +24,8 @@ extension NoteViewModel {
             }
         }
         
-        var kinds: [EditFieldViewModel.Kind] {
-            EditFieldViewModel.fetchAllKinds(context)
-        }
-
+        var kinds: [EditFieldViewModel.Kind]
+        
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
         private let externalContent: ExternalContent
@@ -37,6 +36,12 @@ extension NoteViewModel {
             self.context = context
             self.coordinator = coordinator
             self.externalContent = externalContent
+            kinds = [
+                .text(.init(value: "")),
+                .number(.init(value: "")),
+                .note(.init(value: "")),
+                .attachment(.init(context: context, attachment: nil))
+            ]
         }
 
         func loadFields() {
@@ -59,7 +64,17 @@ extension NoteViewModel {
         
         func addNewActionLinkField() {
             coordinator.addActionLink { link in
-                self.addField(with: .actionLink(.init(link: link, values: [])))
+                let kind = EditFieldViewModel.Kind.actionLink(.init(link: link, values: []))
+                self.kinds.append(kind)
+                self.addField(with: kind)
+            }
+        }
+        
+        func loadActionLinkKinds() {
+            run {
+                let fetchRequest = ActionLink.makeDefaultFetchRequest()
+                kinds += try context.fetch(fetchRequest).map({ .actionLink(.init(link: $0, values: [])) })
+                areKindsLoaded = true
             }
         }
 

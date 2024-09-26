@@ -17,12 +17,16 @@ extension NoteView {
                     viewModel.fields.move(fromOffsets: from, toOffset: to)
                 }
                 Menu {
-                    ForEach(viewModel.kinds, id: \.self) { kind in
-                        Button(kind.description) {
-                            viewModel.addField(with: kind)
+                    if viewModel.areKindsLoaded {
+                        ForEach(viewModel.kinds, id: \.self) { kind in
+                            Button(kind.description) {
+                                viewModel.addField(with: kind)
+                            }
                         }
+                        Divider()
                     }
                     Button("Add new Action Link...", action: viewModel.addNewActionLinkField)
+                        .onAppear(perform: viewModel.loadActionLinkKinds)
                 } label: {
                     HStack {
                         Label("add more", systemImage: "plus")

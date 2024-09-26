@@ -15,7 +15,8 @@ struct DebugPanelView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button("Cancel", action: { viewModel.cancel() })
             }
-        }).errorAlert(error: $viewModel.error)
+        })
+        .errorAlert(error: $viewModel.error)
     }
 }
 

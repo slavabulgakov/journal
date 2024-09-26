@@ -7,8 +7,9 @@ struct EditFieldView: View {
 
     var body: some View {
         HStack {
-            Button(role: .destructive, action: viewModel.delete, label: { Image(systemName: "trash") })
-                .buttonStyle(.bordered)
+            Button(action: viewModel.delete, label: { Image(systemName: "trash") })
+                .buttonStyle(.plain)
+                .foregroundColor(.red)
             VStack {
                 TextInput("Title", text: $viewModel.title)
                 Divider()
@@ -18,7 +19,9 @@ struct EditFieldView: View {
                 Button(
                     action: viewModel.paste,
                     label: { Image(systemName: "square.and.arrow.down") }
-                ).buttonStyle(.bordered)
+                )
+                .buttonStyle(.plain)
+                .foregroundColor(.blue)
             }
         }
         .errorAlert(error: $viewModel.error)
