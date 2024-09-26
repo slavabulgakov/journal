@@ -39,9 +39,9 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         context: NSManagedObjectContext,
         delegate: EditFieldViewModelDelegate
     ) {
+        id = UUID()
+        title = kind.description
         self.externalContent = externalContent
-        self.id = UUID()
-        self.title = kind.description
         self.kind = kind
         self.context = context
         self.delegate = delegate

@@ -58,7 +58,7 @@ extension NoteViewModel {
 
         func addField(with kind: EditFieldViewModel.Kind) {
             fields.append(
-                EditFieldViewModel(externalContent: externalContent, context: context, delegate: self, kind: kind)
+                EditFieldViewModel(externalContent: externalContent, kind: kind, context: context, delegate: self)
             )
         }
         
@@ -71,6 +71,7 @@ extension NoteViewModel {
         }
         
         func loadActionLinkKinds() {
+            guard !areKindsLoaded else { return }
             run {
                 let fetchRequest = ActionLink.makeDefaultFetchRequest()
                 kinds += try context.fetch(fetchRequest).map({ .actionLink(.init(link: $0, values: [])) })
