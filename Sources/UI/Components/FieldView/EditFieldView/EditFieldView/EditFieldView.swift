@@ -3,7 +3,6 @@ import CoreData
 
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
-    @State private var actionSheetIsShown = false
 
     var body: some View {
         HStack {
@@ -58,7 +57,7 @@ struct EditFieldView: View {
         case .attachment(let value):
             AttachmentView(viewModel: value)
         case .unsupported:
-            EmptyView()
+            Text("Unsupported field value").foregroundStyle(.gray)
         }
     }
 }

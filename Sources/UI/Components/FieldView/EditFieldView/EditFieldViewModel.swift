@@ -8,14 +8,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     @Published var kind: Kind
     @Published var title: String
     let id: UUID
-    var color: Color {
-        switch kind {
-        case .text, .number, .note, .actionLink, .attachment:
-            return .blue
-        case .unsupported:
-            return .red
-        }
-    }
     private weak var delegate: EditFieldViewModelDelegate?
 
     init(
