@@ -57,7 +57,7 @@ struct EditFieldView: View {
         case .attachment(let value):
             AttachmentView(viewModel: value)
         case .unsupported:
-            Text("Unsupported field value").foregroundStyle(.gray)
+            Text("Unsupported field type").foregroundStyle(.gray)
         }
     }
 }
