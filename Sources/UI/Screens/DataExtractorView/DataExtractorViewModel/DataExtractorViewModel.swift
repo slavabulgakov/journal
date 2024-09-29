@@ -55,6 +55,8 @@ final class DataExtractorViewModel: BaseViewModel {
         self.actionLink = actionLink
         self.coordinator = coordinator
         self.text = text
+        super.init()
+        onChangeValues()
     }
 
     @MainActor

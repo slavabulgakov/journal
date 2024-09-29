@@ -83,10 +83,6 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         schemes.insert(scheme)
     }
     
-    func remove(_ scheme: Scheme) {
-        schemes.remove(scheme)
-    }
-    
     func reconnectRelationships(to winner: ActionLink) {}
     
     func updateCreated(_ date: Date) {

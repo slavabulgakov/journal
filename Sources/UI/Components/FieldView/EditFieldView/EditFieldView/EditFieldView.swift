@@ -3,41 +3,27 @@ import CoreData
 
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
-    @State private var actionSheetIsShown = false
 
     var body: some View {
-        Section {
-            TextInput("Title", text: $viewModel.title)
-            HStack {
-                makeSelectKindButton()
-                Spacer()
-                if viewModel.isPasteButtonShown {
-                    Button(
-                        action: viewModel.paste,
-                        label: { Image(systemName: "square.and.arrow.down") }
-                    ).buttonStyle(.bordered)
-                }
+        HStack {
+            Button(action: viewModel.delete, label: { Image(systemName: "trash") })
+                .buttonStyle(.plain)
+                .foregroundColor(.red)
+            VStack {
+                TextInput("Title", text: $viewModel.title)
+                Divider()
+                makeValueView()
             }
-            makeValueView()
-        }
-        .swipeActions {
-            Button(role: .destructive, action: viewModel.delete, label: { Label("delete", systemImage: "trash") })
+            if viewModel.isPasteButtonShown {
+                Button(
+                    action: viewModel.paste,
+                    label: { Image(systemName: "square.and.arrow.down") }
+                )
+                .buttonStyle(.plain)
+                .foregroundColor(.blue)
+            }
         }
         .errorAlert(error: $viewModel.error)
-    }
-    
-    @ViewBuilder
-    private func makeSelectKindButton() -> some View {
-        Button(viewModel.kind.description) {
-            actionSheetIsShown = true
-        }.confirmationDialog("Select", isPresented: $actionSheetIsShown) {
-            ForEach(viewModel.kinds, id: \.self) { kind in
-                Button(kind.description) {
-                    viewModel.kind = kind
-                }
-            }
-            Button("Add new Action Link...", action: viewModel.addActionLink)
-        }.tint(viewModel.color)
     }
     
     @ViewBuilder
@@ -50,6 +36,9 @@ struct EditFieldView: View {
                 ForEach(link.values, id: \.variable, content: { value in
                     InputWrapperView(viewModel: value) {
                         TextInput(value.variable, text: $0).keyboardType(value.keyboard)
+                    }
+                    if value.variable != link.values.last?.variable {
+                        Divider()
                     }
                 })
             }
@@ -68,7 +57,7 @@ struct EditFieldView: View {
         case .attachment(let value):
             AttachmentView(viewModel: value)
         case .unsupported:
-            EmptyView()
+            Text("Unsupported field type").foregroundStyle(.gray)
         }
     }
 }

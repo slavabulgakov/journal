@@ -6,6 +6,7 @@ extension EditFieldViewModel.Kind {
             for variable in link.schemes.variables {
                 result.append(_values.first(where: { $0.variable == variable }) ?? InputValueViewModel(variable: variable, value: ""))
             }
+            result.sort(by: { $0.variable.compare($1.variable) == .orderedAscending })
             _values = result
             return _values
         }

@@ -20,8 +20,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                         self.schemes = $0
                     }
                 },
-                delete: { [weak self] in
-                    self?.schemes.removeAll(where: { $0.name == scheme.name })
+                delete: {
+                    self.schemes.removeAll(where: { $0.name == scheme.name })
                 }
             )
         }

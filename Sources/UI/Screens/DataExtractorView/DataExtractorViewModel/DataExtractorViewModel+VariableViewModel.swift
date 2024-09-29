@@ -24,6 +24,7 @@ extension DataExtractorViewModel {
         }
 
         func resetValues() {
+            selectedValue = .notSelectedValue
             values.removeAll()
         }
 

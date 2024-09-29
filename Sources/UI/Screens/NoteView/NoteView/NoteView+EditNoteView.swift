@@ -13,10 +13,29 @@ extension NoteView {
                 ForEach(viewModel.fields) { fieldViewModel in
                     EditFieldView(viewModel: fieldViewModel)
                 }
-                Section {
-                    Button("Add", action: { viewModel.add() })
+                .onMove { from, to in
+                    viewModel.fields.move(fromOffsets: from, toOffset: to)
+                }
+                Menu {
+                    if viewModel.areKindsLoaded {
+                        ForEach(viewModel.kinds, id: \.self) { kind in
+                            Button(kind.description) {
+                                viewModel.addField(with: kind)
+                            }
+                        }
+                        Divider()
+                    }
+                    Button("Add new Action Link...", action: viewModel.addNewActionLinkField)
+                        .onAppear(perform: viewModel.loadActionLinkKinds)
+                } label: {
+                    HStack {
+                        Label("add more", systemImage: "plus")
+                        Spacer()
+                        Image(systemName: "chevron.down")
+                    }
                 }
             }
+            .listRowSpacing(10)
             .onAppear(perform: {
                 viewModel.loadFields()
                 focused = true

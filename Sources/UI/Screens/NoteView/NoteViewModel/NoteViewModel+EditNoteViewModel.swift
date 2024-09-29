@@ -5,6 +5,7 @@ extension NoteViewModel {
     final class EditNoteViewModel: BaseViewModel {
         @Published var title: String
         @Published var fields = [EditFieldViewModel]()
+        @Published var areKindsLoaded = false
         var input: Data? {
             didSet {
                 loadFields()
@@ -22,7 +23,9 @@ extension NoteViewModel {
                 return "\(title)\n\(fields)"
             }
         }
-
+        
+        var kinds: [EditFieldViewModel.Kind]
+        
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
         private let externalContent: ExternalContent
@@ -33,6 +36,12 @@ extension NoteViewModel {
             self.context = context
             self.coordinator = coordinator
             self.externalContent = externalContent
+            kinds = [
+                .text(.init(value: "")),
+                .number(.init(value: "")),
+                .note(.init(value: "")),
+                .attachment(.init(context: context, attachment: nil))
+            ]
         }
 
         func loadFields() {
@@ -47,10 +56,27 @@ extension NoteViewModel {
             }
         }
 
-        func add() {
+        func addField(with kind: EditFieldViewModel.Kind) {
             fields.append(
-                EditFieldViewModel(externalContent: externalContent, context: context, delegate: self)
+                EditFieldViewModel(externalContent: externalContent, kind: kind, context: context, delegate: self)
             )
+        }
+        
+        func addNewActionLinkField() {
+            coordinator.addActionLink { link in
+                let kind = EditFieldViewModel.Kind.actionLink(.init(link: link, values: []))
+                self.kinds.append(kind)
+                self.addField(with: kind)
+            }
+        }
+        
+        func loadActionLinkKinds() {
+            guard !areKindsLoaded else { return }
+            run {
+                let fetchRequest = ActionLink.makeDefaultFetchRequest()
+                kinds += try context.fetch(fetchRequest).map({ .actionLink(.init(link: $0, values: [])) })
+                areKindsLoaded = true
+            }
         }
 
         private func makeField(_ field: EditFieldViewModel) throws -> Field {
@@ -79,10 +105,6 @@ extension NoteViewModel {
 }
 
 extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
-    func addActionLink(onAdded: @escaping (ActionLink) -> Void) {
-        coordinator.addActionLink(onFinish: onAdded)
-    }
-
     func delete(_ viewModel: EditFieldViewModel) {
         fields.removeAll(where: { $0.id == viewModel.id })
     }

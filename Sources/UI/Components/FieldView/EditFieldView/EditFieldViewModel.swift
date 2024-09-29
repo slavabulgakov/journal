@@ -8,29 +8,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     @Published var kind: Kind
     @Published var title: String
     let id: UUID
-    var color: Color {
-        switch kind {
-        case .text, .number, .note, .actionLink, .attachment:
-            return .blue
-        case .unsupported:
-            return .red
-        }
-    }
-    var kinds: [Kind] {
-        run {
-            let fetchRequest = ActionLink.makeDefaultFetchRequest()
-            let entities = try self.context.fetch(fetchRequest)
-            let array = [
-                .text(.init(value: "")),
-                .number(.init(value: "")),
-                .note(.init(value: "")),
-                .attachment(.init(context: context, attachment: nil))
-            ] + entities.map({ Kind.actionLink(.init(link: $0, values: [])) })
-            _kinds.formUnion(Set<Kind>(array))
-            return Array(_kinds)
-        } ?? []
-    }
-    private var _kinds = Set<Kind>()
     private weak var delegate: EditFieldViewModelDelegate?
 
     init(
@@ -46,14 +23,18 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         self.context = context
         self.delegate = delegate
         super.init()
-        _kinds.update(with: kind)
     }
 
-    init(externalContent: ExternalContent, context: NSManagedObjectContext, delegate: EditFieldViewModelDelegate) {
+    init(
+        externalContent: ExternalContent,
+        kind: Kind,
+        context: NSManagedObjectContext,
+        delegate: EditFieldViewModelDelegate
+    ) {
+        id = UUID()
+        title = kind.description
         self.externalContent = externalContent
-        self.id = UUID()
-        self.title = ""
-        kind = .text(.init(value: ""))
+        self.kind = kind
         self.context = context
         self.delegate = delegate
         super.init()
@@ -64,12 +45,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             context.delete(attachment)
         }
         delegate?.delete(self)
-    }
-
-    func addActionLink() {
-        delegate?.addActionLink(onAdded: { [weak self] entity in
-            self?.kind = .actionLink(.init(link: entity, values: []))
-        })
     }
 
     var isPasteButtonShown: Bool {
