@@ -2,7 +2,7 @@ import CoreData
 import SwiftUI
 
 extension EditFieldViewModel {
-    enum Kind: CustomStringConvertible, Hashable {
+    enum Kind {
         case text(InputValueViewModel)
         case number(InputValueViewModel)
         case note(InputValueViewModel)
@@ -41,37 +41,6 @@ extension EditFieldViewModel {
             let fetchRequest = ActionLink.makeDefaultFetchRequest()
             fetchRequest.predicate = NSPredicate(format: "%K == %@", idFieldName, id as CVarArg)
             return try context.fetch(fetchRequest).first.unwrap()
-        }
-
-        var description: String {
-            switch self {
-            case .text: return "Text"
-            case .number: return "Number"
-            case .note: return "Note"
-            case .actionLink(let link): return link.link.name
-            case .attachment: return "Attachment"
-            case .unsupported: return "Unsupported type"
-            }
-        }
-
-        static func == (lhs: Kind, rhs: Kind) -> Bool {
-            switch (lhs, rhs) {
-            case (.text, .text), (.number, .number), (.note, .note), (.attachment, .attachment), (.unsupported, .unsupported): true
-            case (.actionLink(let leftLink), .actionLink(let rightLink)):
-                leftLink.link.id == rightLink.link.id
-            default: false
-            }
-        }
-
-        func hash(into hasher: inout Hasher) {
-            switch self {
-            case .text: return hasher.combine("text")
-            case .number: return hasher.combine("number")
-            case .note: return hasher.combine("note")
-            case .actionLink(let link): return hasher.combine(link.link.id)
-            case .attachment: return hasher.combine("attachment")
-            case .unsupported: return hasher.combine("unsupported")
-            }
         }
     }
 }
