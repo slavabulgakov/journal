@@ -3,9 +3,22 @@ import CoreData
 
 extension NoteViewModel {
     final class EditNoteViewModel: BaseViewModel {
+        struct MenuCommand: Hashable {
+            let id: String
+            let name: String
+            let action: () -> Void
+
+            static func == (lhs: MenuCommand, rhs: MenuCommand) -> Bool {
+                lhs.id == rhs.id
+            }
+
+            func hash(into hasher: inout Hasher) {
+                hasher.combine(id)
+            }
+        }
         @Published var title: String
         @Published var fields = [EditFieldViewModel]()
-        @Published var areKindsLoaded = false
+        @Published var areMenuCommandsLoaded = false
         var input: Data? {
             didSet {
                 loadFields()
@@ -23,9 +36,16 @@ extension NoteViewModel {
                 return "\(title)\n\(fields)"
             }
         }
-        
-        var kinds: [EditFieldViewModel.Kind]
-        
+
+        lazy var menuCommands: [MenuCommand] = { @MainActor in
+            [
+                makeAddFieldCommand(id: "text", name: "Text", makeKind: { _ in .text(.init(value: "")) }),
+                makeAddFieldCommand(id: "number", name: "Number", makeKind: { _ in .number(.init(value: "")) }),
+                makeAddFieldCommand(id: "note", name: "Note", makeKind: { _ in .note(.init(value: "")) }),
+                makeAddFieldCommand(id: "attachment", name: "Attachment", makeKind: { .attachment(.init(context: $0, attachment: nil)) })
+            ]
+        }()
+
         private let context: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
         private let externalContent: ExternalContent
@@ -36,12 +56,6 @@ extension NoteViewModel {
             self.context = context
             self.coordinator = coordinator
             self.externalContent = externalContent
-            kinds = [
-                .text(.init(value: "")),
-                .number(.init(value: "")),
-                .note(.init(value: "")),
-                .attachment(.init(context: context, attachment: nil))
-            ]
         }
 
         func loadFields() {
@@ -56,27 +70,31 @@ extension NoteViewModel {
             }
         }
 
-        func addField(with kind: EditFieldViewModel.Kind) {
-            fields.append(
-                EditFieldViewModel(externalContent: externalContent, kind: kind, context: context, delegate: self)
-            )
-        }
-        
         func addNewActionLinkField() {
             coordinator.addActionLink { link in
-                let kind = EditFieldViewModel.Kind.actionLink(.init(link: link, values: []))
-                self.kinds.append(kind)
-                self.addField(with: kind)
+                let command = self.makeAddFieldCommand(id: "\(link.id)", name: link.name, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
+                self.menuCommands.append(command)
+                command.action()
             }
         }
-        
-        func loadActionLinkKinds() {
-            guard !areKindsLoaded else { return }
+
+        func loadActionLinkMenuCommands() {
+            guard !areMenuCommandsLoaded else { return }
             run {
                 let fetchRequest = ActionLink.makeDefaultFetchRequest()
-                kinds += try context.fetch(fetchRequest).map({ .actionLink(.init(link: $0, values: [])) })
-                areKindsLoaded = true
+                menuCommands += try context.fetch(fetchRequest).map({ link in
+                    makeAddFieldCommand(id: "actionLink\(link.id)", name: link.name, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
+                })
+                areMenuCommandsLoaded = true
             }
+        }
+
+        private func makeAddFieldCommand(id: String, name: String, makeKind: @escaping (NSManagedObjectContext) -> EditFieldViewModel.Kind) -> MenuCommand {
+            MenuCommand(id: id, name: name, action: { [weak self] in
+                guard let self else { return }
+                let field = EditFieldViewModel(externalContent: externalContent, kind: makeKind(context), title: name, context: context, delegate: self)
+                fields.append(field)
+            })
         }
 
         private func makeField(_ field: EditFieldViewModel) throws -> Field {
