@@ -181,6 +181,10 @@ final class ScreenFactory {
         UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
     }
 
+    func makePerfomanceView() -> UIViewController {
+        UIHostingController(rootView: DebugPerfomanceView(viewModel: DebugPerfomanceViewModel(coreData.viewContext)))
+    }
+
     func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = BaseModalCoordinator(presenter, screenFactory: self, onFinish: onChanged)
