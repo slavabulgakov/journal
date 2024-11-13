@@ -4,6 +4,9 @@ struct DebugPerfomanceView: View {
     @ObservedObject var viewModel: DebugPerfomanceViewModel
 
     var body: some View {
-        Button("Generate", action: viewModel.generate).disabled(viewModel.isButtonDisabled)
+        VStack {
+            TextInput("max count", text: $viewModel.max)
+            Button("Generate", action: viewModel.generate).disabled(viewModel.isButtonDisabled)
+        }.padding()
     }
 }
