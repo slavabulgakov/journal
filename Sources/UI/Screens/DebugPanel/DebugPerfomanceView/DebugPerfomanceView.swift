@@ -6,7 +6,11 @@ struct DebugPerfomanceView: View {
     var body: some View {
         VStack {
             TextInput("max count", text: $viewModel.max)
-            Button("Generate", action: viewModel.generate).disabled(viewModel.isButtonDisabled)
-        }.padding()
+            Text("Status: \(viewModel.status)")
+            Button("Generate notes", action: { viewModel.generateNotes(in: nil) })
+            Button("Generate notes in folder", action: viewModel.generateFolder)
+        }
+        .padding()
+        .disabled(viewModel.disabled)
     }
 }
