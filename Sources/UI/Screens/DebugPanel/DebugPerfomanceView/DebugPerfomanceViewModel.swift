@@ -19,6 +19,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
                         "OS", "pixel", "QR", "RAM", "script", "text", "user", "value", "WiFi", "XML", "yield", "zip"]
     @Published var status = Status.idle
     @Published var max = "100000"
+    @Published var titlePrefix = ""
     var disabled: Bool { status == .inProgress }
     private var randomString: String {
         var content = [String]()
@@ -36,7 +37,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
         updateUIAndRun {
             let max = Int(self.max)!
             for index in 0 ..< max {
-                let title = "title\(index)"
+                let title = "\(self.titlePrefix)title\(index)"
                 let field = Field(id: UUID(), title: title, kind: .text(title))
                 let data = try! JSONEncoder().encode([field])
                 let note = Note.insert(context: self.context, folder: folder)
