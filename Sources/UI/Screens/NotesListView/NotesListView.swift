@@ -10,7 +10,8 @@ struct NotesListView: View {
             shouldShowLoadingCell: viewModel.shouldShowLoadingCell,
             onLoadingCellAppear: viewModel.loadAll,
             onTap: viewModel.tap,
-            onDelete: viewModel.delete
+            onDelete: viewModel.delete,
+            onNotesCountUpdated: viewModel.updateNotesCount
         )
         .environment(\.managedObjectContext, viewModel.context)
         .navigationTitle(viewModel.title)
@@ -26,6 +27,7 @@ private struct UnderlyingList: View {
     let onLoadingCellAppear: () -> Void
     let onTap: (Note) -> Void
     let onDelete: (Note) -> Void
+    let onNotesCountUpdated: (Int) -> Void
 
     var body: some View {
         List {
@@ -49,6 +51,9 @@ private struct UnderlyingList: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
             }
+        }
+        .onAppear {
+            onNotesCountUpdated(notes.count)
         }
     }
 }

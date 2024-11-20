@@ -9,7 +9,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
     var title: String { folder?.title ?? "All notes" }
     var entity: Folder? { folder }
     let context: NSManagedObjectContext
-    @Published var hasMoreNotes: Bool
+    @Published var hasNotesFetchLimitReached = false
     var fetchRequest: NSFetchRequest<Note> {
         let request = strategy.fetchRequest
         request.includesPropertyValues = false
@@ -17,7 +17,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         return request
     }
     var shouldShowLoadingCell: Bool {
-        fetchLimit > 0 && hasMoreNotes
+        fetchLimit > 0 && hasNotesFetchLimitReached
     }
     private let coordinator: NotesListViewCoordinator
     private let strategy: NotesListViewStrategy
@@ -31,15 +31,12 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         shouldCreateNewNote = strategy.shouldCreateNewNote
         self.strategy = strategy
         fetchLimit = Self.fetchLimit
-        hasMoreNotes = Self.validateNotesCount(context, countRequest: strategy.fetchRequest)
         super.init()
         coreData.add(listener: self).store(in: &cancellables)
     }
 
-    private static func validateNotesCount(_ context: NSManagedObjectContext, countRequest: NSFetchRequest<Note>) -> Bool {
-        countRequest.fetchLimit = Self.fetchLimit + 1
-        let count = try! context.count(for: countRequest)
-        return count > fetchLimit
+    func updateNotesCount(_ count: Int) {
+        hasNotesFetchLimitReached = count >= fetchLimit
     }
 
     func add() {
@@ -59,9 +56,6 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
             note.markAsDeletedByUser()
             if context.hasChanges {
                 try context.save()
-                if fetchLimit > 0 {
-                    hasMoreNotes = Self.validateNotesCount(context, countRequest: strategy.fetchRequest)
-                }
             }
         }
     }

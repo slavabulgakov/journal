@@ -56,7 +56,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
     func generateFolder() {
         updateUIAndRun {
             let folder = Folder.insert(into: self.context)
-            folder.change(title: self.randomString, template: nil)
+            folder.change(title: "\(self.titlePrefix)\(self.randomString)", template: nil)
             self.generateNotes(in: folder)
             if self.context.hasChanges {
                 do {
