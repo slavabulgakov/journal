@@ -9,9 +9,9 @@ struct DebugPerfomanceView: View {
             TextInput("title prefix", text: $viewModel.titlePrefix)
             Text("Status: \(viewModel.status)")
             Button("Generate notes", action: { viewModel.generateNotes(in: nil) })
-            Button("Generate notes in folder", action: viewModel.generateFolder)
+            Button("Generate notes in folder", action: viewModel.generateFolderWithNotes)
         }
         .padding()
-        .disabled(viewModel.disabled)
+        .disabled(viewModel.disablesControls)
     }
 }

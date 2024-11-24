@@ -20,7 +20,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
     @Published var status = Status.idle
     @Published var max = "100000"
     @Published var titlePrefix = ""
-    var disabled: Bool { status == .inProgress }
+    var disablesControls: Bool { status == .inProgress }
     private var randomString: String {
         var content = [String]()
         for _ in 0..<Int.random(in: 1...3) {
@@ -53,7 +53,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
         }
     }
 
-    func generateFolder() {
+    func generateFolderWithNotes() {
         updateUIAndRun {
             let folder = Folder.insert(into: self.context)
             folder.change(title: "\(self.titlePrefix)\(self.randomString)", template: nil)

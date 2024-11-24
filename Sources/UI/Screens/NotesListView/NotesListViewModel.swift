@@ -3,13 +3,12 @@ import CoreData
 import Combine
 
 final class NotesListViewModel: BaseViewModel, EntityListener {
-    static let fetchLimit = 1000
+    let context: NSManagedObjectContext
     @Published var folder: Folder?
-    @Published var fetchLimit: Int
+    @Published var fetchLimit = 1000
+    @Published var hasNotesFetchLimitReached = false
     var title: String { folder?.title ?? "All notes" }
     var entity: Folder? { folder }
-    let context: NSManagedObjectContext
-    @Published var hasNotesFetchLimitReached = false
     var fetchRequest: NSFetchRequest<Note> {
         let request = strategy.fetchRequest
         request.includesPropertyValues = false
@@ -30,7 +29,6 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         self.coordinator = coordinator
         shouldCreateNewNote = strategy.shouldCreateNewNote
         self.strategy = strategy
-        fetchLimit = Self.fetchLimit
         super.init()
         coreData.add(listener: self).store(in: &cancellables)
     }
@@ -64,7 +62,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         strategy.tap(note)
     }
 
-    func loadAll() {
+    func loadAllNotes() {
         fetchLimit = 0
     }
 }

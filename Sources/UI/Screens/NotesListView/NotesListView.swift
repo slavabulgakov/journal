@@ -8,7 +8,7 @@ struct NotesListView: View {
         UnderlyingList(
             notes: FetchRequest(fetchRequest: viewModel.fetchRequest),
             shouldShowLoadingCell: viewModel.shouldShowLoadingCell,
-            onLoadingCellAppear: viewModel.loadAll,
+            onLoadingCellAppear: viewModel.loadAllNotes,
             onTap: viewModel.tap,
             onDelete: viewModel.delete,
             onNotesCountUpdated: viewModel.updateNotesCount
