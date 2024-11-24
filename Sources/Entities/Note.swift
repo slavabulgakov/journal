@@ -26,7 +26,10 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     }
     
     static var defaultSortDescriptors: [NSSortDescriptor] {
-        [NSSortDescriptor(key: #keyPath(created), ascending: false)]
+        [
+            NSSortDescriptor(key: #keyPath(created), ascending: false),
+            NSSortDescriptor(key: #keyPath(title), ascending: true),
+        ]
     }
     
     func reconnectRelationships(to winner: Note) {

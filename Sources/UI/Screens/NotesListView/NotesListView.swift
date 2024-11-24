@@ -43,7 +43,7 @@ private struct UnderlyingList: View {
             if shouldShowLoadingCell {
                 ProgressView().task {
                     do {
-                        try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
+                        try await Task.sleep(nanoseconds: NSEC_PER_SEC / 4)
                     } catch {
                         return
                     }
