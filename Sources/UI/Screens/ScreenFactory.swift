@@ -34,7 +34,7 @@ final class ScreenFactory {
                 strategy: strategy
             )
             presenter.title = notesViewModel.title
-            let vc = UIHostingController(rootView: ListView(viewModel: notesViewModel))
+            let vc = UIHostingController(rootView: NotesListView(viewModel: notesViewModel))
             vc.navigationItem.searchController = makeSearchController(presenter, folder: folder)
             vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
@@ -64,7 +64,7 @@ final class ScreenFactory {
                 strategy: strategy
             )
             presenter.title = notesViewModel.title
-            return ListView(viewModel: notesViewModel)
+            return NotesListView(viewModel: notesViewModel)
         })
     }
 
@@ -179,6 +179,10 @@ final class ScreenFactory {
 
     func makeDebugDuplicationView() -> UIViewController {
         UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
+    }
+
+    func makePerfomanceView() -> UIViewController {
+        UIHostingController(rootView: DebugPerfomanceView(viewModel: DebugPerfomanceViewModel(coreData.viewContext)))
     }
 
     func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {

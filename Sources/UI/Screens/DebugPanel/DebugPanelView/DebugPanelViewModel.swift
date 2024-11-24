@@ -30,6 +30,10 @@ final class DebugPanelViewModel: BaseViewModel {
         coordinator.showDebugDuplicationView()
     }
 
+    func showDebugPerfomanceView() {
+        coordinator.showDebugPerfomanceView()
+    }
+
     @MainActor 
     func cancel() {
         coordinator.dismiss()

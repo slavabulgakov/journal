@@ -2,56 +2,46 @@ import SwiftUI
 import CoreData
 import Combine
 
-final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
-    @Published var items = [NoteListItem]()
+final class NotesListViewModel: BaseViewModel, EntityListener {
+    let context: NSManagedObjectContext
     @Published var folder: Folder?
+    @Published var fetchLimit = 1000
+    @Published var hasNotesFetchLimitReached = false
     var title: String { folder?.title ?? "All notes" }
     var entity: Folder? { folder }
-    private let context: NSManagedObjectContext
-    private let dataSource: DataSource<Note>
+    var fetchRequest: NSFetchRequest<Note> {
+        let request = strategy.fetchRequest
+        request.includesPropertyValues = false
+        request.fetchLimit = fetchLimit
+        return request
+    }
+    var shouldShowLoadingCell: Bool {
+        fetchLimit > 0 && hasNotesFetchLimitReached
+    }
     private let coordinator: NotesListViewCoordinator
     private let strategy: NotesListViewStrategy
     private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
-    @MainActor
     init(_ coreData: CoreData, coordinator: NotesListViewCoordinator, strategy: NotesListViewStrategy) {
         context = coreData.viewContext
         folder = strategy.folder
         self.coordinator = coordinator
         shouldCreateNewNote = strategy.shouldCreateNewNote
-        dataSource = DataSource(coreData.viewContext, fetchRequest: strategy.fetchRequest)
         self.strategy = strategy
         super.init()
-        dataSource.mapPublishedItems({ entity in
-            NoteListItem(
-                id: entity.id,
-                title: entity.title,
-                tap: { strategy.tap(entity) },
-                delete: { [weak self] in self?.delete(note: entity) }
-            )
-        }).assign(to: &$items)
         coreData.add(listener: self).store(in: &cancellables)
     }
 
-    @MainActor
+    func updateNotesCount(_ count: Int) {
+        hasNotesFetchLimitReached = count >= fetchLimit
+    }
+
     func add() {
         coordinator.addNewNote(to: folder, onFinish: strategy.onNewNoteAdded)
     }
 
-    @MainActor 
-    func fetch() {
-        log()
-        run {
-            try dataSource.fetch()
-        }
-        if shouldCreateNewNote {
-            shouldCreateNewNote = false
-            add()
-        }
-    }
-
-    func updated(_ template: Folder) {
+    func updated(_ folder: Folder) {
         self.folder = folder
     }
 
@@ -59,14 +49,20 @@ final class NotesListViewModel: BaseViewModel, ListViewModel, EntityListener {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 
-    @MainActor
     func delete(note: Note) {
         run {
             note.markAsDeletedByUser()
             if context.hasChanges {
                 try context.save()
-                fetch()
             }
         }
+    }
+
+    func tap(_ note: Note) {
+        strategy.tap(note)
+    }
+
+    func loadAllNotes() {
+        fetchLimit = 0
     }
 }
