@@ -24,11 +24,11 @@ final class QuickLookPreviewController: QLPreviewController, QLPreviewController
         super.init(coder: aDecoder)
     }
 
-    nonisolated func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
+    func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
         1
     }
 
-    nonisolated func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
+    func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
         previewDocumentItem
     }
 }
