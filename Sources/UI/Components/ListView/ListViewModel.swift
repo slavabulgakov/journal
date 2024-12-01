@@ -13,7 +13,6 @@ extension ListItem {
     var systemImage: String? { nil }
 }
 
-@MainActor
 protocol ListViewModel: BaseViewModel, ObservableObject {
     associatedtype Item: ListItem
     var items: [Item] { get }

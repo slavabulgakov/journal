@@ -68,9 +68,9 @@ final class DebugPerfomanceViewModel: ObservableObject {
         }
     }
 
-    private func updateUIAndRun(_ task: @MainActor @escaping () -> Void) {
+    private func updateUIAndRun(_ task: @escaping () -> Void) {
         status = .inProgress
-        Task { @MainActor in
+        Task {
             try? await Task.sleep(nanoseconds: 300_000)
             task()
             status = .idle

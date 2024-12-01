@@ -4,7 +4,6 @@ import UIKit
 protocol ExternalContent {
     var providers: [NSItemProvider] { get }
     func hasContentConforming<T: ExternalContentRequest>(_ request: T) -> Bool
-    @MainActor
     func load<T: ExternalContentRequest>(_ request: T) async -> T.Response
 }
 

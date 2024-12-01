@@ -37,7 +37,7 @@ extension NoteViewModel {
             }
         }
 
-        lazy var menuCommands: [MenuCommand] = { @MainActor in
+        lazy var menuCommands: [MenuCommand] = {
             [
                 makeAddFieldCommand(id: "text", name: "Text", makeKind: { _ in .text(.init(value: "")) }),
                 makeAddFieldCommand(id: "number", name: "Number", makeKind: { _ in .number(.init(value: "")) }),

@@ -23,7 +23,6 @@ final class TrashViewModel: BaseViewModel {
         }
     }
 
-    @MainActor 
     func tap(item: TrashItem) {
         coordinator.show(item.entity)
     }

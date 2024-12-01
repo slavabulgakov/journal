@@ -34,7 +34,6 @@ struct WebView: View {
         .onChange(of: viewModel.url) { url = $0 }
     }
 
-    @MainActor
     private struct WebViewWrapper: UIViewRepresentable {
         @Binding var url: URL?
         let onContentChange: (String) -> Void

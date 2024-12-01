@@ -9,7 +9,6 @@ final class NoteViewModel: BaseViewModel {
     var isEditMode: Bool { mode.isEditMode }
     private let strategy: NoteStrategy
 
-    @MainActor
     init(_ strategy: NoteStrategy) {
         self.strategy = strategy
         mode = strategy.mode.value
@@ -17,19 +16,16 @@ final class NoteViewModel: BaseViewModel {
         strategy.mode.assign(to: &$mode)
     }
 
-    @MainActor
     func save() {
         run {
             try strategy.save()
         }
     }
 
-    @MainActor
     func edit() {
         strategy.edit()
     }
     
-    @MainActor
     func cancel() {
         strategy.cancel()
     }

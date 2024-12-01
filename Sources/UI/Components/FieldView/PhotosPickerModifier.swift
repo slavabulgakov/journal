@@ -47,7 +47,6 @@ final class PhotosPickerModifierViewModel: ObservableObject {
 
 @available(iOS 16.0, *)
 extension View {
-    @MainActor 
     func photosPicker(isPresented: Binding<Bool>, onCompletion: @escaping (Result<AttachmentContent, Error>) -> Void) -> some View {
         modifier(PhotosPickerModifier(viewModel: PhotosPickerModifierViewModel(photoPickerIsShown: isPresented, completion: onCompletion)))
     }
