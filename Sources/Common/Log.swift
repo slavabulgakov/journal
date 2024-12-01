@@ -8,10 +8,7 @@ private let dateFormatter = {
 }()
 
 extension Logger {
-#if swift(>=6.0)
-    #warning("Reevaluate whether this decoration is necessary.")
-#endif
-    nonisolated(unsafe) static let logger = Logger(subsystem: "Journal", category: "Journal")
+    static let logger = Logger(subsystem: "Journal", category: "Journal")
 }
 
 enum LogType {

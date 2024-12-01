@@ -1,7 +1,7 @@
 import CoreData
 
 final class Attachment: NSManagedObject, Managed, Duplicatable {
-    static let defaultSortDescriptors = [NSSortDescriptor]()
+    static var defaultSortDescriptors: [NSSortDescriptor] { [] }
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var fileName: String

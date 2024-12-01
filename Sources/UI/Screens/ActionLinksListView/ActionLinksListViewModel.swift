@@ -23,7 +23,6 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
         }).assign(to: &$items)
     }
 
-    @MainActor
     func add() {
         coordinator.add { [weak coordinator] entity in
             coordinator?.show(entity)

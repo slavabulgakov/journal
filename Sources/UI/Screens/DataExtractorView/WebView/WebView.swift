@@ -34,7 +34,6 @@ struct WebView: View {
         .onChange(of: viewModel.url) { url = $0 }
     }
 
-    @MainActor
     private struct WebViewWrapper: UIViewRepresentable {
         @Binding var url: URL?
         let onContentChange: (String) -> Void
@@ -76,25 +75,25 @@ final class WebViewCoordinator: NSObject, WKNavigationDelegate {
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
         if let newValue = change?[.newKey] as? URL {
             log(newValue)
-            onURLChange(newValue)
+            MainActor.assumeIsolated {
+                onURLChange(newValue)
+            }
         }
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        MainActor.assumeOn {
-            webView.evaluateJavaScript(
-                "document.documentElement.outerHTML.toString()",
-                completionHandler: { [weak self] html, error in
-                    if let error {
-                        log(error, type: .error)
-                    }
-                    if let htmlContent = html as? String {
-                        self?.onContentChange(htmlContent)
-                    } else {
-                        log(log: "html variable should have String type", type: .error)
-                    }
+        webView.evaluateJavaScript(
+            "document.documentElement.outerHTML.toString()",
+            completionHandler: { [weak self] html, error in
+                if let error {
+                    log(error, type: .error)
                 }
-            )
-        }
+                if let htmlContent = html as? String {
+                    self?.onContentChange(htmlContent)
+                } else {
+                    log(log: "html variable should have String type", type: .error)
+                }
+            }
+        )
     }
 }

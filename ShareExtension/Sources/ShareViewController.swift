@@ -16,12 +16,12 @@ final class ShareViewController: UINavigationController {
         }
 
         #if DEBUG
-        NotificationCenter.default.addObserver(forName: .detectedMotionShake, object: nil, queue: .main, using: { [weak self, weak factory] _ in
-            MainActor.assumeOn {
-                guard let vc = factory?.makeDebugPanel() else { return }
-                self?.present(vc, animated: true)
+        Task {
+            for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
+                let vc = factory.makeDebugPanel()
+                present(vc, animated: true)
             }
-        })
+        }
         #endif
     }
 

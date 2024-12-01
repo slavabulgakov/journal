@@ -59,7 +59,6 @@ final class DataExtractorViewModel: BaseViewModel {
         onChangeValues()
     }
 
-    @MainActor
     func done() {
         let result: [(String, String)] = variableViewModels.compactMap({ viewModel in
             guard let value = viewModel.selectedValue.value else { return nil }
@@ -68,7 +67,6 @@ final class DataExtractorViewModel: BaseViewModel {
         coordinator.dismissAndReturn(Dictionary(result, uniquingKeysWith: { first, _ in first }))
     }
 
-    @MainActor
     func cancel() {
         coordinator.dismiss()
     }

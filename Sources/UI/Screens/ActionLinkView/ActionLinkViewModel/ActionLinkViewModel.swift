@@ -123,12 +123,10 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }
     }
 
-    @MainActor 
     func cancel() {
         coordinator.dismiss()
     }
 
-    @MainActor 
     func addScheme() {
         coordinator.show(nil, schemes: schemes) {
             self.schemes = $0

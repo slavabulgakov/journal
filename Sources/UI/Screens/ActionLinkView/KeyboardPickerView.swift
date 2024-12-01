@@ -5,14 +5,14 @@ struct KeyboardPickerView: View {
 
     var body: some View {
         Picker(viewModel.title, selection: $viewModel.keyboard) {
-            ForEach(UIKeyboardType.allCases, id: \.self) { keyboard in
+            ForEach(UIKeyboardType.supportedKeyboards, id: \.self) { keyboard in
                 Text(keyboard.name)
             }
         }
     }
 }
 
-extension UIKeyboardType: CaseIterable {
+extension UIKeyboardType {
     var name: String {
         switch self {
         case .default: "default"
@@ -31,7 +31,7 @@ extension UIKeyboardType: CaseIterable {
         }
     }
 
-    public static var allCases: [UIKeyboardType] {
+    public static var supportedKeyboards: [UIKeyboardType] {
         [
             .default,
             .asciiCapable,

@@ -15,7 +15,6 @@ struct TextView: View {
         TextViewWrapper(text: $text, selectedURL: $selectedURL, isEditable: isEditable)
     }
 
-    @MainActor
     private struct TextViewWrapper: UIViewRepresentable {
         @Binding var text: String
         @Binding var selectedURL: URL?

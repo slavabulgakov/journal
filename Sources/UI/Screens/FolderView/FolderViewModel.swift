@@ -17,7 +17,6 @@ final class FolderViewModel: BaseViewModel {
         template = folder?.template
     }
 
-    @MainActor
     func save() {
         run {
             let entity = self.folder ?? Folder.insert(into: context)
@@ -29,7 +28,6 @@ final class FolderViewModel: BaseViewModel {
         }
     }
 
-    @MainActor 
     func cancel() {
         coordinator.dismiss()
     }

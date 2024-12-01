@@ -14,23 +14,23 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         window.rootViewController = factory.makeInitialViewController()
         window.makeKeyAndVisible()
         self.window = window
-        NotificationCenter.default.addObserver(forName: .displayableEntityHasBeenDeleted, object: nil, queue: .main) { [weak factory] _ in
-            MainActor.assumeOn {
-                window.rootViewController = factory?.makeInitialViewController()
+        Task {
+            for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in }) {
+                window.rootViewController = factory.makeInitialViewController()
             }
         }
         setupDebug()
         return true
     }
-    
+
     func setupDebug() {
         #if DEBUG
-        NotificationCenter.default.addObserver(forName: .detectedMotionShake, object: nil, queue: .main, using: { [weak window, weak factory] _ in
-            MainActor.assumeOn {
+        Task {
+            for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
                 guard let vc = factory?.makeDebugPanel() else { return }
                 window?.rootViewController?.present(vc, animated: true)
             }
-        })
+        }
         #endif
     }
 }
