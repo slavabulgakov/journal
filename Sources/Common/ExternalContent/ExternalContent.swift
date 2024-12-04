@@ -25,6 +25,7 @@ extension ExternalContent {
         return request.makeResponse(from: items)
     }
 
+    // https://stackoverflow.com/questions/77815582/convert-sequential-access-of-nsitemprovider-content-to-parallel-using-swift-co
     private func load(from providers: [ExternalContentType: NSItemProvider]) async -> [ExternalContentItem] {
         await withCheckedContinuation { continuation in
             load(from: providers) { result in

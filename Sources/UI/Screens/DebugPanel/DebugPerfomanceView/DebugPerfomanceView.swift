@@ -4,14 +4,14 @@ struct DebugPerfomanceView: View {
     @ObservedObject var viewModel: DebugPerfomanceViewModel
 
     var body: some View {
-        VStack {
+        List {
             TextInput("max count", text: $viewModel.max)
             TextInput("title prefix", text: $viewModel.titlePrefix)
             Text("Status: \(viewModel.status)")
-            Button("Generate notes", action: { viewModel.generateNotes(in: nil) })
+            Button("Generate notes", action: viewModel.generateNotes)
             Button("Generate notes in folder", action: viewModel.generateFolderWithNotes)
+            Button("Generate folders", action: viewModel.generateFolders)
         }
-        .padding()
         .disabled(viewModel.disablesControls)
     }
 }

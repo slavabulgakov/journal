@@ -182,7 +182,7 @@ final class ScreenFactory {
     }
 
     func makePerfomanceView() -> UIViewController {
-        UIHostingController(rootView: DebugPerfomanceView(viewModel: DebugPerfomanceViewModel(coreData.viewContext)))
+        UIHostingController(rootView: DebugPerfomanceView(viewModel: DebugPerfomanceViewModel(coreData)))
     }
 
     func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {
