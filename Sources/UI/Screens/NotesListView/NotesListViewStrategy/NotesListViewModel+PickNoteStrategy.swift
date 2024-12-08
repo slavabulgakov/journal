@@ -2,7 +2,6 @@ import CoreData
 
 extension NotesListViewModel {
     final class PickNoteStrategy: NotesListViewStrategy {
-        let shouldCreateNewNote = false
         var fetchRequest: NSFetchRequest<Note> {
             Note.makeDefaultFetchRequest()
         }

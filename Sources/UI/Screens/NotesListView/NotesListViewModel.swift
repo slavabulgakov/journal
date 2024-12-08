@@ -18,14 +18,12 @@ final class NotesListViewModel: BaseViewModel, EntityListener, NewListViewModel 
     }
     private let coordinator: NotesListViewCoordinator
     private let strategy: NotesListViewStrategy
-    private var shouldCreateNewNote: Bool
     private var cancellables = [AnyCancellable]()
 
     init(_ coreData: CoreData, coordinator: NotesListViewCoordinator, strategy: NotesListViewStrategy) {
         context = coreData.viewContext
         folder = strategy.folder
         self.coordinator = coordinator
-        shouldCreateNewNote = strategy.shouldCreateNewNote
         self.strategy = strategy
         super.init()
         coreData.add(listener: self).store(in: &cancellables)

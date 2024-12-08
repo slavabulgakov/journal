@@ -1,6 +1,6 @@
 final class FoldersListViewCoordinator: BaseCoordinator {
-    func showNotes(_ showNotesModel: FoldersListViewModel.ShowNotesModel) {
-        presenter.show(screenFactory.makeOpenNotesListView(showNotesModel.entity, shouldCreateNewNote: showNotesModel.shouldCreateNewNote))
+    func showNotes(for folder: Folder?) {
+        presenter.show(screenFactory.makeOpenNotesListView(folder))
     }
 
     func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void){

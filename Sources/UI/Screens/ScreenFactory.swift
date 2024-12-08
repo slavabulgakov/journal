@@ -24,10 +24,10 @@ final class ScreenFactory {
         })
     }
 
-    func makeOpenNotesListView(_ folder: Folder?, shouldCreateNewNote: Bool) -> UIViewController {
+    func makeOpenNotesListView(_ folder: Folder?) -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
-            let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder, shouldCreateNewNote: shouldCreateNewNote)
+            let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder)
             let notesViewModel = NotesListViewModel(
                 coreData,
                 coordinator: coordinator,
