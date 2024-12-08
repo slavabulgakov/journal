@@ -27,7 +27,9 @@ extension NewListViewModel {
     }
 
     func updateItemsCount(_ count: Int) {
-        hasFetchLimitReached = count >= fetchLimit
+        if fetchLimit > 0 {
+            hasFetchLimitReached = count >= fetchLimit
+        }
     }
 }
 
