@@ -2,11 +2,12 @@ import SwiftUI
 import CoreData
 import Combine
 
-final class NotesListViewModel: BaseViewModel, EntityListener {
+final class NotesListViewModel: BaseViewModel, EntityListener, NewListViewModel {
     let context: NSManagedObjectContext
+    let header: NewListViewHeader? = nil
     @Published var folder: Folder?
     @Published var fetchLimit = 1000
-    @Published var hasNotesFetchLimitReached = false
+    @Published var hasFetchLimitReached = false
     var title: String { folder?.title ?? "All notes" }
     var entity: Folder? { folder }
     var fetchRequest: NSFetchRequest<Note> {
@@ -14,9 +15,6 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         request.includesPropertyValues = false
         request.fetchLimit = fetchLimit
         return request
-    }
-    var shouldShowLoadingCell: Bool {
-        fetchLimit > 0 && hasNotesFetchLimitReached
     }
     private let coordinator: NotesListViewCoordinator
     private let strategy: NotesListViewStrategy
@@ -33,10 +31,6 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         coreData.add(listener: self).store(in: &cancellables)
     }
 
-    func updateNotesCount(_ count: Int) {
-        hasNotesFetchLimitReached = count >= fetchLimit
-    }
-
     func add() {
         coordinator.addNewNote(to: folder, onFinish: strategy.onNewNoteAdded)
     }
@@ -49,7 +43,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
     }
 
-    func delete(note: Note) {
+    func delete(_ note: Note) {
         run {
             note.markAsDeletedByUser()
             if context.hasChanges {
@@ -60,9 +54,5 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
 
     func tap(_ note: Note) {
         strategy.tap(note)
-    }
-
-    func loadAllNotes() {
-        fetchLimit = 0
     }
 }

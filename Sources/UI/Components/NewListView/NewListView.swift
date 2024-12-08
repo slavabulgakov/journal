@@ -1,17 +1,18 @@
 import SwiftUI
 import CoreData
 
-struct NotesListView: View {
-    @ObservedObject var viewModel: NotesListViewModel
+struct NewListView<ViewModel: NewListViewModel, ListItem: NewListItem>: View where ViewModel.Model == ListItem {
+    @ObservedObject var viewModel: ViewModel
 
     var body: some View {
         UnderlyingList(
-            notes: FetchRequest(fetchRequest: viewModel.fetchRequest),
+            items: FetchRequest(fetchRequest: viewModel.fetchRequest),
             shouldShowLoadingCell: viewModel.shouldShowLoadingCell,
-            onLoadingCellAppear: viewModel.loadAllNotes,
+            header: viewModel.header,
+            onLoadingCellAppear: viewModel.loadAll,
             onTap: viewModel.tap,
             onDelete: viewModel.delete,
-            onNotesCountUpdated: viewModel.updateNotesCount
+            onItemsCountUpdated: viewModel.updateItemsCount
         )
         .environment(\.managedObjectContext, viewModel.context)
         .navigationTitle(viewModel.title)
@@ -21,23 +22,27 @@ struct NotesListView: View {
     }
 }
 
-private struct UnderlyingList: View {
-    @FetchRequest var notes: FetchedResults<Note>
+private struct UnderlyingList<Item: NewListItem>: View {
+    @FetchRequest var items: FetchedResults<Item>
     let shouldShowLoadingCell: Bool
+    let header: NewListViewHeader?
     let onLoadingCellAppear: () -> Void
-    let onTap: (Note) -> Void
-    let onDelete: (Note) -> Void
-    let onNotesCountUpdated: (Int) -> Void
+    let onTap: (Item) -> Void
+    let onDelete: (Item) -> Void
+    let onItemsCountUpdated: (Int) -> Void
 
     var body: some View {
         List {
-            ForEach(notes, id: \.objectID) { note in
-                Button(note.title, action: { onTap(note) })
+            if let header {
+                Button(header.title, action: header.onTap)
+            }
+            ForEach(items, id: \.objectID) { item in
+                Button(item.title, action: { onTap(item) })
             }
             .onDelete(perform: { indexes in
                 for index in indexes {
-                    let note = notes[index]
-                    onDelete(note)
+                    let item = items[index]
+                    onDelete(item)
                 }
             })
             if shouldShowLoadingCell {
@@ -53,7 +58,11 @@ private struct UnderlyingList: View {
             }
         }
         .onAppear {
-            onNotesCountUpdated(notes.count)
+            onItemsCountUpdated(items.count)
         }
     }
+}
+
+protocol NewListItem: NSManagedObject {
+    var title: String { get }
 }

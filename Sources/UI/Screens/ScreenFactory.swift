@@ -17,7 +17,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
             let viewModel = FoldersListViewModel(context, coordinator: coordinator)
-            let vc = UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            let vc = UIHostingController(rootView: NewListView(viewModel: viewModel), title: viewModel.title)
             vc.navigationItem.searchController = makeSearchController(presenter, folder: nil)
             vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
@@ -34,7 +34,7 @@ final class ScreenFactory {
                 strategy: strategy
             )
             presenter.title = notesViewModel.title
-            let vc = UIHostingController(rootView: NotesListView(viewModel: notesViewModel))
+            let vc = UIHostingController(rootView: NewListView(viewModel: notesViewModel))
             vc.navigationItem.searchController = makeSearchController(presenter, folder: folder)
             vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
@@ -64,7 +64,7 @@ final class ScreenFactory {
                 strategy: strategy
             )
             presenter.title = notesViewModel.title
-            return NotesListView(viewModel: notesViewModel)
+            return NewListView(viewModel: notesViewModel)
         })
     }
 
