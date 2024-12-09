@@ -6,16 +6,8 @@ final class NotesListViewModel: BaseViewModel, EntityListener, NewListViewModel 
     let context: NSManagedObjectContext
     let header: NewListViewHeader? = nil
     @Published var folder: Folder?
-    @Published var fetchLimit = 1000
-    @Published var hasFetchLimitReached = false
     var title: String { folder?.title ?? "All notes" }
     var entity: Folder? { folder }
-    var fetchRequest: NSFetchRequest<Note> {
-        let request = strategy.fetchRequest
-        request.includesPropertyValues = false
-        request.fetchLimit = fetchLimit
-        return request
-    }
     private let coordinator: NotesListViewCoordinator
     private let strategy: NotesListViewStrategy
     private var cancellables = [AnyCancellable]()
@@ -52,5 +44,9 @@ final class NotesListViewModel: BaseViewModel, EntityListener, NewListViewModel 
 
     func tap(_ note: Note) {
         strategy.tap(note)
+    }
+
+    func makeFetchRequest() -> NSFetchRequest<Note> {
+        strategy.fetchRequest
     }
 }

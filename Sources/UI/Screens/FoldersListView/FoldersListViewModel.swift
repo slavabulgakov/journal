@@ -4,16 +4,7 @@ import Combine
 
 final class FoldersListViewModel: BaseViewModel, NewListViewModel {
     let context: NSManagedObjectContext
-    @Published var fetchLimit = 1000
-    @Published var hasFetchLimitReached = false
     var title: String = "Folders"
-    var fetchRequest: NSFetchRequest<Folder> {
-        let request = Folder.makeDefaultFetchRequest()
-        request.includesPropertyValues = false
-        request.fetchLimit = fetchLimit
-        return request
-    }
-
     var header: NewListViewHeader? {
         .init(title: "All notes") {
             self.coordinator.showNotes(for: nil)
@@ -44,5 +35,9 @@ final class FoldersListViewModel: BaseViewModel, NewListViewModel {
                 try context.save()
             }
         }
+    }
+
+    func makeFetchRequest() -> NSFetchRequest<Folder> {
+        Folder.makeDefaultFetchRequest()
     }
 }

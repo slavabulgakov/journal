@@ -3,22 +3,45 @@ import CoreData
 
 struct NewListView<ViewModel: NewListViewModel, ListItem: NewListItem>: View where ViewModel.Model == ListItem {
     @ObservedObject var viewModel: ViewModel
+    @State private var fetchLimit = 1000
+    @State private var hasFetchLimitReached = false
+
+    private var shouldShowLoadingCell: Bool {
+        fetchLimit > 0 && hasFetchLimitReached
+    }
+
+    private var fetchRequest: NSFetchRequest<ListItem> {
+        let request = viewModel.makeFetchRequest()
+        request.includesPropertyValues = false
+        request.fetchLimit = fetchLimit
+        return request
+    }
 
     var body: some View {
         UnderlyingList(
-            items: FetchRequest(fetchRequest: viewModel.fetchRequest),
-            shouldShowLoadingCell: viewModel.shouldShowLoadingCell,
+            items: FetchRequest(fetchRequest: fetchRequest),
+            shouldShowLoadingCell: shouldShowLoadingCell,
             header: viewModel.header,
-            onLoadingCellAppear: viewModel.loadAll,
+            onLoadingCellAppear: loadAll,
             onTap: viewModel.tap,
             onDelete: viewModel.delete,
-            onItemsCountUpdated: viewModel.updateItemsCount
+            onItemsCountUpdated: updateItemsCount
         )
         .environment(\.managedObjectContext, viewModel.context)
         .navigationTitle(viewModel.title)
         .toolbar(content: {
             Button("Add", action: viewModel.add)
         })
+    }
+
+    private func loadAll() {
+        fetchLimit = 0
+    }
+
+    private func updateItemsCount(_ count: Int) {
+        if fetchLimit > 0 {
+            hasFetchLimitReached = count >= fetchLimit
+        }
     }
 }
 
