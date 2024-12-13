@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 
 struct DebugDuplicationListItemView: View {
@@ -11,3 +12,4 @@ struct DebugDuplicationListItemView: View {
         Text(item.title)
     }
 }
+#endif

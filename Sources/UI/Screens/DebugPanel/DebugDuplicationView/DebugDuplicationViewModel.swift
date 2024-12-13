@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 import CoreData
 import Combine
@@ -78,3 +79,4 @@ final class DebugDuplicationViewModel: BaseViewModel {
         }
     }
 }
+#endif

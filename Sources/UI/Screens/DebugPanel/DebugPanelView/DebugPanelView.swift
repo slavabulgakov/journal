@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 
 struct DebugPanelView: View {
@@ -21,7 +22,6 @@ struct DebugPanelView: View {
     }
 }
 
-#if DEBUG
 #Preview {
     DebugPanelView(viewModel: DebugPanelViewModel(CoreData(), coordinator: DebugPanelViewCoordinatorMock()))
 }

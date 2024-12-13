@@ -4,7 +4,7 @@ import SwiftUI
 
 @MainActor
 final class ScreenFactory {
-    private let coreData: CoreData
+    let coreData: CoreData
     private let externalContent: ExternalContent
     private var context: NSManagedObjectContext { coreData.viewContext }
 
@@ -165,24 +165,6 @@ final class ScreenFactory {
     
     func makeQuickLookPreviewController(url: URL) -> UIViewController {
         QuickLookPreviewController(url: url)
-    }
-
-    func makeDebugPanel() -> UIViewController {
-        let vc = withPresenter { presenter in
-            let coordinator = DebugPanelViewCoordinatorImplementation(presenter, screenFactory: self)
-            let viewModel = DebugPanelViewModel(coreData, coordinator: coordinator)
-            presenter.title = viewModel.title
-            return DebugPanelView(viewModel: viewModel)
-        }
-        return UINavigationController(rootViewController: vc)
-    }
-
-    func makeDebugDuplicationView() -> UIViewController {
-        UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
-    }
-
-    func makePerfomanceView() -> UIViewController {
-        UIHostingController(rootView: DebugPerfomanceView(viewModel: DebugPerfomanceViewModel(coreData)))
     }
 
     func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {

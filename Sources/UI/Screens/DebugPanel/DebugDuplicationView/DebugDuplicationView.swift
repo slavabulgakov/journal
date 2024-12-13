@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 
 struct DebugDuplicationView: View {
@@ -18,3 +19,4 @@ struct DebugDuplicationView: View {
         .errorAlert(error: $viewModel.error)
     }
 }
+#endif

@@ -1,3 +1,4 @@
+#if DEBUG
 import Foundation
 import CoreData
 
@@ -103,3 +104,4 @@ final class DebugPerfomanceViewModel: ObservableObject {
         status = .idle
     }
 }
+#endif

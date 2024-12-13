@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 
 struct DebugPerfomanceView: View {
@@ -15,3 +16,4 @@ struct DebugPerfomanceView: View {
         .disabled(viewModel.disablesControls)
     }
 }
+#endif
