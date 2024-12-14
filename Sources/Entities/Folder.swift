@@ -8,6 +8,13 @@ final class Folder: NSManagedObject, Managed, Duplicatable, NewListItem {
     @NSManaged fileprivate(set) var template: Note?
     @NSManaged fileprivate(set) var notes: Set<Note>
 
+    static var defaultSortDescriptors: [NSSortDescriptor] {
+        [
+            NSSortDescriptor(key: #keyPath(created), ascending: false),
+            NSSortDescriptor(key: #keyPath(title), ascending: true),
+        ]
+    }
+
     static func insert(into context: NSManagedObjectContext) -> Folder {
         let object = Folder(context: context)
         object.id = UUID()

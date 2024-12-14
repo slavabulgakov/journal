@@ -6,12 +6,19 @@ struct DebugPerfomanceView: View {
 
     var body: some View {
         List {
-            TextInput("max count", text: $viewModel.max)
-            TextInput("title prefix", text: $viewModel.titlePrefix)
-            Text("Status: \(viewModel.status)")
-            Button("Generate notes", action: viewModel.generateNotes)
-            Button("Generate notes in folder", action: viewModel.generateFolderWithNotes)
-            Button("Generate folders", action: viewModel.generateFolders)
+            Section {
+                TextInput("max count", text: $viewModel.max)
+                TextInput("title prefix", text: $viewModel.titlePrefix)
+                Text("Status: \(viewModel.status)")
+                Button("Generate notes", action: viewModel.generateNotes)
+                Button("Generate notes in folder", action: viewModel.generateFolderWithNotes)
+                Button("Generate folders", action: viewModel.generateFolders)
+            }
+            Section("Change folder title") {
+                TextInput("Title", text: $viewModel.folderTitle)
+                TextInput("New title", text: $viewModel.newFolderTitle)
+                Button("Change", action: viewModel.changeFolderTitle)
+            }
         }
         .disabled(viewModel.disablesControls)
     }

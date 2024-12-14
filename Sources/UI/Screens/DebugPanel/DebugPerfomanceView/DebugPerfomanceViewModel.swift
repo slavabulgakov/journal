@@ -13,6 +13,8 @@ final class DebugPerfomanceViewModel: ObservableObject {
     var max = "100000"
     var titlePrefix = ""
     var disablesControls: Bool { status == .inProgress }
+    @Published var folderTitle = ""
+    @Published var newFolderTitle = ""
     private var maxCount: Int { Int(max)! }
     nonisolated private var randomString: String {
         let words = ["algorithm", "battery", "cache", "database", "encoder", "firewall", "gigabyte", "hardware", "input", "JavaScript",
@@ -102,6 +104,23 @@ final class DebugPerfomanceViewModel: ObservableObject {
 
     private func setStatusIdle() {
         status = .idle
+    }
+
+    func changeFolderTitle() {
+        let title = folderTitle
+        let targetTitle = newFolderTitle
+        Task.detached {
+            do {
+                try await Task.sleep(nanoseconds: NSEC_PER_SEC * 5)
+                let context = self.persistentContainer.newBackgroundContext()
+                try await context.perform {
+                    let request = Folder.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Folder.title), title)
+                    let folder = try context.fetch(request).first!
+                    folder.change(title: targetTitle, template: nil)
+                    self.save(context)
+                }
+            } catch {}
+        }
     }
 }
 #endif
