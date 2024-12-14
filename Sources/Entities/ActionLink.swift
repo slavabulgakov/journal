@@ -1,7 +1,7 @@
 import CoreData
 import UIKit
 
-final class ActionLink: NSManagedObject, Managed, Duplicatable {
+final class ActionLink: NSManagedObject, Managed, Duplicatable, NewListItem {
     @NSManaged var name: String
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
@@ -13,6 +13,8 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     lazy var keyboards: [String: UIKeyboardType] = makeKeyboards() {
         didSet { keyboardsRaw = makeKeyboardsRaw() }
     }
+
+    var title: String { name }
 
     private func makeKeyboards() -> [String: UIKeyboardType] {
         keyboardsRaw.mapValues({

@@ -124,7 +124,7 @@ final class ScreenFactory {
             let coordinator = ActionLinksListViewCoordinator(presenter, screenFactory: self)
             let viewModel = ActionLinksListViewModel(context, coordinator: coordinator)
             presenter.title = viewModel.title
-            return ListView(viewModel: viewModel)
+            return NewListView(viewModel: viewModel)
         }
     }
 

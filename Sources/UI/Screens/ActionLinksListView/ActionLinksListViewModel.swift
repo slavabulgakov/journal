@@ -1,26 +1,16 @@
 import SwiftUI
 import CoreData
 
-final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
-    private let context: NSManagedObjectContext
-    private let dataSource: DataSource<ActionLink>
-    @Published var items = [ActionLinksListItem]()
-    var title: String = "ActionLinksListViewModel"
+final class ActionLinksListViewModel: BaseViewModel, NewListViewModel {
+    let context: NSManagedObjectContext
+    let title: String = "ActionLinksListViewModel"
+    let header: NewListViewHeader? = nil
     private let coordinator: ActionLinksListViewCoordinator
 
     init(_ context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
-        dataSource = DataSource(context, fetchRequest: ActionLink.makeDefaultFetchRequest())
         super.init()
-        dataSource.mapPublishedItems({ entity in
-            ActionLinksListItem(
-                id: entity.id,
-                title: entity.name,
-                tap: { [weak self] in self?.coordinator.show(entity) },
-                delete: { [weak self] in self?.delete(actionLink: entity) }
-            )
-        }).assign(to: &$items)
     }
 
     func add() {
@@ -29,19 +19,20 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
         }
     }
 
-    func fetch() {
-        run {
-            try dataSource.fetch()
-        }
-    }
-
-    private func delete(actionLink: ActionLink) {
+    func delete(_ actionLink: ActionLink) {
         run {
             context.delete(actionLink)
             if context.hasChanges {
                 try context.save()
-                fetch()
             }
         }
+    }
+
+    func tap(_ actionLink: ActionLink) {
+        coordinator.show(actionLink)
+    }
+
+    func makeFetchRequest() -> NSFetchRequest<ActionLink> {
+        ActionLink.makeDefaultFetchRequest()
     }
 }
