@@ -4,10 +4,10 @@ import CloudKit
 
 final class CoreData {
     let isCloudKitSyncDisabled: Bool
+    let persistentContainer: NSPersistentContainer
     var viewContext: NSManagedObjectContext { persistentContainer.viewContext }
     private let fileManager: FileManager
     private let duplicatesEliminator: DuplicatesEliminator
-    private let persistentContainer: NSPersistentContainer
     private let entityListenersManager: EntityListenersManager
     
     @MainActor

@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 
 final class DebugPanelViewModel: BaseViewModel {
@@ -37,3 +38,4 @@ final class DebugPanelViewModel: BaseViewModel {
         coordinator.dismiss()
     }
 }
+#endif

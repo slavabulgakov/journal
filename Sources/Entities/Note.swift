@@ -1,6 +1,6 @@
 import CoreData
 
-final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
+final class Note: NSManagedObject, Managed, Duplicatable, Deletable, NewListItem {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var deletedByUser: Date?
     @NSManaged fileprivate(set) var created: Date

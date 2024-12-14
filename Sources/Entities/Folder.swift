@@ -1,12 +1,19 @@
 import CoreData
 
-final class Folder: NSManagedObject, Managed, Duplicatable {
+final class Folder: NSManagedObject, Managed, Duplicatable, NewListItem {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var template: Note?
     @NSManaged fileprivate(set) var notes: Set<Note>
+
+    static var defaultSortDescriptors: [NSSortDescriptor] {
+        [
+            NSSortDescriptor(key: #keyPath(created), ascending: false),
+            NSSortDescriptor(key: #keyPath(title), ascending: true),
+        ]
+    }
 
     static func insert(into context: NSManagedObjectContext) -> Folder {
         let object = Folder(context: context)

@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 
 extension DebugDuplicationViewModel {
@@ -9,3 +10,4 @@ extension DebugDuplicationViewModel {
         }
     }
 }
+#endif

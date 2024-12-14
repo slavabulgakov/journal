@@ -4,7 +4,7 @@ import SwiftUI
 
 @MainActor
 final class ScreenFactory {
-    private let coreData: CoreData
+    let coreData: CoreData
     private let externalContent: ExternalContent
     private var context: NSManagedObjectContext { coreData.viewContext }
 
@@ -17,24 +17,24 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
             let viewModel = FoldersListViewModel(context, coordinator: coordinator)
-            let vc = UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            let vc = UIHostingController(rootView: NewListView(viewModel: viewModel), title: viewModel.title)
             vc.navigationItem.searchController = makeSearchController(presenter, folder: nil)
             vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
         })
     }
 
-    func makeOpenNotesListView(_ folder: Folder?, shouldCreateNewNote: Bool) -> UIViewController {
+    func makeOpenNotesListView(_ folder: Folder?) -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
-            let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder, shouldCreateNewNote: shouldCreateNewNote)
+            let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder)
             let notesViewModel = NotesListViewModel(
                 coreData,
                 coordinator: coordinator,
                 strategy: strategy
             )
             presenter.title = notesViewModel.title
-            let vc = UIHostingController(rootView: NotesListView(viewModel: notesViewModel))
+            let vc = UIHostingController(rootView: NewListView(viewModel: notesViewModel))
             vc.navigationItem.searchController = makeSearchController(presenter, folder: folder)
             vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
@@ -64,7 +64,7 @@ final class ScreenFactory {
                 strategy: strategy
             )
             presenter.title = notesViewModel.title
-            return NotesListView(viewModel: notesViewModel)
+            return NewListView(viewModel: notesViewModel)
         })
     }
 
@@ -165,24 +165,6 @@ final class ScreenFactory {
     
     func makeQuickLookPreviewController(url: URL) -> UIViewController {
         QuickLookPreviewController(url: url)
-    }
-
-    func makeDebugPanel() -> UIViewController {
-        let vc = withPresenter { presenter in
-            let coordinator = DebugPanelViewCoordinatorImplementation(presenter, screenFactory: self)
-            let viewModel = DebugPanelViewModel(coreData, coordinator: coordinator)
-            presenter.title = viewModel.title
-            return DebugPanelView(viewModel: viewModel)
-        }
-        return UINavigationController(rootViewController: vc)
-    }
-
-    func makeDebugDuplicationView() -> UIViewController {
-        UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
-    }
-
-    func makePerfomanceView() -> UIViewController {
-        UIHostingController(rootView: DebugPerfomanceView(viewModel: DebugPerfomanceViewModel(coreData.viewContext)))
     }
 
     func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {

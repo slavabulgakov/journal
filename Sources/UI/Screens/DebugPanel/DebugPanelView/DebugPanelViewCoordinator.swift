@@ -1,3 +1,4 @@
+#if DEBUG
 @MainActor
 protocol DebugPanelViewCoordinator {
     func showDebugDuplicationView()
@@ -20,3 +21,4 @@ final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinator {
     func showDebugPerfomanceView() {}
     func dismiss() {}
 }
+#endif

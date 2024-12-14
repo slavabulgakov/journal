@@ -1,17 +1,26 @@
+#if DEBUG
 import SwiftUI
 
 struct DebugPerfomanceView: View {
     @ObservedObject var viewModel: DebugPerfomanceViewModel
 
     var body: some View {
-        VStack {
-            TextInput("max count", text: $viewModel.max)
-            TextInput("title prefix", text: $viewModel.titlePrefix)
-            Text("Status: \(viewModel.status)")
-            Button("Generate notes", action: { viewModel.generateNotes(in: nil) })
-            Button("Generate notes in folder", action: viewModel.generateFolderWithNotes)
+        List {
+            Section {
+                TextInput("max count", text: $viewModel.max)
+                TextInput("title prefix", text: $viewModel.titlePrefix)
+                Text("Status: \(viewModel.status)")
+                Button("Generate notes", action: viewModel.generateNotes)
+                Button("Generate notes in folder", action: viewModel.generateFolderWithNotes)
+                Button("Generate folders", action: viewModel.generateFolders)
+            }
+            Section("Change folder title") {
+                TextInput("Title", text: $viewModel.folderTitle)
+                TextInput("New title", text: $viewModel.newFolderTitle)
+                Button("Change", action: viewModel.changeFolderTitle)
+            }
         }
-        .padding()
         .disabled(viewModel.disablesControls)
     }
 }
+#endif
