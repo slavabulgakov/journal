@@ -10,8 +10,8 @@ final class DebugPerfomanceViewModel: ObservableObject {
     }
     let persistentContainer: NSPersistentContainer
     @Published var status = Status.idle
-    var max = "100000"
-    var titlePrefix = ""
+    @Published var max = "100000"
+    @Published var titlePrefix = ""
     var disablesControls: Bool { status == .inProgress }
     @Published var folderTitle = ""
     @Published var newFolderTitle = ""

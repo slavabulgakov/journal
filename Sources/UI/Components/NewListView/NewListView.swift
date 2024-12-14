@@ -22,7 +22,7 @@ struct NewListView<ViewModel: NewListViewModel, ListItem: NewListItem>: View whe
             items: FetchRequest(fetchRequest: fetchRequest),
             shouldShowLoadingCell: shouldShowLoadingCell,
             header: viewModel.header,
-            onLoadingCellAppear: loadAll,
+            onLoadingCellAppear: loadAllItems,
             onTap: viewModel.tap,
             onDelete: viewModel.delete,
             onItemsCountUpdated: updateItemsCount
@@ -34,7 +34,7 @@ struct NewListView<ViewModel: NewListViewModel, ListItem: NewListItem>: View whe
         })
     }
 
-    private func loadAll() {
+    private func loadAllItems() {
         fetchLimit = 0
     }
 
