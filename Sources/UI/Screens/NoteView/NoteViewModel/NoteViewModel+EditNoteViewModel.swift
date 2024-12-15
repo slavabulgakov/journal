@@ -72,7 +72,7 @@ extension NoteViewModel {
 
         func addNewActionLinkField() {
             coordinator.addActionLink { link in
-                let command = self.makeAddFieldCommand(id: "\(link.id)", name: link.name, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
+                let command = self.makeAddFieldCommand(id: "\(link.id)", name: link.title, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
                 self.menuCommands.append(command)
                 command.action()
             }
@@ -83,7 +83,7 @@ extension NoteViewModel {
             run {
                 let fetchRequest = ActionLink.makeDefaultFetchRequest()
                 menuCommands += try context.fetch(fetchRequest).map({ link in
-                    makeAddFieldCommand(id: "actionLink\(link.id)", name: link.name, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
+                    makeAddFieldCommand(id: "actionLink\(link.id)", name: link.title, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
                 })
                 areMenuCommandsLoaded = true
             }

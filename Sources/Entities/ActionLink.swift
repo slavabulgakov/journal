@@ -2,7 +2,7 @@ import CoreData
 import UIKit
 
 final class ActionLink: NSManagedObject, Managed, Duplicatable, NewListItem {
-    @NSManaged var name: String
+    @NSManaged var title: String
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
@@ -13,8 +13,6 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable, NewListItem {
     lazy var keyboards: [String: UIKeyboardType] = makeKeyboards() {
         didSet { keyboardsRaw = makeKeyboardsRaw() }
     }
-
-    var title: String { name }
 
     private func makeKeyboards() -> [String: UIKeyboardType] {
         keyboardsRaw.mapValues({
@@ -67,7 +65,10 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable, NewListItem {
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
-        [NSSortDescriptor(key: #keyPath(name), ascending: true)]
+        [
+            NSSortDescriptor(key: #keyPath(created), ascending: false),
+            NSSortDescriptor(key: #keyPath(title), ascending: true),
+        ]
     }
 
     static func insert(into context: NSManagedObjectContext) -> ActionLink {
