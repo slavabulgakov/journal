@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreData
 
-struct NewListView<ViewModel: NewListViewModel, ListItem: NewListItem>: View where ViewModel.Model == ListItem {
+struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.Model == Item {
     @ObservedObject var viewModel: ViewModel
     @State private var fetchLimit = 1000
     @State private var hasFetchLimitReached = false
@@ -10,7 +10,7 @@ struct NewListView<ViewModel: NewListViewModel, ListItem: NewListItem>: View whe
         fetchLimit > 0 && hasFetchLimitReached
     }
 
-    private var fetchRequest: NSFetchRequest<ListItem> {
+    private var fetchRequest: NSFetchRequest<Item> {
         let request = viewModel.makeFetchRequest()
         request.includesPropertyValues = false
         request.fetchLimit = fetchLimit
@@ -45,10 +45,10 @@ struct NewListView<ViewModel: NewListViewModel, ListItem: NewListItem>: View whe
     }
 }
 
-private struct UnderlyingList<Item: NewListItem>: View {
+private struct UnderlyingList<Item: ListItem>: View {
     @FetchRequest var items: FetchedResults<Item>
     let shouldShowLoadingCell: Bool
-    let header: NewListViewHeader?
+    let header: ListViewHeader?
     let onLoadingCellAppear: () -> Void
     let onTap: (Item) -> Void
     let onDelete: (Item) -> Void
@@ -86,6 +86,6 @@ private struct UnderlyingList<Item: NewListItem>: View {
     }
 }
 
-protocol NewListItem: NSManagedObject {
+protocol ListItem: NSManagedObject {
     var title: String { get }
 }

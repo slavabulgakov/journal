@@ -1,10 +1,10 @@
 import SwiftUI
 import CoreData
 
-final class ActionLinksListViewModel: BaseViewModel, NewListViewModel {
+final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
     let title: String = "ActionLinksListViewModel"
-    let header: NewListViewHeader? = nil
+    let header: ListViewHeader? = nil
     private let coordinator: ActionLinksListViewCoordinator
 
     init(_ context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {

@@ -1,18 +1,18 @@
 import CoreData
 
 @MainActor
-protocol NewListViewModel: ObservableObject {
+protocol ListViewModel: ObservableObject {
     associatedtype Model: NSManagedObject
     var context: NSManagedObjectContext { get }
     var title: String { get }
-    var header: NewListViewHeader? { get }
+    var header: ListViewHeader? { get }
     func tap(_ folder: Model)
     func delete(_ folder: Model)
     func add()
     func makeFetchRequest() -> NSFetchRequest<Model>
 }
 
-struct NewListViewHeader {
+struct ListViewHeader {
     let title: String
     let onTap: () -> Void
 }

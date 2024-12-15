@@ -2,9 +2,9 @@ import SwiftUI
 import CoreData
 import Combine
 
-final class NotesListViewModel: BaseViewModel, EntityListener, NewListViewModel {
+final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     let context: NSManagedObjectContext
-    let header: NewListViewHeader? = nil
+    let header: ListViewHeader? = nil
     @Published var folder: Folder?
     var title: String { folder?.title ?? "All notes" }
     var entity: Folder? { folder }
