@@ -1,8 +1,8 @@
 import CoreData
 import UIKit
 
-final class ActionLink: NSManagedObject, Managed, Duplicatable {
-    @NSManaged var name: String
+final class ActionLink: NSManagedObject, Managed, Duplicatable, ListItem {
+    @NSManaged var title: String
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
@@ -65,7 +65,10 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
-        [NSSortDescriptor(key: #keyPath(name), ascending: true)]
+        [
+            NSSortDescriptor(key: #keyPath(created), ascending: false),
+            NSSortDescriptor(key: #keyPath(title), ascending: true),
+        ]
     }
 
     static func insert(into context: NSManagedObjectContext) -> ActionLink {

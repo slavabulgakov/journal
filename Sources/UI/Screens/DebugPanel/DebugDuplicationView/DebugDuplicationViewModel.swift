@@ -30,7 +30,7 @@ final class DebugDuplicationViewModel: BaseViewModel {
         super.init()
         var colors = [String: Color]()
         dataSource.mapPublishedItems({ actionLink in
-            var title = AttributedString("\(actionLink.schemes.count) | \(actionLink.name): ")
+            var title = AttributedString("\(actionLink.schemes.count) | \(actionLink.title): ")
             for scheme in actionLink.schemes.map(\.name).sorted() {
                 var attributedText = AttributedString(scheme)
                 var color = colors[scheme]
@@ -61,12 +61,12 @@ final class DebugDuplicationViewModel: BaseViewModel {
         let count = "\(max)".count
         for index in 0 ..< max {
             let zeros = (0 ..< (count - "\(index)".count)).map({ _ in "0" }).joined()
-            let name = "\(zeros)\(index)"
-            let scheme = ActionLink.Scheme(name: name, urlPattern: name)
+            let title = "\(zeros)\(index)"
+            let scheme = ActionLink.Scheme(name: title, urlPattern: title)
             schemes.append(scheme)
             
             let actionLink = ActionLink.insert(into: context)
-            actionLink.name = name
+            actionLink.title = title
             actionLinks.append(actionLink)
         }
         for actionLink in actionLinks {

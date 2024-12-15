@@ -2,10 +2,10 @@ import SwiftUI
 import CoreData
 import Combine
 
-final class FoldersListViewModel: BaseViewModel, NewListViewModel {
+final class FoldersListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
     var title: String = "Folders"
-    var header: NewListViewHeader? {
+    var header: ListViewHeader? {
         .init(title: "All notes") {
             self.coordinator.showNotes(for: nil)
         }

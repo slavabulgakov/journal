@@ -1,23 +1,18 @@
-import SwiftUI
 import CoreData
 
-protocol ListItem: Identifiable {
+@MainActor
+protocol ListViewModel: ObservableObject {
+    associatedtype Model: NSManagedObject
+    var context: NSManagedObjectContext { get }
     var title: String { get }
-    var systemImage: String? { get }
-    var tap: () -> Void { get }
-    var delete: (() -> Void)? { get }
-    var edit: (() -> Void)? { get }
-}
-
-extension ListItem {
-    var systemImage: String? { nil }
-}
-
-protocol ListViewModel: BaseViewModel, ObservableObject {
-    associatedtype Item: ListItem
-    var items: [Item] { get }
-    var title: String { get }
-
+    var header: ListViewHeader? { get }
+    func tap(_ folder: Model)
+    func delete(_ folder: Model)
     func add()
-    func fetch()
+    func makeFetchRequest() -> NSFetchRequest<Model>
+}
+
+struct ListViewHeader {
+    let title: String
+    let onTap: () -> Void
 }

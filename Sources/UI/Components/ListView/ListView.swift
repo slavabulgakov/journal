@@ -1,19 +1,91 @@
 import SwiftUI
+import CoreData
 
-struct ListView<T: ListViewModel>: View {
-    @ObservedObject var viewModel: T
+struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.Model == Item {
+    @ObservedObject var viewModel: ViewModel
+    @State private var fetchLimit = 1000
+    @State private var hasFetchLimitReached = false
 
-    init(viewModel: T) {
-        self.viewModel = viewModel
+    private var shouldShowLoadingCell: Bool {
+        fetchLimit > 0 && hasFetchLimitReached
+    }
+
+    private var fetchRequest: NSFetchRequest<Item> {
+        let request = viewModel.makeFetchRequest()
+        request.includesPropertyValues = false
+        request.fetchLimit = fetchLimit
+        return request
     }
 
     var body: some View {
-        List(viewModel.items, rowContent: ListItemView.init)
-            .onAppear(perform: viewModel.fetch)
-            .navigationTitle(viewModel.title)
-            .toolbar(content: {
-                Button("Add", action: { viewModel.add() })
-            })
-            .errorAlert(error: $viewModel.error)
+        UnderlyingList(
+            items: FetchRequest(fetchRequest: fetchRequest),
+            shouldShowLoadingCell: shouldShowLoadingCell,
+            header: viewModel.header,
+            onLoadingCellAppear: loadAllItems,
+            onTap: viewModel.tap,
+            onDelete: viewModel.delete,
+            onItemsCountUpdated: updateItemsCount
+        )
+        .environment(\.managedObjectContext, viewModel.context)
+        .navigationTitle(viewModel.title)
+        .toolbar(content: {
+            Button("Add", action: viewModel.add)
+        })
     }
+
+    private func loadAllItems() {
+        fetchLimit = 0
+    }
+
+    private func updateItemsCount(_ count: Int) {
+        if fetchLimit > 0 {
+            hasFetchLimitReached = count >= fetchLimit
+        }
+    }
+}
+
+private struct UnderlyingList<Item: ListItem>: View {
+    @FetchRequest var items: FetchedResults<Item>
+    let shouldShowLoadingCell: Bool
+    let header: ListViewHeader?
+    let onLoadingCellAppear: () -> Void
+    let onTap: (Item) -> Void
+    let onDelete: (Item) -> Void
+    let onItemsCountUpdated: (Int) -> Void
+
+    var body: some View {
+        List {
+            if let header {
+                Button(header.title, action: header.onTap)
+            }
+            ForEach(items, id: \.objectID) { item in
+                Button(item.title, action: { onTap(item) })
+            }
+            .onDelete(perform: { indexes in
+                for index in indexes {
+                    let item = items[index]
+                    onDelete(item)
+                }
+            })
+            if shouldShowLoadingCell {
+                ProgressView().task {
+                    do {
+                        try await Task.sleep(nanoseconds: NSEC_PER_SEC / 4)
+                    } catch {
+                        return
+                    }
+                    onLoadingCellAppear()
+                }
+                .frame(maxWidth: .infinity, alignment: .center)
+            }
+        }
+        .onAppear {
+            onItemsCountUpdated(items.count)
+        }
+    }
+}
+
+protocol ListItem: NSManagedObject {
+    var title: String { get }
 }

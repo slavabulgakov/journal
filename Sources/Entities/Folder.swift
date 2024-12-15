@@ -1,6 +1,6 @@
 import CoreData
 
-final class Folder: NSManagedObject, Managed, Duplicatable, NewListItem {
+final class Folder: NSManagedObject, Managed, Duplicatable, ListItem {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var title: String

@@ -54,14 +54,14 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
     private var cancellables = [AnyCancellable]()
     private var savedTitle: String {
-        entity?.name ?? ""
+        entity?.title ?? ""
     }
     private var savedKeyboards: [String: UIKeyboardType] {
         entity?.keyboards ?? [:]
     }
 
     init(_ coreData: CoreData, actionLink: ActionLink?, coordinator: ActionLinkViewCoordinator) {
-        title = actionLink?.name ?? ""
+        title = actionLink?.title ?? ""
         context = coreData.viewContext
         self.entity = actionLink
         self.coordinator = coordinator
@@ -106,7 +106,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
             }
             let entity = entity ?? ActionLink.insert(into: context)
-            entity.name = title
+            entity.title = title
             entity.removeAllSchemes()
             for scheme in schemes {
                 entity.insert(scheme)
@@ -147,8 +147,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     func updated(_ entity: ActionLink) {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
-        title = entity.name
-        log(log: "entity.name: \(entity.name)")
+        title = entity.title
+        log(log: "entity.title: \(entity.title)")
     }
     
     func deleted() {
