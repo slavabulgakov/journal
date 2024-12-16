@@ -5,6 +5,12 @@ import Combine
 final class FoldersListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
     var title: String = "Folders"
+    var systemImage: String? = "folder"
+    var swipeAction: ListViewSwipeAction<Folder>? {
+        .init(title: "Edit", systemImage: "pencil", action: { folder in
+            self.coordinator.showFolder(folder, onFinish: { _ in })
+        })
+    }
     var header: ListViewHeader? {
         .init(title: "All notes") {
             self.coordinator.showNotes(for: nil)
