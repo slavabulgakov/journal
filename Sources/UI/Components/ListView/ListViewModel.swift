@@ -6,11 +6,9 @@ protocol ListViewModel: ObservableObject {
     var context: NSManagedObjectContext { get }
     var title: String { get }
     var header: ListViewHeader? { get }
-    var systemImage: String? { get }
     var swipeAction: ListViewSwipeAction<Model>? { get }
-    func tap(_ folder: Model)
-    func delete(_ folder: Model)
-    func add()
+    func tap(_ model: Model)
+    func delete(_ model: Model)
     func makeFetchRequest() -> NSFetchRequest<Model>
 }
 

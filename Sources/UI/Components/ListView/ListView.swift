@@ -1,7 +1,8 @@
 import SwiftUI
 import CoreData
 
-struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.Model == Item {
+struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where ViewModel.Model == ItemView.Item {
+    typealias Item = ViewModel.Model
     @ObservedObject var viewModel: ViewModel
     @State private var fetchLimit = 1000
     @State private var hasFetchLimitReached = false
@@ -18,7 +19,7 @@ struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.
     }
 
     var body: some View {
-        UnderlyingList(
+        UnderlyingList<Item, ItemView>(
             items: FetchRequest(fetchRequest: fetchRequest),
             shouldShowLoadingCell: shouldShowLoadingCell,
             header: viewModel.header,
@@ -26,14 +27,10 @@ struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.
             onLoadingCellAppear: loadAllItems,
             onTap: viewModel.tap,
             onDelete: viewModel.delete,
-            onItemsCountUpdated: updateItemsCount,
-            systemImage: viewModel.systemImage
+            onItemsCountUpdated: updateItemsCount
         )
         .environment(\.managedObjectContext, viewModel.context)
         .navigationTitle(viewModel.title)
-        .toolbar(content: {
-            Button("Add", action: viewModel.add)
-        })
     }
 
     private func loadAllItems() {
@@ -45,9 +42,15 @@ struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.
             hasFetchLimitReached = count >= fetchLimit
         }
     }
+
+    func withAddToolbarButton(onTap: @escaping () -> Void) -> some View {
+        toolbar(content: {
+            Button("Add", action: onTap)
+        })
+    }
 }
 
-private struct UnderlyingList<Item: ListItem>: View {
+private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: View where ItemView.Item == Item {
     @FetchRequest var items: FetchedResults<Item>
     let shouldShowLoadingCell: Bool
     let header: ListViewHeader?
@@ -56,23 +59,18 @@ private struct UnderlyingList<Item: ListItem>: View {
     let onTap: (Item) -> Void
     let onDelete: (Item) -> Void
     let onItemsCountUpdated: (Int) -> Void
-    let systemImage: String?
 
     var body: some View {
         List {
             if let header {
-                ListItemView(title: header.title, onTap: header.onTap, systemImage: systemImage)
+                Button(action: { header.onTap() }, label: {
+                    Label(header.title, systemImage: "folder")
+                })
             }
             ForEach(items, id: \.objectID) { item in
-                ListItemView(title: item.title, onTap: { onTap(item) }, systemImage: systemImage)
+                Button(action: { onTap(item) }, label: { ItemView(item) })
                     .swipeActions(content: { swipeActions(item: item) })
             }
-            .onDelete(perform: { indexes in
-                for index in indexes {
-                    let item = items[index]
-                    onDelete(item)
-                }
-            })
             if shouldShowLoadingCell {
                 ProgressView().task {
                     do {
@@ -98,25 +96,13 @@ private struct UnderlyingList<Item: ListItem>: View {
         if let swipeAction {
             Button(action: {
                 swipeAction.action(item)
-            }, label: { Label(swipeAction.title, systemImage: swipeAction.systemImage) }).tint(.orange)
-        }
-    }
-
-    struct ListItemView: View {
-        let title: String
-        let onTap: () -> Void
-        let systemImage: String?
-
-        var body: some View {
-            if let systemImage {
-                Button(action: { onTap() }, label: { Label(title, systemImage: systemImage)})
-            } else {
-                Button(title, action: { onTap() })
-            }
+            }, label: { Label(swipeAction.title, systemImage: swipeAction.systemImage) })
         }
     }
 }
 
-protocol ListItem: NSManagedObject {
-    var title: String { get }
+protocol ListItemView: View {
+    associatedtype Item
+
+    init(_ item: Item)
 }

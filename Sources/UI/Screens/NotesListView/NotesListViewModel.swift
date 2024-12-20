@@ -5,7 +5,6 @@ import Combine
 final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     let context: NSManagedObjectContext
     let header: ListViewHeader? = nil
-    let systemImage: String? = nil
     let swipeAction: ListViewSwipeAction<Note>? = nil
     @Published var folder: Folder?
     var title: String { folder?.title ?? "All notes" }

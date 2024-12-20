@@ -1,49 +1,43 @@
 import CoreData
-import Combine
 
-final class TrashViewModel: BaseViewModel {
-    var title: String = "Trash"
+final class TrashViewModel: BaseViewModel, ListViewModel {
+    let header: ListViewHeader? = nil
+    let title: String = "Trash"
     var context: NSManagedObjectContext
-    @Published var items = [TrashItem]()
-    private let dataSource: DataSource<Note>
+    var swipeAction: ListViewSwipeAction<Note>? {
+        .init(title: "recover", systemImage: "arrow.up.trash", action: recover)
+    }
     private let coordinator: TrashViewCoordinator
 
     init(_ context: NSManagedObjectContext, coordinator: TrashViewCoordinator) {
         self.context = context
         self.coordinator = coordinator
-        let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) != nil")
-        dataSource = DataSource(context, fetchRequest: request)
         super.init()
-        dataSource.mapPublishedItems(TrashItem.init).assign(to: &$items)
     }
 
-    func fetch() {
+    func tap(_ note: Note) {
+        coordinator.show(note)
+    }
+
+    private func recover(note: Note) {
         run {
-            try dataSource.fetch()
-        }
-    }
-
-    func tap(item: TrashItem) {
-        coordinator.show(item.entity)
-    }
-
-    func recover(item: TrashItem) {
-        run {
-            item.entity.recoverUserDeletion()
+            note.recoverUserDeletion()
             if context.hasChanges {
                 try context.save()
-                fetch()
             }
         }
     }
 
-    func delete(item: TrashItem) {
+    func delete(_ note: Note) {
         run {
-            context.delete(item.entity)
+            context.delete(note)
             if context.hasChanges {
                 try context.save()
-                fetch()
             }
         }
+    }
+
+    func makeFetchRequest() -> NSFetchRequest<Note> {
+        Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) != nil")
     }
 }

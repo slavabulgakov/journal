@@ -5,7 +5,6 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
     let title: String = "ActionLinksListViewModel"
     let header: ListViewHeader? = nil
-    let systemImage: String? = nil
     let swipeAction: ListViewSwipeAction<ActionLink>? = nil
     private let coordinator: ActionLinksListViewCoordinator
 
