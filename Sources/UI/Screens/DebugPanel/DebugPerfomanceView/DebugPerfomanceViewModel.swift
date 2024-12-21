@@ -38,11 +38,19 @@ final class DebugPerfomanceViewModel: ObservableObject {
     }
 
     func generateFolders() {
+        generateFolders(isNoteDeleted: false)
+    }
+
+    func generateFoldersWithDeletedNotes() {
+        generateFolders(isNoteDeleted: true)
+    }
+
+    private func generateFolders(isNoteDeleted: Bool) {
         let titlePrefix = titlePrefix
         let maxCount = maxCount
         perform {
             for index in 0 ..< maxCount {
-                self.generateFolderWithNotes($0, notesCount: 1, index: index, titlePrefix: titlePrefix)
+                self.generateFolderWithNotes($0, notesCount: 1, index: index, titlePrefix: titlePrefix, isNoteDeleted: isNoteDeleted)
             }
         }
     }
@@ -55,20 +63,12 @@ final class DebugPerfomanceViewModel: ObservableObject {
         }
     }
 
-    func generateTrashedNotes() {
-        let count = maxCount
-        let titlePrefix = titlePrefix
-        perform {
-            self.generateNotes($0, count: count, titlePrefix: titlePrefix, in: nil, isDeleted: true)
-        }
-    }
-
     func generateFolderWithNotes() {
         let titlePrefix = titlePrefix
         let notesCount = maxCount
         status = .inProgress
         perform {
-            self.generateFolderWithNotes($0, notesCount: notesCount, index: 0, titlePrefix: titlePrefix)
+            self.generateFolderWithNotes($0, notesCount: notesCount, index: 0, titlePrefix: titlePrefix, isNoteDeleted: false)
         }
     }
 
@@ -101,10 +101,10 @@ final class DebugPerfomanceViewModel: ObservableObject {
         }
     }
 
-    nonisolated private func generateFolderWithNotes(_ context: NSManagedObjectContext, notesCount: Int, index: Int, titlePrefix: String) {
+    nonisolated private func generateFolderWithNotes(_ context: NSManagedObjectContext, notesCount: Int, index: Int, titlePrefix: String, isNoteDeleted: Bool) {
         let folder = Folder.insert(into: context)
         folder.change(title: "\(titlePrefix)\(index) \(self.randomString)", template: nil)
-        generateNotes(context, count: notesCount, titlePrefix: titlePrefix, in: folder, isDeleted: false)
+        generateNotes(context, count: notesCount, titlePrefix: titlePrefix, in: folder, isDeleted: isNoteDeleted)
     }
 
     private func perform(_ handle: @escaping @Sendable (NSManagedObjectContext) -> Void) {

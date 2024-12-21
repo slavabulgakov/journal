@@ -13,7 +13,7 @@ struct DebugPerfomanceView: View {
                 Button("Generate notes", action: viewModel.generateNotes)
                 Button("Generate notes in folder", action: viewModel.generateFolderWithNotes)
                 Button("Generate folders", action: viewModel.generateFolders)
-                Button("Generate trashed notes", action: viewModel.generateTrashedNotes)
+                Button("Generate folders with deleted notes", action: viewModel.generateFoldersWithDeletedNotes)
                 Button("Generate action links", action: viewModel.generateActionLinks)
             }
             Section("Change folder title") {
