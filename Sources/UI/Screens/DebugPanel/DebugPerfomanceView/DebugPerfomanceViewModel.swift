@@ -51,7 +51,15 @@ final class DebugPerfomanceViewModel: ObservableObject {
         let count = maxCount
         let titlePrefix = titlePrefix
         perform {
-            self.generateNotes($0, count: count, titlePrefix: titlePrefix, in: nil)
+            self.generateNotes($0, count: count, titlePrefix: titlePrefix, in: nil, isDeleted: false)
+        }
+    }
+
+    func generateTrashedNotes() {
+        let count = maxCount
+        let titlePrefix = titlePrefix
+        perform {
+            self.generateNotes($0, count: count, titlePrefix: titlePrefix, in: nil, isDeleted: true)
         }
     }
 
@@ -64,12 +72,31 @@ final class DebugPerfomanceViewModel: ObservableObject {
         }
     }
 
-    nonisolated private func generateNotes(_ context: NSManagedObjectContext, count: Int, titlePrefix: String, in folder: Folder?) {
+    func generateActionLinks() {
+        let titlePrefix = titlePrefix
+        let notesCount = maxCount
+        status = .inProgress
+        perform {
+            self.generateActionLinks($0, count: notesCount, titlePrefix: titlePrefix)
+        }
+    }
+
+    nonisolated private func generateActionLinks(_ context: NSManagedObjectContext, count: Int, titlePrefix: String) {
+        for index in 0 ..< count {
+            let note = ActionLink.insert(into: context)
+            note.title = "\(titlePrefix)title\(index)"
+        }
+    }
+
+    nonisolated private func generateNotes(_ context: NSManagedObjectContext, count: Int, titlePrefix: String, in folder: Folder?, isDeleted: Bool) {
         for index in 0 ..< count {
             let title = "\(titlePrefix)title\(index)"
             let field = Field(id: UUID(), title: title, kind: .text(title))
             let data = try! JSONEncoder().encode([field])
             let note = Note.insert(context: context, folder: folder)
+            if isDeleted {
+                note.markAsDeletedByUser()
+            }
             note.change(title: title, data: data, content: self.randomString)
         }
     }
@@ -77,7 +104,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
     nonisolated private func generateFolderWithNotes(_ context: NSManagedObjectContext, notesCount: Int, index: Int, titlePrefix: String) {
         let folder = Folder.insert(into: context)
         folder.change(title: "\(titlePrefix)\(index) \(self.randomString)", template: nil)
-        generateNotes(context, count: notesCount, titlePrefix: titlePrefix, in: folder)
+        generateNotes(context, count: notesCount, titlePrefix: titlePrefix, in: folder, isDeleted: false)
     }
 
     private func perform(_ handle: @escaping @Sendable (NSManagedObjectContext) -> Void) {
