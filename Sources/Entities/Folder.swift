@@ -11,7 +11,6 @@ final class Folder: NSManagedObject, Managed, Duplicatable {
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [
             NSSortDescriptor(key: #keyPath(created), ascending: false),
-            NSSortDescriptor(key: #keyPath(title), ascending: true),
         ]
     }
 

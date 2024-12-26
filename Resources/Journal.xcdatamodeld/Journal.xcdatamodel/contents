@@ -24,6 +24,10 @@
         <attribute name="title" optional="YES" attributeType="String"/>
         <relationship name="notes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Note" inverseName="folder" inverseEntity="Note"/>
         <relationship name="template" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Note" inverseName="templateForFolders" inverseEntity="Note"/>
+        <fetchIndex name="byDeduplicatedCreatedIndex">
+            <fetchIndexElement property="deduplicated" type="Binary" order="ascending"/>
+            <fetchIndexElement property="created" type="Binary" order="descending"/>
+        </fetchIndex>
     </entity>
     <entity name="Note" representedClassName=".Note" syncable="YES">
         <attribute name="content" optional="YES" attributeType="String"/>
@@ -35,6 +39,12 @@
         <attribute name="title" optional="YES" attributeType="String"/>
         <relationship name="folder" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Folder" inverseName="notes" inverseEntity="Folder"/>
         <relationship name="templateForFolders" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Folder" inverseName="template" inverseEntity="Folder"/>
+        <fetchIndex name="byFolderDeduplicatedCreatedDeletedByUserIndex">
+            <fetchIndexElement property="folder" type="Binary" order="ascending"/>
+            <fetchIndexElement property="deduplicated" type="Binary" order="ascending"/>
+            <fetchIndexElement property="created" type="Binary" order="descending"/>
+            <fetchIndexElement property="deletedByUser" type="Binary" order="ascending"/>
+        </fetchIndex>
         <fetchIndex name="byDeduplicatedCreatedDeletedByUserIndex">
             <fetchIndexElement property="deduplicated" type="Binary" order="ascending"/>
             <fetchIndexElement property="created" type="Binary" order="descending"/>
