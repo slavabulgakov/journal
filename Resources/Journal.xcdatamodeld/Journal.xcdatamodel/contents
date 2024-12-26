@@ -9,6 +9,10 @@
         <attribute name="schemesRaw" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String: String]"/>
         <attribute name="title" optional="YES" attributeType="String"/>
         <attribute name="transformationsRaw" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String: [String: String]]"/>
+        <fetchIndex name="byDeduplicatedCreatedIndex">
+            <fetchIndexElement property="deduplicated" type="Binary" order="ascending"/>
+            <fetchIndexElement property="created" type="Binary" order="descending"/>
+        </fetchIndex>
     </entity>
     <entity name="Attachment" representedClassName=".Attachment" syncable="YES">
         <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
