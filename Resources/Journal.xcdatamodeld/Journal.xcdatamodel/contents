@@ -35,5 +35,10 @@
         <attribute name="title" optional="YES" attributeType="String"/>
         <relationship name="folder" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Folder" inverseName="notes" inverseEntity="Folder"/>
         <relationship name="templateForFolders" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Folder" inverseName="template" inverseEntity="Folder"/>
+        <fetchIndex name="byDeduplicatedCreatedDeletedByUserIndex">
+            <fetchIndexElement property="deduplicated" type="Binary" order="ascending"/>
+            <fetchIndexElement property="created" type="Binary" order="descending"/>
+            <fetchIndexElement property="deletedByUser" type="Binary" order="ascending"/>
+        </fetchIndex>
     </entity>
 </model>
