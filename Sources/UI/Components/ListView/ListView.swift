@@ -1,7 +1,8 @@
 import SwiftUI
 import CoreData
 
-struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.Model == Item {
+struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where ViewModel.Model == ItemView.Item {
+    typealias Item = ViewModel.Model
     @ObservedObject var viewModel: ViewModel
     @State private var fetchLimit = 1000
     @State private var hasFetchLimitReached = false
@@ -18,10 +19,11 @@ struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.
     }
 
     var body: some View {
-        UnderlyingList(
+        UnderlyingList<Item, ItemView>(
             items: FetchRequest(fetchRequest: fetchRequest),
             shouldShowLoadingCell: shouldShowLoadingCell,
             header: viewModel.header,
+            swipeAction: viewModel.swipeAction,
             onLoadingCellAppear: loadAllItems,
             onTap: viewModel.tap,
             onDelete: viewModel.delete,
@@ -29,9 +31,6 @@ struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.
         )
         .environment(\.managedObjectContext, viewModel.context)
         .navigationTitle(viewModel.title)
-        .toolbar(content: {
-            Button("Add", action: viewModel.add)
-        })
     }
 
     private func loadAllItems() {
@@ -43,12 +42,19 @@ struct ListView<ViewModel: ListViewModel, Item: ListItem>: View where ViewModel.
             hasFetchLimitReached = count >= fetchLimit
         }
     }
+
+    func withAddToolbarButton(onTap: @escaping () -> Void) -> some View {
+        toolbar(content: {
+            Button("Add", action: onTap)
+        })
+    }
 }
 
-private struct UnderlyingList<Item: ListItem>: View {
+private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: View where ItemView.Item == Item {
     @FetchRequest var items: FetchedResults<Item>
     let shouldShowLoadingCell: Bool
     let header: ListViewHeader?
+    let swipeAction: ListViewSwipeAction<Item>?
     let onLoadingCellAppear: () -> Void
     let onTap: (Item) -> Void
     let onDelete: (Item) -> Void
@@ -57,17 +63,14 @@ private struct UnderlyingList<Item: ListItem>: View {
     var body: some View {
         List {
             if let header {
-                Button(header.title, action: header.onTap)
+                Button(action: { header.onTap() }, label: {
+                    Label(header.title, systemImage: "folder")
+                })
             }
             ForEach(items, id: \.objectID) { item in
-                Button(item.title, action: { onTap(item) })
+                Button(action: { onTap(item) }, label: { ItemView(item) })
+                    .swipeActions(content: { swipeActions(item: item) })
             }
-            .onDelete(perform: { indexes in
-                for index in indexes {
-                    let item = items[index]
-                    onDelete(item)
-                }
-            })
             if shouldShowLoadingCell {
                 ProgressView().task {
                     do {
@@ -84,8 +87,22 @@ private struct UnderlyingList<Item: ListItem>: View {
             onItemsCountUpdated(items.count)
         }
     }
+
+    @ViewBuilder
+    private func swipeActions(item: Item) -> some View {
+        Button(role: .destructive, action: {
+            onDelete(item)
+        }, label: { Label("delete", systemImage: "trash") })
+        if let swipeAction {
+            Button(action: {
+                swipeAction.action(item)
+            }, label: { Label(swipeAction.title, systemImage: swipeAction.systemImage) })
+        }
+    }
 }
 
-protocol ListItem: NSManagedObject {
-    var title: String { get }
+protocol ListItemView: View {
+    associatedtype Item
+
+    init(_ item: Item)
 }

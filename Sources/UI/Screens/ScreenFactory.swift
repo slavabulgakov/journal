@@ -17,7 +17,9 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
             let viewModel = FoldersListViewModel(context, coordinator: coordinator)
-            let vc = UIHostingController(rootView: ListView(viewModel: viewModel), title: viewModel.title)
+            let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
+                .withAddToolbarButton(onTap: viewModel.add)
+            let vc = UIHostingController(rootView: listView, title: viewModel.title)
             vc.navigationItem.searchController = makeSearchController(presenter, folder: nil)
             vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
@@ -34,7 +36,9 @@ final class ScreenFactory {
                 strategy: strategy
             )
             presenter.title = notesViewModel.title
-            let vc = UIHostingController(rootView: ListView(viewModel: notesViewModel))
+            let listView = ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
+                .withAddToolbarButton(onTap: notesViewModel.add)
+            let vc = UIHostingController(rootView: listView)
             vc.navigationItem.searchController = makeSearchController(presenter, folder: folder)
             vc.navigationItem.hidesSearchBarWhenScrolling = false
             return vc
@@ -64,7 +68,8 @@ final class ScreenFactory {
                 strategy: strategy
             )
             presenter.title = notesViewModel.title
-            return ListView(viewModel: notesViewModel)
+            return ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
+                .withAddToolbarButton(onTap: notesViewModel.add)
         })
     }
 
@@ -73,7 +78,7 @@ final class ScreenFactory {
             let coordinator = TrashViewCoordinator(presenter, screenFactory: self)
             let viewModel = TrashViewModel(coreData.viewContext, coordinator: coordinator)
             presenter.title = viewModel.title
-            return TrashListView(viewModel: viewModel)
+            return ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
         })
     }
 
@@ -124,7 +129,8 @@ final class ScreenFactory {
             let coordinator = ActionLinksListViewCoordinator(presenter, screenFactory: self)
             let viewModel = ActionLinksListViewModel(context, coordinator: coordinator)
             presenter.title = viewModel.title
-            return ListView(viewModel: viewModel)
+            return ListView<ActionLinksListViewModel, ActionLinkListItemView>(viewModel: viewModel)
+                .withAddToolbarButton(onTap: viewModel.add)
         }
     }
 

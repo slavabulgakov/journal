@@ -1,6 +1,6 @@
 import CoreData
 
-final class Note: NSManagedObject, Managed, Duplicatable, Deletable, ListItem {
+final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var deletedByUser: Date?
     @NSManaged fileprivate(set) var created: Date
@@ -28,7 +28,6 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable, ListItem {
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [
             NSSortDescriptor(key: #keyPath(created), ascending: false),
-            NSSortDescriptor(key: #keyPath(title), ascending: true),
         ]
     }
     

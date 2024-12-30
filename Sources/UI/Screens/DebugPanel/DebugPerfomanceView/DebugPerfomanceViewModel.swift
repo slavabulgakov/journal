@@ -38,11 +38,19 @@ final class DebugPerfomanceViewModel: ObservableObject {
     }
 
     func generateFolders() {
+        generateFolders(isNoteDeleted: false)
+    }
+
+    func generateFoldersWithDeletedNotes() {
+        generateFolders(isNoteDeleted: true)
+    }
+
+    private func generateFolders(isNoteDeleted: Bool) {
         let titlePrefix = titlePrefix
         let maxCount = maxCount
         perform {
             for index in 0 ..< maxCount {
-                self.generateFolderWithNotes($0, notesCount: 1, index: index, titlePrefix: titlePrefix)
+                self.generateFolderWithNotes($0, notesCount: 1, index: index, titlePrefix: titlePrefix, isNoteDeleted: isNoteDeleted)
             }
         }
     }
@@ -51,7 +59,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
         let count = maxCount
         let titlePrefix = titlePrefix
         perform {
-            self.generateNotes($0, count: count, titlePrefix: titlePrefix, in: nil)
+            self.generateNotes($0, count: count, titlePrefix: titlePrefix, in: nil, isDeleted: false)
         }
     }
 
@@ -60,24 +68,43 @@ final class DebugPerfomanceViewModel: ObservableObject {
         let notesCount = maxCount
         status = .inProgress
         perform {
-            self.generateFolderWithNotes($0, notesCount: notesCount, index: 0, titlePrefix: titlePrefix)
+            self.generateFolderWithNotes($0, notesCount: notesCount, index: 0, titlePrefix: titlePrefix, isNoteDeleted: false)
         }
     }
 
-    nonisolated private func generateNotes(_ context: NSManagedObjectContext, count: Int, titlePrefix: String, in folder: Folder?) {
+    func generateActionLinks() {
+        let titlePrefix = titlePrefix
+        let notesCount = maxCount
+        status = .inProgress
+        perform {
+            self.generateActionLinks($0, count: notesCount, titlePrefix: titlePrefix)
+        }
+    }
+
+    nonisolated private func generateActionLinks(_ context: NSManagedObjectContext, count: Int, titlePrefix: String) {
+        for index in 0 ..< count {
+            let note = ActionLink.insert(into: context)
+            note.title = "\(titlePrefix)title\(index)"
+        }
+    }
+
+    nonisolated private func generateNotes(_ context: NSManagedObjectContext, count: Int, titlePrefix: String, in folder: Folder?, isDeleted: Bool) {
         for index in 0 ..< count {
             let title = "\(titlePrefix)title\(index)"
             let field = Field(id: UUID(), title: title, kind: .text(title))
             let data = try! JSONEncoder().encode([field])
             let note = Note.insert(context: context, folder: folder)
+            if isDeleted {
+                note.markAsDeletedByUser()
+            }
             note.change(title: title, data: data, content: self.randomString)
         }
     }
 
-    nonisolated private func generateFolderWithNotes(_ context: NSManagedObjectContext, notesCount: Int, index: Int, titlePrefix: String) {
+    nonisolated private func generateFolderWithNotes(_ context: NSManagedObjectContext, notesCount: Int, index: Int, titlePrefix: String, isNoteDeleted: Bool) {
         let folder = Folder.insert(into: context)
         folder.change(title: "\(titlePrefix)\(index) \(self.randomString)", template: nil)
-        generateNotes(context, count: notesCount, titlePrefix: titlePrefix, in: folder)
+        generateNotes(context, count: notesCount, titlePrefix: titlePrefix, in: folder, isDeleted: isNoteDeleted)
     }
 
     private func perform(_ handle: @escaping @Sendable (NSManagedObjectContext) -> Void) {
