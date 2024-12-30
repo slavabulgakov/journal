@@ -29,8 +29,7 @@ extension Managed {
     }
     
     /// Получает записи которые удовлетворяют предикату defaultPredicate. Например, для Note, который соответстует Duplicatable & Deletable будут
-    /// отфильтрованы  дупликаты и удаленные записи.
-    /// пользователем записи.
+    /// отфильтрованы  дупликаты и удаленные пользователем записи.
     /// - Parameters:
     ///   - format: The format string for the new predicate.
     ///   - args: The arguments to substitute into predicateFormat.
