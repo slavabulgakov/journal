@@ -356,7 +356,7 @@
 		768053952A1AA7090080598B /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		768053972A1AA8490080598B /* DataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataSource.swift; sourceTree = "<group>"; };
 		768573AF29CE175200945BB4 /* Optional.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Optional.swift; sourceTree = "<group>"; };
-		7692D2FE293D33D6003FCC13 /* Journal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Journal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7692D2FE293D33D6003FCC13 /* Journal1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Journal1.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7697911029E17D19004A9BEC /* MainListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainListView.swift; sourceTree = "<group>"; };
 		7697911229E2EB32004A9BEC /* ActionLinkViewModel+SchemeListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ActionLinkViewModel+SchemeListItem.swift"; sourceTree = "<group>"; };
 		76B614562A0FE0E1002DC470 /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
@@ -581,7 +581,7 @@
 		7692D2FF293D33D6003FCC13 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				7692D2FE293D33D6003FCC13 /* Journal.app */,
+				7692D2FE293D33D6003FCC13 /* Journal1.app */,
 				DE79BCBC2C4BD2DB0008B98B /* ShareExtension.appex */,
 			);
 			name = Products;
@@ -1099,9 +1099,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		7692D2FD293D33D6003FCC13 /* Journal */ = {
+		7692D2FD293D33D6003FCC13 /* Journal1 */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Journal" */;
+			buildConfigurationList = 7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Journal1" */;
 			buildPhases = (
 				7692D2FA293D33D6003FCC13 /* Sources */,
 				7692D2FB293D33D6003FCC13 /* Frameworks */,
@@ -1113,9 +1113,9 @@
 			dependencies = (
 				DE79BCC52C4BD2DB0008B98B /* PBXTargetDependency */,
 			);
-			name = Journal;
+			name = Journal1;
 			productName = Journal;
-			productReference = 7692D2FE293D33D6003FCC13 /* Journal.app */;
+			productReference = 7692D2FE293D33D6003FCC13 /* Journal1.app */;
 			productType = "com.apple.product-type.application";
 		};
 		DE79BCBB2C4BD2DB0008B98B /* ShareExtension */ = {
@@ -1166,7 +1166,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				7692D2FD293D33D6003FCC13 /* Journal */,
+				7692D2FD293D33D6003FCC13 /* Journal1 */,
 				DE79BCBB2C4BD2DB0008B98B /* ShareExtension */,
 			);
 		};
@@ -1653,7 +1653,6 @@
 				DEVELOPMENT_TEAM = 29EDJQV24Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Journal;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = "";
@@ -1687,7 +1686,6 @@
 				DEVELOPMENT_TEAM = 29EDJQV24Y;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Journal;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = "";
@@ -1784,7 +1782,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Journal" */ = {
+		7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Journal1" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7692D316293D33D7003FCC13 /* Debug */,
