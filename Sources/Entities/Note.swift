@@ -8,6 +8,7 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var templateForFolders: Set<Folder>
+    @NSManaged fileprivate(set) var tokens: Set<Token>
     @NSManaged fileprivate(set) var folder: Folder?
     @NSManaged fileprivate(set) var content: String
 
@@ -60,6 +61,14 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
 
     func insert(_ folder: Folder) {
         templateForFolders.insert(folder)
+    }
+
+    func remove(_ token: Token) {
+        tokens.remove(token)
+    }
+
+    func insert(_ token: Token) {
+        tokens.insert(token)
     }
 
     func changeFolder(to folder: Folder) {
