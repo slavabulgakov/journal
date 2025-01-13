@@ -28,7 +28,7 @@ struct DataExtractorView: View {
             }
             Divider()
             if viewModel.isTextViewShown {
-                TextView(text: $viewModel.text, selectedURL: $viewModel.currentURL, isEditable: true)
+                TextView(text: $viewModel.text, selectedURL: $viewModel.currentURL, isEditable: false)
             } else {
                 WebView(url: $viewModel.currentURL, onContentChange: { viewModel.webViewContent = $0 })
             }
