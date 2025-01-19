@@ -37,6 +37,13 @@ extension NoteViewModel {
             }
         }
 
+        var words: Set<String> {
+            get throws {
+                let fields = try fields.map(makeField)
+                return Set(title.words + fields.flatMap({ $0.title.words + $0.kind.words }))
+            }
+        }
+
         lazy var menuCommands: [MenuCommand] = {
             [
                 makeAddFieldCommand(id: "text", name: "Text", makeKind: { _ in .text(.init(value: "")) }),
@@ -132,7 +139,7 @@ extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
     }
 }
 
-private extension Field.Kind {
+extension Field.Kind {
     var content: [String] {
         switch self {
         case .text(let string), .number(let string), .note(let string):
@@ -144,5 +151,27 @@ private extension Field.Kind {
         case .unsupported:
             [""]
         }
+    }
+
+    var words: [String] {
+        switch self {
+        case .text(let string), .number(let string), .note(let string):
+            string.words
+        case .actionLink(_, let variableValues):
+            variableValues.flatMap { variable, value in variable.words + value.words }
+        case .attachment(let attachment):
+            attachment?.fileName.words ?? []
+        case .unsupported:
+            [""]
+        }
+    }
+}
+
+extension String {
+    var words: [String] {
+        components(separatedBy: [",", ".", " ", "-"])
+            .filter({ !$0.isEmpty })
+            .map(\.localizedLowercase)
+            .map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) })
     }
 }

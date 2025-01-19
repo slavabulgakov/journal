@@ -11,7 +11,6 @@ struct SearchView: View {
                 }
             }
         })
-        .onAppear(perform: viewModel.fetch)
         .errorAlert(error: $viewModel.error)
     }
 }

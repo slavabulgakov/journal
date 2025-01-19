@@ -20,10 +20,17 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
         return object
     }
 
-    func change(title: String, data: Data, content: String) {
+    func change(title: String, data: Data, content: String, tokens: [Token]) {
         self.title = title
         self.data = data
         self.content = content
+
+        let unusedTokens = self.tokens.subtracting(tokens)
+        for token in unusedTokens where token.notes.count == 1 {
+            managedObjectContext?.delete(token)
+        }
+        self.tokens.removeAll()
+        tokens.forEach(insert)
     }
     
     static var defaultSortDescriptors: [NSSortDescriptor] {
