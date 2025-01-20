@@ -98,10 +98,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
             if isDeleted {
                 note.markAsDeletedByUser()
             }
-            let fields = [field]
-            let words = Set(title.words + fields.flatMap({ $0.title.words + $0.kind.words }))
-            let tokens = words.map({ Token.findOrCreate(word: $0, context: context) })
-            note.change(title: title, data: data, content: randomString, tokens: tokens)
+            try! note.change(title: title, data: data, context: context)
         }
     }
 

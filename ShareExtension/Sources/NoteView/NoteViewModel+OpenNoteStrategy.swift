@@ -35,8 +35,7 @@ extension NoteViewModel {
             guard case .edit(let viewModel) = mode.value, let entity else {
                 throw JournalError.unexpected()
             }
-            let tokens = try viewModel.words.map({ Token.findOrCreate(word: $0, context: viewContext) })
-            entity.change(title: viewModel.title, data: try viewModel.output, content: try viewModel.content, tokens: tokens)
+            try entity.change(title: viewModel.title, data: viewModel.output, context: viewContext)
             if viewContext.hasChanges {
                 try viewContext.save()
             }
