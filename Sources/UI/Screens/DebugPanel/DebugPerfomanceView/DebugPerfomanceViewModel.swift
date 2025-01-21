@@ -17,15 +17,6 @@ final class DebugPerfomanceViewModel: ObservableObject {
     @Published var newFolderTitle = ""
     private var maxCount: Int { Int(max)! }
     nonisolated private var randomString: String {
-        let words = ["algorithm", "battery", "cache", "database", "encoder", "firewall", "gigabyte", "hardware", "input", "JavaScript",
-                     "kernel", "latency", "middleware", "node", "object", "protocol", "query", "resolution", "syntax", "thread",
-                     "uptime", "variable", "web", "XML", "YAML", "API", "backup", "cloud", "data", "encryption", "framework", "gateway",
-                     "hyperlink", "interface", "JSON", "keystore", "loop", "metadata", "network", "operating", "port", "queue",
-                     "root", "server", "token", "upload", "vector", "widget", "x-axis", "zip", "array", "buffer", "compiler", "debug",
-                     "encryption", "flag", "graphic", "hash", "integrity", "join", "key", "library", "module", "null", "overflow",
-                     "pointer", "query", "record", "stack", "tuple", "user", "version", "write", "access", "bandwidth", "client",
-                     "default", "editor", "firmware", "graphics", "hex", "internet", "job", "keyboard", "load", "memory", "node",
-                     "OS", "pixel", "QR", "RAM", "script", "text", "user", "value", "WiFi", "XML", "yield", "zip"]
         var content = [String]()
         for _ in 0..<Int.random(in: 1...3) {
             content.append(words.randomElement()!)
@@ -91,8 +82,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
     nonisolated private func generateNotes(_ context: NSManagedObjectContext, count: Int, titlePrefix: String, in folder: Folder?, isDeleted: Bool) {
         for index in 0 ..< count {
             let title = "\(titlePrefix)title\(index)"
-            let randomString = self.randomString
-            let field = Field(id: UUID(), title: title, kind: .text(randomString))
+            let field = Field(id: UUID(), title: title, kind: .text(self.randomString))
             let data = try! JSONEncoder().encode([field])
             let note = Note.insert(context: context, folder: folder)
             if isDeleted {

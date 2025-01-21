@@ -14,9 +14,15 @@ final class SearchViewModel: BaseViewModel {
         }.assign(to: &$sections)
         searchTextSource.onChange = { [weak self] searchText in
             guard let self, !searchText.isEmpty else { return }
+//            self.request.predicate = NSPredicate(format: "%K CONTAINS[c] %@", #keyPath(Note.content), searchText)
             let key = #keyPath(Note.tokens) + "." + #keyPath(Token.word)
-            self.request.predicate = NSPredicate(format: "ANY %K BEGINSWITH[n] %@", key, searchText.localizedLowercase)
+            self.request.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+                Note.defaultPredicate!,
+                NSPredicate(format: "ANY %K BEGINSWITH %@", key, searchText.localizedLowercase)
+            ])
+            self.request.includesPropertyValues = false
             self.request.fetchLimit = 1000
+            self.request.sortDescriptors = []
             self.fetch()
         }
     }
