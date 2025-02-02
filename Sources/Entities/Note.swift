@@ -8,7 +8,6 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var templateForFolders: Set<Folder>
-    @NSManaged fileprivate(set) var tokens: Set<Token>
     @NSManaged fileprivate(set) var folder: Folder?
     @NSManaged fileprivate(set) var content: String
 
@@ -20,13 +19,11 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
         return object
     }
 
-    func change(title: String, data: Data, context: NSManagedObjectContext) throws {
+    func change(title: String, data: Data) throws {
         self.title = title
         self.data = data
         let fields = try JSONDecoder().decode([Field].self, from: data)
         content = makeContent(title: title, fields: fields)
-        let tokens = findOrCreateTokens(title: title, fields: fields, context: context)
-        change(tokens: tokens, context: context)
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
@@ -66,14 +63,6 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
         templateForFolders.insert(folder)
     }
 
-    func remove(_ token: Token) {
-        tokens.remove(token)
-    }
-
-    func insert(_ token: Token) {
-        tokens.insert(token)
-    }
-
     func changeFolder(to folder: Folder) {
         self.folder = folder
     }
@@ -100,47 +89,5 @@ private extension Note {
         case .unsupported:
             [""]
         }
-    }
-}
-
-// MARK: - Tokens
-private extension Note {
-    private func change(tokens: [Token], context: NSManagedObjectContext) {
-        let unusedTokens = self.tokens.subtracting(tokens)
-        for token in unusedTokens where token.notes.count == 1 {
-            managedObjectContext?.delete(token)
-        }
-        self.tokens.removeAll()
-        tokens.forEach(insert)
-    }
-
-    private func findOrCreateTokens(title: String, fields: [Field], context: NSManagedObjectContext) -> [Token] {
-        makeWords(title: title, fields: fields).map({
-            Token.findOrCreate(word: $0, context: context)
-        })
-    }
-
-    private func makeWords(title: String, fields: [Field]) -> Set<String> {
-        Set(makeWords(from: title) + fields.flatMap({ makeWords(from: $0.title) + makeWords(from: $0.kind) }))
-    }
-
-    private func makeWords(from kind: Field.Kind) -> [String] {
-        switch kind {
-        case .text(let string), .number(let string), .note(let string):
-            makeWords(from: string)
-        case .actionLink(_, let variableValues):
-            variableValues.flatMap { variable, value in makeWords(from: variable) + makeWords(from: value) }
-        case .attachment(let attachment):
-            attachment.map({ makeWords(from: $0.fileName) }) ?? []
-        case .unsupported:
-            [""]
-        }
-    }
-
-    private func makeWords(from string: String) -> [String] {
-        string.components(separatedBy: [",", ".", " ", "-"])
-            .filter({ !$0.isEmpty })
-            .map(\.localizedLowercase)
-            .map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) })
     }
 }

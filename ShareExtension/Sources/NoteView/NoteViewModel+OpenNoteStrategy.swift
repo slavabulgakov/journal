@@ -35,7 +35,7 @@ extension NoteViewModel {
             guard case .edit(let viewModel) = mode.value, let entity else {
                 throw JournalError.unexpected()
             }
-            try entity.change(title: viewModel.title, data: viewModel.output, context: viewContext)
+            try entity.change(title: viewModel.title, data: viewModel.output)
             if viewContext.hasChanges {
                 try viewContext.save()
             }
