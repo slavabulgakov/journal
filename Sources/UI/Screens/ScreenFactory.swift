@@ -48,14 +48,12 @@ final class ScreenFactory {
     func makeSearchController(_ screenRootPresenter: Presenter, folder: Folder?) -> UISearchController {
         let coordinator = SearchViewCoordinator(screenRootPresenter, screenFactory: self)
         let searchTextSource = SearchTextSource()
-        let searchViewModel = SearchViewModel(context, coordinator: coordinator, searchTextSource: searchTextSource, folder: folder)
-        let searchController = UIHostingController(rootView: SearchView(viewModel: searchViewModel))
-        let vc = UISearchController(searchResultsController: searchController)
-        searchController.definesPresentationContext = true
-        vc.searchBar.placeholder = "Search notes"
-        vc.searchBar.delegate = searchTextSource
-        vc.searchResultsUpdater = searchTextSource
-        return vc
+        let searchViewModel = SearchViewModel2(coreData, searchTextSource: searchTextSource, coordinator: coordinator, folder: folder)
+        let searchController = UISearchController(searchResultsController: SearchViewController(searchViewModel))
+        searchController.searchBar.placeholder = "Search notes"
+        searchController.searchBar.delegate = searchTextSource
+        searchController.searchResultsUpdater = searchTextSource
+        return searchController
     }
 
     func makePickNotesView(selectNote: @escaping (Note) -> Void) -> UIViewController {

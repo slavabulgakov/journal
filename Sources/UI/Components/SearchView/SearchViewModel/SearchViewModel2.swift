@@ -1,0 +1,101 @@
+import CoreData
+import UIKit
+
+@MainActor
+final class SearchViewModel2 {
+    private let searchTextSource: SearchTextSource
+    private let coordinator: SearchViewCoordinator
+    private var searchTask: Task<Void, Never>?
+    private var notes = [Note]()
+    weak var delegate: SearchViewModelDelegate?
+    var notesCount: Int { notes.count }
+
+    init(_ coreData: CoreData, searchTextSource: SearchTextSource, coordinator: SearchViewCoordinator, folder: Folder?) {
+        self.searchTextSource = searchTextSource
+        self.coordinator = coordinator
+
+        let stream = AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
+            searchTextSource.onChange = { text in
+                continuation.yield(text)
+            }
+        }
+        searchTask = Task { [weak self] in
+            let searcher = Searcher(coreData.persistentContainer, folder: folder)
+            for await text in stream {
+                guard !text.isEmpty else {
+                    self?.notes.removeAll()
+                    continue
+                }
+                print("BSM: text: \(text)")
+                self?.delegate?.searchViewModelDidStartSearching()
+                let ids = await searcher.search(text: text)
+                defer { self?.delegate?.searchViewModelDidFinishSearching() }
+                guard !Task.isCancelled else {
+                    print("BSM: search cancelled")
+                    return
+                }
+                var notes = [Note]()
+                for id in ids {
+                    let note = coreData.viewContext.object(with: id) as! Note
+                    notes.append(note)
+                }
+                self?.notes = notes
+            }
+        }
+    }
+
+    func showNote(at index: Int) {
+        coordinator.showNote(notes[index])
+    }
+
+    func title(at index: Int) -> String {
+        notes[index].title
+    }
+
+    func subtitle(at index: Int) -> NSAttributedString {
+        let note = notes[index]
+        let searchText = searchTextSource.searchText
+        let components = note.content.components(separatedBy: "\n")
+        let result = components.first(where: { text in
+            text.range(of: searchText, options: .caseInsensitive) != nil
+        })?.trim(around: searchText).bold(fragment: searchText)
+        return result ?? NSAttributedString()
+    }
+
+    deinit {
+        searchTask?.cancel()
+    }
+}
+
+@MainActor
+protocol SearchViewModelDelegate: AnyObject {
+    func searchViewModelDidStartSearching()
+    func searchViewModelDidFinishSearching()
+}
+
+private extension String {
+    func trim(around text: String) -> String {
+        guard let range = self.range(of: text, options: .caseInsensitive) else { return "" }
+        var prefix = ""
+        var suffix = ""
+        var startIndex = self.startIndex
+        var endIndex = self.endIndex
+        if let index = self.index(range.lowerBound, offsetBy: -3, limitedBy: self.startIndex) {
+            prefix = "..."
+            startIndex = index
+        }
+        if let index = self.index(range.upperBound, offsetBy: 100, limitedBy: self.endIndex) {
+            suffix = "..."
+            endIndex = index
+        }
+        return prefix + self[startIndex ..< endIndex].trimmingCharacters(in: [" "]) + suffix
+    }
+
+    func bold(fragment: String) -> NSAttributedString {
+        let fontSize = CGFloat(12)
+        let result = NSMutableAttributedString(string: self, attributes: [.font: UIFont.systemFont(ofSize: fontSize)])
+        let range = NSString(string: self).range(of: fragment, options: .caseInsensitive)
+        result.addAttribute(.font, value: UIFont.systemFont(ofSize: fontSize, weight: .bold), range: range)
+        return result
+    }
+}
