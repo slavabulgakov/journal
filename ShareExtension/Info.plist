@@ -20,6 +20,7 @@
                 || ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.image"
                 || ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.movie"
                 || ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.url"
+                || ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "com.apple.mapkit.map-item"
                 )
                 ).@count == $extensionItem.attachments.@count
                 ).@count == 1
