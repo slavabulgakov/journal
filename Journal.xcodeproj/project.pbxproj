@@ -48,8 +48,8 @@
 		DE0B81432B89C910009D0030 /* Collection+safe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0B81422B89C910009D0030 /* Collection+safe.swift */; };
 		DE0B81452B8A07E6009D0030 /* KeyboardPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0B81442B8A07E6009D0030 /* KeyboardPickerView.swift */; };
 		DE0B81472B8A085E009D0030 /* Sequence+Scheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0B81462B8A085E009D0030 /* Sequence+Scheme.swift */; };
-		DE0DD7FE2D476DB6008BCF5C /* SearchViewModel2.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0DD7FD2D476DB6008BCF5C /* SearchViewModel2.swift */; };
-		DE0DD7FF2D476DB6008BCF5C /* SearchViewModel2.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0DD7FD2D476DB6008BCF5C /* SearchViewModel2.swift */; };
+		DE0DD7FE2D476DB6008BCF5C /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0DD7FD2D476DB6008BCF5C /* SearchViewModel.swift */; };
+		DE0DD7FF2D476DB6008BCF5C /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0DD7FD2D476DB6008BCF5C /* SearchViewModel.swift */; };
 		DE105DA82D32A0500042B65D /* Token.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE105DA72D32A0500042B65D /* Token.swift */; };
 		DE105DA92D32A0500042B65D /* Token.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE105DA72D32A0500042B65D /* Token.swift */; };
 		DE10B4002C69461200B2BE20 /* Managed+Duplicatable&Deletable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4359912BBB2A1200061986 /* Managed+Duplicatable&Deletable.swift */; };
@@ -374,7 +374,7 @@
 		DE0B81422B89C910009D0030 /* Collection+safe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collection+safe.swift"; sourceTree = "<group>"; };
 		DE0B81442B8A07E6009D0030 /* KeyboardPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardPickerView.swift; sourceTree = "<group>"; };
 		DE0B81462B8A085E009D0030 /* Sequence+Scheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sequence+Scheme.swift"; sourceTree = "<group>"; };
-		DE0DD7FD2D476DB6008BCF5C /* SearchViewModel2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel2.swift; sourceTree = "<group>"; };
+		DE0DD7FD2D476DB6008BCF5C /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
 		DE105DA72D32A0500042B65D /* Token.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Token.swift; sourceTree = "<group>"; };
 		DE126DD72BE0D2D200EFE479 /* FolderViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderViewCoordinator.swift; sourceTree = "<group>"; };
 		DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueFetcher.swift; sourceTree = "<group>"; };
@@ -887,7 +887,7 @@
 			children = (
 				DEC947372D4BF5E100F695EA /* Searcher.swift */,
 				DEC947342D4BF5AD00F695EA /* SearchViewController.swift */,
-				DE0DD7FD2D476DB6008BCF5C /* SearchViewModel2.swift */,
+				DE0DD7FD2D476DB6008BCF5C /* SearchViewModel.swift */,
 			);
 			path = SearchViewModel;
 			sourceTree = "<group>";
@@ -1204,7 +1204,7 @@
 				DEF4B5FE2AC41BC000A06A94 /* UserDefaults+appGroup.swift in Sources */,
 				DE041C082BBDBF6B0092D8DF /* TrashViewModel.swift in Sources */,
 				DE105DA92D32A0500042B65D /* Token.swift in Sources */,
-				DE0DD7FE2D476DB6008BCF5C /* SearchViewModel2.swift in Sources */,
+				DE0DD7FE2D476DB6008BCF5C /* SearchViewModel.swift in Sources */,
 				DE2713C12BFB3BE400C378DD /* NoteViewModel+ViewNoteViewModel.swift in Sources */,
 				DEA9DE5C2C28B982009F4255 /* WebViewModel.swift in Sources */,
 				764F8C832A24C4AA0078F237 /* RefBox.swift in Sources */,
@@ -1446,7 +1446,7 @@
 				DE64A9472C7790CF00782906 /* DebugDuplicationViewModel.swift in Sources */,
 				DE79BCDA2C4BDDCF0008B98B /* String+RemoveFirstSubstring.swift in Sources */,
 				DE25B9A62D12B2FD004E244D /* FolderListItemView.swift in Sources */,
-				DE0DD7FF2D476DB6008BCF5C /* SearchViewModel2.swift in Sources */,
+				DE0DD7FF2D476DB6008BCF5C /* SearchViewModel.swift in Sources */,
 				DE79BD3A2C4BFCC20008B98B /* WebViewModel.swift in Sources */,
 				DE64A9462C7790C600782906 /* DebugDuplicationView.swift in Sources */,
 				DE79BD302C4BFC1D0008B98B /* Sequence+Scheme.swift in Sources */,

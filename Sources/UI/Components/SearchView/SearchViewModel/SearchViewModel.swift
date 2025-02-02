@@ -2,7 +2,7 @@ import CoreData
 import UIKit
 
 @MainActor
-final class SearchViewModel2 {
+final class SearchViewModel {
     private let searchTextSource: SearchTextSource
     private let coordinator: SearchViewCoordinator
     private var searchTask: Task<Void, Never>?

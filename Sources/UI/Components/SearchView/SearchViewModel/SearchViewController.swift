@@ -1,11 +1,11 @@
 import UIKit
 
 final class SearchViewController: UIViewController, SearchViewModelDelegate, UITableViewDataSource, UITableViewDelegate {
-    private let viewModel: SearchViewModel2
+    private let viewModel: SearchViewModel
     private lazy var tableView = UITableView()
     private var loadingView: UIView?
 
-    init(_ viewModel: SearchViewModel2) {
+    init(_ viewModel: SearchViewModel) {
         self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
     }
