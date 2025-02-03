@@ -12,7 +12,7 @@ actor Searcher {
     func search(text: String) async -> [NSManagedObjectID] {
         var noteIDs = [NSManagedObjectID]()
         backgroundContext.performAndWait {
-            var predicates = [NSPredicate(format: "%K CONTAINS[c] %@", #keyPath(Note.content), text.localizedLowercase)]
+            var predicates = [NSPredicate(format: "%K CONTAINS[cd] %@", #keyPath(Note.content), text.localizedLowercase)]
             if let folder {
                 predicates.append(NSPredicate(format: "%K == %@", #keyPath(Note.folder), folder))
             }
