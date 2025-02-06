@@ -81,8 +81,9 @@ final class DebugPerfomanceViewModel: ObservableObject {
 
     nonisolated private func generateNotes(_ context: NSManagedObjectContext, count: Int, titlePrefix: String, in folder: Folder?, isDeleted: Bool) {
         for index in 0 ..< count {
-            let title = "\(titlePrefix)title\(index)"
-            let field = Field(id: UUID(), title: title, kind: .text(self.randomString))
+            let randomString = self.randomString
+            let title = "\(titlePrefix)title\(index) \(randomString)"
+            let field = Field(id: UUID(), title: title, kind: .text(randomString))
             let data = try! JSONEncoder().encode([field])
             let note = Note.insert(context: context, folder: folder)
             if isDeleted {
