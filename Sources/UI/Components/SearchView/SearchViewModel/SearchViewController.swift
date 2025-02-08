@@ -1,6 +1,7 @@
 import UIKit
 
 final class SearchViewController: UIViewController, SearchViewModelDelegate, UITableViewDataSource, UITableViewDelegate {
+    private static let cellIdentifier = "searchCellId"
     private let viewModel: SearchViewModel
     private lazy var tableView = UITableView()
     private var loadingView: UIView?
@@ -123,14 +124,22 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let id = "searchCellId"
-        let cell = tableView.dequeueReusableCell(withIdentifier: id) ?? UITableViewCell(style: .default, reuseIdentifier: id)
+        let cell: UITableViewCell
+        if let c = tableView.dequeueReusableCell(withIdentifier: Self.cellIdentifier) {
+            cell = c
+        } else {
+            cell = UITableViewCell(style: .default, reuseIdentifier: Self.cellIdentifier)
+        }
         var content = cell.defaultContentConfiguration()
         content.text = viewModel.title(at: indexPath.row)
         content.secondaryAttributedText = viewModel.subtitle(at: indexPath.row)
         cell.contentConfiguration = content
 
         return cell
+    }
+
+    func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        viewModel.headerText
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {

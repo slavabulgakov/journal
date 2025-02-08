@@ -5,14 +5,23 @@ import UIKit
 final class SearchViewModel {
     private let searchTextSource: SearchTextSource
     private let coordinator: SearchViewCoordinator
+    private let folder: Folder?
     private var searchTask: Task<Void, Never>?
     private var notes = [Note]()
     weak var delegate: SearchViewModelDelegate?
     var notesCount: Int { notes.count }
+    var headerText: String {
+        if let folder {
+            "Notes for \"\(folder.title)\" folder"
+        } else {
+            "Notes for all folders"
+        }
+    }
 
     init(_ coreData: CoreData, searchTextSource: SearchTextSource, coordinator: SearchViewCoordinator, folder: Folder?) {
         self.searchTextSource = searchTextSource
         self.coordinator = coordinator
+        self.folder = folder
 
         let stream = AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             searchTextSource.onChange = { text in
