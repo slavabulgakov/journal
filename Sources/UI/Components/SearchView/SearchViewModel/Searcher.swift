@@ -17,7 +17,7 @@ actor Searcher {
                 predicates.append(NSPredicate(format: "%K == %@", #keyPath(Note.folder), folder))
             }
             let request = Note.makeDefaultFetchRequest(predicates)
-            let notes = try! self.backgroundContext.fetch(request)
+            let notes = backgroundContext.assertable.entities(request)
             noteIDs = notes.map(\.objectID)
         }
         return noteIDs
