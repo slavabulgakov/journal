@@ -4,6 +4,12 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
     private let viewModel: SearchViewModel
     private lazy var tableView = UITableView()
     private var loadingView: UIView?
+    private var loadingViewBottomConstraint: NSLayoutConstraint?
+    private var keyboardHeight: CGFloat = 0 {
+        didSet {
+            loadingViewBottomConstraint?.constant = -keyboardHeight
+        }
+    }
 
     init(_ viewModel: SearchViewModel) {
         self.viewModel = viewModel
@@ -29,6 +35,26 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
             tableView.topAnchor.constraint(equalTo: view.topAnchor),
             tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
+
+        let notificationCenter = NotificationCenter.default
+        notificationCenter.addObserver(self, selector: #selector(adjustForKeyboard), name: UIResponder.keyboardWillHideNotification, object: nil)
+        notificationCenter.addObserver(self, selector: #selector(adjustForKeyboard), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
+    }
+
+    @objc
+    private func adjustForKeyboard(notification: Notification) {
+        guard let keyboardValue = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue else { return }
+
+        let keyboardScreenEndFrame = keyboardValue.cgRectValue
+        keyboardHeight = view.convert(keyboardScreenEndFrame, from: view.window).height
+
+        if notification.name == UIResponder.keyboardWillHideNotification {
+            tableView.contentInset = .zero
+        } else {
+            tableView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: keyboardHeight - view.safeAreaInsets.bottom, right: 0)
+        }
+
+        tableView.scrollIndicatorInsets = tableView.contentInset
     }
 
     func searchViewModelDidStartSearching() {
@@ -38,10 +64,14 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
         } else {
             l = makeLoadingView()
             view.addSubview(l)
+            let constraint = l.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -keyboardHeight)
             NSLayoutConstraint.activate([
-                l.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-                l.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+                l.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                l.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                l.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+                constraint
             ])
+            loadingViewBottomConstraint = constraint
             loadingView = l
         }
         l.isHidden = false
@@ -63,6 +93,10 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
         spinner.translatesAutoresizingMaskIntoConstraints = false
         loadingView.addSubview(spinner)
 
+        let backView = UIView()
+        backView.translatesAutoresizingMaskIntoConstraints = false
+        backView.addSubview(loadingView)
+
         NSLayoutConstraint.activate([
             spinner.topAnchor.constraint(equalTo: loadingView.topAnchor),
             label.topAnchor.constraint(equalTo: spinner.bottomAnchor),
@@ -70,9 +104,12 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
 
             spinner.centerXAnchor.constraint(equalTo: loadingView.centerXAnchor),
             label.centerXAnchor.constraint(equalTo: loadingView.centerXAnchor),
+
+            loadingView.centerXAnchor.constraint(equalTo: backView.centerXAnchor),
+            loadingView.centerYAnchor.constraint(equalTo: backView.centerYAnchor),
         ])
 
-        return loadingView
+        return backView
     }
 
     func searchViewModelDidFinishSearching() {

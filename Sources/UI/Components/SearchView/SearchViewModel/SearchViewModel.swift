@@ -21,17 +21,11 @@ final class SearchViewModel {
         }
         searchTask = Task { [weak self] in
             let searcher = Searcher(coreData.persistentContainer, folder: folder)
-            for await text in stream {
-                guard !text.isEmpty else {
-                    self?.notes.removeAll()
-                    continue
-                }
-                print("BSM: text: \(text)")
+            for await text in stream where !text.isEmpty {
                 self?.delegate?.searchViewModelDidStartSearching()
                 let ids = await searcher.search(text: text)
                 defer { self?.delegate?.searchViewModelDidFinishSearching() }
                 guard !Task.isCancelled else {
-                    print("BSM: search cancelled")
                     return
                 }
                 var notes = [Note]()
