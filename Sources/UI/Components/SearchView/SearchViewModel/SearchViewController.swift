@@ -134,7 +134,7 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
         viewModel.showNote(at: indexPath.row)
-        tableView.deselectRow(at: indexPath, animated: true) // fix it
     }
 }

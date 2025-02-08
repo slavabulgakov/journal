@@ -53,6 +53,7 @@ final class ScreenFactory {
         let searchController = UISearchController(searchResultsController: SearchViewController(searchViewModel))
         searchController.searchBar.placeholder = "Search notes"
         searchController.searchBar.delegate = searchTextSource
+        searchController.searchBar.autocapitalizationType = .none
         searchController.searchResultsUpdater = searchTextSource
         return searchController
     }
