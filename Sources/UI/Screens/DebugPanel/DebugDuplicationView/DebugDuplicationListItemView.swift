@@ -2,24 +2,11 @@
 import SwiftUI
 
 struct DebugDuplicationListItemView: ListItemView {
-    static var colors = [String: Color]()
+    private static var colors = [String: Color]()
     private static let allColors: [Color] = [
-        .black,
-        .blue,
-        .brown,
-        .cyan,
-        .gray,
-        .green,
-        .indigo,
-        .mint,
-        .orange,
-        .pink,
-        .purple,
-        .red,
-        .teal,
-        .yellow
+        .black, .blue, .brown, .cyan, .gray, .green, .indigo, .mint, .orange, .pink, .purple, .red, .teal, .yellow
     ]
-    var title: AttributedString
+    private let title: AttributedString
 
     init(_ item: ActionLink) {
         var title = AttributedString("\(item.schemes.count) | \(item.title): ")
