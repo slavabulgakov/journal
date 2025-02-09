@@ -6,7 +6,7 @@ enum JournalError: Error, LocalizedError, CustomStringConvertible {
     var errorDescription: String? {
         switch self {
         case .unexpected(let localizedDescription, _, _, _, _):
-            return localizedDescription ?? "Unexpected error happened. We are solving the issue"
+            return localizedDescription ?? "An unexpected error occurred. We are working to resolve the issue."
         }
     }
 
@@ -19,6 +19,16 @@ enum JournalError: Error, LocalizedError, CustomStringConvertible {
                 text += ", original error: `\(originalError)`"
             }
             return text
+        }
+    }
+
+    static func logAsUnexpectedError<T>(_ execute: @autoclosure () throws -> T, path: String = #file, line: Int = #line, function: String = #function) throws -> T {
+        do {
+            return try execute()
+        } catch {
+            let error = Self.unexpected(path: path, line: line, function: function, originalError: error)
+            log(error, path: path, line: line, function: function, type: .error)
+            throw error
         }
     }
 }

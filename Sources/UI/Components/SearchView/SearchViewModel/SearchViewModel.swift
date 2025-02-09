@@ -32,17 +32,21 @@ final class SearchViewModel {
             let searcher = Searcher(coreData.persistentContainer, folder: folder)
             for await text in stream where !text.isEmpty {
                 self?.delegate?.searchViewModelDidStartSearching()
-                let ids = await searcher.search(text: text)
-                defer { self?.delegate?.searchViewModelDidFinishSearching() }
-                guard !Task.isCancelled else {
-                    return
+                do {
+                    let ids = try await searcher.search(text: text)
+                    defer { self?.delegate?.searchViewModelDidFinishSearching() }
+                    guard !Task.isCancelled else {
+                        return
+                    }
+                    var notes = [Note]()
+                    for id in ids {
+                        let note = coreData.viewContext.object(with: id) as! Note
+                        notes.append(note)
+                    }
+                    self?.notes = notes
+                } catch {
+                    self?.delegate?.searchViewModelDidFinishSearching(with: error)
                 }
-                var notes = [Note]()
-                for id in ids {
-                    let note = coreData.viewContext.object(with: id) as! Note
-                    notes.append(note)
-                }
-                self?.notes = notes
             }
         }
     }
@@ -74,6 +78,7 @@ final class SearchViewModel {
 protocol SearchViewModelDelegate: AnyObject {
     func searchViewModelDidStartSearching()
     func searchViewModelDidFinishSearching()
+    func searchViewModelDidFinishSearching(with error: Error)
 }
 
 private extension String {

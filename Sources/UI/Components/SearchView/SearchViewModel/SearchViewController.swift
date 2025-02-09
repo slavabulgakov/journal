@@ -119,6 +119,13 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
         tableView.reloadData()
     }
 
+    func searchViewModelDidFinishSearching(with error: Error) {
+        loadingView?.isHidden = true
+        let alert = UIAlertController(title: "Error", message: error.localizedDescription, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Close", style: .default))
+        present(alert, animated: true)
+    }
+
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         viewModel.notesCount
     }
