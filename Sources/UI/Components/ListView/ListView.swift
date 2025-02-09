@@ -44,8 +44,12 @@ struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where Vi
     }
 
     func withAddToolbarButton(onTap: @escaping () -> Void) -> some View {
+        withToolbarButton(title: "Add", onTap: onTap)
+    }
+
+    func withToolbarButton(title: String, onTap: @escaping () -> Void) -> some View {
         toolbar(content: {
-            Button("Add", action: onTap)
+            Button(title, action: onTap)
         })
     }
 }
