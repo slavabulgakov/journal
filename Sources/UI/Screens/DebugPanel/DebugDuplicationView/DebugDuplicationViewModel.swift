@@ -1,57 +1,16 @@
 #if DEBUG
 import SwiftUI
 import CoreData
-import Combine
 
-final class DebugDuplicationViewModel: BaseViewModel {
-    private let dataSource: DataSource<ActionLink>
+final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
     let context: NSManagedObjectContext
-    @Published var items = [DebugActionLinksListItem]()
-    private static let allColors: [Color] = [
-        .black,
-        .blue,
-        .brown,
-        .cyan,
-        .gray,
-        .green,
-        .indigo,
-        .mint,
-        .orange,
-        .pink,
-        .purple,
-        .red,
-        .teal,
-        .yellow
-    ]
-    
+    var swipeAction: ListViewSwipeAction<ActionLink>?
+    var title: String = ""
+    var header: ListViewHeader?
+
     init(_ context: NSManagedObjectContext) {
         self.context = context
-        dataSource = DataSource(context, fetchRequest: ActionLink.makeDefaultFetchRequest())
         super.init()
-        var colors = [String: Color]()
-        dataSource.mapPublishedItems({ actionLink in
-            var title = AttributedString("\(actionLink.schemes.count) | \(actionLink.title): ")
-            for scheme in actionLink.schemes.map(\.name).sorted() {
-                var attributedText = AttributedString(scheme)
-                var color = colors[scheme]
-                if color == nil {
-                    let index = abs(scheme.hash % Self.allColors.count)
-                    let selectedColor = Self.allColors[index]
-                    colors[scheme] = selectedColor
-                    color = selectedColor
-                }
-                attributedText.foregroundColor = color
-                title.append(attributedText)
-                title.append(AttributedString(", "))
-            }
-            return DebugActionLinksListItem(title: title)
-        }).assign(to: &$items)
-    }
-    
-    func fetch() {
-        run {
-            try dataSource.fetch()
-        }
     }
     
     func generate() {
@@ -77,6 +36,14 @@ final class DebugDuplicationViewModel: BaseViewModel {
                 try context.save()
             }
         }
+    }
+
+    func tap(_ model: ActionLink) {}
+
+    func delete(_ model: ActionLink) {}
+
+    func makeFetchRequest() -> NSFetchRequest<ActionLink> {
+        ActionLink.makeDefaultFetchRequest()
     }
 }
 #endif

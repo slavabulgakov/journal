@@ -1,8 +1,5 @@
 final class ValueFetcher<T> {
     private let fetch: () throws -> T
-    private let path: String
-    private let line: Int
-    private let function: String
     private var _value: Result<T, Error>?
     var value: T {
         get throws {
@@ -18,17 +15,13 @@ final class ValueFetcher<T> {
                     return result
                 } catch {
                     _value = .failure(error)
-                    assertionFailure()
-                    throw SourceLocationError(path: path, line: line, function: function, error: error)
+                    throw error
                 }
             }
         }
     }
 
-    init(_ fetch: @escaping () throws -> T, path: String = #file, line: Int = #line, function: String = #function) {
+    init(_ fetch: @escaping () throws -> T) {
         self.fetch = fetch
-        self.path = path
-        self.line = line
-        self.function = function
     }
 }

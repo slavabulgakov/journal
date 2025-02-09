@@ -97,7 +97,7 @@ final class DuplicatesEliminator {
                 try duplicatable?.deduplicate()
             }
             if taskContext.hasChanges {
-                try annotateError(taskContext.save())
+                try JournalError.logAsUnexpectedError(taskContext.save())
             }
         }
     }

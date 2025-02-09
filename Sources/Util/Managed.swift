@@ -35,10 +35,15 @@ extension Managed {
     ///   - args: The arguments to substitute into predicateFormat.
     /// - Returns: NSFetchRequest
     static func makeDefaultFetchRequest(format: String = "", args: CVarArg...) -> NSFetchRequest<Self> {
+        let predicates = format.isEmpty ? [] : [NSPredicate(format: format, args)]
+        return makeDefaultFetchRequest(predicates)
+    }
+
+    static func makeDefaultFetchRequest(_ predicates: [NSPredicate]) -> NSFetchRequest<Self> {
         let request = makeBaseFetchRequest()
         var predicate = defaultPredicate
-        if !format.isEmpty {
-            var subpredicates = [NSPredicate(format: format, args)]
+        if !predicates.isEmpty {
+            var subpredicates = predicates
             if let predicate {
                 subpredicates.append(predicate)
             }

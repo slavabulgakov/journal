@@ -21,7 +21,7 @@ extension EditFieldViewModel.Kind {
 
         func addAttachment(_ result: Result<AttachmentContent, Error>) {
             run {
-                let attachment = try annotateError(result.get())
+                let attachment = try JournalError.logAsUnexpectedError(result.get())
                 let data: Data
                 let fileName: String
                 switch attachment {
@@ -30,7 +30,7 @@ extension EditFieldViewModel.Kind {
                     fileName = name ?? UUID().uuidString + ".jpg"
                 case .fileURL(let url):
                     fileName = url.lastPathComponent
-                    data = try annotateError(Data(contentsOf: url))
+                    data = try JournalError.logAsUnexpectedError(Data(contentsOf: url))
                 case .data(let d, let f):
                     data = d
                     fileName = f

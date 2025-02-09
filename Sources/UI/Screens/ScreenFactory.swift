@@ -19,10 +19,7 @@ final class ScreenFactory {
             let viewModel = FoldersListViewModel(context, coordinator: coordinator)
             let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
                 .withAddToolbarButton(onTap: viewModel.add)
-            let vc = UIHostingController(rootView: listView, title: viewModel.title)
-            vc.navigationItem.searchController = makeSearchController(presenter, folder: nil)
-            vc.navigationItem.hidesSearchBarWhenScrolling = false
-            return vc
+            return makeHostingControllerWithSearchBar(listView, presenter: presenter, folder: nil)
         })
     }
 
@@ -38,24 +35,27 @@ final class ScreenFactory {
             presenter.title = notesViewModel.title
             let listView = ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
                 .withAddToolbarButton(onTap: notesViewModel.add)
-            let vc = UIHostingController(rootView: listView)
-            vc.navigationItem.searchController = makeSearchController(presenter, folder: folder)
-            vc.navigationItem.hidesSearchBarWhenScrolling = false
-            return vc
+            return makeHostingControllerWithSearchBar(listView, presenter: presenter, folder: folder)
         })
     }
 
-    func makeSearchController(_ screenRootPresenter: Presenter, folder: Folder?) -> UISearchController {
+    private func makeHostingControllerWithSearchBar(_ view: some View, presenter: Presenter, folder: Folder?) -> UIViewController {
+        let vc = UIHostingController(rootView: view)
+        vc.navigationItem.searchController = makeSearchController(presenter, folder: folder)
+        vc.navigationItem.hidesSearchBarWhenScrolling = false
+        return vc
+    }
+
+    private func makeSearchController(_ screenRootPresenter: Presenter, folder: Folder?) -> UISearchController {
         let coordinator = SearchViewCoordinator(screenRootPresenter, screenFactory: self)
         let searchTextSource = SearchTextSource()
-        let searchViewModel = SearchViewModel(context, coordinator: coordinator, searchTextSource: searchTextSource, folder: folder)
-        let searchController = UIHostingController(rootView: SearchView(viewModel: searchViewModel))
-        let vc = UISearchController(searchResultsController: searchController)
-        searchController.definesPresentationContext = true
-        vc.searchBar.placeholder = "Search notes"
-        vc.searchBar.delegate = searchTextSource
-        vc.searchResultsUpdater = searchTextSource
-        return vc
+        let searchViewModel = SearchViewModel(coreData, searchTextSource: searchTextSource, coordinator: coordinator, folder: folder)
+        let searchController = UISearchController(searchResultsController: SearchViewController(searchViewModel))
+        searchController.searchBar.placeholder = "Search notes"
+        searchController.searchBar.delegate = searchTextSource
+        searchController.searchBar.autocapitalizationType = .none
+        searchController.searchResultsUpdater = searchTextSource
+        return searchController
     }
 
     func makePickNotesView(selectNote: @escaping (Note) -> Void) -> UIViewController {

@@ -1,83 +1,84 @@
 import CoreData
+import UIKit
 
-final class SearchViewModel: BaseViewModel {
-    @Published var sections = [SearchListSection]()
-    private let dataSource: DataSource<Note>
-    private let request = Note.makeDefaultFetchRequest()
-
-    init(_ context: NSManagedObjectContext, coordinator: SearchViewCoordinator, searchTextSource: SearchTextSource, folder: Folder?) {
-        dataSource = DataSource(context, fetchRequest: request)
-        super.init()
-        dataSource.$items.map { notes in
-            let items = Self.makeItems(notes: notes, folder: folder, coordinator: coordinator, searchTextSource: searchTextSource)
-            return Self.makeSections(folder: folder, currentFolderNotes: items.currentFolderNotes, otherFolderNotes: items.otherFolderNotes)
-        }.assign(to: &$sections)
-        searchTextSource.onChange = { [weak self] searchText in
-            guard let self else { return }
-            self.request.predicate = NSPredicate(format: "%K CONTAINS[c] %@", #keyPath(Note.content), searchText)
-            self.fetch()
+@MainActor
+final class SearchViewModel {
+    private let searchTextSource: SearchTextSource
+    private let coordinator: SearchViewCoordinator
+    private let folder: Folder?
+    private var searchTask: Task<Void, Never>?
+    private var notes = [Note]()
+    weak var delegate: SearchViewModelDelegate?
+    var notesCount: Int { notes.count }
+    var headerText: String {
+        if let folder {
+            "Notes for \"\(folder.title)\" folder"
+        } else {
+            "Notes for all folders"
         }
     }
 
-    private static func makeItems(
-        notes: [Note],
-        folder: Folder?,
-        coordinator: SearchViewCoordinator,
-        searchTextSource: SearchTextSource
-    ) -> (currentFolderNotes: [SearchListItem], otherFolderNotes: [SearchListItem]) {
-        notes.reduce(([SearchListItem](), [SearchListItem]())) { partialResult, note in
-            let item = SearchListItem(note, searchText: searchTextSource.searchText, coordinator: coordinator)
-            if let folder, folder.id == note.folder?.id {
-                return (partialResult.0 + [item], partialResult.1)
-            } else {
-                return (partialResult.0, partialResult.1 + [item])
+    init(_ coreData: CoreData, searchTextSource: SearchTextSource, coordinator: SearchViewCoordinator, folder: Folder?) {
+        self.searchTextSource = searchTextSource
+        self.coordinator = coordinator
+        self.folder = folder
+
+        let stream = AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
+            searchTextSource.onChange = { text in
+                continuation.yield(text)
+            }
+        }
+        searchTask = Task { [weak self] in
+            let searcher = Searcher(coreData.persistentContainer, folder: folder)
+            for await text in stream where !text.isEmpty {
+                self?.delegate?.searchViewModelDidStartSearching()
+                do {
+                    let ids = try await searcher.search(text: text)
+                    defer { self?.delegate?.searchViewModelDidFinishSearching() }
+                    guard !Task.isCancelled else {
+                        return
+                    }
+                    var notes = [Note]()
+                    for id in ids {
+                        let note = coreData.viewContext.object(with: id) as! Note
+                        notes.append(note)
+                    }
+                    self?.notes = notes
+                } catch {
+                    self?.delegate?.searchViewModelDidFinishSearching(with: error)
+                }
             }
         }
     }
 
-    private static func makeSections(
-        folder: Folder?,
-        currentFolderNotes: [SearchListItem],
-        otherFolderNotes: [SearchListItem]
-    ) -> [SearchListSection] {
-        var sections = [SearchListSection]()
-        var allOtherSectionTitle = "Notes from all folders"
-        if let folder {
-            allOtherSectionTitle = "Notes from all other folders"
-            let title = "Notes from \(folder.title) folder - \(currentFolderNotes.count) found"
-            sections.append(SearchListSection(id: 0, title: title, items: currentFolderNotes))
-        }
-        let title = allOtherSectionTitle + " - \(otherFolderNotes.count) found"
-        sections.append(SearchListSection(id: 1, title: title, items: otherFolderNotes))
-        return sections
+    func showNote(at index: Int) {
+        coordinator.showNote(notes[index])
     }
 
-    func fetch() {
-        run {
-            try dataSource.fetch()
-        }
+    func title(at index: Int) -> String {
+        notes[index].title
+    }
+
+    func subtitle(at index: Int) -> NSAttributedString {
+        let note = notes[index]
+        let searchText = searchTextSource.searchText
+        let components = note.content.components(separatedBy: "\n")
+        let result = components.first(where: { text in
+            text.range(of: searchText, options: .caseInsensitive) != nil
+        })?.trim(around: searchText).bold(fragment: searchText)
+        return result ?? NSAttributedString()
+    }
+
+    deinit {
+        searchTask?.cancel()
     }
 }
 
 @MainActor
-private extension SearchViewModel.SearchListItem {
-    init(_ note: Note, searchText: String?, coordinator: SearchViewCoordinator) {
-        var foundFragment: AttributedString?
-        if let searchText {
-            let components = note.content.components(separatedBy: "\n")
-            foundFragment = components.first(where: { text in
-                text.range(of: searchText, options: .caseInsensitive) != nil
-            })?.trim(around: searchText).bold(fragment: searchText)
-        }
-
-        self.init(
-            id: note.id,
-            title: note.title,
-            folderName: note.folder?.title,
-            foundFragment: foundFragment,
-            tap: { coordinator.showNote(note) }
-        )
-    }
+protocol SearchViewModelDelegate: AnyObject {
+    func searchViewModelDidStartSearching()
+    func searchViewModelDidFinishSearching()
+    func searchViewModelDidFinishSearching(with error: Error)
 }
 
 private extension String {
@@ -98,11 +99,11 @@ private extension String {
         return prefix + self[startIndex ..< endIndex].trimmingCharacters(in: [" "]) + suffix
     }
 
-    func bold(fragment: String) -> AttributedString {
-        var result = AttributedString(self)
-        if let range = result.range(of: fragment, options: .caseInsensitive) {
-            result[range].font = .system(size: 16, weight: .bold)
-        }
+    func bold(fragment: String) -> NSAttributedString {
+        let fontSize = CGFloat(12)
+        let result = NSMutableAttributedString(string: self, attributes: [.font: UIFont.systemFont(ofSize: fontSize)])
+        let range = NSString(string: self).range(of: fragment, options: .caseInsensitive)
+        result.addAttribute(.font, value: UIFont.systemFont(ofSize: fontSize, weight: .bold), range: range)
         return result
     }
 }

@@ -19,12 +19,13 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
         return object
     }
 
-    func change(title: String, data: Data, content: String) {
+    func change(title: String, data: Data) throws {
         self.title = title
         self.data = data
-        self.content = content
+        let fields = try JSONDecoder().decode([Field].self, from: data)
+        content = makeContent(title: title, fields: fields)
     }
-    
+
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [
             NSSortDescriptor(key: #keyPath(created), ascending: false),
@@ -64,5 +65,29 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
 
     func changeFolder(to folder: Folder) {
         self.folder = folder
+    }
+}
+
+// MARK: - Content
+private extension Note {
+    private func makeContent(title: String, fields: [Field]) -> String {
+        let fieldsContent = fields.map({
+            "\($0.title): \(makeContent(from: $0.kind).joined(separator: ", "))"
+        })
+        .joined(separator: "\n")
+        return "\(title)\n\(fieldsContent)"
+    }
+
+    private func makeContent(from kind: Field.Kind) -> [String] {
+        switch kind {
+        case .text(let string), .number(let string), .note(let string):
+            [string]
+        case .actionLink(_, let variableValues):
+            variableValues.map { variable, value in "\(variable): \(value)" }
+        case .attachment(let attachment):
+            [attachment?.fileName ?? ""]
+        case .unsupported:
+            [""]
+        }
     }
 }

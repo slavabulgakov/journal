@@ -30,13 +30,6 @@ extension NoteViewModel {
             }
         }
 
-        var content: String {
-            get throws {
-                let fields = encode(try fields.map(makeField))
-                return "\(title)\n\(fields)"
-            }
-        }
-
         lazy var menuCommands: [MenuCommand] = {
             [
                 makeAddFieldCommand(id: "text", name: "Text", makeKind: { _ in .text(.init(value: "")) }),
@@ -112,13 +105,6 @@ extension NoteViewModel {
 
             return Field(id: field.id, title: field.title, kind: kind)
         }
-
-        private func encode(_ fields: [Field]) -> String {
-            fields.map({
-                "\($0.title): \($0.kind.content.joined(separator: ", "))"
-            })
-            .joined(separator: "\n")
-        }
     }
 }
 
@@ -129,20 +115,5 @@ extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
 
     func showDataExtractor(actionLink: ActionLink, text: String, onExtracted: @escaping ([String: String]) -> Void) {
         coordinator.showDataExtractor(actionLink: actionLink, text: text, onFill: onExtracted)
-    }
-}
-
-private extension Field.Kind {
-    var content: [String] {
-        switch self {
-        case .text(let string), .number(let string), .note(let string):
-            [string]
-        case .actionLink(_, let variableValues):
-            variableValues.map { variable, value in "\(variable): \(value)" }
-        case .attachment(let attachment):
-            [attachment?.fileName ?? ""]
-        case .unsupported:
-            [""]
-        }
     }
 }

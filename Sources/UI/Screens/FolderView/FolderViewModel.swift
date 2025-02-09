@@ -22,7 +22,7 @@ final class FolderViewModel: BaseViewModel {
             let entity = self.folder ?? Folder.insert(into: context)
             entity.change(title: folderName, template: template)
             if context.hasChanges {
-                try annotateError(context.save())
+                try JournalError.logAsUnexpectedError(context.save())
             }
             coordinator.dismissAndReturn(entity)
         }
