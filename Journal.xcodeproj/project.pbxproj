@@ -117,7 +117,6 @@
 		DE64A9432C7790AE00782906 /* DebugPanelViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */; };
 		DE64A9442C7790B800782906 /* DebugPanelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */; };
 		DE64A9452C7790C000782906 /* DebugPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */; };
-		DE64A9462C7790C600782906 /* DebugDuplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66D2B299A07008445A1 /* DebugDuplicationView.swift */; };
 		DE64A9472C7790CF00782906 /* DebugDuplicationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4E187A2B1A46A70095A389 /* DebugDuplicationViewModel.swift */; };
 		DE64A9482C7790D900782906 /* DebugDuplicationViewModel+DebugActionLinksListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4753942B20625F0011B319 /* DebugDuplicationViewModel+DebugActionLinksListItem.swift */; };
 		DE64A9492C7790E000782906 /* DebugDuplicationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */; };
@@ -267,7 +266,6 @@
 		DED8FE132C1659AB00ACE60F /* SearchTextSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED8FE122C1659AB00ACE60F /* SearchTextSource.swift */; };
 		DEDFB1BA2BDABB1C00FD4B76 /* FoldersListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDFB1B92BDABB1C00FD4B76 /* FoldersListViewModel.swift */; };
 		DEDFB1BF2BDABBF900FD4B76 /* FoldersListViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDFB1BE2BDABBF900FD4B76 /* FoldersListViewCoordinator.swift */; };
-		DEE6C66E2B299A07008445A1 /* DebugDuplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66D2B299A07008445A1 /* DebugDuplicationView.swift */; };
 		DEE6C6702B299A92008445A1 /* DebugDuplicationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */; };
 		DEEA84202C39B3E500B7DFAC /* PlaceholderTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEA841F2C39B3E500B7DFAC /* PlaceholderTextView.swift */; };
 		DEEF5D882C3050B2001D1871 /* DataExtractorViewModel+Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEF5D872C3050B2001D1871 /* DataExtractorViewModel+Backports.swift */; };
@@ -467,7 +465,6 @@
 		DED8FE122C1659AB00ACE60F /* SearchTextSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchTextSource.swift; sourceTree = "<group>"; };
 		DEDFB1B92BDABB1C00FD4B76 /* FoldersListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersListViewModel.swift; sourceTree = "<group>"; };
 		DEDFB1BE2BDABBF900FD4B76 /* FoldersListViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersListViewCoordinator.swift; sourceTree = "<group>"; };
-		DEE6C66D2B299A07008445A1 /* DebugDuplicationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationView.swift; sourceTree = "<group>"; };
 		DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationListItemView.swift; sourceTree = "<group>"; };
 		DEEA841F2C39B3E500B7DFAC /* PlaceholderTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderTextView.swift; sourceTree = "<group>"; };
 		DEEF5D872C3050B2001D1871 /* DataExtractorViewModel+Backports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DataExtractorViewModel+Backports.swift"; sourceTree = "<group>"; };
@@ -830,7 +827,6 @@
 			children = (
 				DE4E187A2B1A46A70095A389 /* DebugDuplicationViewModel.swift */,
 				DE4753942B20625F0011B319 /* DebugDuplicationViewModel+DebugActionLinksListItem.swift */,
-				DEE6C66D2B299A07008445A1 /* DebugDuplicationView.swift */,
 				DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */,
 			);
 			path = DebugDuplicationView;
@@ -1261,7 +1257,6 @@
 				DEEF5D882C3050B2001D1871 /* DataExtractorViewModel+Backports.swift in Sources */,
 				DE8034CF2B5D03B100B1085D /* KeyboardPickerViewModel.swift in Sources */,
 				DEA1B7772C3338EC005C79A5 /* DataExtractorView+VariableView.swift in Sources */,
-				DEE6C66E2B299A07008445A1 /* DebugDuplicationView.swift in Sources */,
 				DEC947362D4BF5AD00F695EA /* SearchViewController.swift in Sources */,
 				DE86A7902BCE5B420052A160 /* TrashListItemView.swift in Sources */,
 				DE231FED2C240F1400CCF303 /* EditFieldViewModel+Kind+ActionLinkValue.swift in Sources */,
@@ -1437,7 +1432,6 @@
 				DE25B9A62D12B2FD004E244D /* FolderListItemView.swift in Sources */,
 				DE0DD7FF2D476DB6008BCF5C /* SearchViewModel.swift in Sources */,
 				DE79BD3A2C4BFCC20008B98B /* WebViewModel.swift in Sources */,
-				DE64A9462C7790C600782906 /* DebugDuplicationView.swift in Sources */,
 				DE79BD302C4BFC1D0008B98B /* Sequence+Scheme.swift in Sources */,
 				DE79BCFA2C4BDF0D0008B98B /* ActionLinksListViewModel.swift in Sources */,
 				DE79BCF52C4BDEEE0008B98B /* DataExtractorView.swift in Sources */,

@@ -14,7 +14,7 @@ extension ScreenFactory {
     }
 
     func makeDebugDuplicationView() -> UIViewController {
-        UIHostingController(rootView: DebugDuplicationView(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
+        UIHostingController(rootView: ListView<DebugDuplicationViewModel, DebugDuplicationListItemView>(viewModel: DebugDuplicationViewModel(coreData.viewContext)))
     }
 
     func makePerfomanceView() -> UIViewController {
