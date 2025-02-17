@@ -74,7 +74,7 @@ final class WebViewCoordinator: NSObject, WKNavigationDelegate {
 
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
         if let newValue = change?[.newKey] as? URL {
-            log(newValue)
+            log(log: "\(newValue)")
             MainActor.assumeIsolated {
                 onURLChange(newValue)
             }
@@ -86,7 +86,7 @@ final class WebViewCoordinator: NSObject, WKNavigationDelegate {
             "document.documentElement.outerHTML.toString()",
             completionHandler: { [weak self] html, error in
                 if let error {
-                    log(error, type: .error)
+                    log(log: "\(error)", type: .error)
                 }
                 if let htmlContent = html as? String {
                     self?.onContentChange(htmlContent)

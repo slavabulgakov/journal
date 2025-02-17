@@ -224,6 +224,8 @@
 		DE79BD502C4BFDFF0008B98B /* PlaceholderTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEA841F2C39B3E500B7DFAC /* PlaceholderTextView.swift */; };
 		DE79BD522C4BFE4C0008B98B /* EditFieldViewModel+Kind+AttachmentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE231FEA2C240EE000CCF303 /* EditFieldViewModel+Kind+AttachmentViewModel.swift */; };
 		DE79BD532C4BFE890008B98B /* DataExtractorViewModel+Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEF5D872C3050B2001D1871 /* DataExtractorViewModel+Backports.swift */; };
+		DE7D55452D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */; };
+		DE7D55462D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */; };
 		DE8034CF2B5D03B100B1085D /* KeyboardPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8034CE2B5D03B100B1085D /* KeyboardPickerViewModel.swift */; };
 		DE8118D12AB09DAC001D5798 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8118D02AB09DAC001D5798 /* CameraView.swift */; };
 		DE86A7902BCE5B420052A160 /* TrashListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE86A78F2BCE5B420052A160 /* TrashListItemView.swift */; };
@@ -428,6 +430,7 @@
 		DE79BCBE2C4BD2DB0008B98B /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		DE79BCC32C4BD2DB0008B98B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		DE79BD152C4BF6660008B98B /* NSNotification.Name+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSNotification.Name+Extension.swift"; sourceTree = "<group>"; };
+		DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectContext+Journal.swift"; sourceTree = "<group>"; };
 		DE8034CE2B5D03B100B1085D /* KeyboardPickerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardPickerViewModel.swift; sourceTree = "<group>"; };
 		DE8118D02AB09DAC001D5798 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
 		DE86A78F2BCE5B420052A160 /* TrashListItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrashListItemView.swift; sourceTree = "<group>"; };
@@ -1058,6 +1061,7 @@
 		DEF777BD2B8E583C00E0A61E /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */,
 				DEF2FA802C5ECDD900302AEB /* ExternalContent */,
 				DE4770402A291CE1008B4602 /* JournalWindow.swift */,
 				DEF4B5FD2AC41BC000A06A94 /* UserDefaults+appGroup.swift */,
@@ -1265,6 +1269,7 @@
 				DE507EFB2C0DA1B40097F576 /* NotesListViewModel+PickNoteStrategy.swift in Sources */,
 				DE5715D12D40121F003E2911 /* Words.swift in Sources */,
 				DE79BD162C4BF6660008B98B /* NSNotification.Name+Extension.swift in Sources */,
+				DE7D55452D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */,
 				7664819F29C2110500F0FE1C /* ActionLinkViewModel.swift in Sources */,
 				DE2713BB2BF9F58200C378DD /* NoteViewModel+AddNoteStrategy.swift in Sources */,
 				DE4E187B2B1A46A70095A389 /* DebugDuplicationViewModel.swift in Sources */,
@@ -1336,6 +1341,7 @@
 				DE2FBEA22C4C03F500C14F90 /* Journal.xcdatamodeld in Sources */,
 				DE79BD4B2C4BFDA70008B98B /* String+ReplaceVariablesByValues.swift in Sources */,
 				DEA438202D0486AB00220030 /* ListViewModel.swift in Sources */,
+				DE7D55462D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */,
 				DE79BD342C4BFC4E0008B98B /* TextView.swift in Sources */,
 				DE79BD1D2C4BF7CD0008B98B /* RegexViewModel.swift in Sources */,
 				DE79BD082C4BF5A10008B98B /* BaseViewModel.swift in Sources */,

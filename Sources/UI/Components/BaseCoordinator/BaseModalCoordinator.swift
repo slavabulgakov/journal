@@ -1,18 +1,14 @@
 class BaseModalCoordinator<T>: BaseCoordinator {
-    let onFinish: ((T) -> Void)?
+    let onFinish: ((T) -> Void)
 
-    init(_ presenter: Presenter, screenFactory: ScreenFactory, onFinish: ((T) -> Void)? = nil) {
+    init(_ presenter: Presenter, screenFactory: ScreenFactory, onFinish: @escaping ((T) -> Void) = { _ in log(log: "Completion closure should be assigned", type: .error) }) {
         self.onFinish = onFinish
         super.init(presenter, screenFactory: screenFactory)
     }
 
     func dismissAndReturn(_ result: T) {
-        guard let onFinish = onFinish else {
-            log(log: "onFinish should set before", type: .error)
-            return
-        }
         presenter.dismiss {
-            onFinish(result)
+            self.onFinish(result)
         }
     }
 

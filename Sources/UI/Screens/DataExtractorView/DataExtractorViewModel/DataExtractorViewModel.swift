@@ -77,24 +77,24 @@ final class DataExtractorViewModel: BaseViewModel {
 
     private func onChangeValues() {
         let allText = [text, (currentURL?.absoluteString ?? ""), webViewContent].joined(separator: "\n")
-        run {
+        run { () throws(JournalError) in
             try parse(text: allText)
         }
     }
 
-    private func parse(text: String) throws {
+    private func parse(text: String) throws(JournalError) {
         let variableValues = try parseVariableValues(from: text)
         let transformedVariableValues = try transform(variableValues: variableValues)
         refreshVariableViewModels(variableValues: transformedVariableValues)
     }
 
-    private func parseVariableValues(from text: String) throws -> [String: [String]] {
+    private func parseVariableValues(from text: String) throws(JournalError) -> [String: [String]] {
         var result = [String: [String]]()
         let variables = Set(actionLink.regexes.flatMap(\.namedCapturingGroup)).intersection(actionLink.schemes.variables)
-        log(variables)
+        log(log: "\(variables)")
         for regex in actionLink.regexes {
             let variableValues = try values(forVariables: variables, text: text, regex: regex)
-            log(variableValues)
+            log(log: "\(variableValues)")
             for (variable, values) in variableValues {
                 result[variable] = (result[variable] ?? []) + values
             }
@@ -102,7 +102,7 @@ final class DataExtractorViewModel: BaseViewModel {
         return result
     }
 
-    private func transform(variableValues: [String: [String]]) throws -> [String: [String]] {
+    private func transform(variableValues: [String: [String]]) throws(JournalError) -> [String: [String]] {
         var result = [String: [String]]()
         for (variable, values) in variableValues {
             result[variable] = if let transformations = actionLink.variablesTransformations.first(where: { $0.variable == variable }) {
@@ -114,7 +114,7 @@ final class DataExtractorViewModel: BaseViewModel {
         return result
     }
 
-    private func transform(values: [String], by transformations: [ActionLink.Transformation]) throws -> [String] {
+    private func transform(values: [String], by transformations: [ActionLink.Transformation]) throws(JournalError) -> [String] {
         var result = [String]()
         for value in values {
             for transformation in transformations {
@@ -124,7 +124,7 @@ final class DataExtractorViewModel: BaseViewModel {
         return result
     }
 
-    private func transform(value: String, regex: String, pattern: String) throws -> String? {
+    private func transform(value: String, regex: String, pattern: String) throws(JournalError) -> String? {
         let variables = regex.namedCapturingGroup
         let variablesValues = try values(forVariables: variables, text: value, regex: regex)
         let variablesWithOneValue = variablesValues.compactMapValues(\.first)

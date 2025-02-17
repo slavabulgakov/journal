@@ -58,23 +58,23 @@ final class DuplicatesEliminator {
     }
     
     private func fetchPersistentHistory() {
-        do {
+        do throws(JournalError) {
             try fetchPersistentHistoryTransactionsAndChanges()
         } catch {
-            log(log: "\(error)", type: .error)
+            log(error)
         }
     }
 
-    private func fetchPersistentHistoryTransactionsAndChanges() throws {
+    private func fetchPersistentHistoryTransactionsAndChanges() throws(JournalError) {
         let taskContext = newTaskContext()
         taskContext.name = "persistentHistoryContext"
 
-        try taskContext.performAndWait {
+        try taskContext.journal.performAndWait { () throws(JournalError) in
             let historyFetchRequest = NSPersistentHistoryTransaction.fetchRequest!
             historyFetchRequest.predicate = NSPredicate(format: "author != %@", self.appTransactionAuthorName)
             let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken)
             changeRequest.fetchRequest = historyFetchRequest
-            let historyResult = try taskContext.execute(changeRequest) as? NSPersistentHistoryResult
+            let historyResult = try JournalError.wrap(taskContext.execute(changeRequest)) as? NSPersistentHistoryResult
             if let transactions = historyResult?.result as? [NSPersistentHistoryTransaction], !transactions.isEmpty {
                 log(log: "Received \(transactions.count) persistent history transactions.")
                 var ids = [NSManagedObjectID]()
@@ -89,15 +89,15 @@ final class DuplicatesEliminator {
         }
     }
     
-    private func deduplicate(ids: [NSManagedObjectID]) throws {
+    private func deduplicate(ids: [NSManagedObjectID]) throws(JournalError) {
         let taskContext = newTaskContext()
-        try taskContext.performAndWait {
+        try taskContext.journal.performAndWait { () throws(JournalError) in
             for id in ids {
                 let duplicatable = taskContext.object(with: id) as? any Duplicatable
                 try duplicatable?.deduplicate()
             }
             if taskContext.hasChanges {
-                try JournalError.logAsUnexpectedError(taskContext.save())
+                try taskContext.journal.save()
             }
         }
     }
@@ -152,22 +152,22 @@ final class DuplicatesEliminator {
             let beforeDate = Date(timeInterval: -Constants.removeDeduplicatedRecordsInterval, since: earlierDate)
             let taskContext = newTaskContext()
             taskContext.perform {
-                do {
+                do throws(JournalError) {
                     try self.removeDeduplicatedRecords(before: beforeDate, context: taskContext)
                 } catch {
-                    log(log: "\(error)")
+                    log(error)
                 }
             }
             defaults.set(Date.now, forKey: Constants.lastRemoveDeduplicatedRecordsDateKey)
         }
     }
     
-    private func removeDeduplicatedRecords(before date: Date, context: NSManagedObjectContext) throws {
+    private func removeDeduplicatedRecords(before date: Date, context: NSManagedObjectContext) throws(JournalError) {
         let predicate = NSPredicate(format: "\(Constants.deduplicatedFieldName) != nil AND \(Constants.deduplicatedFieldName) < %@", date as CVarArg)
         let duplicatableEntities = try persistentContainer.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: predicate)
         duplicatableEntities.forEach(context.delete)
         if context.hasChanges {
-            try context.save()
+            try context.journal.save()
         }
         log(log: "Removed \(duplicatableEntities.count) duplicates")
     }

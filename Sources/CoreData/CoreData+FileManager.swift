@@ -17,8 +17,8 @@ extension CoreData {
             makeDBDirectoryURL().appendingPathComponent("\(Constants.dbName).sqlite")
         }
         
-        func makeDBDirectory() throws {
-            try fileManager.createDirectory(at: makeDBDirectoryURL(), withIntermediateDirectories: true)
+        func makeDBDirectory() throws(JournalError) {
+            try JournalError.wrap(fileManager.createDirectory(at: makeDBDirectoryURL(), withIntermediateDirectories: true))
         }
         
         func makeDBDirectoryURL() -> URL {
@@ -28,7 +28,7 @@ extension CoreData {
                 .appendingPathComponent(online ? "online" : "offline")
         }
         
-        func pasteDefaultDB() throws {
+        func pasteDefaultDB() throws(JournalError) {
             try makeDBDirectory()
             let baseDestination = makeDBDirectoryURL()
             let defaultDataSetFolderName = "DefaultDataSet"
@@ -37,17 +37,18 @@ extension CoreData {
             for case let url as URL in enumerator {
                 let relativePath = url.absoluteString.removeFirstSubstring(source.absoluteString)
                 let destination = try URL(string: relativePath, relativeTo: baseDestination).unwrap()
-                if try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true {
-                    try fileManager.createDirectory(at: destination, withIntermediateDirectories: true)
+                let values = try JournalError.wrap(url.resourceValues(forKeys: [.isDirectoryKey]))
+                if values.isDirectory == true {
+                    try JournalError.wrap(fileManager.createDirectory(at: destination, withIntermediateDirectories: true))
                 } else {
-                    try fileManager.copyItem(at: url, to: destination)
+                    try JournalError.wrap(fileManager.copyItem(at: url, to: destination))
                 }
             }
             
         }
         
-        func removeCurrentDB() throws {
-            try fileManager.removeItem(at: makeDBDirectoryURL())
+        func removeCurrentDB() throws(JournalError) {
+            try JournalError.wrap(fileManager.removeItem(at: makeDBDirectoryURL())) 
         }
     }
 }

@@ -19,7 +19,7 @@ extension NoteViewModel {
 
         func edit() {}
 
-        func save() throws {
+        func save() throws(JournalError) {
             guard case .edit(let viewModel) = mode.value else {
                 throw JournalError.unexpected()
             }
@@ -27,7 +27,7 @@ extension NoteViewModel {
             let note = Note.insert(context: context, folder: folder)
             try note.change(title: viewModel.title, data: viewModel.output)
             if context.hasChanges {
-                try context.save()
+                try context.journal.save()
             }
             coordinator.dismissAndReturn(note)
         }

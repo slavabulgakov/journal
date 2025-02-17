@@ -19,7 +19,7 @@ final class PhotosPickerModifierViewModel: ObservableObject {
     var cancellable: AnyCancellable?
     
     @MainActor
-    init(photoPickerIsShown: Binding<Bool>, completion: @MainActor @escaping (Result<AttachmentContent, Error>) -> Void) {
+    init(photoPickerIsShown: Binding<Bool>, completion: @MainActor @escaping (Result<AttachmentContent, JournalError>) -> Void) {
         self.photoPickerIsShown = photoPickerIsShown
         cancellable = $item.sink { item in
             guard
@@ -30,15 +30,16 @@ final class PhotosPickerModifierViewModel: ObservableObject {
             else { return }
             item.loadTransferable(type: Data.self) { result in
                 DispatchQueue.main.async {
-                    completion(
-                        result.flatMap({ data in
-                            if let data = data {
-                                return .success(.data(data, fileName: resource.originalFilename))
-                            } else {
-                                return .failure(JournalError.unexpected())
-                            }
-                        })
-                    )
+                    let r: Result<AttachmentContent, JournalError>
+                    switch result {
+                    case .success(let data?):
+                        r = .success(.data(data, fileName: resource.originalFilename))
+                    case .success:
+                        r = .failure(JournalError.unexpected())
+                    case .failure(let error):
+                        r = .failure(JournalError.unexpected(originalError: error))
+                    }
+                    completion(r)
                 }
             }
         }
@@ -47,7 +48,7 @@ final class PhotosPickerModifierViewModel: ObservableObject {
 
 @available(iOS 16.0, *)
 extension View {
-    func photosPicker(isPresented: Binding<Bool>, onCompletion: @MainActor @escaping (Result<AttachmentContent, Error>) -> Void) -> some View {
+    func photosPicker(isPresented: Binding<Bool>, onCompletion: @MainActor @escaping (Result<AttachmentContent, JournalError>) -> Void) -> some View {
         modifier(PhotosPickerModifier(viewModel: PhotosPickerModifierViewModel(photoPickerIsShown: isPresented, completion: onCompletion)))
     }
 }

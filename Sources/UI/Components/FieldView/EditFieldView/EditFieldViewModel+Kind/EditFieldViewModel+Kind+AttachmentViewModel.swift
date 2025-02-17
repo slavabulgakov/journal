@@ -13,15 +13,20 @@ extension EditFieldViewModel.Kind {
         }
 
         func addAttachment(_ result: Result<[URL], Error>) {
-            let result = result.flatMap { urls in
-                urls.first.map(AttachmentContent.fileURL).map(Result.success) ?? .failure(JournalError.unexpected())
+            run { () throws(JournalError) in
+                let url = try JournalError.wrap(result.get()).first.unwrap()
+                addAttachment(.fileURL(url))
             }
-            addAttachment(result)
         }
 
-        func addAttachment(_ result: Result<AttachmentContent, Error>) {
-            run {
-                let attachment = try JournalError.logAsUnexpectedError(result.get())
+        func addAttachment(_ result: Result<AttachmentContent, JournalError>) {
+            run { () throws(JournalError) in
+                addAttachment(try result.get())
+            }
+        }
+
+        func addAttachment(_ attachment: AttachmentContent) {
+            run { () throws(JournalError) in
                 let data: Data
                 let fileName: String
                 switch attachment {
@@ -30,7 +35,7 @@ extension EditFieldViewModel.Kind {
                     fileName = name ?? UUID().uuidString + ".jpg"
                 case .fileURL(let url):
                     fileName = url.lastPathComponent
-                    data = try JournalError.logAsUnexpectedError(Data(contentsOf: url))
+                    data = try JournalError.wrap(Data(contentsOf: url))
                 case .data(let d, let f):
                     data = d
                     fileName = f

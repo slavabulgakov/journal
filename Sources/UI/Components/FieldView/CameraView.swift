@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct ImagePicker: UIViewControllerRepresentable {
-    private let completion: (Result<AttachmentContent, Error>) -> Void
-    
-    init(completion: @escaping (Result<AttachmentContent, Error>) -> Void) {
+    private let completion: (Result<AttachmentContent, JournalError>) -> Void
+
+    init(completion: @escaping (Result<AttachmentContent, JournalError>) -> Void) {
         self.completion = completion
     }
     
@@ -24,24 +24,21 @@ struct ImagePicker: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIImagePickerController, context: UIViewControllerRepresentableContext<ImagePicker>) {}
     
     class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        var completion: ((Result<AttachmentContent, Error>) -> Void) = { _ in
+        var completion: ((Result<AttachmentContent, JournalError>) -> Void) = { _ in
             log(log: "Completion closure should be assigned", type: .error)
         }
         
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-            do {
-                let result: Result<AttachmentContent, Error>
+            let result = Result(catching: { () throws(JournalError) -> AttachmentContent in
                 if let image = info[.originalImage] as? UIImage {
-                    result = .success(.image(image: image, fileName: nil))
+                    .image(image: image, fileName: nil)
                 } else if let url = info[.mediaURL] as? URL {
-                    result = .success(.fileURL(url))
+                    .fileURL(url)
                 } else {
                     throw JournalError.unexpected()
                 }
-                completion(result)
-            } catch {
-                completion(.failure(error))
-            }
+            })
+            completion(result)
             picker.dismiss(animated: true)
         }
     }

@@ -43,13 +43,13 @@ extension NoteViewModel {
             mode.value = .edit(.init(title: note.title, data: note.data, context: context, coordinator: coordinator, externalContent: externalContent))
         }
 
-        func save() throws  {
+        func save() throws(JournalError) {
             guard case .edit(let viewModel) = mode.value else {
                 throw JournalError.unexpected()
             }
             try note.change(title: viewModel.title, data: viewModel.output)
             if context.hasChanges {
-                try context.save()
+                try context.journal.save()
             }
 
             mode.value = .view(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))

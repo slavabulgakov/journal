@@ -28,7 +28,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .text, .number, .note:
             actions.append(CopyAction(value: value))
         case .actionLink(_, let link, let variableValues):
-            let schemeActions = run {
+            let schemeActions = run { () throws(JournalError) in
                 try link.value
                     .schemes
                     .map({ scheme in URLSchemeAction(scheme, variableValues: variableValues) })
@@ -36,7 +36,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             actions.append(contentsOf: schemeActions)
             actions.append(CopyAction(value: value))
         case .attachment(_, let attachment):
-            run {
+            run { () throws(JournalError) in
                 if let attachment = try attachment.value {
                     actions.append(AttachmentShowAction(attachment, showFile: showFile))
                 }

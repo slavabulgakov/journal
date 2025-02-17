@@ -17,7 +17,7 @@ final class DebugPanelViewModel: BaseViewModel {
     }
     
     func applyAndClose() {
-        run {
+        run { () throws(JournalError) in
             UserDefaults.appGroup.set(!allowCloudKitSync, forKey: Constants.isCloudKitSyncDisabled)
             if shouldRemoveCurrentDB {
                 try coreData.removeCurrentDB()

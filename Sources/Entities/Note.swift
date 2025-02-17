@@ -19,10 +19,10 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
         return object
     }
 
-    func change(title: String, data: Data) throws {
+    func change(title: String, data: Data) throws(JournalError) {
         self.title = title
         self.data = data
-        let fields = try JSONDecoder().decode([Field].self, from: data)
+        let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: data)) 
         content = makeContent(title: title, fields: fields)
     }
 

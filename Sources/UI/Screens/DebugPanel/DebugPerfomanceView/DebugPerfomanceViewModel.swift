@@ -113,11 +113,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
 
     nonisolated private func save(_ context: NSManagedObjectContext) {
         if context.hasChanges {
-            do {
-                try context.save()
-            } catch {
-                log(error, type: .error)
-            }
+            try! context.save()
         }
     }
 

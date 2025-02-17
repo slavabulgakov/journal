@@ -4,7 +4,7 @@ import UIKit
 protocol ExternalContent {
     var providers: [NSItemProvider] { get }
     func hasContentConforming<T: ExternalContentRequest>(_ request: T) -> Bool
-    func load<T: ExternalContentRequest>(_ request: T) async -> T.Response
+    func load<T: ExternalContentRequest>(_ request: T) async throws(JournalError) -> T.Response
 }
 
 extension ExternalContent {
@@ -19,50 +19,63 @@ extension ExternalContent {
         return result
     }
 
-    func load<T: ExternalContentRequest>(_ request: T) async -> T.Response {
+    func load<T: ExternalContentRequest>(_ request: T) async throws(JournalError) -> T.Response {
         let providers = providers(for: request.types)
-        let items = await load(from: providers)
-        return request.makeResponse(from: items)
+        let items = try await load(from: providers)
+        return try request.makeResponse(from: items)
     }
 
     // https://stackoverflow.com/questions/77815582/convert-sequential-access-of-nsitemprovider-content-to-parallel-using-swift-co
-    private func load(from providers: [ExternalContentType: NSItemProvider]) async -> [ExternalContentItem] {
-        await withCheckedContinuation { continuation in
+    private func load(from providers: [ExternalContentType: NSItemProvider]) async throws(JournalError) -> [ExternalContentItem] {
+        let result = await withCheckedContinuation { continuation in
             load(from: providers) { result in
                 continuation.resume(returning: result)
             }
         }
+        return try result.get()
     }
 
-    private func load(from providers: [ExternalContentType: NSItemProvider], completion: @MainActor @Sendable @escaping ([ExternalContentItem]) -> Void) {
+    private func load(from providers: [ExternalContentType: NSItemProvider], completion: @MainActor @Sendable @escaping (Result<[ExternalContentItem], JournalError>) -> Void) {
         let group = DispatchGroup()
-        var items = [ExternalContentItem]()
+        var items = [Result<ExternalContentItem, JournalError>]()
         for (type, provider) in providers {
             group.enter()
             load(from: provider, type: type) { item in
-                if let item {
-                    items.append(item)
-                }
+                items.append(item)
                 group.leave()
             }
         }
         group.notify(queue: .main) {
-            completion(items)
+            var result = [ExternalContentItem]()
+            for item in items {
+                switch item {
+                case .success(let value):
+                    result.append(value)
+                case .failure(let error):
+                    completion(.failure(error))
+                    return
+                }
+            }
+            completion(.success(result))
         }
     }
 
-    private func load(from provider: NSItemProvider, type: ExternalContentType, completion: @MainActor @Sendable @escaping (ExternalContentItem?) -> Void) {
+    private func load(from provider: NSItemProvider, type: ExternalContentType, completion: @MainActor @Sendable @escaping (Result<ExternalContentItem, JournalError>) -> Void) {
         let suggestedName = provider.suggestedName
         provider.loadItem(forTypeIdentifier: type.rawValue) { object, error in
             guard let object, error == nil else {
                 DispatchQueue.main.async {
-                    let error = error ?? JournalError.unexpected()
-                    log(error, type: .error)
-                    completion(nil)
+                    let journalError: JournalError
+                    if let error {
+                        journalError = .unexpected(originalError: error)
+                    } else {
+                        journalError = .unexpected()
+                    }
+                    completion(.failure(journalError))
                 }
                 return
             }
-            let item = ExternalContentItem(type, object: object, fileName: suggestedName)
+            let item = Result(catching: { () throws(JournalError) in try ExternalContentItem(type, object: object, fileName: suggestedName) })
             DispatchQueue.main.async {
                 completion(item)
             }

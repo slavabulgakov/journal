@@ -11,7 +11,7 @@ extension EditFieldViewModel {
         case unsupported
 
         @MainActor
-        init(_ kind: Field.Kind, context: NSManagedObjectContext) throws {
+        init(_ kind: Field.Kind, context: NSManagedObjectContext) throws(JournalError) {
             switch kind {
             case .text(let text): self = .text(InputValueViewModel(value: text))
             case .number(let text): self = .number(InputValueViewModel(value: text))
@@ -21,7 +21,7 @@ extension EditFieldViewModel {
                 if let attachmentId = attachment?.id {
                     let fetchRequest = Attachment.makeDefaultFetchRequest()
                     fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)
-                    let entities = try context.fetch(fetchRequest)
+                    let entities = try context.journal.fetch(fetchRequest)
                     value.value = try entities.first.unwrap()
                 }
                 self = .attachment(value)
@@ -37,10 +37,10 @@ extension EditFieldViewModel {
             }
         }
 
-        private static func fetchLink(_ context: NSManagedObjectContext, idFieldName: String, id: UUID) throws -> ActionLink {
+        private static func fetchLink(_ context: NSManagedObjectContext, idFieldName: String, id: UUID) throws(JournalError) -> ActionLink {
             let fetchRequest = ActionLink.makeDefaultFetchRequest()
             fetchRequest.predicate = NSPredicate(format: "%K == %@", idFieldName, id as CVarArg)
-            return try context.fetch(fetchRequest).first.unwrap()
+            return try context.journal.fetch(fetchRequest).first.unwrap()
         }
     }
 }

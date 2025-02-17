@@ -4,7 +4,7 @@ protocol Action {
     var id: String { get }
     var title: String { get }
     @MainActor
-    func execute() throws
+    func execute() throws(JournalError)
 }
 
 struct CopyAction: Action {
@@ -16,7 +16,7 @@ struct CopyAction: Action {
         self.value = value
     }
 
-    func execute() throws {
+    func execute() throws(JournalError) {
         UIPasteboard.general.string = value
     }
 }
@@ -33,7 +33,7 @@ struct URLSchemeAction: Action {
         self.variableValues = variableValues
     }
 
-    func execute() throws {
+    func execute() throws(JournalError) {
         let result = scheme.urlPattern.replaceVariablesByValues(variableValues)
         let url = try URL(string: result).unwrap()
         UIApplication.shared.open(url)
@@ -51,16 +51,16 @@ struct AttachmentShowAction: Action {
         self.showFile = showFile
     }
     
-    func execute() throws {
+    func execute() throws(JournalError) {
         let directoryPath = NSTemporaryDirectory() + "\(attachment.id)/"
         let filePath = directoryPath + attachment.fileName
         let url = URL(fileURLWithPath: filePath)
         if !FileManager.default.fileExists(atPath: filePath) {
             // надо бы изучить вопрос какой способ выбрать
 //            FileManager.default.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            try FileManager.default.createDirectory(atPath: directoryPath, withIntermediateDirectories: true)
+            try JournalError.wrap(FileManager.default.createDirectory(atPath: directoryPath, withIntermediateDirectories: true))
             if !FileManager.default.fileExists(atPath: filePath) {
-                try attachment.data.write(to: url, options: .noFileProtection)
+                try JournalError.wrap(attachment.data.write(to: url, options: .noFileProtection)) 
             }
         }
         showFile(url)

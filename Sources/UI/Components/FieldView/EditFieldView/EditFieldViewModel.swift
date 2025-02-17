@@ -15,7 +15,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         field: Field,
         context: NSManagedObjectContext,
         delegate: EditFieldViewModelDelegate
-    ) throws {
+    ) throws(JournalError) {
         self.externalContent = externalContent
         self.id = field.id
         self.title = field.title
@@ -69,17 +69,19 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
 
     func paste() {
         Task {
-            switch kind {
-            case .actionLink(let actionLinkValue):
-                let text = await externalContent.load(TextRequest())
-                showDataExtractor(for: actionLinkValue, text: text)
-            case .attachment(let value):
-                let content = await externalContent.load(FilesRequest())
-                value.addAttachment(content.map(Result.success) ?? .failure(JournalError.unexpected()))
-            case .text(let valueViewMode), .note(let valueViewMode):
-                valueViewMode.value = await externalContent.load(TextRequest())
-            case .number, .unsupported:
-                return
+            await run { () throws(JournalError) in
+                switch kind {
+                case .actionLink(let actionLinkValue):
+                    let text = try await externalContent.load(TextRequest())
+                    showDataExtractor(for: actionLinkValue, text: text)
+                case .attachment(let value):
+                    let content = try await externalContent.load(FilesRequest())
+                    value.addAttachment(content)
+                case .text(let valueViewMode), .note(let valueViewMode):
+                    valueViewMode.value = try await externalContent.load(TextRequest())
+                case .number, .unsupported:
+                    return
+                }
             }
         }
     }

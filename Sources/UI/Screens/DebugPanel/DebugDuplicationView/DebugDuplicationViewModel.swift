@@ -32,8 +32,8 @@ final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
             schemes.shuffled().prefix(5).forEach(actionLink.insert)
         }
         if context.hasChanges {
-            run {
-                try context.save()
+            run { () throws(JournalError) in
+                try context.journal.save()
             }
         }
     }

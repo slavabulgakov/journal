@@ -54,7 +54,7 @@ struct Field: Codable {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             var allKeys = ArraySlice(container.allKeys)
             guard let onlyKey = allKeys.popFirst() else {
-                log(log: "Unsupported type field was opened.", type: .debug)
+                log(log: "Unsupported type field was opened.")
                 self = .unsupported
                 return
             }
