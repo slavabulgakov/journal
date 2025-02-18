@@ -22,18 +22,14 @@ final class TrashViewModel: BaseViewModel, ListViewModel {
     private func recover(note: Note) {
         run { () throws(JournalError) in
             note.recoverUserDeletion()
-            if context.hasChanges {
-                try context.journal.save()
-            }
+            try context.journal.saveIfNeeded()
         }
     }
 
     func delete(_ note: Note) {
         run { () throws(JournalError) in
             context.delete(note)
-            if context.hasChanges {
-                try context.journal.save()
-            }
+            try context.journal.saveIfNeeded()
         }
     }
 

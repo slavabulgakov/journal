@@ -48,9 +48,7 @@ extension NoteViewModel {
                 throw JournalError.unexpected()
             }
             try note.change(title: viewModel.title, data: viewModel.output)
-            if context.hasChanges {
-                try context.journal.save()
-            }
+            try context.journal.saveIfNeeded()
 
             mode.value = .view(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
         }

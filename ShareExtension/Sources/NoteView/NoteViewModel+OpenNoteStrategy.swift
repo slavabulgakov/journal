@@ -36,9 +36,7 @@ extension NoteViewModel {
                 throw JournalError.unexpected()
             }
             try entity.change(title: viewModel.title, data: viewModel.output)
-            if viewContext.hasChanges {
-                try viewContext.journal.save() 
-            }
+            try viewContext.journal.saveIfNeeded()
         }
 
         func cancel() {}

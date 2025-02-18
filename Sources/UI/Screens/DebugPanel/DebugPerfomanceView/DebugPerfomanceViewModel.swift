@@ -112,9 +112,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
     }
 
     nonisolated private func save(_ context: NSManagedObjectContext) {
-        if context.hasChanges {
-            try! context.save()
-        }
+        try! context.journal.saveIfNeeded()
     }
 
     private func setStatusIdle() {

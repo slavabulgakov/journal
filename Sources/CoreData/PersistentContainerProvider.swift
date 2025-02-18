@@ -35,10 +35,7 @@ final class PersistentContainerProvider {
             for entity in duplicatableEntities {
                 entity.updateCreated(now)
             }
-            if context.hasChanges {
-                try context.journal.save()
-                log(log: "Created fields have updated")
-            }
+            try context.journal.saveIfNeeded()
         }
     }
     

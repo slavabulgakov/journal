@@ -40,9 +40,7 @@ final class CoreData {
                 for note in notes {
                     viewContext.delete(note)
                 }
-                if viewContext.hasChanges {
-                    try viewContext.journal.save()
-                }
+                try viewContext.journal.saveIfNeeded()
             }
         } catch {
             log(error)

@@ -96,9 +96,7 @@ final class DuplicatesEliminator {
                 let duplicatable = taskContext.object(with: id) as? any Duplicatable
                 try duplicatable?.deduplicate()
             }
-            if taskContext.hasChanges {
-                try taskContext.journal.save()
-            }
+            try taskContext.journal.saveIfNeeded()
         }
     }
     
@@ -166,9 +164,7 @@ final class DuplicatesEliminator {
         let predicate = NSPredicate(format: "\(Constants.deduplicatedFieldName) != nil AND \(Constants.deduplicatedFieldName) < %@", date as CVarArg)
         let duplicatableEntities = try persistentContainer.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: predicate)
         duplicatableEntities.forEach(context.delete)
-        if context.hasChanges {
-            try context.journal.save()
-        }
+        try context.journal.saveIfNeeded()
         log(log: "Removed \(duplicatableEntities.count) duplicates")
     }
 }

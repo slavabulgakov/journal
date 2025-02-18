@@ -15,8 +15,10 @@ extension NSManagedObjectContext {
             return try result.get()
         }
 
-        func save(path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) {
-            try JournalError.wrap(context.save(), path: path, line: line, function: function)
+        func saveIfNeeded(path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) {
+            if context.hasChanges {
+                try JournalError.wrap(context.save(), path: path, line: line, function: function)
+            }
         }
 
         func fetch<T>(_ request: NSFetchRequest<T>, path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) -> [T] where T : NSFetchRequestResult {

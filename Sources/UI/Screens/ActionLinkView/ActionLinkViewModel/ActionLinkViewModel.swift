@@ -115,9 +115,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             entity.setRegexes(regexListItems)
             entity.variablesTransformations = variablesTransformations
             self.entity = entity
-            if context.hasChanges {
-                try context.journal.save()
-            }
+            try context.journal.saveIfNeeded()
             checkIsSaved()
             coordinator.dismissAndReturn(entity)
         }
