@@ -21,8 +21,8 @@ extension NoteViewModel {
         }
 
         func loadFields() {
-            run {
-                fields = try JSONDecoder().decode([Field].self, from: input).map({ FieldViewModel($0, context: context, showFile: coordinator.showFile) })
+            run { () throws(JournalError) in
+                fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input)).map({ FieldViewModel($0, context: context, showFile: coordinator.showFile) })
             }
         }
     }

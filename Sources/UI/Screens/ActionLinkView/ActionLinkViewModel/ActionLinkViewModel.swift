@@ -101,7 +101,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     func saveButtonTap() {
-        run {
+        run { () throws(JournalError) in
             if title.isEmpty {
                 throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
             }
@@ -115,9 +115,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             entity.setRegexes(regexListItems)
             entity.variablesTransformations = variablesTransformations
             self.entity = entity
-            if context.hasChanges {
-                try context.save()
-            }
+            try context.journal.saveIfNeeded()
             checkIsSaved()
             coordinator.dismissAndReturn(entity)
         }
@@ -148,7 +146,6 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
         title = entity.title
-        log(log: "entity.title: \(entity.title)")
     }
     
     func deleted() {

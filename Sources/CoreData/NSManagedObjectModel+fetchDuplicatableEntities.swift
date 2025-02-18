@@ -1,17 +1,18 @@
 import CoreData
 
 extension NSManagedObjectModel {
-    func fetchDuplicatableEntities(context: NSManagedObjectContext, predicate: NSPredicate?) throws -> [any Duplicatable] {
+    func fetchDuplicatableEntities(context: NSManagedObjectContext, predicate: NSPredicate?) throws(JournalError) -> [any Duplicatable] {
         let allDuplicatable = entities
             .filter({ entity in
                 entity.managedObjectClassName.flatMap(NSClassFromString).map({ $0 is any Duplicatable.Type }) ?? false
             })
-        return try allDuplicatable
-            .flatMap({ entity in
-                let request = NSFetchRequest<NSFetchRequestResult>(entityName: try entity.name.unwrap())
-                request.predicate = predicate
-                return try context.fetch(request)
-            })
-            .compactMap({ $0 as? any Duplicatable })
+        var allEntities = [NSFetchRequestResult]()
+        for entity in allDuplicatable {
+            let request = NSFetchRequest<NSFetchRequestResult>(entityName: try entity.name.unwrap())
+            request.predicate = predicate
+            let result = try context.journal.fetch(request)
+            allEntities.append(contentsOf: result)
+        }
+        return allEntities.compactMap({ $0 as? any Duplicatable })
     }
 }

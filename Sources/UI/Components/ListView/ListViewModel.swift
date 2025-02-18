@@ -1,7 +1,7 @@
 import CoreData
 
 @MainActor
-protocol ListViewModel: ObservableObject {
+protocol ListViewModel: BaseViewModel {
     associatedtype Model: NSManagedObject
     var context: NSManagedObjectContext { get }
     var title: String { get }

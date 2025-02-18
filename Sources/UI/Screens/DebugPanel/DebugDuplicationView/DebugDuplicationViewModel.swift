@@ -31,11 +31,7 @@ final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
         for actionLink in actionLinks {
             schemes.shuffled().prefix(5).forEach(actionLink.insert)
         }
-        if context.hasChanges {
-            run {
-                try context.save()
-            }
-        }
+        try! context.journal.saveIfNeeded()
     }
 
     func tap(_ model: ActionLink) {}

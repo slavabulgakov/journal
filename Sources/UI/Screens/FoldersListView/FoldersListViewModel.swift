@@ -34,11 +34,9 @@ final class FoldersListViewModel: BaseViewModel, ListViewModel {
     }
 
     func delete(_ folder: Folder) {
-        run {
+        run { () throws(JournalError) in
             context.delete(folder)
-            if context.hasChanges {
-                try context.save()
-            }
+            try context.journal.saveIfNeeded()
         }
     }
 

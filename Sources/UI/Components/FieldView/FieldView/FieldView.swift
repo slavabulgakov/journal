@@ -14,7 +14,7 @@ struct FieldView: View {
             .confirmationDialog(viewModel.value, isPresented: $showingOptions) {
                 ForEach(viewModel.actions, id: \.id) { action in
                     Button(action.title) {
-                        viewModel.run {
+                        viewModel.run { () throws(JournalError) in
                             try action.execute()
                         }
                     }

@@ -1,8 +1,8 @@
 final class ValueFetcher<T> {
-    private let fetch: () throws -> T
-    private var _value: Result<T, Error>?
+    private let fetch: () throws(JournalError) -> T
+    private var _value: Result<T, JournalError>?
     var value: T {
-        get throws {
+        get throws(JournalError) {
             switch _value {
             case .success(let success):
                 return success
@@ -21,7 +21,7 @@ final class ValueFetcher<T> {
         }
     }
 
-    init(_ fetch: @escaping () throws -> T) {
+    init(_ fetch: @escaping () throws(JournalError) -> T) {
         self.fetch = fetch
     }
 }

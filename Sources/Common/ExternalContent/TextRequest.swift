@@ -2,7 +2,7 @@ struct TextRequest: ExternalContentRequest {
     let types: [ExternalContentType] = [.text, .url]
     let excludedTypes: [ExternalContentType] = [.fileURL]
 
-    func makeResponse(from items: [ExternalContentItem]) -> String {
+    func makeResponse(from items: [ExternalContentItem]) throws(JournalError) -> String {
         items.compactMap(\.text).joined(separator: "\n")
     }
 }

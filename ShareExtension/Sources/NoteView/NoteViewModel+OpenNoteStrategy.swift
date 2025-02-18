@@ -31,14 +31,12 @@ extension NoteViewModel {
 
         func edit() {}
 
-        func save() throws  {
+        func save() throws(JournalError) {
             guard case .edit(let viewModel) = mode.value, let entity else {
                 throw JournalError.unexpected()
             }
             try entity.change(title: viewModel.title, data: viewModel.output)
-            if viewContext.hasChanges {
-                try viewContext.save()
-            }
+            try viewContext.journal.saveIfNeeded()
         }
 
         func cancel() {}

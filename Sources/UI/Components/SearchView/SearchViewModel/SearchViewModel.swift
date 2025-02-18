@@ -32,7 +32,7 @@ final class SearchViewModel {
             let searcher = Searcher(coreData.persistentContainer, folder: folder)
             for await text in stream where !text.isEmpty {
                 self?.delegate?.searchViewModelDidStartSearching()
-                do {
+                do throws(JournalError) {
                     let ids = try await searcher.search(text: text)
                     defer { self?.delegate?.searchViewModelDidFinishSearching() }
                     guard !Task.isCancelled else {
@@ -40,11 +40,12 @@ final class SearchViewModel {
                     }
                     var notes = [Note]()
                     for id in ids {
-                        let note = coreData.viewContext.object(with: id) as! Note
-                        notes.append(note)
+                        let note = coreData.viewContext.object(with: id) as? Note
+                        try notes.append(note.unwrap())
                     }
                     self?.notes = notes
                 } catch {
+                    log(error)
                     self?.delegate?.searchViewModelDidFinishSearching(with: error)
                 }
             }

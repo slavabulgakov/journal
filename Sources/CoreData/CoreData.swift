@@ -26,7 +26,7 @@ final class CoreData {
         entityListenersManager.add(listener: listener)
     }
     
-    func removeCurrentDB() throws {
+    func removeCurrentDB() throws(JournalError) {
         try fileManager.removeCurrentDB()
     }
 
@@ -35,17 +35,15 @@ final class CoreData {
         let deleteDate = Date(timeIntervalSinceNow: interval)
         let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) <= %@", args: deleteDate as CVarArg)
         do {
-            try viewContext.performAndWait {
-                let notes = try viewContext.fetch(request)
+            try viewContext.journal.performAndWait { () throws(JournalError) in
+                let notes = try viewContext.journal.fetch(request)
                 for note in notes {
                     viewContext.delete(note)
                 }
-                if viewContext.hasChanges {
-                    try viewContext.save()
-                }
+                try viewContext.journal.saveIfNeeded()
             }
         } catch {
-            log(log: "\(error)")
+            log(error)
         }
     }
 }

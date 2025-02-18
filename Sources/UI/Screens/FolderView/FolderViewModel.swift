@@ -18,12 +18,10 @@ final class FolderViewModel: BaseViewModel {
     }
 
     func save() {
-        run {
+        run { () throws(JournalError) in
             let entity = self.folder ?? Folder.insert(into: context)
             entity.change(title: folderName, template: template)
-            if context.hasChanges {
-                try JournalError.logAsUnexpectedError(context.save())
-            }
+            try context.journal.saveIfNeeded()
             coordinator.dismissAndReturn(entity)
         }
     }

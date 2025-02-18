@@ -46,7 +46,6 @@ func log(log: String? = nil, path: String = #file, line: Int = #line, function: 
     }
 }
 
-func log(_ items: Any..., path: String = #file, line: Int = #line, function: String = #function, type: LogType = .debug) {
-    let text = items.map({ "\($0)" }).joined(separator: ", ").replacingOccurrences(of: "\"", with: "'")
-    log(log: text, path: path, line: line, function: function, type: type)
+func log(_ error: JournalError) {
+    log(log: "\(error)", type: .error)
 }

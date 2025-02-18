@@ -17,7 +17,7 @@ final class NoteViewModel: BaseViewModel {
     }
 
     func save() {
-        run {
+        run { () throws(JournalError) in
             try strategy.save()
         }
     }

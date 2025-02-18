@@ -2,7 +2,7 @@ struct FilesRequest: ExternalContentRequest {
     let types: [ExternalContentType] = [.image, .movie, .fileURL]
     let excludedTypes = [ExternalContentType]()
 
-    func makeResponse(from items: [ExternalContentItem]) -> AttachmentContent? {
+    func makeResponse(from items: [ExternalContentItem]) throws(JournalError) -> AttachmentContent {
         for item in items {
             switch item {
             case .image(let image, let fileName):
@@ -15,6 +15,6 @@ struct FilesRequest: ExternalContentRequest {
                 continue
             }
         }
-        return nil
+        throw JournalError.unexpected()
     }
 }

@@ -31,6 +31,7 @@ struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where Vi
         )
         .environment(\.managedObjectContext, viewModel.context)
         .navigationTitle(viewModel.title)
+        .errorAlert(error: $viewModel.error)
     }
 
     private func loadAllItems() {

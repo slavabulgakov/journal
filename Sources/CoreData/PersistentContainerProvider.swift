@@ -11,15 +11,15 @@ final class PersistentContainerProvider {
     
     func setupDefaultDBIfNeeded() {
         guard !Constants.isSettingUpDefaultDBDisabled, !fileManager.dbExist else { return }
-        do {
+        do throws(JournalError) {
             try fileManager.pasteDefaultDB()
             try updateCreatedFields()
         } catch {
-            log(log: "\(error)")
+            log(error)
         }
     }
     
-    private func updateCreatedFields() throws {
+    private func updateCreatedFields() throws(JournalError) {
         let container = NSPersistentContainer(name: Constants.dbName)
         let description = NSPersistentStoreDescription(url: fileManager.makeStoreURL())
         container.persistentStoreDescriptions = [description]
@@ -29,16 +29,13 @@ final class PersistentContainerProvider {
             }
         })
         let context = container.newBackgroundContext()
-        try context.performAndWait {
+        try context.journal.performAndWait { () throws(JournalError) in
             let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: nil)
             let now = Date.now
             for entity in duplicatableEntities {
                 entity.updateCreated(now)
             }
-            if context.hasChanges {
-                try context.save()
-                log(log: "Created fields have updated")
-            }
+            try context.journal.saveIfNeeded()
         }
     }
     

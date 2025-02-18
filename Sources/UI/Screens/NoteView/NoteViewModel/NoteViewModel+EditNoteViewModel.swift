@@ -25,8 +25,9 @@ extension NoteViewModel {
             }
         }
         var output: Data {
-            get throws {
-                try JSONEncoder().encode(fields.map(makeField))
+            get throws(JournalError) {
+                let fields = try fields.map(makeField)
+                return try JournalError.wrap(JSONEncoder().encode(fields))
             }
         }
 
@@ -52,13 +53,13 @@ extension NoteViewModel {
         }
 
         func loadFields() {
-            run {
+            run { () throws(JournalError) in
                 guard let input else {
                     fields = []
                     return
                 }
-                fields = try JSONDecoder().decode([Field].self, from: input).map({
-                    try EditFieldViewModel(externalContent: externalContent, field: $0, context: context, delegate: self)
+                fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input)).map({ field throws(JournalError) in
+                    try EditFieldViewModel(externalContent: externalContent, field: field, context: context, delegate: self)
                 })
             }
         }
@@ -73,9 +74,9 @@ extension NoteViewModel {
 
         func loadActionLinkMenuCommands() {
             guard !areMenuCommandsLoaded else { return }
-            run {
+            run { () throws(JournalError) in
                 let fetchRequest = ActionLink.makeDefaultFetchRequest()
-                menuCommands += try context.fetch(fetchRequest).map({ link in
+                menuCommands += try context.journal.fetch(fetchRequest).map({ link in
                     makeAddFieldCommand(id: "actionLink\(link.id)", name: link.title, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
                 })
                 areMenuCommandsLoaded = true
@@ -90,7 +91,7 @@ extension NoteViewModel {
             })
         }
 
-        private func makeField(_ field: EditFieldViewModel) throws -> Field {
+        private func makeField(_ field: EditFieldViewModel) throws(JournalError) -> Field {
             let kind: Field.Kind
             switch field.kind {
             case .text(let value): kind = .text(value.value)

@@ -21,11 +21,9 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     }
 
     func delete(_ actionLink: ActionLink) {
-        run {
+        run { () throws(JournalError) in
             context.delete(actionLink)
-            if context.hasChanges {
-                try context.save()
-            }
+            try context.journal.saveIfNeeded()
         }
     }
 
