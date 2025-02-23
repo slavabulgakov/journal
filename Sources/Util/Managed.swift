@@ -20,11 +20,14 @@ extension Managed {
     ///   - args: The arguments to substitute into predicateFormat.
     /// - Returns: NSFetchRequest
     static func makeBaseFetchRequest(format: String = "", args: CVarArg...) -> NSFetchRequest<Self> {
+        let predicates = format.isEmpty ? [] : [NSPredicate(format: format, args)]
+        return makeBaseFetchRequest(predicates)
+    }
+
+    static func makeBaseFetchRequest(_ predicates: [NSPredicate]) -> NSFetchRequest<Self> {
         let request = NSFetchRequest<Self>(entityName: String(describing: self))
         request.sortDescriptors = defaultSortDescriptors
-        if !format.isEmpty {
-            request.predicate = NSPredicate(format: format, args)
-        }
+        request.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
         return request
     }
     

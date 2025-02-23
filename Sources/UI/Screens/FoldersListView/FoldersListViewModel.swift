@@ -12,7 +12,7 @@ final class FoldersListViewModel: BaseViewModel, ListViewModel {
     }
     var header: ListViewHeader? {
         .init(title: "All notes") {
-            self.coordinator.showNotes(for: nil)
+            self.coordinator.showAllNotes()
         }
     }
     private let coordinator: FoldersListViewCoordinator

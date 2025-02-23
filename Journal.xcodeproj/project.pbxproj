@@ -86,6 +86,8 @@
 		DE2882572BE0D0DD003D27CD /* FolderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2882562BE0D0DD003D27CD /* FolderViewModel.swift */; };
 		DE2E51262BDA38E80042F4D9 /* Folder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2E51252BDA38E80042F4D9 /* Folder.swift */; };
 		DE2FBEA22C4C03F500C14F90 /* Journal.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 7664819629C2110500F0FE1C /* Journal.xcdatamodeld */; };
+		DE2FF1072D6A38F500512805 /* SearchNotesFetchRequestFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF1062D6A38F500512805 /* SearchNotesFetchRequestFactory.swift */; };
+		DE2FF1082D6A38F500512805 /* SearchNotesFetchRequestFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF1062D6A38F500512805 /* SearchNotesFetchRequestFactory.swift */; };
 		DE32D3172C56761E00DA3FFD /* ExternalContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC945D82C555D67004EE8E5 /* ExternalContent.swift */; };
 		DE38F58D2C42FBAE007E5E7D /* TransformationsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE38F58C2C42FBAE007E5E7D /* TransformationsViewModel.swift */; };
 		DE4359902BBB29A100061986 /* Deletable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE43598F2BBB29A100061986 /* Deletable.swift */; };
@@ -398,6 +400,7 @@
 		DE2882562BE0D0DD003D27CD /* FolderViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderViewModel.swift; sourceTree = "<group>"; };
 		DE2E51252BDA38E80042F4D9 /* Folder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folder.swift; sourceTree = "<group>"; };
 		DE2FBEA12C4C036100C14F90 /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
+		DE2FF1062D6A38F500512805 /* SearchNotesFetchRequestFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchNotesFetchRequestFactory.swift; sourceTree = "<group>"; };
 		DE38F58C2C42FBAE007E5E7D /* TransformationsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransformationsViewModel.swift; sourceTree = "<group>"; };
 		DE43598F2BBB29A100061986 /* Deletable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deletable.swift; sourceTree = "<group>"; };
 		DE4359912BBB2A1200061986 /* Managed+Duplicatable&Deletable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Managed+Duplicatable&Deletable.swift"; sourceTree = "<group>"; };
@@ -869,6 +872,7 @@
 		DE7AE9362C20A46A0091A81A /* SearchViewModel */ = {
 			isa = PBXGroup;
 			children = (
+				DE2FF1062D6A38F500512805 /* SearchNotesFetchRequestFactory.swift */,
 				DEC947372D4BF5E100F695EA /* Searcher.swift */,
 				DEC947342D4BF5AD00F695EA /* SearchViewController.swift */,
 				DE0DD7FD2D476DB6008BCF5C /* SearchViewModel.swift */,
@@ -1188,6 +1192,7 @@
 				DEF4B5FE2AC41BC000A06A94 /* UserDefaults+appGroup.swift in Sources */,
 				DE041C082BBDBF6B0092D8DF /* TrashViewModel.swift in Sources */,
 				DE0DD7FE2D476DB6008BCF5C /* SearchViewModel.swift in Sources */,
+				DE2FF1072D6A38F500512805 /* SearchNotesFetchRequestFactory.swift in Sources */,
 				DE2713C12BFB3BE400C378DD /* NoteViewModel+ViewNoteViewModel.swift in Sources */,
 				DEA9DE5C2C28B982009F4255 /* WebViewModel.swift in Sources */,
 				764F8C832A24C4AA0078F237 /* RefBox.swift in Sources */,
@@ -1340,6 +1345,7 @@
 				DE79BD372C4BFC7C0008B98B /* DataExtractorViewModel+Value.swift in Sources */,
 				DE2FBEA22C4C03F500C14F90 /* Journal.xcdatamodeld in Sources */,
 				DE79BD4B2C4BFDA70008B98B /* String+ReplaceVariablesByValues.swift in Sources */,
+				DE2FF1082D6A38F500512805 /* SearchNotesFetchRequestFactory.swift in Sources */,
 				DEA438202D0486AB00220030 /* ListViewModel.swift in Sources */,
 				DE7D55462D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */,
 				DE79BD342C4BFC4E0008B98B /* TextView.swift in Sources */,

@@ -70,7 +70,7 @@ final class DuplicatesEliminator {
         taskContext.name = "persistentHistoryContext"
 
         try taskContext.journal.performAndWait { () throws(JournalError) in
-            let historyFetchRequest = NSPersistentHistoryTransaction.fetchRequest!
+            let historyFetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
             historyFetchRequest.predicate = NSPredicate(format: "author != %@", self.appTransactionAuthorName)
             let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken)
             changeRequest.fetchRequest = historyFetchRequest
