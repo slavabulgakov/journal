@@ -1,8 +1,7 @@
 import UIKit
 
-final class SearchViewController: UIViewController, SearchViewModelDelegate, UITableViewDataSource, UITableViewDelegate {
-    private static let cellIdentifier = "searchCellId"
-    private let viewModel: SearchViewModel
+final class SearchViewController<Factory: SearchNotesFetchRequestFactory>: UIViewController, SearchViewModelDelegate, UITableViewDataSource, UITableViewDelegate {
+    private let viewModel: SearchViewModel<Factory>
     private lazy var tableView = UITableView()
     private var loadingView: UIView?
     private var loadingViewBottomConstraint: NSLayoutConstraint?
@@ -12,7 +11,7 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
         }
     }
 
-    init(_ viewModel: SearchViewModel) {
+    init(_ viewModel: SearchViewModel<Factory>) {
         self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
     }
@@ -132,10 +131,11 @@ final class SearchViewController: UIViewController, SearchViewModelDelegate, UIT
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell: UITableViewCell
-        if let c = tableView.dequeueReusableCell(withIdentifier: Self.cellIdentifier) {
+        let cellIdentifier = "searchCellId"
+        if let c = tableView.dequeueReusableCell(withIdentifier: cellIdentifier) {
             cell = c
         } else {
-            cell = UITableViewCell(style: .default, reuseIdentifier: Self.cellIdentifier)
+            cell = UITableViewCell(style: .default, reuseIdentifier: cellIdentifier)
         }
         var content = cell.defaultContentConfiguration()
         content.text = viewModel.title(at: indexPath.row)

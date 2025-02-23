@@ -2,26 +2,19 @@ import CoreData
 import UIKit
 
 @MainActor
-final class SearchViewModel {
+final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
     private let searchTextSource: SearchTextSource
     private let coordinator: SearchViewCoordinator
-    private let folder: Folder?
     private var searchTask: Task<Void, Never>?
     private var notes = [Note]()
     weak var delegate: SearchViewModelDelegate?
     var notesCount: Int { notes.count }
-    var headerText: String {
-        if let folder {
-            "Notes for \"\(folder.title)\" folder"
-        } else {
-            "Notes for all folders"
-        }
-    }
+    let headerText: String
 
-    init(_ coreData: CoreData, searchTextSource: SearchTextSource, coordinator: SearchViewCoordinator, folder: Folder?) {
+    init(_ coreData: CoreData, searchTextSource: SearchTextSource, coordinator: SearchViewCoordinator, factory: Factory) {
         self.searchTextSource = searchTextSource
         self.coordinator = coordinator
-        self.folder = folder
+        headerText = factory.text
 
         let stream = AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             searchTextSource.onChange = { text in
@@ -29,7 +22,7 @@ final class SearchViewModel {
             }
         }
         searchTask = Task { [weak self] in
-            let searcher = Searcher(coreData.persistentContainer, folder: folder)
+            let searcher = Searcher(coreData.persistentContainer, factory: factory)
             for await text in stream where !text.isEmpty {
                 self?.delegate?.searchViewModelDidStartSearching()
                 do throws(JournalError) {
