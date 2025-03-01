@@ -6,6 +6,22 @@
 	objectVersion = 56;
 	objects = {
 
+/* Begin PBXAggregateTarget section */
+		DE9597E22D7330EA007ED895 /* Periphery */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = DE9597E52D7330EA007ED895 /* Build configuration list for PBXAggregateTarget "Periphery" */;
+			buildPhases = (
+				DE9597E62D7330FD007ED895 /* Run Periphery */,
+			);
+			dependencies = (
+			);
+			name = Periphery;
+			packageProductDependencies = (
+			);
+			productName = Periphery;
+		};
+/* End PBXAggregateTarget section */
+
 /* Begin PBXBuildFile section */
 		760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760678AA29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift */; };
 		7623AA9029C884DF0023B133 /* BaseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7623AA8F29C884DF0023B133 /* BaseViewModel.swift */; };
@@ -1139,6 +1155,9 @@
 					DE79BCBB2C4BD2DB0008B98B = {
 						CreatedOnToolsVersion = 15.3;
 					};
+					DE9597E22D7330EA007ED895 = {
+						CreatedOnToolsVersion = 16.2;
+					};
 				};
 			};
 			buildConfigurationList = 7692D2F9293D33D6003FCC13 /* Build configuration list for PBXProject "Journal" */;
@@ -1156,6 +1175,7 @@
 			targets = (
 				7692D2FD293D33D6003FCC13 /* Journal1 */,
 				DE79BCBB2C4BD2DB0008B98B /* ShareExtension */,
+				DE9597E22D7330EA007ED895 /* Periphery */,
 			);
 		};
 /* End PBXProject section */
@@ -1179,6 +1199,31 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		DE9597E62D7330FD007ED895 /* Run Periphery */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/periphery.sh",
+			);
+			name = "Run Periphery";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(PROJECT_DIR)/periphery_results.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "$SCRIPT_INPUT_FILE_0\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		7692D2FA293D33D6003FCC13 /* Sources */ = {
@@ -1752,6 +1797,26 @@
 			};
 			name = Release;
 		};
+		DE9597E32D7330EA007ED895 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 29EDJQV24Y;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		DE9597E42D7330EA007ED895 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 29EDJQV24Y;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1778,6 +1843,15 @@
 			buildConfigurations = (
 				DE79BCC82C4BD2DC0008B98B /* Debug */,
 				DE79BCC92C4BD2DC0008B98B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DE9597E52D7330EA007ED895 /* Build configuration list for PBXAggregateTarget "Periphery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE9597E32D7330EA007ED895 /* Debug */,
+				DE9597E42D7330EA007ED895 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
