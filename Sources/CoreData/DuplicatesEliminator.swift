@@ -4,10 +4,10 @@ import Combine
 // Идея реализации дедупликации взята отсюда  https://developer.apple.com/documentation/coredata/sharing_core_data_objects_between_icloud_users#4336852
 // так же детально описал источники в Obsidian
 final class DuplicatesEliminator {
-    private let appTransactionAuthorName = "app"
     private let defaults = UserDefaults.appGroup
     private let persistentContainer: NSPersistentContainer
-    private let lastHistoryTokenKey = "last_history_token"
+    private let lastHistoryTokenKey = "DuplicatesEliminator.lastHistoryToken"
+    private let actor: CoreData.AppActor
     private lazy var lastHistoryToken: NSPersistentHistoryToken? = loadLastHistoryToken() {
         didSet {
             saveLastHistoryToken()
@@ -16,8 +16,8 @@ final class DuplicatesEliminator {
     private var cancellables: Set<AnyCancellable> = []
 
     @MainActor
-    static func start(_ persistentContainer: NSPersistentContainer) -> DuplicatesEliminator {
-        Self.init(persistentContainer)
+    static func start(_ persistentContainer: NSPersistentContainer, actor: CoreData.AppActor) -> DuplicatesEliminator {
+        Self.init(persistentContainer, actor: actor)
     }
 
     struct PersistentCloudKitContainerEvent {
@@ -35,8 +35,9 @@ final class DuplicatesEliminator {
     }
 
     @MainActor
-    private init(_ persistentContainer: NSPersistentContainer) {
+    private init(_ persistentContainer: NSPersistentContainer, actor: CoreData.AppActor) {
         self.persistentContainer = persistentContainer
+        self.actor = actor
 
         let persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
@@ -71,7 +72,7 @@ final class DuplicatesEliminator {
 
         try taskContext.journal.performAndWait { () throws(JournalError) in
             let historyFetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
-            historyFetchRequest.predicate = NSPredicate(format: "author != %@", self.appTransactionAuthorName)
+            historyFetchRequest.predicate = NSPredicate(format: "author != %@", self.actor.rawValue)
             let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken)
             changeRequest.fetchRequest = historyFetchRequest
             let historyResult = try JournalError.wrap(taskContext.execute(changeRequest)) as? NSPersistentHistoryResult
@@ -94,7 +95,7 @@ final class DuplicatesEliminator {
         try taskContext.journal.performAndWait { () throws(JournalError) in
             for id in ids {
                 let duplicatable = taskContext.object(with: id) as? any Duplicatable
-                try duplicatable?.deduplicate()
+                try duplicatable?.deduplicate(taskContext)
             }
             try taskContext.journal.saveIfNeeded()
         }
@@ -104,7 +105,7 @@ final class DuplicatesEliminator {
         let taskContext = persistentContainer.newBackgroundContext()
         taskContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         taskContext.undoManager = nil
-        taskContext.transactionAuthor = appTransactionAuthorName
+        taskContext.transactionAuthor = actor.rawValue
         return taskContext
     }
     

@@ -3,10 +3,12 @@ import CoreData
 final class PersistentContainerProvider {
     private let fileManager: CoreData.FileManager
     private let isCloudKitSyncDisabled: Bool
-    
-    init(_ fileManager: CoreData.FileManager, isCloudKitSyncDisabled: Bool) {
+    private let actor: CoreData.AppActor
+
+    init(_ fileManager: CoreData.FileManager, isCloudKitSyncDisabled: Bool, actor: CoreData.AppActor) {
         self.fileManager = fileManager
         self.isCloudKitSyncDisabled = isCloudKitSyncDisabled
+        self.actor = actor
     }
     
     func setupDefaultDBIfNeeded() {
@@ -29,6 +31,7 @@ final class PersistentContainerProvider {
             }
         })
         let context = container.newBackgroundContext()
+        context.transactionAuthor = actor.rawValue
         try context.journal.performAndWait { () throws(JournalError) in
             let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: nil)
             let now = Date.now
@@ -54,16 +57,17 @@ final class PersistentContainerProvider {
         })
         container.viewContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         container.viewContext.automaticallyMergesChangesFromParent = true
+        container.viewContext.transactionAuthor = actor.rawValue
         return container
     }
     
     private func makePersistentStoreDescription() -> NSPersistentStoreDescription {
         let storeURL = fileManager.makeStoreURL()
         let description = NSPersistentStoreDescription(url: storeURL)
+        description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
+        description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
         if !isCloudKitSyncDisabled {
             description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: Constants.cloudKitContainerIdentifier)
-            description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
-            description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
         }
         return description
     }

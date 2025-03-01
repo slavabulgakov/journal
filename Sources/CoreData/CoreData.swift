@@ -9,16 +9,18 @@ final class CoreData {
     private let fileManager: FileManager
     private let duplicatesEliminator: DuplicatesEliminator
     private let entityListenersManager: EntityListenersManager
-    
+    private let dataSyncer: DataSyncer
+
     @MainActor
-    init() {
+    init(_ actor: AppActor) {
         isCloudKitSyncDisabled = Constants.isCloudKitSyncDisabledByProcessArgument || UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
         fileManager = FileManager(online: !isCloudKitSyncDisabled)
-        let provider = PersistentContainerProvider(fileManager, isCloudKitSyncDisabled: isCloudKitSyncDisabled)
+        let provider = PersistentContainerProvider(fileManager, isCloudKitSyncDisabled: isCloudKitSyncDisabled, actor: actor)
         provider.setupDefaultDBIfNeeded()
         persistentContainer = provider.makePersistentContainer()
-        duplicatesEliminator = DuplicatesEliminator.start(persistentContainer)
+        duplicatesEliminator = DuplicatesEliminator.start(persistentContainer, actor: actor)
         entityListenersManager = EntityListenersManager.start(context: persistentContainer.viewContext)
+        dataSyncer = DataSyncer(actor)
         deleteExpiredRemovedNotes()
     }
 
@@ -45,5 +47,10 @@ final class CoreData {
         } catch {
             log(error)
         }
+    }
+
+    enum AppActor: String, CaseIterable {
+        case mainApp
+        case shareExtension
     }
 }
