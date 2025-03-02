@@ -26,11 +26,10 @@ final class DataSyncer {
     }
 
     private func fetch() throws(JournalError) -> [NSPersistentHistoryTransaction] {
-        fatalError()
+        []
     }
 
     private func sync(_ transaction: [NSPersistentHistoryTransaction]) {
-        fatalError()
     }
 
     private func lastCommonTransactionTimestamp(in appActors: [CoreData.AppActor]) -> Date? {
