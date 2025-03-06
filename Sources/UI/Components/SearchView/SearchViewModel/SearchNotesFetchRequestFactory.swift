@@ -1,6 +1,6 @@
 import CoreData
 
-protocol SearchNotesFetchRequestFactory {
+protocol SearchNotesFetchRequestFactory: Sendable {
     var text: String { get }
     func makeFetchRequest(text: String) -> NSFetchRequest<Note>
 }
@@ -14,8 +14,14 @@ struct SearchAllNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
 }
 
 struct SearchFolderNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
-    let folder: Folder
-    var text: String { "Notes for \"\(folder.title)\" folder" }
+    let folder: NSManagedObjectID
+    let folderTitle: String
+    var text: String { "Notes for \"\(folderTitle)\" folder" }
+
+    init(_ folder: Folder) {
+        self.folder = folder.objectID
+        folderTitle = folder.title
+    }
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
         let predicates = [

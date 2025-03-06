@@ -8,15 +8,15 @@ struct DebugDuplicationListItemView: ListItemView {
     ]
     private let title: AttributedString
 
-    init(_ item: ActionLink) {
-        var title = AttributedString("\(item.schemes.count) | \(item.title): ")
-        for scheme in item.schemes.map(\.name).sorted() {
-            var attributedText = AttributedString(scheme)
-            var color = Self.colors[scheme]
+    init(_ item: Folder) {
+        var title = AttributedString("\(item.notes.count) | \(item.title): ")
+        for note in item.notes.map(\.title).sorted() {
+            var attributedText = AttributedString(note)
+            var color = Self.colors[note]
             if color == nil {
-                let index = abs(scheme.hash % Self.allColors.count)
+                let index = abs(note.hash % Self.allColors.count)
                 let selectedColor = Self.allColors[index]
-                Self.colors[scheme] = selectedColor
+                Self.colors[note] = selectedColor
                 color = selectedColor
             }
             attributedText.foregroundColor = color

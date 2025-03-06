@@ -277,8 +277,6 @@
 		DEC945E72C558A95004EE8E5 /* EditFieldView+AttachmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC945E62C558A95004EE8E5 /* EditFieldView+AttachmentView.swift */; };
 		DEC947352D4BF5AD00F695EA /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC947342D4BF5AD00F695EA /* SearchViewController.swift */; };
 		DEC947362D4BF5AD00F695EA /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC947342D4BF5AD00F695EA /* SearchViewController.swift */; };
-		DEC947382D4BF5E100F695EA /* Searcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC947372D4BF5E100F695EA /* Searcher.swift */; };
-		DEC947392D4BF5E100F695EA /* Searcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC947372D4BF5E100F695EA /* Searcher.swift */; };
 		DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED08EFB2A34A0E4004A4177 /* TextInput.swift */; };
 		DED8FE112C1643D900ACE60F /* SearchViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED8FE102C1643D900ACE60F /* SearchViewCoordinator.swift */; };
 		DED8FE132C1659AB00ACE60F /* SearchTextSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED8FE122C1659AB00ACE60F /* SearchTextSource.swift */; };
@@ -478,7 +476,6 @@
 		DEC945E42C558933004EE8E5 /* EditFieldView+AttachmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldView+AttachmentView.swift"; sourceTree = "<group>"; };
 		DEC945E62C558A95004EE8E5 /* EditFieldView+AttachmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldView+AttachmentView.swift"; sourceTree = "<group>"; };
 		DEC947342D4BF5AD00F695EA /* SearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewController.swift; sourceTree = "<group>"; };
-		DEC947372D4BF5E100F695EA /* Searcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Searcher.swift; sourceTree = "<group>"; };
 		DED08EFB2A34A0E4004A4177 /* TextInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInput.swift; sourceTree = "<group>"; };
 		DED8FE102C1643D900ACE60F /* SearchViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewCoordinator.swift; sourceTree = "<group>"; };
 		DED8FE122C1659AB00ACE60F /* SearchTextSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchTextSource.swift; sourceTree = "<group>"; };
@@ -893,7 +890,6 @@
 			isa = PBXGroup;
 			children = (
 				DE2FF1062D6A38F500512805 /* SearchNotesFetchRequestFactory.swift */,
-				DEC947372D4BF5E100F695EA /* Searcher.swift */,
 				DEC947342D4BF5AD00F695EA /* SearchViewController.swift */,
 				DE0DD7FD2D476DB6008BCF5C /* SearchViewModel.swift */,
 			);
@@ -1214,17 +1210,15 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
-				"$(PROJECT_DIR)/periphery.sh",
 			);
 			name = "Run Periphery";
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(PROJECT_DIR)/periphery_results.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "$SCRIPT_INPUT_FILE_0\n";
+			shellScript = "./periphery.sh\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -1331,7 +1325,6 @@
 				DE2882572BE0D0DD003D27CD /* FolderViewModel.swift in Sources */,
 				76619B8629F5A7A100C78B52 /* Note.swift in Sources */,
 				DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */,
-				DEC947392D4BF5E100F695EA /* Searcher.swift in Sources */,
 				766481A529C2110500F0FE1C /* ScreenFactory.swift in Sources */,
 				DE0B81432B89C910009D0030 /* Collection+safe.swift in Sources */,
 				DEF13F6F2C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */,
@@ -1516,7 +1509,6 @@
 				DE4A85D92C652D8F00939D48 /* NoteView+Content.swift in Sources */,
 				DE4A85DB2C652E3900939D48 /* NoteViewModel+Mode.swift in Sources */,
 				DE79BCF72C4BDEFB0008B98B /* FolderViewModel.swift in Sources */,
-				DEC947382D4BF5E100F695EA /* Searcher.swift in Sources */,
 				DE79BCDE2C4BDE0D0008B98B /* FoldersListViewModel.swift in Sources */,
 				DE5715D22D40121F003E2911 /* Words.swift in Sources */,
 				DE79BCD12C4BDD6D0008B98B /* Constants.swift in Sources */,

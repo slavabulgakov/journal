@@ -26,7 +26,7 @@ final class ScreenFactory {
     func makeOpenFolderNotesListView(_ folder: Folder) -> UIViewController {
         withPresenter(make: { presenter in
             let listView = makeOpenNotesListView(folder, presenter: presenter)
-            let factory = SearchFolderNotesFetchRequestFactory(folder: folder)
+            let factory = SearchFolderNotesFetchRequestFactory(folder)
             return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory)
         })
     }

@@ -22,11 +22,15 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
             }
         }
         searchTask = Task { [weak self] in
-            let searcher = Searcher(coreData.persistentContainer, factory: factory)
+            let context = coreData.persistentContainer.newBackgroundContext()
             for await text in stream where !text.isEmpty {
                 self?.delegate?.searchViewModelDidStartSearching()
                 do throws(JournalError) {
-                    let ids = try await searcher.search(text: text)
+                    let ids = try await context.journal.perform { @Sendable () throws(JournalError) -> [NSManagedObjectID] in
+                        let fetchRequest = factory.makeFetchRequest(text: text)
+                        let notes = try JournalError.wrap(fetchRequest.execute())
+                        return notes.map(\.objectID)
+                    }
                     defer { self?.delegate?.searchViewModelDidFinishSearching() }
                     guard !Task.isCancelled else {
                         return

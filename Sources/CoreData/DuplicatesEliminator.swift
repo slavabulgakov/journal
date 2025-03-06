@@ -3,18 +3,11 @@ import Combine
 
 // Идея реализации дедупликации взята отсюда https://developer.apple.com/documentation/coredata/sharing_core_data_objects_between_icloud_users#4336852
 // так же детально описал источники в Obsidian
-actor DuplicatesEliminator {
+final class DuplicatesEliminator {
     private let defaults = UserDefaults.appGroup
     private let persistentContainer: NSPersistentContainer
     private let lastHistoryTokenKey = "DuplicatesEliminator.lastHistoryToken"
     private let actor: CoreData.AppActor
-    private lazy var backgroundContext: NSManagedObjectContext = {
-        let taskContext = persistentContainer.newBackgroundContext()
-        taskContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
-        taskContext.undoManager = nil
-        taskContext.transactionAuthor = actor.rawValue
-        return taskContext
-    }()
     private lazy var lastHistoryToken: NSPersistentHistoryToken? = loadLastHistoryToken() {
         didSet {
             saveLastHistoryToken()
@@ -27,13 +20,8 @@ actor DuplicatesEliminator {
         self.actor = actor
     }
 
-    nonisolated func start() {
-        Task {
-            await _start()
-        }
-    }
-
-    private func _start() {
+    @MainActor
+    func start() {
         let persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
                 await self?.fetchPersistentHistory()
@@ -53,21 +41,22 @@ actor DuplicatesEliminator {
         cancellables.insert(AnyCancellable(eventChangedNotificationTask.cancel))
     }
 
-    private func fetchPersistentHistory() {
+    private func fetchPersistentHistory() async {
         do throws(JournalError) {
-            try fetchPersistentHistoryTransactionsAndChanges()
+            try await fetchPersistentHistoryTransactionsAndChanges()
         } catch {
             log(error)
         }
     }
 
-    private func fetchPersistentHistoryTransactionsAndChanges() throws(JournalError) {
-        try backgroundContext.journal.performAndWait { () throws(JournalError) in
+    private func fetchPersistentHistoryTransactionsAndChanges() async throws(JournalError) {
+        let context = makeContext()
+        try await context.journal.perform { () throws(JournalError) in
             let historyFetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
             historyFetchRequest.predicate = NSPredicate(format: "author != %@", self.actor.rawValue)
             let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken)
             changeRequest.fetchRequest = historyFetchRequest
-            let historyResult = try JournalError.wrap(backgroundContext.execute(changeRequest)) as? NSPersistentHistoryResult
+            let historyResult = try JournalError.wrap(context.execute(changeRequest)) as? NSPersistentHistoryResult
             if let transactions = historyResult?.result as? [NSPersistentHistoryTransaction], !transactions.isEmpty {
                 log(log: "Received \(transactions.count) persistent history transactions.")
                 var ids = [NSManagedObjectID]()
@@ -76,20 +65,20 @@ actor DuplicatesEliminator {
                         ids.append(change.changedObjectID)
                     }
                 }
-                try self.deduplicate(ids: ids)
+                try self.deduplicate(ids: ids, context: context)
                 self.lastHistoryToken = transactions.last?.token
             }
         }
     }
-    
-    private func deduplicate(ids: [NSManagedObjectID]) throws(JournalError) {
+
+    private func deduplicate(ids: [NSManagedObjectID], context: NSManagedObjectContext) throws(JournalError) {
         for id in ids {
-            let duplicatable = backgroundContext.object(with: id) as? any Duplicatable
-            try duplicatable?.deduplicate(backgroundContext)
+            let duplicatable = context.object(with: id) as? any Duplicatable
+            try duplicatable?.deduplicate(context)
         }
-        try backgroundContext.journal.saveIfNeeded()
+        try context.journal.saveIfNeeded()
     }
-    
+
     private func loadLastHistoryToken() -> NSPersistentHistoryToken? {
         guard let data = defaults.data(forKey: lastHistoryTokenKey) else { return nil }
         do {
@@ -107,8 +96,9 @@ actor DuplicatesEliminator {
         }
         defaults.set(data, forKey: lastHistoryTokenKey)
     }
-    
-    private func removeOldDeduplicatedRecords(_ event: PersistentCloudKitContainerEvent) {
+
+    private func removeOldDeduplicatedRecords(_ event: PersistentCloudKitContainerEvent) async {
+        let context = makeContext()
         guard event.succeeded else {
             return
         }
@@ -130,9 +120,9 @@ actor DuplicatesEliminator {
            let lastImportDate = defaults.value(forKey: Constants.cloudKitLastImportDateKey) as? Date {
             let earlierDate = min(lastExportDate, lastImportDate)
             let beforeDate = Date(timeInterval: -Constants.removeDeduplicatedRecordsInterval, since: earlierDate)
-            backgroundContext.perform {
+            await context.perform(schedule: .enqueued) {
                 do throws(JournalError) {
-                    try self.removeDeduplicatedRecords(before: beforeDate, context: self.backgroundContext)
+                    try self.removeDeduplicatedRecords(before: beforeDate, context: context)
                 } catch {
                     log(error)
                 }
@@ -140,13 +130,21 @@ actor DuplicatesEliminator {
             defaults.set(Date.now, forKey: Constants.lastRemoveDeduplicatedRecordsDateKey)
         }
     }
-    
+
     private func removeDeduplicatedRecords(before date: Date, context: NSManagedObjectContext) throws(JournalError) {
         let predicate = NSPredicate(format: "\(Constants.deduplicatedFieldName) != nil AND \(Constants.deduplicatedFieldName) < %@", date as CVarArg)
         let duplicatableEntities = try persistentContainer.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: predicate)
         duplicatableEntities.forEach(context.delete)
         try context.journal.saveIfNeeded()
         log(log: "Removed \(duplicatableEntities.count) duplicates")
+    }
+
+    private func makeContext() -> NSManagedObjectContext {
+        let taskContext = persistentContainer.newBackgroundContext()
+        taskContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
+        taskContext.undoManager = nil
+        taskContext.transactionAuthor = actor.rawValue
+        return taskContext
     }
 
     struct PersistentCloudKitContainerEvent {
