@@ -8,9 +8,10 @@ struct DebugDuplicationListItemView: ListItemView {
     ]
     private let title: AttributedString
 
-    init(_ item: Folder) {
-        var title = AttributedString("\(item.notes.count) | \(item.title): ")
-        for note in item.notes.map(\.title).sorted() {
+    init(_ folder: Folder) {
+        let notes = folder.notes.filter({ $0.deduplicated == nil })
+        var title = AttributedString("\(notes.count) | \(folder.title): ")
+        for note in notes.map(\.title).sorted() {
             var attributedText = AttributedString(note)
             var color = Self.colors[note]
             if color == nil {

@@ -22,11 +22,12 @@ final class Folder: NSManagedObject, Managed, Duplicatable {
     }
 
     func reconnectRelationships(to winner: Folder) {
-        if let template, template.templateForFolders.contains(self) {
+        if let template, template.templateForFolders.contains(self), template.deduplicated == nil {
             template.remove(self)
             template.insert(winner)
         }
-        for note in notes where note.folder == self {
+
+        for note in notes where note.deduplicated == nil {
             note.changeFolder(to: winner)
         }
     }
@@ -49,6 +50,10 @@ final class Folder: NSManagedObject, Managed, Duplicatable {
 
     func change(title: String, template: Note?) {
         self.title = title
+        self.template = template
+    }
+
+    func change(template: Note?) {
         self.template = template
     }
 
