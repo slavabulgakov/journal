@@ -5,6 +5,7 @@ import CloudKit
 final class CoreData {
     let isCloudKitSyncDisabled: Bool
     let persistentContainer: NSPersistentContainer
+    let currentAuthor: TransactionAuthor
     var viewContext: NSManagedObjectContext { persistentContainer.viewContext }
     private let fileManager: FileManager
     private let duplicatesEliminator: DuplicatesEliminator
@@ -12,16 +13,18 @@ final class CoreData {
     private let dataSyncer: DataSyncer
 
     @MainActor
-    init(_ actor: AppActor) {
+    init(_ currentAuthor: TransactionAuthor) {
+        self.currentAuthor = currentAuthor
         isCloudKitSyncDisabled = Constants.isCloudKitSyncDisabledByProcessArgument || UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
         fileManager = FileManager(online: !isCloudKitSyncDisabled)
-        let provider = PersistentContainerProvider(fileManager, isCloudKitSyncDisabled: isCloudKitSyncDisabled, actor: actor)
+        let provider = PersistentContainerProvider(fileManager, isCloudKitSyncDisabled: isCloudKitSyncDisabled, currentAuthor: currentAuthor)
         provider.setupDefaultDBIfNeeded()
         persistentContainer = provider.makePersistentContainer()
-        duplicatesEliminator = DuplicatesEliminator(persistentContainer, actor: actor)
+        duplicatesEliminator = DuplicatesEliminator(persistentContainer, currentAuthor: currentAuthor)
         duplicatesEliminator.start()
         entityListenersManager = EntityListenersManager.start(context: persistentContainer.viewContext)
-        dataSyncer = DataSyncer(actor)
+        dataSyncer = DataSyncer(currentAuthor, persistentContainer: persistentContainer)
+        dataSyncer.start()
         deleteExpiredRemovedNotes()
     }
 
@@ -48,10 +51,5 @@ final class CoreData {
         } catch {
             log(error)
         }
-    }
-
-    enum AppActor: String, CaseIterable {
-        case mainApp
-        case shareExtension
     }
 }

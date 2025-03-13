@@ -22,7 +22,7 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
             }
         }
         searchTask = Task { [weak self] in
-            let context = coreData.persistentContainer.newBackgroundContext()
+            let context = coreData.persistentContainer.newBackgroundContext(with: coreData.currentAuthor)
             for await text in stream where !text.isEmpty {
                 self?.delegate?.searchViewModelDidStartSearching()
                 do throws(JournalError) {

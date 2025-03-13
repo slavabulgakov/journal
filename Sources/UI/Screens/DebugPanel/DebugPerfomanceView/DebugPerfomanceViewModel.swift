@@ -8,7 +8,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
         case idle
         case inProgress
     }
-    let persistentContainer: NSPersistentContainer
+    let coreData: CoreData
     @Published var status = Status.idle
     @Published var max = "100000"
     @Published var titlePrefix = ""
@@ -25,7 +25,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
     }
 
     init(_ coreData: CoreData) {
-        persistentContainer = coreData.persistentContainer
+        self.coreData = coreData
     }
 
     func generateFolders() {
@@ -101,8 +101,10 @@ final class DebugPerfomanceViewModel: ObservableObject {
 
     private func perform(_ handle: @escaping @Sendable (NSManagedObjectContext) -> Void) {
         status = .inProgress
+        let persistentContainer = coreData.persistentContainer
+        let currentAuthor = coreData.currentAuthor
         Task.detached {
-            let context = self.persistentContainer.newBackgroundContext()
+            let context = persistentContainer.newBackgroundContext(with: currentAuthor)
             await context.perform {
                 handle(context)
                 self.save(context)
@@ -122,10 +124,12 @@ final class DebugPerfomanceViewModel: ObservableObject {
     func changeFolderTitle() {
         let title = folderTitle
         let targetTitle = newFolderTitle
+        let persistentContainer = coreData.persistentContainer
+        let currentAuthor = coreData.currentAuthor
         Task.detached {
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC * 5)
-                let context = self.persistentContainer.newBackgroundContext()
+                let context = persistentContainer.newBackgroundContext(with: currentAuthor)
                 try await context.perform {
                     let request = Folder.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Folder.title), title)
                     let folder = try context.fetch(request).first!

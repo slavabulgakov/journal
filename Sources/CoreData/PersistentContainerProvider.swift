@@ -3,12 +3,12 @@ import CoreData
 final class PersistentContainerProvider {
     private let fileManager: CoreData.FileManager
     private let isCloudKitSyncDisabled: Bool
-    private let actor: CoreData.AppActor
+    private let currentAuthor: TransactionAuthor
 
-    init(_ fileManager: CoreData.FileManager, isCloudKitSyncDisabled: Bool, actor: CoreData.AppActor) {
+    init(_ fileManager: CoreData.FileManager, isCloudKitSyncDisabled: Bool, currentAuthor: TransactionAuthor) {
         self.fileManager = fileManager
         self.isCloudKitSyncDisabled = isCloudKitSyncDisabled
-        self.actor = actor
+        self.currentAuthor = currentAuthor
     }
     
     func setupDefaultDBIfNeeded() {
@@ -30,8 +30,7 @@ final class PersistentContainerProvider {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
         })
-        let context = container.newBackgroundContext()
-        context.transactionAuthor = actor.rawValue
+        let context = container.newBackgroundContext(with: currentAuthor)
         try context.journal.performAndWait { () throws(JournalError) in
             let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: nil)
             let now = Date.now
@@ -57,7 +56,7 @@ final class PersistentContainerProvider {
         })
         container.viewContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         container.viewContext.automaticallyMergesChangesFromParent = true
-        container.viewContext.transactionAuthor = actor.rawValue
+        container.viewContext.transactionAuthor = currentAuthor.rawValue
         return container
     }
     
