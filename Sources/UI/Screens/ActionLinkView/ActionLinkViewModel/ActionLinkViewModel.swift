@@ -43,7 +43,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         "Transformations (\(variablesTransformations.map(\.transformations.count).reduce(0, +)))"
     }
     private let coordinator: ActionLinkViewCoordinator
-    private let context: NSManagedObjectContext
+    private let viewContext: NSManagedObjectContext
     @Published private(set) var regexListItems = [String]() {
         didSet {
             checkIsSaved()
@@ -62,7 +62,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     init(_ coreData: CoreData, actionLink: ActionLink?, coordinator: ActionLinkViewCoordinator) {
         title = actionLink?.title ?? ""
-        context = coreData.viewContext
+        viewContext = coreData.contextProvider.viewContext
         self.entity = actionLink
         self.coordinator = coordinator
         keyboardPickers = entity?.keyboards.map(KeyboardPickerViewModel.init) ?? []
@@ -105,7 +105,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             if title.isEmpty {
                 throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
             }
-            let entity = entity ?? ActionLink.insert(into: context)
+            let entity = entity ?? ActionLink.insert(into: viewContext)
             entity.title = title
             entity.removeAllSchemes()
             for scheme in schemes {
@@ -115,7 +115,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             entity.setRegexes(regexListItems)
             entity.variablesTransformations = variablesTransformations
             self.entity = entity
-            try context.journal.saveIfNeeded()
+            try viewContext.journal.saveIfNeeded()
             checkIsSaved()
             coordinator.dismissAndReturn(entity)
         }

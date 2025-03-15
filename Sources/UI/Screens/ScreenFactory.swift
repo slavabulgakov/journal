@@ -6,7 +6,7 @@ import SwiftUI
 final class ScreenFactory {
     let coreData: CoreData
     private let externalContent: ExternalContent
-    private var context: NSManagedObjectContext { coreData.viewContext }
+    private var viewContext: NSManagedObjectContext { coreData.contextProvider.viewContext }
 
     init(_ coreData: CoreData, externalContent: ExternalContent) {
         self.coreData = coreData
@@ -16,7 +16,7 @@ final class ScreenFactory {
     func makeFoldersListView() -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
-            let viewModel = FoldersListViewModel(context, coordinator: coordinator)
+            let viewModel = FoldersListViewModel(viewContext, coordinator: coordinator)
             let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
                 .withAddToolbarButton(onTap: viewModel.add)
             return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: SearchAllNotesFetchRequestFactory())
@@ -55,7 +55,7 @@ final class ScreenFactory {
     func makeTrashView() -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = TrashViewCoordinator(presenter, screenFactory: self)
-            let viewModel = TrashViewModel(coreData.viewContext, coordinator: coordinator)
+            let viewModel = TrashViewModel(coreData.contextProvider.viewContext, coordinator: coordinator)
             presenter.title = viewModel.title
             let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
             let factory = SearchTrashNotesFetchRequestFactory()
@@ -110,7 +110,7 @@ final class ScreenFactory {
     func makeAddNoteView(_ folder: Folder?, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
-            let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator, externalContent: externalContent)
+            let strategy = NoteViewModel.AddNoteStrategy(viewContext, folder: folder, coordinator: coordinator, externalContent: externalContent)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
@@ -130,7 +130,7 @@ final class ScreenFactory {
         withPresenter { presenter in
             let coordinator = FolderViewCoordinator(presenter, screenFactory: self, onFinish: onEdited)
             let viewModel = FolderViewModel(
-                coreData.viewContext,
+                coreData.contextProvider.viewContext,
                 coordinator: coordinator, 
                 folder: folder
             )
@@ -142,7 +142,7 @@ final class ScreenFactory {
     func makeActionLinksView() -> UIViewController {
         withPresenter { presenter in
             let coordinator = ActionLinksListViewCoordinator(presenter, screenFactory: self)
-            let viewModel = ActionLinksListViewModel(context, coordinator: coordinator)
+            let viewModel = ActionLinksListViewModel(viewContext, coordinator: coordinator)
             presenter.title = viewModel.title
             return ListView<ActionLinksListViewModel, ActionLinkListItemView>(viewModel: viewModel)
                 .withAddToolbarButton(onTap: viewModel.add)

@@ -12,14 +12,14 @@ extension NoteViewModel {
         private let externalContent: ExternalContent
         private var note: Note
         private var cancellable: AnyCancellable?
-        private var context: NSManagedObjectContext { coreData.viewContext }
+        private var viewContext: NSManagedObjectContext { coreData.contextProvider.viewContext }
 
         init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
             self.note = note
             self.coordinator = coordinator
             self.coreData = coreData
             self.externalContent = externalContent
-            mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator)))
+            mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, viewContext: coreData.contextProvider.viewContext, coordinator: coordinator)))
             cancellable = coreData.add(listener: self)
         }
 
@@ -40,7 +40,7 @@ extension NoteViewModel {
         }
 
         func edit() {
-            mode.value = .edit(.init(title: note.title, data: note.data, context: context, coordinator: coordinator, externalContent: externalContent))
+            mode.value = .edit(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator, externalContent: externalContent))
         }
 
         func save() throws(JournalError) {
@@ -48,17 +48,17 @@ extension NoteViewModel {
                 throw JournalError.unexpected()
             }
             try note.change(title: viewModel.title, data: viewModel.output)
-            try context.journal.saveIfNeeded()
+            try viewContext.journal.saveIfNeeded()
 
-            mode.value = .view(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
+            mode.value = .view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
 
         func cancel() {
-            if context.hasChanges {
-                context.rollback()
+            if viewContext.hasChanges {
+                viewContext.rollback()
             }
 
-            mode.value = .view(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
+            mode.value = .view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
     }
 }

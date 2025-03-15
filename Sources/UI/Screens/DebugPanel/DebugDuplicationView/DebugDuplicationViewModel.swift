@@ -3,13 +3,13 @@ import SwiftUI
 import CoreData
 
 final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
-    let context: NSManagedObjectContext
+    let viewContext: NSManagedObjectContext
     var swipeAction: ListViewSwipeAction<Folder>?
     var title: String = ""
     var header: ListViewHeader?
 
-    init(_ context: NSManagedObjectContext) {
-        self.context = context
+    init(_ viewContext: NSManagedObjectContext) {
+        self.viewContext = viewContext
         super.init()
     }
     
@@ -20,13 +20,13 @@ final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
         let notesMaxNumber = 100
         for index in 0 ..< foldersMaxNumber {
             let title = makeTitle(index, max: foldersMaxNumber)
-            let folder = Folder.insert(into: context)
+            let folder = Folder.insert(into: viewContext)
             folder.change(title: title, template: nil)
             folders.append(folder)
         }
         for index in 0 ..< notesMaxNumber {
             let title = makeTitle(index, max: notesMaxNumber)
-            let note = Note.insert(context: context, folder: nil)
+            let note = Note.insert(context: viewContext, folder: nil)
             try! note.change(title: title, data: "[]".data(using: .utf8)!)
             notes.append(note)
         }
@@ -37,7 +37,7 @@ final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
             }
             notes.removeAll(where: { shuffledNotes.contains($0) })
         }
-        try! context.journal.saveIfNeeded()
+        try! viewContext.journal.saveIfNeeded()
     }
 
     private func makeTitle(_ index: Int, max: Int) -> String {

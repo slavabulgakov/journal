@@ -3,7 +3,7 @@ import CoreData
 import Combine
 
 final class FoldersListViewModel: BaseViewModel, ListViewModel {
-    let context: NSManagedObjectContext
+    let viewContext: NSManagedObjectContext
     var title: String = "Folders"
     var swipeAction: ListViewSwipeAction<Folder>? {
         .init(title: "Edit", systemImage: "pencil", action: { folder in
@@ -18,7 +18,7 @@ final class FoldersListViewModel: BaseViewModel, ListViewModel {
     private let coordinator: FoldersListViewCoordinator
 
     init(_ context: NSManagedObjectContext, coordinator: FoldersListViewCoordinator) {
-        self.context = context
+        self.viewContext = context
         self.coordinator = coordinator
         super.init()
     }
@@ -35,8 +35,8 @@ final class FoldersListViewModel: BaseViewModel, ListViewModel {
 
     func delete(_ folder: Folder) {
         run { () throws(JournalError) in
-            context.delete(folder)
-            try context.journal.saveIfNeeded()
+            viewContext.delete(folder)
+            try viewContext.journal.saveIfNeeded()
         }
     }
 

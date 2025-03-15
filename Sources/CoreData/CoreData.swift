@@ -4,9 +4,11 @@ import CloudKit
 
 final class CoreData {
     let isCloudKitSyncDisabled: Bool
-    let persistentContainer: NSPersistentContainer
     let currentAuthor: TransactionAuthor
-    var viewContext: NSManagedObjectContext { persistentContainer.viewContext }
+    var contextProvider: ContextProvider {
+        ContextProvider(currentAuthor: currentAuthor, persistentContainer: persistentContainer)
+    }
+    private let persistentContainer: NSPersistentContainer
     private let fileManager: FileManager
     private let duplicatesEliminator: DuplicatesEliminator
     private let entityListenersManager: EntityListenersManager
@@ -40,6 +42,7 @@ final class CoreData {
         let interval: TimeInterval = -30 * 24 * 60 * 60
         let deleteDate = Date(timeIntervalSinceNow: interval)
         let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) <= %@", args: deleteDate as CVarArg)
+        let viewContext = persistentContainer.viewContext
         do {
             try viewContext.journal.performAndWait { () throws(JournalError) in
                 let notes = try viewContext.journal.fetch(request)

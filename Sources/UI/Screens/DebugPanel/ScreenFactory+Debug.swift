@@ -14,7 +14,7 @@ extension ScreenFactory {
     }
 
     func makeDebugDuplicationView() -> UIViewController {
-        let viewModel = DebugDuplicationViewModel(coreData.viewContext)
+        let viewModel = DebugDuplicationViewModel(coreData.contextProvider.viewContext)
         let listView = ListView<DebugDuplicationViewModel, DebugDuplicationListItemView>(viewModel: viewModel)
             .withToolbarButton(title: "Generate", onTap: viewModel.generate)
         return UIHostingController(rootView: listView)

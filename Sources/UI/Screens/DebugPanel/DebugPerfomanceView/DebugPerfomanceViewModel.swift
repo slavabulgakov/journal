@@ -101,10 +101,9 @@ final class DebugPerfomanceViewModel: ObservableObject {
 
     private func perform(_ handle: @escaping @Sendable (NSManagedObjectContext) -> Void) {
         status = .inProgress
-        let persistentContainer = coreData.persistentContainer
-        let currentAuthor = coreData.currentAuthor
+        let contextProvider = coreData.contextProvider
         Task.detached {
-            let context = persistentContainer.newBackgroundContext(with: currentAuthor)
+            let context = contextProvider.makeNewBackgroundContext()
             await context.perform {
                 handle(context)
                 self.save(context)
@@ -124,12 +123,11 @@ final class DebugPerfomanceViewModel: ObservableObject {
     func changeFolderTitle() {
         let title = folderTitle
         let targetTitle = newFolderTitle
-        let persistentContainer = coreData.persistentContainer
-        let currentAuthor = coreData.currentAuthor
+        let contextProvider = coreData.contextProvider
         Task.detached {
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC * 5)
-                let context = persistentContainer.newBackgroundContext(with: currentAuthor)
+                let context = contextProvider.makeNewBackgroundContext()
                 try await context.perform {
                     let request = Folder.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Folder.title), title)
                     let folder = try context.fetch(request).first!

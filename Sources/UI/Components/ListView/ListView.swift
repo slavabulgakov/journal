@@ -29,7 +29,7 @@ struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where Vi
             onDelete: viewModel.delete,
             onItemsCountUpdated: updateItemsCount
         )
-        .environment(\.managedObjectContext, viewModel.context)
+        .environment(\.managedObjectContext, viewModel.viewContext)
         .navigationTitle(viewModel.title)
         .errorAlert(error: $viewModel.error)
     }
