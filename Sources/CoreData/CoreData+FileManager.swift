@@ -2,13 +2,10 @@ import Foundation
 
 extension CoreData {
     struct FileManager {
+        let isCloudKitSyncDisabled = Constants.isCloudKitSyncDisabledByProcessArgument || UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
         private let fileManager = Foundation.FileManager.default
-        private let online: Bool
-        
-        init(online: Bool) {
-            self.online = online
-        }
-        
+        private var online: Bool { !isCloudKitSyncDisabled }
+
         var dbExist: Bool {
             fileManager.fileExists(atPath: makeStoreURL().path)
         }

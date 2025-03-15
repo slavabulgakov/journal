@@ -6,13 +6,13 @@ final class DebugPanelViewModel: BaseViewModel {
     @Published var allowCloudKitSync: Bool
     @Published var shouldRemoveCurrentDB = false
     var isCloudKitSyncDisabledByProcessArgument: Bool
-    private let coreData: CoreData
+    private let fileManager: CoreData.FileManager
     private let coordinator: DebugPanelViewCoordinator
     
-    init(_ coreData: CoreData, coordinator: DebugPanelViewCoordinator) {
-        self.coreData = coreData
+    init(coordinator: DebugPanelViewCoordinator, fileManager: CoreData.FileManager) {
+        self.fileManager = fileManager
         self.coordinator = coordinator
-        allowCloudKitSync = !coreData.isCloudKitSyncDisabled
+        allowCloudKitSync = !fileManager.isCloudKitSyncDisabled
         isCloudKitSyncDisabledByProcessArgument = Constants.isCloudKitSyncDisabledByProcessArgument
     }
     
@@ -20,7 +20,7 @@ final class DebugPanelViewModel: BaseViewModel {
         run { () throws(JournalError) in
             UserDefaults.appGroup.set(!allowCloudKitSync, forKey: Constants.isCloudKitSyncDisabled)
             if shouldRemoveCurrentDB {
-                try coreData.removeCurrentDB()
+                try fileManager.removeCurrentDB()
             }
             exit(0)
         }

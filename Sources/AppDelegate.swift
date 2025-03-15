@@ -6,9 +6,13 @@ import SwiftUI
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     private var factory: ScreenFactory?
+    private var serviceLocator: ServiceLocator?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let factory = ScreenFactory(CoreData(.mainApp), externalContent: PasteboardExternalContent())
+        let serviceManager = ServiceManager()
+        serviceManager.register(MainModule(currentAuthor: .mainApp))
+        let factory = ScreenFactory(serviceManager, externalContent: PasteboardExternalContent())
+        serviceLocator = serviceManager
         self.factory = factory
         let window = JournalWindow()
         window.rootViewController = factory.makeInitialViewController()

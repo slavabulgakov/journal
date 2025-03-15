@@ -6,7 +6,7 @@ extension ScreenFactory {
     func makeDebugPanel() -> UIViewController {
         let vc = withPresenter { presenter in
             let coordinator = DebugPanelViewCoordinatorImplementation(presenter, screenFactory: self)
-            let viewModel = DebugPanelViewModel(coreData, coordinator: coordinator)
+            let viewModel = serviceLocator.make(factory: DebugPanelViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title
             return DebugPanelView(viewModel: viewModel)
         }

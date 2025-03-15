@@ -3,23 +3,19 @@ import Combine
 import CloudKit
 
 final class CoreData {
-    let isCloudKitSyncDisabled: Bool
     let currentAuthor: TransactionAuthor
     var contextProvider: ContextProvider {
         ContextProvider(currentAuthor: currentAuthor, persistentContainer: persistentContainer)
     }
     private let persistentContainer: NSPersistentContainer
-    private let fileManager: FileManager
     private let duplicatesEliminator: DuplicatesEliminator
     private let entityListenersManager: EntityListenersManager
     private let dataSyncer: DataSyncer
 
     @MainActor
-    init(_ currentAuthor: TransactionAuthor) {
+    init(_ currentAuthor: TransactionAuthor, fileManager: FileManager) {
         self.currentAuthor = currentAuthor
-        isCloudKitSyncDisabled = Constants.isCloudKitSyncDisabledByProcessArgument || UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
-        fileManager = FileManager(online: !isCloudKitSyncDisabled)
-        let provider = PersistentContainerProvider(fileManager, isCloudKitSyncDisabled: isCloudKitSyncDisabled, currentAuthor: currentAuthor)
+        let provider = PersistentContainerProvider(fileManager, currentAuthor: currentAuthor)
         provider.setupDefaultDBIfNeeded()
         persistentContainer = provider.makePersistentContainer()
         duplicatesEliminator = DuplicatesEliminator(persistentContainer, currentAuthor: currentAuthor)
@@ -34,10 +30,6 @@ final class CoreData {
         entityListenersManager.add(listener: listener)
     }
     
-    func removeCurrentDB() throws(JournalError) {
-        try fileManager.removeCurrentDB()
-    }
-
     private func deleteExpiredRemovedNotes() {
         let interval: TimeInterval = -30 * 24 * 60 * 60
         let deleteDate = Date(timeIntervalSinceNow: interval)

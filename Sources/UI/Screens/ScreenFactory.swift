@@ -5,11 +5,13 @@ import SwiftUI
 @MainActor
 final class ScreenFactory {
     let coreData: CoreData
+    let serviceLocator: ServiceLocator
     private let externalContent: ExternalContent
     private var viewContext: NSManagedObjectContext { coreData.contextProvider.viewContext }
 
-    init(_ coreData: CoreData, externalContent: ExternalContent) {
-        self.coreData = coreData
+    init(_ serviceLocator: ServiceLocator, externalContent: ExternalContent) {
+        self.serviceLocator = serviceLocator
+        coreData = serviceLocator.get()
         self.externalContent = externalContent
     }
 
