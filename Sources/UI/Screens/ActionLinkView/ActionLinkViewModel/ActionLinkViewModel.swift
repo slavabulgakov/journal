@@ -60,15 +60,15 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity?.keyboards ?? [:]
     }
 
-    init(_ coreData: CoreData, actionLink: ActionLink?, coordinator: ActionLinkViewCoordinator) {
+    init(actionLink: ActionLink?, coordinator: ActionLinkViewCoordinator, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
         title = actionLink?.title ?? ""
-        viewContext = coreData.contextProvider.viewContext
+        viewContext = contextProvider.viewContext
         self.entity = actionLink
         self.coordinator = coordinator
         keyboardPickers = entity?.keyboards.map(KeyboardPickerViewModel.init) ?? []
         schemes = (entity?.schemes).map(Array.init) ?? []
         super.init()
-        coreData.add(listener: self).store(in: &cancellables)
+        entityListenersManager.add(listener: self).store(in: &cancellables)
         $keyboardPickers.flatMap({ keyboards in
             Publishers
                 .MergeMany(keyboards.map(\.objectWillChange))
@@ -145,6 +145,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     func updated(_ entity: ActionLink) {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
+        schemes = Array(entity.schemes)
         title = entity.title
     }
     
