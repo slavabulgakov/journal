@@ -7,27 +7,25 @@ final class DuplicatesEliminator {
     private let defaults = UserDefaults.appGroup
     private let persistentContainer: NSPersistentContainer
     private let lastHistoryTokenKey = "DuplicatesEliminator.lastHistoryToken"
-    private let currentAuthor: TransactionAuthor
+    private let contextProvider: ContextProvider
     private lazy var lastHistoryToken: NSPersistentHistoryToken? = loadLastHistoryToken() {
         didSet {
             saveLastHistoryToken()
         }
     }
     private lazy var context: NSManagedObjectContext = {
-        let context = persistentContainer.newBackgroundContext(with: currentAuthor)
-        context.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
-        context.undoManager = nil
-        return context
+        let backgroundContext = contextProvider.makeNewBackgroundContext()
+        backgroundContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
+        backgroundContext.undoManager = nil
+        return backgroundContext
     }()
     private var cancellables: Set<AnyCancellable> = []
 
-    init(_ persistentContainer: NSPersistentContainer, currentAuthor: TransactionAuthor) {
-        self.persistentContainer = persistentContainer
-        self.currentAuthor = currentAuthor
-    }
-
     @MainActor
-    func start() {
+    init(persistentContainer: NSPersistentContainer, contextProvider: ContextProvider) {
+        self.persistentContainer = persistentContainer
+        self.contextProvider = contextProvider
+
         let persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
                 await self?.fetchPersistentHistory()

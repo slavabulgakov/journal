@@ -8,21 +8,13 @@ final class CoreData {
         ContextProvider(currentAuthor: currentAuthor, persistentContainer: persistentContainer)
     }
     private let persistentContainer: NSPersistentContainer
-    private let duplicatesEliminator: DuplicatesEliminator
     private let entityListenersManager: EntityListenersManager
-    private let dataSyncer: DataSyncer
 
     @MainActor
-    init(_ currentAuthor: TransactionAuthor, fileManager: FileManager) {
+    init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer, entityListenersManager: EntityListenersManager) {
         self.currentAuthor = currentAuthor
-        let provider = PersistentContainerProvider(fileManager, currentAuthor: currentAuthor)
-        provider.setupDefaultDBIfNeeded()
-        persistentContainer = provider.makePersistentContainer()
-        duplicatesEliminator = DuplicatesEliminator(persistentContainer, currentAuthor: currentAuthor)
-        duplicatesEliminator.start()
-        entityListenersManager = EntityListenersManager.start(context: persistentContainer.viewContext)
-        dataSyncer = DataSyncer(currentAuthor, persistentContainer: persistentContainer)
-        dataSyncer.start()
+        self.persistentContainer = persistentContainer
+        self.entityListenersManager = entityListenersManager
         deleteExpiredRemovedNotes()
     }
 
