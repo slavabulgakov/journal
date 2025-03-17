@@ -8,19 +8,24 @@ extension NoteViewModel {
         var isCancelButtonShown: Bool { mode.value.isEditMode }
         var entity: Note? { note }
         private let coordinator: NoteViewCoordinator
-        private let coreData: CoreData
         private let externalContent: ExternalContent
+        private let viewContext: NSManagedObjectContext
         private var note: Note
         private var cancellable: AnyCancellable?
-        private var viewContext: NSManagedObjectContext { coreData.contextProvider.viewContext }
 
-        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
+        init(
+            note: Note,
+            coordinator: NoteViewCoordinator,
+            entityListenersManager: EntityListenersManager,
+            contextProvider: ContextProvider,
+            externalContent: ExternalContent
+        ) {
             self.note = note
             self.coordinator = coordinator
-            self.coreData = coreData
             self.externalContent = externalContent
-            mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, viewContext: coreData.contextProvider.viewContext, coordinator: coordinator)))
-            cancellable = coreData.add(listener: self)
+            viewContext = contextProvider.viewContext
+            mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, viewContext: contextProvider.viewContext, coordinator: coordinator)))
+            cancellable = entityListenersManager.add(listener: self)
         }
 
         func updated(_ entity: Note) {
