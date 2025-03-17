@@ -8,8 +8,8 @@ final class ShareViewController: UINavigationController {
         super.viewDidLoad()
         let externalContent = ShareExternalContent(extensionContext)
         let serviceManager = ServiceManager()
-        serviceManager.register(MainModule(currentAuthor: .shareExtension))
-        let factory = ScreenFactory(serviceManager, externalContent: externalContent)
+        serviceManager.register(MainModule(currentAuthor: .shareExtension, externalContent: externalContent))
+        let factory = ScreenFactory(serviceManager)
         serviceLocator = serviceManager
         setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
         task = Task { [weak self, weak factory] in

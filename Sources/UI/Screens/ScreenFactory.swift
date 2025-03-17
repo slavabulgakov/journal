@@ -9,10 +9,10 @@ final class ScreenFactory {
     private let externalContent: ExternalContent
     private var viewContext: NSManagedObjectContext { coreData.contextProvider.viewContext }
 
-    init(_ serviceLocator: ServiceLocator, externalContent: ExternalContent) {
+    init(_ serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
         coreData = serviceLocator.get()
-        self.externalContent = externalContent
+        externalContent = serviceLocator.get()
     }
 
     func makeFoldersListView() -> UIViewController {

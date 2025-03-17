@@ -10,8 +10,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let serviceManager = ServiceManager()
-        serviceManager.register(MainModule(currentAuthor: .mainApp))
-        let factory = ScreenFactory(serviceManager, externalContent: PasteboardExternalContent())
+        let externalContent = PasteboardExternalContent()
+        serviceManager.register(MainModule(currentAuthor: .mainApp, externalContent: externalContent))
+        let factory = ScreenFactory(serviceManager)
         serviceLocator = serviceManager
         self.factory = factory
         let window = JournalWindow()
