@@ -8,20 +8,14 @@ final class CoreData {
         ContextProvider(currentAuthor: currentAuthor, persistentContainer: persistentContainer)
     }
     private let persistentContainer: NSPersistentContainer
-    private let entityListenersManager: EntityListenersManager
 
     @MainActor
-    init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer, entityListenersManager: EntityListenersManager) {
+    init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer) {
         self.currentAuthor = currentAuthor
         self.persistentContainer = persistentContainer
-        self.entityListenersManager = entityListenersManager
         deleteExpiredRemovedNotes()
     }
 
-    func add(listener: any EntityListener) -> AnyCancellable {
-        entityListenersManager.add(listener: listener)
-    }
-    
     private func deleteExpiredRemovedNotes() {
         let interval: TimeInterval = -30 * 24 * 60 * 60
         let deleteDate = Date(timeIntervalSinceNow: interval)

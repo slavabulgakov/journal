@@ -13,13 +13,18 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     private let strategy: NotesListViewStrategy
     private var cancellables = [AnyCancellable]()
 
-    init(_ coreData: CoreData, coordinator: NotesListViewCoordinator, strategy: NotesListViewStrategy) {
-        viewContext = coreData.contextProvider.viewContext
+    init(
+        coordinator: NotesListViewCoordinator,
+        strategy: NotesListViewStrategy,
+        entityListenersManager: EntityListenersManager,
+        contextProvider: ContextProvider
+    ) {
+        viewContext = contextProvider.viewContext
         folder = strategy.folder
         self.coordinator = coordinator
         self.strategy = strategy
         super.init()
-        coreData.add(listener: self).store(in: &cancellables)
+        entityListenersManager.add(listener: self).store(in: &cancellables)
     }
 
     func add() {

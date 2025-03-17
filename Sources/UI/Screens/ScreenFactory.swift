@@ -44,11 +44,7 @@ final class ScreenFactory {
     private func makeOpenNotesListView(_ folder: Folder?, presenter: Presenter) -> some View {
         let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
         let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder)
-        let notesViewModel = NotesListViewModel(
-            coreData,
-            coordinator: coordinator,
-            strategy: strategy
-        )
+        let notesViewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: coordinator, strategy)
         presenter.title = notesViewModel.title
         return ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
             .withAddToolbarButton(onTap: notesViewModel.add)
@@ -88,11 +84,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = NotesListViewCoordinator(presenter, screenFactory: self, onFinish: selectNote)
             let strategy = NotesListViewModel.PickNoteStrategy(coordinator: coordinator)
-            let notesViewModel = NotesListViewModel(
-                coreData,
-                coordinator: coordinator,
-                strategy: strategy
-            )
+            let notesViewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: coordinator, strategy)
             presenter.title = notesViewModel.title
             return ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
                 .withAddToolbarButton(onTap: notesViewModel.add)

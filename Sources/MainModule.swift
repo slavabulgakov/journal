@@ -26,7 +26,7 @@ struct MainModule: Module {
         sm.register(service: dataSyncer)
 
         sm.register { locator in
-            CoreData(currentAuthor, persistentContainer: locator.get(), entityListenersManager: locator.get())
+            locator.make(factory: CoreData.init, parameters: currentAuthor)
         }
     }
 }
