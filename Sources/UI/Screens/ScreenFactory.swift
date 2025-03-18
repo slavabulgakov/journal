@@ -123,11 +123,7 @@ final class ScreenFactory {
     func makeFolderView(_ folder: Folder?, onEdited: @escaping (Folder) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = FolderViewCoordinator(presenter, screenFactory: self, onFinish: onEdited)
-            let viewModel = FolderViewModel(
-                coreData.contextProvider.viewContext,
-                coordinator: coordinator, 
-                folder: folder
-            )
+            let viewModel = serviceLocator.make(factory: FolderViewModel.init, parameters: coordinator, folder)
             presenter.title = viewModel.folderName
             return FolderView(viewModel: viewModel)
         }
