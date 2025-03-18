@@ -11,7 +11,7 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
     var notesCount: Int { notes.count }
     let headerText: String
 
-    init(_ coreData: CoreData, searchTextSource: SearchTextSource, coordinator: SearchViewCoordinator, factory: Factory) {
+    init(searchTextSource: SearchTextSource, coordinator: SearchViewCoordinator, factory: Factory, contextProvider: ContextProvider) {
         self.searchTextSource = searchTextSource
         self.coordinator = coordinator
         headerText = factory.text
@@ -22,7 +22,7 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
             }
         }
         searchTask = Task { [weak self] in
-            let backgroundContext = coreData.contextProvider.makeNewBackgroundContext()
+            let backgroundContext = contextProvider.makeNewBackgroundContext()
             for await text in stream where !text.isEmpty {
                 self?.delegate?.searchViewModelDidStartSearching()
                 do throws(JournalError) {
@@ -37,7 +37,7 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
                     }
                     var notes = [Note]()
                     for id in ids {
-                        let note = coreData.contextProvider.viewContext.object(with: id) as? Note
+                        let note = contextProvider.viewContext.object(with: id) as? Note
                         try notes.append(note.unwrap())
                     }
                     self?.notes = notes

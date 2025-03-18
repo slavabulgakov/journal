@@ -71,7 +71,7 @@ final class ScreenFactory {
     private func makeSearchController(_ screenRootPresenter: Presenter, factory: some SearchNotesFetchRequestFactory) -> UISearchController {
         let coordinator = SearchViewCoordinator(screenRootPresenter, screenFactory: self)
         let searchTextSource = SearchTextSource()
-        let searchViewModel = SearchViewModel(coreData, searchTextSource: searchTextSource, coordinator: coordinator, factory: factory)
+        let searchViewModel = serviceLocator.make(factory: SearchViewModel.init, parameters: searchTextSource, coordinator, factory)
         let searchController = UISearchController(searchResultsController: SearchViewController(searchViewModel))
         searchController.searchBar.placeholder = "Search notes"
         searchController.searchBar.delegate = searchTextSource
