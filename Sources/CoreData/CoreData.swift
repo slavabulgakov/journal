@@ -13,24 +13,5 @@ final class CoreData {
     init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer) {
         self.currentAuthor = currentAuthor
         self.persistentContainer = persistentContainer
-        deleteExpiredRemovedNotes()
-    }
-
-    private func deleteExpiredRemovedNotes() {
-        let interval: TimeInterval = -30 * 24 * 60 * 60
-        let deleteDate = Date(timeIntervalSinceNow: interval)
-        let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) <= %@", args: deleteDate as CVarArg)
-        let viewContext = persistentContainer.viewContext
-        do {
-            try viewContext.journal.performAndWait { () throws(JournalError) in
-                let notes = try viewContext.journal.fetch(request)
-                for note in notes {
-                    viewContext.delete(note)
-                }
-                try viewContext.journal.saveIfNeeded()
-            }
-        } catch {
-            log(error)
-        }
     }
 }

@@ -12,6 +12,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let serviceManager = ServiceManager()
         let externalContent = PasteboardExternalContent()
         serviceManager.register(MainModule(currentAuthor: .mainApp, externalContent: externalContent))
+        serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         let factory = ScreenFactory(serviceManager)
         serviceLocator = serviceManager
         self.factory = factory

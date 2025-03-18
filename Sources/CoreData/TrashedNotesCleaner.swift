@@ -1,0 +1,49 @@
+import UIKit
+
+final class TrashedNotesCleaner {
+    private let contextProvider: ContextProvider
+    private var backgroundTaskID: UIBackgroundTaskIdentifier?
+
+    @MainActor
+    init(contextProvider: ContextProvider) {
+        self.contextProvider = contextProvider
+        Task {
+            for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in () }) {
+                await clean()
+            }
+        }
+    }
+
+    @MainActor
+    private func clean() async {
+        let application = UIApplication.shared
+        backgroundTaskID = application.beginBackgroundTask(withName: "Remove trashed notes") {
+            application.endBackgroundTask(self.backgroundTaskID!)
+            self.backgroundTaskID = .invalid
+        }
+
+        await Self.deleteExpiredTrashedNotes(contextProvider)
+
+        application.endBackgroundTask(backgroundTaskID!)
+        backgroundTaskID = .invalid
+    }
+
+    private static func deleteExpiredTrashedNotes(_ contextProvider: ContextProvider) async {
+        let interval: TimeInterval = -30 * 24 * 60 * 60
+        let deleteDate = Date(timeIntervalSinceNow: interval)
+        let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) <= %@", args: deleteDate as CVarArg)
+        let backgroundContext = contextProvider.makeNewBackgroundContext()
+        do {
+            try await backgroundContext.journal.perform { () throws(JournalError) in
+                let notes = try backgroundContext.journal.fetch(request)
+                log(log: "\(notes.count) trashed notes were removed")
+                for note in notes {
+                    backgroundContext.delete(note)
+                }
+                try backgroundContext.journal.saveIfNeeded()
+            }
+        } catch {
+            log(error)
+        }
+    }
+}
