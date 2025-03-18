@@ -3,14 +3,15 @@ import CoreData
 final class TrashViewModel: BaseViewModel, ListViewModel {
     let header: ListViewHeader? = nil
     let title: String = "Trash"
-    var viewContext: NSManagedObjectContext
+    var viewContext: NSManagedObjectContext { contextProvider.viewContext }
     var swipeAction: ListViewSwipeAction<Note>? {
         .init(title: "recover", systemImage: "arrow.up.trash", action: recover)
     }
     private let coordinator: TrashViewCoordinator
+    private let contextProvider: ContextProvider
 
-    init(_ viewContext: NSManagedObjectContext, coordinator: TrashViewCoordinator) {
-        self.viewContext = viewContext
+    init(coordinator: TrashViewCoordinator, contextProvider: ContextProvider) {
+        self.contextProvider = contextProvider
         self.coordinator = coordinator
         super.init()
     }

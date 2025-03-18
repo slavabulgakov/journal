@@ -14,14 +14,15 @@ extension ScreenFactory {
     }
 
     func makeDebugDuplicationView() -> UIViewController {
-        let viewModel = DebugDuplicationViewModel(coreData.contextProvider.viewContext)
+        let viewModel = serviceLocator.make(factory: DebugDuplicationViewModel.init)
         let listView = ListView<DebugDuplicationViewModel, DebugDuplicationListItemView>(viewModel: viewModel)
             .withToolbarButton(title: "Generate", onTap: viewModel.generate)
         return UIHostingController(rootView: listView)
     }
 
     func makePerfomanceView() -> UIViewController {
-        UIHostingController(rootView: DebugPerfomanceView(viewModel: DebugPerfomanceViewModel(coreData)))
+        let viewModel = serviceLocator.make(factory: DebugPerfomanceViewModel.init)
+        return UIHostingController(rootView: DebugPerfomanceView(viewModel: viewModel))
     }
 }
 #endif

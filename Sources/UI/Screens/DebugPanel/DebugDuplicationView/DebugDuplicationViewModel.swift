@@ -3,13 +3,14 @@ import SwiftUI
 import CoreData
 
 final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
-    let viewContext: NSManagedObjectContext
     var swipeAction: ListViewSwipeAction<Folder>?
     var title: String = ""
     var header: ListViewHeader?
+    var viewContext: NSManagedObjectContext { contextProvider.viewContext }
+    private let contextProvider: ContextProvider
 
-    init(_ viewContext: NSManagedObjectContext) {
-        self.viewContext = viewContext
+    init(_ contextProvider: ContextProvider) {
+        self.contextProvider = contextProvider
         super.init()
     }
     

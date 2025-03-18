@@ -53,7 +53,7 @@ final class ScreenFactory {
     func makeTrashView() -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = TrashViewCoordinator(presenter, screenFactory: self)
-            let viewModel = TrashViewModel(coreData.contextProvider.viewContext, coordinator: coordinator)
+            let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title
             let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
             let factory = SearchTrashNotesFetchRequestFactory()

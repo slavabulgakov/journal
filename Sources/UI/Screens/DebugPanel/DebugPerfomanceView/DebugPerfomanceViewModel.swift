@@ -8,7 +8,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
         case idle
         case inProgress
     }
-    let coreData: CoreData
+    let contextProvider: ContextProvider
     @Published var status = Status.idle
     @Published var max = "100000"
     @Published var titlePrefix = ""
@@ -24,8 +24,8 @@ final class DebugPerfomanceViewModel: ObservableObject {
         return content.joined(separator: " ")
     }
 
-    init(_ coreData: CoreData) {
-        self.coreData = coreData
+    init(_ contextProvider: ContextProvider) {
+        self.contextProvider = contextProvider
     }
 
     func generateFolders() {
@@ -101,7 +101,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
 
     private func perform(_ handle: @escaping @Sendable (NSManagedObjectContext) -> Void) {
         status = .inProgress
-        let contextProvider = coreData.contextProvider
+        let contextProvider = contextProvider
         Task.detached {
             let context = contextProvider.makeNewBackgroundContext()
             await context.perform {
@@ -123,7 +123,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
     func changeFolderTitle() {
         let title = folderTitle
         let targetTitle = newFolderTitle
-        let contextProvider = coreData.contextProvider
+        let contextProvider = contextProvider
         Task.detached {
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC * 5)
