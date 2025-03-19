@@ -6,12 +6,12 @@ extension NoteViewModel {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
         let folder: Folder?
         let isCancelButtonShown = true
-        private let context: NSManagedObjectContext
+        private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
 
-        init(_ viewContext: NSManagedObjectContext, folder: Folder?, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
+        init(folder: Folder?, coordinator: NoteViewCoordinator, contextProvider: ContextProvider, externalContent: ExternalContent) {
             self.folder = folder
-            self.context = viewContext
+            viewContext = contextProvider.viewContext
             self.coordinator = coordinator
             let template = folder?.template
             mode = CurrentValueSubject(.edit(.init(title: template?.title ?? "New note", data: template?.data, viewContext: viewContext, coordinator: coordinator, externalContent: externalContent)))
@@ -24,9 +24,9 @@ extension NoteViewModel {
                 throw JournalError.unexpected()
             }
 
-            let note = Note.insert(context: context, folder: folder)
+            let note = Note.insert(context: viewContext, folder: folder)
             try note.change(title: viewModel.title, data: viewModel.output)
-            try context.journal.saveIfNeeded()
+            try viewContext.journal.saveIfNeeded()
             coordinator.dismissAndReturn(note)
         }
 

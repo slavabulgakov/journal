@@ -104,7 +104,7 @@ final class ScreenFactory {
     func makeAddNoteView(_ folder: Folder?, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
-            let strategy = NoteViewModel.AddNoteStrategy(viewContext, folder: folder, coordinator: coordinator, externalContent: externalContent)
+            let strategy = serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, coordinator)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
