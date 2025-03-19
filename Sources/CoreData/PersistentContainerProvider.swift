@@ -1,11 +1,11 @@
 import CoreData
 
 final class PersistentContainerProvider {
-    private let fileManager: CoreData.FileManager
+    private let fileManager: JournalFileManager
     private let isCloudKitSyncDisabled: Bool
     private let currentAuthor: TransactionAuthor
 
-    init(_ fileManager: CoreData.FileManager, currentAuthor: TransactionAuthor) {
+    init(_ fileManager: JournalFileManager, currentAuthor: TransactionAuthor) {
         self.fileManager = fileManager
         self.isCloudKitSyncDisabled = fileManager.isCloudKitSyncDisabled
         self.currentAuthor = currentAuthor

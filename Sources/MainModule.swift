@@ -6,7 +6,7 @@ struct MainModule: Module {
 
     func registerDependencies(in sm: ServiceManager) {
         sm.register(service: externalContent as ExternalContent)
-        sm.register { _ in CoreData.FileManager() }
+        sm.register { _ in JournalFileManager() }
         sm.register { locator in
             let provider = PersistentContainerProvider(locator.get(), currentAuthor: currentAuthor)
             provider.setupDefaultDBIfNeeded()
@@ -24,9 +24,5 @@ struct MainModule: Module {
         let dataSyncer = sm.make(factory: DataSyncer.init, parameters: currentAuthor)
         dataSyncer.start()
         sm.register(service: dataSyncer)
-
-        sm.register { locator in
-            locator.make(factory: CoreData.init, parameters: currentAuthor)
-        }
     }
 }
