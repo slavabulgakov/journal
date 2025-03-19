@@ -8,8 +8,8 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     let swipeAction: ListViewSwipeAction<ActionLink>? = nil
     private let coordinator: ActionLinksListViewCoordinator
 
-    init(_ viewContext: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
-        self.viewContext = viewContext
+    init(coordinator: ActionLinksListViewCoordinator, contextProvider: ContextProvider) {
+        viewContext = contextProvider.viewContext
         self.coordinator = coordinator
         super.init()
     }

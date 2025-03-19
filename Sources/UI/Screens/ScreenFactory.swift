@@ -132,7 +132,7 @@ final class ScreenFactory {
     func makeActionLinksView() -> UIViewController {
         withPresenter { presenter in
             let coordinator = ActionLinksListViewCoordinator(presenter, screenFactory: self)
-            let viewModel = ActionLinksListViewModel(viewContext, coordinator: coordinator)
+            let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title
             return ListView<ActionLinksListViewModel, ActionLinkListItemView>(viewModel: viewModel)
                 .withAddToolbarButton(onTap: viewModel.add)
