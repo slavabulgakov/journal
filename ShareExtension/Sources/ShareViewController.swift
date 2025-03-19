@@ -2,7 +2,6 @@ import UIKit
 
 final class ShareViewController: UINavigationController {
     private var task: Task<Void, Never>?
-    private var serviceLocator: ServiceLocator?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -10,7 +9,6 @@ final class ShareViewController: UINavigationController {
         let serviceManager = ServiceManager()
         serviceManager.register(MainModule(currentAuthor: .shareExtension, externalContent: externalContent))
         let factory = ScreenFactory(serviceManager)
-        serviceLocator = serviceManager
         setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
         task = Task { [weak self, weak factory] in
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in () }) {

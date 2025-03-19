@@ -1,3 +1,4 @@
+// periphery:ignore
 extension ServiceLocator {
     func make<T, D0>(factory: @MainActor (D0) -> T) -> T {
         factory(get(D0.self))

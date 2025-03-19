@@ -6,7 +6,6 @@ import SwiftUI
 class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     private var factory: ScreenFactory?
-    private var serviceLocator: ServiceLocator?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let serviceManager = ServiceManager()
@@ -14,7 +13,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         serviceManager.register(MainModule(currentAuthor: .mainApp, externalContent: externalContent))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         let factory = ScreenFactory(serviceManager)
-        serviceLocator = serviceManager
         self.factory = factory
         let window = JournalWindow()
         window.rootViewController = factory.makeInitialViewController()

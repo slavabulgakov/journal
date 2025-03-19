@@ -5,11 +5,9 @@ import SwiftUI
 @MainActor
 final class ScreenFactory {
     let serviceLocator: ServiceLocator
-    private let externalContent: ExternalContent
 
     init(_ serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
-        externalContent = serviceLocator.get()
     }
 
     func makeFoldersListView() -> UIViewController {
