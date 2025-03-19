@@ -18,7 +18,7 @@ final class ScreenFactory {
     func makeFoldersListView() -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
-            let viewModel = FoldersListViewModel(viewContext, coordinator: coordinator)
+            let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
             let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
                 .withAddToolbarButton(onTap: viewModel.add)
             return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: SearchAllNotesFetchRequestFactory())
