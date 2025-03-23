@@ -5,12 +5,13 @@ import Combine
 // так же детально описал источники в Obsidian
 final class DuplicatesEliminator {
     private let defaults = UserDefaults.appGroup
+    private let timestampManager = TimestampManager(uniqueKey: "DuplicatesEliminator.lastHistoryToken")
     private let persistentContainer: NSPersistentContainer
-    private let lastHistoryTokenKey = "DuplicatesEliminator.lastHistoryToken"
     private let contextProvider: ContextProvider
-    private lazy var lastHistoryToken: NSPersistentHistoryToken? = loadLastHistoryToken() {
+    private let currentAuthor: TransactionAuthor
+    private lazy var lastHistoryToken: Date? = timestampManager.lastHistoryTransactionTimestamp(for: currentAuthor) {
         didSet {
-            saveLastHistoryToken()
+            timestampManager.updateLastHistoryTransactionTimestamp(for: currentAuthor, to: lastHistoryToken)
         }
     }
     private lazy var context: NSManagedObjectContext = {
@@ -22,7 +23,8 @@ final class DuplicatesEliminator {
     private var cancellables: Set<AnyCancellable> = []
 
     @MainActor
-    init(persistentContainer: NSPersistentContainer, contextProvider: ContextProvider) {
+    init(currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer, contextProvider: ContextProvider) {
+        self.currentAuthor = currentAuthor
         self.persistentContainer = persistentContainer
         self.contextProvider = contextProvider
 
@@ -58,7 +60,7 @@ final class DuplicatesEliminator {
             let historyFetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
             let predicates = TransactionAuthor.allCases.map { NSPredicate(format: "author != %@", $0.rawValue) }
             historyFetchRequest.predicate = NSCompoundPredicate(type: .and, subpredicates: predicates)
-            let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken)
+            let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken ?? Date.distantPast)
             changeRequest.fetchRequest = historyFetchRequest
             let historyResult = try JournalError.wrap(self.context.execute(changeRequest)) as? NSPersistentHistoryResult
             if let transactions = historyResult?.result as? [NSPersistentHistoryTransaction], !transactions.isEmpty {
@@ -70,7 +72,7 @@ final class DuplicatesEliminator {
                     }
                 }
                 try self.deduplicate(ids: ids, context: self.context)
-                self.lastHistoryToken = transactions.last?.token
+                self.lastHistoryToken = transactions.last?.timestamp
             }
         }
     }
@@ -81,24 +83,6 @@ final class DuplicatesEliminator {
             try duplicatable?.deduplicate(context)
         }
         try context.journal.saveIfNeeded()
-    }
-
-    private func loadLastHistoryToken() -> NSPersistentHistoryToken? {
-        guard let data = defaults.data(forKey: lastHistoryTokenKey) else { return nil }
-        do {
-            return try NSKeyedUnarchiver.unarchivedObject(ofClass: NSPersistentHistoryToken.self, from: data)
-        } catch {
-            assertionFailure("\(error)")
-            return nil
-        }
-    }
-
-    private func saveLastHistoryToken() {
-        guard let token = lastHistoryToken,
-              let data = try? NSKeyedArchiver.archivedData(withRootObject: token, requiringSecureCoding: true) else {
-            return
-        }
-        defaults.set(data, forKey: lastHistoryTokenKey)
     }
 
     private func removeOldDeduplicatedRecords(_ event: PersistentCloudKitContainerEvent) async {

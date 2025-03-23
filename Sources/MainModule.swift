@@ -15,7 +15,7 @@ struct MainModule: Module {
 
         sm.register { locator in locator.make(factory: ContextProvider.init, parameters: currentAuthor) }
 
-        let duplicatesEliminator = sm.make(factory: DuplicatesEliminator.init)
+        let duplicatesEliminator = sm.make(factory: DuplicatesEliminator.init, parameters: currentAuthor)
         sm.register(service: duplicatesEliminator)
 
         let entityListenersManager = sm.make(factory: EntityListenersManager.init)
