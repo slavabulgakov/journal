@@ -1,6 +1,7 @@
 import Foundation
 import CoreData
 
+// Идею взял отсюда: https://fatbobman.com/en/posts/persistenthistorytracking/ и отсюда https://github.com/fatbobman/PersistentHistoryTrackingKit
 final class DataSyncer {
     private let currentAuthor: TransactionAuthor
     private let defaults = UserDefaults.appGroup
