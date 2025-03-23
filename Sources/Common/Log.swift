@@ -26,17 +26,24 @@ enum LogType {
 }
 
 func log(log: String? = nil, path: String = #file, line: Int = #line, function: String = #function, type: LogType = .debug) {
-    struct Log: Encodable {
+    struct Log: CustomStringConvertible {
+        var description: String {
+            var parts = ["\(date)"]
+            if !Constants.hideLogPlace {
+                parts.append("📍\(place)")
+            }
+            parts.append(">")
+            parts.append("\(message ?? "No message")")
+            return parts.joined(separator: " ")
+        }
+
         let date: String
         let place: String
         let message: String?
     }
     let file = path.split(separator: "/").map(String.init).last ?? path
     let log = Log(date: dateFormatter.string(from: .now), place: "\(function)@\(file):\(line)", message: log)
-    let encoder = JSONEncoder()
-    encoder.outputFormatting = .prettyPrinted
-    let json = String(data: try! encoder.encode(log), encoding: .utf8)!
-    let message = "BSM\(type.prefix) => \(json)"
+    let message = "BSM\(type.prefix) > \(log)"
     switch type {
     case .debug:
         Logger.logger.debug("\(message)")

@@ -39,14 +39,15 @@ final class DataSyncer {
 
     private func fetch() async throws(JournalError) -> [NSPersistentHistoryTransaction] {
         let lastTimestamp = lastHistoryTransactionTimestamp(for: currentAuthor) ?? Date.distantPast
-        log(log: "The last history transaction timestamp for \(currentAuthor) is \(dateFormatter.string(from: lastTimestamp))")
         let transactions = try await backgroundContext.journal.perform { () throws(JournalError) in
             let historyChangeRequest = try self.makeFetchHistoryChangeRequest(from: lastTimestamp)
             let historyResult = try JournalError.wrap(self.backgroundContext.execute(historyChangeRequest)) as? NSPersistentHistoryResult
             return historyResult?.result as? [NSPersistentHistoryTransaction] ?? []
         }
         let changesCount = transactions.map { $0.changes?.count ?? 0 }.reduce(0, +)
-        log(log: "There are \(transactions.count) transactions with \(changesCount) changes related to `\(currentAuthor)` in the query")
+        if changesCount > 0 {
+            log(log: "Fetched transactions: \(transactions.count), changes: \(changesCount), author: \(currentAuthor), last history transaction timestamp: \(dateFormatter.string(from: lastTimestamp))")
+        }
         return transactions
     }
 
@@ -70,7 +71,9 @@ final class DataSyncer {
         guard let lastTimestamp = transactions.last?.timestamp else { return }
         merge(transactions, into: persistentContainer.viewContext)
         updateLastHistoryTransactionTimestamp(for: currentAuthor, to: lastTimestamp)
-        log(log: "merge \(transactions.count) transactions, update `\(currentAuthor)`'s timestamp to \(dateFormatter.string(from: lastTimestamp))")
+        if !transactions.isEmpty {
+            log(log: "Merged transactions: \(transactions.count), updated last history transaction timestamp to: \(dateFormatter.string(from: lastTimestamp)), for author: \(currentAuthor)")
+        }
     }
 
     private func merge(_ transactions: [NSPersistentHistoryTransaction], into context: NSManagedObjectContext) {

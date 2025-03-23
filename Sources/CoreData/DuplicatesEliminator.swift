@@ -139,7 +139,9 @@ final class DuplicatesEliminator {
         let duplicatableEntities = try persistentContainer.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: predicate)
         duplicatableEntities.forEach(context.delete)
         try context.journal.saveIfNeeded()
-        log(log: "Removed \(duplicatableEntities.count) duplicates")
+        if duplicatableEntities.count > 0 {
+            log(log: "Removed duplicates: \(duplicatableEntities.count)")
+        }
     }
 
     struct PersistentCloudKitContainerEvent {

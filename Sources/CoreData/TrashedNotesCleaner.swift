@@ -36,11 +36,13 @@ final class TrashedNotesCleaner {
         do {
             try await backgroundContext.journal.perform { () throws(JournalError) in
                 let notes = try backgroundContext.journal.fetch(request)
-                log(log: "\(notes.count) trashed notes were removed")
                 for note in notes {
                     backgroundContext.delete(note)
                 }
                 try backgroundContext.journal.saveIfNeeded()
+                if notes.count > 0 {
+                    log(log: "\(notes.count) trashed notes were removed")
+                }
             }
         } catch {
             log(error)
