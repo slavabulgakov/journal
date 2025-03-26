@@ -103,10 +103,10 @@ final class DebugPerfomanceViewModel: ObservableObject {
         status = .inProgress
         let contextProvider = contextProvider
         Task.detached {
-            let context = contextProvider.makeNewBackgroundContext()
-            await context.perform {
-                handle(context)
-                self.save(context)
+            let backgroundContext = contextProvider.makeNewBackgroundContext()
+            await backgroundContext.perform {
+                handle(backgroundContext)
+                self.save(backgroundContext)
             }
             await self.setStatusIdle()
         }
@@ -127,12 +127,12 @@ final class DebugPerfomanceViewModel: ObservableObject {
         Task.detached {
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC * 5)
-                let context = contextProvider.makeNewBackgroundContext()
-                try await context.perform {
+                let backgroundContext = contextProvider.makeNewBackgroundContext()
+                try await backgroundContext.perform {
                     let request = Folder.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Folder.title), title)
-                    let folder = try context.fetch(request).first!
+                    let folder = try backgroundContext.fetch(request).first!
                     folder.change(title: targetTitle, template: nil)
-                    self.save(context)
+                    self.save(backgroundContext)
                 }
             } catch {}
         }

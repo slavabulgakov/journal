@@ -7,7 +7,7 @@ final class PersistentContainerProvider {
 
     init(_ fileManager: JournalFileManager, currentAuthor: TransactionAuthor) {
         self.fileManager = fileManager
-        self.isCloudKitSyncDisabled = fileManager.isCloudKitSyncDisabled
+        isCloudKitSyncDisabled = fileManager.isCloudKitSyncDisabled
         self.currentAuthor = currentAuthor
     }
     
@@ -30,14 +30,14 @@ final class PersistentContainerProvider {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
         })
-        let context = container.newBackgroundContext(with: currentAuthor)
-        try context.journal.performAndWait { () throws(JournalError) in
-            let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: nil)
+        let backgroundContext = container.newBackgroundContext(with: currentAuthor)
+        try backgroundContext.journal.performAndWait { () throws(JournalError) in
+            let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: backgroundContext, predicate: nil)
             let now = Date.now
             for entity in duplicatableEntities {
                 entity.updateCreated(now)
             }
-            try context.journal.saveIfNeeded()
+            try backgroundContext.journal.saveIfNeeded()
         }
     }
     

@@ -1,4 +1,3 @@
-import Foundation
 import CoreData
 
 // Идею взял отсюда: https://fatbobman.com/en/posts/persistenthistorytracking/ и отсюда https://github.com/fatbobman/PersistentHistoryTrackingKit
@@ -38,7 +37,7 @@ final class DataSyncer {
     }
 
     private func fetch() async throws(JournalError) -> [NSPersistentHistoryTransaction] {
-        let lastTimestamp = timestampManager.lastHistoryTransactionTimestamp(for: currentAuthor) ?? Date.distantPast
+        let lastTimestamp = timestampManager.lastTimestamp(for: currentAuthor) ?? Date.distantPast
         let transactions = try await backgroundContext.journal.perform { () throws(JournalError) in
             let historyChangeRequest = try self.makeFetchHistoryChangeRequest(from: lastTimestamp)
             let historyResult = try JournalError.wrap(self.backgroundContext.execute(historyChangeRequest)) as? NSPersistentHistoryResult
@@ -70,7 +69,7 @@ final class DataSyncer {
     private func sync(_ transactions: [NSPersistentHistoryTransaction]) {
         guard let lastTimestamp = transactions.last?.timestamp else { return }
         merge(transactions, into: persistentContainer.viewContext)
-        timestampManager.updateLastHistoryTransactionTimestamp(for: currentAuthor, to: lastTimestamp)
+        timestampManager.updateLastTimestamp(for: currentAuthor, to: lastTimestamp)
         if !transactions.isEmpty {
             log(log: "Merged transactions: \(transactions.count), updated last history transaction timestamp to: \(dateFormatter.string(from: lastTimestamp)), for author: \(currentAuthor)")
         }
@@ -84,7 +83,7 @@ final class DataSyncer {
     }
 
     private func clean() async throws(JournalError) {
-        guard let timestamp = timestampManager.lastCommonTransactionTimestamp(in: TransactionAuthor.allCases) else { return }
+        guard let timestamp = timestampManager.lastCommonTimestamp(for: TransactionAuthor.allCases) else { return }
         try await backgroundContext.journal.perform { () throws(JournalError) in
             let request = try self.makeDeleteHistoryChangeRequest(before: timestamp)
             _ = try JournalError.wrap(self.backgroundContext.execute(request))

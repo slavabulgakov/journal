@@ -26,7 +26,7 @@ extension NSManagedObjectContext {
         }
 
         func perform<T>(schedule: NSManagedObjectContext.ScheduledTaskType = .immediate, _ block: @escaping () throws(JournalError) -> T) async throws(JournalError) -> T {
-            let result = await context.perform(schedule: schedule,{
+            let result = await context.perform(schedule: schedule, {
                 Result(catching: { () throws(JournalError) -> T in
                     try block()
                 })

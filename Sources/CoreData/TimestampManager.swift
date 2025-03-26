@@ -4,18 +4,18 @@ struct TimestampManager {
     private let defaults = UserDefaults.appGroup
     let uniqueKey: String
 
-    func lastCommonTransactionTimestamp(in authors: [TransactionAuthor]) -> Date? {
+    func lastCommonTimestamp(for authors: [TransactionAuthor]) -> Date? {
         let sevenDaysAgo = Date().addingTimeInterval(-7 * 24 * 60 * 60)
-        let timestamp = authors.compactMap { lastHistoryTransactionTimestamp(for: $0) }.min() ?? sevenDaysAgo
+        let timestamp = authors.compactMap { lastTimestamp(for: $0) }.min() ?? sevenDaysAgo
         return max(timestamp, sevenDaysAgo)
     }
 
-    func lastHistoryTransactionTimestamp(for author: TransactionAuthor) -> Date? {
+    func lastTimestamp(for author: TransactionAuthor) -> Date? {
         let key = key(for: author)
         return defaults.object(forKey: key) as? Date
     }
 
-    func updateLastHistoryTransactionTimestamp(for author: TransactionAuthor, to newDate: Date?) {
+    func updateLastTimestamp(for author: TransactionAuthor, to newDate: Date?) {
         let key = key(for: author)
         defaults.set(newDate, forKey: key)
     }

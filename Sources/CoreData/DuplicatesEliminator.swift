@@ -7,15 +7,14 @@ final class DuplicatesEliminator {
     private let defaults = UserDefaults.appGroup
     private let timestampManager = TimestampManager(uniqueKey: "DuplicatesEliminator.lastHistoryToken")
     private let persistentContainer: NSPersistentContainer
-    private let contextProvider: ContextProvider
     private let currentAuthor: TransactionAuthor
-    private lazy var lastHistoryToken: Date? = timestampManager.lastHistoryTransactionTimestamp(for: currentAuthor) {
+    private lazy var lastHistoryTimestamp: Date? = timestampManager.lastTimestamp(for: currentAuthor) {
         didSet {
-            timestampManager.updateLastHistoryTransactionTimestamp(for: currentAuthor, to: lastHistoryToken)
+            timestampManager.updateLastTimestamp(for: currentAuthor, to: lastHistoryTimestamp)
         }
     }
     private lazy var backgroundContext: NSManagedObjectContext = {
-        let backgroundContext = contextProvider.makeNewBackgroundContext()
+        let backgroundContext = persistentContainer.newBackgroundContext(with: currentAuthor)
         backgroundContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         backgroundContext.undoManager = nil
         return backgroundContext
@@ -23,10 +22,9 @@ final class DuplicatesEliminator {
     private var cancellables: Set<AnyCancellable> = []
 
     @MainActor
-    init(currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer, contextProvider: ContextProvider) {
+    init(currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer) {
         self.currentAuthor = currentAuthor
         self.persistentContainer = persistentContainer
-        self.contextProvider = contextProvider
 
         let persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
@@ -60,7 +58,7 @@ final class DuplicatesEliminator {
             let historyFetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
             let predicates = TransactionAuthor.allCases.map { NSPredicate(format: "author != %@", $0.rawValue) }
             historyFetchRequest.predicate = NSCompoundPredicate(type: .and, subpredicates: predicates)
-            let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryToken ?? Date.distantPast)
+            let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryTimestamp ?? Date.distantPast)
             changeRequest.fetchRequest = historyFetchRequest
             let historyResult = try JournalError.wrap(self.backgroundContext.execute(changeRequest)) as? NSPersistentHistoryResult
             if let transactions = historyResult?.result as? [NSPersistentHistoryTransaction], !transactions.isEmpty {
@@ -72,7 +70,7 @@ final class DuplicatesEliminator {
                     }
                 }
                 try self.deduplicate(ids: ids, backgroundContext: self.backgroundContext)
-                self.lastHistoryToken = transactions.last?.timestamp
+                self.lastHistoryTimestamp = transactions.last?.timestamp
             }
         }
     }
@@ -135,7 +133,7 @@ final class DuplicatesEliminator {
 
         init?(_ notification: NotificationCenter.Notifications.Element) {
             guard let value = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey],
-                    let event = value as? NSPersistentCloudKitContainer.Event else { return nil }
+                  let event = value as? NSPersistentCloudKitContainer.Event else { return nil }
             endDate = event.endDate
             type = event.type
             succeeded = event.succeeded
