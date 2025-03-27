@@ -24,7 +24,7 @@ extension NoteViewModel {
             self.coordinator = coordinator
             self.externalContent = externalContent
             viewContext = contextProvider.viewContext
-            mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, viewContext: contextProvider.viewContext, coordinator: coordinator)))
+            mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator)))
             cancellable = entityListenersManager.add(listener: self)
         }
 

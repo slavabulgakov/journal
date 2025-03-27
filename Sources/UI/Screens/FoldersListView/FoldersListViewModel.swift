@@ -18,7 +18,7 @@ final class FoldersListViewModel: BaseViewModel, ListViewModel {
     private let coordinator: FoldersListViewCoordinator
 
     init(coordinator: FoldersListViewCoordinator, contextProvider: ContextProvider) {
-        self.viewContext = contextProvider.viewContext
+        viewContext = contextProvider.viewContext
         self.coordinator = coordinator
         super.init()
     }

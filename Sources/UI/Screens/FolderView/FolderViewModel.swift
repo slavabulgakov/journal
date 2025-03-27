@@ -10,7 +10,7 @@ final class FolderViewModel: BaseViewModel {
     @Published var template: Note?
 
     init(coordinator: FolderViewCoordinator, folder: Folder?, contextProvider: ContextProvider) {
-        self.viewContext = contextProvider.viewContext
+        viewContext = contextProvider.viewContext
         self.coordinator = coordinator
         self.folder = folder
         folderName = folder?.title ?? "New folder"
