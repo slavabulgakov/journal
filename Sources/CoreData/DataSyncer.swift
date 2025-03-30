@@ -83,7 +83,7 @@ final class DataSyncer {
     }
 
     private func clean() async throws(JournalError) {
-        guard let timestamp = timestampManager.lastCommonTimestamp(for: TransactionAuthor.allCases) else { return }
+        guard let timestamp = timestampManager.oldestTimestamp(for: TransactionAuthor.allCases) else { return }
         try await backgroundContext.journal.perform { () throws(JournalError) in
             let request = try self.makeDeleteHistoryChangeRequest(before: timestamp)
             _ = try JournalError.wrap(self.backgroundContext.execute(request))

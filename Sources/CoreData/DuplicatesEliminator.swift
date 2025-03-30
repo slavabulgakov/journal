@@ -56,7 +56,9 @@ final class DuplicatesEliminator {
     private func fetchPersistentHistoryTransactionsAndChanges() async throws(JournalError) {
         try await backgroundContext.journal.perform { () throws(JournalError) in
             let historyFetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
-            let predicates = TransactionAuthor.allCases.map { NSPredicate(format: "author != %@", $0.rawValue) }
+            let predicates = TransactionAuthor.allCases.map {
+                NSPredicate(format: "%K != %@", #keyPath(NSPersistentHistoryTransaction.author), $0.rawValue)
+            }
             historyFetchRequest.predicate = NSCompoundPredicate(type: .and, subpredicates: predicates)
             let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: self.lastHistoryTimestamp ?? Date.distantPast)
             changeRequest.fetchRequest = historyFetchRequest

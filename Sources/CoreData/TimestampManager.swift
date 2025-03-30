@@ -4,7 +4,7 @@ struct TimestampManager {
     private let defaults = UserDefaults.appGroup
     let uniqueKey: String
 
-    func lastCommonTimestamp(for authors: [TransactionAuthor]) -> Date? {
+    func oldestTimestamp(for authors: [TransactionAuthor]) -> Date? {
         let sevenDaysAgo = Date().addingTimeInterval(-7 * 24 * 60 * 60)
         let timestamp = authors.compactMap { lastTimestamp(for: $0) }.min() ?? sevenDaysAgo
         return max(timestamp, sevenDaysAgo)

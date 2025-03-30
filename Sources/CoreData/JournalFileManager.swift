@@ -2,7 +2,7 @@ import Foundation
 
 struct JournalFileManager {
     let isCloudKitSyncDisabled = Constants.isCloudKitSyncDisabledByProcessArgument || UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
-    private let fileManager = Foundation.FileManager.default
+    private let fileManager = FileManager.default
     private var online: Bool { !isCloudKitSyncDisabled }
 
     var dbExist: Bool {

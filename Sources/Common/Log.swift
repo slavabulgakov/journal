@@ -1,11 +1,4 @@
-import Foundation
 import os.log
-
-let dateFormatter = {
-    let d = DateFormatter()
-    d.dateFormat = "dd-MM-yy HH:mm:ss SSSS"
-    return d
-}()
 
 extension Logger {
     static let logger = Logger(subsystem: "Journal", category: "Journal")
