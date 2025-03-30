@@ -558,7 +558,6 @@
 				DED3FC902D90748C0045E9CE /* TimestampManager.swift */,
 				DE59E31E2D89585500E0810A /* TrashedNotesCleaner.swift */,
 				DEE6C0992D842E2900F4E86C /* ContextProvider.swift */,
-				DE8E402C2D7F4B0A00A37B7D /* TransactionAuthor.swift */,
 				764F8C852A24C4ED0078F237 /* EntityListener.swift */,
 				DE8FB27C2B4A9C6B001E0318 /* DuplicatesEliminator.swift */,
 				DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */,
@@ -1126,6 +1125,7 @@
 		DEF777BD2B8E583C00E0A61E /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				DE8E402C2D7F4B0A00A37B7D /* TransactionAuthor.swift */,
 				DEF095732D997A8C00B922AB /* DateFormatter.swift */,
 				DEBFAD3B2D817EA30006C863 /* NSPersistentContainer+newBackgroundContext.swift */,
 				DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */,
