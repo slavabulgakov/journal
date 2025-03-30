@@ -1,12 +1,14 @@
 import CoreData
 
 final class PersistentContainerProvider {
-    private let fileManager: CoreData.FileManager
+    private let fileManager: JournalFileManager
     private let isCloudKitSyncDisabled: Bool
-    
-    init(_ fileManager: CoreData.FileManager, isCloudKitSyncDisabled: Bool) {
+    private let currentAuthor: TransactionAuthor
+
+    init(_ fileManager: JournalFileManager, currentAuthor: TransactionAuthor) {
         self.fileManager = fileManager
-        self.isCloudKitSyncDisabled = isCloudKitSyncDisabled
+        isCloudKitSyncDisabled = fileManager.isCloudKitSyncDisabled
+        self.currentAuthor = currentAuthor
     }
     
     func setupDefaultDBIfNeeded() {
@@ -28,14 +30,14 @@ final class PersistentContainerProvider {
                 fatalError("Unresolved error \(error), \(error.userInfo)")
             }
         })
-        let context = container.newBackgroundContext()
-        try context.journal.performAndWait { () throws(JournalError) in
-            let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: nil)
+        let backgroundContext = container.newBackgroundContext(with: currentAuthor)
+        try backgroundContext.journal.performAndWait { () throws(JournalError) in
+            let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: backgroundContext, predicate: nil)
             let now = Date.now
             for entity in duplicatableEntities {
                 entity.updateCreated(now)
             }
-            try context.journal.saveIfNeeded()
+            try backgroundContext.journal.saveIfNeeded()
         }
     }
     
@@ -54,16 +56,17 @@ final class PersistentContainerProvider {
         })
         container.viewContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         container.viewContext.automaticallyMergesChangesFromParent = true
+        container.viewContext.transactionAuthor = currentAuthor.rawValue
         return container
     }
     
     private func makePersistentStoreDescription() -> NSPersistentStoreDescription {
         let storeURL = fileManager.makeStoreURL()
         let description = NSPersistentStoreDescription(url: storeURL)
+        description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
+        description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
         if !isCloudKitSyncDisabled {
             description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: Constants.cloudKitContainerIdentifier)
-            description.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
-            description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
         }
         return description
     }

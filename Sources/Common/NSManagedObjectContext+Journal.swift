@@ -24,5 +24,14 @@ extension NSManagedObjectContext {
         func fetch<T>(_ request: NSFetchRequest<T>, path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) -> [T] where T : NSFetchRequestResult {
             try JournalError.wrap(context.fetch(request), path: path, line: line, function: function)
         }
+
+        func perform<T>(schedule: NSManagedObjectContext.ScheduledTaskType = .immediate, _ block: @escaping () throws(JournalError) -> T) async throws(JournalError) -> T {
+            let result = await context.perform(schedule: schedule, {
+                Result(catching: { () throws(JournalError) -> T in
+                    try block()
+                })
+            })
+            return try result.get()
+        }
     }
 }

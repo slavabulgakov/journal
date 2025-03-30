@@ -9,11 +9,17 @@ extension NoteViewModel {
         private let viewContext: NSManagedObjectContext
         private var cancellable: AnyCancellable?
 
-        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
+        init(
+            note: Note,
+            coordinator: NoteViewCoordinator,
+            entityListenersManager: EntityListenersManager,
+            contextProvider: ContextProvider,
+            externalContent: ExternalContent
+        ) {
             entity = note
-            viewContext = coreData.viewContext
-            mode = CurrentValueSubject(.edit(.init(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator, externalContent: externalContent)))
-            cancellable = coreData.add(listener: self)
+            viewContext = contextProvider.viewContext
+            mode = CurrentValueSubject(.edit(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator, externalContent: externalContent)))
+            cancellable = entityListenersManager.add(listener: self)
         }
 
         func updated(_ entity: Note) {

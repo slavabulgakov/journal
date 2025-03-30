@@ -55,10 +55,10 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
-    init(_ field: Field, context: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
+    init(_ field: Field, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
         id = field.id
         title = field.title
         self.showFile = showFile
-        kind = Kind(field.kind, context: context)
+        kind = Kind(field.kind, viewContext: viewContext)
     }
 }

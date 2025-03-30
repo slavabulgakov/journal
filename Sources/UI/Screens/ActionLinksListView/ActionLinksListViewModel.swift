@@ -2,14 +2,14 @@ import SwiftUI
 import CoreData
 
 final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
-    let context: NSManagedObjectContext
+    let viewContext: NSManagedObjectContext
     let title: String = "ActionLinksListViewModel"
     let header: ListViewHeader? = nil
     let swipeAction: ListViewSwipeAction<ActionLink>? = nil
     private let coordinator: ActionLinksListViewCoordinator
 
-    init(_ context: NSManagedObjectContext, coordinator: ActionLinksListViewCoordinator) {
-        self.context = context
+    init(coordinator: ActionLinksListViewCoordinator, contextProvider: ContextProvider) {
+        viewContext = contextProvider.viewContext
         self.coordinator = coordinator
         super.init()
     }
@@ -22,8 +22,8 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
 
     func delete(_ actionLink: ActionLink) {
         run { () throws(JournalError) in
-            context.delete(actionLink)
-            try context.journal.saveIfNeeded()
+            viewContext.delete(actionLink)
+            try viewContext.journal.saveIfNeeded()
         }
     }
 

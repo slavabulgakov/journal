@@ -23,6 +23,6 @@ struct DebugPanelView: View {
 }
 
 #Preview {
-    DebugPanelView(viewModel: DebugPanelViewModel(CoreData(), coordinator: DebugPanelViewCoordinatorMock()))
+    DebugPanelView(viewModel: DebugPanelViewModel(coordinator: DebugPanelViewCoordinatorMock(), fileManager: JournalFileManager()))
 }
 #endif

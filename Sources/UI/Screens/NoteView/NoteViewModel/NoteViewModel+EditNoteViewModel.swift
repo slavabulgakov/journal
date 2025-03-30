@@ -40,14 +40,14 @@ extension NoteViewModel {
             ]
         }()
 
-        private let context: NSManagedObjectContext
+        private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
         private let externalContent: ExternalContent
 
-        init(title: String, data: Data?, context: NSManagedObjectContext, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
+        init(title: String, data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
             self.title = title
             self.input = data
-            self.context = context
+            self.viewContext = viewContext
             self.coordinator = coordinator
             self.externalContent = externalContent
         }
@@ -59,7 +59,7 @@ extension NoteViewModel {
                     return
                 }
                 fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input)).map({ field throws(JournalError) in
-                    try EditFieldViewModel(externalContent: externalContent, field: field, context: context, delegate: self)
+                    try EditFieldViewModel(externalContent: externalContent, field: field, viewContext: viewContext, delegate: self)
                 })
             }
         }
@@ -76,7 +76,7 @@ extension NoteViewModel {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
                 let fetchRequest = ActionLink.makeDefaultFetchRequest()
-                menuCommands += try context.journal.fetch(fetchRequest).map({ link in
+                menuCommands += try viewContext.journal.fetch(fetchRequest).map({ link in
                     makeAddFieldCommand(id: "actionLink\(link.id)", name: link.title, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
                 })
                 areMenuCommandsLoaded = true
@@ -86,7 +86,7 @@ extension NoteViewModel {
         private func makeAddFieldCommand(id: String, name: String, makeKind: @escaping (NSManagedObjectContext) -> EditFieldViewModel.Kind) -> MenuCommand {
             MenuCommand(id: id, name: name, action: { [weak self] in
                 guard let self else { return }
-                let field = EditFieldViewModel(externalContent: externalContent, kind: makeKind(context), title: name, context: context, delegate: self)
+                let field = EditFieldViewModel(externalContent: externalContent, kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
                 fields.append(field)
             })
         }

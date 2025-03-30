@@ -5,4 +5,3 @@
 
 /Users/slavabulgakov/Developer/journal/journal/Sources/Common/Deletable.swift:4:9: warning: Property 'deletedByUser' is unused
 /Users/slavabulgakov/Developer/journal/journal/Sources/Common/Deletable.swift:5:10: warning: Function 'markAsDeletedByUser()' is unused
-/Users/slavabulgakov/Developer/journal/journal/Sources/CoreData/CoreData.swift:10:17: warning: Property 'duplicatesEliminator' is assigned, but never used

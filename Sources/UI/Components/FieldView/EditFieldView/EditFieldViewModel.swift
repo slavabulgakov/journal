@@ -4,7 +4,7 @@ import PhotosUI
 
 final class EditFieldViewModel: BaseViewModel, Identifiable {
     let externalContent: ExternalContent
-    let context: NSManagedObjectContext
+    let viewContext: NSManagedObjectContext
     @Published var kind: Kind
     @Published var title: String
     let id: UUID
@@ -13,14 +13,14 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     init(
         externalContent: ExternalContent,
         field: Field,
-        context: NSManagedObjectContext,
+        viewContext: NSManagedObjectContext,
         delegate: EditFieldViewModelDelegate
     ) throws(JournalError) {
         self.externalContent = externalContent
         self.id = field.id
         self.title = field.title
-        kind = try Kind(field.kind, context: context)
-        self.context = context
+        kind = try Kind(field.kind, viewContext: viewContext)
+        self.viewContext = viewContext
         self.delegate = delegate
         super.init()
     }
@@ -29,21 +29,21 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         externalContent: ExternalContent,
         kind: Kind,
         title: String,
-        context: NSManagedObjectContext,
+        viewContext: NSManagedObjectContext,
         delegate: EditFieldViewModelDelegate
     ) {
         id = UUID()
         self.title = title
         self.externalContent = externalContent
         self.kind = kind
-        self.context = context
+        self.viewContext = viewContext
         self.delegate = delegate
         super.init()
     }
 
     func delete() {
         if case .attachment(let value) = kind, let attachment = value.value {
-            context.delete(attachment)
+            viewContext.delete(attachment)
         }
         delegate?.delete(self)
     }

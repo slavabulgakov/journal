@@ -10,13 +10,12 @@ protocol Duplicatable: NSManagedObject {
 }
 
 extension Duplicatable {
-    func deduplicate() throws(JournalError) {
+    func deduplicate(_ backgroundContext: NSManagedObjectContext) throws(JournalError) {
         let entityName = try entity.name.unwrap()
         let fetchRequest = NSFetchRequest<Self>(entityName: entityName)
         fetchRequest.predicate = NSPredicate(format: "id == %@", id as CVarArg)
         fetchRequest.sortDescriptors = [NSSortDescriptor(key: "created", ascending: true)]
-        let context = try managedObjectContext.unwrap()
-        var duplicates = try context.journal.fetch(fetchRequest)
+        var duplicates = try backgroundContext.journal.fetch(fetchRequest)
         guard duplicates.count > 1, let index = duplicates.firstIndex(where: { $0.deduplicated == nil }) else { return }
         let winner = duplicates.remove(at: index)
         log(log: "Winner `\(entityName)` with date: \(winner.created)")

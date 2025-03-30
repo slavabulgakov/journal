@@ -3,7 +3,7 @@ import CoreData
 import Combine
 
 final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
-    let context: NSManagedObjectContext
+    let viewContext: NSManagedObjectContext
     let header: ListViewHeader? = nil
     let swipeAction: ListViewSwipeAction<Note>? = nil
     @Published var folder: Folder?
@@ -13,13 +13,18 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     private let strategy: NotesListViewStrategy
     private var cancellables = [AnyCancellable]()
 
-    init(_ coreData: CoreData, coordinator: NotesListViewCoordinator, strategy: NotesListViewStrategy) {
-        context = coreData.viewContext
+    init(
+        coordinator: NotesListViewCoordinator,
+        strategy: NotesListViewStrategy,
+        entityListenersManager: EntityListenersManager,
+        contextProvider: ContextProvider
+    ) {
+        viewContext = contextProvider.viewContext
         folder = strategy.folder
         self.coordinator = coordinator
         self.strategy = strategy
         super.init()
-        coreData.add(listener: self).store(in: &cancellables)
+        entityListenersManager.add(listener: self).store(in: &cancellables)
     }
 
     func add() {
@@ -37,7 +42,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     func delete(_ note: Note) {
         run { () throws(JournalError) in
             note.markAsDeletedByUser()
-            try context.journal.saveIfNeeded()
+            try viewContext.journal.saveIfNeeded()
         }
     }
 

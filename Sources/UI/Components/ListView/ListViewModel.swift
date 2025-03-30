@@ -3,7 +3,7 @@ import CoreData
 @MainActor
 protocol ListViewModel: BaseViewModel {
     associatedtype Model: NSManagedObject
-    var context: NSManagedObjectContext { get }
+    var viewContext: NSManagedObjectContext { get }
     var title: String { get }
     var header: ListViewHeader? { get }
     var swipeAction: ListViewSwipeAction<Model>? { get }

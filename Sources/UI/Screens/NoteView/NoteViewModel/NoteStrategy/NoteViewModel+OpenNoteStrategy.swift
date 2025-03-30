@@ -8,19 +8,24 @@ extension NoteViewModel {
         var isCancelButtonShown: Bool { mode.value.isEditMode }
         var entity: Note? { note }
         private let coordinator: NoteViewCoordinator
-        private let coreData: CoreData
         private let externalContent: ExternalContent
+        private let viewContext: NSManagedObjectContext
         private var note: Note
         private var cancellable: AnyCancellable?
-        private var context: NSManagedObjectContext { coreData.viewContext }
 
-        init(_ coreData: CoreData, note: Note, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
+        init(
+            note: Note,
+            coordinator: NoteViewCoordinator,
+            entityListenersManager: EntityListenersManager,
+            contextProvider: ContextProvider,
+            externalContent: ExternalContent
+        ) {
             self.note = note
             self.coordinator = coordinator
-            self.coreData = coreData
             self.externalContent = externalContent
-            mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, context: coreData.viewContext, coordinator: coordinator)))
-            cancellable = coreData.add(listener: self)
+            viewContext = contextProvider.viewContext
+            mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator)))
+            cancellable = entityListenersManager.add(listener: self)
         }
 
         func updated(_ entity: Note) {
@@ -40,7 +45,7 @@ extension NoteViewModel {
         }
 
         func edit() {
-            mode.value = .edit(.init(title: note.title, data: note.data, context: context, coordinator: coordinator, externalContent: externalContent))
+            mode.value = .edit(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator, externalContent: externalContent))
         }
 
         func save() throws(JournalError) {
@@ -48,17 +53,17 @@ extension NoteViewModel {
                 throw JournalError.unexpected()
             }
             try note.change(title: viewModel.title, data: viewModel.output)
-            try context.journal.saveIfNeeded()
+            try viewContext.journal.saveIfNeeded()
 
-            mode.value = .view(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
+            mode.value = .view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
 
         func cancel() {
-            if context.hasChanges {
-                context.rollback()
+            if viewContext.hasChanges {
+                viewContext.rollback()
             }
 
-            mode.value = .view(.init(title: note.title, data: note.data, context: context, coordinator: coordinator))
+            mode.value = .view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
     }
 }

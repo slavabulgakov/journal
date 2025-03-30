@@ -8,7 +8,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
         case idle
         case inProgress
     }
-    let persistentContainer: NSPersistentContainer
+    let contextProvider: ContextProvider
     @Published var status = Status.idle
     @Published var max = "100000"
     @Published var titlePrefix = ""
@@ -24,8 +24,8 @@ final class DebugPerfomanceViewModel: ObservableObject {
         return content.joined(separator: " ")
     }
 
-    init(_ coreData: CoreData) {
-        persistentContainer = coreData.persistentContainer
+    init(_ contextProvider: ContextProvider) {
+        self.contextProvider = contextProvider
     }
 
     func generateFolders() {
@@ -101,11 +101,12 @@ final class DebugPerfomanceViewModel: ObservableObject {
 
     private func perform(_ handle: @escaping @Sendable (NSManagedObjectContext) -> Void) {
         status = .inProgress
+        let contextProvider = contextProvider
         Task.detached {
-            let context = self.persistentContainer.newBackgroundContext()
-            await context.perform {
-                handle(context)
-                self.save(context)
+            let backgroundContext = contextProvider.makeNewBackgroundContext()
+            await backgroundContext.perform {
+                handle(backgroundContext)
+                self.save(backgroundContext)
             }
             await self.setStatusIdle()
         }
@@ -122,15 +123,16 @@ final class DebugPerfomanceViewModel: ObservableObject {
     func changeFolderTitle() {
         let title = folderTitle
         let targetTitle = newFolderTitle
+        let contextProvider = contextProvider
         Task.detached {
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC * 5)
-                let context = self.persistentContainer.newBackgroundContext()
-                try await context.perform {
+                let backgroundContext = contextProvider.makeNewBackgroundContext()
+                try await backgroundContext.perform {
                     let request = Folder.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Folder.title), title)
-                    let folder = try context.fetch(request).first!
+                    let folder = try backgroundContext.fetch(request).first!
                     folder.change(title: targetTitle, template: nil)
-                    self.save(context)
+                    self.save(backgroundContext)
                 }
             } catch {}
         }

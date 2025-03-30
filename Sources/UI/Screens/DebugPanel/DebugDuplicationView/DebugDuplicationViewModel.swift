@@ -3,43 +3,56 @@ import SwiftUI
 import CoreData
 
 final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
-    let context: NSManagedObjectContext
-    var swipeAction: ListViewSwipeAction<ActionLink>?
+    var swipeAction: ListViewSwipeAction<Folder>?
     var title: String = ""
     var header: ListViewHeader?
+    var viewContext: NSManagedObjectContext { contextProvider.viewContext }
+    private let contextProvider: ContextProvider
 
-    init(_ context: NSManagedObjectContext) {
-        self.context = context
+    init(_ contextProvider: ContextProvider) {
+        self.contextProvider = contextProvider
         super.init()
     }
     
     func generate() {
-        var schemes = [ActionLink.Scheme]()
-        var actionLinks = [ActionLink]()
-        let max = 20
-        let count = "\(max)".count
-        for index in 0 ..< max {
-            let zeros = (0 ..< (count - "\(index)".count)).map({ _ in "0" }).joined()
-            let title = "\(zeros)\(index)"
-            let scheme = ActionLink.Scheme(name: title, urlPattern: title)
-            schemes.append(scheme)
-            
-            let actionLink = ActionLink.insert(into: context)
-            actionLink.title = title
-            actionLinks.append(actionLink)
+        var notes = [Note]()
+        var folders = [Folder]()
+        let foldersMaxNumber = 20
+        let notesMaxNumber = 100
+        for index in 0 ..< foldersMaxNumber {
+            let title = makeTitle(index, max: foldersMaxNumber)
+            let folder = Folder.insert(into: viewContext)
+            folder.change(title: title, template: nil)
+            folders.append(folder)
         }
-        for actionLink in actionLinks {
-            schemes.shuffled().prefix(5).forEach(actionLink.insert)
+        for index in 0 ..< notesMaxNumber {
+            let title = makeTitle(index, max: notesMaxNumber)
+            let note = Note.insert(context: viewContext, folder: nil)
+            try! note.change(title: title, data: "[]".data(using: .utf8)!)
+            notes.append(note)
         }
-        try! context.journal.saveIfNeeded()
+        for folder in folders {
+            let shuffledNotes = notes.shuffled().prefix(5)
+            for note in shuffledNotes {
+                folder.insert(note)
+            }
+            notes.removeAll(where: { shuffledNotes.contains($0) })
+        }
+        try! viewContext.journal.saveIfNeeded()
     }
 
-    func tap(_ model: ActionLink) {}
+    private func makeTitle(_ index: Int, max: Int) -> String {
+        let count = "\(max)".count
+        let zeros = (0 ..< (count - "\(index)".count)).map({ _ in "0" }).joined()
+        return "\(zeros)\(index)"
+    }
 
-    func delete(_ model: ActionLink) {}
+    func tap(_ model: Folder) {}
 
-    func makeFetchRequest() -> NSFetchRequest<ActionLink> {
-        ActionLink.makeDefaultFetchRequest()
+    func delete(_ model: Folder) {}
+
+    func makeFetchRequest() -> NSFetchRequest<Folder> {
+        Folder.makeDefaultFetchRequest()
     }
 }
 #endif

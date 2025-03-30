@@ -5,11 +5,6 @@ final class EntityListenersManager {
     private var listeners = [RefBox<(any EntityListener)?>]()
     private var task: Task<Void, Never>?
 
-    @MainActor
-    static func start(context: NSManagedObjectContext) -> EntityListenersManager {
-        EntityListenersManager(context)
-    }
-
     struct Changes {
         let updated: Set<NSManagedObject>
         let refreshed: Set<NSManagedObject>
@@ -23,9 +18,10 @@ final class EntityListenersManager {
     }
 
     @MainActor
-    private init(_ context: NSManagedObjectContext) {
+    init(contextProvider: ContextProvider) {
+        let viewContext = contextProvider.viewContext
         task = Task { [weak self] in
-            for await changes in NotificationCenter.default.notifications(named: .NSManagedObjectContextObjectsDidChange, object: context).map({ Changes($0) }) {
+            for await changes in NotificationCenter.default.notifications(named: .NSManagedObjectContextObjectsDidChange, object: viewContext).map({ Changes($0) }) {
                 guard let self else { return }
                 let listeners = listeners.compactMap(\.value)
                 let updatedAndRefreshed = changes.updated.union(changes.refreshed)

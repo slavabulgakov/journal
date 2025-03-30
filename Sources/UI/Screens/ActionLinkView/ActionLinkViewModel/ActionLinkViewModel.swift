@@ -43,7 +43,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         "Transformations (\(variablesTransformations.map(\.transformations.count).reduce(0, +)))"
     }
     private let coordinator: ActionLinkViewCoordinator
-    private let context: NSManagedObjectContext
+    private let viewContext: NSManagedObjectContext
     @Published private(set) var regexListItems = [String]() {
         didSet {
             checkIsSaved()
@@ -60,15 +60,15 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity?.keyboards ?? [:]
     }
 
-    init(_ coreData: CoreData, actionLink: ActionLink?, coordinator: ActionLinkViewCoordinator) {
+    init(actionLink: ActionLink?, coordinator: ActionLinkViewCoordinator, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
         title = actionLink?.title ?? ""
-        context = coreData.viewContext
+        viewContext = contextProvider.viewContext
         self.entity = actionLink
         self.coordinator = coordinator
         keyboardPickers = entity?.keyboards.map(KeyboardPickerViewModel.init) ?? []
         schemes = (entity?.schemes).map(Array.init) ?? []
         super.init()
-        coreData.add(listener: self).store(in: &cancellables)
+        entityListenersManager.add(listener: self).store(in: &cancellables)
         $keyboardPickers.flatMap({ keyboards in
             Publishers
                 .MergeMany(keyboards.map(\.objectWillChange))
@@ -105,7 +105,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             if title.isEmpty {
                 throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
             }
-            let entity = entity ?? ActionLink.insert(into: context)
+            let entity = entity ?? ActionLink.insert(into: viewContext)
             entity.title = title
             entity.removeAllSchemes()
             for scheme in schemes {
@@ -115,7 +115,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             entity.setRegexes(regexListItems)
             entity.variablesTransformations = variablesTransformations
             self.entity = entity
-            try context.journal.saveIfNeeded()
+            try viewContext.journal.saveIfNeeded()
             checkIsSaved()
             coordinator.dismissAndReturn(entity)
         }
@@ -145,6 +145,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     func updated(_ entity: ActionLink) {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
+        schemes = Array(entity.schemes)
         title = entity.title
     }
     

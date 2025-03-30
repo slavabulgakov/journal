@@ -4,19 +4,16 @@ import SwiftUI
 
 @MainActor
 final class ScreenFactory {
-    let coreData: CoreData
-    private let externalContent: ExternalContent
-    private var context: NSManagedObjectContext { coreData.viewContext }
+    let serviceLocator: ServiceLocator
 
-    init(_ coreData: CoreData, externalContent: ExternalContent) {
-        self.coreData = coreData
-        self.externalContent = externalContent
+    init(_ serviceLocator: ServiceLocator) {
+        self.serviceLocator = serviceLocator
     }
 
     func makeFoldersListView() -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
-            let viewModel = FoldersListViewModel(context, coordinator: coordinator)
+            let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
             let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
                 .withAddToolbarButton(onTap: viewModel.add)
             return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: SearchAllNotesFetchRequestFactory())
@@ -26,7 +23,7 @@ final class ScreenFactory {
     func makeOpenFolderNotesListView(_ folder: Folder) -> UIViewController {
         withPresenter(make: { presenter in
             let listView = makeOpenNotesListView(folder, presenter: presenter)
-            let factory = SearchFolderNotesFetchRequestFactory(folder: folder)
+            let factory = SearchFolderNotesFetchRequestFactory(folder)
             return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory)
         })
     }
@@ -42,11 +39,7 @@ final class ScreenFactory {
     private func makeOpenNotesListView(_ folder: Folder?, presenter: Presenter) -> some View {
         let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
         let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder)
-        let notesViewModel = NotesListViewModel(
-            coreData,
-            coordinator: coordinator,
-            strategy: strategy
-        )
+        let notesViewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: coordinator, strategy)
         presenter.title = notesViewModel.title
         return ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
             .withAddToolbarButton(onTap: notesViewModel.add)
@@ -55,7 +48,7 @@ final class ScreenFactory {
     func makeTrashView() -> UIViewController {
         withPresenter(make: { presenter in
             let coordinator = TrashViewCoordinator(presenter, screenFactory: self)
-            let viewModel = TrashViewModel(coreData.viewContext, coordinator: coordinator)
+            let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title
             let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
             let factory = SearchTrashNotesFetchRequestFactory()
@@ -73,7 +66,7 @@ final class ScreenFactory {
     private func makeSearchController(_ screenRootPresenter: Presenter, factory: some SearchNotesFetchRequestFactory) -> UISearchController {
         let coordinator = SearchViewCoordinator(screenRootPresenter, screenFactory: self)
         let searchTextSource = SearchTextSource()
-        let searchViewModel = SearchViewModel(coreData, searchTextSource: searchTextSource, coordinator: coordinator, factory: factory)
+        let searchViewModel = serviceLocator.make(factory: SearchViewModel.init, parameters: searchTextSource, coordinator, factory)
         let searchController = UISearchController(searchResultsController: SearchViewController(searchViewModel))
         searchController.searchBar.placeholder = "Search notes"
         searchController.searchBar.delegate = searchTextSource
@@ -86,11 +79,7 @@ final class ScreenFactory {
         withPresenter(make: { presenter in
             let coordinator = NotesListViewCoordinator(presenter, screenFactory: self, onFinish: selectNote)
             let strategy = NotesListViewModel.PickNoteStrategy(coordinator: coordinator)
-            let notesViewModel = NotesListViewModel(
-                coreData,
-                coordinator: coordinator,
-                strategy: strategy
-            )
+            let notesViewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: coordinator, strategy)
             presenter.title = notesViewModel.title
             return ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
                 .withAddToolbarButton(onTap: notesViewModel.add)
@@ -100,7 +89,7 @@ final class ScreenFactory {
     func makeEditNoteView(_ note: Note) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
-            let strategy = NoteViewModel.OpenNoteStrategy(coreData, note: note, coordinator: coordinator, externalContent: externalContent)
+            let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, coordinator)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
@@ -110,7 +99,7 @@ final class ScreenFactory {
     func makeAddNoteView(_ folder: Folder?, onAdded: @escaping (Note) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = NoteViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
-            let strategy = NoteViewModel.AddNoteStrategy(context, folder: folder, coordinator: coordinator, externalContent: externalContent)
+            let strategy = serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, coordinator)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
             return NoteView(viewModel: noteViewModel)
@@ -129,11 +118,7 @@ final class ScreenFactory {
     func makeFolderView(_ folder: Folder?, onEdited: @escaping (Folder) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = FolderViewCoordinator(presenter, screenFactory: self, onFinish: onEdited)
-            let viewModel = FolderViewModel(
-                coreData.viewContext,
-                coordinator: coordinator, 
-                folder: folder
-            )
+            let viewModel = serviceLocator.make(factory: FolderViewModel.init, parameters: coordinator, folder)
             presenter.title = viewModel.folderName
             return FolderView(viewModel: viewModel)
         }
@@ -142,7 +127,7 @@ final class ScreenFactory {
     func makeActionLinksView() -> UIViewController {
         withPresenter { presenter in
             let coordinator = ActionLinksListViewCoordinator(presenter, screenFactory: self)
-            let viewModel = ActionLinksListViewModel(context, coordinator: coordinator)
+            let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title
             return ListView<ActionLinksListViewModel, ActionLinkListItemView>(viewModel: viewModel)
                 .withAddToolbarButton(onTap: viewModel.add)
@@ -152,7 +137,7 @@ final class ScreenFactory {
     func makeActionLinkView(_ actionLink: ActionLink?, isEditMode: Bool, onAdded: @escaping (ActionLink) -> Void) -> UIViewController {
         withPresenter { presenter in
             let coordinator = ActionLinkViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
-            let viewModel = ActionLinkViewModel(coreData, actionLink: actionLink, coordinator: coordinator)
+            let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: actionLink, coordinator)
             presenter.title = viewModel.title
             return ActionLinkView(viewModel: viewModel, isEditMode: isEditMode)
         }

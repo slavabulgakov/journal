@@ -5,12 +5,12 @@ final class FolderViewModel: BaseViewModel {
     var templateName: String { template?.title ?? "No template" }
     var isRemoveTemplateButtonShown: Bool { template != nil }
     private let coordinator: FolderViewCoordinator
-    private let context: NSManagedObjectContext
+    private let viewContext: NSManagedObjectContext
     private var folder: Folder?
     @Published var template: Note?
 
-    init(_ context: NSManagedObjectContext, coordinator: FolderViewCoordinator, folder: Folder?) {
-        self.context = context
+    init(coordinator: FolderViewCoordinator, folder: Folder?, contextProvider: ContextProvider) {
+        viewContext = contextProvider.viewContext
         self.coordinator = coordinator
         self.folder = folder
         folderName = folder?.title ?? "New folder"
@@ -19,9 +19,9 @@ final class FolderViewModel: BaseViewModel {
 
     func save() {
         run { () throws(JournalError) in
-            let entity = self.folder ?? Folder.insert(into: context)
+            let entity = self.folder ?? Folder.insert(into: viewContext)
             entity.change(title: folderName, template: template)
-            try context.journal.saveIfNeeded()
+            try viewContext.journal.saveIfNeeded()
             coordinator.dismissAndReturn(entity)
         }
     }

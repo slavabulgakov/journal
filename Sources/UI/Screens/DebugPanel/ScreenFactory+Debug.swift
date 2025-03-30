@@ -6,7 +6,7 @@ extension ScreenFactory {
     func makeDebugPanel() -> UIViewController {
         let vc = withPresenter { presenter in
             let coordinator = DebugPanelViewCoordinatorImplementation(presenter, screenFactory: self)
-            let viewModel = DebugPanelViewModel(coreData, coordinator: coordinator)
+            let viewModel = serviceLocator.make(factory: DebugPanelViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title
             return DebugPanelView(viewModel: viewModel)
         }
@@ -14,14 +14,15 @@ extension ScreenFactory {
     }
 
     func makeDebugDuplicationView() -> UIViewController {
-        let viewModel = DebugDuplicationViewModel(coreData.viewContext)
+        let viewModel = serviceLocator.make(factory: DebugDuplicationViewModel.init)
         let listView = ListView<DebugDuplicationViewModel, DebugDuplicationListItemView>(viewModel: viewModel)
             .withToolbarButton(title: "Generate", onTap: viewModel.generate)
         return UIHostingController(rootView: listView)
     }
 
     func makePerfomanceView() -> UIViewController {
-        UIHostingController(rootView: DebugPerfomanceView(viewModel: DebugPerfomanceViewModel(coreData)))
+        let viewModel = serviceLocator.make(factory: DebugPerfomanceViewModel.init)
+        return UIHostingController(rootView: DebugPerfomanceView(viewModel: viewModel))
     }
 }
 #endif

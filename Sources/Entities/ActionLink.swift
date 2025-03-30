@@ -30,11 +30,12 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         return result
     }
     
-    lazy var schemes: Set<Scheme> = Set(schemesRaw.map(Scheme.init)) {
-        didSet { schemesRaw = makeShemesRaw() }
+    var schemes: Set<Scheme> {
+        get { Set(schemesRaw.map(Scheme.init)) }
+        set { schemesRaw = makeShemesRaw(from: newValue) }
     }
-    
-    private func makeShemesRaw() -> [String: String] {
+
+    private func makeShemesRaw(from schemes: Set<Scheme>) -> [String: String] {
         var result = [String: String]()
         for scheme in schemes {
             result[scheme.name] = scheme.urlPattern

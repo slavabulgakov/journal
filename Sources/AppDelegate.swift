@@ -8,7 +8,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     private var factory: ScreenFactory?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let factory = ScreenFactory(CoreData(), externalContent: PasteboardExternalContent())
+        let serviceManager = ServiceManager()
+        let externalContent = PasteboardExternalContent()
+        serviceManager.register(MainModule(currentAuthor: .mainApp, externalContent: externalContent))
+        serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
+        let factory = ScreenFactory(serviceManager)
         self.factory = factory
         let window = JournalWindow()
         window.rootViewController = factory.makeInitialViewController()

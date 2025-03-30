@@ -7,6 +7,7 @@ enum Constants {
     static let isCloudKitSyncDisabled = "is_cloud_kit_sync_disabled"
     static let isCloudKitSyncDisabledByProcessArgument = processEnvironmentVariable(for: "isCloudKitSyncDisabled") == "1"
     static let isSettingUpDefaultDBDisabled = processEnvironmentVariable(for: "isSettingUpDefaultDBDisabled") == "1"
+    static let hideLogPlace = processEnvironmentVariable(for: "hideLogPlace") == "1"
 #if DEBUG
     static let removeDeduplicatedRecordsInterval = TimeInterval(60)
 #else

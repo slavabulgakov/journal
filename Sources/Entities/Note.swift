@@ -33,7 +33,11 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
     }
     
     func reconnectRelationships(to winner: Note) {
-        if let folder, folder.notes.contains(self) {
+        for folder in templateForFolders where folder.deduplicated == nil {
+            folder.change(template: winner)
+        }
+
+        if let folder, folder.notes.contains(self), folder.deduplicated == nil {
             folder.remove(self)
             folder.insert(winner)
         }
