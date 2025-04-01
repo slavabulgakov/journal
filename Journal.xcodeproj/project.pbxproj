@@ -558,12 +558,10 @@
 				DED3FC902D90748C0045E9CE /* TimestampManager.swift */,
 				DE59E31E2D89585500E0810A /* TrashedNotesCleaner.swift */,
 				DEE6C0992D842E2900F4E86C /* ContextProvider.swift */,
-				764F8C852A24C4ED0078F237 /* EntityListener.swift */,
+				DE6E49812D9C464A001779C6 /* EntityListenersManager */,
 				DE8FB27C2B4A9C6B001E0318 /* DuplicatesEliminator.swift */,
 				DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */,
 				DE730A122B4D3245009EA7B3 /* PersistentContainerProvider.swift */,
-				DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */,
-				DE256E9F2B4DBC31001344CD /* EntityListenersManager.swift */,
 				DEA2FF552D70534500ED593A /* DataSyncer.swift */,
 			);
 			path = Services;
@@ -920,6 +918,15 @@
 			path = NotesListViewStrategy;
 			sourceTree = "<group>";
 		};
+		DE6E49812D9C464A001779C6 /* EntityListenersManager */ = {
+			isa = PBXGroup;
+			children = (
+				764F8C852A24C4ED0078F237 /* EntityListener.swift */,
+				DE256E9F2B4DBC31001344CD /* EntityListenersManager.swift */,
+			);
+			path = EntityListenersManager;
+			sourceTree = "<group>";
+		};
 		DE79BCBD2C4BD2DB0008B98B /* ShareExtension */ = {
 			isa = PBXGroup;
 			children = (
@@ -1125,6 +1132,7 @@
 		DEF777BD2B8E583C00E0A61E /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */,
 				DE8E402C2D7F4B0A00A37B7D /* TransactionAuthor.swift */,
 				DEF095732D997A8C00B922AB /* DateFormatter.swift */,
 				DEBFAD3B2D817EA30006C863 /* NSPersistentContainer+newBackgroundContext.swift */,
