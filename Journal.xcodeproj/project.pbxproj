@@ -927,6 +927,22 @@
 			path = EntityListenersManager;
 			sourceTree = "<group>";
 		};
+		DE6E49822D9C4857001779C6 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */,
+				DEBFAD3B2D817EA30006C863 /* NSPersistentContainer+newBackgroundContext.swift */,
+				DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */,
+				DEF4B5FD2AC41BC000A06A94 /* UserDefaults+appGroup.swift */,
+				DE0B81462B8A085E009D0030 /* Sequence+Scheme.swift */,
+				DEF777C02B8E590D00E0A61E /* Managed+Duplicatable.swift */,
+				DE4359912BBB2A1200061986 /* Managed+Duplicatable&Deletable.swift */,
+				DE2243372C406400007AB5FC /* String+Extensions */,
+				DE79BD152C4BF6660008B98B /* NSNotification.Name+Extension.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
 		DE79BCBD2C4BD2DB0008B98B /* ShareExtension */ = {
 			isa = PBXGroup;
 			children = (
@@ -1132,24 +1148,16 @@
 		DEF777BD2B8E583C00E0A61E /* Common */ = {
 			isa = PBXGroup;
 			children = (
-				DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */,
+				DE6E49822D9C4857001779C6 /* Extensions */,
 				DE8E402C2D7F4B0A00A37B7D /* TransactionAuthor.swift */,
 				DEF095732D997A8C00B922AB /* DateFormatter.swift */,
-				DEBFAD3B2D817EA30006C863 /* NSPersistentContainer+newBackgroundContext.swift */,
-				DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */,
 				DEF2FA802C5ECDD900302AEB /* ExternalContent */,
 				DE4770402A291CE1008B4602 /* JournalWindow.swift */,
-				DEF4B5FD2AC41BC000A06A94 /* UserDefaults+appGroup.swift */,
 				76B614562A0FE0E1002DC470 /* Log.swift */,
 				DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */,
-				DE0B81462B8A085E009D0030 /* Sequence+Scheme.swift */,
 				DE51DB492ABEF08A009B9E4B /* Constants.swift */,
 				DE20039F2B0ACA80002A6425 /* Duplicatable.swift */,
-				DEF777C02B8E590D00E0A61E /* Managed+Duplicatable.swift */,
 				DE43598F2BBB29A100061986 /* Deletable.swift */,
-				DE4359912BBB2A1200061986 /* Managed+Duplicatable&Deletable.swift */,
-				DE2243372C406400007AB5FC /* String+Extensions */,
-				DE79BD152C4BF6660008B98B /* NSNotification.Name+Extension.swift */,
 				DEF13F6E2C67EE5E00DB4FA3 /* AttachmentContent.swift */,
 			);
 			path = Common;
