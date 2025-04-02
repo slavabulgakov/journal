@@ -3,5 +3,4 @@
 * Indexing...
 * Analyzing...
 
-/Users/slavabulgakov/Developer/journal/journal/Sources/Common/Deletable.swift:4:9: warning: Property 'deletedByUser' is unused
-/Users/slavabulgakov/Developer/journal/journal/Sources/Common/Deletable.swift:5:10: warning: Function 'markAsDeletedByUser()' is unused
+* No unused code detected.
