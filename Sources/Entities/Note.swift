@@ -1,6 +1,6 @@
 import CoreData
 
-final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
+final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var deletedByUser: Date?
     @NSManaged fileprivate(set) var created: Date
@@ -24,6 +24,10 @@ final class Note: NSManagedObject, Managed, Duplicatable, Deletable {
         self.data = data
         let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: data)) 
         content = makeContent(title: title, fields: fields)
+    }
+
+    static var defaultPredicate: NSPredicate? {
+        .init(format: "\(Constants.deduplicatedFieldName) == nil AND \(Constants.deletedByUserFieldName) == nil")
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
