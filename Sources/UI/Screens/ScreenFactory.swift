@@ -161,14 +161,26 @@ final class ScreenFactory {
         })
     }
     
-    func makeInitialViewController() -> UIViewController {
-        let viewControllers = [makeMainView(), makeFoldersListView()]
+    func makeFoldersListViewNavigationController() -> UINavigationController {
+        makeNavigationController(stack: [makeMainView(), makeFoldersListView()])
+    }
+
+    func makeEditNoteViewNavigationController(_ note: Note) -> UINavigationController {
+        makeNavigationController(stack: [
+            makeMainView(),
+            makeFoldersListView(),
+            makeOpenAllNotesListView(),
+            makeEditNoteView(note)
+        ])
+    }
+
+    private func makeNavigationController(stack: [UIViewController]) -> UINavigationController {
         let nc = UINavigationController()
         nc.navigationBar.prefersLargeTitles = true
-        nc.setViewControllers(viewControllers, animated: false)
+        nc.setViewControllers(stack, animated: false)
         return nc
     }
-    
+
     func makeQuickLookPreviewController(url: URL) -> UIViewController {
         QuickLookPreviewController(url: url)
     }
