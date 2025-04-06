@@ -39,6 +39,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+        // Support format:
+        // journal://note?id=E621E1F8-C36C-495A-93FC-0C247A3E6E5F
+
         do throws(JournalError) {
             let components = try URLComponents(url: url, resolvingAgainstBaseURL: false).unwrap()
             guard components.host == "note" else { throw JournalError.unexpected() }
