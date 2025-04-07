@@ -49,10 +49,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             let query = try queryItems.first(where: { $0.name == "id" }).unwrap()
             let id = try query.value.unwrap()
             let uuid = try UUID(uuidString: id).unwrap()
-            let request = Note.makeBaseFetchRequest(format: "%K == %@", args: #keyPath(Note.id), uuid as CVarArg)
             let viewContext = serviceLocator.get(ContextProvider.self).viewContext
-            let results = try viewContext.journal.fetch(request)
-            let note = try results.first.unwrap()
+            let note = try Note.findOrFetch(in: viewContext, id: uuid).unwrap()
             window?.rootViewController = factory.makeEditNoteViewNavigationController(note)
             return true
         } catch {
