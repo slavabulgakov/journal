@@ -169,7 +169,6 @@ final class ScreenFactory {
         makeNavigationController(stack: [
             makeMainView(),
             makeFoldersListView(),
-            makeOpenAllNotesListView(),
             makeEditNoteView(note)
         ])
     }
