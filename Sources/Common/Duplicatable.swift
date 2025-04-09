@@ -13,7 +13,7 @@ extension Duplicatable {
     func deduplicate(_ backgroundContext: NSManagedObjectContext) throws(JournalError) {
         let entityName = try entity.name.unwrap()
         let fetchRequest = NSFetchRequest<Self>(entityName: entityName)
-        fetchRequest.predicate = NSPredicate(format: "id == %@", id as CVarArg)
+        fetchRequest.predicate = NSPredicate(format: "%K == %@", Constants.DuplicatableFieldNames.id, id as CVarArg)
         fetchRequest.sortDescriptors = [NSSortDescriptor(key: "created", ascending: true)]
         var duplicates = try backgroundContext.journal.fetch(fetchRequest)
         guard duplicates.count > 1, let index = duplicates.firstIndex(where: { $0.deduplicated == nil }) else { return }
@@ -24,5 +24,12 @@ extension Duplicatable {
             log(log: "Delete duplicate of `\(entityName)` with id \(id)")
             duplicate.markAsDeduplicated()
         }
+    }
+}
+
+extension Constants {
+    enum DuplicatableFieldNames {
+        static let deduplicated = "deduplicated"
+        static let id = "id"
     }
 }

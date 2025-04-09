@@ -119,7 +119,7 @@ final class DuplicatesEliminator {
     }
 
     private func removeDeduplicatedRecords(before date: Date, context: NSManagedObjectContext) throws(JournalError) {
-        let predicate = NSPredicate(format: "\(Constants.deduplicatedFieldName) != nil AND \(Constants.deduplicatedFieldName) < %@", date as CVarArg)
+        let predicate = NSPredicate(format: "\(Constants.DuplicatableFieldNames.deduplicated) != nil AND \(Constants.DuplicatableFieldNames.deduplicated) < %@", date as CVarArg)
         let duplicatableEntities = try persistentContainer.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: predicate)
         duplicatableEntities.forEach(context.delete)
         try context.journal.saveIfNeeded()

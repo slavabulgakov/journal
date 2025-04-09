@@ -27,7 +27,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     }
 
     static var defaultPredicate: NSPredicate? {
-        .init(format: "\(Constants.deduplicatedFieldName) == nil AND \(Constants.deletedByUserFieldName) == nil")
+        .init(format: "\(Constants.DuplicatableFieldNames.deduplicated) == nil AND \(#keyPath(Note.deletedByUser)) == nil")
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {

@@ -55,4 +55,29 @@ extension Managed {
         request.predicate = predicate
         return request
     }
+
+    static func findOrFetch(in context: NSManagedObjectContext, matching predicate: NSPredicate) throws(JournalError) -> Self? {
+        if let object = materializedObject(in: context, matching: predicate) {
+            return object
+        }
+        return try fetch(in: context) { request in
+            request.predicate = predicate
+            request.returnsObjectsAsFaults = false
+            request.fetchLimit = 1
+        }.first
+    }
+
+    static func materializedObject(in context: NSManagedObjectContext, matching predicate: NSPredicate) -> Self? {
+        for object in context.registeredObjects where !object.isFault {
+            guard let result = object as? Self, predicate.evaluate(with: result) else { continue }
+            return result
+        }
+        return nil
+    }
+
+    static func fetch(in context: NSManagedObjectContext, configurationBlock: (NSFetchRequest<Self>) -> ()) throws(JournalError) -> [Self] {
+        let request = NSFetchRequest<Self>(entityName: String(describing: self))
+        configurationBlock(request)
+        return try context.journal.fetch(request)
+    }
 }

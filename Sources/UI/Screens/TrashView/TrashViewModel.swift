@@ -35,6 +35,6 @@ final class TrashViewModel: BaseViewModel, ListViewModel {
     }
 
     func makeFetchRequest() -> NSFetchRequest<Note> {
-        Note.makeBaseFetchRequest(format: "\(Constants.deduplicatedFieldName) == nil AND \(Constants.deletedByUserFieldName) != nil")
+        Note.makeBaseFetchRequest(format: "\(Constants.DuplicatableFieldNames.deduplicated) == nil AND \(#keyPath(Note.deletedByUser)) != nil")
     }
 }

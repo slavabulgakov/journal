@@ -31,7 +31,7 @@ final class TrashedNotesCleaner {
     private static func deleteExpiredTrashedNotes(_ contextProvider: ContextProvider) async {
         let interval: TimeInterval = -30 * 24 * 60 * 60
         let deleteDate = Date(timeIntervalSinceNow: interval)
-        let request = Note.makeBaseFetchRequest(format: "\(Constants.deletedByUserFieldName) <= %@", args: deleteDate as CVarArg)
+        let request = Note.makeBaseFetchRequest(format: "\(#keyPath(Note.deletedByUser)) <= %@", args: deleteDate as CVarArg)
         let backgroundContext = contextProvider.makeNewBackgroundContext()
         do {
             try await backgroundContext.journal.perform { () throws(JournalError) in
