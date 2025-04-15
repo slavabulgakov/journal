@@ -48,15 +48,11 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         delegate?.delete(self)
     }
 
-    var isPasteButtonShown: Bool {
+    var showImportButton: Bool {
         switch kind {
-        case .actionLink(let link):
-            return isPasteButtonShown(for: link) && externalContent.hasContentConforming(TextRequest())
-        case .attachment:
-            return externalContent.hasContentConforming(FilesRequest())
-        case .text, .note:
-            return externalContent.hasContentConforming(TextRequest())
-        case .number, .unsupported:
+        case .actionLink:
+            return true
+        case .attachment, .text, .note, .number, .unsupported:
             return false
         }
     }

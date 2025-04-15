@@ -14,7 +14,7 @@ struct EditFieldView: View {
                 Divider()
                 makeValueView()
             }
-            if viewModel.isPasteButtonShown {
+            if viewModel.showImportButton {
                 Button(
                     action: viewModel.paste,
                     label: { Image(systemName: "square.and.arrow.down") }

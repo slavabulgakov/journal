@@ -8,7 +8,7 @@ extension EditFieldView {
             if let fileName = viewModel.value?.fileName {
                 Text(fileName)
             } else {
-                EmptyView()
+                Text("Empty").foregroundStyle(.gray)
             }
         }
     }
