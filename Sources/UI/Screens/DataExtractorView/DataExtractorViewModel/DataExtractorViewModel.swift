@@ -3,6 +3,12 @@ import Combine
 import SwiftUI
 
 final class DataExtractorViewModel: BaseViewModel {
+    enum Mode {
+        case fieldPicker
+        case text
+        case web
+    }
+    let data: Data
     @Published var text = "" {
         didSet {
             onChangeValues()
@@ -18,11 +24,11 @@ final class DataExtractorViewModel: BaseViewModel {
             }
         }
     }
-    @Published var isTextViewShown = true
+    @Published var mode: Mode = .fieldPicker
     @Published var currentURL: URL? {
         didSet {
             if currentURL != nil {
-                isTextViewShown = false
+                mode = .web
             }
             onChangeValues()
         }
@@ -46,15 +52,15 @@ final class DataExtractorViewModel: BaseViewModel {
         isVariablesListScrollHidden ? "chevron.down" : "chevron.up"
     }
     var isVariablesButtonDisabled: Bool { variableViewModels.isEmpty }
-    var textViewButtonSystemIconName: String { isTextViewShown ? "safari" : "text.alignleft" }
+    var textViewButtonSystemIconName: String { mode != .web ? "safari" : "text.alignleft" }
     private let actionLink: ActionLink
     private let coordinator: BaseModalCoordinator<[String: String]>
     private var cancellables = [AnyCancellable]()
 
-    init(actionLink: ActionLink, coordinator: BaseModalCoordinator<[String: String]>, text: String) {
+    init(actionLink: ActionLink, coordinator: BaseModalCoordinator<[String: String]>, data: Data) {
         self.actionLink = actionLink
         self.coordinator = coordinator
-        self.text = text
+        self.data = data
         super.init()
         onChangeValues()
     }

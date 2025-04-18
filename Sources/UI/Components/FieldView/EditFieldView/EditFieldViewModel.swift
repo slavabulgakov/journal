@@ -63,13 +63,12 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         return regexes.intersection(schemes).count > 0
     }
 
-    func paste() {
+    func importValue() {
         Task {
             await run { () throws(JournalError) in
                 switch kind {
                 case .actionLink(let actionLinkValue):
-                    let text = try await externalContent.load(TextRequest())
-                    showDataExtractor(for: actionLinkValue, text: text)
+                    showDataExtractor(for: actionLinkValue)
                 case .attachment(let value):
                     let content = try await externalContent.load(FilesRequest())
                     value.addAttachment(content)
@@ -82,8 +81,8 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
-    private func showDataExtractor(for actionLinkValue: Kind.ActionLinkValue, text: String) {
-        delegate?.showDataExtractor(actionLink: actionLinkValue.link, text: text, onExtracted: { result in
+    private func showDataExtractor(for actionLinkValue: Kind.ActionLinkValue) {
+        delegate?.showDataExtractor(actionLink: actionLinkValue.link, onExtracted: { result in
             for (variable, value) in result {
                 actionLinkValue.values.first(where: { $0.variable == variable })?.value = value
             }
