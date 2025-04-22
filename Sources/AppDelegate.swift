@@ -10,8 +10,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let serviceManager = ServiceManager()
         serviceLocator = serviceManager
-        let externalContent = PasteboardExternalContent()
-        serviceManager.register(MainModule(currentAuthor: .mainApp, externalContent: externalContent))
+        serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         factory = ScreenFactory(serviceLocator)
         let window = JournalWindow()

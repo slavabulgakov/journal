@@ -2,10 +2,8 @@ import CoreData
 
 struct MainModule: Module {
     let currentAuthor: TransactionAuthor
-    let externalContent: ExternalContent
 
     func registerDependencies(in sm: ServiceManager) {
-        sm.register(service: externalContent as ExternalContent)
         sm.register { _ in JournalFileManager() }
         sm.register { locator in
             let provider = PersistentContainerProvider(locator.get(), currentAuthor: currentAuthor)

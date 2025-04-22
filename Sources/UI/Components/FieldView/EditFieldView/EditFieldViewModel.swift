@@ -3,7 +3,6 @@ import CoreData
 import PhotosUI
 
 final class EditFieldViewModel: BaseViewModel, Identifiable {
-    let externalContent: ExternalContent
     let viewContext: NSManagedObjectContext
     @Published var kind: Kind
     @Published var title: String
@@ -11,12 +10,10 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     private weak var delegate: EditFieldViewModelDelegate?
 
     init(
-        externalContent: ExternalContent,
         field: Field,
         viewContext: NSManagedObjectContext,
         delegate: EditFieldViewModelDelegate
     ) throws(JournalError) {
-        self.externalContent = externalContent
         self.id = field.id
         self.title = field.title
         kind = try Kind(field.kind, viewContext: viewContext)
@@ -26,7 +23,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     }
 
     init(
-        externalContent: ExternalContent,
         kind: Kind,
         title: String,
         viewContext: NSManagedObjectContext,
@@ -34,7 +30,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
     ) {
         id = UUID()
         self.title = title
-        self.externalContent = externalContent
         self.kind = kind
         self.viewContext = viewContext
         self.delegate = delegate
@@ -57,25 +52,14 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
-    private func isPasteButtonShown(for link: Kind.ActionLinkValue) -> Bool {
-        let regexes = Set(link.link.regexes.flatMap(\.namedCapturingGroup))
-        let schemes = link.link.schemes.flatMap(\.urlPattern.variables)
-        return regexes.intersection(schemes).count > 0
-    }
-
     func importValue() {
         Task {
             await run { () throws(JournalError) in
                 switch kind {
                 case .actionLink(let actionLinkValue):
                     showDataExtractor(for: actionLinkValue)
-                case .attachment(let value):
-                    let content = try await externalContent.load(FilesRequest())
-                    value.addAttachment(content)
-                case .text(let valueViewMode), .note(let valueViewMode):
-                    valueViewMode.value = try await externalContent.load(TextRequest())
-                case .number, .unsupported:
-                    return
+                case .attachment, .text, .note, .number, .unsupported:
+                    throw JournalError.unexpected()
                 }
             }
         }

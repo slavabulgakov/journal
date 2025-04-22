@@ -42,14 +42,12 @@ extension NoteViewModel {
 
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
-        private let externalContent: ExternalContent
 
-        init(title: String, data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinator, externalContent: ExternalContent) {
+        init(title: String, data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinator) {
             self.title = title
             self.input = data
             self.viewContext = viewContext
             self.coordinator = coordinator
-            self.externalContent = externalContent
         }
 
         func loadFields() {
@@ -59,7 +57,7 @@ extension NoteViewModel {
                     return
                 }
                 fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input)).map({ field throws(JournalError) in
-                    try EditFieldViewModel(externalContent: externalContent, field: field, viewContext: viewContext, delegate: self)
+                    try EditFieldViewModel(field: field, viewContext: viewContext, delegate: self)
                 })
             }
         }
@@ -86,7 +84,7 @@ extension NoteViewModel {
         private func makeAddFieldCommand(id: String, name: String, makeKind: @escaping (NSManagedObjectContext) -> EditFieldViewModel.Kind) -> MenuCommand {
             MenuCommand(id: id, name: name, action: { [weak self] in
                 guard let self else { return }
-                let field = EditFieldViewModel(externalContent: externalContent, kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
+                let field = EditFieldViewModel(kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
                 fields.append(field)
             })
         }

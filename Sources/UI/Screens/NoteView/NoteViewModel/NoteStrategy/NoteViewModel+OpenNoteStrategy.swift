@@ -8,7 +8,6 @@ extension NoteViewModel {
         var isCancelButtonShown: Bool { mode.value.isEditMode }
         var entity: Note? { note }
         private let coordinator: NoteViewCoordinator
-        private let externalContent: ExternalContent
         private let viewContext: NSManagedObjectContext
         private var note: Note
         private var cancellable: AnyCancellable?
@@ -17,12 +16,10 @@ extension NoteViewModel {
             note: Note,
             coordinator: NoteViewCoordinator,
             entityListenersManager: EntityListenersManager,
-            contextProvider: ContextProvider,
-            externalContent: ExternalContent
+            contextProvider: ContextProvider
         ) {
             self.note = note
             self.coordinator = coordinator
-            self.externalContent = externalContent
             viewContext = contextProvider.viewContext
             mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator)))
             cancellable = entityListenersManager.add(listener: self)
@@ -45,7 +42,7 @@ extension NoteViewModel {
         }
 
         func edit() {
-            mode.value = .edit(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator, externalContent: externalContent))
+            mode.value = .edit(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
 
         func save() throws(JournalError) {
