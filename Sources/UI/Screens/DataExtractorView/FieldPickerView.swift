@@ -15,14 +15,12 @@ struct FieldPickerView: View {
     var body: some View {
         List {
             ForEach(fields, id: \.id) { field in
-                Button(action: {
-                    coordinator?.showDataExtractor(text: field.value)
-                }, label: {
-                    VStack(alignment: .leading) {
-                        Text(field.title)
+                VStack(alignment: .leading) {
+                    Text(field.title)
+                    Button(action: { coordinator?.showDataExtractor(text: field.value) }) {
                         Text(field.value)
                     }
-                })
+                }
             }
         }
         .onAppear {
