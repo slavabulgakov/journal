@@ -27,15 +27,9 @@ struct DataExtractorView: View {
                 }
             }
             Divider()
-            switch viewModel.mode {
-            case .fieldPicker:
-                FieldPickerView(data: viewModel.data, onFieldPicked: {
-                    viewModel.text = $0
-                    viewModel.mode = .text
-                })
-            case .text:
+            if viewModel.isTextViewShown {
                 TextView(text: $viewModel.text, selectedURL: $viewModel.currentURL, isEditable: false)
-            case .web:
+            } else {
                 WebView(url: $viewModel.currentURL, onContentChange: { viewModel.webViewContent = $0 })
             }
         }
@@ -43,32 +37,12 @@ struct DataExtractorView: View {
         .animation(.default, value: viewModel.variablesListHeight)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                if viewModel.mode != .fieldPicker {
-                    Button(action: {
-                        if viewModel.mode == .text {
-                            viewModel.mode = .web
-                        } else {
-                            viewModel.mode = .text
-                        }
-                    }, label: {
-                        Image(systemName: viewModel.textViewButtonSystemIconName)
-                    })
-                }
+                Button(action: { viewModel.isTextViewShown.toggle() }, label: {
+                    Image(systemName: viewModel.textViewButtonSystemIconName)
+                })
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done", action: viewModel.done)
-            }
-            ToolbarItem(placement: .navigationBarLeading) {
-                if viewModel.mode == .fieldPicker {
-                    Button("Cancel", action: viewModel.cancel)
-                } else {
-                    Button(action: { viewModel.mode = .fieldPicker }, label: {
-                        HStack {
-                            Image(systemName: "chevron.backward")
-                            Text("Back")
-                        }
-                    })
-                }
             }
         })
         .errorAlert(error: $viewModel.error)

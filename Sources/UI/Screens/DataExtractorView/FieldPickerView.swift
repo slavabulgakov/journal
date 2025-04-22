@@ -1,16 +1,22 @@
 import SwiftUI
 
+@MainActor
+protocol FieldPickerViewCoordinator: AnyObject {
+    func showDataExtractor(text: String)
+    func dismiss()
+}
+
 struct FieldPickerView: View {
     @State var fields = [FieldPickerItem]()
     @State var error: Error?
     let data: Data
-    var onFieldPicked: (String) -> Void
+    weak var coordinator: FieldPickerViewCoordinator?
 
     var body: some View {
         List {
             ForEach(fields, id: \.id) { field in
                 Button(action: {
-                    onFieldPicked(field.value)
+                    coordinator?.showDataExtractor(text: field.value)
                 }, label: {
                     VStack(alignment: .leading) {
                         Text(field.title)
@@ -26,6 +32,13 @@ struct FieldPickerView: View {
                 self.error = error
             }
         }
+        .toolbar(content: {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button("Cancel", action: {
+                    coordinator?.dismiss()
+                })
+            }
+        })
         .errorAlert(error: $error)
     }
 }

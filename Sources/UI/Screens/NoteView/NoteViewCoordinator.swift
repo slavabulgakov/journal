@@ -1,6 +1,8 @@
 import Foundation
 
 final class NoteViewCoordinator: BaseModalCoordinator<Note> {
+    private var coordinator: ImportDataCoordinator?
+    
     func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
         presenter.present(screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onFinish))
     }
@@ -10,6 +12,11 @@ final class NoteViewCoordinator: BaseModalCoordinator<Note> {
     }
 
     func showDataExtractor(actionLink: ActionLink, data: Data, onFill: @escaping ([String: String]) -> Void) {
-        presenter.present(screenFactory.makeDataExtractorView(actionLink: actionLink, data: data, onFill: onFill))
+        let nc = presenter.source!.navigationController! // будет исправлено в https://trello.com/c/ftciIFHE
+        coordinator = ImportDataCoordinator(navigationController: nc, screenFactory: screenFactory, actionLink: actionLink, data: data, onFinish: { [weak self] in
+            onFill($0)
+            self?.coordinator = nil
+        })
+        coordinator?.start()
     }
 }

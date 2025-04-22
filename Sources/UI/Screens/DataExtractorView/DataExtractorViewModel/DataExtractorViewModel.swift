@@ -3,12 +3,6 @@ import Combine
 import SwiftUI
 
 final class DataExtractorViewModel: BaseViewModel {
-    enum Mode {
-        case fieldPicker
-        case text
-        case web
-    }
-    let data: Data
     @Published var text = "" {
         didSet {
             onChangeValues()
@@ -24,11 +18,11 @@ final class DataExtractorViewModel: BaseViewModel {
             }
         }
     }
-    @Published var mode: Mode = .fieldPicker
+    @Published var isTextViewShown = true
     @Published var currentURL: URL? {
         didSet {
             if currentURL != nil {
-                mode = .web
+                isTextViewShown = false
             }
             onChangeValues()
         }
@@ -52,15 +46,15 @@ final class DataExtractorViewModel: BaseViewModel {
         isVariablesListScrollHidden ? "chevron.down" : "chevron.up"
     }
     var isVariablesButtonDisabled: Bool { variableViewModels.isEmpty }
-    var textViewButtonSystemIconName: String { mode != .web ? "safari" : "text.alignleft" }
+    var textViewButtonSystemIconName: String { isTextViewShown ? "safari" : "text.alignleft" }
     private let actionLink: ActionLink
-    private let coordinator: BaseModalCoordinator<[String: String]>
+    private weak var coordinator: DataExtractorViewCoordinator?
     private var cancellables = [AnyCancellable]()
 
-    init(actionLink: ActionLink, coordinator: BaseModalCoordinator<[String: String]>, data: Data) {
+    init(actionLink: ActionLink, coordinator: DataExtractorViewCoordinator, text: String) {
         self.actionLink = actionLink
         self.coordinator = coordinator
-        self.data = data
+        self.text = text
         super.init()
         onChangeValues()
     }
@@ -70,11 +64,7 @@ final class DataExtractorViewModel: BaseViewModel {
             guard let value = viewModel.selectedValue.value else { return nil }
             return (viewModel.variable, value)
         })
-        coordinator.dismissAndReturn(Dictionary(result, uniquingKeysWith: { first, _ in first }))
-    }
-
-    func cancel() {
-        coordinator.dismiss()
+        coordinator?.dismissAndReturn(Dictionary(result, uniquingKeysWith: { first, _ in first }))
     }
 
     func toggleVariableButtonVisibility() {

@@ -105,12 +105,18 @@ final class ScreenFactory {
             return NoteView(viewModel: noteViewModel)
         }
     }
+    
+    func makeFieldPickerView(data: Data, coordinator: FieldPickerViewCoordinator) -> UIViewController {
+        withPresenter { presenter in
+            presenter.title = "FieldPickerView"
+            return FieldPickerView(data: data, coordinator: coordinator)
+        }
+    }
 
-    func makeDataExtractorView(actionLink: ActionLink, data: Data, onFill: @escaping ([String: String]) -> Void) -> UIViewController {
+    func makeDataExtractorView(actionLink: ActionLink, text: String, coordinator: DataExtractorViewCoordinator) -> UIViewController {
         withPresenter { presenter in
             presenter.title = "DataExtractorView"
-            let coordinator = BaseModalCoordinator<[String: String]>(presenter, screenFactory: self, onFinish: onFill)
-            let viewModel = DataExtractorViewModel(actionLink: actionLink, coordinator: coordinator, data: data)
+            let viewModel = DataExtractorViewModel(actionLink: actionLink, coordinator: coordinator, text: text)
             return DataExtractorView(viewModel: viewModel)
         }
     }
