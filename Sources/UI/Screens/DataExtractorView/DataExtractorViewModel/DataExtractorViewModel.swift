@@ -48,10 +48,10 @@ final class DataExtractorViewModel: BaseViewModel {
     var isVariablesButtonDisabled: Bool { variableViewModels.isEmpty }
     var textViewButtonSystemIconName: String { isTextViewShown ? "safari" : "text.alignleft" }
     private let actionLink: ActionLink
-    private let coordinator: BaseModalCoordinator<[String: String]>
+    private weak var coordinator: DataExtractorViewCoordinator?
     private var cancellables = [AnyCancellable]()
 
-    init(actionLink: ActionLink, coordinator: BaseModalCoordinator<[String: String]>, text: String) {
+    init(actionLink: ActionLink, coordinator: DataExtractorViewCoordinator, text: String) {
         self.actionLink = actionLink
         self.coordinator = coordinator
         self.text = text
@@ -64,11 +64,7 @@ final class DataExtractorViewModel: BaseViewModel {
             guard let value = viewModel.selectedValue.value else { return nil }
             return (viewModel.variable, value)
         })
-        coordinator.dismissAndReturn(Dictionary(result, uniquingKeysWith: { first, _ in first }))
-    }
-
-    func cancel() {
-        coordinator.dismiss()
+        coordinator?.dismissAndReturn(Dictionary(result, uniquingKeysWith: { first, _ in first }))
     }
 
     func toggleVariableButtonVisibility() {

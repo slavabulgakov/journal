@@ -44,9 +44,6 @@ struct DataExtractorView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done", action: viewModel.done)
             }
-            ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: viewModel.cancel)
-            }
         })
         .errorAlert(error: $viewModel.error)
     }
