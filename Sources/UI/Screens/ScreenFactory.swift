@@ -158,30 +158,11 @@ final class ScreenFactory {
         }
     }
 
-    func makeMainView() -> UIViewController {
-        withPresenter(make: { presenter in
-            let coordinator = MainListViewCoordinator(presenter, screenFactory: self)
-            let mainViewModel = MainListViewModel(coordinator: coordinator)
-            presenter.title = mainViewModel.title
-            return MainListView(viewModel: mainViewModel)
-        })
+    func makeMainListView(coordinator: MainListViewCoordinator) -> UIViewController {
+        let mainListViewModel = MainListViewModel(coordinator: coordinator)
+        return UIHostingController(rootView: MainListView(viewModel: mainListViewModel), title: mainListViewModel.title)
     }
     
-    func makeEditNoteViewNavigationController(_ note: Note) -> UINavigationController {
-        makeNavigationController(stack: [
-            makeMainView(),
-            makeFoldersListView(),
-            makeEditNoteView(note)
-        ])
-    }
-
-    private func makeNavigationController(stack: [UIViewController]) -> UINavigationController {
-        let nc = UINavigationController()
-        nc.navigationBar.prefersLargeTitles = true
-        nc.setViewControllers(stack, animated: false)
-        return nc
-    }
-
     func makeQuickLookPreviewController(url: URL) -> UIViewController {
         QuickLookPreviewController(url: url)
     }

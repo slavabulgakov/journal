@@ -1,13 +1,20 @@
-final class MainListViewCoordinator: BaseCoordinator {
+@MainActor
+protocol MainListViewCoordinator {
+    func showFoldersList()
+    func showActionLinks()
+    func showTrash()
+}
+
+extension RootCoordinator: MainListViewCoordinator {
     func showFoldersList() {
-        presenter.show(screenFactory.makeFoldersListView())
+        navigationController.pushViewController(screenFactory.makeFoldersListView(), animated: true)
     }
 
     func showActionLinks() {
-        presenter.show(screenFactory.makeActionLinksView())
+        navigationController.pushViewController(screenFactory.makeActionLinksView(), animated: true)
     }
 
     func showTrash() {
-        presenter.show(screenFactory.makeTrashView())
+        navigationController.pushViewController(screenFactory.makeTrashView(), animated: true)
     }
 }

@@ -2,8 +2,8 @@ import UIKit
 
 @MainActor
 final class RootCoordinator {
-    private let navigationController: UINavigationController
-    private let screenFactory: ScreenFactory
+    let navigationController: UINavigationController
+    let screenFactory: ScreenFactory
     
     init(navigationController: UINavigationController, screenFactory: ScreenFactory) {
         self.navigationController = navigationController
@@ -11,7 +11,16 @@ final class RootCoordinator {
     }
     
     func start() {
-        let stack = [screenFactory.makeMainView(), screenFactory.makeFoldersListView()]
+        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListView()]
+        navigationController.setViewControllers(stack, animated: false)
+    }
+    
+    func show(_ note: Note) {
+        let stack = [
+            screenFactory.makeMainListView(coordinator: self),
+            screenFactory.makeFoldersListView(),
+            screenFactory.makeEditNoteView(note)
+        ]
         navigationController.setViewControllers(stack, animated: false)
     }
 }
