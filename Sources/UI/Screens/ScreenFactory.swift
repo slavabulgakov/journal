@@ -167,10 +167,6 @@ final class ScreenFactory {
         })
     }
     
-    func makeFoldersListViewNavigationController() -> UINavigationController {
-        makeNavigationController(stack: [makeMainView(), makeFoldersListView()])
-    }
-
     func makeEditNoteViewNavigationController(_ note: Note) -> UINavigationController {
         makeNavigationController(stack: [
             makeMainView(),
