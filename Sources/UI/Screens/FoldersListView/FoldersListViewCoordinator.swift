@@ -1,13 +1,23 @@
-final class FoldersListViewCoordinator: BaseCoordinator {
+import UIKit
+
+@MainActor
+protocol FoldersListViewCoordinator {
+    func showNotes(for folder: Folder)
+    func showAllNotes()
+    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void)
+}
+
+extension RootCoordinator: FoldersListViewCoordinator {
     func showNotes(for folder: Folder) {
-        presenter.show(screenFactory.makeOpenFolderNotesListView(folder))
+        navigationController.pushViewController(screenFactory.makeOpenFolderNotesListView(folder), animated: true)
     }
 
     func showAllNotes() {
-        presenter.show(screenFactory.makeOpenAllNotesListView())
+        navigationController.pushViewController(screenFactory.makeOpenAllNotesListView(), animated: true)
     }
 
-    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void){
-        presenter.present(screenFactory.makeFolderView(folder, onEdited: onFinish))
+    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {
+        let modalNavigationController = UINavigationController(rootViewController: screenFactory.makeFolderView(folder, onEdited: onFinish))
+        navigationController.present(modalNavigationController, animated: true)
     }
 }

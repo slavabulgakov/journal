@@ -7,7 +7,7 @@ protocol MainListViewCoordinator {
 
 extension RootCoordinator: MainListViewCoordinator {
     func showFoldersList() {
-        navigationController.pushViewController(screenFactory.makeFoldersListView(), animated: true)
+        navigationController.pushViewController(screenFactory.makeFoldersListView(coordinator: self), animated: true)
     }
 
     func showActionLinks() {

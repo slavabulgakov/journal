@@ -11,14 +11,14 @@ final class RootCoordinator {
     }
     
     func start() {
-        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListView()]
+        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListView(coordinator: self)]
         navigationController.setViewControllers(stack, animated: false)
     }
     
     func show(_ note: Note) {
         let stack = [
             screenFactory.makeMainListView(coordinator: self),
-            screenFactory.makeFoldersListView(),
+            screenFactory.makeFoldersListView(coordinator: self),
             screenFactory.makeEditNoteView(note)
         ]
         navigationController.setViewControllers(stack, animated: false)

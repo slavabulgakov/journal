@@ -10,9 +10,8 @@ final class ScreenFactory {
         self.serviceLocator = serviceLocator
     }
 
-    func makeFoldersListView() -> UIViewController {
+    func makeFoldersListView(coordinator: FoldersListViewCoordinator) -> UIViewController {
         withPresenter(make: { presenter in
-            let coordinator = FoldersListViewCoordinator(presenter, screenFactory: self)
             let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
             let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
                 .withAddToolbarButton(onTap: viewModel.add)
