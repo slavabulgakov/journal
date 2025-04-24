@@ -74,6 +74,8 @@
 		DE20D3A82DB65EA10060A01C /* DataExtractorViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3A62DB65EA10060A01C /* DataExtractorViewCoordinator.swift */; };
 		DE20D3E32DB8C9140060A01C /* RootCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3E22DB8C9140060A01C /* RootCoordinator.swift */; };
 		DE20D3E72DB90AA60060A01C /* RootCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3E62DB90AA60060A01C /* RootCoordinator.swift */; };
+		DE20D3EC2DB92BF30060A01C /* UINavigationController+presentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3EB2DB92BF30060A01C /* UINavigationController+presentViewController.swift */; };
+		DE20D3ED2DB92BF30060A01C /* UINavigationController+presentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3EB2DB92BF30060A01C /* UINavigationController+presentViewController.swift */; };
 		DE2243392C406420007AB5FC /* String+ReplaceVariablesByValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2243382C40641E007AB5FC /* String+ReplaceVariablesByValues.swift */; };
 		DE22433B2C4064C3007AB5FC /* String+RemoveFirstSubstring.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE22433A2C4064C3007AB5FC /* String+RemoveFirstSubstring.swift */; };
 		DE22433E2C4065A5007AB5FC /* TransformationsViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE22433D2C4065A5007AB5FC /* TransformationsViewCoordinator.swift */; };
@@ -399,6 +401,7 @@
 		DE20D3A62DB65EA10060A01C /* DataExtractorViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataExtractorViewCoordinator.swift; sourceTree = "<group>"; };
 		DE20D3E22DB8C9140060A01C /* RootCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootCoordinator.swift; sourceTree = "<group>"; };
 		DE20D3E62DB90AA60060A01C /* RootCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootCoordinator.swift; sourceTree = "<group>"; };
+		DE20D3EB2DB92BF30060A01C /* UINavigationController+presentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UINavigationController+presentViewController.swift"; sourceTree = "<group>"; };
 		DE2243382C40641E007AB5FC /* String+ReplaceVariablesByValues.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "String+ReplaceVariablesByValues.swift"; sourceTree = "<group>"; };
 		DE22433A2C4064C3007AB5FC /* String+RemoveFirstSubstring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+RemoveFirstSubstring.swift"; sourceTree = "<group>"; };
 		DE22433D2C4065A5007AB5FC /* TransformationsViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransformationsViewCoordinator.swift; sourceTree = "<group>"; };
@@ -614,6 +617,7 @@
 		76B614582A0FE102002DC470 /* Util */ = {
 			isa = PBXGroup;
 			children = (
+				DE20D3EB2DB92BF30060A01C /* UINavigationController+presentViewController.swift */,
 				DE42CE1A2D8424A700596DC9 /* ServiceLocator */,
 				76619B8829F5A7F000C78B52 /* Managed.swift */,
 				768573AF29CE175200945BB4 /* Optional.swift */,
@@ -1272,6 +1276,7 @@
 				DE041C082BBDBF6B0092D8DF /* TrashViewModel.swift in Sources */,
 				DE0DD7FE2D476DB6008BCF5C /* SearchViewModel.swift in Sources */,
 				DE2FF1072D6A38F500512805 /* SearchNotesFetchRequestFactory.swift in Sources */,
+				DE20D3ED2DB92BF30060A01C /* UINavigationController+presentViewController.swift in Sources */,
 				DE2713C12BFB3BE400C378DD /* NoteViewModel+ViewNoteViewModel.swift in Sources */,
 				DEA9DE5C2C28B982009F4255 /* WebViewModel.swift in Sources */,
 				764F8C832A24C4AA0078F237 /* RefBox.swift in Sources */,
@@ -1427,6 +1432,7 @@
 				DE79BCD82C4BDDB90008B98B /* Managed.swift in Sources */,
 				DE79BD372C4BFC7C0008B98B /* DataExtractorViewModel+Value.swift in Sources */,
 				DE2FBEA22C4C03F500C14F90 /* Journal.xcdatamodeld in Sources */,
+				DE20D3EC2DB92BF30060A01C /* UINavigationController+presentViewController.swift in Sources */,
 				DE42CE1C2D84252700596DC9 /* ServiceLocator+Autowire.swift in Sources */,
 				DE79BD4B2C4BFDA70008B98B /* String+ReplaceVariablesByValues.swift in Sources */,
 				DE2FF1082D6A38F500512805 /* SearchNotesFetchRequestFactory.swift in Sources */,
