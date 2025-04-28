@@ -5,10 +5,10 @@ final class ImportDataCoordinator: DataExtractorViewCoordinator, FieldPickerView
     private let data: Data
     private let navigationController: UINavigationController
     private let screenFactory: ScreenFactory
-    private let onFinish: ([String: String]) -> Void
+    private let onFinish: ([String: String]?) -> Void
     private var modalNavigationController: UINavigationController?
     
-    init(navigationController: UINavigationController, screenFactory: ScreenFactory, actionLink: ActionLink, data: Data, onFinish: @escaping ([String: String]) -> Void) {
+    init(navigationController: UINavigationController, screenFactory: ScreenFactory, actionLink: ActionLink, data: Data, onFinish: @escaping ([String: String]?) -> Void) {
         self.navigationController = navigationController
         self.screenFactory = screenFactory
         self.actionLink = actionLink
@@ -29,7 +29,7 @@ final class ImportDataCoordinator: DataExtractorViewCoordinator, FieldPickerView
     }
     
     func dismiss() {
-        navigationController.dismiss(animated: true)
+        navigationController.dismiss(animated: true, completion: { self.onFinish(nil) })
     }
     
     func dismissAndReturn(_ result: [String: String]) {

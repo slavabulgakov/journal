@@ -85,9 +85,8 @@ final class ScreenFactory {
         })
     }
 
-    func makeEditNoteView(_ note: Note) -> UIViewController {
+    func makeEditNoteView(_ note: Note, coordinator: NoteViewCoordinatorProtocol) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = NoteViewCoordinator(presenter, screenFactory: self)
             let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, coordinator)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title
@@ -95,9 +94,8 @@ final class ScreenFactory {
         }
     }
     
-    func makeAddNoteView(_ folder: Folder?, onAdded: @escaping (Note) -> Void) -> UIViewController {
+    func makeAddNoteView(_ folder: Folder?, coordinator: NoteViewCoordinator) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = NoteViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
             let strategy = serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, coordinator)
             let noteViewModel = NoteViewModel(strategy)
             presenter.title = noteViewModel.title

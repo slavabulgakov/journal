@@ -4,7 +4,8 @@ import UIKit
 final class RootCoordinator {
     let navigationController: UINavigationController
     let screenFactory: ScreenFactory
-    
+    var childCoordinators = [AnyObject]()
+
     init(navigationController: UINavigationController, screenFactory: ScreenFactory) {
         self.navigationController = navigationController
         self.screenFactory = screenFactory
@@ -19,7 +20,7 @@ final class RootCoordinator {
         let stack = [
             screenFactory.makeMainListView(coordinator: self),
             screenFactory.makeFoldersListView(coordinator: self),
-            screenFactory.makeEditNoteView(note)
+            screenFactory.makeEditNoteView(note, coordinator: self)
         ]
         navigationController.setViewControllers(stack, animated: false)
     }

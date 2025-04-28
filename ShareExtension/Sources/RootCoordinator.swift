@@ -4,7 +4,8 @@ import UIKit
 final class RootCoordinator {
     let navigationController: UINavigationController
     let screenFactory: ScreenFactory
-    
+    var childCoordinators = [AnyObject]()
+
     init(navigationController: UINavigationController, screenFactory: ScreenFactory) {
         self.navigationController = navigationController
         self.screenFactory = screenFactory
