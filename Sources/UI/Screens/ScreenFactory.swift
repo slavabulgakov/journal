@@ -10,28 +10,28 @@ final class ScreenFactory {
         self.serviceLocator = serviceLocator
     }
 
-    func makeFoldersListView(coordinator: FoldersListViewCoordinator) -> UIViewController {
+    func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator) -> UIViewController {
         withPresenter(make: { presenter in
             let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
             let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
                 .withAddToolbarButton(onTap: viewModel.add)
-            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: SearchAllNotesFetchRequestFactory())
+            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
         })
     }
 
-    func makeOpenFolderNotesListView(_ folder: Folder, coordinator: NotesListViewCoordinatorProtocol) -> UIViewController {
+    func makeOpenFolderNotesListView(_ folder: Folder, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator) -> UIViewController {
         withPresenter(make: { presenter in
             let listView = makeOpenNotesListView(folder, presenter: presenter, coordinator: coordinator)
             let factory = SearchFolderNotesFetchRequestFactory(folder)
-            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory)
+            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory, coordinator: coordinator)
         })
     }
 
-    func makeOpenAllNotesListView(coordinator: NotesListViewCoordinatorProtocol) -> UIViewController {
+    func makeOpenAllNotesListView(coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator) -> UIViewController {
         withPresenter(make: { presenter in
             let factory = SearchAllNotesFetchRequestFactory()
             let listView = makeOpenNotesListView(nil, presenter: presenter, coordinator: coordinator)
-            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory)
+            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory, coordinator: coordinator)
         })
     }
 
@@ -43,25 +43,24 @@ final class ScreenFactory {
             .withAddToolbarButton(onTap: notesViewModel.add)
     }
 
-    func makeTrashView(coordinator: TrashViewCoordinator) -> UIViewController {
+    func makeTrashView(coordinator: TrashViewCoordinator & SearchViewCoordinator) -> UIViewController {
         withPresenter(make: { presenter in
             let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title
             let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
             let factory = SearchTrashNotesFetchRequestFactory()
-            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory)
+            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory, coordinator: coordinator)
         })
     }
 
-    private func makeHostingControllerWithSearchBar(_ view: some View, presenter: Presenter, factory: some SearchNotesFetchRequestFactory) -> UIViewController {
+    private func makeHostingControllerWithSearchBar(_ view: some View, presenter: Presenter, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UIViewController {
         let vc = UIHostingController(rootView: view, title: presenter.title)
-        vc.navigationItem.searchController = makeSearchController(presenter, factory: factory)
+        vc.navigationItem.searchController = makeSearchController(presenter, factory: factory, coordinator: coordinator)
         vc.navigationItem.hidesSearchBarWhenScrolling = false
         return vc
     }
 
-    private func makeSearchController(_ screenRootPresenter: Presenter, factory: some SearchNotesFetchRequestFactory) -> UISearchController {
-        let coordinator = SearchViewCoordinator(screenRootPresenter, screenFactory: self)
+    private func makeSearchController(_ screenRootPresenter: Presenter, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UISearchController {
         let searchTextSource = SearchTextSource()
         let searchViewModel = serviceLocator.make(factory: SearchViewModel.init, parameters: searchTextSource, coordinator, factory)
         let searchController = UISearchController(searchResultsController: SearchViewController(searchViewModel))
