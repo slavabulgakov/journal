@@ -43,9 +43,8 @@ final class ScreenFactory {
             .withAddToolbarButton(onTap: notesViewModel.add)
     }
 
-    func makeTrashView() -> UIViewController {
+    func makeTrashView(coordinator: TrashViewCoordinator) -> UIViewController {
         withPresenter(make: { presenter in
-            let coordinator = TrashViewCoordinator(presenter, screenFactory: self)
             let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title
             let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)

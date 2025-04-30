@@ -15,6 +15,6 @@ extension RootCoordinator: MainListViewCoordinator {
     }
 
     func showTrash() {
-        navigationController.pushViewController(screenFactory.makeTrashView(), animated: true)
+        navigationController.pushViewController(screenFactory.makeTrashView(coordinator: self), animated: true)
     }
 }
