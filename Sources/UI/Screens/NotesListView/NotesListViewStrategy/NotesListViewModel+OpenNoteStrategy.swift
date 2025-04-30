@@ -10,9 +10,9 @@ extension NotesListViewModel {
             }
         }
         let folder: Folder?
-        private let coordinator: NotesListViewCoordinator
+        private let coordinator: NotesListViewCoordinatorProtocol
 
-        init(_ coordinator: NotesListViewCoordinator, folder: Folder?) {
+        init(_ coordinator: NotesListViewCoordinatorProtocol, folder: Folder?) {
             self.coordinator = coordinator
             self.folder = folder
         }

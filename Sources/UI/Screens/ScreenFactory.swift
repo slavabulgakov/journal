@@ -19,24 +19,23 @@ final class ScreenFactory {
         })
     }
 
-    func makeOpenFolderNotesListView(_ folder: Folder) -> UIViewController {
+    func makeOpenFolderNotesListView(_ folder: Folder, coordinator: NotesListViewCoordinatorProtocol) -> UIViewController {
         withPresenter(make: { presenter in
-            let listView = makeOpenNotesListView(folder, presenter: presenter)
+            let listView = makeOpenNotesListView(folder, presenter: presenter, coordinator: coordinator)
             let factory = SearchFolderNotesFetchRequestFactory(folder)
             return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory)
         })
     }
 
-    func makeOpenAllNotesListView() -> UIViewController {
+    func makeOpenAllNotesListView(coordinator: NotesListViewCoordinatorProtocol) -> UIViewController {
         withPresenter(make: { presenter in
             let factory = SearchAllNotesFetchRequestFactory()
-            let listView = makeOpenNotesListView(nil, presenter: presenter)
+            let listView = makeOpenNotesListView(nil, presenter: presenter, coordinator: coordinator)
             return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory)
         })
     }
 
-    private func makeOpenNotesListView(_ folder: Folder?, presenter: Presenter) -> some View {
-        let coordinator = NotesListViewCoordinator(presenter, screenFactory: self)
+    private func makeOpenNotesListView(_ folder: Folder?, presenter: Presenter, coordinator: NotesListViewCoordinatorProtocol) -> some View {
         let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder)
         let notesViewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: coordinator, strategy)
         presenter.title = notesViewModel.title
@@ -56,7 +55,7 @@ final class ScreenFactory {
     }
 
     private func makeHostingControllerWithSearchBar(_ view: some View, presenter: Presenter, factory: some SearchNotesFetchRequestFactory) -> UIViewController {
-        let vc = UIHostingController(rootView: view)
+        let vc = UIHostingController(rootView: view, title: presenter.title)
         vc.navigationItem.searchController = makeSearchController(presenter, factory: factory)
         vc.navigationItem.hidesSearchBarWhenScrolling = false
         return vc
@@ -74,15 +73,19 @@ final class ScreenFactory {
         return searchController
     }
 
-    func makePickNotesView(selectNote: @escaping (Note) -> Void) -> UIViewController {
-        withPresenter(make: { presenter in
-            let coordinator = NotesListViewCoordinator(presenter, screenFactory: self, onFinish: selectNote)
-            let strategy = NotesListViewModel.PickNoteStrategy(coordinator: coordinator)
-            let notesViewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: coordinator, strategy)
-            presenter.title = notesViewModel.title
-            return ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
-                .withAddToolbarButton(onTap: notesViewModel.add)
-        })
+    func makePickNotesView(coordinator: NotesListViewCoordinator) -> UIViewController {
+        let strategy = NotesListViewModel.PickNoteStrategy(coordinator: coordinator)
+        let notesViewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: coordinator, strategy)
+        let view = ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
+            .toolbar(content: {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Add", action: notesViewModel.add)
+                }
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button("Cancel", action: notesViewModel.cancel)
+                }
+            })
+        return UIHostingController(rootView: view, title: notesViewModel.title)
     }
 
     func makeEditNoteView(_ note: Note, coordinator: NoteViewCoordinatorProtocol) -> UIViewController {

@@ -9,11 +9,11 @@ protocol FoldersListViewCoordinator {
 
 extension RootCoordinator: FoldersListViewCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeOpenFolderNotesListView(folder), animated: true)
+        navigationController.pushViewController(screenFactory.makeOpenFolderNotesListView(folder, coordinator: self), animated: true)
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeOpenAllNotesListView(), animated: true)
+        navigationController.pushViewController(screenFactory.makeOpenAllNotesListView(coordinator: self), animated: true)
     }
 
     func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {

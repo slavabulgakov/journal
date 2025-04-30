@@ -55,7 +55,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             let uuid = try UUID(uuidString: id).unwrap()
             let viewContext = serviceLocator.get(ContextProvider.self).viewContext
             let note = try Note.findOrFetch(in: viewContext, id: uuid).unwrap()
-            coordinator.show(note)
+            coordinator.navigate(to: note)
             return true
         } catch {
             log(error)

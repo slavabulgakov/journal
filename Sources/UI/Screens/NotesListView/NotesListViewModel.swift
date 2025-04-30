@@ -9,12 +9,12 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     @Published var folder: Folder?
     var title: String { folder?.title ?? "All notes" }
     var entity: Folder? { folder }
-    private let coordinator: NotesListViewCoordinator
+    private let coordinator: NotesListViewCoordinatorProtocol
     private let strategy: NotesListViewStrategy
     private var cancellables = [AnyCancellable]()
 
     init(
-        coordinator: NotesListViewCoordinator,
+        coordinator: NotesListViewCoordinatorProtocol,
         strategy: NotesListViewStrategy,
         entityListenersManager: EntityListenersManager,
         contextProvider: ContextProvider
@@ -29,6 +29,10 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
 
     func add() {
         coordinator.addNewNote(to: folder, onFinish: strategy.onNewNoteAdded)
+    }
+
+    func cancel() {
+        coordinator.dismiss()
     }
 
     func updated(_ folder: Folder) {

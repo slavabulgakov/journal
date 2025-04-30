@@ -16,7 +16,7 @@ final class RootCoordinator {
         navigationController.setViewControllers(stack, animated: false)
     }
     
-    func show(_ note: Note) {
+    func navigate(to note: Note) {
         let stack = [
             screenFactory.makeMainListView(coordinator: self),
             screenFactory.makeFoldersListView(coordinator: self),
