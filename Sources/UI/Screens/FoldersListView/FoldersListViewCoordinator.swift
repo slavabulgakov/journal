@@ -17,7 +17,14 @@ extension RootCoordinator: FoldersListViewCoordinator {
     }
 
     func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {
-        let modalNavigationController = UINavigationController(rootViewController: screenFactory.makeFolderView(folder, onEdited: onFinish))
-        navigationController.present(modalNavigationController, animated: true)
+        var coordinator: FolderViewCoordinator!
+        coordinator = FolderViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] folder in
+            if let folder {
+                onFinish(folder)
+            }
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }
