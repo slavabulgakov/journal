@@ -13,7 +13,14 @@ protocol NoteViewCoordinatorProtocol: AnyObject {
 
 extension NoteViewCoordinatorProtocol {
     func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
-        navigationController.presentViewController(screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onFinish))
+        var coordinator: ActionLinkViewCoordinator!
+        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { actionLink in
+            if let actionLink {
+                onFinish(actionLink)
+            }
+            self.childCoordinators.removeAll(where: { $0 === coordinator })
+        })
+        childCoordinators.append(coordinator)
     }
 
     func showFile(_ url: URL) {

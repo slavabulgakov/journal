@@ -6,12 +6,19 @@ protocol ActionLinksListViewCoordinator: AnyObject {
 
 extension RootCoordinator: ActionLinksListViewCoordinator {
     func show(_ actionLink: ActionLink) {
-        let vc = screenFactory.makeActionLinkView(actionLink, isEditMode: true, onAdded: { _ in })
+        let vc = screenFactory.makeActionLinkView(actionLink, isEditMode: true, coordinator: self)
         navigationController.pushViewController(vc, animated: true)
     }
 
     func add(onFinish: @escaping (ActionLink) -> Void) {
-        let vc = screenFactory.makeActionLinkView(nil, isEditMode: false, onAdded: onFinish)
-        navigationController.presentViewController(vc)
+        var coordinator: ActionLinkViewCoordinator!
+        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { actionLink in
+            if let actionLink {
+                onFinish(actionLink)
+            }
+            self.childCoordinators.removeAll(where: { $0 === coordinator })
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }

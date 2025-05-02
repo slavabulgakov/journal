@@ -134,9 +134,8 @@ final class ScreenFactory {
         }
     }
 
-    func makeActionLinkView(_ actionLink: ActionLink?, isEditMode: Bool, onAdded: @escaping (ActionLink) -> Void) -> UIViewController {
+    func makeActionLinkView(_ actionLink: ActionLink?, isEditMode: Bool, coordinator: ActionLinkViewCoordinatorProtocol) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = ActionLinkViewCoordinator(presenter, screenFactory: self, onFinish: onAdded)
             let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: actionLink, coordinator)
             presenter.title = viewModel.title
             return ActionLinkView(viewModel: viewModel, isEditMode: isEditMode)
