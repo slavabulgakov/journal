@@ -35,8 +35,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         #if DEBUG
         Task {
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                let vc = factory.makeDebugPanel()
-                window?.rootViewController?.present(vc, animated: true)
+                coordinator.showDebugPanel()
             }
         }
         #endif

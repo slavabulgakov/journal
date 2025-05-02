@@ -20,8 +20,7 @@ final class ShareViewController: UINavigationController {
         #if DEBUG
         Task {
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                let vc = factory.makeDebugPanel()
-                present(vc, animated: true)
+                coordinator.showDebugPanel()
             }
         }
         #endif
