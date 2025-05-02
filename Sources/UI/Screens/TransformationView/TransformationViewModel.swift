@@ -9,12 +9,12 @@ final class TransformationViewModel: ObservableObject {
     }
     private let transformation: ActionLink.Transformation?
     private let transformations: [ActionLink.Transformation]
-    private let coordinator: BaseModalCoordinator<[ActionLink.Transformation]>
+    private let coordinator: OldBaseModalCoordinator<[ActionLink.Transformation]>
 
     init(
         _ transformation: ActionLink.Transformation?,
         transformations: [ActionLink.Transformation], 
-        coordinator: BaseModalCoordinator<[ActionLink.Transformation]>
+        coordinator: OldBaseModalCoordinator<[ActionLink.Transformation]>
     ) {
         self.regex = transformation?.regex ?? ""
         self.pattern = transformation?.pattern ?? ""

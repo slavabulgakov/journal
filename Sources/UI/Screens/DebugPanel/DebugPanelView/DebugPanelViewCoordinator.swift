@@ -6,7 +6,7 @@ protocol DebugPanelViewCoordinator {
     func dismiss()
 }
 
-final class DebugPanelViewCoordinatorImplementation: BaseModalCoordinator<Void>, DebugPanelViewCoordinator {
+final class DebugPanelViewCoordinatorImplementation: OldBaseModalCoordinator<Void>, DebugPanelViewCoordinator {
     func showDebugDuplicationView() {
         presenter.show(screenFactory.makeDebugDuplicationView())
     }

@@ -119,7 +119,7 @@ final class ScreenFactory {
         }
     }
 
-    func makeFolderView(_ folder: Folder?, coordinator: FolderViewCoordinator, onEdited: @escaping (Folder) -> Void) -> UIViewController {
+    func makeFolderView(_ folder: Folder?, coordinator: FolderViewCoordinator) -> UIViewController {
         let viewModel = serviceLocator.make(factory: FolderViewModel.init, parameters: coordinator, folder)
         let view = FolderView(viewModel: viewModel)
         return UIHostingController(rootView: view, title: viewModel.folderName)
@@ -145,7 +145,7 @@ final class ScreenFactory {
 
     func makeSchemeView(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = BaseModalCoordinator(presenter, screenFactory: self, onFinish: onFinish)
+            let coordinator = OldBaseModalCoordinator(presenter, screenFactory: self, onFinish: onFinish)
             let schemeViewModel = SchemeViewModel(scheme, schemes: schemes, coordinator: coordinator)
             presenter.title = schemeViewModel.name
             return SchemeView(viewModel: schemeViewModel)
@@ -163,7 +163,7 @@ final class ScreenFactory {
 
     func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = BaseModalCoordinator(presenter, screenFactory: self, onFinish: onChanged)
+            let coordinator = OldBaseModalCoordinator(presenter, screenFactory: self, onFinish: onChanged)
             let viewModel = RegexViewModel(regex: regex, regexes: regexes, coordinator: coordinator)
             presenter.title = "Regex"
             return RegexView(viewModel: viewModel)
@@ -193,7 +193,7 @@ final class ScreenFactory {
     ) -> UIViewController {
         withPresenter { presenter in
             presenter.title = "Transformations"
-            let coordinator = BaseModalCoordinator<[ActionLink.Transformation]>(presenter, screenFactory: self, onFinish: onFinish)
+            let coordinator = OldBaseModalCoordinator<[ActionLink.Transformation]>(presenter, screenFactory: self, onFinish: onFinish)
             let viewModel = TransformationViewModel(transformation, transformations: transformations, coordinator: coordinator)
             return TransformationView(viewModel: viewModel)
         }
