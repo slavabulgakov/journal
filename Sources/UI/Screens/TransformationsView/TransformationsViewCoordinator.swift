@@ -4,6 +4,13 @@ final class TransformationsViewCoordinator: BaseCoordinator {
         transformations: [ActionLink.Transformation],
         onFinish: @escaping ([ActionLink.Transformation]) -> Void
     ) {
-        presenter.present(screenFactory.makeTransformationView(transformation: transformation, transformations: transformations, onFinish: onFinish))
+        let nc = presenter.source!.navigationController!
+        var coordinator: TransformationViewCoordinator!
+        coordinator = TransformationViewCoordinator(screenFactory: screenFactory, navigationController: nc, transformation: transformation, transformations: transformations, onFinish: { transformations in
+            if let transformations {
+                onFinish(transformations)
+            }
+        })
+        coordinator.start()
     }
 }

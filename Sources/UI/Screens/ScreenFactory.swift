@@ -186,11 +186,10 @@ final class ScreenFactory {
     func makeTransformationView(
         transformation: ActionLink.Transformation?,
         transformations: [ActionLink.Transformation],
-        onFinish: @escaping ([ActionLink.Transformation]) -> Void
+        coordinator: TransformationViewCoordinator
     ) -> UIViewController {
         withPresenter { presenter in
             presenter.title = "Transformations"
-            let coordinator = OldBaseModalCoordinator<[ActionLink.Transformation]>(presenter, screenFactory: self, onFinish: onFinish)
             let viewModel = TransformationViewModel(transformation, transformations: transformations, coordinator: coordinator)
             return TransformationView(viewModel: viewModel)
         }
