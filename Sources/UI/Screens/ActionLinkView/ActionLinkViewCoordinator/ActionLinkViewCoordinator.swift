@@ -2,6 +2,7 @@ import UIKit
 
 final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink>, ActionLinkViewCoordinatorProtocol {
     let screenFactory: ScreenFactory
+    var childCoordinators = [AnyObject]()
 
     init(screenFactory: ScreenFactory, navigationController: UINavigationController, onFinish: @escaping (ActionLink?) -> Void) {
         self.screenFactory = screenFactory

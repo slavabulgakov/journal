@@ -1,9 +1,10 @@
 import UIKit
 
 @MainActor
-protocol ActionLinkViewCoordinatorProtocol {
+protocol ActionLinkViewCoordinatorProtocol: AnyObject {
     var navigationController: UINavigationController { get }
     var screenFactory: ScreenFactory { get }
+    var childCoordinators: [AnyObject] { get set }
     func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void)
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void)
     func showTransformationsView(
@@ -16,7 +17,15 @@ protocol ActionLinkViewCoordinatorProtocol {
 
 extension ActionLinkViewCoordinatorProtocol {
     func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
-        navigationController.presentViewController(screenFactory.makeSchemeView(scheme, schemes: schemes, onFinish: onFinish))
+        var coordinator: SchemeViewCoordinator!
+        coordinator = SchemeViewCoordinator(scheme: scheme, schemes: schemes, screenFactory: screenFactory, navigationController: navigationController, onFinish: { schemes in
+            if let schemes {
+                onFinish(schemes)
+            }
+            self.childCoordinators.removeAll(where: { $0 === coordinator })
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {

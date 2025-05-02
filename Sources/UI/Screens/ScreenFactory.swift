@@ -142,9 +142,8 @@ final class ScreenFactory {
         }
     }
 
-    func makeSchemeView(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) -> UIViewController {
+    func makeSchemeView(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], coordinator: BaseModalCoordinator<[ActionLink.Scheme]>) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = OldBaseModalCoordinator(presenter, screenFactory: self, onFinish: onFinish)
             let schemeViewModel = SchemeViewModel(scheme, schemes: schemes, coordinator: coordinator)
             presenter.title = schemeViewModel.name
             return SchemeView(viewModel: schemeViewModel)
