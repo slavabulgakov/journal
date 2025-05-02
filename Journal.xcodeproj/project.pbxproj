@@ -115,6 +115,8 @@
 		DE2F4B202DC525D9002235BD /* ActionLinkViewCoordinatorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1E2DC525D9002235BD /* ActionLinkViewCoordinatorProtocol.swift */; };
 		DE2F4B232DC54204002235BD /* SchemeViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B222DC54204002235BD /* SchemeViewCoordinator.swift */; };
 		DE2F4B242DC54204002235BD /* SchemeViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B222DC54204002235BD /* SchemeViewCoordinator.swift */; };
+		DE2F4B262DC55451002235BD /* RegexViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B252DC55451002235BD /* RegexViewCoordinator.swift */; };
+		DE2F4B272DC55451002235BD /* RegexViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B252DC55451002235BD /* RegexViewCoordinator.swift */; };
 		DE2FBEA22C4C03F500C14F90 /* Journal.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 7664819629C2110500F0FE1C /* Journal.xcdatamodeld */; };
 		DE2FF1072D6A38F500512805 /* SearchNotesFetchRequestFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF1062D6A38F500512805 /* SearchNotesFetchRequestFactory.swift */; };
 		DE2FF1082D6A38F500512805 /* SearchNotesFetchRequestFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF1062D6A38F500512805 /* SearchNotesFetchRequestFactory.swift */; };
@@ -444,6 +446,7 @@
 		DE2F4B1B2DC5048B002235BD /* BaseModalCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseModalCoordinator.swift; sourceTree = "<group>"; };
 		DE2F4B1E2DC525D9002235BD /* ActionLinkViewCoordinatorProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionLinkViewCoordinatorProtocol.swift; sourceTree = "<group>"; };
 		DE2F4B222DC54204002235BD /* SchemeViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemeViewCoordinator.swift; sourceTree = "<group>"; };
+		DE2F4B252DC55451002235BD /* RegexViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegexViewCoordinator.swift; sourceTree = "<group>"; };
 		DE2FBEA12C4C036100C14F90 /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
 		DE2FF1062D6A38F500512805 /* SearchNotesFetchRequestFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchNotesFetchRequestFactory.swift; sourceTree = "<group>"; };
 		DE38F58C2C42FBAE007E5E7D /* TransformationsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransformationsViewModel.swift; sourceTree = "<group>"; };
@@ -829,6 +832,7 @@
 		DE231FF52C24B82200CCF303 /* RegexView */ = {
 			isa = PBXGroup;
 			children = (
+				DE2F4B252DC55451002235BD /* RegexViewCoordinator.swift */,
 				DE231FF12C24B7DC00CCF303 /* RegexView.swift */,
 				DE231FF32C24B81800CCF303 /* RegexViewModel.swift */,
 			);
@@ -1387,6 +1391,7 @@
 				DEA907A12D82FC5F002F4B3E /* ServiceLocator.swift in Sources */,
 				DEDFB1BF2BDABBF900FD4B76 /* FoldersListViewCoordinator.swift in Sources */,
 				DED8FE112C1643D900ACE60F /* SearchViewCoordinator.swift in Sources */,
+				DE2F4B262DC55451002235BD /* RegexViewCoordinator.swift in Sources */,
 				DE2243412C4065DA007AB5FC /* TransformationView.swift in Sources */,
 				DEF018682C4D5F5F00CBEC75 /* URL+IsValid.swift in Sources */,
 				DEEF5D882C3050B2001D1871 /* DataExtractorViewModel+Backports.swift in Sources */,
@@ -1489,6 +1494,7 @@
 				DE7D55462D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */,
 				DE79BD342C4BFC4E0008B98B /* TextView.swift in Sources */,
 				DE79BD1D2C4BF7CD0008B98B /* RegexViewModel.swift in Sources */,
+				DE2F4B272DC55451002235BD /* RegexViewCoordinator.swift in Sources */,
 				DE79BD082C4BF5A10008B98B /* BaseViewModel.swift in Sources */,
 				DE79BCE52C4BDE500008B98B /* NotesListViewModel+OpenNoteStrategy.swift in Sources */,
 				DE79BD3D2C4BFCDF0008B98B /* Field.swift in Sources */,

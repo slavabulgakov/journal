@@ -6,11 +6,11 @@ final class RegexViewModel: ObservableObject {
     var alertMessage: String {
         "The regex `\(regex)` is already exist."
     }
-    private let coordinator: OldBaseModalCoordinator<[String]>
+    private let coordinator: RegexViewCoordinator
     private let originalRegex: String?
     private let regexes: [String]
 
-    init(regex: String?, regexes: [String], coordinator: OldBaseModalCoordinator<[String]>) {
+    init(regex: String?, regexes: [String], coordinator: RegexViewCoordinator) {
         self.regex = regex ?? ""
         self.regexes = regexes
         self.originalRegex = regex

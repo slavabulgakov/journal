@@ -159,9 +159,8 @@ final class ScreenFactory {
         QuickLookPreviewController(url: url)
     }
 
-    func makeRegexView(regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) -> UIViewController {
+    func makeRegexView(regex: String?, regexes: [String], coordinator: RegexViewCoordinator) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = OldBaseModalCoordinator(presenter, screenFactory: self, onFinish: onChanged)
             let viewModel = RegexViewModel(regex: regex, regexes: regexes, coordinator: coordinator)
             presenter.title = "Regex"
             return RegexView(viewModel: viewModel)

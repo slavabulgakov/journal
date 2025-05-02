@@ -29,7 +29,15 @@ extension ActionLinkViewCoordinatorProtocol {
     }
 
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
-        navigationController.presentViewController(screenFactory.makeRegexView(regex: regex, regexes: regexes, onChanged: onChanged))
+        var coordinator: RegexViewCoordinator!
+        coordinator = RegexViewCoordinator(regex: regex, regexes: regexes, screenFactory: screenFactory, navigationController: navigationController, onFinish: { regexes in
+            if let regexes {
+                onChanged(regexes)
+            }
+            self.childCoordinators.removeAll(where: { $0 === coordinator })
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 
     func showTransformationsView(
