@@ -125,9 +125,8 @@ final class ScreenFactory {
         return UIHostingController(rootView: view, title: viewModel.folderName)
     }
 
-    func makeActionLinksView() -> UIViewController {
+    func makeActionLinksView(coordinator: ActionLinksListViewCoordinator) -> UIViewController {
         withPresenter { presenter in
-            let coordinator = ActionLinksListViewCoordinator(presenter, screenFactory: self)
             let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title
             return ListView<ActionLinksListViewModel, ActionLinkListItemView>(viewModel: viewModel)

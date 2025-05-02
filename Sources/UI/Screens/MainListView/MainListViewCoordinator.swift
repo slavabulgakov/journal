@@ -11,7 +11,7 @@ extension RootCoordinator: MainListViewCoordinator {
     }
 
     func showActionLinks() {
-        navigationController.pushViewController(screenFactory.makeActionLinksView(), animated: true)
+        navigationController.pushViewController(screenFactory.makeActionLinksView(coordinator: self), animated: true)
     }
 
     func showTrash() {
