@@ -1,7 +1,7 @@
 import UIKit
 
 @MainActor
-protocol ActionLinkViewCoordinatorProtocol: AnyObject {
+protocol ActionLinkViewCoordinatorProtocol: AnyObject, TransformationsViewCoordinator {
     var navigationController: UINavigationController { get }
     var screenFactory: ScreenFactory { get }
     var childCoordinators: [AnyObject] { get set }
@@ -46,12 +46,27 @@ extension ActionLinkViewCoordinatorProtocol {
     ) {
         let vc = screenFactory.makeTransformationsView(
             variablesTransformations: variablesTransformations,
+            coordinator: self,
             onVariablesTransformationsChange: onVariablesTransformationsChange
         )
         navigationController.pushViewController(vc, animated: true)
     }
 
     func dismissAndReturn(_ result: ActionLink) {}
+
+    func showTransformationView(
+        transformation: ActionLink.Transformation?,
+        transformations: [ActionLink.Transformation],
+        onFinish: @escaping ([ActionLink.Transformation]) -> Void
+    ) {
+        var coordinator: TransformationViewCoordinator!
+        coordinator = TransformationViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, transformation: transformation, transformations: transformations, onFinish: { transformations in
+            if let transformations {
+                onFinish(transformations)
+            }
+        })
+        coordinator.start()
+    }
 }
 
 extension RootCoordinator: ActionLinkViewCoordinatorProtocol {}

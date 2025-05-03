@@ -169,11 +169,11 @@ final class ScreenFactory {
 
     func makeTransformationsView(
         variablesTransformations: [ActionLink.VariableTransformations],
+        coordinator: TransformationsViewCoordinator,
         onVariablesTransformationsChange: @escaping ([ActionLink.VariableTransformations]) -> Void
     ) -> UIViewController {
         withPresenter { presenter in
             presenter.title = "Transformations"
-            let coordinator = TransformationsViewCoordinator(presenter, screenFactory: self)
             let viewModel = TransformationsViewModel(
                 coordinator: coordinator,
                 variablesTransformations: variablesTransformations,
