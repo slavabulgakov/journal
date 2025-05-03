@@ -25,7 +25,7 @@ final class ImportDataCoordinator: DataExtractorViewCoordinator, FieldPickerView
     
     func showDataExtractor(text: String) {
         let vc = screenFactory.makeDataExtractorView(actionLink: actionLink, text: text, coordinator: self)
-        modalNavigationController?.pushViewController(vc, animated: true)
+        modalNavigationController?.pushViewController(vc)
     }
     
     func dismiss() {

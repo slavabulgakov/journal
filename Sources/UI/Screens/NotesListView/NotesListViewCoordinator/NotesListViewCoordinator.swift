@@ -45,6 +45,6 @@ final class NotesListViewCoordinator: NSObject, NotesListViewCoordinatorProtocol
 extension RootCoordinator: NotesListViewCoordinatorProtocol {
     func show(_ note: Note) {
         let vc = screenFactory.makeEditNoteView(note, coordinator: self)
-        navigationController.pushViewController(vc, animated: true)
+        navigationController.pushViewController(vc)
     }
 }

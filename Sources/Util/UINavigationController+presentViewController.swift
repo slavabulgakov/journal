@@ -8,4 +8,8 @@ extension UINavigationController {
         }
         present(nc, animated: animated)
     }
+
+    func pushViewController(_ viewController: UIViewController) {
+        pushViewController(viewController, animated: true)
+    }
 }

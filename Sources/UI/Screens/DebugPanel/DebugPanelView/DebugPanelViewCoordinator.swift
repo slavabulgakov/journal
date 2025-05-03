@@ -18,11 +18,11 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelVie
 
     func showDebugDuplicationView() {
         let vc = screenFactory.makeDebugDuplicationView()
-        navigationController.pushViewController(vc, animated: true)
+        navigationController.pushViewController(vc)
     }
 
     func showDebugPerfomanceView() {
-        navigationController.pushViewController(screenFactory.makePerfomanceView(), animated: true)
+        navigationController.pushViewController(screenFactory.makePerfomanceView())
     }
 
     func start() {

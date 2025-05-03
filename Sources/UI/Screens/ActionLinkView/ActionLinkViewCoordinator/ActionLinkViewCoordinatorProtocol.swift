@@ -49,7 +49,7 @@ extension ActionLinkViewCoordinatorProtocol {
             coordinator: self,
             onVariablesTransformationsChange: onVariablesTransformationsChange
         )
-        navigationController.pushViewController(vc, animated: true)
+        navigationController.pushViewController(vc)
     }
 
     func dismissAndReturn(_ result: ActionLink) {}

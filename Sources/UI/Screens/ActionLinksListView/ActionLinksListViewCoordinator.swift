@@ -7,7 +7,7 @@ protocol ActionLinksListViewCoordinator: AnyObject {
 extension RootCoordinator: ActionLinksListViewCoordinator {
     func show(_ actionLink: ActionLink) {
         let vc = screenFactory.makeActionLinkView(actionLink, isEditMode: true, coordinator: self)
-        navigationController.pushViewController(vc, animated: true)
+        navigationController.pushViewController(vc)
     }
 
     func add(onFinish: @escaping (ActionLink) -> Void) {
