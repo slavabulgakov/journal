@@ -7,9 +7,9 @@ final class DebugPanelViewModel: BaseViewModel {
     @Published var shouldRemoveCurrentDB = false
     var isCloudKitSyncDisabledByProcessArgument: Bool
     private let fileManager: JournalFileManager
-    private let coordinator: DebugPanelViewCoordinator
+    private let coordinator: DebugPanelViewCoordinatorProtocol
     
-    init(coordinator: DebugPanelViewCoordinator, fileManager: JournalFileManager) {
+    init(coordinator: DebugPanelViewCoordinatorProtocol, fileManager: JournalFileManager) {
         self.fileManager = fileManager
         self.coordinator = coordinator
         allowCloudKitSync = !fileManager.isCloudKitSyncDisabled

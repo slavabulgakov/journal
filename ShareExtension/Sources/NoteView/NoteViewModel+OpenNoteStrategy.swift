@@ -11,7 +11,7 @@ extension NoteViewModel {
 
         init(
             note: Note,
-            coordinator: NoteViewCoordinator,
+            coordinator: NoteViewCoordinatorProtocol,
             entityListenersManager: EntityListenersManager,
             contextProvider: ContextProvider
         ) {

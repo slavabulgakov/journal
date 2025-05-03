@@ -42,7 +42,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     var transformationsRowText: String {
         "Transformations (\(variablesTransformations.map(\.transformations.count).reduce(0, +)))"
     }
-    private let coordinator: ActionLinkViewCoordinator
+    private let coordinator: ActionLinkViewCoordinatorProtocol
     private let viewContext: NSManagedObjectContext
     @Published private(set) var regexListItems = [String]() {
         didSet {
@@ -60,7 +60,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity?.keyboards ?? [:]
     }
 
-    init(actionLink: ActionLink?, coordinator: ActionLinkViewCoordinator, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
+    init(actionLink: ActionLink?, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
         title = actionLink?.title ?? ""
         viewContext = contextProvider.viewContext
         self.entity = actionLink

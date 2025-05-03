@@ -7,14 +7,14 @@ extension NoteViewModel {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
         var isCancelButtonShown: Bool { mode.value.isEditMode }
         var entity: Note? { note }
-        private let coordinator: NoteViewCoordinator
+        private let coordinator: NoteViewCoordinatorProtocol
         private let viewContext: NSManagedObjectContext
         private var note: Note
         private var cancellable: AnyCancellable?
 
         init(
             note: Note,
-            coordinator: NoteViewCoordinator,
+            coordinator: NoteViewCoordinatorProtocol,
             entityListenersManager: EntityListenersManager,
             contextProvider: ContextProvider
         ) {

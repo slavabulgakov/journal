@@ -50,7 +50,7 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
     }
 
     func showNote(at index: Int) {
-        coordinator.showNote(notes[index])
+        coordinator.show(notes[index])
     }
 
     func title(at index: Int) -> String {

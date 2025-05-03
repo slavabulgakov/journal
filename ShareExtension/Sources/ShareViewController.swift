@@ -2,25 +2,25 @@ import UIKit
 
 final class ShareViewController: UINavigationController {
     private var task: Task<Void, Never>?
+    private var coordinator: RootCoordinator!
 
     override func viewDidLoad() {
         super.viewDidLoad()
         let serviceManager = ServiceManager()
         serviceManager.register(MainModule(currentAuthor: .shareExtension))
         let factory = ScreenFactory(serviceManager)
-        setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
-        task = Task { [weak self, weak factory] in
+        coordinator = RootCoordinator(navigationController: self, screenFactory: factory)
+        coordinator.start()
+        task = Task { [weak coordinator] in
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in () }) {
-                guard let factory else { return }
-                self?.setViewControllers([ShareRootViewController(rootViewController: factory.makeFoldersListView())], animated: false)
+                coordinator?.start()
             }
         }
 
         #if DEBUG
         Task {
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                let vc = factory.makeDebugPanel()
-                present(vc, animated: true)
+                coordinator.showDebugPanel()
             }
         }
         #endif

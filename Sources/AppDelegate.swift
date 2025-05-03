@@ -6,6 +6,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     private var factory: ScreenFactory!
     private var serviceLocator: ServiceLocator!
+    private var coordinator: RootCoordinator!
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let serviceManager = ServiceManager()
@@ -13,13 +14,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         factory = ScreenFactory(serviceLocator)
+        let nc = UINavigationController()
+        nc.navigationBar.prefersLargeTitles = true
+        coordinator = RootCoordinator(navigationController: nc, screenFactory: factory)
+        coordinator.start()
         let window = JournalWindow()
-        window.rootViewController = factory.makeFoldersListViewNavigationController()
+        window.rootViewController = nc
         window.makeKeyAndVisible()
         self.window = window
         Task {
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in }) {
-                window.rootViewController = factory.makeFoldersListViewNavigationController()
+                coordinator.start()
             }
         }
         setupDebug()
@@ -30,8 +35,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         #if DEBUG
         Task {
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                let vc = factory.makeDebugPanel()
-                window?.rootViewController?.present(vc, animated: true)
+                coordinator.showDebugPanel()
             }
         }
         #endif
@@ -50,7 +54,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             let uuid = try UUID(uuidString: id).unwrap()
             let viewContext = serviceLocator.get(ContextProvider.self).viewContext
             let note = try Note.findOrFetch(in: viewContext, id: uuid).unwrap()
-            window?.rootViewController = factory.makeEditNoteViewNavigationController(note)
+            coordinator.navigate(to: note)
             return true
         } catch {
             log(error)

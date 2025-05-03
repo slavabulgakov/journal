@@ -41,9 +41,9 @@ extension NoteViewModel {
         }()
 
         private let viewContext: NSManagedObjectContext
-        private let coordinator: NoteViewCoordinator
+        private let coordinator: NoteViewCoordinatorProtocol
 
-        init(title: String, data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinator) {
+        init(title: String, data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
             self.title = title
             self.input = data
             self.viewContext = viewContext

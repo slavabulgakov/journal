@@ -5,27 +5,6 @@ import SwiftUI
 final class Presenter {
     var title: String?
     weak var source: UIViewController?
-
-    func show(_ target: UIViewController) {
-        source?.show(target, sender: nil)
-    }
-
-    func present(_ target: UIViewController, withNavigationController: Bool = true) {
-        let vc = if withNavigationController {
-            UINavigationController(rootViewController: target)
-        } else {
-            target
-        }
-        source?.present(vc, animated: true)
-    }
-
-    func dismiss() {
-        source?.dismiss(animated: true)
-    }
-    
-    func dismiss(completion: @escaping () -> Void) {
-        source?.dismiss(animated: true, completion: completion)
-    }
 }
 
 @MainActor

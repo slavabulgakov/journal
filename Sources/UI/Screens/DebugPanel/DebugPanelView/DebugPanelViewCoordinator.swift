@@ -1,24 +1,50 @@
 #if DEBUG
+import UIKit
+
 @MainActor
-protocol DebugPanelViewCoordinator {
+protocol DebugPanelViewCoordinatorProtocol: AnyObject {
     func showDebugDuplicationView()
     func showDebugPerfomanceView()
     func dismiss()
 }
 
-final class DebugPanelViewCoordinatorImplementation: BaseModalCoordinator<Void>, DebugPanelViewCoordinator {
+final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelViewCoordinatorProtocol {
+    let screenFactory: ScreenFactory
+
+    init(screenFactory: ScreenFactory, navigationController: UINavigationController, onFinish: @escaping (Void?) -> Void) {
+        self.screenFactory = screenFactory
+        super.init(navigationController, onFinish: onFinish)
+    }
+
     func showDebugDuplicationView() {
-        presenter.show(screenFactory.makeDebugDuplicationView())
+        let vc = screenFactory.makeDebugDuplicationView()
+        navigationController.pushViewController(vc)
     }
 
     func showDebugPerfomanceView() {
-        presenter.show(screenFactory.makePerfomanceView())
+        navigationController.pushViewController(screenFactory.makePerfomanceView())
+    }
+
+    func start() {
+        let vc = screenFactory.makeDebugPanel(coordinator: self)
+        super.start(vc: vc)
     }
 }
 
-final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinator {
+final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinatorProtocol {
     func showDebugDuplicationView() {}
     func showDebugPerfomanceView() {}
     func dismiss() {}
+}
+
+extension RootCoordinator {
+    func showDebugPanel() {
+        var coordinator: DebugPanelViewCoordinator!
+        coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] _ in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
+    }
 }
 #endif

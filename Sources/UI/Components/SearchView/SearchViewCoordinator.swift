@@ -1,5 +1,6 @@
-final class SearchViewCoordinator: BaseCoordinator {
-    func showNote(_ note: Note) {
-        presenter.show(screenFactory.makeEditNoteView(note))
-    }
+@MainActor
+protocol SearchViewCoordinator {
+    func show(_ note: Note)
 }
+
+extension RootCoordinator: SearchViewCoordinator {}
