@@ -12,11 +12,11 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
 
     func add(onFinish: @escaping (ActionLink) -> Void) {
         var coordinator: ActionLinkViewCoordinator!
-        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { actionLink in
+        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] actionLink in
             if let actionLink {
                 onFinish(actionLink)
             }
-            self.childCoordinators.removeAll(where: { $0 === coordinator })
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
         })
         childCoordinators.append(coordinator)
         coordinator.start()

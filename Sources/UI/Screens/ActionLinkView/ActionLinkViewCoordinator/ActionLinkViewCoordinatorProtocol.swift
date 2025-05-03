@@ -18,11 +18,11 @@ protocol ActionLinkViewCoordinatorProtocol: AnyObject, TransformationsViewCoordi
 extension ActionLinkViewCoordinatorProtocol {
     func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
         var coordinator: SchemeViewCoordinator!
-        coordinator = SchemeViewCoordinator(scheme: scheme, schemes: schemes, screenFactory: screenFactory, navigationController: navigationController, onFinish: { schemes in
+        coordinator = SchemeViewCoordinator(scheme: scheme, schemes: schemes, screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] schemes in
             if let schemes {
                 onFinish(schemes)
             }
-            self.childCoordinators.removeAll(where: { $0 === coordinator })
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
         })
         childCoordinators.append(coordinator)
         coordinator.start()
@@ -30,11 +30,11 @@ extension ActionLinkViewCoordinatorProtocol {
 
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
         var coordinator: RegexViewCoordinator!
-        coordinator = RegexViewCoordinator(regex: regex, regexes: regexes, screenFactory: screenFactory, navigationController: navigationController, onFinish: { regexes in
+        coordinator = RegexViewCoordinator(regex: regex, regexes: regexes, screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] regexes in
             if let regexes {
                 onChanged(regexes)
             }
-            self.childCoordinators.removeAll(where: { $0 === coordinator })
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
         })
         childCoordinators.append(coordinator)
         coordinator.start()
@@ -60,11 +60,13 @@ extension ActionLinkViewCoordinatorProtocol {
         onFinish: @escaping ([ActionLink.Transformation]) -> Void
     ) {
         var coordinator: TransformationViewCoordinator!
-        coordinator = TransformationViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, transformation: transformation, transformations: transformations, onFinish: { transformations in
+        coordinator = TransformationViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, transformation: transformation, transformations: transformations, onFinish: { [weak self] transformations in
             if let transformations {
                 onFinish(transformations)
             }
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
         })
+        childCoordinators.append(coordinator)
         coordinator.start()
     }
 }
