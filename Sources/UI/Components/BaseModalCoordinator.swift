@@ -4,15 +4,14 @@ import UIKit
 class BaseModalCoordinator<T>: NSObject, UIAdaptivePresentationControllerDelegate {
     let onFinish: ((T?) -> Void)
     var navigationController: UINavigationController
-    private let rootNavigationController: UINavigationController
 
     init(_ navigationController: UINavigationController, onFinish: @escaping ((T?) -> Void) = { _ in log(log: "Completion closure should be assigned", type: .error) }) {
         self.navigationController = navigationController
-        rootNavigationController = navigationController
         self.onFinish = onFinish
     }
 
     func start(vc: UIViewController) {
+        let rootNavigationController = navigationController
         navigationController = UINavigationController(rootViewController: vc)
         navigationController.presentationController?.delegate = self
         rootNavigationController.present(navigationController, animated: true)
