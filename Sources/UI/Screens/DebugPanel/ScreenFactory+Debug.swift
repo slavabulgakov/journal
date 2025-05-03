@@ -3,7 +3,7 @@ import UIKit
 import SwiftUI
 
 extension ScreenFactory {
-    func makeDebugPanel(coordinator: DebugPanelViewCoordinatorImplementation) -> UIViewController {
+    func makeDebugPanel(coordinator: DebugPanelViewCoordinator) -> UIViewController {
         withPresenter { presenter in
             let viewModel = serviceLocator.make(factory: DebugPanelViewModel.init, parameters: coordinator)
             presenter.title = viewModel.title

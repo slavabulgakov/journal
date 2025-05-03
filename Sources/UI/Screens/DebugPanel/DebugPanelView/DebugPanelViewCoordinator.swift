@@ -2,13 +2,13 @@
 import UIKit
 
 @MainActor
-protocol DebugPanelViewCoordinator: AnyObject {
+protocol DebugPanelViewCoordinatorProtocol: AnyObject {
     func showDebugDuplicationView()
     func showDebugPerfomanceView()
     func dismiss()
 }
 
-final class DebugPanelViewCoordinatorImplementation: BaseModalCoordinator<Void>, DebugPanelViewCoordinator {
+final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelViewCoordinatorProtocol {
     let screenFactory: ScreenFactory
 
     init(screenFactory: ScreenFactory, navigationController: UINavigationController, onFinish: @escaping (Void?) -> Void) {
@@ -31,7 +31,7 @@ final class DebugPanelViewCoordinatorImplementation: BaseModalCoordinator<Void>,
     }
 }
 
-final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinator {
+final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinatorProtocol {
     func showDebugDuplicationView() {}
     func showDebugPerfomanceView() {}
     func dismiss() {}
@@ -39,8 +39,8 @@ final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinator {
 
 extension RootCoordinator {
     func showDebugPanel() {
-        var coordinator: DebugPanelViewCoordinatorImplementation!
-        coordinator = DebugPanelViewCoordinatorImplementation(screenFactory: screenFactory, navigationController: navigationController, onFinish: { _ in
+        var coordinator: DebugPanelViewCoordinator!
+        coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { _ in
             self.childCoordinators.removeAll(where: { $0 === coordinator })
         })
         childCoordinators.append(coordinator)
