@@ -11,50 +11,39 @@ final class ScreenFactory {
     }
 
     func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator) -> UIViewController {
-        withPresenter(make: { presenter in
-            let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
-            let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
-                .withAddToolbarButton(onTap: viewModel.add)
-            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
-        })
+        let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
+        let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
+            .withAddToolbarButton(onTap: viewModel.add)
+        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
     }
 
     func makeOpenFolderNotesListView(_ folder: Folder, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator) -> UIViewController {
-        withPresenter(make: { presenter in
-            let listView = makeOpenNotesListView(folder, presenter: presenter, coordinator: coordinator)
-            let factory = SearchFolderNotesFetchRequestFactory(folder)
-            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory, coordinator: coordinator)
-        })
+        let factory = SearchFolderNotesFetchRequestFactory(folder)
+        return makeOpenNotesListView(folder, coordinator: coordinator, factory: factory)
     }
 
     func makeOpenAllNotesListView(coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator) -> UIViewController {
-        withPresenter(make: { presenter in
-            let factory = SearchAllNotesFetchRequestFactory()
-            let listView = makeOpenNotesListView(nil, presenter: presenter, coordinator: coordinator)
-            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory, coordinator: coordinator)
-        })
+        let factory = SearchAllNotesFetchRequestFactory()
+        return makeOpenNotesListView(nil, coordinator: coordinator, factory: factory)
     }
 
-    private func makeOpenNotesListView(_ folder: Folder?, presenter: Presenter, coordinator: NotesListViewCoordinatorProtocol) -> some View {
+    private func makeOpenNotesListView(_ folder: Folder?, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator, factory: some SearchNotesFetchRequestFactory) -> UIViewController {
         let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder)
         let notesViewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: coordinator, strategy)
-        presenter.title = notesViewModel.title
-        return ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
+        let listView = ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
             .withAddToolbarButton(onTap: notesViewModel.add)
+        return makeHostingControllerWithSearchBar(listView, title: notesViewModel.title, factory: factory, coordinator: coordinator)
     }
 
     func makeTrashView(coordinator: TrashViewCoordinator & SearchViewCoordinator) -> UIViewController {
-        withPresenter(make: { presenter in
-            let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
-            presenter.title = viewModel.title
-            let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
-            let factory = SearchTrashNotesFetchRequestFactory()
-            return makeHostingControllerWithSearchBar(listView, presenter: presenter, factory: factory, coordinator: coordinator)
-        })
+        let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
+        let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
+        let factory = SearchTrashNotesFetchRequestFactory()
+        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: factory, coordinator: coordinator)
     }
 
-    private func makeHostingControllerWithSearchBar(_ view: some View, presenter: Presenter, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UIViewController {
-        let vc = UIHostingController(rootView: view, title: presenter.title)
+    private func makeHostingControllerWithSearchBar(_ view: some View, title: String, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UIViewController {
+        let vc = UIHostingController(rootView: view, title: title)
         vc.navigationItem.searchController = makeSearchController(factory: factory, coordinator: coordinator)
         vc.navigationItem.hidesSearchBarWhenScrolling = false
         return vc
@@ -87,36 +76,28 @@ final class ScreenFactory {
     }
 
     func makeEditNoteView(_ note: Note, coordinator: NoteViewCoordinatorProtocol) -> UIViewController {
-        withPresenter { presenter in
-            let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, coordinator)
-            let noteViewModel = NoteViewModel(strategy)
-            presenter.title = noteViewModel.title
-            return NoteView(viewModel: noteViewModel)
-        }
+        let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, coordinator)
+        let noteViewModel = NoteViewModel(strategy)
+        let view = NoteView(viewModel: noteViewModel)
+        return UIHostingController(rootView: view, title: noteViewModel.title)
     }
     
     func makeAddNoteView(_ folder: Folder?, coordinator: NoteViewCoordinator) -> UIViewController {
-        withPresenter { presenter in
-            let strategy = serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, coordinator)
-            let noteViewModel = NoteViewModel(strategy)
-            presenter.title = noteViewModel.title
-            return NoteView(viewModel: noteViewModel)
-        }
+        let strategy = serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, coordinator)
+        let noteViewModel = NoteViewModel(strategy)
+        let view = NoteView(viewModel: noteViewModel)
+        return UIHostingController(rootView: view, title: noteViewModel.title)
     }
     
     func makeFieldPickerView(data: Data, coordinator: FieldPickerViewCoordinator) -> UIViewController {
-        withPresenter { presenter in
-            presenter.title = "FieldPickerView"
-            return FieldPickerView(data: data, coordinator: coordinator)
-        }
+        let view = FieldPickerView(data: data, coordinator: coordinator)
+        return UIHostingController(rootView: view, title: "FieldPickerView")
     }
 
     func makeDataExtractorView(actionLink: ActionLink, text: String, coordinator: DataExtractorViewCoordinator) -> UIViewController {
-        withPresenter { presenter in
-            presenter.title = "DataExtractorView"
-            let viewModel = DataExtractorViewModel(actionLink: actionLink, coordinator: coordinator, text: text)
-            return DataExtractorView(viewModel: viewModel)
-        }
+        let viewModel = DataExtractorViewModel(actionLink: actionLink, coordinator: coordinator, text: text)
+        let view = DataExtractorView(viewModel: viewModel)
+        return UIHostingController(rootView: view, title: "DataExtractorView")
     }
 
     func makeFolderView(_ folder: Folder?, coordinator: FolderViewCoordinator) -> UIViewController {
@@ -126,28 +107,22 @@ final class ScreenFactory {
     }
 
     func makeActionLinksView(coordinator: ActionLinksListViewCoordinator) -> UIViewController {
-        withPresenter { presenter in
-            let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: coordinator)
-            presenter.title = viewModel.title
-            return ListView<ActionLinksListViewModel, ActionLinkListItemView>(viewModel: viewModel)
-                .withAddToolbarButton(onTap: viewModel.add)
-        }
+        let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: coordinator)
+        let view = ListView<ActionLinksListViewModel, ActionLinkListItemView>(viewModel: viewModel)
+            .withAddToolbarButton(onTap: viewModel.add)
+        return UIHostingController(rootView: view, title: viewModel.title)
     }
 
     func makeActionLinkView(_ actionLink: ActionLink?, isEditMode: Bool, coordinator: ActionLinkViewCoordinatorProtocol) -> UIViewController {
-        withPresenter { presenter in
-            let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: actionLink, coordinator)
-            presenter.title = viewModel.title
-            return ActionLinkView(viewModel: viewModel, isEditMode: isEditMode)
-        }
+        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: actionLink, coordinator)
+        let view = ActionLinkView(viewModel: viewModel, isEditMode: isEditMode)
+        return UIHostingController(rootView: view, title: viewModel.title)
     }
 
     func makeSchemeView(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], coordinator: BaseModalCoordinator<[ActionLink.Scheme]>) -> UIViewController {
-        withPresenter { presenter in
-            let schemeViewModel = SchemeViewModel(scheme, schemes: schemes, coordinator: coordinator)
-            presenter.title = schemeViewModel.name
-            return SchemeView(viewModel: schemeViewModel)
-        }
+        let schemeViewModel = SchemeViewModel(scheme, schemes: schemes, coordinator: coordinator)
+        let view = SchemeView(viewModel: schemeViewModel)
+        return UIHostingController(rootView: view, title: schemeViewModel.name)
     }
 
     func makeMainListView(coordinator: MainListViewCoordinator) -> UIViewController {
@@ -160,11 +135,9 @@ final class ScreenFactory {
     }
 
     func makeRegexView(regex: String?, regexes: [String], coordinator: RegexViewCoordinator) -> UIViewController {
-        withPresenter { presenter in
-            let viewModel = RegexViewModel(regex: regex, regexes: regexes, coordinator: coordinator)
-            presenter.title = "Regex"
-            return RegexView(viewModel: viewModel)
-        }
+        let viewModel = RegexViewModel(regex: regex, regexes: regexes, coordinator: coordinator)
+        let view = RegexView(viewModel: viewModel)
+        return UIHostingController(rootView: view, title: "Regex")
     }
 
     func makeTransformationsView(
@@ -172,15 +145,13 @@ final class ScreenFactory {
         coordinator: TransformationsViewCoordinator,
         onVariablesTransformationsChange: @escaping ([ActionLink.VariableTransformations]) -> Void
     ) -> UIViewController {
-        withPresenter { presenter in
-            presenter.title = "Transformations"
-            let viewModel = TransformationsViewModel(
-                coordinator: coordinator,
-                variablesTransformations: variablesTransformations,
-                onVariablesTransformationsChange: onVariablesTransformationsChange
-            )
-            return TransformationsView(viewModel: viewModel)
-        }
+        let viewModel = TransformationsViewModel(
+            coordinator: coordinator,
+            variablesTransformations: variablesTransformations,
+            onVariablesTransformationsChange: onVariablesTransformationsChange
+        )
+        let view = TransformationsView(viewModel: viewModel)
+        return UIHostingController(rootView: view, title: "Transformations")
     }
 
     func makeTransformationView(
@@ -188,10 +159,8 @@ final class ScreenFactory {
         transformations: [ActionLink.Transformation],
         coordinator: TransformationViewCoordinator
     ) -> UIViewController {
-        withPresenter { presenter in
-            presenter.title = "Transformations"
-            let viewModel = TransformationViewModel(transformation, transformations: transformations, coordinator: coordinator)
-            return TransformationView(viewModel: viewModel)
-        }
+        let viewModel = TransformationViewModel(transformation, transformations: transformations, coordinator: coordinator)
+        let view = TransformationView(viewModel: viewModel)
+        return UIHostingController(rootView: view, title: "Transformations")
     }
 }
