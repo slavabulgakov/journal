@@ -55,12 +55,12 @@ final class ScreenFactory {
 
     private func makeHostingControllerWithSearchBar(_ view: some View, presenter: Presenter, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UIViewController {
         let vc = UIHostingController(rootView: view, title: presenter.title)
-        vc.navigationItem.searchController = makeSearchController(presenter, factory: factory, coordinator: coordinator)
+        vc.navigationItem.searchController = makeSearchController(factory: factory, coordinator: coordinator)
         vc.navigationItem.hidesSearchBarWhenScrolling = false
         return vc
     }
 
-    private func makeSearchController(_ screenRootPresenter: Presenter, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UISearchController {
+    private func makeSearchController(factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UISearchController {
         let searchTextSource = SearchTextSource()
         let searchViewModel = serviceLocator.make(factory: SearchViewModel.init, parameters: searchTextSource, coordinator, factory)
         let searchController = UISearchController(searchResultsController: SearchViewController(searchViewModel))
