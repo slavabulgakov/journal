@@ -4,11 +4,9 @@ import SwiftUI
 
 extension ScreenFactory {
     func makeDebugPanel(coordinator: DebugPanelViewCoordinator) -> UIViewController {
-        withPresenter { presenter in
-            let viewModel = serviceLocator.make(factory: DebugPanelViewModel.init, parameters: coordinator)
-            presenter.title = viewModel.title
-            return DebugPanelView(viewModel: viewModel)
-        }
+        let viewModel = serviceLocator.make(factory: DebugPanelViewModel.init, parameters: coordinator)
+        let view = DebugPanelView(viewModel: viewModel)
+        return UIHostingController(rootView: view, title: viewModel.title)
     }
 
     func makeDebugDuplicationView() -> UIViewController {
