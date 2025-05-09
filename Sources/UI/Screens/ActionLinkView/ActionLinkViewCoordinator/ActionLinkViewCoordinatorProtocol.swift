@@ -70,5 +70,3 @@ extension ActionLinkViewCoordinatorProtocol {
         coordinator.start()
     }
 }
-
-extension RootCoordinator: ActionLinkViewCoordinatorProtocol {}

@@ -10,13 +10,6 @@ final class ScreenFactory {
         self.serviceLocator = serviceLocator
     }
 
-    func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator) -> UIViewController {
-        let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
-        let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
-            .withAddToolbarButton(onTap: viewModel.add)
-        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
-    }
-
     func makeOpenFolderNotesListView(_ folder: Folder, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator) -> UIViewController {
         let factory = SearchFolderNotesFetchRequestFactory(folder)
         return makeOpenNotesListView(folder, coordinator: coordinator, factory: factory)
@@ -27,14 +20,6 @@ final class ScreenFactory {
         return makeOpenNotesListView(nil, coordinator: coordinator, factory: factory)
     }
 
-    private func makeOpenNotesListView(_ folder: Folder?, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator, factory: some SearchNotesFetchRequestFactory) -> UIViewController {
-        let strategy = NotesListViewModel.OpenNoteStrategy(coordinator, folder: folder)
-        let notesViewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: coordinator, strategy)
-        let listView = ListView<NotesListViewModel, NoteListItemView>(viewModel: notesViewModel)
-            .withAddToolbarButton(onTap: notesViewModel.add)
-        return makeHostingControllerWithSearchBar(listView, title: notesViewModel.title, factory: factory, coordinator: coordinator)
-    }
-
     func makeTrashView(coordinator: TrashViewCoordinator & SearchViewCoordinator) -> UIViewController {
         let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
         let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
@@ -42,7 +27,7 @@ final class ScreenFactory {
         return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: factory, coordinator: coordinator)
     }
 
-    private func makeHostingControllerWithSearchBar(_ view: some View, title: String, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UIViewController {
+    func makeHostingControllerWithSearchBar(_ view: some View, title: String, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UIViewController {
         let vc = UIHostingController(rootView: view, title: title)
         vc.navigationItem.searchController = makeSearchController(factory: factory, coordinator: coordinator)
         vc.navigationItem.hidesSearchBarWhenScrolling = false

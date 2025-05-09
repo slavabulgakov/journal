@@ -18,10 +18,3 @@ final class NotesListViewCoordinator: BaseModalCoordinator<Note>, NotesListViewC
         log(log: "The method `show(_:)` is not supported by `NotesListViewCoordinator`", type: .error)
     }
 }
-
-extension RootCoordinator: NotesListViewCoordinatorProtocol {
-    func show(_ note: Note) {
-        let vc = screenFactory.makeEditNoteView(note, coordinator: self)
-        navigationController.pushViewController(vc)
-    }
-}

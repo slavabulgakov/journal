@@ -36,15 +36,4 @@ final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinatorProtocol {
     func showDebugPerfomanceView() {}
     func dismiss() {}
 }
-
-extension RootCoordinator {
-    func showDebugPanel() {
-        var coordinator: DebugPanelViewCoordinator!
-        coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] _ in
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-        })
-        childCoordinators.append(coordinator)
-        coordinator.start()
-    }
-}
 #endif

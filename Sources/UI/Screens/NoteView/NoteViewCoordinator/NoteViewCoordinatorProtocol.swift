@@ -40,5 +40,3 @@ extension NoteViewCoordinatorProtocol {
         coordinator.start()
     }
 }
-
-extension RootCoordinator: NoteViewCoordinatorProtocol {}
