@@ -59,20 +59,6 @@ final class ScreenFactory {
             })
         return UIHostingController(rootView: view, title: notesViewModel.title)
     }
-
-    func makeEditNoteView(_ note: Note, coordinator: NoteViewCoordinatorProtocol) -> UIViewController {
-        let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, coordinator)
-        let noteViewModel = NoteViewModel(strategy)
-        let view = NoteView(viewModel: noteViewModel)
-        return UIHostingController(rootView: view, title: noteViewModel.title)
-    }
-    
-    func makeAddNoteView(_ folder: Folder?, coordinator: NoteViewCoordinator) -> UIViewController {
-        let strategy = serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, coordinator)
-        let noteViewModel = NoteViewModel(strategy)
-        let view = NoteView(viewModel: noteViewModel)
-        return UIHostingController(rootView: view, title: noteViewModel.title)
-    }
     
     func makeFieldPickerView(data: Data, coordinator: FieldPickerViewCoordinator) -> UIViewController {
         let view = FieldPickerView(data: data, coordinator: coordinator)
