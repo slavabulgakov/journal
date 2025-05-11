@@ -2,11 +2,11 @@ import UIKit
 
 extension UINavigationController {
     func presentViewController(_ viewController: UIViewController, withNavigationController: Bool = true, animated: Bool = true) {
-        var nc = self
+        var vc = viewController
         if withNavigationController {
-            nc = UINavigationController(rootViewController: viewController)
+            vc = UINavigationController(rootViewController: viewController)
         }
-        present(nc, animated: animated)
+        present(vc, animated: animated)
     }
 
     func pushViewController(_ viewController: UIViewController) {

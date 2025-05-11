@@ -46,7 +46,23 @@ extension ShareRootCoordinator: ShareContenViewCoordinator {
         coordinator.start()
     }
 
-    func cancel() {
+    func cancelSharing() {
         shareRootViewController?.extensionContext?.cancelRequest(withError: CancelShareExtensionError())
+    }
+
+    func completeSharing() {
+        shareRootViewController?.extensionContext?.completeRequest(returningItems: nil)
+    }
+
+    func openNoteInApp(noteId: String) throws(JournalError) {
+        let url = try URL(string: "journal://note?id=\(noteId)").unwrap()
+        var responder: UIResponder? = shareRootViewController
+        while responder != nil {
+            if let application = responder as? UIApplication {
+                application.open(url)
+                return
+            }
+            responder = responder?.next
+        }
     }
 }

@@ -1,27 +1,36 @@
 import SwiftUI
 
 struct ShareContenView: View {
-    @State private var text = ""
     @ObservedObject var viewModel: ShareContenViewModel
 
     var body: some View {
         List {
-            Section(header: Text("Save to:")) {
+            Section(footer: Text("The app will open with this note after saving, if the toggle is on.")) {
+                Toggle("Open the note in app", isOn: $viewModel.openInApp)
+            }
+            Section(header: Text("Save to:"), footer: Text(viewModel.notePickerButtonFooterText)) {
                 Button(action: viewModel.showNotePicker) {
                     Text(viewModel.pickedNote?.title ?? "New note")
                 }
             }
             Section(header: Text("This attachment will be saved")) {
-                TextEditor(text: $text).frame(minHeight: 50)
+                TextEditor(text: $viewModel.text).frame(minHeight: 50)
+            }
+            Section(header: Text("Fields:")) {
+                ForEach(viewModel.fields, id: \.id) { field in
+                    FieldView(field: field)
+                }
             }
         }
         .toolbar(content: {
             ToolbarItem(placement: .confirmationAction) {
-                Button("Save", action: {})
+                Button(viewModel.saveButtonTitle, action: viewModel.save)
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 Button("Cancel", action: viewModel.cancel)
             }
         })
+        .onAppear(perform: viewModel.loadSharedContent)
+        .errorAlert(error: $viewModel.error)
     }
 }

@@ -30,7 +30,7 @@ extension ScreenFactory {
 
     func makeShareContenView(coodinator: ShareContenViewCoordinator) -> UINavigationController {
         let viewModel = serviceLocator.make(factory: ShareContenViewModel.init, parameters: coodinator)
-        let vc = UIHostingController(rootView: ShareContenView(viewModel: viewModel))
+        let vc = UIHostingController(rootView: ShareContenView(viewModel: viewModel), title: "Journal")
         return UINavigationController(rootViewController: vc)
     }
 }

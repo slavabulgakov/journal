@@ -8,8 +8,10 @@ final class ShareRootViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        let externalContent = ShareExternalContent(extensionContext)
         let serviceManager = ServiceManager()
         serviceManager.register(MainModule(currentAuthor: .shareExtension))
+        serviceManager.register(service: externalContent as ExternalContent)
         screenFactory = ScreenFactory(serviceManager)
 
         coordinator = ShareRootCoordinator(shareRootViewController: self, screenFactory: screenFactory)
