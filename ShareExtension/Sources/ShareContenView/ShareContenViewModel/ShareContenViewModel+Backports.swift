@@ -1,41 +1,45 @@
 import Foundation
 
 extension ShareContenViewModel {
-    func values(forVariables variables: Set<String>, text: String, regex: String) throws(JournalError) -> [String: Set<String>] {
+    func matches(for variables: Set<String>, using regex: String, in text: String) throws(JournalError) -> [[String: String]] {
         if #available(iOS 16.0, *) {
-            try newValues(forVariables: variables, text: text, regex: regex)
+            try newMatches(for: variables, using: regex, in: text)
         } else {
-            try oldValues(forVariables: variables, text: text, regex: regex)
+            try oldMatches(for: variables, using: regex, in: text)
         }
     }
 
     @available(iOS, obsoleted: 16.0)
-    private func oldValues(forVariables variables: Set<String>, text: String, regex: String) throws(JournalError) -> [String: Set<String>] {
+    private func oldMatches(for variables: Set<String>, using regex: String, in text: String) throws(JournalError) -> [[String: String]] {
         let regex = try JournalError.wrap(NSRegularExpression(pattern: regex, options: .anchorsMatchLines), localizedDescription: makeErrorDescription(regex: regex))
         let stringRange = NSRange(location: 0, length: text.utf16.count)
         let matches = regex.matches(in: text, range: stringRange)
-        var result = [String: Set<String>]()
-        for variable in variables {
-            for match in matches {
+        var result = [[String: String]]()
+        for match in matches {
+            var dictMatch = [String: String]()
+            for variable in variables {
                 let range = match.range(withName: variable)
                 guard !NSEqualRanges(range, NSMakeRange(NSNotFound, 0)) else { continue }
                 let value = (text as NSString).substring(with: range)
-                result[variable] = (result[variable] ?? []).union([String(value)])
+                dictMatch[variable] = String(value)
             }
+            result.append(dictMatch)
         }
 
         return result
     }
 
     @available(iOS 16.0, *)
-    private func newValues(forVariables variables: Set<String>, text: String, regex: String) throws(JournalError) -> [String: Set<String>] {
-        var result = [String: Set<String>]()
+    private func newMatches(for variables: Set<String>, using regex: String, in text: String) throws(JournalError) -> [[String: String]] {
+        var result = [[String: String]]()
         let matches = text.matches(of: try JournalError.wrap(Regex(regex), localizedDescription: makeErrorDescription(regex: regex)))
         for match in matches {
+            var dictMatch = [String: String]()
             for variable in variables {
                 guard let value = match[variable]?.substring else { continue }
-                result[variable] = (result[variable] ?? []).union([String(value)])
+                dictMatch[variable] = String(value)
             }
+            result.append(dictMatch)
         }
         return result
     }

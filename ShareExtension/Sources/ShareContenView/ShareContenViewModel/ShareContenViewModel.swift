@@ -65,11 +65,12 @@ final class ShareContenViewModel: BaseViewModel {
         let fetchRequest = ActionLink.makeDefaultFetchRequest()
         let actionLinks = try viewContext.journal.fetch(fetchRequest)
         for actionLink in actionLinks {
-            let variableValues = try parse(text: text, actionLink: actionLink).compactMapValues(\.first)
-            guard !variableValues.isEmpty else { continue }
-            let field = Field(id: UUID(), title: actionLink.title, kind: .actionLink(linkId: actionLink.id, variableValues: variableValues))
-            let fieldViewModel = FieldViewModel(field: field)
-            fields.append(fieldViewModel)
+            let matches = try matches(in: text, using: actionLink)
+            for variableValues in matches {
+                let field = Field(id: UUID(), title: actionLink.title, kind: .actionLink(linkId: actionLink.id, variableValues: variableValues))
+                let fieldViewModel = FieldViewModel(field: field)
+                fields.append(fieldViewModel)
+            }
         }
         return fields
     }
