@@ -3,12 +3,23 @@ import UIKit
 final class PlaceholderTextView: UITextView {
     var placeholder: String?
     var placeholderColor: UIColor = .gray
+    var width: CGFloat = 0 {
+        didSet {
+            if width != oldValue {
+                invalidateIntrinsicContentSize()
+            }
+        }
+    }
     override var text: String! {
-        didSet { setNeedsDisplay() }
+        didSet {
+            invalidateIntrinsicContentSize()
+            setNeedsDisplay()
+        }
     }
 
     override init(frame: CGRect, textContainer: NSTextContainer?) {
         super.init(frame: frame, textContainer: textContainer)
+        font = .systemFont(ofSize: 17)
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(textDidChange),
@@ -19,6 +30,7 @@ final class PlaceholderTextView: UITextView {
 
     @objc func textDidChange(notification: Notification) {
         if let sender = notification.object as? PlaceholderTextView, sender == self {
+            invalidateIntrinsicContentSize()
             setNeedsDisplay()
         }
     }
@@ -54,5 +66,10 @@ final class PlaceholderTextView: UITextView {
                 placeholder.draw(in: placeholderRect, withAttributes: attributes)
             }
         }
+    }
+
+    override var intrinsicContentSize: CGSize {
+        let height = sizeThatFits(CGSize(width: width, height: .infinity)).height
+        return CGSize(width: width, height: height)
     }
 }

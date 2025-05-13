@@ -3,6 +3,7 @@ import SwiftUI
 struct TextView: View {
     @Binding var text: String
     @Binding var selectedURL: URL?
+    @State var width: CGFloat = 0
     let isEditable: Bool
 
     init(text: Binding<String>, selectedURL: Binding<URL?>, isEditable: Bool) {
@@ -12,15 +13,30 @@ struct TextView: View {
     }
 
     var body: some View {
-        TextViewWrapper(text: $text, selectedURL: $selectedURL, isEditable: isEditable)
+        TextViewWrapper(text: $text, selectedURL: $selectedURL, isEditable: isEditable, width: width)
+            .background(GeometryReader { geometry in
+                Color.clear
+                    .preference(key: WidthKey.self, value: geometry.size.width)
+                    .onPreferenceChange(WidthKey.self) { value in
+                        width = value
+                    }
+            })
+    }
+
+    private enum WidthKey: PreferenceKey {
+        static let defaultValue: CGFloat = 0
+        static func reduce(value _: inout CGFloat, nextValue _: () -> CGFloat) {
+            // Only use the first value
+        }
     }
 
     private struct TextViewWrapper: UIViewRepresentable {
         @Binding var text: String
         @Binding var selectedURL: URL?
         let isEditable: Bool
+        let width: CGFloat
 
-        func makeUIView(context: Context) -> UITextView {
+        func makeUIView(context: Context) -> PlaceholderTextView {
             let coordinator = context.coordinator
             let textView = PlaceholderTextView()
             textView.placeholder = "The values for the Action Link will be extracted from the text entered here..."
@@ -65,7 +81,10 @@ struct TextView: View {
             return toolbar
         }
 
-        func updateUIView(_ textView: UITextView, context: Context) {
+        func updateUIView(_ textView: PlaceholderTextView, context: Context) {
+            if textView.width != width {
+                textView.width = width
+            }
             if textView.text != text {
                 textView.text = text
             }
