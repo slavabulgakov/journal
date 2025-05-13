@@ -6,9 +6,17 @@ import SwiftUI
 final class ShareContenViewModel: BaseViewModel {
     let coordinator: ShareContenViewCoordinator
     @Published var pickedNote: Note?
-    @Published var text: String = ""
+    @Published var text: String = "" {
+        didSet {
+            run { () throws(JournalError) in
+                try updateFields()
+            }
+        }
+    }
     @Published var fields = [FieldViewModel]()
     @Published var openInApp = false
+    var attachmentFields = [FieldViewModel]()
+    var actionLinks = [ActionLink]()
     var saveButtonTitle: String { openInApp ? "Open in App" : "Save" }
     var notePickerButtonFooterText: String {
         let text = "The selected fields will be saved"
@@ -39,11 +47,10 @@ final class ShareContenViewModel: BaseViewModel {
         Task {
             await run { () throws(JournalError) in
                 text = try await externalContent.load(TextRequest())
-                if !text.isEmpty {
-                    fields.append(FieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(text))))
-                }
-                try await fields.append(contentsOf: makeAttachmentFields())
-                try await fields.append(contentsOf: makeActionLinkFields(for: text))
+                try await attachmentFields.append(contentsOf: makeAttachmentFields())
+                let fetchRequest = ActionLink.makeDefaultFetchRequest()
+                try actionLinks.append(contentsOf: viewContext.journal.fetch(fetchRequest))
+                try updateFields()
             }
         }
     }
@@ -60,10 +67,8 @@ final class ShareContenViewModel: BaseViewModel {
         return fields
     }
 
-    private func makeActionLinkFields(for text: String) async throws(JournalError) -> [FieldViewModel] {
+    private func makeActionLinkFields(for text: String) throws(JournalError) -> [FieldViewModel] {
         var fields = [FieldViewModel]()
-        let fetchRequest = ActionLink.makeDefaultFetchRequest()
-        let actionLinks = try viewContext.journal.fetch(fetchRequest)
         for actionLink in actionLinks {
             let matches = try matches(in: text, using: actionLink)
             for variableValues in matches {
@@ -128,5 +133,14 @@ final class ShareContenViewModel: BaseViewModel {
             fileName = f
         }
         return Attachment.insert(context: viewContext, data: data, fileName: fileName)
+    }
+
+    private func updateFields() throws(JournalError) {
+        fields.removeAll(keepingCapacity: true)
+        if !text.isEmpty {
+            fields.append(FieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(text))))
+        }
+        try fields.append(contentsOf: makeActionLinkFields(for: text))
+        fields.append(contentsOf: attachmentFields)
     }
 }
