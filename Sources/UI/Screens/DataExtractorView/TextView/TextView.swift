@@ -4,16 +4,16 @@ struct TextView: View {
     @Binding var text: String
     @Binding var selectedURL: URL?
     @State var width: CGFloat = 0
-    let isEditable: Bool
+    let isEditing: Bool
 
-    init(text: Binding<String>, selectedURL: Binding<URL?>, isEditable: Bool) {
+    init(text: Binding<String>, selectedURL: Binding<URL?>, isEditing: Bool) {
         _text = text
         _selectedURL = selectedURL
-        self.isEditable = isEditable
+        self.isEditing = isEditing
     }
 
     var body: some View {
-        TextViewWrapper(text: $text, selectedURL: $selectedURL, isEditable: isEditable, width: width)
+        TextViewWrapper(text: $text, selectedURL: $selectedURL, isEditing: isEditing, width: width)
             .background(GeometryReader { geometry in
                 Color.clear
                     .preference(key: WidthKey.self, value: geometry.size.width)
@@ -33,7 +33,7 @@ struct TextView: View {
     private struct TextViewWrapper: UIViewRepresentable {
         @Binding var text: String
         @Binding var selectedURL: URL?
-        let isEditable: Bool
+        let isEditing: Bool
         let width: CGFloat
 
         func makeUIView(context: Context) -> PlaceholderTextView {
@@ -44,8 +44,8 @@ struct TextView: View {
             textView.dataDetectorTypes = .all
             textView.inputAccessoryView = makeKeyboardToolbar(coordinator)
             textView.addGestureRecognizer(UITapGestureRecognizer(target: coordinator, action: #selector(TextViewCoordinator.textViewTap(_:))))
-            textView.isEditable = isEditable
-            if isEditable {
+            textView.isEditable = isEditing
+            if isEditing {
                 textView.becomeFirstResponder()
             } else {
                 textView.resignFirstResponder()
