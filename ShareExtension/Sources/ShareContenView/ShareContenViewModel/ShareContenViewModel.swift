@@ -4,7 +4,6 @@ import SwiftUI
 
 @MainActor
 final class ShareContenViewModel: BaseViewModel {
-    let coordinator: ShareContenViewCoordinator
     @Published var pickedNote: Note?
     @Published var text: String = "" {
         didSet {
@@ -15,8 +14,13 @@ final class ShareContenViewModel: BaseViewModel {
     }
     @Published var fields = [FieldViewModel]()
     @Published var openInApp = false
-    var attachmentFields = [FieldViewModel]()
-    var actionLinks = [ActionLink]()
+    @Published var selectedURL: URL? {
+        didSet {
+            if let url = selectedURL {
+                showBrowser(url)
+            }
+        }
+    }
     var saveButtonTitle: String { openInApp ? "Open in App" : "Save" }
     var notePickerButtonFooterText: String {
         let text = "The selected fields will be saved"
@@ -28,7 +32,12 @@ final class ShareContenViewModel: BaseViewModel {
     }
     private let externalContent: ExternalContent
     private let viewContext: NSManagedObjectContext
+    private weak var coordinator: ShareContenViewCoordinator?
     private var cancellable: AnyCancellable?
+    private var attachmentFields = [FieldViewModel]()
+    private var browserFields = [FieldViewModel]()
+    private var actionLinks = [ActionLink]()
+    private var timer: Timer?
 
     init(
         coordinator: ShareContenViewCoordinator,
@@ -81,13 +90,13 @@ final class ShareContenViewModel: BaseViewModel {
     }
 
     func showNotePicker() {
-        coordinator.showNotePicker(onFinish: { [weak self] in
+        coordinator?.showNotePicker(onFinish: { [weak self] in
             self?.pickedNote = $0
         })
     }
 
     func cancel() {
-        coordinator.cancelSharing()
+        coordinator?.cancelSharing()
     }
 
     func save() {
@@ -110,9 +119,9 @@ final class ShareContenViewModel: BaseViewModel {
                 let data = try JournalError.wrap(JSONEncoder().encode(allFields))
                 try note.change(title: title, data: data)
                 try viewContext.journal.saveIfNeeded()
-                coordinator.completeSharing()
+                coordinator?.completeSharing()
                 if openInApp {
-                    try coordinator.openNoteInApp(noteId: note.id.uuidString)
+                    try coordinator?.openNoteInApp(noteId: note.id.uuidString)
                 }
             }
         }
@@ -142,5 +151,38 @@ final class ShareContenViewModel: BaseViewModel {
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
         fields.append(contentsOf: attachmentFields)
+        fields.append(contentsOf: browserFields)
+    }
+
+    private func showBrowser(_ url: URL) {
+        let url = Binding<URL?>(get: { url }, set: { [weak self] url in
+            guard let url else { return }
+            self?.onBrowserURLChanged(url)
+        })
+        coordinator?.showBrowser(url)
+    }
+
+    private func onBrowserURLChanged(_ url: URL) {
+        do throws(JournalError) {
+            let newFields = try makeActionLinkFields(for: url.absoluteString)
+            if !newFields.isEmpty {
+                browserFields = newFields
+                timer?.invalidate()
+                timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(dismissBrowser), userInfo: nil, repeats: false)
+            }
+        } catch {
+            coordinator?.dismissBrowser { [weak self] in
+                self?.error = error
+                log(error)
+            }
+        }
+    }
+
+    @objc private func dismissBrowser() {
+        coordinator?.dismissBrowser { [weak self] in
+            self?.run { () throws(JournalError) in
+                try self?.updateFields()
+            }
+        }
     }
 }

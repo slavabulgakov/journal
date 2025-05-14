@@ -14,7 +14,7 @@ struct ShareContenView: View {
                 }
             }
             Section(header: Text("This attachment will be saved")) {
-                TextView(text: $viewModel.text, selectedURL: .constant(nil), isEditable: true)
+                TextView(text: $viewModel.text, selectedURL: $viewModel.selectedURL, isEditable: true)
                     .frame(minHeight: 100)
             }
             Section(header: Text("Fields:")) {

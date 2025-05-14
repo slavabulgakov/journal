@@ -1,7 +1,11 @@
+import SwiftUI
+
 @MainActor
-protocol ShareContenViewCoordinator {
+protocol ShareContenViewCoordinator: AnyObject {
     func showNotePicker(onFinish: @escaping (Note) -> Void)
     func cancelSharing()
     func completeSharing()
     func openNoteInApp(noteId: String) throws(JournalError)
+    func showBrowser(_ url: Binding<URL?>)
+    func dismissBrowser(_ completion: (() -> Void)?)
 }
