@@ -34,13 +34,8 @@ extension ScreenFactory {
         return UINavigationController(rootViewController: vc)
     }
 
-    func makeBrowser(_ url: Binding<URL?>, coordinator: ShareContenViewCoordinator) -> UIViewController {
-        let view = WebView(url: url, onContentChange: { _ in })
-            .toolbar(content: {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Close", action: { coordinator.dismissBrowser(nil) })
-                }
-            })
+    func makeBrowser(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>, coordinator: ShareContenViewCoordinator) -> UIViewController {
+        let view = ShareContentBrowser(url, state: state, coordinator: coordinator)
         let vc = UIHostingController(rootView: view)
         return UINavigationController(rootViewController: vc)
     }

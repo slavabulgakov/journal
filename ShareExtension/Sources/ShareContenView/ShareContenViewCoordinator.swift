@@ -6,6 +6,6 @@ protocol ShareContenViewCoordinator: AnyObject {
     func cancelSharing()
     func completeSharing()
     func openNoteInApp(noteId: String) throws(JournalError)
-    func showBrowser(_ url: Binding<URL?>)
+    func showBrowser(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>)
     func dismissBrowser(_ completion: (() -> Void)?)
 }

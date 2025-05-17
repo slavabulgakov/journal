@@ -66,8 +66,8 @@ extension ShareRootCoordinator: ShareContenViewCoordinator {
         }
     }
 
-    func showBrowser(_ url: Binding<URL?>) {
-        let vc = screenFactory.makeBrowser(url, coordinator: self)
+    func showBrowser(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>) {
+        let vc = screenFactory.makeBrowser(url, state: state, coordinator: self)
         shareRootViewController?.present(vc, animated: true)
     }
 

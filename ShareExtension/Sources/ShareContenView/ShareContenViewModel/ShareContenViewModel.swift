@@ -21,6 +21,7 @@ final class ShareContenViewModel: BaseViewModel {
             }
         }
     }
+    @Published var browserState: ShareContentBrowserState?
     var saveButtonTitle: String { openInApp ? "Open in App" : "Save" }
     var notePickerButtonFooterText: String {
         let text = "The selected fields will be saved"
@@ -159,7 +160,8 @@ final class ShareContenViewModel: BaseViewModel {
             guard let url else { return }
             self?.onBrowserURLChanged(url)
         })
-        coordinator?.showBrowser(url)
+        browserState = nil
+        coordinator?.showBrowser(url, state: _browserState)
     }
 
     private func onBrowserURLChanged(_ url: URL) {
@@ -169,6 +171,7 @@ final class ShareContenViewModel: BaseViewModel {
                 browserFields = newFields
                 timer?.invalidate()
                 timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(dismissBrowser), userInfo: nil, repeats: false)
+                browserState = .waitingNewBrowserFields
             }
         } catch {
             coordinator?.dismissBrowser { [weak self] in
@@ -179,9 +182,12 @@ final class ShareContenViewModel: BaseViewModel {
     }
 
     @objc private func dismissBrowser() {
-        coordinator?.dismissBrowser { [weak self] in
-            self?.run { () throws(JournalError) in
-                try self?.updateFields()
+        browserState = .finishing
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [coordinator] in
+            coordinator?.dismissBrowser { [weak self] in
+                self?.run { () throws(JournalError) in
+                    try self?.updateFields()
+                }
             }
         }
     }

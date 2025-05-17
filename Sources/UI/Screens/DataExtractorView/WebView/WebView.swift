@@ -3,6 +3,7 @@ import WebKit
 
 struct WebView: View {
     @Binding var url: URL?
+    @Binding var isLoading: Bool
     let onContentChange: (String) -> Void
     @StateObject private var viewModel = WebViewModel()
 
@@ -26,7 +27,7 @@ struct WebView: View {
                 }
                 Button(action: viewModel.go, label: { Image(systemName: "arrow.right.circle") })
             }
-            WebViewWrapper(url: $viewModel.url, onContentChange: onContentChange)
+            WebViewWrapper(url: $viewModel.url, isLoading: $isLoading, onContentChange: onContentChange)
         }
         .onAppear {
             viewModel.url = url
@@ -36,12 +37,14 @@ struct WebView: View {
 
     private struct WebViewWrapper: UIViewRepresentable {
         @Binding var url: URL?
+        @Binding var isLoading: Bool
         let onContentChange: (String) -> Void
 
         func makeUIView(context: Context) -> WKWebView {
             let coordinator = context.coordinator
             let webView = WKWebView()
             webView.addObserver(coordinator, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
+            webView.addObserver(coordinator, forKeyPath: #keyPath(WKWebView.isLoading), options: .new, context: nil)
             webView.navigationDelegate = coordinator
             return webView
         }
@@ -58,6 +61,10 @@ struct WebView: View {
                 DispatchQueue.main.async {
                     self.url = url
                 }
+            }, onLoadingStateChange: { isLoading in
+                DispatchQueue.main.async {
+                    self.isLoading = isLoading
+                }
             })
         }
     }
@@ -66,18 +73,29 @@ struct WebView: View {
 final class WebViewCoordinator: NSObject, WKNavigationDelegate {
     private let onURLChange: (URL) -> Void
     private let onContentChange: (String) -> Void
+    private let onLoadingStateChange: (Bool) -> Void
 
-    init(onContentChange: @escaping (String) -> Void, onURLChange: @escaping (URL) -> Void) {
+    init(onContentChange: @escaping (String) -> Void, onURLChange: @escaping (URL) -> Void, onLoadingStateChange: @escaping (Bool) -> Void) {
         self.onURLChange = onURLChange
         self.onContentChange = onContentChange
+        self.onLoadingStateChange = onLoadingStateChange
     }
 
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
-        if let newValue = change?[.newKey] as? URL {
-            log(log: "\(newValue)")
+        guard let newValue = change?[.newKey] else { return }
+        switch newValue {
+        case let url as URL:
+            log(log: "\(url)")
             MainActor.assumeIsolated {
-                onURLChange(newValue)
+                onURLChange(url)
             }
+        case let isLoading as Bool:
+            log(log: "\(isLoading)")
+            MainActor.assumeIsolated {
+                onLoadingStateChange(isLoading)
+            }
+        default:
+            break
         }
     }
 
