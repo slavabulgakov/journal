@@ -183,7 +183,7 @@ final class ShareContenViewModel: BaseViewModel {
 
     @objc private func dismissBrowser() {
         browserState = .finishing
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [coordinator] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [coordinator] in
             coordinator?.dismissBrowser { [weak self] in
                 self?.run { () throws(JournalError) in
                     try self?.updateFields()

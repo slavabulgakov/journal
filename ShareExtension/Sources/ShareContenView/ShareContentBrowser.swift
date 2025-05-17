@@ -26,11 +26,20 @@ struct ShareContentBrowser: View {
             })
             .overlay {
                 if viewModel.state == .finishing {
-                    Text("Done!")
-                        .padding()
-                        .background(.ultraThinMaterial)
-                        .cornerRadius(8)
+                    Rectangle()
+                        .fill(Color.black.opacity(0.4))
+                        .ignoresSafeArea()
                         .transition(.opacity)
+                }
+            }
+            .overlay {
+                if viewModel.state == .finishing {
+                    Text("Done!")
+                        .font(.headline)
+                        .padding()
+                        .background(.regularMaterial)
+                        .cornerRadius(8)
+                        .transition(.opacity.combined(with: .scale(scale: 1.5)))
                 }
             }
             .animation(.default, value: viewModel.state)
