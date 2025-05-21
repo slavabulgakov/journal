@@ -46,7 +46,7 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
         navigationController.pushViewController(vc)
     }
 
-    func add(onFinish: @escaping (ActionLink) -> Void) {
+    func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
         var coordinator: ActionLinkViewCoordinator!
         coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] actionLink in
             if let actionLink {

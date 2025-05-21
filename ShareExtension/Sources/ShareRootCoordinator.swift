@@ -2,20 +2,18 @@ import SwiftUI
 
 @MainActor
 final class ShareRootCoordinator {
-    weak var shareRootViewController: ShareRootViewController?
-    var childCoordinators = [AnyObject]()
-    private var contentViewController: UINavigationController!
+    private var childCoordinators = [AnyObject]()
     private var screenFactory: ScreenFactory
-    private var coordinator: NotePickerCoordinator?
+    private weak var shareRootViewController: ShareRootViewController?
+    private lazy var contentViewController: UINavigationController = screenFactory.makeShareContenView(coodinator: self)
 
-    init(shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory) {
+    init(_ shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory) {
         self.shareRootViewController = shareRootViewController
         self.screenFactory = screenFactory
     }
 
     func start() {
-        coordinator = nil
-        contentViewController = screenFactory.makeShareContenView(coodinator: self)
+        childCoordinators.removeAll(where: { $0 is NotePickerCoordinator })
         shareRootViewController?.addContentViewController(vc: contentViewController)
     }
 
@@ -32,17 +30,17 @@ final class ShareRootCoordinator {
 extension ShareRootCoordinator: ShareContenViewCoordinator {
     func showNotePicker(onFinish: @escaping (Note) -> Void) {
         guard let shareRootViewController else { return }
-        if let coordinator {
+        if let coordinator = childCoordinators.lazy.compactMap({ $0 as? NotePickerCoordinator }).first {
             coordinator.showPicker()
             return
         }
-        let coordinator = NotePickerCoordinator(shareRootViewController: shareRootViewController, screenFactory: screenFactory, onFinish: { [weak shareRootViewController] note in
+        let coordinator = NotePickerCoordinator(shareRootViewController, screenFactory: screenFactory, onFinish: { [weak shareRootViewController, contentViewController] note in
             if let note {
                 onFinish(note)
             }
-            shareRootViewController?.view.bringSubviewToFront(self.contentViewController.view)
+            shareRootViewController?.view.bringSubviewToFront(contentViewController.view)
         })
-        self.coordinator = coordinator
+        childCoordinators.append(coordinator)
         coordinator.start()
     }
 
@@ -71,7 +69,16 @@ extension ShareRootCoordinator: ShareContenViewCoordinator {
         shareRootViewController?.present(vc, animated: true)
     }
 
-    func dismissBrowser(_ completion: (() -> Void)?) {
-        shareRootViewController?.dismiss(animated: true, completion: completion)
+    func dismissBrowser() {
+        shareRootViewController?.dismiss(animated: true)
+    }
+
+    func dismissBrowser() async {
+        guard shareRootViewController?.presentedViewController != nil else { return }
+        await withCheckedContinuation { continuation in
+            shareRootViewController?.dismiss(animated: true, completion: {
+                continuation.resume()
+            })
+        }
     }
 }

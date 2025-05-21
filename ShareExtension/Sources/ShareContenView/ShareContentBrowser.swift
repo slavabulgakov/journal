@@ -3,8 +3,8 @@ import SwiftUI
 struct ShareContentBrowser: View {
     let coordinator: ShareContenViewCoordinator
     @Binding var url: URL?
-    @State private var isLoading: Bool = false
     @StateObject var viewModel: ViewModel
+    @State private var isLoading: Bool = false
 
     init(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>, coordinator: ShareContenViewCoordinator) {
         _url = url
@@ -16,7 +16,7 @@ struct ShareContentBrowser: View {
         WebView(url: $url, isLoading: $isLoading, onContentChange: { _ in })
             .toolbar(content: {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Close", action: { coordinator.dismissBrowser(nil) })
+                    Button("Close", action: coordinator.dismissBrowser)
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     if viewModel.state == .waitingNewBrowserFields || isLoading {
@@ -34,9 +34,10 @@ struct ShareContentBrowser: View {
             }
             .overlay {
                 if viewModel.state == .finishing {
-                    Text("Done!")
-                        .font(.headline)
+                    Image(systemName: "checkmark")
+                        .resizable()
                         .padding()
+                        .frame(width: 70, height: 70)
                         .background(.regularMaterial)
                         .cornerRadius(8)
                         .transition(.opacity.combined(with: .scale(scale: 1.5)))

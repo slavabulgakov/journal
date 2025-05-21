@@ -1,26 +1,30 @@
 import SwiftUI
 
-final class NotePickerCoordinator: FoldersListViewCoordinator, SearchViewCoordinator, NotesListViewCoordinatorProtocol {
-    let shareRootViewController: ShareRootViewController
-    let screenFactory: ScreenFactory
-    private var notePickerViewController: UINavigationController!
-    let onFinish: (Note?) -> Void
-    var childCoordinators = [AnyObject]()
-    var navigationController: UINavigationController { notePickerViewController }
+@MainActor
+final class NotePickerCoordinator {
+    private let screenFactory: ScreenFactory
+    private let onFinish: (Note?) -> Void
+    private var navigationController: UINavigationController { notePickerViewController }
+    private weak var shareRootViewController: ShareRootViewController?
+    private lazy var notePickerViewController: UINavigationController = screenFactory.makeFoldersListView(coordinator: self)
 
-    init(shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory, onFinish: @escaping (Note?) -> Void) {
+    init(_ shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory, onFinish: @escaping (Note?) -> Void) {
         self.shareRootViewController = shareRootViewController
         self.screenFactory = screenFactory
         self.onFinish = onFinish
     }
 
     func start() {
-        let vc = screenFactory.makeFoldersListView(coordinator: self)
-        notePickerViewController = UINavigationController(rootViewController: vc)
-        shareRootViewController.addContentViewController(vc: notePickerViewController)
-        shareRootViewController.view.bringSubviewToFront(notePickerViewController.view)
+        shareRootViewController?.addContentViewController(vc: notePickerViewController)
+        shareRootViewController?.view.bringSubviewToFront(notePickerViewController.view)
     }
 
+    func showPicker() {
+        shareRootViewController?.view.bringSubviewToFront(notePickerViewController.view)
+    }
+}
+
+extension NotePickerCoordinator: FoldersListViewCoordinator {
     func showNotes(for folder: Folder) {
         navigationController.pushViewController(screenFactory.makeOpenFolderNotesListView(folder, coordinator: self))
     }
@@ -29,12 +33,12 @@ final class NotePickerCoordinator: FoldersListViewCoordinator, SearchViewCoordin
         navigationController.pushViewController(screenFactory.makeOpenAllNotesListView(coordinator: self))
     }
 
-    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {}
-
-    func back() {
-        onFinish(nil)
+    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {
+        log(log: "The method `\(#function)` is not supported in Share Extension.", type: .error)
     }
+}
 
+extension NotePickerCoordinator: SearchViewCoordinator, NotesListViewCoordinatorProtocol {
     func show(_ note: Note) {
         onFinish(note)
     }
@@ -43,7 +47,7 @@ final class NotePickerCoordinator: FoldersListViewCoordinator, SearchViewCoordin
 
     func dismiss() {}
 
-    func showPicker() {
-        shareRootViewController.view.bringSubviewToFront(notePickerViewController.view)
+    func back() {
+        onFinish(nil)
     }
 }

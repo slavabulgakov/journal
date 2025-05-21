@@ -1,5 +1,3 @@
-import UIKit
-
 @MainActor
 protocol FoldersListViewCoordinator {
     func showNotes(for folder: Folder)

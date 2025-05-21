@@ -5,6 +5,9 @@ import SwiftUI
 @MainActor
 final class ShareContenViewModel: BaseViewModel {
     @Published var pickedNote: Note?
+    @Published var fields = [FieldViewModel]()
+    @Published var openInApp = false
+    @Published var browserState: ShareContentBrowserState?
     @Published var text: String = "" {
         didSet {
             run { () throws(JournalError) in
@@ -12,8 +15,6 @@ final class ShareContenViewModel: BaseViewModel {
             }
         }
     }
-    @Published var fields = [FieldViewModel]()
-    @Published var openInApp = false
     @Published var selectedURL: URL? {
         didSet {
             if let url = selectedURL {
@@ -21,7 +22,8 @@ final class ShareContenViewModel: BaseViewModel {
             }
         }
     }
-    @Published var browserState: ShareContentBrowserState?
+    private let externalContent: ExternalContent
+    private let viewContext: NSManagedObjectContext
     var saveButtonTitle: String { openInApp ? "Open in App" : "Save" }
     var notePickerButtonFooterText: String {
         let text = "The selected fields will be saved"
@@ -31,14 +33,12 @@ final class ShareContenViewModel: BaseViewModel {
             return "\(text) in a new note."
         }
     }
-    private let externalContent: ExternalContent
-    private let viewContext: NSManagedObjectContext
     private weak var coordinator: ShareContenViewCoordinator?
     private var cancellable: AnyCancellable?
     private var attachmentFields = [FieldViewModel]()
     private var browserFields = [FieldViewModel]()
     private var actionLinks = [ActionLink]()
-    private var timer: Timer?
+    private var browserFieldsTask: Task<Void, Never>?
 
     init(
         coordinator: ShareContenViewCoordinator,
@@ -81,8 +81,8 @@ final class ShareContenViewModel: BaseViewModel {
         var fields = [FieldViewModel]()
         for actionLink in actionLinks {
             let matches = try matches(in: text, using: actionLink)
-            for variableValues in matches {
-                let field = Field(id: UUID(), title: actionLink.title, kind: .actionLink(linkId: actionLink.id, variableValues: variableValues))
+            for match in matches {
+                let field = Field(id: UUID(), title: actionLink.title, kind: .actionLink(linkId: actionLink.id, variableValues: match))
                 let fieldViewModel = FieldViewModel(field: field)
                 fields.append(fieldViewModel)
             }
@@ -165,30 +165,33 @@ final class ShareContenViewModel: BaseViewModel {
     }
 
     private func onBrowserURLChanged(_ url: URL) {
-        do throws(JournalError) {
-            let newFields = try makeActionLinkFields(for: url.absoluteString)
-            if !newFields.isEmpty {
-                browserFields = newFields
-                timer?.invalidate()
-                timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(dismissBrowser), userInfo: nil, repeats: false)
-                browserState = .waitingNewBrowserFields
-            }
-        } catch {
-            coordinator?.dismissBrowser { [weak self] in
-                self?.error = error
-                log(error)
+        guard browserState != .finishing else { return }
+        browserFieldsTask?.cancel()
+        browserFieldsTask = Task {
+            do {
+                let newFields = try makeActionLinkFields(for: url.absoluteString)
+                if !newFields.isEmpty {
+                    browserFields = newFields
+                    browserState = .waitingNewBrowserFields
+                    try await Task.sleep(nanoseconds: 2 * NSEC_PER_SEC)
+                    browserState = .finishing
+                    try await Task.sleep(nanoseconds: NSEC_PER_SEC)
+                    await coordinator?.dismissBrowser()
+                    try updateFields()
+                }
+            } catch is CancellationError {
+                return
+            } catch let error as JournalError {
+                await show(error)
+            } catch {
+                await show(.unexpected(localizedDescription: error.localizedDescription, originalError: error))
             }
         }
     }
 
-    @objc private func dismissBrowser() {
-        browserState = .finishing
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [coordinator] in
-            coordinator?.dismissBrowser { [weak self] in
-                self?.run { () throws(JournalError) in
-                    try self?.updateFields()
-                }
-            }
-        }
+    private func show(_ error: JournalError) async {
+        await coordinator?.dismissBrowser()
+        self.error = error
+        log(error)
     }
 }

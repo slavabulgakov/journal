@@ -2,9 +2,6 @@ import UIKit
 
 @MainActor
 protocol NotesListViewCoordinatorProtocol: AnyObject {
-    var childCoordinators: [AnyObject] { get set }
-    var navigationController: UINavigationController { get }
-    var screenFactory: ScreenFactory { get }
     func show(_ note: Note)
     func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void)
     func dismiss()
@@ -13,10 +10,14 @@ protocol NotesListViewCoordinatorProtocol: AnyObject {
 
 extension NotesListViewCoordinatorProtocol {
     func back() {
-        log(log: "The method `back` should be overridden.", type: .error)
+        log(log: "The method `\(#function)` should be overridden.", type: .error)
     }
 
-    func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {}
+    func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
+        log(log: "The method `\(#function)` is not supported.", type: .error)
+    }
 
-    func dismiss() {}
+    func dismiss() {
+        log(log: "The method `\(#function)` is not supported.", type: .error)
+    }
 }

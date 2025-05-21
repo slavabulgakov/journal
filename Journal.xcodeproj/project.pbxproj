@@ -157,7 +157,7 @@
 		DE64A9472C7790CF00782906 /* DebugDuplicationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4E187A2B1A46A70095A389 /* DebugDuplicationViewModel.swift */; };
 		DE64A9492C7790E000782906 /* DebugDuplicationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */; };
 		DE6534E52DD119DD00DC0006 /* ShareContenViewModel+Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E42DD119DD00DC0006 /* ShareContenViewModel+Backports.swift */; };
-		DE6534E72DD11A6200DC0006 /* ShareContenViewModel+parse.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E62DD11A6200DC0006 /* ShareContenViewModel+parse.swift */; };
+		DE6534E72DD11A6200DC0006 /* ShareContenViewModel+matches.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E62DD11A6200DC0006 /* ShareContenViewModel+matches.swift */; };
 		DE6534EA2DD11C5B00DC0006 /* ShareContenViewModel+EntityListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E92DD11C5B00DC0006 /* ShareContenViewModel+EntityListener.swift */; };
 		DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */; };
 		DE730A112B4D13E3009EA7B3 /* JournalFileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */; };
@@ -484,7 +484,7 @@
 		DE623A462BB5511D002B9F1B /* MainListViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainListViewCoordinator.swift; sourceTree = "<group>"; };
 		DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewCoordinator.swift; sourceTree = "<group>"; };
 		DE6534E42DD119DD00DC0006 /* ShareContenViewModel+Backports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareContenViewModel+Backports.swift"; sourceTree = "<group>"; };
-		DE6534E62DD11A6200DC0006 /* ShareContenViewModel+parse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareContenViewModel+parse.swift"; sourceTree = "<group>"; };
+		DE6534E62DD11A6200DC0006 /* ShareContenViewModel+matches.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareContenViewModel+matches.swift"; sourceTree = "<group>"; };
 		DE6534E92DD11C5B00DC0006 /* ShareContenViewModel+EntityListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareContenViewModel+EntityListener.swift"; sourceTree = "<group>"; };
 		DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ErrorAlert.swift"; sourceTree = "<group>"; };
 		DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalFileManager.swift; sourceTree = "<group>"; };
@@ -983,7 +983,7 @@
 				DE7D08B42DD8FCAA00B1A529 /* ShareContentBrowserState.swift */,
 				DE32D4602DCD3C0C00BF63E8 /* ShareContenViewModel.swift */,
 				DE6534E92DD11C5B00DC0006 /* ShareContenViewModel+EntityListener.swift */,
-				DE6534E62DD11A6200DC0006 /* ShareContenViewModel+parse.swift */,
+				DE6534E62DD11A6200DC0006 /* ShareContenViewModel+matches.swift */,
 				DE6534E42DD119DD00DC0006 /* ShareContenViewModel+Backports.swift */,
 			);
 			path = ShareContenViewModel;
@@ -1553,7 +1553,7 @@
 				DE20D3EC2DB92BF30060A01C /* UINavigationController+presentViewController.swift in Sources */,
 				DE42CE1C2D84252700596DC9 /* ServiceLocator+Autowire.swift in Sources */,
 				DE79BD4B2C4BFDA70008B98B /* String+ReplaceVariablesByValues.swift in Sources */,
-				DE6534E72DD11A6200DC0006 /* ShareContenViewModel+parse.swift in Sources */,
+				DE6534E72DD11A6200DC0006 /* ShareContenViewModel+matches.swift in Sources */,
 				DE2FF1082D6A38F500512805 /* SearchNotesFetchRequestFactory.swift in Sources */,
 				DEA438202D0486AB00220030 /* ListViewModel.swift in Sources */,
 				DE32D4662DCDF8AB00BF63E8 /* FoldersListViewCoordinator.swift in Sources */,

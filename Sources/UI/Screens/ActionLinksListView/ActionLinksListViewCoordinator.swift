@@ -1,5 +1,5 @@
 @MainActor
 protocol ActionLinksListViewCoordinator: AnyObject {
     func show(_ actionLink: ActionLink)
-    func add(onFinish: @escaping (ActionLink) -> Void)
+    func addActionLink(onFinish: @escaping (ActionLink) -> Void)
 }

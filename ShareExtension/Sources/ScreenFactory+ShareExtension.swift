@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension ScreenFactory {
-    func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator) -> UIViewController {
+    func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator) -> UINavigationController {
         let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
         let listView = ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
             .toolbar(content: {
@@ -17,7 +17,8 @@ extension ScreenFactory {
                     Button("Cancel", action: coordinator.back)
                 }
             })
-        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
+        let vc = makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
+        return UINavigationController(rootViewController: vc)
     }
 
     func makeOpenNotesListView(_ folder: Folder?, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator, factory: some SearchNotesFetchRequestFactory) -> UIViewController {

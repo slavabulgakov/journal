@@ -1,8 +1,7 @@
 import UIKit
-import SwiftUI
 
 final class ShareRootViewController: UIViewController {
-    private var task: Task<Void, Never>?
+    private var entityDeletedSubscriptionTask: Task<Void, Never>?
     private var coordinator: ShareRootCoordinator?
     private var screenFactory: ScreenFactory!
 
@@ -14,12 +13,13 @@ final class ShareRootViewController: UIViewController {
         serviceManager.register(service: externalContent as ExternalContent)
         screenFactory = ScreenFactory(serviceManager)
 
-        coordinator = ShareRootCoordinator(shareRootViewController: self, screenFactory: screenFactory)
+        coordinator = ShareRootCoordinator(self, screenFactory: screenFactory)
         coordinator?.start()
 
-        task = Task { [weak coordinator] in
+        entityDeletedSubscriptionTask = Task { [weak self, weak coordinator] in
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in () }) {
-                for vc in self.children {
+                guard let self else { return }
+                for vc in children {
                     vc.willMove(toParent: nil)
                     vc.view.removeFromSuperview()
                     vc.removeFromParent()
@@ -39,9 +39,11 @@ final class ShareRootViewController: UIViewController {
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        task?.cancel()
-        task = nil
-        extensionContext?.cancelRequest(withError: CancelShareExtensionError())
+        if isMovingFromParent {
+            entityDeletedSubscriptionTask?.cancel()
+            entityDeletedSubscriptionTask = nil
+            extensionContext?.cancelRequest(withError: CancelShareExtensionError())
+        }
     }
 
     func addContentViewController(vc: UIViewController) {
