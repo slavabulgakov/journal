@@ -1,5 +1,3 @@
-import UIKit
-
 @MainActor
 protocol NotesListViewCoordinatorProtocol: AnyObject {
     func show(_ note: Note)

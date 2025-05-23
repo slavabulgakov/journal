@@ -1,4 +1,4 @@
-import SwiftUI
+import UIKit
 
 @MainActor
 final class NotePickerCoordinator {
@@ -32,20 +32,12 @@ extension NotePickerCoordinator: FoldersListViewCoordinator {
     func showAllNotes() {
         navigationController.pushViewController(screenFactory.makeOpenAllNotesListView(coordinator: self))
     }
-
-    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {
-        log(log: "The method `\(#function)` is not supported in Share Extension.", type: .error)
-    }
 }
 
 extension NotePickerCoordinator: SearchViewCoordinator, NotesListViewCoordinatorProtocol {
     func show(_ note: Note) {
         onFinish(note)
     }
-
-    func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {}
-
-    func dismiss() {}
 
     func back() {
         onFinish(nil)

@@ -1,6 +1,5 @@
 struct FilesRequest: ExternalContentRequest {
     let types: [ExternalContentType] = [.image, .movie, .fileURL]
-    let excludedTypes = [ExternalContentType]()
 
     func makeResponse(from items: [ExternalContentItem]) -> [AttachmentContent] {
         var files = [AttachmentContent]()

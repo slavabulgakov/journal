@@ -3,22 +3,10 @@ import UIKit
 @MainActor
 protocol ExternalContent {
     var providers: [NSItemProvider] { get }
-    func hasContentConforming<T: ExternalContentRequest>(_ request: T) -> Bool
     func load<T: ExternalContentRequest>(_ request: T) async throws(JournalError) -> T.Response
 }
 
 extension ExternalContent {
-    func hasContentConforming<T: ExternalContentRequest>(_ request: T) -> Bool {
-        var result = false
-        for type in request.types {
-            result = result || !provider(for: type).isEmpty
-        }
-        for type in request.excludedTypes {
-            result = result && !provider(for: type).isEmpty
-        }
-        return result
-    }
-
     func load<T: ExternalContentRequest>(_ request: T) async throws(JournalError) -> T.Response {
         let providers = providers(for: request.types)
         let items = try await load(from: providers)
