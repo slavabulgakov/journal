@@ -4,8 +4,8 @@ final class TrashViewModel: BaseViewModel, ListViewModel {
     let header: ListViewHeader? = nil
     let title: String = "Trash"
     var viewContext: NSManagedObjectContext { contextProvider.viewContext }
-    var swipeAction: ListViewSwipeAction<Note>? {
-        .init(title: "recover", systemImage: "arrow.up.trash", action: recover)
+    var swipeAction: ListViewSwipeAction<Note> {
+        .action(title: "recover", systemImage: "arrow.up.trash", action: recover)
     }
     private let coordinator: TrashViewCoordinator
     private let contextProvider: ContextProvider

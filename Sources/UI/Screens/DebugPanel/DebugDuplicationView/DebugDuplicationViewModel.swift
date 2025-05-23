@@ -3,7 +3,7 @@ import SwiftUI
 import CoreData
 
 final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
-    var swipeAction: ListViewSwipeAction<Folder>?
+    var swipeAction: ListViewSwipeAction<Folder> = .none
     var title: String = ""
     var header: ListViewHeader?
     var viewContext: NSManagedObjectContext { contextProvider.viewContext }

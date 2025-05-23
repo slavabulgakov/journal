@@ -5,28 +5,17 @@ import Combine
 final class FoldersListViewModel: BaseViewModel, ListViewModel {
     let viewContext: NSManagedObjectContext
     var title: String = "Folders"
-    var swipeAction: ListViewSwipeAction<Folder>? {
-        .init(title: "Edit", systemImage: "pencil", action: { folder in
-            self.coordinator.showFolder(folder, onFinish: { _ in })
-        })
-    }
     var header: ListViewHeader? {
         .init(title: "All notes") {
             self.coordinator.showAllNotes()
         }
     }
-    private let coordinator: FoldersListViewCoordinator
+    let coordinator: FoldersListViewCoordinator
 
     init(coordinator: FoldersListViewCoordinator, contextProvider: ContextProvider) {
         viewContext = contextProvider.viewContext
         self.coordinator = coordinator
         super.init()
-    }
-
-    func add() {
-        coordinator.showFolder(nil) { [coordinator] folder in
-            coordinator.showNotes(for: folder)
-        }
     }
 
     func tap(_ folder: Folder) {

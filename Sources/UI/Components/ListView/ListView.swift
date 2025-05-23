@@ -59,7 +59,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
     @FetchRequest var items: FetchedResults<Item>
     let shouldShowLoadingCell: Bool
     let header: ListViewHeader?
-    let swipeAction: ListViewSwipeAction<Item>?
+    let swipeAction: ListViewSwipeAction<Item>
     let onLoadingCellAppear: () -> Void
     let onTap: (Item) -> Void
     let onDelete: (Item) -> Void
@@ -74,7 +74,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
             }
             ForEach(items, id: \.objectID) { item in
                 Button(action: { onTap(item) }, label: { ItemView(item) })
-                    .swipeActions(content: { swipeActions(item: item) })
+                    .swipeActions(content: { makeSwipeActions(item: item) })
             }
             if shouldShowLoadingCell {
                 ProgressView().task {
@@ -94,15 +94,26 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
     }
 
     @ViewBuilder
-    private func swipeActions(item: Item) -> some View {
+    private func makeSwipeActions(item: Item) -> some View {
+        switch swipeAction {
+        case .none:
+            EmptyView()
+        case .onlyDelete:
+            makeDeleteActionButton(item: item)
+        case .action(let title, let systemImage, let action):
+            makeDeleteActionButton(item: item)
+            Button(action: {
+                action(item)
+            }, label: {
+                Label(title, systemImage: systemImage)
+            })
+        }
+    }
+
+    private func makeDeleteActionButton(item: Item) -> some View {
         Button(role: .destructive, action: {
             onDelete(item)
         }, label: { Label("delete", systemImage: "trash") })
-        if let swipeAction {
-            Button(action: {
-                swipeAction.action(item)
-            }, label: { Label(swipeAction.title, systemImage: swipeAction.systemImage) })
-        }
     }
 }
 
