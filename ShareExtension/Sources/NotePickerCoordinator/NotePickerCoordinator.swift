@@ -4,7 +4,6 @@ import UIKit
 final class NotePickerCoordinator {
     private let screenFactory: ScreenFactory
     private let onFinish: (Note?) -> Void
-    private var navigationController: UINavigationController { notePickerViewController }
     private weak var shareRootViewController: ShareRootViewController?
     private lazy var notePickerViewController: UINavigationController = screenFactory.makeFoldersListView(coordinator: self)
 
@@ -26,11 +25,11 @@ final class NotePickerCoordinator {
 
 extension NotePickerCoordinator: FoldersListViewCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeOpenFolderNotesListView(folder, coordinator: self))
+        notePickerViewController.pushViewController(screenFactory.makeOpenFolderNotesListView(folder, coordinator: self))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeOpenAllNotesListView(coordinator: self))
+        notePickerViewController.pushViewController(screenFactory.makeOpenAllNotesListView(coordinator: self))
     }
 }
 
