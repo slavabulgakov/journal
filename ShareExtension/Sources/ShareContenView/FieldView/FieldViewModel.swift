@@ -1,0 +1,34 @@
+import Foundation
+
+final class FieldViewModel: ObservableObject {
+    let field: Field
+    @Published var selected = true
+    var id: UUID { field.id }
+    var title: String { field.title }
+
+    init(field: Field) {
+        self.field = field
+    }
+
+    var value: String {
+        guard !isEmpty else { return "Empty" }
+        switch field.kind {
+        case .text(let text), .number(let text), .note(let text):
+            return text
+        case .actionLink(_, let variableValues):
+            return variableValues.map({ variable, value in "\(variable): \(value)" }).joined(separator: ", ")
+        case .attachment(let attachment):
+            return attachment?.fileName ?? ""
+        case .unsupported: return "Unsupported"
+        }
+    }
+
+    var isEmpty: Bool {
+        switch field.kind {
+        case .text(let text), .number(let text), .note(let text): text.isEmpty
+        case .actionLink(_, let values): values.isEmpty
+        case .attachment(let attachment): attachment == nil
+        case .unsupported: false
+        }
+    }
+}

@@ -5,7 +5,7 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     let viewContext: NSManagedObjectContext
     let title: String = "ActionLinksListViewModel"
     let header: ListViewHeader? = nil
-    let swipeAction: ListViewSwipeAction<ActionLink>? = nil
+    let swipeAction: ListViewSwipeAction<ActionLink> = .onlyDelete
     private let coordinator: ActionLinksListViewCoordinator
 
     init(coordinator: ActionLinksListViewCoordinator, contextProvider: ContextProvider) {
@@ -15,7 +15,7 @@ final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
     }
 
     func add() {
-        coordinator.add { [weak coordinator] entity in
+        coordinator.addActionLink { [weak coordinator] entity in
             coordinator?.show(entity)
         }
     }

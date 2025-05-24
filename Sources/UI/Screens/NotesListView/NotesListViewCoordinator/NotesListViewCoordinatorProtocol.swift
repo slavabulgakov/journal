@@ -24,6 +24,6 @@ extension NotesListViewCoordinatorProtocol {
     }
 
     func dismiss() {
-        log(log: "The method `dismiss` should be overridden.", type: .error)
+        log(log: "The method `\(#function)` should be overridden.", type: .error)
     }
 }
