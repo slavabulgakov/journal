@@ -397,7 +397,7 @@
 		766481AD29C2111B00F0FE1C /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		768053952A1AA7090080598B /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		768573AF29CE175200945BB4 /* Optional.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Optional.swift; sourceTree = "<group>"; };
-		7692D2FE293D33D6003FCC13 /* Journal1.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Journal1.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7692D2FE293D33D6003FCC13 /* Fild.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fild.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7697911029E17D19004A9BEC /* MainListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainListView.swift; sourceTree = "<group>"; };
 		7697911229E2EB32004A9BEC /* ActionLinkViewModel+SchemeListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ActionLinkViewModel+SchemeListItem.swift"; sourceTree = "<group>"; };
 		76B614562A0FE0E1002DC470 /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
@@ -657,7 +657,7 @@
 		7692D2FF293D33D6003FCC13 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				7692D2FE293D33D6003FCC13 /* Journal1.app */,
+				7692D2FE293D33D6003FCC13 /* Fild.app */,
 				DE79BCBC2C4BD2DB0008B98B /* ShareExtension.appex */,
 			);
 			name = Products;
@@ -1290,9 +1290,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		7692D2FD293D33D6003FCC13 /* Journal1 */ = {
+		7692D2FD293D33D6003FCC13 /* Fild */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Journal1" */;
+			buildConfigurationList = 7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Fild" */;
 			buildPhases = (
 				7692D2FA293D33D6003FCC13 /* Sources */,
 				7692D2FB293D33D6003FCC13 /* Frameworks */,
@@ -1304,9 +1304,9 @@
 			dependencies = (
 				DE79BCC52C4BD2DB0008B98B /* PBXTargetDependency */,
 			);
-			name = Journal1;
+			name = Fild;
 			productName = Journal;
-			productReference = 7692D2FE293D33D6003FCC13 /* Journal1.app */;
+			productReference = 7692D2FE293D33D6003FCC13 /* Fild.app */;
 			productType = "com.apple.product-type.application";
 		};
 		DE79BCBB2C4BD2DB0008B98B /* ShareExtension */ = {
@@ -1360,7 +1360,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				7692D2FD293D33D6003FCC13 /* Journal1 */,
+				7692D2FD293D33D6003FCC13 /* Fild */,
 				DE79BCBB2C4BD2DB0008B98B /* ShareExtension */,
 				DE9597E22D7330EA007ED895 /* Periphery */,
 			);
@@ -1895,7 +1895,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 29EDJQV24Y;
+				DEVELOPMENT_TEAM = 95S226359Q;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -1910,7 +1910,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.Journal1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.fild;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1928,7 +1928,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 29EDJQV24Y;
+				DEVELOPMENT_TEAM = 95S226359Q;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -1943,7 +1943,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.Journal1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.fild;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1960,7 +1960,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 29EDJQV24Y;
+				DEVELOPMENT_TEAM = 95S226359Q;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
@@ -1974,7 +1974,7 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.Journal1.ShareExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.fild.ShareExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
@@ -1992,7 +1992,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 29EDJQV24Y;
+				DEVELOPMENT_TEAM = 95S226359Q;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
@@ -2006,7 +2006,7 @@
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.Journal1.ShareExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.fild.ShareExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -2047,7 +2047,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Journal1" */ = {
+		7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Fild" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7692D316293D33D7003FCC13 /* Debug */,
