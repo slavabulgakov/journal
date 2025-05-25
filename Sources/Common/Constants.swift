@@ -1,9 +1,9 @@
 import Foundation
 
 enum Constants {
-    static let appGroupIdentifier = "group.com.slavabulgakov.Journal"
+    static let appGroupIdentifier = "group.com.slavabulgakov.fild"
     static let dbName = "Journal"
-    static let cloudKitContainerIdentifier = "iCloud.com.slavabulgakov.Journal1"
+    static let cloudKitContainerIdentifier = "iCloud.com.slavabulgakov.fild"
     static let isCloudKitSyncDisabled = "is_cloud_kit_sync_disabled"
     static let isCloudKitSyncDisabledByProcessArgument = processEnvironmentVariable(for: "isCloudKitSyncDisabled") == "1"
     static let isSettingUpDefaultDBDisabled = processEnvironmentVariable(for: "isSettingUpDefaultDBDisabled") == "1"

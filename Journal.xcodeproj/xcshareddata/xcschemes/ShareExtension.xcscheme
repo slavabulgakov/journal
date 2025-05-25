@@ -31,8 +31,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "7692D2FD293D33D6003FCC13"
-               BuildableName = "Journal1.app"
-               BlueprintName = "Journal1"
+               BuildableName = "Fild.app"
+               BlueprintName = "Fild"
                ReferencedContainer = "container:Journal.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -66,8 +66,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "7692D2FD293D33D6003FCC13"
-            BuildableName = "Journal1.app"
-            BlueprintName = "Journal1"
+            BuildableName = "Fild.app"
+            BlueprintName = "Fild"
             ReferencedContainer = "container:Journal.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
@@ -97,8 +97,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "7692D2FD293D33D6003FCC13"
-            BuildableName = "Journal1.app"
-            BlueprintName = "Journal1"
+            BuildableName = "Fild.app"
+            BlueprintName = "Fild"
             ReferencedContainer = "container:Journal.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

@@ -8,10 +8,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.slavabulgakov.Journal1</string>
+			<string>com.slavabulgakov.fild</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>journal</string>
+				<string>fild</string>
 			</array>
 		</dict>
 	</array>

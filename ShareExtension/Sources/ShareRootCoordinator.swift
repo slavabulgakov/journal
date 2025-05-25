@@ -53,7 +53,7 @@ extension ShareRootCoordinator: ShareContenViewCoordinator {
     }
 
     func openNoteInApp(noteId: String) throws(JournalError) {
-        let url = try URL(string: "journal://note?id=\(noteId)").unwrap()
+        let url = try URL(string: "fild://note?id=\(noteId)").unwrap()
         var responder: UIResponder? = shareRootViewController
         while responder != nil {
             if let application = responder as? UIApplication {
