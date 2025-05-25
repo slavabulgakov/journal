@@ -16,7 +16,10 @@ final class ShareRootCoordinator {
         childCoordinators.removeAll(where: { $0 is NotePickerCoordinator })
         shareRootViewController?.addContentViewController(vc: contentViewController)
     }
+}
 
+#if DEBUG
+extension ShareRootCoordinator {
     func showDebugPanel() {
         var coordinator: DebugPanelViewCoordinator!
         coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: contentViewController, onFinish: { [weak self] _ in
@@ -26,6 +29,7 @@ final class ShareRootCoordinator {
         coordinator.start()
     }
 }
+#endif
 
 extension ShareRootCoordinator: ShareContenViewCoordinator {
     func showNotePicker(onFinish: @escaping (Note) -> Void) {
