@@ -1290,9 +1290,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		7692D2FD293D33D6003FCC13 /* Fild */ = {
+		7692D2FD293D33D6003FCC13 /* Journal */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Fild" */;
+			buildConfigurationList = 7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Journal" */;
 			buildPhases = (
 				7692D2FA293D33D6003FCC13 /* Sources */,
 				7692D2FB293D33D6003FCC13 /* Frameworks */,
@@ -1304,7 +1304,7 @@
 			dependencies = (
 				DE79BCC52C4BD2DB0008B98B /* PBXTargetDependency */,
 			);
-			name = Fild;
+			name = Journal;
 			productName = Journal;
 			productReference = 7692D2FE293D33D6003FCC13 /* Fild.app */;
 			productType = "com.apple.product-type.application";
@@ -1360,7 +1360,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				7692D2FD293D33D6003FCC13 /* Fild */,
+				7692D2FD293D33D6003FCC13 /* Journal */,
 				DE79BCBB2C4BD2DB0008B98B /* ShareExtension */,
 				DE9597E22D7330EA007ED895 /* Periphery */,
 			);
@@ -1911,7 +1911,7 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.fild;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Fild;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
@@ -1944,7 +1944,7 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.slavabulgakov.fild;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Fild;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
@@ -2047,7 +2047,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Fild" */ = {
+		7692D315293D33D7003FCC13 /* Build configuration list for PBXNativeTarget "Journal" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7692D316293D33D7003FCC13 /* Debug */,
