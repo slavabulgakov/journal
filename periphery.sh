@@ -18,5 +18,5 @@ cd "$PROJECT_DIR"
 
 periphery scan \
     --project Journal.xcodeproj \
-    --schemes Journal \
+    --schemes Journal ShareExtension \
     --format xcode | tee periphery_results.txt
