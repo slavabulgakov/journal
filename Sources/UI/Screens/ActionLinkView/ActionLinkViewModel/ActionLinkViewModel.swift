@@ -78,6 +78,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }).store(in: &cancellables)
         regexListItems = actionLink?.regexes ?? []
         updateKeyboardPickers()
+        updateVariablesTransformations()
         checkIsSaved()
     }
     
@@ -93,7 +94,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             guard result.first(where: { $0.variable == variableTransformations.variable }) == nil else { continue }
             result.insert(variableTransformations)
         }
-        for variable in entity?.schemes.variables ?? [] {
+        for variable in schemes.variables {
             guard result.first(where: { $0.variable == variable }) == nil else { continue }
             result.insert(ActionLink.VariableTransformations(variable: variable, transformations: []))
         }
