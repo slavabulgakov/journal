@@ -42,6 +42,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     var transformationsRowText: String {
         "Transformations (\(variablesTransformations.map(\.transformations.count).reduce(0, +)))"
     }
+    let exportDisabled: Bool
     private let coordinator: ActionLinkViewCoordinatorProtocol
     private let viewContext: NSManagedObjectContext
     @Published private(set) var regexListItems = [String]() {
@@ -67,6 +68,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         self.coordinator = coordinator
         keyboardPickers = entity?.keyboards.map(KeyboardPickerViewModel.init) ?? []
         schemes = (entity?.schemes).map(Array.init) ?? []
+        exportDisabled = actionLink == nil
         super.init()
         entityListenersManager.add(listener: self).store(in: &cancellables)
         $keyboardPickers.flatMap({ keyboards in
@@ -81,7 +83,18 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         updateVariablesTransformations()
         checkIsSaved()
     }
-    
+
+    func export() {
+        run { () throws(JournalError) in
+            let actionLink = try entity.unwrap()
+            let transfer = TransferActionLink(actionLink)
+            let data = try JournalError.wrap(JSONEncoder().encode(transfer))
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.title).fild")
+            try JournalError.wrap(data.write(to: url))
+            coordinator.shareFile(url)
+        }
+    }
+
     private func updateKeyboardPickers() {
         keyboardPickers = schemes.variables.map({ variable in
             keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: .default)

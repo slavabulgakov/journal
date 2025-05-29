@@ -54,6 +54,11 @@ struct ActionLinkView: View {
         .navigationTitle("Action Link")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
+                Button(action: viewModel.export, label: {
+                    Image(systemName: "square.and.arrow.up")
+                }).disabled(viewModel.exportDisabled)
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Save", action: { viewModel.saveButtonTap() }).disabled(viewModel.isSaved)
             }
             ToolbarItem(placement: .navigationBarLeading) {

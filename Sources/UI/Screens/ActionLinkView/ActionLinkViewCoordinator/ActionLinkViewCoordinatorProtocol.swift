@@ -13,6 +13,7 @@ protocol ActionLinkViewCoordinatorProtocol: AnyObject, TransformationsViewCoordi
     )
     func dismissAndReturn(_ result: ActionLink)
     func dismiss()
+    func shareFile(_ url: URL)
 }
 
 extension ActionLinkViewCoordinatorProtocol {
@@ -68,5 +69,10 @@ extension ActionLinkViewCoordinatorProtocol {
         })
         childCoordinators.append(coordinator)
         coordinator.start()
+    }
+
+    func shareFile(_ url: URL) {
+        let vc = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        navigationController.present(vc, animated: true)
     }
 }

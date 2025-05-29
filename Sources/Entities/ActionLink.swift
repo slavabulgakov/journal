@@ -8,8 +8,8 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var schemesRaw: [String: String]
     @NSManaged fileprivate(set) var regexes: [String]
-    @NSManaged fileprivate var transformationsRaw: [String: [String: String]]
-    @NSManaged fileprivate var keyboardsRaw: [String: Int8]
+    @NSManaged fileprivate(set) var transformationsRaw: [String: [String: String]]
+    @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
     lazy var keyboards: [String: UIKeyboardType] = makeKeyboards() {
         didSet { keyboardsRaw = makeKeyboardsRaw() }
     }
