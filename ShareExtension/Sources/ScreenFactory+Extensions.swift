@@ -29,13 +29,13 @@ extension ScreenFactory {
         return makeHostingControllerWithSearchBar(listView, title: notesViewModel.title, factory: factory, coordinator: coordinator)
     }
 
-    func makeShareContenView(coodinator: ShareContenViewCoordinator) -> UINavigationController {
+    func makeShareContenView(coodinator: ShareContenViewCoordinatorProtocol) -> UINavigationController {
         let viewModel = serviceLocator.make(factory: ShareContenViewModel.init, parameters: coodinator)
         let vc = UIHostingController(rootView: ShareContenView(viewModel: viewModel), title: "Journal")
         return UINavigationController(rootViewController: vc)
     }
 
-    func makeBrowser(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>, coordinator: ShareContenViewCoordinator) -> UIViewController {
+    func makeBrowser(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>, coordinator: ShareContenViewCoordinatorProtocol) -> UIViewController {
         let view = ShareContentBrowser(url, state: state, coordinator: coordinator)
         let vc = UIHostingController(rootView: view)
         return UINavigationController(rootViewController: vc)

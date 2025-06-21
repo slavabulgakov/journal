@@ -47,12 +47,6 @@ extension ScreenFactory {
         return UIHostingController(rootView: view, title: viewModel.title)
     }
 
-    func makeActionLinkView(_ actionLink: ActionLink?, isEditMode: Bool, coordinator: ActionLinkViewCoordinatorProtocol) -> UIViewController {
-        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: actionLink, coordinator)
-        let view = ActionLinkView(viewModel: viewModel, isEditMode: isEditMode)
-        return UIHostingController(rootView: view, title: viewModel.title)
-    }
-
     func makeSchemeView(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], coordinator: BaseModalCoordinator<[ActionLink.Scheme]>) -> UIViewController {
         let schemeViewModel = SchemeViewModel(scheme, schemes: schemes, coordinator: coordinator)
         let view = SchemeView(viewModel: schemeViewModel)

@@ -2,7 +2,7 @@ import UIKit
 
 final class ShareRootViewController: UIViewController {
     private var entityDeletedSubscriptionTask: Task<Void, Never>?
-    private var coordinator: ShareRootCoordinator?
+    private var coordinator: ShareRootViewCoordinatorProtocol?
     private var screenFactory: ScreenFactory!
 
     override func viewDidLoad() {
@@ -13,7 +13,11 @@ final class ShareRootViewController: UIViewController {
         serviceManager.register(service: externalContent as ExternalContent)
         screenFactory = ScreenFactory(serviceManager)
 
-        coordinator = ShareRootCoordinator(self, screenFactory: screenFactory)
+        if externalContent.hasContentConforming(FildRequest()) {
+            coordinator = ActionLinkViewCoordinator(self, screenFactory: screenFactory, onFinish: { _ in })
+        } else {
+            coordinator = ShareContenViewCoordinator(self, screenFactory: screenFactory)
+        }
         coordinator?.start()
 
         entityDeletedSubscriptionTask = Task { [weak self, weak coordinator] in

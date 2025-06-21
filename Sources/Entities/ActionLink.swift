@@ -78,6 +78,16 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
+    static func insert(_ transferActionLink: TransferContainer.TransferActionLink, into context: NSManagedObjectContext) -> ActionLink {
+        let object = ActionLink.insert(into: context)
+        object.title = transferActionLink.title
+        object.schemesRaw = transferActionLink.schemes
+        object.regexes = transferActionLink.regexes
+        object.transformationsRaw = transferActionLink.transformations
+        object.keyboardsRaw = transferActionLink.keyboards
+        return object
+    }
+
     func removeAllSchemes() {
         schemes.removeAll()
     }
