@@ -7,7 +7,7 @@ final class ShareContenViewModel: BaseViewModel {
     @Published var pickedNote: Note?
     @Published var fields = [FieldViewModel]()
     @Published var openInApp = false
-    @Published var browserState: ShareContentBrowserState?
+    @Published var webBrowserState: ShareContentWebBrowserState?
     @Published var text: String = "" {
         didSet {
             run { () throws(JournalError) in
@@ -18,7 +18,7 @@ final class ShareContenViewModel: BaseViewModel {
     @Published var selectedURL: URL? {
         didSet {
             if let url = selectedURL {
-                showBrowser(url)
+                showWebBrowser(url)
             }
         }
     }
@@ -36,9 +36,9 @@ final class ShareContenViewModel: BaseViewModel {
     private weak var coordinator: ShareContenViewCoordinatorProtocol?
     private var cancellable: AnyCancellable?
     private var attachmentFields = [FieldViewModel]()
-    private var browserFields = [FieldViewModel]()
+    private var webBrowserFields = [FieldViewModel]()
     private var actionLinks = [ActionLink]()
-    private var browserFieldsTask: Task<Void, Never>?
+    private var webBrowserFieldsTask: Task<Void, Never>?
 
     init(
         coordinator: ShareContenViewCoordinatorProtocol,
@@ -152,31 +152,31 @@ final class ShareContenViewModel: BaseViewModel {
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
         fields.append(contentsOf: attachmentFields)
-        fields.append(contentsOf: browserFields)
+        fields.append(contentsOf: webBrowserFields)
     }
 
-    private func showBrowser(_ url: URL) {
+    private func showWebBrowser(_ url: URL) {
         let url = Binding<URL?>(get: { url }, set: { [weak self] url in
             guard let url else { return }
-            self?.onBrowserURLChanged(url)
+            self?.onWebBrowserURLChanged(url)
         })
-        browserState = nil
-        coordinator?.showBrowser(url, state: _browserState)
+        webBrowserState = nil
+        coordinator?.showWebBrowser(url, state: _webBrowserState)
     }
 
-    private func onBrowserURLChanged(_ url: URL) {
-        guard browserState != .finishing else { return }
-        browserFieldsTask?.cancel()
-        browserFieldsTask = Task {
+    private func onWebBrowserURLChanged(_ url: URL) {
+        guard webBrowserState != .finishing else { return }
+        webBrowserFieldsTask?.cancel()
+        webBrowserFieldsTask = Task {
             do {
                 let newFields = try makeActionLinkFields(for: url.absoluteString)
                 if !newFields.isEmpty {
-                    browserFields = newFields
-                    browserState = .waitingNewBrowserFields
+                    webBrowserFields = newFields
+                    webBrowserState = .waitingNewWebBrowserFields
                     try await Task.sleep(nanoseconds: 2 * NSEC_PER_SEC)
-                    browserState = .finishing
+                    webBrowserState = .finishing
                     try await Task.sleep(nanoseconds: NSEC_PER_SEC)
-                    await coordinator?.dismissBrowser()
+                    await coordinator?.dismissWebBrowser()
                     try updateFields()
                 }
             } catch is CancellationError {
@@ -190,7 +190,7 @@ final class ShareContenViewModel: BaseViewModel {
     }
 
     private func show(_ error: JournalError) async {
-        await coordinator?.dismissBrowser()
+        await coordinator?.dismissWebBrowser()
         self.error = error
         log(error)
     }

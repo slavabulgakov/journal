@@ -1,7 +1,7 @@
 import SwiftUI
 
 @MainActor
-final class ShareContenViewCoordinator: ShareRootViewCoordinatorProtocol {
+final class ShareContentViewCoordinator: ShareRootViewCoordinatorProtocol {
     private var childCoordinators = [AnyObject]()
     private var screenFactory: ScreenFactory
     private weak var shareRootViewController: ShareRootViewController?
@@ -19,7 +19,7 @@ final class ShareContenViewCoordinator: ShareRootViewCoordinatorProtocol {
 }
 
 #if DEBUG
-extension ShareContenViewCoordinator {
+extension ShareContentViewCoordinator {
     func showDebugPanel() {
         var coordinator: DebugPanelViewCoordinator!
         coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: contentViewController, onFinish: { [weak self] _ in
@@ -31,7 +31,7 @@ extension ShareContenViewCoordinator {
 }
 #endif
 
-extension ShareContenViewCoordinator: ShareContenViewCoordinatorProtocol {
+extension ShareContentViewCoordinator: ShareContenViewCoordinatorProtocol {
     func showNotePicker(onFinish: @escaping (Note) -> Void) {
         guard let shareRootViewController else { return }
         if let coordinator = childCoordinators.lazy.compactMap({ $0 as? NotePickerCoordinator }).first {
@@ -68,16 +68,16 @@ extension ShareContenViewCoordinator: ShareContenViewCoordinatorProtocol {
         }
     }
 
-    func showBrowser(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>) {
-        let vc = screenFactory.makeBrowser(url, state: state, coordinator: self)
+    func showWebBrowser(_ url: Binding<URL?>, state: Published<ShareContentWebBrowserState?>) {
+        let vc = screenFactory.makeWebBrowser(url, state: state, coordinator: self)
         shareRootViewController?.present(vc, animated: true)
     }
 
-    func dismissBrowser() {
+    func dismissWebBrowser() {
         shareRootViewController?.dismiss(animated: true)
     }
 
-    func dismissBrowser() async {
+    func dismissWebBrowser() async {
         guard shareRootViewController?.presentedViewController != nil else { return }
         await withCheckedContinuation { continuation in
             shareRootViewController?.dismiss(animated: true, completion: {

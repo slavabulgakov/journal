@@ -16,7 +16,7 @@ final class ShareRootViewController: UIViewController {
         if externalContent.hasContentConforming(to: FildRequest()) {
             coordinator = ActionLinkViewCoordinator(self, screenFactory: screenFactory, onFinish: { _ in })
         } else {
-            coordinator = ShareContenViewCoordinator(self, screenFactory: screenFactory)
+            coordinator = ShareContentViewCoordinator(self, screenFactory: screenFactory)
         }
         coordinator?.start()
 

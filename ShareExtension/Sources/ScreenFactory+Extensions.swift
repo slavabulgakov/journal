@@ -35,8 +35,8 @@ extension ScreenFactory {
         return UINavigationController(rootViewController: vc)
     }
 
-    func makeBrowser(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>, coordinator: ShareContenViewCoordinatorProtocol) -> UIViewController {
-        let view = ShareContentBrowser(url, state: state, coordinator: coordinator)
+    func makeWebBrowser(_ url: Binding<URL?>, state: Published<ShareContentWebBrowserState?>, coordinator: ShareContenViewCoordinatorProtocol) -> UIViewController {
+        let view = ShareContentWebBrowser(url, state: state, coordinator: coordinator)
         let vc = UIHostingController(rootView: view)
         return UINavigationController(rootViewController: vc)
     }
