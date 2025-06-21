@@ -3,6 +3,12 @@ import UIKit
 import Combine
 
 final class ActionLinkViewModel: BaseViewModel, EntityListener {
+    enum Mode {
+        case add
+        case edit
+        case `import`
+    }
+
     @Published var schemes: [ActionLink.Scheme] {
         didSet {
             updateVariablesTransformations()
@@ -42,9 +48,13 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     var transformationsRowText: String {
         "Transformations (\(variablesTransformations.map(\.transformations.count).reduce(0, +)))"
     }
+    var isEditable: Bool { mode != .import }
+    var isModal: Bool { mode == .import || mode == .add }
+    let exportDisabled: Bool
+    private let mode: Mode
     private let coordinator: ActionLinkViewCoordinatorProtocol
     private let viewContext: NSManagedObjectContext
-    @Published private(set) var regexListItems = [String]() {
+    @Published private(set) var regexListItems: [String] {
         didSet {
             checkIsSaved()
         }
@@ -60,13 +70,16 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity?.keyboards ?? [:]
     }
 
-    init(actionLink: ActionLink?, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
+    init(actionLink: ActionLink?, coordinator: ActionLinkViewCoordinatorProtocol, mode: Mode, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
         title = actionLink?.title ?? ""
         viewContext = contextProvider.viewContext
         self.entity = actionLink
         self.coordinator = coordinator
+        self.mode = mode
         keyboardPickers = entity?.keyboards.map(KeyboardPickerViewModel.init) ?? []
         schemes = (entity?.schemes).map(Array.init) ?? []
+        exportDisabled = actionLink == nil
+        regexListItems = actionLink?.regexes ?? []
         super.init()
         entityListenersManager.add(listener: self).store(in: &cancellables)
         $keyboardPickers.flatMap({ keyboards in
@@ -76,12 +89,22 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }).sink(receiveValue: { [weak self] _ in
             self?.checkIsSaved()
         }).store(in: &cancellables)
-        regexListItems = actionLink?.regexes ?? []
         updateKeyboardPickers()
         updateVariablesTransformations()
         checkIsSaved()
     }
-    
+
+    func export() {
+        run { () throws(JournalError) in
+            let actionLink = try entity.unwrap()
+            let transfer = TransferContainer(actionLink, systemInfo: SystemInfo())
+            let data = try JournalError.wrap(JSONEncoder().encode(transfer))
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.title).fild")
+            try JournalError.wrap(data.write(to: url))
+            coordinator.shareFile(url)
+        }
+    }
+
     private func updateKeyboardPickers() {
         keyboardPickers = schemes.variables.map({ variable in
             keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: .default)
@@ -139,7 +162,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             Set(schemes.map({ $0.name + $0.urlPattern })) == Set(entity?.schemes.map({ $0.name + $0.urlPattern }) ?? []) &&
             keyboards == savedKeyboards &&
             Set(regexListItems) == Set(savedRegexListItems) &&
-            Set(arrayLiteral: variablesTransformations.flatMap(\.transformations)) == Set(arrayLiteral: entity?.variablesTransformations.flatMap(\.transformations) ?? [])
+            Set(arrayLiteral: variablesTransformations.flatMap(\.transformations)) == Set(arrayLiteral: entity?.variablesTransformations.flatMap(\.transformations) ?? []) &&
+            mode != .import
         ) || title.isEmpty
     }
 

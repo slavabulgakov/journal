@@ -8,8 +8,8 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var schemesRaw: [String: String]
     @NSManaged fileprivate(set) var regexes: [String]
-    @NSManaged fileprivate var transformationsRaw: [String: [String: String]]
-    @NSManaged fileprivate var keyboardsRaw: [String: Int8]
+    @NSManaged fileprivate(set) var transformationsRaw: [String: [String: String]]
+    @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
     lazy var keyboards: [String: UIKeyboardType] = makeKeyboards() {
         didSet { keyboardsRaw = makeKeyboardsRaw() }
     }
@@ -75,6 +75,16 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         let object = ActionLink(context: context)
         object.id = UUID()
         object.created = .now
+        return object
+    }
+
+    static func insert(_ transferActionLink: TransferContainer.TransferActionLink, into context: NSManagedObjectContext) -> ActionLink {
+        let object = ActionLink.insert(into: context)
+        object.title = transferActionLink.title
+        object.schemesRaw = transferActionLink.schemes
+        object.regexes = transferActionLink.regexes
+        object.transformationsRaw = transferActionLink.transformations
+        object.keyboardsRaw = transferActionLink.keyboards
         return object
     }
 

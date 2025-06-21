@@ -3,7 +3,6 @@ import CoreData
 
 struct ActionLinkView: View {
     @ObservedObject var viewModel: ActionLinkViewModel
-    let isEditMode: Bool
 
     var body: some View {
         VStack {
@@ -11,30 +10,29 @@ struct ActionLinkView: View {
                 Section {
                     TextInput("Title", text: $viewModel.title)
                 }
+
                 Section("Schemes") {
-                    ForEach(viewModel.schemeListItems) { item in
-                        Button(item.title, action: { item.tap() }).swipeActions {
-                            Button("delete", action: {
-                                withAnimation {
-                                    item.delete()
-                                }
-                            }).tint(.red)
-                        }
+                    ForEach(viewModel.schemeListItems, id: \.id) { item in
+                        makeRow(title: item.title, tap: item.tap, delete: item.delete)
                     }
-                    Button("Add scheme", systemImage: "plus", role: nil, action: viewModel.addScheme)
+                    if viewModel.isEditable {
+                        Button("Add scheme", systemImage: "plus", role: nil, action: viewModel.addScheme)
+                    }
                 }
+
                 Section("Regexes") {
                     ForEach(viewModel.regexListItems, id: \.self) { regex in
-                        Button(regex, action: { viewModel.editRegex(regex) }).swipeActions {
-                            Button("delete", action: {
-                                withAnimation {
-                                    viewModel.deleteRegex(regex)
-                                }
-                            }).tint(.red)
-                        }
+                        makeRow(title: regex, tap: {
+                            viewModel.editRegex(regex)
+                        }, delete: {
+                            viewModel.deleteRegex(regex)
+                        })
                     }
-                    Button("Add regex", systemImage: "plus", role: nil, action: { viewModel.addRegex() })
+                    if viewModel.isEditable {
+                        Button("Add regex", systemImage: "plus", role: nil, action: { viewModel.addRegex() })
+                    }
                 }
+
                 Section("Select Keyboard Type for Each Field") {
                     if viewModel.keyboardPickers.isEmpty {
                         Text("Fields were not found").foregroundStyle(.gray)
@@ -42,6 +40,8 @@ struct ActionLinkView: View {
                         ForEach(viewModel.keyboardPickers, content: KeyboardPickerView.init)
                     }
                 }
+                .disabled(!viewModel.isEditable)
+
                 Section {
                     HStack {
                         Button(viewModel.transformationsRowText, role: nil, action: viewModel.showTransformations)
@@ -49,19 +49,40 @@ struct ActionLinkView: View {
                         Image(systemName: "chevron.right").foregroundColor(.gray)
                     }
                 }
+                .disabled(!viewModel.isEditable)
             }
         }
         .navigationTitle("Action Link")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
+                if viewModel.isEditable {
+                    Button(action: viewModel.export, label: {
+                        Image(systemName: "square.and.arrow.up")
+                    })
+                }
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Save", action: { viewModel.saveButtonTap() }).disabled(viewModel.isSaved)
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                if !isEditMode {
+                if viewModel.isModal {
                     Button("Cancel", action: { viewModel.cancel() })
                 }
             }
         })
         .errorAlert(error: $viewModel.error)
+    }
+
+    private func makeRow(title: String, tap: @escaping () -> Void, delete: @escaping () -> Void) -> some View {
+        Button(title, action: tap).swipeActions {
+            if viewModel.isEditable {
+                Button("delete", action: {
+                    withAnimation {
+                        delete()
+                    }
+                }).tint(.red)
+            }
+        }
+        .disabled(!viewModel.isEditable)
     }
 }

@@ -42,7 +42,7 @@ extension RootCoordinator: MainListViewCoordinator {
 
 extension RootCoordinator: ActionLinksListViewCoordinator {
     func show(_ actionLink: ActionLink) {
-        let vc = screenFactory.makeActionLinkView(actionLink, isEditMode: true, coordinator: self)
+        let vc = screenFactory.makeActionLinkView(actionLink, mode: .edit, coordinator: self)
         navigationController.pushViewController(vc)
     }
 

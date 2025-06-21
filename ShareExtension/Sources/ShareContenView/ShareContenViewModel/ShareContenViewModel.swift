@@ -33,7 +33,7 @@ final class ShareContenViewModel: BaseViewModel {
             return "\(text) in a new note."
         }
     }
-    private weak var coordinator: ShareContenViewCoordinator?
+    private weak var coordinator: ShareContenViewCoordinatorProtocol?
     private var cancellable: AnyCancellable?
     private var attachmentFields = [FieldViewModel]()
     private var browserFields = [FieldViewModel]()
@@ -41,7 +41,7 @@ final class ShareContenViewModel: BaseViewModel {
     private var browserFieldsTask: Task<Void, Never>?
 
     init(
-        coordinator: ShareContenViewCoordinator,
+        coordinator: ShareContenViewCoordinatorProtocol,
         entityListenersManager: EntityListenersManager,
         externalContent: ExternalContent,
         contextProvider: ContextProvider

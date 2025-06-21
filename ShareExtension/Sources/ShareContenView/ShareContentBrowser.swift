@@ -1,12 +1,12 @@
 import SwiftUI
 
 struct ShareContentBrowser: View {
-    let coordinator: ShareContenViewCoordinator
+    let coordinator: ShareContenViewCoordinatorProtocol
     @Binding var url: URL?
     @StateObject var viewModel: ViewModel
     @State private var isLoading: Bool = false
 
-    init(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>, coordinator: ShareContenViewCoordinator) {
+    init(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>, coordinator: ShareContenViewCoordinatorProtocol) {
         _url = url
         _viewModel = StateObject(wrappedValue: ViewModel(state: state))
         self.coordinator = coordinator

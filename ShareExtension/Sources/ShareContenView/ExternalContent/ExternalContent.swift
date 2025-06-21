@@ -3,14 +3,26 @@ import UIKit
 @MainActor
 protocol ExternalContent {
     var providers: [NSItemProvider] { get }
+    func hasContentConforming<T: ExternalContentRequest>(to request: T) -> Bool
     func load<T: ExternalContentRequest>(_ request: T) async throws(JournalError) -> T.Response
 }
 
 extension ExternalContent {
+    func hasContentConforming<T: ExternalContentRequest>(to request: T) -> Bool {
+            var result = false
+            for type in request.types {
+                result = result || !providers(for: type).isEmpty
+            }
+            for type in request.excludedTypes {
+                result = result && providers(for: type).isEmpty
+            }
+            return result
+        }
+    
     func load<T: ExternalContentRequest>(_ request: T) async throws(JournalError) -> T.Response {
         let providers = providers(for: request.types)
         let items = try await load(from: providers)
-        return request.makeResponse(from: items)
+        return try request.makeResponse(from: items)
     }
 
     // https://stackoverflow.com/questions/77815582/convert-sequential-access-of-nsitemprovider-content-to-parallel-using-swift-co
@@ -75,7 +87,7 @@ extension ExternalContent {
     private func providers(for types: [ExternalContentType]) -> [ExternalContentType: [NSItemProvider]] {
         var result = [ExternalContentType: [NSItemProvider]]()
         for type in types {
-            let provider = provider(for: type)
+            let provider = providers(for: type)
             if !provider.isEmpty {
                 result[type] = provider
             }
@@ -83,7 +95,7 @@ extension ExternalContent {
         return result
     }
 
-    private func provider(for type: ExternalContentType) -> [NSItemProvider] {
+    private func providers(for type: ExternalContentType) -> [NSItemProvider] {
         var result = [NSItemProvider]()
         for provider in providers {
             if provider.hasItemConformingToTypeIdentifier(type.rawValue) {
