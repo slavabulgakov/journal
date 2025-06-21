@@ -1,12 +1,12 @@
 import SwiftUI
 
-struct ShareContentBrowser: View {
+struct ShareContentWebBrowser: View {
     let coordinator: ShareContenViewCoordinatorProtocol
     @Binding var url: URL?
     @StateObject var viewModel: ViewModel
     @State private var isLoading: Bool = false
 
-    init(_ url: Binding<URL?>, state: Published<ShareContentBrowserState?>, coordinator: ShareContenViewCoordinatorProtocol) {
+    init(_ url: Binding<URL?>, state: Published<ShareContentWebBrowserState?>, coordinator: ShareContenViewCoordinatorProtocol) {
         _url = url
         _viewModel = StateObject(wrappedValue: ViewModel(state: state))
         self.coordinator = coordinator
@@ -16,10 +16,10 @@ struct ShareContentBrowser: View {
         WebView(url: $url, isLoading: $isLoading, onContentChange: { _ in })
             .toolbar(content: {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Close", action: coordinator.dismissBrowser)
+                    Button("Close", action: coordinator.dismissWebBrowser)
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    if viewModel.state == .waitingNewBrowserFields || isLoading {
+                    if viewModel.state == .waitingNewWebBrowserFields || isLoading {
                         ProgressView().progressViewStyle(.circular)
                     }
                 }
@@ -47,9 +47,9 @@ struct ShareContentBrowser: View {
     }
 
     final class ViewModel: ObservableObject {
-        @Published var state: ShareContentBrowserState?
+        @Published var state: ShareContentWebBrowserState?
 
-        init(state: Published<ShareContentBrowserState?>) {
+        init(state: Published<ShareContentWebBrowserState?>) {
             _state = state
         }
     }
