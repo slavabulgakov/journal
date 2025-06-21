@@ -3,19 +3,16 @@ import CoreData
 
 final class ActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareRootViewCoordinatorProtocol {
     let screenFactory: ScreenFactory
-    let externalContent: ExternalContent
-    let contextProvider: ContextProvider
     var navigationController: UINavigationController {
         actionLinkViewController
     }
     var childCoordinators = [AnyObject]()
+    private let externalContent: ExternalContent
+    private let contextProvider: ContextProvider
     private weak var shareRootViewController: ShareRootViewController?
     private lazy var actionLinkViewController: UINavigationController = {
         let vc = WaitForDelayedViewController(cancel: dismiss) { @MainActor () throws(JournalError) in
-            let transferContainer = try await self.externalContent.load(FildRequest())
-            let viewContext = self.contextProvider.viewContext
-            let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-            return self.screenFactory.makeActionLinkView(actionLink, mode: .import, coordinator: self)
+            try await self.makeActionLinkViewController()
         }
         return UINavigationController(rootViewController: vc)
     }()
@@ -25,6 +22,13 @@ final class ActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareR
         self.screenFactory = screenFactory
         externalContent = screenFactory.serviceLocator.get()
         contextProvider = screenFactory.serviceLocator.get()
+    }
+
+    private func makeActionLinkViewController() async throws(JournalError) -> UIViewController {
+        let transferContainer = try await externalContent.load(FildRequest())
+        let viewContext = contextProvider.viewContext
+        let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
+        return screenFactory.makeActionLinkView(actionLink, mode: .import, coordinator: self)
     }
 
     func start() {

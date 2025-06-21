@@ -11,7 +11,7 @@ struct TransferContainer: Codable {
             transformations: actionLink.transformationsRaw,
             keyboards: actionLink.keyboardsRaw
         )
-        self.authorSystemInfo = systemInfo
+        authorSystemInfo = systemInfo
     }
 
     init(from decoder: any Decoder) throws {
