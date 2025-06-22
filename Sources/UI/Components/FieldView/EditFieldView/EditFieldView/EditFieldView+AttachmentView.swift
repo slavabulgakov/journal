@@ -29,7 +29,13 @@ extension EditFieldView {
                     filePickerIsShown.toggle()
                 }
                 Button("Photo...") {
-                    viewModel.requestGalleryAuthorizationIfNeeded(onSuccess: { photoPickerIsShown.toggle() }, onDenied: { settingsAlertIsShown.toggle() })
+                    Task {
+                        if await viewModel.requestGalleryAuthorizationIfNeeded() {
+                            photoPickerIsShown.toggle()
+                        } else {
+                            settingsAlertIsShown.toggle()
+                        }
+                    }
                 }
                 Button("Camera...") {
                     cameraIsShown.toggle()

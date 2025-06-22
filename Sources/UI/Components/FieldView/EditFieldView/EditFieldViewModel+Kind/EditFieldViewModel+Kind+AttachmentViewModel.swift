@@ -47,26 +47,26 @@ extension EditFieldViewModel.Kind {
             }
         }
 
-        func requestGalleryAuthorizationIfNeeded(onSuccess: @escaping () -> Void, onDenied: @escaping () -> Void) {
+        func requestGalleryAuthorizationIfNeeded() async -> Bool {
             switch PHPhotoLibrary.authorizationStatus(for: .readWrite) {
             case .authorized, .limited:
-                onSuccess()
+                return true
             case .notDetermined:
-                PHPhotoLibrary.requestAuthorization(for: .readWrite) { status in
-                    switch status {
-                    case .authorized, .limited:
-                        onSuccess()
-                    case .notDetermined, .restricted, .denied:
-                        break
-                    @unknown default:
-                        break
-                    }
+                let status = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+                switch status {
+                case .authorized, .limited:
+                    return true
+                case .notDetermined, .restricted, .denied:
+                    break
+                @unknown default:
+                    break
                 }
             case .denied, .restricted:
-                onDenied()
+                return false
             @unknown default:
                 break
             }
+            return false
         }
     }
 }

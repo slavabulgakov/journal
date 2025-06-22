@@ -9,7 +9,7 @@ struct DebugPerfomanceView: View {
             Section {
                 TextInput("max count", text: $viewModel.max)
                 TextInput("title prefix", text: $viewModel.titlePrefix)
-                Text("Status: \(viewModel.status)")
+                Text("Status: \(viewModel.status.rawValue)")
                 Button("Generate notes", action: viewModel.generateNotes)
                 Button("Generate notes in folder", action: viewModel.generateFolderWithNotes)
                 Button("Generate folders", action: viewModel.generateFolders)
