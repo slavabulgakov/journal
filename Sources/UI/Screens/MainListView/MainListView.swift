@@ -8,10 +8,21 @@ struct MainListView: View {
     }
 
     var body: some View {
-        List(viewModel.items) { item in
-            Button(item.title, action: {
-                viewModel.tap(item: item)
-            })
+        List {
+            Section("Main menu") {
+                ForEach(viewModel.items) {  item in
+                    Button(item.title, action: {
+                        viewModel.tap(item: item)
+                    })
+                }
+            }
+            Section("App information") {
+                HStack {
+                    Text("App version")
+                    Spacer()
+                    Text(viewModel.appVersion)
+                }
+            }
         }
         .navigationTitle(viewModel.title)
     }
