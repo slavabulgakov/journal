@@ -9,77 +9,60 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         case `import`
     }
 
-    @Published var schemes: [ActionLink.Scheme] {
+    let exportDisabled: Bool
+    @Published var isSaved = true
+    @Published var keyboardPickers = [KeyboardPickerViewModel]()
+    @Published var currentState: State {
         didSet {
-            updateVariablesTransformations()
+            guard currentState != oldValue else { return }
             updateKeyboardPickers()
             checkIsSaved()
         }
     }
     var schemeListItems: [SchemeListItem] {
-        schemes.map { scheme in
+        currentState.schemes.map { scheme in
             SchemeListItem(
                 id: scheme.name,
                 title: scheme.name,
                 tap: {
-                    self.coordinator.show(scheme, schemes: self.schemes) {
-                        self.schemes = $0
+                    self.coordinator.show(scheme, schemes: self.currentState.schemes) {
+                        self.currentState.schemes = $0
                     }
                 },
                 delete: {
-                    self.schemes.removeAll(where: { $0.name == scheme.name })
+                    self.currentState.remove(scheme)
                 }
             )
         }
     }
-    @Published var title: String {
+    var title: String {
         didSet {
-            checkIsSaved()
+            currentState.title = title
         }
     }
-    @Published var isSaved = true
-    @Published var keyboardPickers: [KeyboardPickerViewModel]
     var entity: ActionLink?
-    var variablesTransformations = [ActionLink.VariableTransformations]() {
-        didSet {
-            checkIsSaved()
-        }
-    }
     var transformationsRowText: String {
-        "Transformations (\(variablesTransformations.map(\.transformations.count).reduce(0, +)))"
+        "Transformations (\(currentState.variablesTransformations.map(\.transformations.count).reduce(0, +)))"
     }
     var isEditable: Bool { mode != .import }
     var isModal: Bool { mode == .import || mode == .add }
-    let exportDisabled: Bool
+    var regexListItems: [String] { currentState.regexes }
     private let mode: Mode
     private let coordinator: ActionLinkViewCoordinatorProtocol
     private let viewContext: NSManagedObjectContext
-    @Published private(set) var regexListItems: [String] {
-        didSet {
-            checkIsSaved()
-        }
-    }
-    private var savedRegexListItems: [String] {
-        entity?.regexes ?? []
-    }
     private var cancellables = [AnyCancellable]()
-    private var savedTitle: String {
-        entity?.title ?? ""
-    }
-    private var savedKeyboards: [String: UIKeyboardType] {
-        entity?.keyboards ?? [:]
-    }
+    private var originalState: State
 
     init(actionLink: ActionLink?, coordinator: ActionLinkViewCoordinatorProtocol, mode: Mode, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
-        title = actionLink?.title ?? ""
+        let state = State(actionLink)
+        originalState = state
+        currentState = originalState
+        title = state.title
         viewContext = contextProvider.viewContext
-        self.entity = actionLink
+        entity = actionLink
         self.coordinator = coordinator
         self.mode = mode
-        keyboardPickers = entity?.keyboards.map(KeyboardPickerViewModel.init) ?? []
-        schemes = (entity?.schemes).map(Array.init) ?? []
         exportDisabled = actionLink == nil
-        regexListItems = actionLink?.regexes ?? []
         super.init()
         entityListenersManager.add(listener: self).store(in: &cancellables)
         $keyboardPickers.flatMap({ keyboards in
@@ -87,10 +70,11 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 .MergeMany(keyboards.map(\.objectWillChange))
                 .receive(on: DispatchQueue.main)
         }).sink(receiveValue: { [weak self] _ in
-            self?.checkIsSaved()
+            guard let self else { return }
+            updateKeyboardPickers()
+            checkIsSaved()
         }).store(in: &cancellables)
         updateKeyboardPickers()
-        updateVariablesTransformations()
         checkIsSaved()
     }
 
@@ -106,22 +90,16 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     private func updateKeyboardPickers() {
-        keyboardPickers = schemes.variables.map({ variable in
-            keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: .default)
-        })
-    }
-
-    private func updateVariablesTransformations() {
-        var result = Set<ActionLink.VariableTransformations>(variablesTransformations)
-        for variableTransformations in entity?.variablesTransformations ?? [] {
-            guard result.first(where: { $0.variable == variableTransformations.variable }) == nil else { continue }
-            result.insert(variableTransformations)
+        var keyboardPickers = [KeyboardPickerViewModel]()
+        var keyboards = [String: UIKeyboardType]()
+        for variable in currentState.schemes.variables {
+            let keyboard = currentState.keyboards[variable]
+            let picker = self.keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: keyboard ?? .default)
+            keyboardPickers.append(picker)
+            keyboards[variable] = picker.keyboard
         }
-        for variable in schemes.variables {
-            guard result.first(where: { $0.variable == variable }) == nil else { continue }
-            result.insert(ActionLink.VariableTransformations(variable: variable, transformations: []))
-        }
-        variablesTransformations = Array(result)
+        self.keyboardPickers = keyboardPickers
+        currentState.keyboards = keyboards
     }
 
     func saveButtonTap() {
@@ -130,15 +108,9 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
             }
             let entity = entity ?? ActionLink.insert(into: viewContext)
-            entity.title = title
-            entity.removeAllSchemes()
-            for scheme in schemes {
-                entity.insert(scheme)
-            }
-            entity.keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
-            entity.setRegexes(regexListItems)
-            entity.variablesTransformations = variablesTransformations
+            entity.fill(by: currentState)
             self.entity = entity
+            originalState = currentState
             try viewContext.journal.saveIfNeeded()
             checkIsSaved()
             coordinator.dismissAndReturn(entity)
@@ -150,28 +122,20 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     func addScheme() {
-        coordinator.show(nil, schemes: schemes) {
-            self.schemes = $0
+        coordinator.show(nil, schemes: currentState.schemes) {
+            self.currentState.schemes = $0
         }
     }
 
     private func checkIsSaved() {
-        let keyboards = Dictionary(keyboardPickers.map({ ($0.variable, $0.keyboard) }), uniquingKeysWith: { first, _ in first })
-        isSaved = (
-            savedTitle == title && 
-            Set(schemes.map({ $0.name + $0.urlPattern })) == Set(entity?.schemes.map({ $0.name + $0.urlPattern }) ?? []) &&
-            keyboards == savedKeyboards &&
-            Set(regexListItems) == Set(savedRegexListItems) &&
-            Set(arrayLiteral: variablesTransformations.flatMap(\.transformations)) == Set(arrayLiteral: entity?.variablesTransformations.flatMap(\.transformations) ?? []) &&
-            mode != .import
-        ) || title.isEmpty
+        isSaved = (currentState == originalState && mode != .import) || title.isEmpty
     }
 
     func updated(_ entity: ActionLink) {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
-        schemes = Array(entity.schemes)
-        title = entity.title
+        originalState = State(entity)
+        currentState = originalState
     }
     
     func deleted() {
@@ -181,27 +145,40 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     func addRegex() {
         coordinator.editRegex(nil, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
-            regexListItems = regexes
+            currentState.regexes = regexes
         }
     }
 
     func editRegex(_ regex: String) {
         coordinator.editRegex(regex, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
-            regexListItems = regexes
+            currentState.regexes = regexes
         }
     }
 
     func deleteRegex(_ regex: String) {
-        regexListItems.removeAll(where: { $0 == regex })
+        currentState.regexes.removeAll(where: { $0 == regex })
     }
 
     func showTransformations() {
         coordinator.showTransformationsView(
-            variablesTransformations: variablesTransformations,
+            variablesTransformations: currentState.variablesTransformations,
             onVariablesTransformationsChange: {
-                self.variablesTransformations = $0
+                self.currentState.variablesTransformations = $0
             }
         )
+    }
+}
+
+private extension ActionLink {
+    func fill(by state: ActionLinkViewModel.State) {
+        title = state.title
+        removeAllSchemes()
+        for scheme in state.schemes {
+            insert(scheme)
+        }
+        keyboards = state.keyboards
+        setRegexes(state.regexes)
+        variablesTransformations = state.variablesTransformations
     }
 }

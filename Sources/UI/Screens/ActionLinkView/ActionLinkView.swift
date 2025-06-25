@@ -12,7 +12,7 @@ struct ActionLinkView: View {
                 }
 
                 Section("Schemes") {
-                    ForEach(viewModel.schemeListItems, id: \.id) { item in
+                    ForEach(viewModel.schemeListItems) { item in
                         makeRow(title: item.title, tap: item.tap, delete: item.delete)
                     }
                     if viewModel.isEditable {

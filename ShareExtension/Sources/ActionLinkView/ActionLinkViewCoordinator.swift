@@ -17,7 +17,7 @@ final class ActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareR
         return UINavigationController(rootViewController: vc)
     }()
 
-    init(_ shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory, onFinish: @escaping (ActionLink?) -> Void) {
+    init(_ shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory) {
         self.shareRootViewController = shareRootViewController
         self.screenFactory = screenFactory
         externalContent = screenFactory.serviceLocator.get()

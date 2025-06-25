@@ -30,17 +30,17 @@ final class SchemeViewModel: ObservableObject {
     }
     
     private func update(force: Bool) {
-        var schemes = Set(schemes)
+        var schemes = Dictionary(schemes.map({ ($0.name, $0) }), uniquingKeysWith: { first, _ in first })
         if let scheme {
-            schemes.remove(scheme)
+            schemes.removeValue(forKey: scheme.name)
         }
         let scheme = ActionLink.Scheme(name: name, urlPattern: urlPattern)
-        guard force || !schemes.contains(scheme) else {
+        guard force || !schemes.keys.contains(scheme.name) else {
             isAlertShown = true
             return
         }
-        schemes.update(with: scheme)
-        coordinator.dismissAndReturn(Array(schemes))
+        schemes[scheme.name] = scheme
+        coordinator.dismissAndReturn(Array(schemes.values))
     }
 
     func cancel() {

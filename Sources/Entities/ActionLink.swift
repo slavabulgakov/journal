@@ -30,12 +30,12 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         return result
     }
     
-    var schemes: Set<Scheme> {
-        get { Set(schemesRaw.map(Scheme.init)) }
+    var schemes: [Scheme] {
+        get { schemesRaw.map(Scheme.init) }
         set { schemesRaw = makeShemesRaw(from: newValue) }
     }
 
-    private func makeShemesRaw(from schemes: Set<Scheme>) -> [String: String] {
+    private func makeShemesRaw(from schemes: [Scheme]) -> [String: String] {
         var result = [String: String]()
         for scheme in schemes {
             result[scheme.name] = scheme.urlPattern
@@ -93,7 +93,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     }
 
     func insert(_ scheme: Scheme) {
-        schemes.insert(scheme)
+        schemes.append(scheme)
     }
     
     func reconnectRelationships(to winner: ActionLink) {}
@@ -113,42 +113,30 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     struct VariableTransformations: Hashable {
         let variable: String
         var transformations: [Transformation] {
-            get { _transformations }
+            get { _transformations.values.sorted(by: { $0.regex < $1.regex }) }
             set {
-                _transformations = newValue.sorted(by: { $0.regex.compare($1.regex) == .orderedAscending })
+                _transformations = Self.makeTransformations(newValue)
             }
         }
-        private var _transformations: [Transformation]
+        private var _transformations: [String: Transformation]
 
         init(variable: String, transformations: [Transformation]) {
             self.variable = variable
-            _transformations = transformations.sorted(by: { $0.regex.compare($1.regex) == .orderedAscending })
+            _transformations = Self.makeTransformations(transformations)
+        }
+
+        private static func makeTransformations(_ transformations: [Transformation]) -> [String: Transformation] {
+            Dictionary(transformations.map({ ($0.regex, $0) }), uniquingKeysWith: { first, _ in first })
         }
     }
 
     struct Transformation: Hashable {
         let regex: String
         let pattern: String
-
-        func hash(into hasher: inout Hasher) {
-            hasher.combine(regex)
-        }
-
-        static func == (lhs: Transformation, rhs: Transformation) -> Bool {
-            lhs.regex == rhs.regex
-        }
     }
     
-     struct Scheme: Hashable {
+    struct Scheme: Equatable {
         let name: String
         let urlPattern: String
-        
-        static func == (lhs: Scheme, rhs: Scheme) -> Bool {
-            lhs.name == rhs.name
-        }
-        
-        func hash(into hasher: inout Hasher) {
-            hasher.combine(name)
-        }
     }
 }

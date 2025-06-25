@@ -1,7 +1,7 @@
 import Foundation
 
 extension ActionLinkViewModel {
-    final class SchemeListItem: Identifiable {
+    struct SchemeListItem: Identifiable {
         let title: String
         let id: String
         let tap: () -> Void
