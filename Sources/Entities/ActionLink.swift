@@ -110,7 +110,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         self.regexes = regexes
     }
 
-    struct VariableTransformations: Hashable {
+    struct VariableTransformations: Equatable {
         let variable: String
         var transformations: [Transformation] {
             get { _transformations.values.sorted(by: { $0.regex < $1.regex }) }
@@ -130,7 +130,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         }
     }
 
-    struct Transformation: Hashable {
+    struct Transformation: Equatable {
         let regex: String
         let pattern: String
     }

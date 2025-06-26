@@ -35,17 +35,17 @@ final class TransformationViewModel: ObservableObject {
 
     @MainActor
     private func update(force: Bool) {
-        var transformations = Set(transformations)
+        var transformations = transformations
         if let transformation {
-            transformations.remove(transformation)
+            transformations.removeAll { $0.regex == transformation.regex }
         }
         let transformation = ActionLink.Transformation(regex: regex, pattern: pattern)
         guard force || !transformations.contains(transformation) else {
             isAlertShown = true
             return
         }
-        transformations.update(with: transformation)
-        coordinator.dismissAndReturn(Array(transformations))
+        transformations.append(transformation)
+        coordinator.dismissAndReturn(transformations)
     }
 
     @MainActor
