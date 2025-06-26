@@ -20,7 +20,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }
     }
     var schemeListItems: [SchemeListItem] {
-        currentState.schemes.map { scheme in
+        currentState.schemes.values.map { scheme in
             SchemeListItem(
                 id: scheme.name,
                 title: scheme.name,
@@ -174,7 +174,7 @@ private extension ActionLink {
     func fill(by state: ActionLinkViewModel.State) {
         title = state.title
         removeAllSchemes()
-        for scheme in state.schemes {
+        for scheme in state.schemes.values {
             insert(scheme)
         }
         keyboards = state.keyboards

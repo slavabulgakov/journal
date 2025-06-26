@@ -1,11 +1,11 @@
 import UIKit
 
-final class SchemeViewCoordinator: BaseModalCoordinator<[ActionLink.Scheme]> {
+final class SchemeViewCoordinator: BaseModalCoordinator<[String: ActionLink.Scheme]> {
     let scheme: ActionLink.Scheme?
-    let schemes: [ActionLink.Scheme]
+    let schemes: [String: ActionLink.Scheme]
     let screenFactory: ScreenFactory
 
-    init(scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], screenFactory: ScreenFactory, navigationController: UINavigationController, onFinish: @escaping ([ActionLink.Scheme]?) -> Void) {
+    init(scheme: ActionLink.Scheme?, schemes: [String: ActionLink.Scheme], screenFactory: ScreenFactory, navigationController: UINavigationController, onFinish: @escaping ([String: ActionLink.Scheme]?) -> Void) {
         self.scheme = scheme
         self.schemes = schemes
         self.screenFactory = screenFactory

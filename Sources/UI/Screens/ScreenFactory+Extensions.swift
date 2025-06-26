@@ -47,7 +47,7 @@ extension ScreenFactory {
         return UIHostingController(rootView: view, title: viewModel.title)
     }
 
-    func makeSchemeView(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], coordinator: BaseModalCoordinator<[ActionLink.Scheme]>) -> UIViewController {
+    func makeSchemeView(_ scheme: ActionLink.Scheme?, schemes: [String: ActionLink.Scheme], coordinator: BaseModalCoordinator<[String: ActionLink.Scheme]>) -> UIViewController {
         let schemeViewModel = SchemeViewModel(scheme, schemes: schemes, coordinator: coordinator)
         let view = SchemeView(viewModel: schemeViewModel)
         return UIHostingController(rootView: view, title: schemeViewModel.name)

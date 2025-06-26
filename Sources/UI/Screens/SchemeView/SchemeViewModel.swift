@@ -10,10 +10,10 @@ final class SchemeViewModel: ObservableObject {
         "The scheme with name `\(name)` is already exist. Do you want to replace existent transformation?"
     }
     private let scheme: ActionLink.Scheme?
-    private let schemes: [ActionLink.Scheme]
-    private var coordinator: BaseModalCoordinator<[ActionLink.Scheme]>
+    private let schemes: [String: ActionLink.Scheme]
+    private var coordinator: BaseModalCoordinator<[String: ActionLink.Scheme]>
 
-    init(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], coordinator: BaseModalCoordinator<[ActionLink.Scheme]>) {
+    init(_ scheme: ActionLink.Scheme?, schemes: [String: ActionLink.Scheme], coordinator: BaseModalCoordinator<[String: ActionLink.Scheme]>) {
         name = scheme?.name ?? ""
         urlPattern = scheme?.urlPattern ?? ""
         self.scheme = scheme
@@ -30,7 +30,7 @@ final class SchemeViewModel: ObservableObject {
     }
     
     private func update(force: Bool) {
-        var schemes = Dictionary(schemes.map({ ($0.name, $0) }), uniquingKeysWith: { first, _ in first })
+        var schemes = schemes
         if let scheme {
             schemes.removeValue(forKey: scheme.name)
         }
@@ -40,7 +40,7 @@ final class SchemeViewModel: ObservableObject {
             return
         }
         schemes[scheme.name] = scheme
-        coordinator.dismissAndReturn(Array(schemes.values))
+        coordinator.dismissAndReturn(schemes)
     }
 
     func cancel() {

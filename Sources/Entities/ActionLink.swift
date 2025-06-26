@@ -30,17 +30,9 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         return result
     }
     
-    var schemes: [Scheme] {
-        get { schemesRaw.map(Scheme.init) }
-        set { schemesRaw = makeShemesRaw(from: newValue) }
-    }
-
-    private func makeShemesRaw(from schemes: [Scheme]) -> [String: String] {
-        var result = [String: String]()
-        for scheme in schemes {
-            result[scheme.name] = scheme.urlPattern
-        }
-        return result
+    var schemes: [String: Scheme] {
+        get { Dictionary(schemesRaw.map({ ($0.key, Scheme(name: $0.key, urlPattern: $0.value)) }), uniquingKeysWith: { first, _ in first }) }
+        set { schemesRaw = newValue.mapValues(\.urlPattern) }
     }
 
     lazy var variablesTransformations: [VariableTransformations] = makeVariableTransformations() {
@@ -93,7 +85,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     }
 
     func insert(_ scheme: Scheme) {
-        schemes.append(scheme)
+        schemes[scheme.name] = scheme
     }
     
     func reconnectRelationships(to winner: ActionLink) {}

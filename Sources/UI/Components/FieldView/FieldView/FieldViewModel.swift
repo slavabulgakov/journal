@@ -31,6 +31,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             let schemeActions = run { () throws(JournalError) in
                 try link.value
                     .schemes
+                    .values
                     .map({ scheme in URLSchemeAction(scheme, variableValues: variableValues) })
             } ?? []
             actions.append(contentsOf: schemeActions)
