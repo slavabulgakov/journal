@@ -25,29 +25,29 @@ extension ActionLinkViewCoordinatorProtocol {
         coordinator.start()
     }
 
-    func showTransformationsView(
-        variablesTransformations: [ActionLink.VariableTransformations],
-        onVariablesTransformationsChange: @escaping ([ActionLink.VariableTransformations]) -> Void
+    func showTransformConfigView(
+        transformConfig: [String: ActionLink.VariableTransforms],
+        onTransformConfigChange: @escaping ([String: ActionLink.VariableTransforms]) -> Void
     ) {
-        let vc = screenFactory.makeTransformationsView(
-            variablesTransformations: variablesTransformations,
+        let vc = screenFactory.makeTransformConfigView(
+            transformConfig: transformConfig,
             coordinator: self,
-            onVariablesTransformationsChange: onVariablesTransformationsChange
+            onTransformConfigChange: onTransformConfigChange
         )
         navigationController.pushViewController(vc)
     }
 
     func dismissAndReturn(_ result: ActionLink) {}
 
-    func showTransformationView(
-        transformation: ActionLink.Transformation?,
-        transformations: [ActionLink.Transformation],
-        onFinish: @escaping ([ActionLink.Transformation]) -> Void
+    func showTransformView(
+        transform: ActionLink.Transform?,
+        transforms: [ActionLink.Transform],
+        onFinish: @escaping ([ActionLink.Transform]) -> Void
     ) {
-        var coordinator: TransformationViewCoordinator!
-        coordinator = TransformationViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, transformation: transformation, transformations: transformations, onFinish: { [weak self] transformations in
-            if let transformations {
-                onFinish(transformations)
+        var coordinator: TransformViewCoordinator!
+        coordinator = TransformViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, transform: transform, transforms: transforms, onFinish: { [weak self] transforms in
+            if let transforms {
+                onFinish(transforms)
             }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
         })

@@ -21,8 +21,8 @@ extension ShareContenViewModel {
         for match in matches {
             var transformed = [String: String]()
             for (variable, value) in match {
-                transformed[variable] = if let transformations = actionLink.variablesTransformations.first(where: { $0.variable == variable }) {
-                    try transform(value: value, by: transformations.transformations)
+                transformed[variable] = if let transforms = actionLink.transformConfig[variable] {
+                    try transform(value: value, by: transforms.transforms)
                 } else {
                     value
                 }
@@ -32,9 +32,9 @@ extension ShareContenViewModel {
         return result
     }
 
-    private func transform(value: String, by transformations: [ActionLink.Transformation]) throws(JournalError) -> String {
+    private func transform(value: String, by transforms: [ActionLink.Transform]) throws(JournalError) -> String {
         var transformedValue = value
-        for transformation in transformations {
+        for transformation in transforms {
             transformedValue = try transform(value: value, regex: transformation.regex, pattern: transformation.pattern) ?? value
         }
         return transformedValue

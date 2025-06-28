@@ -8,10 +8,12 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var schemesRaw: [String: String]
     @NSManaged fileprivate(set) var regexes: [String]
-    @NSManaged fileprivate(set) var transformationsRaw: [String: [String: String]]
+    @NSManaged fileprivate(set) var transformConfigRaw: [String: [[String: String]]]
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
-    lazy var keyboards: [String: UIKeyboardType] = makeKeyboards() {
-        didSet { keyboardsRaw = makeKeyboardsRaw() }
+
+    var keyboards: [String: UIKeyboardType] {
+        get { makeKeyboards() }
+        set { keyboardsRaw = makeKeyboardsRaw() }
     }
 
     private func makeKeyboards() -> [String: UIKeyboardType] {
@@ -35,24 +37,26 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         set { schemesRaw = newValue.mapValues(\.urlPattern) }
     }
 
-    lazy var variablesTransformations: [VariableTransformations] = makeVariableTransformations() {
-        didSet { transformationsRaw = makeTransformationsRaw() }
+    var transformConfig: [String: VariableTransforms] {
+        get { makeTransformConfig() }
+        set { transformConfigRaw = makeTransformConfigRaw(newValue) }
     }
 
-    private func makeVariableTransformations() -> [VariableTransformations] {
-        var result = [VariableTransformations]()
-        for (variable, transformations) in transformationsRaw {
-            result.append(VariableTransformations(variable: variable, transformations: transformations.map(Transformation.init)))
+    private func makeTransformConfig() -> [String: VariableTransforms] {
+        var result = [String: VariableTransforms]()
+        for (variable, transformsRaw) in transformConfigRaw {
+            let transforms = transformsRaw.compactMap(\.first).map(Transform.init)
+            assert2(transforms.count == transformsRaw.count, "Some transforms are missing")
+            result[variable] = VariableTransforms(variable: variable, transforms: transforms)
         }
         return result
     }
 
-    private func makeTransformationsRaw() -> [String: [String: String]] {
-        var result = [String: [String: String]]()
-        for transformations in variablesTransformations {
-            guard !transformations.transformations.isEmpty else { continue }
-            let tuples = transformations.transformations.map({ ($0.regex, $0.pattern) })
-            result[transformations.variable] = Dictionary(tuples, uniquingKeysWith: { first, _ in first })
+    private func makeTransformConfigRaw(_ transformConfig: [String: VariableTransforms]) -> [String: [[String: String]]] {
+        var result = [String: [[String: String]]]()
+        for (_, variableTransforms) in transformConfig {
+            guard !variableTransforms.transforms.isEmpty else { continue }
+            result[variableTransforms.variable] = variableTransforms.transforms.map({ [$0.regex: $0.pattern] })
         }
         return result
     }
@@ -75,7 +79,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         object.title = transferActionLink.title
         object.schemesRaw = transferActionLink.schemes
         object.regexes = transferActionLink.regexes
-        object.transformationsRaw = transferActionLink.transformations
+        object.transformConfigRaw = transferActionLink.transformConfig
         object.keyboardsRaw = transferActionLink.keyboards
         return object
     }
@@ -102,27 +106,12 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         self.regexes = regexes
     }
 
-    struct VariableTransformations: Equatable {
+    struct VariableTransforms: Equatable {
         let variable: String
-        var transformations: [Transformation] {
-            get { _transformations.values.sorted(by: { $0.regex < $1.regex }) }
-            set {
-                _transformations = Self.makeTransformations(newValue)
-            }
-        }
-        private var _transformations: [String: Transformation]
-
-        init(variable: String, transformations: [Transformation]) {
-            self.variable = variable
-            _transformations = Self.makeTransformations(transformations)
-        }
-
-        private static func makeTransformations(_ transformations: [Transformation]) -> [String: Transformation] {
-            Dictionary(transformations.map({ ($0.regex, $0) }), uniquingKeysWith: { first, _ in first })
-        }
+        var transforms: [Transform]
     }
 
-    struct Transformation: Equatable {
+    struct Transform: Hashable {
         let regex: String
         let pattern: String
     }

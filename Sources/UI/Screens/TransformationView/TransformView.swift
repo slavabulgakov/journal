@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct TransformationView: View {
-    @ObservedObject var viewModel: TransformationViewModel
+struct TransformView: View {
+    @ObservedObject var viewModel: TransformViewModel
 
     var body: some View {
         List {
@@ -21,8 +21,7 @@ struct TransformationView: View {
             }
         })
         .alert(viewModel.alertMessage, isPresented: $viewModel.isAlertShown) {
-            Button("OK", role: .destructive, action: viewModel.replace)
-            Button("Cancel", role: .cancel, action: {})
+            Button("OK", action: {})
         }
     }
 }

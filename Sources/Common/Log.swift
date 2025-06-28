@@ -49,3 +49,9 @@ func log(log: String? = nil, path: String = #file, line: Int = #line, function: 
 func log(_ error: JournalError) {
     log(log: "\(error)", type: .error)
 }
+
+func assert2(_ condition: @autoclosure () -> Bool, _ message: @autoclosure () -> String = "", path: String = #file, line: Int = #line, function: String = #function) {
+    if !condition() {
+        log(.unexpected(reason: message(), path: path, line: line, function: function))
+    }
+}

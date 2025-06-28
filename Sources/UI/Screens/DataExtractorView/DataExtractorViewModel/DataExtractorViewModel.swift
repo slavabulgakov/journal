@@ -101,8 +101,8 @@ final class DataExtractorViewModel: BaseViewModel {
     private func transform(variableValues: [String: [String]]) throws(JournalError) -> [String: [String]] {
         var result = [String: [String]]()
         for (variable, values) in variableValues {
-            result[variable] = if let transformations = actionLink.variablesTransformations.first(where: { $0.variable == variable }) {
-                try transform(values: values, by: transformations.transformations)
+            result[variable] = if let variableTransforms = actionLink.transformConfig[variable] {
+                try transform(values: values, by: variableTransforms.transforms)
             } else {
                 values
             }
@@ -110,10 +110,10 @@ final class DataExtractorViewModel: BaseViewModel {
         return result
     }
 
-    private func transform(values: [String], by transformations: [ActionLink.Transformation]) throws(JournalError) -> [String] {
+    private func transform(values: [String], by transforms: [ActionLink.Transform]) throws(JournalError) -> [String] {
         var result = [String]()
         for value in values {
-            for transformation in transformations {
+            for transformation in transforms {
                 result.append(try transform(value: value, regex: transformation.regex, pattern: transformation.pattern) ?? value)
             }
         }

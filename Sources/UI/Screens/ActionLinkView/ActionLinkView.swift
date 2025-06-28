@@ -44,7 +44,7 @@ struct ActionLinkView: View {
 
                 Section {
                     HStack {
-                        Button(viewModel.transformationsRowText, role: nil, action: viewModel.showTransformations)
+                        Button(viewModel.transformConfigRowText, role: nil, action: viewModel.showTransformConfigView)
                         Spacer()
                         Image(systemName: "chevron.right").foregroundColor(.gray)
                     }
@@ -55,7 +55,7 @@ struct ActionLinkView: View {
         .navigationTitle("Action Link")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                if viewModel.isEditable {
+                if viewModel.exportEnabled {
                     Button(action: viewModel.export, label: {
                         Image(systemName: "square.and.arrow.up")
                     })

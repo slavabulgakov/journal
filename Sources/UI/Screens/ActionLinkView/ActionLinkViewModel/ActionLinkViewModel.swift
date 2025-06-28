@@ -9,7 +9,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         case `import`
     }
 
-    let exportDisabled: Bool
+    let exportEnabled: Bool
     @Published var isSaved = true
     @Published var keyboardPickers = [KeyboardPickerViewModel]()
     @Published var currentState: State {
@@ -41,8 +41,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }
     }
     var entity: ActionLink?
-    var transformationsRowText: String {
-        "Transformations (\(currentState.variablesTransformations.map(\.transformations.count).reduce(0, +)))"
+    var transformConfigRowText: String {
+        "Transforms (\(currentState.transformConfig.values.map(\.transforms.count).reduce(0, +)))"
     }
     var isEditable: Bool { mode != .import }
     var isModal: Bool { mode == .import || mode == .add }
@@ -62,7 +62,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity = actionLink
         self.coordinator = coordinator
         self.mode = mode
-        exportDisabled = actionLink == nil
+        exportEnabled = mode == .edit
         super.init()
         entityListenersManager.add(listener: self).store(in: &cancellables)
         $keyboardPickers.flatMap({ keyboards in
@@ -160,13 +160,10 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         currentState.regexes.removeAll(where: { $0 == regex })
     }
 
-    func showTransformations() {
-        coordinator.showTransformationsView(
-            variablesTransformations: currentState.variablesTransformations,
-            onVariablesTransformationsChange: {
-                self.currentState.variablesTransformations = $0
-            }
-        )
+    func showTransformConfigView() {
+        coordinator.showTransformConfigView(transformConfig: currentState.transformConfig) {
+            self.currentState.transformConfig = $0
+        }
     }
 }
 
@@ -179,6 +176,6 @@ private extension ActionLink {
         }
         keyboards = state.keyboards
         setRegexes(state.regexes)
-        variablesTransformations = state.variablesTransformations
+        transformConfig = state.transformConfig
     }
 }

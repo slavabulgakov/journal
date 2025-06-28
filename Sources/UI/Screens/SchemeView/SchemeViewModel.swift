@@ -7,7 +7,7 @@ final class SchemeViewModel: ObservableObject {
     @Published var urlPattern: String
     @Published var isAlertShown = false
     var alertMessage: String {
-        "The scheme with name `\(name)` is already exist. Do you want to replace existent transformation?"
+        "The scheme with name `\(name)` is already exist. Do you want to replace existent transform?"
     }
     private let scheme: ActionLink.Scheme?
     private let schemes: [String: ActionLink.Scheme]
