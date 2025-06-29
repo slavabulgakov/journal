@@ -7,7 +7,7 @@ final class TransformConfigViewModel: ObservableObject {
         }
     }
     var transformConfigArray: [ActionLink.VariableTransforms] {
-        transformConfig.values.sorted { $0.variable < $1.variable }
+        transformConfig.values.sorted { $0.variable.compare($1.variable) == .orderedAscending }
     }
     private let coordinator: TransformConfigViewCoordinator
     private let onTransformConfigChange: ([String: ActionLink.VariableTransforms]) -> Void

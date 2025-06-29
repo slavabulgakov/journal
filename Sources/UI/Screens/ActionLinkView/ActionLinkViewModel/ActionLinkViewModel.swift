@@ -3,13 +3,6 @@ import UIKit
 import Combine
 
 final class ActionLinkViewModel: BaseViewModel, EntityListener {
-    enum Mode {
-        case add
-        case edit
-        case `import`
-    }
-
-    let exportEnabled: Bool
     @Published var isSaved = true
     @Published var keyboardPickers = [KeyboardPickerViewModel]()
     @Published var currentState: State {
@@ -44,8 +37,9 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     var transformConfigRowText: String {
         "Transforms (\(currentState.transformConfig.values.map(\.transforms.count).reduce(0, +)))"
     }
-    var isEditable: Bool { mode != .import }
-    var isModal: Bool { mode == .import || mode == .add }
+    var isEditable: Bool { mode.isEditable }
+    var isModal: Bool { mode.isModal }
+    var exportEnabled: Bool { mode.exportEnabled }
     var regexListItems: [String] { currentState.regexes }
     private let mode: Mode
     private let coordinator: ActionLinkViewCoordinatorProtocol
@@ -53,16 +47,15 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     private var cancellables = [AnyCancellable]()
     private var originalState: State
 
-    init(actionLink: ActionLink?, coordinator: ActionLinkViewCoordinatorProtocol, mode: Mode, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
-        let state = State(actionLink)
+    init(mode: Mode, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
+        let state = State(mode.actionLink)
         originalState = state
         currentState = originalState
         title = state.title
         viewContext = contextProvider.viewContext
-        entity = actionLink
+        entity = mode.actionLink
         self.coordinator = coordinator
         self.mode = mode
-        exportEnabled = mode == .edit
         super.init()
         entityListenersManager.add(listener: self).store(in: &cancellables)
         $keyboardPickers.flatMap({ keyboards in
@@ -71,7 +64,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
                 .receive(on: DispatchQueue.main)
         }).sink(receiveValue: { [weak self] _ in
             guard let self else { return }
-            updateKeyboardPickers()
+            currentState.updateKeyboards(by: keyboardPickers)
             checkIsSaved()
         }).store(in: &cancellables)
         updateKeyboardPickers()
@@ -91,15 +84,15 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     private func updateKeyboardPickers() {
         var keyboardPickers = [KeyboardPickerViewModel]()
-        var keyboards = [String: UIKeyboardType]()
         for variable in currentState.schemes.variables {
             let keyboard = currentState.keyboards[variable]
             let picker = self.keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: keyboard ?? .default)
             keyboardPickers.append(picker)
-            keyboards[variable] = picker.keyboard
         }
-        self.keyboardPickers = keyboardPickers.sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
-        currentState.keyboards = keyboards
+        keyboardPickers.sort(by: { $0.variable.compare($1.variable) == .orderedAscending })
+        if self.keyboardPickers != keyboardPickers {
+            self.keyboardPickers = keyboardPickers
+        }
     }
 
     func saveButtonTap() {
@@ -128,7 +121,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     private func checkIsSaved() {
-        isSaved = (currentState == originalState && mode != .import) || title.isEmpty
+        isSaved = (currentState == originalState && mode.isEditable) || title.isEmpty
     }
 
     func updated(_ entity: ActionLink) {
@@ -174,5 +167,12 @@ private extension ActionLink {
         keyboards = state.keyboards
         setRegexes(state.regexes)
         transformConfig = state.transformConfig
+    }
+}
+
+private extension ActionLinkViewModel.State {
+    mutating func updateKeyboards(by keyboardPickers: [KeyboardPickerViewModel]) {
+        let tuples = keyboardPickers.map({ ($0.variable, $0.keyboard) })
+        keyboards = Dictionary(tuples, uniquingKeysWith: { first, _ in first })
     }
 }

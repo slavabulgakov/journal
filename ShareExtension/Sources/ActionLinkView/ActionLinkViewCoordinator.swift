@@ -28,7 +28,7 @@ final class ActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareR
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-        return screenFactory.makeActionLinkView(actionLink, mode: .import, coordinator: self)
+        return screenFactory.makeActionLinkView(mode: .import(actionLink), coordinator: self)
     }
 
     func start() {
