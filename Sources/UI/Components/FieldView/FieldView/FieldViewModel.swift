@@ -10,7 +10,10 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .text(let text), .number(let text), .note(let text):
             return text
         case .actionLink(_, _, let variableValues):
-            return variableValues.map({ variable, value in "\(variable): \(value)" }).joined(separator: ", ")
+            let tuples: [(variable: String, value: String)] = variableValues
+                .map({ (variable: $0.key, value: $0.value) })
+                .sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
+            return tuples.map({ variable, value in "\(variable): \(value)" }).joined(separator: ", ")
         case .attachment(let fileName, _):
             return fileName ?? ""
         case .unsupported: return "Unsupported"
@@ -31,7 +34,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             let schemeActions = run { () throws(JournalError) in
                 try link.value
                     .schemes
-                    .values
                     .map({ scheme in URLSchemeAction(scheme, variableValues: variableValues) })
             } ?? []
             actions.append(contentsOf: schemeActions)

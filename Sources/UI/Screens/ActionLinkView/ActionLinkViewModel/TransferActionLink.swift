@@ -46,7 +46,7 @@ struct TransferContainer: Codable {
 
     struct TransferActionLink: Codable {
         var title: String
-        var schemes: [String: String]
+        var schemes: [[String: String]]
         var regexes: [String]
         var transformConfig: [String: [[String: String]]]
         var keyboards: [String: Int8]

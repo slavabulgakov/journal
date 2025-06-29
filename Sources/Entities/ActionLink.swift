@@ -6,7 +6,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
-    @NSManaged fileprivate(set) var schemesRaw: [String: String]
+    @NSManaged fileprivate(set) var schemesRaw: [[String: String]]
     @NSManaged fileprivate(set) var regexes: [String]
     @NSManaged fileprivate(set) var transformConfigRaw: [String: [[String: String]]]
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
@@ -32,9 +32,13 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         return result
     }
     
-    var schemes: [String: Scheme] {
-        get { Dictionary(schemesRaw.map({ ($0.key, Scheme(name: $0.key, urlPattern: $0.value)) }), uniquingKeysWith: { first, _ in first }) }
-        set { schemesRaw = newValue.mapValues(\.urlPattern) }
+    var schemes: [Scheme] {
+        get {
+            let result = schemesRaw.compactMap(\.first).map(Scheme.init)
+            assert2(schemesRaw.count == result.count, "Some schemes are missing")
+            return result
+        }
+        set { schemesRaw = newValue.map({ [$0.name: $0.urlPattern] }) }
     }
 
     var transformConfig: [String: VariableTransforms] {
@@ -84,14 +88,6 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
-    func removeAllSchemes() {
-        schemes.removeAll()
-    }
-
-    func insert(_ scheme: Scheme) {
-        schemes[scheme.name] = scheme
-    }
-    
     func reconnectRelationships(to winner: ActionLink) {}
     
     func updateCreated(_ date: Date) {

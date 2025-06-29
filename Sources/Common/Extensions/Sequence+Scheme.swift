@@ -1,7 +1,7 @@
 import Foundation
 
-extension Dictionary where Key == String, Value == ActionLink.Scheme {
+extension Sequence where Element == ActionLink.Scheme {
     var variables: Set<String> {
-        Set(flatMap(\.value.urlPattern.variables))
+        Set(flatMap(\.urlPattern.variables))
     }
 }

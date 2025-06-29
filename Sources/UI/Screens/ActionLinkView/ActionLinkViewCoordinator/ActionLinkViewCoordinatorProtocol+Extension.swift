@@ -1,7 +1,7 @@
 import UIKit
 
 extension ActionLinkViewCoordinatorProtocol {
-    func show(_ scheme: ActionLink.Scheme?, schemes: [String: ActionLink.Scheme], onFinish: @escaping ([String: ActionLink.Scheme]) -> Void) {
+    func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
         var coordinator: SchemeViewCoordinator!
         coordinator = SchemeViewCoordinator(scheme: scheme, schemes: schemes, screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] schemes in
             if let schemes {

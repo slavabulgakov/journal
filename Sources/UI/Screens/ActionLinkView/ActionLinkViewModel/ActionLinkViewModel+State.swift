@@ -7,7 +7,7 @@ extension ActionLinkViewModel {
         var keyboards = [String: UIKeyboardType]()
 
         var transformConfig = [String: ActionLink.VariableTransforms]()
-        var schemes = [String: ActionLink.Scheme]() {
+        var schemes = [ActionLink.Scheme]() {
             didSet {
                 transformConfig = update(transformConfig, by: schemes)
             }
@@ -23,10 +23,10 @@ extension ActionLinkViewModel {
         }
 
         mutating func remove(_ scheme: ActionLink.Scheme) {
-            schemes.removeValue(forKey: scheme.name)
+            schemes.removeAll(where: { $0.name == scheme.name })
         }
 
-        private func update(_ transformConfig: [String: ActionLink.VariableTransforms], by schemes: [String: ActionLink.Scheme]) -> [String: ActionLink.VariableTransforms] {
+        private func update(_ transformConfig: [String: ActionLink.VariableTransforms], by schemes: [ActionLink.Scheme]) -> [String: ActionLink.VariableTransforms] {
             var result = [String: ActionLink.VariableTransforms]()
             for variable in schemes.variables {
                 result[variable] = transformConfig[variable] ?? ActionLink.VariableTransforms(variable: variable, transforms: [])

@@ -21,8 +21,8 @@ extension ShareContenViewModel {
         for match in matches {
             var transformed = [String: String]()
             for (variable, value) in match {
-                transformed[variable] = if let transforms = actionLink.transformConfig[variable] {
-                    try transform(value: value, by: transforms.transforms)
+                transformed[variable] = if let variableTransforms = actionLink.transformConfig[variable] {
+                    try transform(value: value, by: variableTransforms.transforms)
                 } else {
                     value
                 }

@@ -20,7 +20,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }
     }
     var schemeListItems: [SchemeListItem] {
-        currentState.schemes.values.map { scheme in
+        currentState.schemes.map { scheme in
             SchemeListItem(
                 id: scheme.name,
                 title: scheme.name,
@@ -98,7 +98,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             keyboardPickers.append(picker)
             keyboards[variable] = picker.keyboard
         }
-        self.keyboardPickers = keyboardPickers
+        self.keyboardPickers = keyboardPickers.sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
         currentState.keyboards = keyboards
     }
 
@@ -170,10 +170,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 private extension ActionLink {
     func fill(by state: ActionLinkViewModel.State) {
         title = state.title
-        removeAllSchemes()
-        for scheme in state.schemes.values {
-            insert(scheme)
-        }
+        schemes = state.schemes
         keyboards = state.keyboards
         setRegexes(state.regexes)
         transformConfig = state.transformConfig
