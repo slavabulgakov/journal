@@ -2,7 +2,6 @@ import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
-    private var factory: ScreenFactory!
     private var serviceLocator: ServiceLocator!
     private var coordinator: RootCoordinator!
 
@@ -17,10 +16,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         serviceLocator = serviceManager
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
-        factory = ScreenFactory(serviceLocator)
         let nc = UINavigationController()
         nc.navigationBar.prefersLargeTitles = true
-        coordinator = RootCoordinator(navigationController: nc, screenFactory: factory)
+        coordinator = serviceManager.make(factory: RootCoordinator.init, parameters: nc)
         coordinator.start()
         let window = JournalWindow(windowScene: windowScene)
         window.rootViewController = nc

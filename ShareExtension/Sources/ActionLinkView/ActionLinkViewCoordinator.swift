@@ -17,11 +17,11 @@ final class ActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareR
         return UINavigationController(rootViewController: vc)
     }()
 
-    init(_ shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory) {
+    init(_ shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory, externalContent: ExternalContent, contextProvider: ContextProvider) {
         self.shareRootViewController = shareRootViewController
         self.screenFactory = screenFactory
-        externalContent = screenFactory.serviceLocator.get()
-        contextProvider = screenFactory.serviceLocator.get()
+        self.externalContent = externalContent
+        self.contextProvider = contextProvider
     }
 
     private func makeActionLinkViewController() async throws(JournalError) -> UIViewController {

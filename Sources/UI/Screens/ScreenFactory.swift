@@ -4,7 +4,7 @@ import SwiftUI
 
 @MainActor
 final class ScreenFactory {
-    let serviceLocator: ServiceLocator
+    weak var serviceLocator: ServiceLocator!
 
     init(_ serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
