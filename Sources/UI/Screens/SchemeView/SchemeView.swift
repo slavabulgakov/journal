@@ -20,8 +20,7 @@ struct SchemeView: View {
             }
         })
         .alert(viewModel.alertMessage, isPresented: $viewModel.isAlertShown) {
-            Button("OK", role: .destructive, action: viewModel.replace)
-            Button("Cancel", role: .cancel, action: {})
+            Button("OK", action: {})
         }
     }
 }

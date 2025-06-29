@@ -1,12 +1,22 @@
 import UIKit
 
 struct SystemInfo: Encodable {
-    var deviceName: String
-    var deviceOS: String
-    var deviceOSVersion: String
-    var userLocale: String
-    var deviceTime: String
     var appVersion: String
+    
+    // periphery:ignore
+    var deviceName: String
+
+    // periphery:ignore
+    var deviceOS: String
+
+    // periphery:ignore
+    var deviceOSVersion: String
+
+    // periphery:ignore
+    var userLocale: String
+
+    // periphery:ignore
+    var deviceTime: String
 
     @MainActor
     init() {

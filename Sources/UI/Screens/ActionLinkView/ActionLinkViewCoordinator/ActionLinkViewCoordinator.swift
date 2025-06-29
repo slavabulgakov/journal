@@ -10,7 +10,7 @@ final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink>, ActionL
     }
 
     func start() {
-        let vc = screenFactory.makeActionLinkView(nil, mode: .add, coordinator: self)
+        let vc = screenFactory.makeActionLinkView(mode: .add, coordinator: self)
         super.start(vc: vc)
     }
 }

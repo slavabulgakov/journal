@@ -7,7 +7,7 @@ final class SchemeViewModel: ObservableObject {
     @Published var urlPattern: String
     @Published var isAlertShown = false
     var alertMessage: String {
-        "The scheme with name `\(name)` is already exist. Do you want to replace existent transformation?"
+        "The scheme with name `\(name)` is already exist."
     }
     private let scheme: ActionLink.Scheme?
     private let schemes: [ActionLink.Scheme]
@@ -22,25 +22,19 @@ final class SchemeViewModel: ObservableObject {
     }
 
     func done() {
-        update(force: false)
-    }
-
-    func replace() {
-        update(force: true)
-    }
-    
-    private func update(force: Bool) {
-        var schemes = Set(schemes)
-        if let scheme {
-            schemes.remove(scheme)
+        var schemes = schemes
+        var index = schemes.count
+        if let scheme, let i = schemes.firstIndex(of: scheme) {
+            index = i
+            schemes.removeAll(where: { $0.name == scheme.name })
         }
         let scheme = ActionLink.Scheme(name: name, urlPattern: urlPattern)
-        guard force || !schemes.contains(scheme) else {
+        if schemes.contains(where: { $0.name == scheme.name }) {
             isAlertShown = true
             return
         }
-        schemes.update(with: scheme)
-        coordinator.dismissAndReturn(Array(schemes))
+        schemes.insert(scheme, at: index)
+        coordinator.dismissAndReturn(schemes)
     }
 
     func cancel() {

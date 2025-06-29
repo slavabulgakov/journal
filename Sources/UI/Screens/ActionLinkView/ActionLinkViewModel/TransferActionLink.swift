@@ -8,7 +8,7 @@ struct TransferContainer: Codable {
             title: actionLink.title,
             schemes: actionLink.schemesRaw,
             regexes: actionLink.regexes,
-            transformations: actionLink.transformationsRaw,
+            transformConfig: actionLink.transformConfigRaw,
             keyboards: actionLink.keyboardsRaw
         )
         authorSystemInfo = systemInfo
@@ -39,14 +39,16 @@ struct TransferContainer: Codable {
 
     struct Version: Codable {
         var major: Int
+
+        // periphery:ignore
         var minor: Int
     }
 
     struct TransferActionLink: Codable {
         var title: String
-        var schemes: [String: String]
+        var schemes: [[String: String]]
         var regexes: [String]
-        var transformations: [String: [String: String]]
+        var transformConfig: [String: [[String: String]]]
         var keyboards: [String: Int8]
     }
 }

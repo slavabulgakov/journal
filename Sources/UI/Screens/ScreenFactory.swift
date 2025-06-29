@@ -38,8 +38,8 @@ final class ScreenFactory {
         return searchController
     }
 
-    func makeActionLinkView(_ actionLink: ActionLink?, mode: ActionLinkViewModel.Mode, coordinator: ActionLinkViewCoordinatorProtocol) -> UIViewController {
-        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: actionLink, coordinator, mode)
+    func makeActionLinkView(mode: ActionLinkViewModel.Mode, coordinator: ActionLinkViewCoordinatorProtocol) -> UIViewController {
+        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: mode, coordinator)
         let view = ActionLinkView(viewModel: viewModel)
         return UIHostingController(rootView: view, title: viewModel.title)
     }

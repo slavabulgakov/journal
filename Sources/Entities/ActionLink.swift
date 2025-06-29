@@ -6,12 +6,14 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
-    @NSManaged fileprivate(set) var schemesRaw: [String: String]
+    @NSManaged fileprivate(set) var schemesRaw: [[String: String]]
     @NSManaged fileprivate(set) var regexes: [String]
-    @NSManaged fileprivate(set) var transformationsRaw: [String: [String: String]]
+    @NSManaged fileprivate(set) var transformConfigRaw: [String: [[String: String]]]
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
-    lazy var keyboards: [String: UIKeyboardType] = makeKeyboards() {
-        didSet { keyboardsRaw = makeKeyboardsRaw() }
+
+    var keyboards: [String: UIKeyboardType] {
+        get { makeKeyboards() }
+        set { keyboardsRaw = makeKeyboardsRaw() }
     }
 
     private func makeKeyboards() -> [String: UIKeyboardType] {
@@ -30,37 +32,35 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         return result
     }
     
-    var schemes: Set<Scheme> {
-        get { Set(schemesRaw.map(Scheme.init)) }
-        set { schemesRaw = makeShemesRaw(from: newValue) }
+    var schemes: [Scheme] {
+        get {
+            let result = schemesRaw.compactMap(\.first).map(Scheme.init)
+            assert2(schemesRaw.count == result.count, "Some schemes are missing")
+            return result
+        }
+        set { schemesRaw = newValue.map({ [$0.name: $0.urlPattern] }) }
     }
 
-    private func makeShemesRaw(from schemes: Set<Scheme>) -> [String: String] {
-        var result = [String: String]()
-        for scheme in schemes {
-            result[scheme.name] = scheme.urlPattern
+    var transformConfig: [String: VariableTransforms] {
+        get { makeTransformConfig() }
+        set { transformConfigRaw = makeTransformConfigRaw(newValue) }
+    }
+
+    private func makeTransformConfig() -> [String: VariableTransforms] {
+        var result = [String: VariableTransforms]()
+        for (variable, transformsRaw) in transformConfigRaw {
+            let transforms = transformsRaw.compactMap(\.first).map(Transform.init)
+            assert2(transforms.count == transformsRaw.count, "Some transforms are missing")
+            result[variable] = VariableTransforms(variable: variable, transforms: transforms)
         }
         return result
     }
 
-    lazy var variablesTransformations: [VariableTransformations] = makeVariableTransformations() {
-        didSet { transformationsRaw = makeTransformationsRaw() }
-    }
-
-    private func makeVariableTransformations() -> [VariableTransformations] {
-        var result = [VariableTransformations]()
-        for (variable, transformations) in transformationsRaw {
-            result.append(VariableTransformations(variable: variable, transformations: transformations.map(Transformation.init)))
-        }
-        return result
-    }
-
-    private func makeTransformationsRaw() -> [String: [String: String]] {
-        var result = [String: [String: String]]()
-        for transformations in variablesTransformations {
-            guard !transformations.transformations.isEmpty else { continue }
-            let tuples = transformations.transformations.map({ ($0.regex, $0.pattern) })
-            result[transformations.variable] = Dictionary(tuples, uniquingKeysWith: { first, _ in first })
+    private func makeTransformConfigRaw(_ transformConfig: [String: VariableTransforms]) -> [String: [[String: String]]] {
+        var result = [String: [[String: String]]]()
+        for (_, variableTransforms) in transformConfig {
+            guard !variableTransforms.transforms.isEmpty else { continue }
+            result[variableTransforms.variable] = variableTransforms.transforms.map({ [$0.regex: $0.pattern] })
         }
         return result
     }
@@ -83,19 +83,11 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         object.title = transferActionLink.title
         object.schemesRaw = transferActionLink.schemes
         object.regexes = transferActionLink.regexes
-        object.transformationsRaw = transferActionLink.transformations
+        object.transformConfigRaw = transferActionLink.transformConfig
         object.keyboardsRaw = transferActionLink.keyboards
         return object
     }
 
-    func removeAllSchemes() {
-        schemes.removeAll()
-    }
-
-    func insert(_ scheme: Scheme) {
-        schemes.insert(scheme)
-    }
-    
     func reconnectRelationships(to winner: ActionLink) {}
     
     func updateCreated(_ date: Date) {
@@ -110,45 +102,18 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         self.regexes = regexes
     }
 
-    struct VariableTransformations: Hashable {
+    struct VariableTransforms: Equatable {
         let variable: String
-        var transformations: [Transformation] {
-            get { _transformations }
-            set {
-                _transformations = newValue.sorted(by: { $0.regex.compare($1.regex) == .orderedAscending })
-            }
-        }
-        private var _transformations: [Transformation]
-
-        init(variable: String, transformations: [Transformation]) {
-            self.variable = variable
-            _transformations = transformations.sorted(by: { $0.regex.compare($1.regex) == .orderedAscending })
-        }
+        var transforms: [Transform]
     }
 
-    struct Transformation: Hashable {
+    struct Transform: Hashable {
         let regex: String
         let pattern: String
-
-        func hash(into hasher: inout Hasher) {
-            hasher.combine(regex)
-        }
-
-        static func == (lhs: Transformation, rhs: Transformation) -> Bool {
-            lhs.regex == rhs.regex
-        }
     }
     
-     struct Scheme: Hashable {
+    struct Scheme: Equatable {
         let name: String
         let urlPattern: String
-        
-        static func == (lhs: Scheme, rhs: Scheme) -> Bool {
-            lhs.name == rhs.name
-        }
-        
-        func hash(into hasher: inout Hasher) {
-            hasher.combine(name)
-        }
     }
 }

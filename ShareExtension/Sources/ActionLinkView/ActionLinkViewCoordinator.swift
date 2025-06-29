@@ -17,7 +17,7 @@ final class ActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareR
         return UINavigationController(rootViewController: vc)
     }()
 
-    init(_ shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory, onFinish: @escaping (ActionLink?) -> Void) {
+    init(_ shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory) {
         self.shareRootViewController = shareRootViewController
         self.screenFactory = screenFactory
         externalContent = screenFactory.serviceLocator.get()
@@ -28,7 +28,7 @@ final class ActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareR
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-        return screenFactory.makeActionLinkView(actionLink, mode: .import, coordinator: self)
+        return screenFactory.makeActionLinkView(mode: .import(actionLink), coordinator: self)
     }
 
     func start() {
@@ -41,7 +41,7 @@ final class ActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareR
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
     }
 
-    func showTransformationsView(variablesTransformations: [ActionLink.VariableTransformations], onVariablesTransformationsChange: @escaping ([ActionLink.VariableTransformations]) -> Void) {
+    func showTransformConfigView(transformConfig: [String: ActionLink.VariableTransforms], onTransformConfigChange: @escaping ([String: ActionLink.VariableTransforms]) -> Void) {
     }
 
     func dismissAndReturn(_ result: ActionLink) {
@@ -55,7 +55,7 @@ final class ActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareR
     func shareFile(_ url: URL) {
     }
 
-    func showTransformationView(transformation: ActionLink.Transformation?, transformations: [ActionLink.Transformation], onFinish: @escaping ([ActionLink.Transformation]) -> Void) {
+    func showTransformView(transform: ActionLink.Transform?, transforms: [ActionLink.Transform], onFinish: @escaping ([ActionLink.Transform]) -> Void) {
     }
 
 #if DEBUG

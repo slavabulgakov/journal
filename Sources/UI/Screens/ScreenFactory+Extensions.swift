@@ -68,28 +68,28 @@ extension ScreenFactory {
         return UIHostingController(rootView: view, title: "Regex")
     }
 
-    func makeTransformationsView(
-        variablesTransformations: [ActionLink.VariableTransformations],
-        coordinator: TransformationsViewCoordinator,
-        onVariablesTransformationsChange: @escaping ([ActionLink.VariableTransformations]) -> Void
+    func makeTransformConfigView(
+        transformConfig: [String: ActionLink.VariableTransforms],
+        coordinator: TransformConfigViewCoordinator,
+        onTransformConfigChange: @escaping ([String: ActionLink.VariableTransforms]) -> Void
     ) -> UIViewController {
-        let viewModel = TransformationsViewModel(
+        let viewModel = TransformConfigViewModel(
             coordinator: coordinator,
-            variablesTransformations: variablesTransformations,
-            onVariablesTransformationsChange: onVariablesTransformationsChange
+            transformConfig: transformConfig,
+            onTransformConfigChange: onTransformConfigChange
         )
-        let view = TransformationsView(viewModel: viewModel)
-        return UIHostingController(rootView: view, title: "Transformations")
+        let view = TransformConfigView(viewModel: viewModel)
+        return UIHostingController(rootView: view, title: "Transforms")
     }
 
-    func makeTransformationView(
-        transformation: ActionLink.Transformation?,
-        transformations: [ActionLink.Transformation],
-        coordinator: TransformationViewCoordinator
+    func makeTransformView(
+        transform: ActionLink.Transform?,
+        transforms: [ActionLink.Transform],
+        coordinator: TransformViewCoordinator
     ) -> UIViewController {
-        let viewModel = TransformationViewModel(transformation, transformations: transformations, coordinator: coordinator)
-        let view = TransformationView(viewModel: viewModel)
-        return UIHostingController(rootView: view, title: "Transformations")
+        let viewModel = TransformViewModel(transform, transforms: transforms, coordinator: coordinator)
+        let view = TransformView(viewModel: viewModel)
+        return UIHostingController(rootView: view, title: "Transforms")
     }
 
     func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator) -> UIViewController {
