@@ -42,34 +42,4 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         }
         delegate?.delete(self)
     }
-
-    var showImportButton: Bool {
-        switch kind {
-        case .actionLink:
-            return true
-        case .attachment, .text, .note, .number, .unsupported:
-            return false
-        }
-    }
-
-    func importValue() {
-        Task {
-            await run { () throws(JournalError) in
-                switch kind {
-                case .actionLink(let actionLinkValue):
-                    showDataExtractor(for: actionLinkValue)
-                case .attachment, .text, .note, .number, .unsupported:
-                    throw JournalError.unexpected()
-                }
-            }
-        }
-    }
-
-    private func showDataExtractor(for actionLinkValue: Kind.ActionLinkValue) {
-        delegate?.showDataExtractor(actionLink: actionLinkValue.link, onExtracted: { result in
-            for (variable, value) in result {
-                actionLinkValue.values.first(where: { $0.variable == variable })?.value = value
-            }
-        })
-    }
 }

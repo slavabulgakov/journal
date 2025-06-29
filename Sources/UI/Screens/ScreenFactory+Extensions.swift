@@ -23,17 +23,6 @@ extension ScreenFactory {
         return UIHostingController(rootView: view, title: notesViewModel.title)
     }
 
-    func makeFieldPickerView(data: Data, coordinator: FieldPickerViewCoordinator) -> UIViewController {
-        let view = FieldPickerView(data: data, coordinator: coordinator)
-        return UIHostingController(rootView: view, title: "FieldPickerView")
-    }
-
-    func makeDataExtractorView(actionLink: ActionLink, text: String, coordinator: DataExtractorViewCoordinator) -> UIViewController {
-        let viewModel = DataExtractorViewModel(actionLink: actionLink, coordinator: coordinator, text: text)
-        let view = DataExtractorView(viewModel: viewModel)
-        return UIHostingController(rootView: view, title: "DataExtractorView")
-    }
-
     func makeFolderView(_ folder: Folder?, coordinator: FolderViewCoordinator) -> UIViewController {
         let viewModel = serviceLocator.make(factory: FolderViewModel.init, parameters: coordinator, folder)
         let view = FolderView(viewModel: viewModel)

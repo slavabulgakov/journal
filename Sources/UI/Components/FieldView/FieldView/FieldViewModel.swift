@@ -13,7 +13,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             let tuples: [(variable: String, value: String)] = variableValues
                 .map({ (variable: $0.key, value: $0.value) })
                 .sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
-            return tuples.map({ variable, value in "\(variable): \(value)" }).joined(separator: ", ")
+            return tuples.map({ variable, value in "\(variable):\(String.nonBreakingSpace)\(value)" }).joined(separator: ", ")
         case .attachment(let fileName, _):
             return fileName ?? ""
         case .unsupported: return "Unsupported"

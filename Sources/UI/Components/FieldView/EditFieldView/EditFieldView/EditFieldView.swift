@@ -14,14 +14,6 @@ struct EditFieldView: View {
                 Divider()
                 makeValueView()
             }
-            if viewModel.showImportButton {
-                Button(
-                    action: viewModel.importValue,
-                    label: { Image(systemName: "square.and.arrow.down") }
-                )
-                .buttonStyle(.plain)
-                .foregroundColor(.blue)
-            }
         }
         .errorAlert(error: $viewModel.error)
     }
