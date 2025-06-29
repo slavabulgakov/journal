@@ -1,22 +1,23 @@
 import UIKit
 
 final class ShareRootViewController: UIViewController {
+    // periphery:ignore
+    private var serviceLocator: ServiceLocator?
     private var entityDeletedSubscriptionTask: Task<Void, Never>?
     private var coordinator: ShareRootViewCoordinatorProtocol?
-    private var screenFactory: ScreenFactory!
 
     override func viewDidLoad() {
         super.viewDidLoad()
         let externalContent = ShareExternalContent(extensionContext)
         let serviceManager = ServiceManager()
+        serviceLocator = serviceManager
         serviceManager.register(MainModule(currentAuthor: .shareExtension))
         serviceManager.register(service: externalContent as ExternalContent)
-        screenFactory = ScreenFactory(serviceManager)
 
         if externalContent.hasContentConforming(to: FildRequest()) {
-            coordinator = ActionLinkViewCoordinator(self, screenFactory: screenFactory)
+            coordinator = serviceManager.make(factory: ActionLinkViewCoordinator.init, parameters: self)
         } else {
-            coordinator = ShareContentViewCoordinator(self, screenFactory: screenFactory)
+            coordinator = serviceManager.make(factory: ShareContentViewCoordinator.init, parameters: self)
         }
         coordinator?.start()
 

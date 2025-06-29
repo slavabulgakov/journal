@@ -5,7 +5,7 @@ extension ActionLinkViewModel {
         var title = ""
         var regexes = [String]()
         var keyboards = [String: UIKeyboardType]()
-        var transformConfig: [String: ActionLink.VariableTransforms]
+        var transformConfig = [String: ActionLink.VariableTransforms]()
         var schemes = [ActionLink.Scheme]() {
             didSet {
                 transformConfig = transformConfig.updated(by: schemes)
@@ -13,12 +13,12 @@ extension ActionLinkViewModel {
         }
 
         init(_ link: ActionLink?) {
-            transformConfig = (link?.transformConfig ?? [:]).updated(by: schemes)
             guard let link else { return }
             title = link.title
             schemes = link.schemes
             regexes = link.regexes
             keyboards = link.keyboards
+            transformConfig = link.transformConfig.updated(by: schemes)
         }
 
         mutating func remove(_ scheme: ActionLink.Scheme) {
