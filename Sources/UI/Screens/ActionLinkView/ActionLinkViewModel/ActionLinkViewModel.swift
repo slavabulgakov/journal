@@ -9,7 +9,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         didSet {
             guard currentState != oldValue else { return }
             updateKeyboardPickers()
-            checkIsSaved()
+            updateSavedState()
         }
     }
     var schemeListItems: [SchemeListItem] {
@@ -65,10 +65,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }).sink(receiveValue: { [weak self] _ in
             guard let self else { return }
             currentState.updateKeyboards(by: keyboardPickers)
-            checkIsSaved()
         }).store(in: &cancellables)
         updateKeyboardPickers()
-        checkIsSaved()
     }
 
     func export() {
@@ -105,7 +103,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             self.entity = entity
             originalState = currentState
             try viewContext.journal.saveIfNeeded()
-            checkIsSaved()
+            updateSavedState()
             coordinator.dismissAndReturn(entity)
         }
     }
@@ -120,7 +118,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }
     }
 
-    private func checkIsSaved() {
+    private func updateSavedState() {
         isSaved = (currentState == originalState && mode.isEditable) || title.isEmpty
     }
 
