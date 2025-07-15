@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct FieldView: View {
-    @ObservedObject var field: FieldViewModel
+struct ShareContentFieldView: View {
+    @ObservedObject var field: ShareContentFieldViewModel
     
     var body: some View {
         HStack {

@@ -32,4 +32,14 @@ final class FoldersListViewModel: BaseViewModel, ListViewModel {
     func makeFetchRequest() -> NSFetchRequest<Folder> {
         Folder.makeDefaultFetchRequest()
     }
+
+    func dismiss() {
+        coordinator.dismiss()
+    }
+
+    func add() {
+        coordinator.showFolder(nil) { [coordinator] folder in
+            coordinator.showNotes(for: folder)
+        }
+    }
 }

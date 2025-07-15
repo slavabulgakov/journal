@@ -1,86 +1,67 @@
 import SwiftUI
 
 @MainActor
-final class ShareContentViewCoordinator: ShareRootViewCoordinatorProtocol {
-    private var childCoordinators = [AnyObject]()
-    private var screenFactory: ScreenFactory
-    private weak var shareRootViewController: ShareRootViewController?
+final class ShareContentViewCoordinator: ShareContentContainerCoordinator {
+    var childCoordinators = [AnyObject]()
+    var screenFactory: ScreenFactory
+    var navigationController: UINavigationController { contentViewController }
+    private weak var shareContentContainer: ShareContentContainer?
     private lazy var contentViewController: UINavigationController = screenFactory.makeShareContenView(coodinator: self)
 
-    init(_ shareRootViewController: ShareRootViewController, screenFactory: ScreenFactory) {
-        self.shareRootViewController = shareRootViewController
+    init(_ shareContentContainer: ShareContentContainer, screenFactory: ScreenFactory) {
+        self.shareContentContainer = shareContentContainer
         self.screenFactory = screenFactory
     }
 
     func start() {
-        childCoordinators.removeAll(where: { $0 is NotePickerCoordinator })
-        shareRootViewController?.addContentViewController(vc: contentViewController)
+        childCoordinators.removeAll(where: { $0 is ShareContentNotePickerCoordinator })
+        shareContentContainer?.addContentViewController(vc: contentViewController)
     }
 }
-
-#if DEBUG
-extension ShareContentViewCoordinator {
-    func showDebugPanel() {
-        var coordinator: DebugPanelViewCoordinator!
-        coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: contentViewController, onFinish: { [weak self] _ in
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-        })
-        childCoordinators.append(coordinator)
-        coordinator.start()
-    }
-}
-#endif
 
 extension ShareContentViewCoordinator: ShareContenViewCoordinatorProtocol {
-    func showNotePicker(onFinish: @escaping (Note) -> Void) {
-        guard let shareRootViewController else { return }
-        if let coordinator = childCoordinators.lazy.compactMap({ $0 as? NotePickerCoordinator }).first {
+    func showNotePicker(onFinish: @escaping (PickedNote) -> Void) {
+        guard let shareContentContainer else { return }
+        if let coordinator = childCoordinators.lazy.compactMap({ $0 as? ShareContentNotePickerCoordinator }).first {
             coordinator.showPicker()
             return
         }
-        let coordinator = NotePickerCoordinator(shareRootViewController, screenFactory: screenFactory, onFinish: { [weak shareRootViewController, contentViewController] note in
-            if let note {
-                onFinish(note)
+        let coordinator = ShareContentNotePickerCoordinator(shareContentContainer, screenFactory: screenFactory, onFinish: { [weak shareContentContainer, contentViewController] pickedEntity in
+            if let pickedEntity {
+                onFinish(pickedEntity)
             }
-            shareRootViewController?.view.bringSubviewToFront(contentViewController.view)
+            shareContentContainer?.bringSubviewToFront(contentViewController.view)
         })
         childCoordinators.append(coordinator)
         coordinator.start()
     }
 
     func cancelSharing() {
-        shareRootViewController?.extensionContext?.cancelRequest(withError: CancelShareExtensionError())
+        shareContentContainer?.cancel()
     }
 
     func completeSharing() {
-        shareRootViewController?.extensionContext?.completeRequest(returningItems: nil)
+        shareContentContainer?.done()
     }
 
     func openNoteInApp(noteId: String) throws(JournalError) {
         let url = try URL(string: "fild://note?id=\(noteId)").unwrap()
-        var responder: UIResponder? = shareRootViewController
-        while responder != nil {
-            if let application = responder as? UIApplication {
-                application.open(url)
-                return
-            }
-            responder = responder?.next
-        }
+        shareContentContainer?.open(url)
     }
 
     func showWebBrowser(_ url: Binding<URL?>, state: Published<ShareContentWebBrowserState?>) {
         let vc = screenFactory.makeWebBrowser(url, state: state, coordinator: self)
-        shareRootViewController?.present(vc, animated: true)
+        shareContentContainer?.present(vc, animated: true)
     }
 
     func dismissWebBrowser() {
-        shareRootViewController?.dismiss(animated: true)
+        shareContentContainer?.dismiss(animated: true)
     }
 
     func dismissWebBrowser() async {
-        guard shareRootViewController?.presentedViewController != nil else { return }
+        guard shareContentContainer?.presentedViewController != nil else { return }
         await withCheckedContinuation { continuation in
-            shareRootViewController?.dismiss(animated: true, completion: {
+            shareContentContainer?.dismiss(animated: true, completion: {
                 continuation.resume()
             })
         }

@@ -16,6 +16,18 @@ struct MainListView: View {
                     })
                 }
             }
+            Section {
+                Menu {
+                    Button("File...") {}
+                    Button("Text...") {}
+                } label: {
+                    HStack {
+                        Text("Import...")
+                        Spacer()
+                        Image(systemName: "square.and.arrow.down")
+                    }
+                }
+            }
             Section("App information") {
                 HStack {
                     Text("App version")

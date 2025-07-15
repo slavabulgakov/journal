@@ -9,25 +9,23 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     var title: String { folder?.title ?? "All notes" }
     var entity: Folder? { folder }
     private let coordinator: NotesListViewCoordinatorProtocol
-    private let strategy: NotesListViewStrategy
     private var cancellables = [AnyCancellable]()
 
     init(
+        folder: Folder?,
         coordinator: NotesListViewCoordinatorProtocol,
-        strategy: NotesListViewStrategy,
         entityListenersManager: EntityListenersManager,
         contextProvider: ContextProvider
     ) {
         viewContext = contextProvider.viewContext
-        folder = strategy.folder
+        self.folder = folder
         self.coordinator = coordinator
-        self.strategy = strategy
         super.init()
         entityListenersManager.add(listener: self).store(in: &cancellables)
     }
 
     func add() {
-        coordinator.addNewNote(to: folder, onFinish: strategy.onNewNoteAdded)
+        coordinator.addNewNote(to: folder, onFinish: coordinator.show)
     }
 
     func cancel() {
@@ -50,10 +48,14 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     }
 
     func tap(_ note: Note) {
-        strategy.tap(note)
+        coordinator.show(note)
     }
 
     func makeFetchRequest() -> NSFetchRequest<Note> {
-        strategy.fetchRequest
+        if let folder {
+            Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.folder), folder)
+        } else {
+            Note.makeDefaultFetchRequest()
+        }
     }
 }

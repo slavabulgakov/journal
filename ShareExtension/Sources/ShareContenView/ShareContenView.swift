@@ -10,7 +10,7 @@ struct ShareContenView: View {
             }
             Section(header: Text("Save to:"), footer: Text(viewModel.notePickerButtonFooterText)) {
                 Button(action: viewModel.showNotePicker) {
-                    Text(viewModel.pickedNote?.title ?? "New note")
+                    Text(viewModel.notePickerButtonText)
                 }
             }
             Section(header: Text("This attachment will be saved")) {
@@ -19,7 +19,7 @@ struct ShareContenView: View {
             }
             Section(header: Text("Fields:")) {
                 ForEach(viewModel.fields, id: \.id) { field in
-                    FieldView(field: field)
+                    ShareContentFieldView(field: field)
                 }
             }
         }

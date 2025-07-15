@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor
 protocol ShareContenViewCoordinatorProtocol: AnyObject {
-    func showNotePicker(onFinish: @escaping (Note) -> Void)
+    func showNotePicker(onFinish: @escaping (PickedNote) -> Void)
     func cancelSharing()
     func completeSharing()
     func openNoteInApp(noteId: String) throws(JournalError)

@@ -14,6 +14,7 @@ class BaseModalCoordinator<T>: NSObject, UIAdaptivePresentationControllerDelegat
         let rootNavigationController = navigationController
         navigationController = UINavigationController(rootViewController: vc)
         navigationController.presentationController?.delegate = self
+        navigationController.navigationBar.prefersLargeTitles = true
         rootNavigationController.present(navigationController, animated: true)
     }
 

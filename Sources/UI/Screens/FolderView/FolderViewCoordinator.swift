@@ -1,7 +1,7 @@
 import UIKit
 
 final class FolderViewCoordinator: BaseModalCoordinator<Folder> {
-    var coordinator: NotesListViewCoordinator?
+    var coordinator: FolderTemplatePickerCoordinator?
     let screenFactory: ScreenFactory
     let folder: Folder?
 
@@ -12,7 +12,7 @@ final class FolderViewCoordinator: BaseModalCoordinator<Folder> {
     }
 
     func showTemplatePicker(onFinish: @escaping (Note) -> Void) {
-        coordinator = NotesListViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, onFinish: { [weak self] note in
+        coordinator = FolderTemplatePickerCoordinator(navigationController: navigationController, screenFactory: screenFactory, onFinish: { [weak self] note in
             if let note {
                 onFinish(note)
             }

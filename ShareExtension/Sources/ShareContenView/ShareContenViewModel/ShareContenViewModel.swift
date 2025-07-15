@@ -4,8 +4,8 @@ import SwiftUI
 
 @MainActor
 final class ShareContenViewModel: BaseViewModel {
-    @Published var pickedNote: Note?
-    @Published var fields = [FieldViewModel]()
+    @Published var pickedNote: PickedNote?
+    @Published var fields = [ShareContentFieldViewModel]()
     @Published var openInApp = false
     @Published var webBrowserState: ShareContentWebBrowserState?
     @Published var text: String = "" {
@@ -27,16 +27,29 @@ final class ShareContenViewModel: BaseViewModel {
     var saveButtonTitle: String { openInApp ? "Open in App" : "Save" }
     var notePickerButtonFooterText: String {
         let text = "The selected fields will be saved"
-        if let pickedNote {
-            return "\(text) to the note \"\(pickedNote.title)\"."
-        } else {
+        switch pickedNote {
+        case .note(let note):
+            return "\(text) to the note \"\(note.title)\"."
+        case .newNoteIn(let folder):
+            return "\(text) in a new note in the folder \"\(folder.title)\"."
+        case nil:
             return "\(text) in a new note."
+        }
+    }
+    var notePickerButtonText: String {
+        switch pickedNote {
+        case .note(let note):
+            note.title
+        case .newNoteIn(let folder):
+            "\(folder.title) — New note"
+        case nil:
+            "New note"
         }
     }
     private weak var coordinator: ShareContenViewCoordinatorProtocol?
     private var cancellable: AnyCancellable?
-    private var attachmentFields = [FieldViewModel]()
-    private var webBrowserFields = [FieldViewModel]()
+    private var attachmentFields = [ShareContentFieldViewModel]()
+    private var webBrowserFields = [ShareContentFieldViewModel]()
     private var actionLinks = [ActionLink]()
     private var webBrowserFieldsTask: Task<Void, Never>?
 
@@ -65,25 +78,25 @@ final class ShareContenViewModel: BaseViewModel {
         }
     }
 
-    private func makeAttachmentFields() async throws(JournalError) -> [FieldViewModel] {
-        var fields = [FieldViewModel]()
+    private func makeAttachmentFields() async throws(JournalError) -> [ShareContentFieldViewModel] {
+        var fields = [ShareContentFieldViewModel]()
         let attachmentContentArray = try await externalContent.load(FilesRequest())
         for attachmentContent in attachmentContentArray {
             let attachment = try makeAttachment(attachmentContent)
             let field = Field(id: UUID(), title: "File", kind: .attachment(.init(id: attachment.id, fileName: attachment.fileName)))
-            let fieldViewModel = FieldViewModel(field: field)
+            let fieldViewModel = ShareContentFieldViewModel(field: field)
             fields.append(fieldViewModel)
         }
         return fields
     }
 
-    private func makeActionLinkFields(for text: String) throws(JournalError) -> [FieldViewModel] {
-        var fields = [FieldViewModel]()
+    private func makeActionLinkFields(for text: String) throws(JournalError) -> [ShareContentFieldViewModel] {
+        var fields = [ShareContentFieldViewModel]()
         for actionLink in actionLinks {
             let matches = try matches(in: text, using: actionLink)
             for match in matches {
                 let field = Field(id: UUID(), title: actionLink.title, kind: .actionLink(linkId: actionLink.id, variableValues: match))
-                let fieldViewModel = FieldViewModel(field: field)
+                let fieldViewModel = ShareContentFieldViewModel(field: field)
                 fields.append(fieldViewModel)
             }
         }
@@ -106,11 +119,16 @@ final class ShareContenViewModel: BaseViewModel {
                 let note: Note
                 let existingFields: [Field]
                 let title: String
-                if let pickedNote {
+                switch pickedNote {
+                case .note(let pickedNote):
                     note = pickedNote
                     existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
                     title = note.title
-                } else {
+                case .newNoteIn(let folder):
+                    note = Note.insert(context: viewContext, folder: folder)
+                    existingFields = []
+                    title = "Untitled"
+                case nil:
                     note = Note.insert(context: viewContext, folder: nil)
                     existingFields = []
                     title = "Untitled"
@@ -148,7 +166,7 @@ final class ShareContenViewModel: BaseViewModel {
     private func updateFields() throws(JournalError) {
         fields.removeAll(keepingCapacity: true)
         if !text.isEmpty {
-            fields.append(FieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(text))))
+            fields.append(ShareContentFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(text))))
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
         fields.append(contentsOf: attachmentFields)

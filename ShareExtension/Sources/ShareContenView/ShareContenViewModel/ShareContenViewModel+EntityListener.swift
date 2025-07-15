@@ -1,7 +1,7 @@
 import Foundation
 
 extension ShareContenViewModel: EntityListener {
-    var entity: Note? { pickedNote }
+    var entity: Note? { pickedNote?.note }
 
     func updated(_ entity: Note) {}
 
