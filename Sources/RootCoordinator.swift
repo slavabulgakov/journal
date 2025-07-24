@@ -4,11 +4,13 @@ import UIKit
 final class RootCoordinator {
     let navigationController: UINavigationController
     let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
 
-    init(navigationController: UINavigationController, screenFactory: ScreenFactory) {
+    init(navigationController: UINavigationController, screenFactory: ScreenFactory, serviceLocator: ServiceLocator) {
         self.navigationController = navigationController
         self.screenFactory = screenFactory
+        self.serviceLocator = serviceLocator
     }
     
     func start() {
@@ -38,6 +40,20 @@ extension RootCoordinator: MainListViewCoordinator {
     func showTrash() {
         navigationController.pushViewController(screenFactory.makeTrashView(coordinator: self))
     }
+
+    func showShareContentView() {
+        var coordinator: ShareRootViewCoordinator!
+        let onFinish: () -> Void = { [weak self] in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        }
+        let serviceLocator = serviceLocator.newScope { sm in
+            sm.register(service: EmptyExternalContent() as ExternalContent)
+        }
+        coordinator = serviceLocator.make(factory: ShareRootViewCoordinator.init, parameters: navigationController, onFinish)
+        childCoordinators.append(coordinator)
+        coordinator.start()
+    }
 }
 
 extension RootCoordinator: ActionLinksListViewCoordinator {
@@ -53,6 +69,7 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
                 onFinish(actionLink)
             }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
         })
         childCoordinators.append(coordinator)
         coordinator.start()
@@ -75,6 +92,7 @@ extension RootCoordinator: FoldersListViewCoordinator {
                 onFinish(folder)
             }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
         })
         childCoordinators.append(coordinator)
         coordinator.start()
@@ -96,6 +114,7 @@ extension RootCoordinator {
         var coordinator: DebugPanelViewCoordinator!
         coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] _ in
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
         })
         childCoordinators.append(coordinator)
         coordinator.start()

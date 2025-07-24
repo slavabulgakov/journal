@@ -3,8 +3,8 @@ import UIKit
 import SwiftUI
 
 @MainActor
-final class ScreenFactory {
-    weak var serviceLocator: ServiceLocator!
+struct ScreenFactory {
+    var serviceLocator: ServiceLocator
 
     init(_ serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator

@@ -19,7 +19,7 @@ struct MainListView: View {
             Section {
                 Menu {
                     Button("File...") {}
-                    Button("Text...") {}
+                    Button("Text...", action: viewModel.importFromText)
                 } label: {
                     HStack {
                         Text("Import...")

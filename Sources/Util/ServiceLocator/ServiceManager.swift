@@ -1,7 +1,16 @@
 @MainActor
 final class ServiceManager {
+    let parent: ServiceLocator?
     private var services: [ObjectIdentifier: Any] = [:]
     private var factories: [ObjectIdentifier: (ServiceLocator) -> Any] = [:]
+
+    public init() {
+        parent = nil
+    }
+
+    init(parent: ServiceLocator) {
+        self.parent = parent
+    }
 
     func register<T>(_ factory: @escaping (ServiceLocator) -> T) {
         factories[ObjectIdentifier(T.self)] = factory
@@ -36,7 +45,7 @@ extension ServiceManager: ServiceLocator {
         }
 
         if let factory = factories[id] {
-            let instance = factory(self)
+            let instance = factory(ParentLocator(requestedType: type, serviceLocator: self))
 
             if let service = instance as? T {
                 services[id] = service
@@ -45,6 +54,28 @@ extension ServiceManager: ServiceLocator {
             }
         }
 
-        return nil
+        return parent?.getIfAvailable(type)
+    }
+}
+
+private class ParentLocator: ServiceLocator {
+    let requestedType: Any.Type
+    let serviceLocator: ServiceManager
+
+    init(requestedType: Any.Type, serviceLocator: ServiceManager) {
+        self.requestedType = requestedType
+        self.serviceLocator = serviceLocator
+    }
+
+    func getIfAvailable<T>(_ type: T.Type) -> T? {
+        if type == requestedType {
+            guard let parent = serviceLocator.parent else {
+                preconditionFailure("Recursion detected: Trying to retrieve instance of \(type) while constructing \(type)!")
+            }
+
+            return parent.getIfAvailable(type)
+        }
+
+        return serviceLocator.getIfAvailable(type)
     }
 }

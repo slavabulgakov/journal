@@ -67,6 +67,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             currentState.updateKeyboards(by: keyboardPickers)
         }).store(in: &cancellables)
         updateKeyboardPickers()
+        updateSavedState()
     }
 
     func export() {

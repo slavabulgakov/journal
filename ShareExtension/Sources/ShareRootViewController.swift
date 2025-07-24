@@ -1,11 +1,12 @@
 import UIKit
 
-final class ShareRootViewController: UIViewController, ShareContentContainer {
+final class ShareRootViewController: UIViewController, ShareContentContainer, ShareRootViewCoordinatorProtocol {
     // periphery:ignore
     var serviceLocator: ServiceLocator { serviceManager }
     private let serviceManager = ServiceManager()
     private var entityDeletedSubscriptionTask: Task<Void, Never>?
     var coordinator: ShareContentContainerCoordinator?
+    var shareContentContainer: ShareContentContainer { self }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -13,7 +14,7 @@ final class ShareRootViewController: UIViewController, ShareContentContainer {
         serviceManager.register(MainModule(currentAuthor: .shareExtension))
         serviceManager.register(service: externalContent as ExternalContent)
 
-        start()
+        showContent()
 
         entityDeletedSubscriptionTask = Task { [weak self, weak coordinator] in
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in () }) {
@@ -60,17 +61,6 @@ final class ShareRootViewController: UIViewController, ShareContentContainer {
 
     func done() {
         extensionContext?.completeRequest(returningItems: nil)
-    }
-
-    func open(_ url: URL) {
-        var responder: UIResponder? = self
-        while responder != nil {
-            if let application = responder as? UIApplication {
-                application.open(url)
-                return
-            }
-            responder = responder?.next
-        }
     }
 }
 
