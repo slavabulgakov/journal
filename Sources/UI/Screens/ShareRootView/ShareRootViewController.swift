@@ -2,11 +2,9 @@ import UIKit
 
 final class ShareRootViewController: UIViewController, ShareContentContainer {
     weak var coordinator: ShareRootViewCoordinator?
-    var serviceLocator: ServiceLocator
 
-    init(coordinator: ShareRootViewCoordinator, serviceLocator: ServiceLocator) {
+    init(coordinator: ShareRootViewCoordinator) {
         self.coordinator = coordinator
-        self.serviceLocator = serviceLocator
         super.init(nibName: nil, bundle: nil)
     }
 

@@ -1,7 +1,6 @@
 import UIKit
 
 protocol ShareContentContainer: UIViewController {
-    var serviceLocator: ServiceLocator { get }
     func addContentViewController(vc: UIViewController)
     func bringSubviewToFront(_ view: UIView)
     func cancel()

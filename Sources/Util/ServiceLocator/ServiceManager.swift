@@ -4,7 +4,7 @@ final class ServiceManager {
     private var services: [ObjectIdentifier: Any] = [:]
     private var factories: [ObjectIdentifier: (ServiceLocator) -> Any] = [:]
 
-    public init() {
+    init() {
         parent = nil
     }
 

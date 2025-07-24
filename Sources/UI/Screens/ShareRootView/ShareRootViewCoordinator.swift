@@ -5,7 +5,7 @@ final class ShareRootViewCoordinator: NSObject, ShareRootViewCoordinatorProtocol
     let serviceLocator: ServiceLocator
     let navigationController: UINavigationController
     var coordinator: ShareContentContainerCoordinator?
-    lazy var shareContentContainer: ShareContentContainer = ShareRootViewController(coordinator: self, serviceLocator: serviceLocator)
+    lazy var shareContentContainer: ShareContentContainer = ShareRootViewController(coordinator: self)
     private let onFinish: () -> Void
 
     init(navigationController: UINavigationController, onFinish: @escaping () -> Void, serviceLocator: ServiceLocator) {
