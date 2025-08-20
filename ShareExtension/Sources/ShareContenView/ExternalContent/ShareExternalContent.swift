@@ -10,15 +10,15 @@ final class ShareExternalContent: ExternalContent {
     }
 
     func hasContentConforming<T: ExternalContentRequest>(to request: T) -> Bool {
-            var result = false
-            for type in request.types {
-                result = result || !providers(for: type).isEmpty
-            }
-            for type in request.excludedTypes {
-                result = result && providers(for: type).isEmpty
-            }
-            return result
+        var result = false
+        for type in request.types {
+            result = result || !providers(for: type).isEmpty
         }
+        for type in request.excludedTypes {
+            result = result && providers(for: type).isEmpty
+        }
+        return result
+    }
 
     func load<T: ExternalContentRequest>(_ request: T) async throws(JournalError) -> T.Response {
         let providers = providers(for: request.types)

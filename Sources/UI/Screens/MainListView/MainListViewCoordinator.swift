@@ -3,5 +3,5 @@ protocol MainListViewCoordinator {
     func showFoldersList()
     func showActionLinks()
     func showTrash()
-    func showShareContentView()
+    func showShareContentView(_ externalContent: ExternalContent)
 }

@@ -5,10 +5,9 @@ struct FildRequest: ExternalContentRequest {
     let excludedTypes = [ExternalContentType]()
 
     func makeResponse(from items: [ExternalContentItem]) throws(JournalError) -> TransferContainer {
-        let optionalURL = items.first?.url
-        let url = try optionalURL.unwrap()
         do {
-            let data = try Data(contentsOf: url)
+            let optionalData = try items.first?.data
+            let data = try optionalData.unwrap()
             let link = try JSONDecoder().decode(TransferContainer.self, from: data)
             return link
         } catch let error as JournalError {
@@ -20,12 +19,16 @@ struct FildRequest: ExternalContentRequest {
 }
 
 private extension ExternalContentItem {
-    var url: URL? {
-        switch self {
-        case .fileURL(let url):
-            return url
-        case .data, .image, .text:
-            return nil
+    var data: Data? {
+        get throws {
+            switch self {
+            case .fileURL(let url):
+                return try Data(contentsOf: url)
+            case .data(let data, _):
+                return data
+            case .image, .text:
+                return nil
+            }
         }
     }
 }

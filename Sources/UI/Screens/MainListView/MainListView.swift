@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct MainListView: View {
-    private let viewModel: MainListViewModel
+    @ObservedObject var viewModel: MainListViewModel
 
     init(viewModel: MainListViewModel) {
         self.viewModel = viewModel
@@ -20,6 +20,10 @@ struct MainListView: View {
                 Menu {
                     Button("File...") {}
                     Button("Text...", action: viewModel.importFromText)
+                        .onAppear(perform: viewModel.checkPasteboardContent)
+                    if viewModel.hasPasteboardContent {
+                        Button("Paste...", action: viewModel.importFromPasteboard)
+                    }
                 } label: {
                     HStack {
                         Text("Import...")

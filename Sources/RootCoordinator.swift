@@ -41,14 +41,14 @@ extension RootCoordinator: MainListViewCoordinator {
         navigationController.pushViewController(screenFactory.makeTrashView(coordinator: self))
     }
 
-    func showShareContentView() {
+    func showShareContentView(_ externalContent: ExternalContent) {
         var coordinator: ShareRootViewCoordinator!
         let onFinish: () -> Void = { [weak self] in
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
             coordinator = nil
         }
         let serviceLocator = serviceLocator.newScope { sm in
-            sm.register(service: EmptyExternalContent() as ExternalContent)
+            sm.register(service: externalContent as ExternalContent)
         }
         coordinator = serviceLocator.make(factory: ShareRootViewCoordinator.init, parameters: navigationController, onFinish)
         childCoordinators.append(coordinator)
