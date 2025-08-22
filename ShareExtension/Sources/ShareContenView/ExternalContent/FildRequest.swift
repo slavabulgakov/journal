@@ -1,8 +1,9 @@
 import Foundation
+import UniformTypeIdentifiers
 
 struct FildRequest: ExternalContentRequest {
-    let types: [ExternalContentType] = [.fild]
-    let excludedTypes = [ExternalContentType]()
+    let types: [UTType] = [.fild]
+    let excludedTypes = [UTType]()
 
     func makeResponse(from items: [ExternalContentItem]) throws(JournalError) -> TransferContainer {
         do {

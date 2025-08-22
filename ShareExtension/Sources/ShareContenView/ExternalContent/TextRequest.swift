@@ -1,6 +1,8 @@
+import UniformTypeIdentifiers
+
 struct TextRequest: ExternalContentRequest {
-    let types: [ExternalContentType] = [.text, .url]
-    let excludedTypes: [ExternalContentType] = [.fileURL]
+    let types: [UTType] = [.text, .url]
+    let excludedTypes: [UTType] = [.fileURL]
 
     func makeResponse(from items: [ExternalContentItem]) -> String {
         items.compactMap(\.text).joined(separator: "\n")

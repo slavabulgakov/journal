@@ -1,7 +1,9 @@
-final class PrefilledExternalContent: ExternalContent {
-    private let externalContentItems: [ExternalContentType: ExternalContentItem]
+import UniformTypeIdentifiers
 
-    init(_ externalContentItems: [ExternalContentType: ExternalContentItem]) {
+final class PrefilledExternalContent: ExternalContent {
+    private let externalContentItems: [UTType: ExternalContentItem]
+
+    init(_ externalContentItems: [UTType: ExternalContentItem]) {
         self.externalContentItems = externalContentItems
     }
 

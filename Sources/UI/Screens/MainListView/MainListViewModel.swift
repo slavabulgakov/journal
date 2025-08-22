@@ -1,14 +1,15 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import UIKit
 
-final class MainListViewModel: ObservableObject {
+final class MainListViewModel: BaseViewModel {
     let appVersion: String
     var title: String = "MainListViewModel"
     @Published var hasPasteboardContent: Bool = false
     private(set) var items = [MainListItem]()
     private let coordinator: MainListViewCoordinator
     private var showCallbacks = [UUID: () -> Void]()
-    private var supportedExternalContentTypes: [ExternalContentType] {
+    private var supportedUTTypes: [UTType] {
         let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
         return requests.flatMap(\.types)
     }
@@ -17,6 +18,7 @@ final class MainListViewModel: ObservableObject {
     init(coordinator: MainListViewCoordinator) {
         self.coordinator = coordinator
         appVersion = SystemInfo().appVersion
+        super.init()
         add(title: "Folders", show: coordinator.showFoldersList)
         add(title: "Action Links", show: coordinator.showActionLinks)
         add(title: "Trash", show: coordinator.showTrash)
@@ -42,9 +44,9 @@ final class MainListViewModel: ObservableObject {
 
     @MainActor
     func importFromPasteboard() {
-        var externalContentItems = [ExternalContentType: ExternalContentItem]()
+        var externalContentItems = [UTType: ExternalContentItem]()
         let pasteboard = UIPasteboard.general
-        for type in supportedExternalContentTypes {
+        for type in supportedUTTypes {
             switch type {
             case .text:
                 if let string = pasteboard.string {
@@ -55,7 +57,7 @@ final class MainListViewModel: ObservableObject {
                     externalContentItems[type] = .image(image: image, fileName: nil)
                 }
             case .fild:
-                if let data = pasteboard.data(forPasteboardType: type.rawValue) {
+                if let data = pasteboard.data(forPasteboardType: type.identifier) {
                     let fileName = pasteboard.itemProviders.first?.suggestedName ?? ""
                     externalContentItems[type] = .data(data, fileName: fileName)
                 }
@@ -67,9 +69,23 @@ final class MainListViewModel: ObservableObject {
         }
     }
 
+    func importFromFile(_ result: Result<[URL], Error>) {
+        run { () throws(JournalError) in
+            var externalContentItems = [UTType: ExternalContentItem]()
+            let url = try JournalError.wrap(result.get()).first.unwrap()
+            let uti = try JournalError.wrap(url.resourceValues(forKeys: [.contentTypeKey])).contentType.unwrap()
+            if uti.conforms(to: .fild) {
+                externalContentItems[.fild] = .fileURL(url)
+            } else {
+                externalContentItems[.fileURL] = .fileURL(url)
+            }
+            coordinator.showShareContentView(PrefilledExternalContent(externalContentItems))
+        }
+    }
+
     @MainActor
     @objc
     func checkPasteboardContent() {
-        hasPasteboardContent = UIPasteboard.general.contains(pasteboardTypes: supportedExternalContentTypes.map(\.rawValue))
+        hasPasteboardContent = UIPasteboard.general.contains(pasteboardTypes: supportedUTTypes.map(\.identifier))
     }
 }

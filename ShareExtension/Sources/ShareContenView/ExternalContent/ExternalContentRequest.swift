@@ -1,6 +1,8 @@
+import UniformTypeIdentifiers
+
 protocol ExternalContentRequest {
     associatedtype Response
-    var types: [ExternalContentType] { get }
-    var excludedTypes: [ExternalContentType] { get }
+    var types: [UTType] { get }
+    var excludedTypes: [UTType] { get }
     func makeResponse(from items: [ExternalContentItem]) throws(JournalError) -> Response
 }

@@ -1,4 +1,5 @@
 import UIKit
+import UniformTypeIdentifiers
 
 enum ExternalContentItem {
     case image(image: UIImage, fileName: String?)
@@ -6,7 +7,7 @@ enum ExternalContentItem {
     case text(String)
     case data(Data, fileName: String)
 
-    init(_ type: ExternalContentType, object: NSSecureCoding, fileName: String?) throws(JournalError) {
+    init(_ type: UTType, object: NSSecureCoding, fileName: String?) throws(JournalError) {
         switch (type, object) {
         case (.image, let image as UIImage):
             self = .image(image: image, fileName: fileName)
