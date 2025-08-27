@@ -51,16 +51,16 @@ struct ScreenFactory {
         return UIHostingController(rootView: view, title: viewModel.title)
     }
 
-    func makeShareContenView(coodinator: ShareContenViewCoordinatorProtocol) -> UINavigationController {
-        let viewModel = serviceLocator.make(factory: ShareContenViewModel.init, parameters: coodinator)
-        let vc = UIHostingController(rootView: ShareContenView(viewModel: viewModel), title: "Journal")
+    func makeImportFieldsView(coodinator: ImportFieldsViewCoordinatorProtocol) -> UINavigationController {
+        let viewModel = serviceLocator.make(factory: ImportFieldsViewModel.init, parameters: coodinator)
+        let vc = UIHostingController(rootView: ImportFieldsView(viewModel: viewModel), title: "Journal")
         let nc = UINavigationController(rootViewController: vc)
         nc.navigationBar.prefersLargeTitles = true
         return nc
     }
 
-    func makeWebBrowser(_ url: Binding<URL?>, state: Published<ShareContentWebBrowserState?>, coordinator: ShareContenViewCoordinatorProtocol) -> UIViewController {
-        let view = ShareContentWebBrowser(url, state: state, coordinator: coordinator)
+    func makeImportFieldsWebView(_ url: Binding<URL?>, state: Published<ImportFieldsWebViewState?>, coordinator: ImportFieldsViewCoordinatorProtocol) -> UIViewController {
+        let view = ImportFieldsWebView(url, state: state, coordinator: coordinator)
         let vc = UIHostingController(rootView: view)
         return UINavigationController(rootViewController: vc)
     }

@@ -1,7 +1,7 @@
 import UIKit
 import CoreData
 
-final class ShareActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ShareContentContainerCoordinator {
+final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ImportContentContainerCoordinator {
     let screenFactory: ScreenFactory
     var navigationController: UINavigationController {
         actionLinkViewController
@@ -9,7 +9,7 @@ final class ShareActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, S
     var childCoordinators = [AnyObject]()
     private let externalContent: ExternalContent
     private let contextProvider: ContextProvider
-    private weak var shareContentContainer: ShareContentContainer?
+    private weak var сontainer: ImportContentContainer?
     private lazy var actionLinkViewController: UINavigationController = {
         let vc = WaitForDelayedViewController(cancel: dismiss) { @MainActor () throws(JournalError) in
             try await self.makeActionLinkViewController()
@@ -17,8 +17,8 @@ final class ShareActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, S
         return UINavigationController(rootViewController: vc)
     }()
 
-    init(_ shareContentContainer: ShareContentContainer, screenFactory: ScreenFactory, externalContent: ExternalContent, contextProvider: ContextProvider) {
-        self.shareContentContainer = shareContentContainer
+    init(_ сontainer: ImportContentContainer, screenFactory: ScreenFactory, externalContent: ExternalContent, contextProvider: ContextProvider) {
+        self.сontainer = сontainer
         self.screenFactory = screenFactory
         self.externalContent = externalContent
         self.contextProvider = contextProvider
@@ -32,7 +32,7 @@ final class ShareActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, S
     }
 
     func start() {
-        shareContentContainer?.addContentViewController(vc: actionLinkViewController)
+        сontainer?.addContentViewController(vc: actionLinkViewController)
     }
 
     func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
@@ -45,11 +45,11 @@ final class ShareActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, S
     }
 
     func dismissAndReturn(_ result: ActionLink) {
-        shareContentContainer?.cancel()
+        сontainer?.cancel()
     }
 
     func dismiss() {
-        shareContentContainer?.cancel()
+        сontainer?.cancel()
     }
 
     func shareFile(_ url: URL) {

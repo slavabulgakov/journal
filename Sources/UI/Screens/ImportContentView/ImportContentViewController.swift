@@ -1,9 +1,9 @@
 import UIKit
 
-final class ShareRootViewController: UIViewController, ShareContentContainer {
-    weak var coordinator: ShareRootViewCoordinator?
+final class ImportContentViewController: UIViewController, ImportContentContainer {
+    weak var coordinator: ImportContentViewCoordinator?
 
-    init(coordinator: ShareRootViewCoordinator) {
+    init(coordinator: ImportContentViewCoordinator) {
         self.coordinator = coordinator
         super.init(nibName: nil, bundle: nil)
     }

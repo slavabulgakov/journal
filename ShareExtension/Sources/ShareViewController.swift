@@ -1,12 +1,12 @@
 import UIKit
 
-final class ShareRootViewController: UIViewController, ShareContentContainer, ShareRootViewCoordinatorProtocol {
+final class ShareViewController: UIViewController, ImportContentContainer, ImportContentViewCoordinatorProtocol {
     // periphery:ignore
     var serviceLocator: ServiceLocator { serviceManager }
     private let serviceManager = ServiceManager()
     private var entityDeletedSubscriptionTask: Task<Void, Never>?
-    var coordinator: ShareContentContainerCoordinator?
-    var shareContentContainer: ShareContentContainer { self }
+    var coordinator: ImportContentContainerCoordinator?
+    var сontainer: ImportContentContainer { self }
 
     override func viewDidLoad() {
         super.viewDidLoad()

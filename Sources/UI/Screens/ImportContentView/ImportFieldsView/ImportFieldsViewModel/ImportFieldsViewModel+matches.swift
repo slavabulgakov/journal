@@ -1,4 +1,4 @@
-extension ShareContenViewModel {
+extension ImportFieldsViewModel {
     func matches(in text: String, using actionLink: ActionLink) throws(JournalError) -> [[String: String]] {
         let matches = try extractMatches(in: text, using: actionLink)
         return try transform(valuesIn: matches, using: actionLink)

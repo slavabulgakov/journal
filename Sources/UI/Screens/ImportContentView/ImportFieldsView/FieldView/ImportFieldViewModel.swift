@@ -1,6 +1,6 @@
 import Foundation
 
-final class ShareContentFieldViewModel: ObservableObject {
+final class ImportFieldViewModel: ObservableObject {
     let field: Field
     @Published var selected = true
     var id: UUID { field.id }

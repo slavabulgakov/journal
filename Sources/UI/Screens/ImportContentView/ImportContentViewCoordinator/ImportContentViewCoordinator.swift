@@ -1,11 +1,11 @@
 import UIKit
 
 @MainActor
-final class ShareRootViewCoordinator: NSObject, ShareRootViewCoordinatorProtocol, UIAdaptivePresentationControllerDelegate {
+final class ImportContentViewCoordinator: NSObject, ImportContentViewCoordinatorProtocol, UIAdaptivePresentationControllerDelegate {
     let serviceLocator: ServiceLocator
     let navigationController: UINavigationController
-    var coordinator: ShareContentContainerCoordinator?
-    lazy var shareContentContainer: ShareContentContainer = ShareRootViewController(coordinator: self)
+    var coordinator: ImportContentContainerCoordinator?
+    lazy var сontainer: ImportContentContainer = ImportContentViewController(coordinator: self)
     private let onFinish: () -> Void
 
     init(navigationController: UINavigationController, onFinish: @escaping () -> Void, serviceLocator: ServiceLocator) {
@@ -15,8 +15,8 @@ final class ShareRootViewCoordinator: NSObject, ShareRootViewCoordinatorProtocol
     }
 
     func start() {
-        shareContentContainer.presentationController?.delegate = self
-        navigationController.present(shareContentContainer, animated: true)
+        сontainer.presentationController?.delegate = self
+        navigationController.present(сontainer, animated: true)
     }
 
     func dismiss() {

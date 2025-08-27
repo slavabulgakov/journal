@@ -1,6 +1,6 @@
 import Foundation
 
-extension ShareContenViewModel {
+extension ImportFieldsViewModel {
     func matches(for variables: Set<String>, using regex: String, in text: String) throws(JournalError) -> [[String: String]] {
         if #available(iOS 16.0, *) {
             try newMatches(for: variables, using: regex, in: text)

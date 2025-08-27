@@ -1,36 +1,36 @@
 import UIKit
 
 @MainActor
-final class ShareContentNotePickerCoordinator {
+final class NotePickerCoordinator {
     let screenFactory: ScreenFactory
     var childCoordinators = [AnyObject]()
     var navigationController: UINavigationController {
         notePickerViewController
     }
     private let onFinish: (PickedNote?) -> Void
-    private weak var shareContentContainer: ShareContentContainer?
+    private weak var сontainer: ImportContentContainer?
     private lazy var notePickerViewController = {
         let vc = screenFactory.makeFoldersListView(coordinator: self, buttons: [.back, .cancel])
         return UINavigationController(rootViewController: vc)
     }()
 
-    init(_ shareContentContainer: ShareContentContainer, screenFactory: ScreenFactory, onFinish: @escaping (PickedNote?) -> Void) {
-        self.shareContentContainer = shareContentContainer
+    init(_ сontainer: ImportContentContainer, screenFactory: ScreenFactory, onFinish: @escaping (PickedNote?) -> Void) {
+        self.сontainer = сontainer
         self.screenFactory = screenFactory
         self.onFinish = onFinish
     }
 
     func start() {
-        shareContentContainer?.addContentViewController(vc: notePickerViewController)
-        shareContentContainer?.bringSubviewToFront(notePickerViewController.view)
+        сontainer?.addContentViewController(vc: notePickerViewController)
+        сontainer?.bringSubviewToFront(notePickerViewController.view)
     }
 
     func showPicker() {
-        shareContentContainer?.bringSubviewToFront(notePickerViewController.view)
+        сontainer?.bringSubviewToFront(notePickerViewController.view)
     }
 }
 
-extension ShareContentNotePickerCoordinator: FoldersListViewCoordinator {
+extension NotePickerCoordinator: FoldersListViewCoordinator {
     func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {}
 
     func showNotes(for folder: Folder) {
@@ -42,7 +42,7 @@ extension ShareContentNotePickerCoordinator: FoldersListViewCoordinator {
     }
 }
 
-extension ShareContentNotePickerCoordinator: SearchViewCoordinator, NotesListViewCoordinatorProtocol {
+extension NotePickerCoordinator: SearchViewCoordinator, NotesListViewCoordinatorProtocol {
     func show(_ note: Note) {
         onFinish(.note(note))
     }

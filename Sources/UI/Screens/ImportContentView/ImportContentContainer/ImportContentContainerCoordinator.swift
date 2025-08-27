@@ -1,7 +1,7 @@
 import UIKit
 
 @MainActor
-protocol ShareContentContainerCoordinator: AnyObject {
+protocol ImportContentContainerCoordinator: AnyObject {
     var screenFactory: ScreenFactory { get }
     var navigationController: UINavigationController { get }
     var childCoordinators: [AnyObject] { get set }
@@ -12,7 +12,7 @@ protocol ShareContentContainerCoordinator: AnyObject {
 }
 
 #if DEBUG
-extension ShareContentContainerCoordinator {
+extension ImportContentContainerCoordinator {
     func showDebugPanel() {
         var coordinator: DebugPanelViewCoordinator!
         coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] _ in

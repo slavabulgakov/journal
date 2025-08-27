@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct ShareContenView: View {
-    @ObservedObject var viewModel: ShareContenViewModel
+struct ImportFieldsView: View {
+    @ObservedObject var viewModel: ImportFieldsViewModel
 
     var body: some View {
         List {
@@ -19,7 +19,7 @@ struct ShareContenView: View {
             }
             Section(header: Text("Fields:")) {
                 ForEach(viewModel.fields, id: \.id) { field in
-                    ShareContentFieldView(field: field)
+                    ImportFieldView(field: field)
                 }
             }
         }

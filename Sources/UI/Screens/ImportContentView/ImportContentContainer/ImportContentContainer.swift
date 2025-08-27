@@ -1,6 +1,6 @@
 import UIKit
 
-protocol ShareContentContainer: UIViewController {
+protocol ImportContentContainer: UIViewController {
     func addContentViewController(vc: UIViewController)
     func bringSubviewToFront(_ view: UIView)
     func cancel()
@@ -8,7 +8,7 @@ protocol ShareContentContainer: UIViewController {
     func open(_ url: URL)
 }
 
-extension ShareContentContainer {
+extension ImportContentContainer {
     func addContentViewController(vc: UIViewController) {
         addChild(vc)
         vc.view.translatesAutoresizingMaskIntoConstraints = false

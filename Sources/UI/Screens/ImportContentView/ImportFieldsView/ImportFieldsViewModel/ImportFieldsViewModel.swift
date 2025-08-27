@@ -3,11 +3,11 @@ import CoreData
 import SwiftUI
 
 @MainActor
-final class ShareContenViewModel: BaseViewModel {
+final class ImportFieldsViewModel: BaseViewModel {
     @Published var pickedNote: PickedNote?
-    @Published var fields = [ShareContentFieldViewModel]()
+    @Published var fields = [ImportFieldViewModel]()
     @Published var openInApp = false
-    @Published var webBrowserState: ShareContentWebBrowserState?
+    @Published var webViewState: ImportFieldsWebViewState?
     @Published var text: String = "" {
         didSet {
             run { () throws(JournalError) in
@@ -18,7 +18,7 @@ final class ShareContenViewModel: BaseViewModel {
     @Published var selectedURL: URL? {
         didSet {
             if let url = selectedURL {
-                showWebBrowser(url)
+                showWebView(url)
             }
         }
     }
@@ -46,15 +46,15 @@ final class ShareContenViewModel: BaseViewModel {
             "New note"
         }
     }
-    private weak var coordinator: ShareContenViewCoordinatorProtocol?
+    private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
     private var cancellable: AnyCancellable?
-    private var attachmentFields = [ShareContentFieldViewModel]()
-    private var webBrowserFields = [ShareContentFieldViewModel]()
+    private var attachmentFields = [ImportFieldViewModel]()
+    private var webViewFields = [ImportFieldViewModel]()
     private var actionLinks = [ActionLink]()
-    private var webBrowserFieldsTask: Task<Void, Never>?
+    private var webViewFieldsTask: Task<Void, Never>?
 
     init(
-        coordinator: ShareContenViewCoordinatorProtocol,
+        coordinator: ImportFieldsViewCoordinatorProtocol,
         entityListenersManager: EntityListenersManager,
         externalContent: ExternalContent,
         contextProvider: ContextProvider
@@ -78,25 +78,25 @@ final class ShareContenViewModel: BaseViewModel {
         }
     }
 
-    private func makeAttachmentFields() async throws(JournalError) -> [ShareContentFieldViewModel] {
-        var fields = [ShareContentFieldViewModel]()
+    private func makeAttachmentFields() async throws(JournalError) -> [ImportFieldViewModel] {
+        var fields = [ImportFieldViewModel]()
         let attachmentContentArray = try await externalContent.load(FilesRequest())
         for attachmentContent in attachmentContentArray {
             let attachment = try makeAttachment(attachmentContent)
             let field = Field(id: UUID(), title: "File", kind: .attachment(.init(id: attachment.id, fileName: attachment.fileName)))
-            let fieldViewModel = ShareContentFieldViewModel(field: field)
+            let fieldViewModel = ImportFieldViewModel(field: field)
             fields.append(fieldViewModel)
         }
         return fields
     }
 
-    private func makeActionLinkFields(for text: String) throws(JournalError) -> [ShareContentFieldViewModel] {
-        var fields = [ShareContentFieldViewModel]()
+    private func makeActionLinkFields(for text: String) throws(JournalError) -> [ImportFieldViewModel] {
+        var fields = [ImportFieldViewModel]()
         for actionLink in actionLinks {
             let matches = try matches(in: text, using: actionLink)
             for match in matches {
                 let field = Field(id: UUID(), title: actionLink.title, kind: .actionLink(linkId: actionLink.id, variableValues: match))
-                let fieldViewModel = ShareContentFieldViewModel(field: field)
+                let fieldViewModel = ImportFieldViewModel(field: field)
                 fields.append(fieldViewModel)
             }
         }
@@ -166,35 +166,35 @@ final class ShareContenViewModel: BaseViewModel {
     private func updateFields() throws(JournalError) {
         fields.removeAll(keepingCapacity: true)
         if !text.isEmpty {
-            fields.append(ShareContentFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(text))))
+            fields.append(ImportFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(text))))
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
         fields.append(contentsOf: attachmentFields)
-        fields.append(contentsOf: webBrowserFields)
+        fields.append(contentsOf: webViewFields)
     }
 
-    private func showWebBrowser(_ url: URL) {
+    private func showWebView(_ url: URL) {
         let url = Binding<URL?>(get: { url }, set: { [weak self] url in
             guard let url else { return }
-            self?.onWebBrowserURLChanged(url)
+            self?.onWebViewURLChanged(url)
         })
-        webBrowserState = nil
-        coordinator?.showWebBrowser(url, state: _webBrowserState)
+        webViewState = nil
+        coordinator?.showWebView(url, state: _webViewState)
     }
 
-    private func onWebBrowserURLChanged(_ url: URL) {
-        guard webBrowserState != .finishing else { return }
-        webBrowserFieldsTask?.cancel()
-        webBrowserFieldsTask = Task {
+    private func onWebViewURLChanged(_ url: URL) {
+        guard webViewState != .finishing else { return }
+        webViewFieldsTask?.cancel()
+        webViewFieldsTask = Task {
             do {
                 let newFields = try makeActionLinkFields(for: url.absoluteString)
                 if !newFields.isEmpty {
-                    webBrowserFields = newFields
-                    webBrowserState = .waitingNewWebBrowserFields
+                    webViewFields = newFields
+                    webViewState = .waitingNewWebViewFields
                     try await Task.sleep(nanoseconds: 2 * NSEC_PER_SEC)
-                    webBrowserState = .finishing
+                    webViewState = .finishing
                     try await Task.sleep(nanoseconds: NSEC_PER_SEC)
-                    await coordinator?.dismissWebBrowser()
+                    await coordinator?.dismissWebView()
                     try updateFields()
                 }
             } catch is CancellationError {
@@ -208,7 +208,7 @@ final class ShareContenViewModel: BaseViewModel {
     }
 
     private func show(_ error: JournalError) async {
-        await coordinator?.dismissWebBrowser()
+        await coordinator?.dismissWebView()
         self.error = error
         log(error)
     }

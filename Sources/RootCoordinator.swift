@@ -42,7 +42,7 @@ extension RootCoordinator: MainListViewCoordinator {
     }
 
     func showShareContentView(_ externalContent: ExternalContent) {
-        var coordinator: ShareRootViewCoordinator!
+        var coordinator: ImportContentViewCoordinator!
         let onFinish: () -> Void = { [weak self] in
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
             coordinator = nil
@@ -50,7 +50,7 @@ extension RootCoordinator: MainListViewCoordinator {
         let serviceLocator = serviceLocator.newScope { sm in
             sm.register(service: externalContent as ExternalContent)
         }
-        coordinator = serviceLocator.make(factory: ShareRootViewCoordinator.init, parameters: navigationController, onFinish)
+        coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: navigationController, onFinish)
         childCoordinators.append(coordinator)
         coordinator.start()
     }

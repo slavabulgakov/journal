@@ -1,6 +1,6 @@
 import Foundation
 
-extension ShareContenViewModel: EntityListener {
+extension ImportFieldsViewModel: EntityListener {
     var entity: Note? { pickedNote?.note }
 
     func updated(_ entity: Note) {}
