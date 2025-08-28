@@ -39,7 +39,7 @@ final class MainListViewModel: BaseViewModel {
 
     @MainActor
     func importFromText() {
-        coordinator.showShareContentView(EmptyExternalContent())
+        coordinator.showImportContentView(EmptyExternalContent())
     }
 
     @MainActor
@@ -65,7 +65,7 @@ final class MainListViewModel: BaseViewModel {
             }
         }
         if !externalContentItems.isEmpty {
-            coordinator.showShareContentView(PrefilledExternalContent(externalContentItems))
+            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
     }
 
@@ -79,7 +79,7 @@ final class MainListViewModel: BaseViewModel {
             } else {
                 externalContentItems[.fileURL] = .fileURL(url)
             }
-            coordinator.showShareContentView(PrefilledExternalContent(externalContentItems))
+            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
     }
 

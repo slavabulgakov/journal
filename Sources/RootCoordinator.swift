@@ -41,7 +41,7 @@ extension RootCoordinator: MainListViewCoordinator {
         navigationController.pushViewController(screenFactory.makeTrashView(coordinator: self))
     }
 
-    func showShareContentView(_ externalContent: ExternalContent) {
+    func showImportContentView(_ externalContent: ExternalContent) {
         var coordinator: ImportContentViewCoordinator!
         let onFinish: () -> Void = { [weak self] in
             self?.childCoordinators.removeAll(where: { $0 === coordinator })

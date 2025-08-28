@@ -6,6 +6,7 @@ extension NotesListViewCoordinatorProtocol {
                 onFinish(note)
             }
             self?.childCoordinators.removeAll { $0 === coordinator }
+            coordinator = nil
         })
         childCoordinators.append(coordinator)
         coordinator.start()
