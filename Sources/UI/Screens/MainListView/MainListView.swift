@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct MainListView: View {
-    private let viewModel: MainListViewModel
+    @ObservedObject var viewModel: MainListViewModel
+    @State private var filePickerIsShown = false
 
     init(viewModel: MainListViewModel) {
         self.viewModel = viewModel
@@ -16,6 +17,22 @@ struct MainListView: View {
                     })
                 }
             }
+            Section {
+                Menu {
+                    Button("File...", action: { filePickerIsShown.toggle() })
+                    Button("Text...", action: viewModel.importFromText)
+                        .onAppear(perform: viewModel.checkPasteboardContent)
+                    if viewModel.hasPasteboardContent {
+                        Button("Paste...", action: viewModel.importFromPasteboard)
+                    }
+                } label: {
+                    HStack {
+                        Text("Import...")
+                        Spacer()
+                        Image(systemName: "square.and.arrow.down")
+                    }
+                }
+            }
             Section("App information") {
                 HStack {
                     Text("App version")
@@ -25,5 +42,6 @@ struct MainListView: View {
             }
         }
         .navigationTitle(viewModel.title)
+        .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.importFromFile(_:))
     }
 }

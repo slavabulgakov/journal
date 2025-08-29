@@ -18,6 +18,7 @@ extension NoteViewCoordinatorProtocol {
                 onFinish(actionLink)
             }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
         })
         childCoordinators.append(coordinator)
         coordinator.start()

@@ -3,21 +3,28 @@ import UIKit
 import SwiftUI
 
 @MainActor
-final class ScreenFactory {
-    weak var serviceLocator: ServiceLocator!
+struct ScreenFactory {
+    var serviceLocator: ServiceLocator
 
     init(_ serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
     }
 
-    func makeOpenFolderNotesListView(_ folder: Folder, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator) -> UIViewController {
-        let factory = SearchFolderNotesFetchRequestFactory(folder)
-        return makeOpenNotesListView(folder, coordinator: coordinator, factory: factory)
+    func makeNotesListView(_ folder: Folder?, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator, buttons: NotesListView.Buttons) -> UIViewController {
+        let factory: SearchNotesFetchRequestFactory = if let folder {
+            SearchFolderNotesFetchRequestFactory(folder)
+        } else {
+            SearchAllNotesFetchRequestFactory()
+        }
+        let viewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: folder, coordinator)
+        let listView = NotesListView(viewModel: viewModel, buttons: buttons)
+        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: factory, coordinator: coordinator)
     }
 
-    func makeOpenAllNotesListView(coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator) -> UIViewController {
-        let factory = SearchAllNotesFetchRequestFactory()
-        return makeOpenNotesListView(nil, coordinator: coordinator, factory: factory)
+    func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator, buttons: FoldersListView.Buttons) -> UIViewController {
+        let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
+        let listView = FoldersListView(viewModel: viewModel, buttons: buttons)
+        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
     }
 
     func makeHostingControllerWithSearchBar(_ view: some View, title: String, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UIViewController {
@@ -42,5 +49,19 @@ final class ScreenFactory {
         let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: mode, coordinator)
         let view = ActionLinkView(viewModel: viewModel)
         return UIHostingController(rootView: view, title: viewModel.title)
+    }
+
+    func makeImportFieldsView(coodinator: ImportFieldsViewCoordinatorProtocol) -> UINavigationController {
+        let viewModel = serviceLocator.make(factory: ImportFieldsViewModel.init, parameters: coodinator)
+        let vc = UIHostingController(rootView: ImportFieldsView(viewModel: viewModel), title: "Journal")
+        let nc = UINavigationController(rootViewController: vc)
+        nc.navigationBar.prefersLargeTitles = true
+        return nc
+    }
+
+    func makeImportFieldsWebView(_ url: Binding<URL?>, state: Published<ImportFieldsWebViewState?>, coordinator: ImportFieldsViewCoordinatorProtocol) -> UIViewController {
+        let view = ImportFieldsWebView(url, state: state, coordinator: coordinator)
+        let vc = UIHostingController(rootView: view)
+        return UINavigationController(rootViewController: vc)
     }
 }

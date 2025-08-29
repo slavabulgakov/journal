@@ -4,10 +4,4 @@ extension FoldersListViewModel {
             coordinator.showFolder(folder, onFinish: { _ in })
         })
     }
-
-    func add() {
-        coordinator.showFolder(nil) { [coordinator] folder in
-            coordinator.showNotes(for: folder)
-        }
-    }
 }

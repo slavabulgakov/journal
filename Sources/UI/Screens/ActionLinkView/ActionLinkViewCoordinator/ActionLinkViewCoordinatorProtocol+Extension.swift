@@ -8,6 +8,7 @@ extension ActionLinkViewCoordinatorProtocol {
                 onFinish(schemes)
             }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
         })
         childCoordinators.append(coordinator)
         coordinator.start()
@@ -20,6 +21,7 @@ extension ActionLinkViewCoordinatorProtocol {
                 onChanged(regexes)
             }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
         })
         childCoordinators.append(coordinator)
         coordinator.start()
@@ -50,6 +52,7 @@ extension ActionLinkViewCoordinatorProtocol {
                 onFinish(transforms)
             }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
         })
         childCoordinators.append(coordinator)
         coordinator.start()
