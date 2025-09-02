@@ -1,11 +1,22 @@
 import Foundation
 
-extension ImportFieldsViewModel {
-    func matches(for variables: Set<String>, using regex: String, in text: String) throws(JournalError) -> [[String: String]] {
+extension String {
+    func transform(regex: String, pattern: String) throws(JournalError) -> String? {
+        let variables = regex.namedCapturingGroup
+        let matches = try matches(for: variables, using: regex)
+        for match in matches {
+            if variables.count == match.count {
+                return pattern.replaceVariablesByValues(match)
+            }
+        }
+        return nil
+    }
+
+    func matches(for variables: Set<String>, using regex: String) throws(JournalError) -> [[String: String]] {
         if #available(iOS 16.0, *) {
-            try newMatches(for: variables, using: regex, in: text)
+            try newMatches(for: variables, using: regex, in: self)
         } else {
-            try oldMatches(for: variables, using: regex, in: text)
+            try oldMatches(for: variables, using: regex, in: self)
         }
     }
 

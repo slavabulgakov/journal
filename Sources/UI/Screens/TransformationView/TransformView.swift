@@ -11,6 +11,9 @@ struct TransformView: View {
             Section("Pattern") {
                 TextEditor(text: $viewModel.pattern).frame(height: 100)
             }
+            Section(content: {
+                TextEditor(text: $viewModel.example).frame(height: 100)
+            }, header: { Text("Exmaple") }, footer: { Text(viewModel.exampleResult) })
         }
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
