@@ -1,8 +1,22 @@
 import Foundation
 
 final class TransformViewModel: ObservableObject {
-    @Published var regex: String
-    @Published var pattern: String
+    @Published var regex: String {
+        didSet {
+            transformExample()
+        }
+    }
+    @Published var pattern: String {
+        didSet {
+            transformExample()
+        }
+    }
+    @Published var example: String = "" {
+        didSet {
+            transformExample()
+        }
+    }
+    var transformedExample: String = ""
     @Published var isAlertShown = false
     var alertMessage: String {
         "The transform with regex `\(regex)` and pattern `\(pattern) is already exist."
@@ -43,5 +57,20 @@ final class TransformViewModel: ObservableObject {
     @MainActor
     func cancel() {
         coordinator.dismiss()
+    }
+
+    private func transformExample() {
+        do throws(JournalError) {
+            transformedExample = try example.transform(regex: regex, pattern: pattern) ?? ""
+        } catch {
+            var message = "Error: \(error.localizedDescription)"
+            switch error {
+            case .unexpected(_, _, _, _, _, let originalError?):
+                message = message + " \(originalError)"
+            case .unexpected(_, _, _, _, _, nil), .unsupportedVersion:
+                break
+            }
+            transformedExample = message
+        }
     }
 }

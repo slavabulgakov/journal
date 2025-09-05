@@ -9,7 +9,7 @@ extension ImportFieldsViewModel {
         let variables = Set(actionLink.regexes.flatMap(\.namedCapturingGroup)).intersection(actionLink.schemes.variables)
         log(log: "\(variables)")
         for regex in actionLink.regexes {
-            let matches = try matches(for: variables, using: regex, in: text)
+            let matches = try text.matches(for: variables, using: regex)
             log(log: "\(matches)")
             result.formUnion(matches)
         }
@@ -35,19 +35,8 @@ extension ImportFieldsViewModel {
     private func transform(value: String, by transforms: [ActionLink.Transform]) throws(JournalError) -> String {
         var transformedValue = value
         for transformation in transforms {
-            transformedValue = try transform(value: value, regex: transformation.regex, pattern: transformation.pattern) ?? value
+            transformedValue = try value.transform(regex: transformation.regex, pattern: transformation.pattern) ?? value
         }
         return transformedValue
-    }
-
-    private func transform(value: String, regex: String, pattern: String) throws(JournalError) -> String? {
-        let variables = regex.namedCapturingGroup
-        let matches = try matches(for: variables, using: regex, in: value)
-        for match in matches {
-            if variables.count == match.count {
-                return pattern.replaceVariablesByValues(match)
-            }
-        }
-        return nil
     }
 }
