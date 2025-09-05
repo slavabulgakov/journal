@@ -16,7 +16,7 @@ final class TransformViewModel: ObservableObject {
             generateExampleResult()
         }
     }
-    var exampleResult: String = ""
+    var transformedExample: String = ""
     @Published var isAlertShown = false
     var alertMessage: String {
         "The transform with regex `\(regex)` and pattern `\(pattern) is already exist."
@@ -61,7 +61,7 @@ final class TransformViewModel: ObservableObject {
 
     private func generateExampleResult() {
         do throws(JournalError) {
-            exampleResult = try example.transform(regex: regex, pattern: pattern) ?? ""
+            transformedExample = try example.transform(regex: regex, pattern: pattern) ?? ""
         } catch {
             var message = "Error: \(error.localizedDescription)"
             switch error {
@@ -70,7 +70,7 @@ final class TransformViewModel: ObservableObject {
             case .unexpected(_, _, _, _, _, nil), .unsupportedVersion:
                 break
             }
-            exampleResult = message
+            transformedExample = message
         }
     }
 }
