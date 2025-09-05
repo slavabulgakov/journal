@@ -56,6 +56,6 @@ extension String {
     }
 
     private func makeErrorDescription(regex: String) -> String {
-        "Wrong regex `\(regex)`. Please remove or fix it in Action Link."
+        "Wrong regex `\(regex)`."
     }
 }

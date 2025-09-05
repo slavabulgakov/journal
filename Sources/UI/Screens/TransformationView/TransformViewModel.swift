@@ -60,10 +60,17 @@ final class TransformViewModel: ObservableObject {
     }
 
     private func generateExampleResult() {
-        do {
+        do throws(JournalError) {
             exampleResult = try example.transform(regex: regex, pattern: pattern) ?? ""
         } catch {
-            print(error)
+            var message = "Error: \(error.localizedDescription)"
+            switch error {
+            case .unexpected(_, _, _, _, _, let originalError?):
+                message = message + " \(originalError)"
+            case .unexpected(_, _, _, _, _, nil), .unsupportedVersion:
+                break
+            }
+            exampleResult = message
         }
     }
 }
