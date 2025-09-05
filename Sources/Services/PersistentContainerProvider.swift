@@ -57,6 +57,17 @@ final class PersistentContainerProvider {
         container.viewContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         container.viewContext.automaticallyMergesChangesFromParent = true
         container.viewContext.transactionAuthor = currentAuthor.rawValue
+
+#if DEBUG
+        if Constants.initializeCloudKitSchema, let cloudKitContainer = container as? NSPersistentCloudKitContainer {
+            do {
+                try cloudKitContainer.initializeCloudKitSchema(options: [])
+            } catch {
+                print(error)
+            }
+        }
+#endif
+
         return container
     }
     
