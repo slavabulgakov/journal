@@ -3,17 +3,17 @@ import Foundation
 final class TransformViewModel: ObservableObject {
     @Published var regex: String {
         didSet {
-            generateExampleResult()
+            transformExample()
         }
     }
     @Published var pattern: String {
         didSet {
-            generateExampleResult()
+            transformExample()
         }
     }
     @Published var example: String = "" {
         didSet {
-            generateExampleResult()
+            transformExample()
         }
     }
     var transformedExample: String = ""
@@ -59,7 +59,7 @@ final class TransformViewModel: ObservableObject {
         coordinator.dismiss()
     }
 
-    private func generateExampleResult() {
+    private func transformExample() {
         do throws(JournalError) {
             transformedExample = try example.transform(regex: regex, pattern: pattern) ?? ""
         } catch {
