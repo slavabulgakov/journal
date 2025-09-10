@@ -1,8 +1,18 @@
 import Foundation
 
 final class RegexViewModel: ObservableObject {
-    @Published var regex: String
+    @Published var regex: String {
+        didSet {
+            findMatches()
+        }
+    }
+    @Published var example: String = "" {
+        didSet {
+            findMatches()
+        }
+    }
     @Published var isAlertShown = false
+    var exampleMatches: String = ""
     var alertMessage: String {
         "The regex `\(regex)` is already exist."
     }
@@ -34,5 +44,21 @@ final class RegexViewModel: ObservableObject {
     @MainActor
     func cancel() {
         coordinator.dismiss()
+    }
+
+    private func findMatches() {
+        do throws(JournalError) {
+            let count = try example.matches(for: regex.variables, using: regex).count
+            exampleMatches = "\(count) match(es)"
+        } catch {
+            var message = "Error: \(error.localizedDescription)"
+            switch error {
+            case .unexpected(_, _, _, _, _, let originalError?):
+                message = message + " \(originalError)"
+            case .unexpected(_, _, _, _, _, nil), .unsupportedVersion:
+                break
+            }
+            exampleMatches = message
+        }
     }
 }

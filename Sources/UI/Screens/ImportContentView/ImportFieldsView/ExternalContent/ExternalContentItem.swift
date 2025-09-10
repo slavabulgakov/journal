@@ -16,6 +16,8 @@ enum ExternalContentItem {
         case (.text, let url as URL):
             let text = try JournalError.wrap(String(contentsOf: url)) 
             self = .text(text)
+        case (.text, let data as Data):
+            self = .text(try String(data: data, encoding: .utf8).unwrap())
         case (_, let url as URL):
             if url.isFileURL {
                 self = .fileURL(url)
@@ -23,7 +25,7 @@ enum ExternalContentItem {
                 self = .text(url.absoluteString)
             }
         default:
-            throw JournalError.unexpected()
+            throw JournalError.unexpected(localizedDescription: "The app doesn't currently support this data type. We are working to support it.")
         }
     }
 }

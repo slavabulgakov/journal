@@ -5,7 +5,12 @@ struct RegexView: View {
 
     var body: some View {
         List {
-            TextEditor(text: $viewModel.regex).frame(height: 100)
+            Section("Regular expression") {
+                TextEditor(text: $viewModel.regex).frame(height: 100)
+            }
+            Section(content: {
+                TextEditor(text: $viewModel.example).frame(height: 100)
+            }, header: { Text("Exmaple") }, footer: { Text(viewModel.exampleMatches) })
         }
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
