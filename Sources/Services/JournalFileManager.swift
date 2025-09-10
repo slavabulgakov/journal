@@ -1,7 +1,7 @@
 import Foundation
 
 struct JournalFileManager {
-    let isCloudKitSyncDisabled = Constants.isCloudKitSyncDisabledByProcessArgument || UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)
+    let isCloudKitSyncDisabled = (Constants.isCloudKitSyncDisabledByProcessArgument || UserDefaults.appGroup.bool(forKey: Constants.isCloudKitSyncDisabled)) && !Constants.initializeCloudKitSchema
     private let fileManager = FileManager.default
     private var online: Bool { !isCloudKitSyncDisabled }
 

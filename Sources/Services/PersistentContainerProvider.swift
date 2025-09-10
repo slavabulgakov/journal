@@ -25,11 +25,7 @@ final class PersistentContainerProvider {
         let container = NSPersistentContainer(name: Constants.dbName)
         let description = NSPersistentStoreDescription(url: fileManager.makeStoreURL())
         container.persistentStoreDescriptions = [description]
-        container.loadPersistentStores(completionHandler: { storeDescription, error in
-            if let error = error as NSError? {
-                fatalError("Unresolved error \(error), \(error.userInfo)")
-            }
-        })
+        container.loadPersistentStores()
         let backgroundContext = container.newBackgroundContext(with: currentAuthor)
         try backgroundContext.journal.performAndWait { () throws(JournalError) in
             let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: backgroundContext, predicate: nil)
@@ -49,24 +45,10 @@ final class PersistentContainerProvider {
             container = NSPersistentCloudKitContainer(name: Constants.dbName)
         }
         container.persistentStoreDescriptions = [makePersistentStoreDescription()]
-        container.loadPersistentStores(completionHandler: { storeDescription, error in
-            if let error = error as NSError? {
-                fatalError("Unresolved error \(error), \(error.userInfo)")
-            }
-        })
+        container.loadPersistentStores()
         container.viewContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         container.viewContext.automaticallyMergesChangesFromParent = true
         container.viewContext.transactionAuthor = currentAuthor.rawValue
-
-#if DEBUG
-        if Constants.initializeCloudKitSchema, let cloudKitContainer = container as? NSPersistentCloudKitContainer {
-            do {
-                try cloudKitContainer.initializeCloudKitSchema(options: [])
-            } catch {
-                print(error)
-            }
-        }
-#endif
 
         return container
     }

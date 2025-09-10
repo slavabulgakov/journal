@@ -1,4 +1,7 @@
 import UIKit
+import CoreData
+import SwiftUI
+import CloudKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
@@ -11,9 +14,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         options connectionOptions: UIScene.ConnectionOptions
     ) {
         guard let windowScene = scene as? UIWindowScene else { return }
-                
+
         let serviceManager = ServiceManager()
         serviceLocator = serviceManager
+
+        #if DEBUG
+        if Constants.initializeCloudKitSchema {
+            initializeCloudKitSchemaAndShowResult(in: windowScene)
+            return
+        }
+        setupDebug()
+        #endif
+
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         let nc = UINavigationController()
@@ -29,19 +41,58 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 coordinator.start()
             }
         }
-        setupDebug()
         handleOpenURLContexts(connectionOptions.urlContexts)
     }
 
-    func setupDebug() {
-        #if DEBUG
+#if DEBUG
+    private func setupDebug() {
         Task {
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
                 coordinator.showDebugPanel()
             }
         }
-        #endif
     }
+
+    private func initializeCloudKitSchemaAndShowResult(in windowScene: UIWindowScene) {
+        let fileManager = JournalFileManager()
+        let provider = PersistentContainerProvider(fileManager, currentAuthor: .mainApp)
+        let container = provider.makePersistentContainer() as! NSPersistentCloudKitContainer
+        let serviceManager = ServiceManager()
+        serviceLocator = serviceManager
+        serviceManager.register(service: container)
+        let message: String
+        if let error = initializeCloudKitSchema(for: container) {
+            message = error.localizedDescription
+        } else {
+            message = "Cloud Kit Schema succesfully initialized."
+        }
+        let window = UIWindow(windowScene: windowScene)
+        window.rootViewController = UIHostingController(rootView: Text(message))
+        window.makeKeyAndVisible()
+        self.window = window
+    }
+
+    private func initializeCloudKitSchema(for container: NSPersistentCloudKitContainer) -> Error? {
+        do {
+            try container.initializeCloudKitSchema(options: [])
+        } catch let error as NSError {
+            guard let encounteredErrors = error.userInfo["encounteredErrors"] as? [CKError],
+                  let error = encounteredErrors.first,
+                  error.code == .partialFailure else { return error }
+            for (_, error) in error.partialErrorsByItemID ?? [:] {
+                if let error = error as? CKError, error.code == .zoneNotFound {
+                    do {
+                        try container.initializeCloudKitSchema(options: [])
+                        return nil
+                    } catch {
+                        return error
+                    }
+                }
+            }
+        }
+        return nil
+    }
+#endif
 
     func scene(_ scene: UIScene, openURLContexts urlContexts: Set<UIOpenURLContext>) {
         handleOpenURLContexts(urlContexts)
