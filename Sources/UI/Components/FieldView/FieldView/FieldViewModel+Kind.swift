@@ -38,15 +38,15 @@ extension FieldViewModel {
         }
 
         private static func fetchActionLink(_ context: NSManagedObjectContext, id: UUID) throws(JournalError) -> ActionLink {
-            let fetchRequest = ActionLink.makeDefaultFetchRequest()
-            fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(ActionLink.id), id as CVarArg)
-            return try context.journal.fetch(fetchRequest).first.unwrap()
+            let predicate = NSPredicate(format: "%K == %@", #keyPath(ActionLink.id), id as CVarArg)
+            let fetchRequest = ActionLink.makeDefaultFetchRequest([predicate])
+            return try context.journal.fetchFirst(fetchRequest)
         }
 
         private static func fetchAttachment(_ context: NSManagedObjectContext, id: UUID) throws(JournalError) -> Attachment {
-            let fetchRequest = Attachment.makeDefaultFetchRequest()
-            fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), id as CVarArg)
-            return try context.journal.fetch(fetchRequest).first.unwrap()
+            let predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), id as CVarArg)
+            let fetchRequest = Attachment.makeDefaultFetchRequest([predicate])
+            return try context.journal.fetchFirst(fetchRequest)
         }
     }
 }

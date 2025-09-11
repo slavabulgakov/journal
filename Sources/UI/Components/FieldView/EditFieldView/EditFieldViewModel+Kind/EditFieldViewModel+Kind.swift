@@ -19,10 +19,9 @@ extension EditFieldViewModel {
             case .attachment(let attachment):
                 let value = AttachmentViewModel(context: viewContext, attachment: nil)
                 if let attachmentId = attachment?.id {
-                    let fetchRequest = Attachment.makeDefaultFetchRequest()
-                    fetchRequest.predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)
-                    let entities = try viewContext.journal.fetch(fetchRequest)
-                    value.value = try entities.first.unwrap()
+                    let predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), attachmentId as CVarArg)
+                    let fetchRequest = Attachment.makeDefaultFetchRequest([predicate])
+                    value.value = try viewContext.journal.fetchFirst(fetchRequest)
                 }
                 self = .attachment(value)
             case .actionLink(let linkId, let variableValues):
@@ -38,9 +37,9 @@ extension EditFieldViewModel {
         }
 
         private static func fetchLink(_ context: NSManagedObjectContext, idFieldName: String, id: UUID) throws(JournalError) -> ActionLink {
-            let fetchRequest = ActionLink.makeDefaultFetchRequest()
-            fetchRequest.predicate = NSPredicate(format: "%K == %@", idFieldName, id as CVarArg)
-            return try context.journal.fetch(fetchRequest).first.unwrap()
+            let predicate = NSPredicate(format: "%K == %@", idFieldName, id as CVarArg)
+            let fetchRequest = ActionLink.makeDefaultFetchRequest([predicate])
+            return try context.journal.fetchFirst(fetchRequest)
         }
     }
 }

@@ -21,6 +21,10 @@ extension NSManagedObjectContext {
             }
         }
 
+        func fetchFirst<T>(_ request: NSFetchRequest<T>, path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) -> T where T : NSFetchRequestResult {
+            try fetch(request, path: path, line: line, function: function).first.unwrap(path: path, line: line, function: function)
+        }
+
         func fetch<T>(_ request: NSFetchRequest<T>, path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) -> [T] where T : NSFetchRequestResult {
             try JournalError.wrap(context.fetch(request), path: path, line: line, function: function)
         }
