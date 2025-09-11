@@ -2,12 +2,16 @@ import SwiftUI
 
 struct SchemeView: View {
     @ObservedObject var viewModel: SchemeViewModel
+    @FocusState private var focused: Bool
 
     var body: some View {
         VStack {
             List {
                 TextInput("Title", text: $viewModel.name)
-                TextInput("URL pattern", text: $viewModel.urlPattern)
+                    .focused($focused)
+                Section("URL pattern") {
+                    TextEditor(text: $viewModel.urlPattern).frame(height: 100)
+                }
             }
         }
         .navigationTitle("SchemeView")
@@ -22,5 +26,8 @@ struct SchemeView: View {
         .alert(viewModel.alertMessage, isPresented: $viewModel.isAlertShown) {
             Button("OK", action: {})
         }
+        .onAppear(perform: {
+            focused = true
+        })
     }
 }

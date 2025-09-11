@@ -28,7 +28,7 @@ final class SchemeViewModel: ObservableObject {
             index = i
             schemes.removeAll(where: { $0.name == scheme.name })
         }
-        let scheme = ActionLink.Scheme(name: name, urlPattern: urlPattern)
+        let scheme = ActionLink.Scheme(name: name.trimmingCharacters(in: .whitespaces), urlPattern: urlPattern)
         if schemes.contains(where: { $0.name == scheme.name }) {
             isAlertShown = true
             return
