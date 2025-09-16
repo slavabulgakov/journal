@@ -26,20 +26,6 @@ final class RootCoordinator {
         ]
         navigationController.setViewControllers(stack, animated: false)
     }
-}
-
-extension RootCoordinator: MainListViewCoordinator {
-    func showFoldersList() {
-        navigationController.pushViewController(screenFactory.makeFoldersListView(coordinator: self, buttons: .add))
-    }
-
-    func showActionLinks() {
-        navigationController.pushViewController(screenFactory.makeActionLinksView(coordinator: self))
-    }
-
-    func showTrash() {
-        navigationController.pushViewController(screenFactory.makeTrashView(coordinator: self))
-    }
 
     func showImportContentView(_ externalContent: ExternalContent) {
         var coordinator: ImportContentViewCoordinator!
@@ -53,6 +39,20 @@ extension RootCoordinator: MainListViewCoordinator {
         coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: navigationController, onFinish)
         childCoordinators.append(coordinator)
         coordinator.start()
+    }
+}
+
+extension RootCoordinator: MainListViewCoordinator {
+    func showFoldersList() {
+        navigationController.pushViewController(screenFactory.makeFoldersListView(coordinator: self, buttons: .add))
+    }
+
+    func showActionLinks() {
+        navigationController.pushViewController(screenFactory.makeActionLinksView(coordinator: self))
+    }
+
+    func showTrash() {
+        navigationController.pushViewController(screenFactory.makeTrashView(coordinator: self))
     }
 }
 

@@ -1,4 +1,5 @@
 import UIKit
+import UniformTypeIdentifiers
 import CoreData
 import SwiftUI
 import CloudKit
@@ -106,14 +107,24 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         do throws(JournalError) {
             let components = try URLComponents(url: url, resolvingAgainstBaseURL: false).unwrap()
-            guard components.host == "note" else { throw JournalError.unexpected() }
-            let queryItems = components.queryItems ?? []
-            let query = try queryItems.first(where: { $0.name == "id" }).unwrap()
-            let id = try query.value.unwrap()
-            let uuid = try UUID(uuidString: id).unwrap()
-            let viewContext = serviceLocator.get(ContextProvider.self).viewContext
-            let note = try Note.findOrFetch(in: viewContext, id: uuid).unwrap()
-            coordinator.navigate(to: note)
+            if components.scheme == "fild" {
+                guard components.host == "note" else { throw JournalError.unexpected() }
+                let queryItems = components.queryItems ?? []
+                let query = try queryItems.first(where: { $0.name == "id" }).unwrap()
+                let id = try query.value.unwrap()
+                let uuid = try UUID(uuidString: id).unwrap()
+                let viewContext = serviceLocator.get(ContextProvider.self).viewContext
+                let note = try Note.findOrFetch(in: viewContext, id: uuid).unwrap()
+                coordinator.navigate(to: note)
+                return
+            }
+
+            if let uti = try JournalError.wrap(url.resourceValues(forKeys: [.contentTypeKey])).contentType, uti.conforms(to: .fild) {
+                guard url.startAccessingSecurityScopedResource() else { throw JournalError.unexpected() }
+                coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
+                url.stopAccessingSecurityScopedResource()
+                return
+            }
         } catch {
             log(error)
         }

@@ -110,6 +110,9 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     func cancel() {
+        if viewContext.hasChanges {
+            viewContext.rollback()
+        }
         coordinator.dismiss()
     }
 
