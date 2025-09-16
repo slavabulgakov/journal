@@ -120,9 +120,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
 
             if let uti = try JournalError.wrap(url.resourceValues(forKeys: [.contentTypeKey])).contentType, uti.conforms(to: .fild) {
-                guard url.startAccessingSecurityScopedResource() else { return }
-                let externalContentItems: [UTType: ExternalContentItem] = [.fild: .fileURL(url)]
-                coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
+                guard url.startAccessingSecurityScopedResource() else { throw JournalError.unexpected() }
+                coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
                 url.stopAccessingSecurityScopedResource()
                 return
             }
