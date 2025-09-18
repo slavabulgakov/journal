@@ -39,12 +39,7 @@ final class WaitForDelayedViewController: UIViewController {
                 let vc = try await task()
                 navigationController?.setViewControllers([vc], animated: false)
             } catch {
-                let alert = UIAlertController(title: "Error", message: error.localizedDescription, preferredStyle: .alert)
-                alert.addAction(.init(title: "Close", style: .default, handler: { _ in
-                    self.cancel()
-                }))
-                present(alert, animated: true)
-                log(error)
+                presentError(error, onClose: { self.cancel() })
             }
         }
     }

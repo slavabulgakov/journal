@@ -226,6 +226,8 @@
 		DE79BD462C4BFD630008B98B /* RefBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764F8C822A24C4AA0078F237 /* RefBox.swift */; };
 		DE79BD4B2C4BFDA70008B98B /* String+ReplaceVariablesByValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2243382C40641E007AB5FC /* String+ReplaceVariablesByValues.swift */; };
 		DE79BD502C4BFDFF0008B98B /* PlaceholderTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEA841F2C39B3E500B7DFAC /* PlaceholderTextView.swift */; };
+		DE7A4FC92E7A8DB800E5AAFF /* SecurityScopedURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7A4FC82E7A8DB800E5AAFF /* SecurityScopedURL.swift */; };
+		DE7A4FCA2E7A8DB800E5AAFF /* SecurityScopedURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7A4FC82E7A8DB800E5AAFF /* SecurityScopedURL.swift */; };
 		DE7BFA4B2DF4C7FD00D1CDBC /* ActionLinkViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7664818A29C2110500F0FE1C /* ActionLinkViewModel.swift */; };
 		DE7D08B52DD8FCAA00B1A529 /* ImportFieldsWebViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7D08B42DD8FCAA00B1A529 /* ImportFieldsWebViewState.swift */; };
 		DE7D55452D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */; };
@@ -237,6 +239,8 @@
 		DE86A7902BCE5B420052A160 /* TrashListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE86A78F2BCE5B420052A160 /* TrashListItemView.swift */; };
 		DE87D2D92A9B897E00AE0244 /* PhotosPickerModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE87D2D82A9B897E00AE0244 /* PhotosPickerModifier.swift */; };
 		DE8BA0CC2A764A1E003E9467 /* QuickLookPreviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8BA0CB2A764A1E003E9467 /* QuickLookPreviewController.swift */; };
+		DE8DE56F2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8DE56E2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift */; };
+		DE8DE5702E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8DE56E2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift */; };
 		DE8E402D2D7F4B0A00A37B7D /* TransactionAuthor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8E402C2D7F4B0A00A37B7D /* TransactionAuthor.swift */; };
 		DE8E402E2D7F4B0A00A37B7D /* TransactionAuthor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8E402C2D7F4B0A00A37B7D /* TransactionAuthor.swift */; };
 		DE8FB27D2B4A9C6B001E0318 /* DuplicatesEliminator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8FB27C2B4A9C6B001E0318 /* DuplicatesEliminator.swift */; };
@@ -490,6 +494,7 @@
 		DE79BCBE2C4BD2DB0008B98B /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		DE79BCC32C4BD2DB0008B98B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		DE79BD152C4BF6660008B98B /* NSNotification.Name+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSNotification.Name+Extension.swift"; sourceTree = "<group>"; };
+		DE7A4FC82E7A8DB800E5AAFF /* SecurityScopedURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityScopedURL.swift; sourceTree = "<group>"; };
 		DE7D08B42DD8FCAA00B1A529 /* ImportFieldsWebViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFieldsWebViewState.swift; sourceTree = "<group>"; };
 		DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectContext+Journal.swift"; sourceTree = "<group>"; };
 		DE8034CE2B5D03B100B1085D /* KeyboardPickerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardPickerViewModel.swift; sourceTree = "<group>"; };
@@ -497,6 +502,7 @@
 		DE86A78F2BCE5B420052A160 /* TrashListItemView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrashListItemView.swift; sourceTree = "<group>"; };
 		DE87D2D82A9B897E00AE0244 /* PhotosPickerModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotosPickerModifier.swift; sourceTree = "<group>"; };
 		DE8BA0CB2A764A1E003E9467 /* QuickLookPreviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLookPreviewController.swift; sourceTree = "<group>"; };
+		DE8DE56E2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+ErrorAlert.swift"; sourceTree = "<group>"; };
 		DE8E402C2D7F4B0A00A37B7D /* TransactionAuthor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionAuthor.swift; sourceTree = "<group>"; };
 		DE8FB27C2B4A9C6B001E0318 /* DuplicatesEliminator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicatesEliminator.swift; sourceTree = "<group>"; };
 		DE993FB52C6FDDCE00B28B80 /* EditFieldViewModel+Kind+AttachmentViewModel+OpenSettingsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldViewModel+Kind+AttachmentViewModel+OpenSettingsApp.swift"; sourceTree = "<group>"; };
@@ -654,6 +660,7 @@
 		76B614582A0FE102002DC470 /* Util */ = {
 			isa = PBXGroup;
 			children = (
+				DE8DE5712E7B331F00F24A09 /* ErrorAlert */,
 				DE3D43EB2E05F27E00A34A43 /* SystemInfo.swift */,
 				DE040C8D2DEDFF8400BD99F3 /* WaitForDelayedViewController.swift */,
 				DE20D3EB2DB92BF30060A01C /* UINavigationController+presentViewController.swift */,
@@ -662,7 +669,6 @@
 				768573AF29CE175200945BB4 /* Optional.swift */,
 				764F8C822A24C4AA0078F237 /* RefBox.swift */,
 				764F8C872A24D4470078F237 /* UIHostingController+title.swift */,
-				DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */,
 				DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */,
 				DE22433C2C4064E6007AB5FC /* String+Extensions */,
 				DEF018662C4D5F3300CBEC75 /* URL+IsValid.swift */,
@@ -1033,6 +1039,15 @@
 			path = SearchViewModel;
 			sourceTree = "<group>";
 		};
+		DE8DE5712E7B331F00F24A09 /* ErrorAlert */ = {
+			isa = PBXGroup;
+			children = (
+				DE8DE56E2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift */,
+				DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */,
+			);
+			path = ErrorAlert;
+			sourceTree = "<group>";
+		};
 		DE9DB6B92DC2074B007692C7 /* NotesListViewCoordinator */ = {
 			isa = PBXGroup;
 			children = (
@@ -1231,6 +1246,7 @@
 		DEF777BD2B8E583C00E0A61E /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				DE7A4FC82E7A8DB800E5AAFF /* SecurityScopedURL.swift */,
 				DE781D472E577B9100E8E30B /* UTType+fild.swift */,
 				DE6E49822D9C4857001779C6 /* Extensions */,
 				DE8E402C2D7F4B0A00A37B7D /* TransactionAuthor.swift */,
@@ -1427,6 +1443,7 @@
 				DED3FC912D90748C0045E9CE /* TimestampManager.swift in Sources */,
 				DE6336BB2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */,
 				DE040C832DEDAF5000BD99F3 /* ActionLinkViewCoordinatorProtocol+Extension.swift in Sources */,
+				DE7A4FCA2E7A8DB800E5AAFF /* SecurityScopedURL.swift in Sources */,
 				DECC4D1C2E1AD8DC00378D01 /* ImportFieldView.swift in Sources */,
 				DE5AD4B52BA5861B000CE14E /* ActionLinksListViewCoordinator.swift in Sources */,
 				DE80671F2E11949B00E0E27D /* TextView.swift in Sources */,
@@ -1503,6 +1520,7 @@
 				DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */,
 				766481A529C2110500F0FE1C /* ScreenFactory.swift in Sources */,
 				DE39BCAE2E0C826F00BF37D9 /* ActionLinkViewModel+State.swift in Sources */,
+				DE8DE5702E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */,
 				DEF13F6F2C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */,
 				DE25B9A92D12B3A6004E244D /* NoteListItemView.swift in Sources */,
 				760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift in Sources */,
@@ -1637,6 +1655,7 @@
 				DE040C8B2DEDB7AC00BD99F3 /* ImportActionLinkViewCoordinator.swift in Sources */,
 				DE1C9A1E2DE10A1300710873 /* FoldersListViewModel+Extensions.swift in Sources */,
 				DE1C9A232DE114E300710873 /* NotesListViewModel+swipeAction.swift in Sources */,
+				DE7A4FC92E7A8DB800E5AAFF /* SecurityScopedURL.swift in Sources */,
 				DE7D08B52DD8FCAA00B1A529 /* ImportFieldsWebViewState.swift in Sources */,
 				DE79BCBF2C4BD2DB0008B98B /* ShareViewController.swift in Sources */,
 				DE32D4612DCD3C0C00BF63E8 /* ImportFieldsViewModel.swift in Sources */,
@@ -1644,6 +1663,7 @@
 				DE79BCDA2C4BDDCF0008B98B /* String+RemoveFirstSubstring.swift in Sources */,
 				DE25B9A62D12B2FD004E244D /* FolderListItemView.swift in Sources */,
 				DE0DD7FF2D476DB6008BCF5C /* SearchViewModel.swift in Sources */,
+				DE8DE56F2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */,
 				DE79BD3A2C4BFCC20008B98B /* WebViewModel.swift in Sources */,
 				DE79BD302C4BFC1D0008B98B /* Sequence+Scheme.swift in Sources */,
 				DEA2F7382DCF562500D9C01F /* ImportFieldViewModel.swift in Sources */,

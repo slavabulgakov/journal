@@ -14,7 +14,7 @@ struct FildRequest: ExternalContentRequest {
         } catch let error as JournalError {
             throw error
         } catch {
-            throw JournalError.unexpected(originalError: error)
+            throw JournalError.unexpected(localizedDescription: "The app doesn't currently support this data type. We are working to support it.", originalError: error)
         }
     }
 }
@@ -24,11 +24,13 @@ private extension ExternalContentItem {
         get throws {
             switch self {
             case .fileURL(let url):
-                return try Data(contentsOf: url)
+                try url.secure.access { url in
+                    try Data(contentsOf: url)
+                }
             case .data(let data, _):
-                return data
+                data
             case .image, .text:
-                return nil
+                nil
             }
         }
     }

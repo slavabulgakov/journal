@@ -118,11 +118,9 @@ final class SearchViewController<Factory: SearchNotesFetchRequestFactory>: UIVie
         tableView.reloadData()
     }
 
-    func searchViewModelDidFinishSearching(with error: Error) {
+    func searchViewModelDidFinishSearching(with error: JournalError) {
         loadingView?.isHidden = true
-        let alert = UIAlertController(title: "Error", message: error.localizedDescription, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Close", style: .default))
-        present(alert, animated: true)
+        presentError(error)
     }
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

@@ -76,7 +76,7 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
 protocol SearchViewModelDelegate: AnyObject {
     func searchViewModelDidStartSearching()
     func searchViewModelDidFinishSearching()
-    func searchViewModelDidFinishSearching(with error: Error)
+    func searchViewModelDidFinishSearching(with error: JournalError)
 }
 
 private extension String {

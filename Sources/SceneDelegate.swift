@@ -119,14 +119,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 return
             }
 
-            if let uti = try JournalError.wrap(url.resourceValues(forKeys: [.contentTypeKey])).contentType, uti.conforms(to: .fild) {
-                guard url.startAccessingSecurityScopedResource() else { throw JournalError.unexpected() }
+            if let uti = try JournalError.wrap(url.secure.resourceValues(forKeys: [.contentTypeKey])).contentType,
+               uti.conforms(to: .fild) {
                 coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
-                url.stopAccessingSecurityScopedResource()
                 return
             }
         } catch {
-            log(error)
+            window?.rootViewController?.presentError(error)
         }
     }
 }

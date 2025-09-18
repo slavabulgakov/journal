@@ -73,7 +73,7 @@ final class MainListViewModel: BaseViewModel {
         run { () throws(JournalError) in
             var externalContentItems = [UTType: ExternalContentItem]()
             let url = try JournalError.wrap(result.get()).first.unwrap()
-            let uti = try JournalError.wrap(url.resourceValues(forKeys: [.contentTypeKey])).contentType.unwrap()
+            let uti = try JournalError.wrap(url.secure.resourceValues(forKeys: [.contentTypeKey])).contentType.unwrap()
             if uti.conforms(to: .fild) {
                 externalContentItems[.fild] = .fileURL(url)
             } else {

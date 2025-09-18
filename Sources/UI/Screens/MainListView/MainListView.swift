@@ -43,5 +43,6 @@ struct MainListView: View {
         }
         .navigationTitle(viewModel.title)
         .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.importFromFile(_:))
+        .errorAlert(error: $viewModel.error)
     }
 }
