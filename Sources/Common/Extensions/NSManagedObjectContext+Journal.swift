@@ -6,7 +6,7 @@ extension NSManagedObjectContext {
     struct Journal {
         var context: NSManagedObjectContext
 
-        func performAndWait<T>(_ block: () throws(JournalError) -> T) throws(JournalError) -> T {
+        func performAndWait<T>(_ block: @Sendable () throws(JournalError) -> T) throws(JournalError) -> T {
             let result = context.performAndWait({
                 Result(catching: { () throws(JournalError) -> T in
                     try block()
@@ -29,7 +29,7 @@ extension NSManagedObjectContext {
             try JournalError.wrap(context.fetch(request), path: path, line: line, function: function)
         }
 
-        func perform<T>(schedule: NSManagedObjectContext.ScheduledTaskType = .immediate, _ block: @escaping () throws(JournalError) -> T) async throws(JournalError) -> T {
+        func perform<T>(schedule: NSManagedObjectContext.ScheduledTaskType = .immediate, _ block: @escaping @Sendable () throws(JournalError) -> T) async throws(JournalError) -> T {
             let result = await context.perform(schedule: schedule, {
                 Result(catching: { () throws(JournalError) -> T in
                     try block()

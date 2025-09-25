@@ -1,7 +1,7 @@
 import Foundation
 
-struct TimestampManager {
-    private let defaults = UserDefaults.appGroup
+struct TimestampManager: Sendable {
+    private let defaults = ManagedCriticalState(UserDefaults.appGroup)
     let uniqueKey: String
 
     func oldestTimestamp(for authors: [TransactionAuthor]) -> Date? {
@@ -12,12 +12,16 @@ struct TimestampManager {
 
     func lastTimestamp(for author: TransactionAuthor) -> Date? {
         let key = key(for: author)
-        return defaults.object(forKey: key) as? Date
+        return defaults.withLock { state in
+            state.object(forKey: key) as? Date
+        }
     }
 
     func updateLastTimestamp(for author: TransactionAuthor, to newDate: Date?) {
         let key = key(for: author)
-        defaults.set(newDate, forKey: key)
+        defaults.withLock { state in
+            state.set(newDate, forKey: key)
+        }
     }
 
     private func key(for author: TransactionAuthor) -> String {
