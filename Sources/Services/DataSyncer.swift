@@ -1,16 +1,10 @@
 import CoreData
 
 // Идею взял отсюда: https://fatbobman.com/en/posts/persistenthistorytracking/ и отсюда https://github.com/fatbobman/PersistentHistoryTrackingKit
-final class DataSyncer {
+final class DataSyncer: Sendable {
     private let currentAuthor: TransactionAuthor
     private let timestampManager = TimestampManager(uniqueKey: "DataSyncer.lastHistoryToken")
     private let persistentContainer: NSPersistentContainer
-    private lazy var backgroundContext: NSManagedObjectContext = {
-        let context = persistentContainer.newBackgroundContext(with: currentAuthor)
-        context.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
-        context.undoManager = nil
-        return context
-    }()
 
     init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer) {
         self.currentAuthor = currentAuthor
@@ -38,9 +32,10 @@ final class DataSyncer {
 
     private func fetch() async throws(JournalError) -> [NSPersistentHistoryTransaction] {
         let lastTimestamp = timestampManager.lastTimestamp(for: currentAuthor) ?? Date.distantPast
+        let backgroundContext = makeNewBackgroundContext()
         let transactions = try await backgroundContext.journal.perform { () throws(JournalError) in
             let historyChangeRequest = try self.makeFetchHistoryChangeRequest(from: lastTimestamp)
-            let historyResult = try JournalError.wrap(self.backgroundContext.execute(historyChangeRequest)) as? NSPersistentHistoryResult
+            let historyResult = try JournalError.wrap(backgroundContext.execute(historyChangeRequest)) as? NSPersistentHistoryResult
             return historyResult?.result as? [NSPersistentHistoryTransaction] ?? []
         }
         let changesCount = transactions.map { $0.changes?.count ?? 0 }.reduce(0, +)
@@ -84,9 +79,10 @@ final class DataSyncer {
 
     private func clean() async throws(JournalError) {
         guard let timestamp = timestampManager.oldestTimestamp(for: TransactionAuthor.allCases) else { return }
+        let backgroundContext = makeNewBackgroundContext()
         try await backgroundContext.journal.perform { () throws(JournalError) in
             let request = try self.makeDeleteHistoryChangeRequest(before: timestamp)
-            _ = try JournalError.wrap(self.backgroundContext.execute(request))
+            _ = try JournalError.wrap(backgroundContext.execute(request))
         }
     }
 
@@ -103,5 +99,12 @@ final class DataSyncer {
             NSPredicate(format: "%K = %@", #keyPath(NSPersistentHistoryTransaction.author), author.rawValue)
         })
         return NSCompoundPredicate(type: .or, subpredicates: predicates)
+    }
+
+    private nonisolated func makeNewBackgroundContext() -> NSManagedObjectContext {
+        let backgroundContext = persistentContainer.newBackgroundContext(with: currentAuthor)
+        backgroundContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
+        backgroundContext.undoManager = nil
+        return backgroundContext
     }
 }
