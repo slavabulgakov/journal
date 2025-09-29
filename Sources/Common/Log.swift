@@ -50,7 +50,7 @@ func log(_ error: JournalError) {
     let type: LogType = switch error {
     case .unexpected:
             .error
-    case .unsupportedVersion, .expected:
+    case .expected:
             .debug
     }
     log(log: "\(error)", type: type)
