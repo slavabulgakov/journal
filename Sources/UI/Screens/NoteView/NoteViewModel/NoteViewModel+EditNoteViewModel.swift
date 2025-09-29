@@ -16,7 +16,6 @@ extension NoteViewModel {
                 hasher.combine(id)
             }
         }
-        @Published var title: String
         @Published var fields = [EditFieldViewModel]()
         @Published var areMenuCommandsLoaded = false
         var input: Data? {
@@ -43,8 +42,7 @@ extension NoteViewModel {
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
 
-        init(title: String, data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
-            self.title = title
+        init(data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
             self.input = data
             self.viewContext = viewContext
             self.coordinator = coordinator

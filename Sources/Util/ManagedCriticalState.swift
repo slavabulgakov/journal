@@ -1,7 +1,7 @@
 import Foundation
 
 @available(iOS, deprecated: 16, message: "Replace with OSAllocatedUnfairLock")
-public struct ManagedCriticalState<State>: @unchecked Sendable {
+struct ManagedCriticalState<State>: @unchecked Sendable {
     typealias Lock = os_unfair_lock
     private final class LockedBuffer: ManagedBuffer<State, Lock> {
         deinit {
@@ -24,7 +24,7 @@ public struct ManagedCriticalState<State>: @unchecked Sendable {
     ///
     /// - Parameter initial: An initial value to store that will be
     ///  protected under the lock.
-    public init(_ initial: sending State) {
+    init(_ initial: sending State) {
         buffer = LockedBuffer.create(minimumCapacity: 1) { buffer in
             buffer.withUnsafeMutablePointerToElements { $0.initialize(to: os_unfair_lock_s()) }
             return initial
@@ -46,17 +46,7 @@ public struct ManagedCriticalState<State>: @unchecked Sendable {
     /// - Returns: The sendable return value of `body`.
     /// - Throws: Anything thrown by `body`.
     @inlinable
-    public func withLock<R>(_ body: @Sendable (inout State) throws -> R) rethrows -> R where R: Sendable {
+    func withLock<R>(_ body: @Sendable (inout State) throws -> R) rethrows -> R where R: Sendable {
         try withCriticalRegion(body)
-    }
-}
-
-public extension ManagedCriticalState where State: Sendable {
-    /// Direct access to the `Sendable` state.
-    ///
-    /// - Note: Use `withLock` to modify the state.
-    @inlinable
-    var state: State {
-        withLock { $0 }
     }
 }

@@ -10,14 +10,5 @@ extension NoteViewModel {
             case .view: false
             }
         }
-
-        var title: String {
-            switch self {
-            case .view(let viewModel):
-                return viewModel.title
-            case .edit(let viewModel):
-                return viewModel.title
-            }
-        }
     }
 }

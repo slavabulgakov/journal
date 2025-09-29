@@ -118,26 +118,27 @@ final class ImportFieldsViewModel: BaseViewModel {
             await run { () throws(JournalError) in
                 let note: Note
                 let existingFields: [Field]
-                let title: String
                 switch pickedNote {
                 case .note(let pickedNote):
                     note = pickedNote
                     existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
-                    title = note.title
                 case .newNoteIn(let folder):
                     note = Note.insert(context: viewContext, folder: folder)
                     existingFields = []
-                    title = "Untitled"
                 case nil:
                     note = Note.insert(context: viewContext, folder: nil)
                     existingFields = []
-                    title = "Untitled"
                 }
                 let selectedFields = fields.filter(\.selected).map(\.field)
                 let allFields = existingFields + selectedFields
                 let data = try JournalError.wrap(JSONEncoder().encode(allFields))
-                try note.change(title: title, data: data)
-                try viewContext.journal.saveIfNeeded()
+                do throws(JournalError) {
+                    try note.change(data: data)
+                    try viewContext.journal.saveIfNeeded()
+                } catch {
+                    viewContext.rollback()
+                    throw error
+                }
                 coordinator?.completeSharing()
                 if openInApp {
                     try coordinator?.openNoteInApp(noteId: note.id.uuidString)

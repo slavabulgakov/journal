@@ -89,7 +89,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
             if isDeleted {
                 note.markAsDeletedByUser()
             }
-            try! note.change(title: title, data: data)
+            try! note.change(data: data)
         }
     }
 

@@ -47,7 +47,13 @@ func log(log: String? = nil, path: String = #file, line: Int = #line, function: 
 }
 
 func log(_ error: JournalError) {
-    log(log: "\(error)", type: .error)
+    let type: LogType = switch error {
+    case .unexpected:
+            .error
+    case .expected:
+            .debug
+    }
+    log(log: "\(error)", type: type)
 }
 
 func assert2(_ condition: @autoclosure () -> Bool, _ message: @autoclosure () -> String = "", path: String = #file, line: Int = #line, function: String = #function) {
