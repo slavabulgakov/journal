@@ -19,11 +19,14 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
-    func change(title: String, data: Data) throws(JournalError) {
-        self.title = title
+    func change(data: Data) throws(JournalError) {
         self.data = data
-        let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: data)) 
-        content = makeContent(title: title, fields: fields)
+        let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: data))
+        guard let firstField = fields.first else {
+            throw .expected(localizedDescription: "There should be at least one field.")
+        }
+        title = firstField.kind.description
+        content = makeContent(fields: fields)
     }
 
     static var defaultPredicate: NSPredicate? {
@@ -78,24 +81,10 @@ final class Note: NSManagedObject, Managed, Duplicatable {
 
 // MARK: - Content
 private extension Note {
-    private func makeContent(title: String, fields: [Field]) -> String {
-        let fieldsContent = fields.map({
-            "\($0.title): \(makeContent(from: $0.kind).joined(separator: ", "))"
+    private func makeContent(fields: [Field]) -> String {
+        fields.map({
+            "\($0.title): \($0.kind)"
         })
         .joined(separator: "\n")
-        return "\(title)\n\(fieldsContent)"
-    }
-
-    private func makeContent(from kind: Field.Kind) -> [String] {
-        switch kind {
-        case .text(let string), .number(let string), .note(let string):
-            [string]
-        case .actionLink(_, let variableValues):
-            variableValues.map { variable, value in "\(variable): \(value)" }
-        case .attachment(let attachment):
-            [attachment?.fileName ?? ""]
-        case .unsupported:
-            [""]
-        }
     }
 }

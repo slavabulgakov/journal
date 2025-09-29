@@ -14,7 +14,7 @@ extension NoteViewModel {
             viewContext = contextProvider.viewContext
             self.coordinator = coordinator
             let template = folder?.template
-            mode = CurrentValueSubject(.edit(.init(title: template?.title ?? "New note", data: template?.data, viewContext: viewContext, coordinator: coordinator)))
+            mode = CurrentValueSubject(.edit(.init(data: template?.data, viewContext: viewContext, coordinator: coordinator)))
         }
 
         func edit() {}
@@ -25,8 +25,13 @@ extension NoteViewModel {
             }
 
             let note = Note.insert(context: viewContext, folder: folder)
-            try note.change(title: viewModel.title, data: viewModel.output)
-            try viewContext.journal.saveIfNeeded()
+            do {
+                try note.change(data: viewModel.output)
+                try viewContext.journal.saveIfNeeded()
+            } catch {
+                viewContext.rollback()
+                throw error
+            }
             coordinator.dismissAndReturn(note)
         }
 

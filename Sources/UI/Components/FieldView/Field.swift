@@ -41,12 +41,14 @@ struct Field: Codable {
 
         var description: String {
             switch self {
-            case .text: return "text"
-            case .number: return "number"
-            case .note: return "note"
-            case .actionLink(let id, _): return "actionLink(\(id))"
-            case .attachment: return "attachment"
-            case .unsupported: return "unsupported"
+            case .text(let string), .number(let string), .note(let string):
+                string
+            case .actionLink(_, let variableValues):
+                variableValues.map { variable, value in "\(variable): \(value)" }.joined(separator: ", ")
+            case .attachment(let attachment):
+                attachment?.fileName ?? ""
+            case .unsupported:
+                ""
             }
         }
 

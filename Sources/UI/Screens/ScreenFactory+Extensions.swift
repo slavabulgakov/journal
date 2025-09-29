@@ -70,13 +70,13 @@ extension ScreenFactory {
         let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, coordinator)
         let noteViewModel = NoteViewModel(strategy)
         let view = NoteView(viewModel: noteViewModel)
-        return UIHostingController(rootView: view, title: noteViewModel.title)
+        return UIHostingController(rootView: view)
     }
 
     func makeAddNoteView(_ folder: Folder?, coordinator: NoteViewCoordinator) -> UIViewController {
         let strategy = serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, coordinator)
         let noteViewModel = NoteViewModel(strategy)
         let view = NoteView(viewModel: noteViewModel)
-        return UIHostingController(rootView: view, title: noteViewModel.title)
+        return UIHostingController(rootView: view)
     }
 }

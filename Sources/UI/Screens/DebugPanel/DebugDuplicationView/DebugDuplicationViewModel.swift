@@ -28,7 +28,8 @@ final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
         for index in 0 ..< notesMaxNumber {
             let title = makeTitle(index, max: notesMaxNumber)
             let note = Note.insert(context: viewContext, folder: nil)
-            try! note.change(title: title, data: "[]".data(using: .utf8)!)
+            let data = try! JournalError.wrap(JSONEncoder().encode([Field(id: UUID(), title: "Text", kind: .text(title))]))
+            try! note.change(data: data)
             notes.append(note)
         }
         for folder in folders {

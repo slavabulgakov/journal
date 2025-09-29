@@ -21,7 +21,7 @@ extension NoteViewModel {
             self.note = note
             self.coordinator = coordinator
             viewContext = contextProvider.viewContext
-            mode = CurrentValueSubject(.view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator)))
+            mode = CurrentValueSubject(.view(.init(data: note.data, viewContext: viewContext, coordinator: coordinator)))
             cancellable = entityListenersManager.add(listener: self)
         }
 
@@ -29,10 +29,8 @@ extension NoteViewModel {
             self.note = entity
             switch mode.value {
             case .edit(let viewModel):
-                viewModel.title = note.title
                 viewModel.input = note.data
             case .view(let viewModel):
-                viewModel.title = note.title
                 viewModel.input = note.data
             }
         }
@@ -42,17 +40,17 @@ extension NoteViewModel {
         }
 
         func edit() {
-            mode.value = .edit(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator))
+            mode.value = .edit(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
 
         func save() throws(JournalError) {
             guard case .edit(let viewModel) = mode.value else {
                 throw JournalError.unexpected()
             }
-            try note.change(title: viewModel.title, data: viewModel.output)
+            try note.change(data: viewModel.output)
             try viewContext.journal.saveIfNeeded()
 
-            mode.value = .view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator))
+            mode.value = .view(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
 
         func cancel() {
@@ -60,7 +58,7 @@ extension NoteViewModel {
                 viewContext.rollback()
             }
 
-            mode.value = .view(.init(title: note.title, data: note.data, viewContext: viewContext, coordinator: coordinator))
+            mode.value = .view(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
     }
 }

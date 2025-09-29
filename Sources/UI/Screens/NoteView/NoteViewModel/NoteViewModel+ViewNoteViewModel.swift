@@ -3,7 +3,6 @@ import CoreData
 
 extension NoteViewModel {
     final class ViewNoteViewModel: BaseViewModel {
-        @Published var title: String
         @Published var fields = [FieldViewModel]()
         var input: Data {
             didSet {
@@ -13,8 +12,7 @@ extension NoteViewModel {
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
 
-        init(title: String, data: Data, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
-            self.title = title
+        init(data: Data, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
             self.input = data
             self.viewContext = viewContext
             self.coordinator = coordinator

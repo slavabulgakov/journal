@@ -67,7 +67,7 @@ final class TransformViewModel: ObservableObject {
             switch error {
             case .unexpected(_, _, _, _, _, let originalError?):
                 message = message + " \(originalError)"
-            case .unexpected(_, _, _, _, _, nil), .unsupportedVersion:
+            case .unexpected(_, _, _, _, _, nil), .unsupportedVersion, .expected:
                 break
             }
             transformedExample = message
