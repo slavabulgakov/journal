@@ -9,12 +9,6 @@ public extension os_unfair_lock_t {
         initialize(to: os_unfair_lock_s())
     }
 
-    /// Deinitializes and deallocates the lock.
-    func destroy() {
-        deinitialize(count: 1)
-        deallocate()
-    }
-
     @inlinable
     func lock() {
         os_unfair_lock_lock(self)
@@ -31,15 +25,5 @@ public extension os_unfair_lock_t {
         defer { unlock() }
 
         return try block()
-    }
-
-    @inlinable
-    func assertLocked() {
-        os_unfair_lock_assert_owner(self)
-    }
-
-    @inlinable
-    func assertUnlocked() {
-        os_unfair_lock_assert_not_owner(self)
     }
 }
