@@ -17,12 +17,14 @@ struct FoldersListView: View {
                         }
                     }
                 }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    if buttons.contains(.cancel) {
-                        Button("Cancel", action: viewModel.dismiss)
-                    }
+                ToolbarItem(placement: .automatic) {
                     if buttons.contains(.add) {
                         Button("Add", action: viewModel.add)
+                    }
+                }
+                ToolbarItem(placement: .automatic) {
+                    if buttons.contains(.cancel) {
+                        Button("Cancel", action: viewModel.dismiss)
                     }
                 }
             })

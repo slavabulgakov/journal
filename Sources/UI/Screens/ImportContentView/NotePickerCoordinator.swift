@@ -56,4 +56,6 @@ extension NotePickerCoordinator: SearchViewCoordinator, NotesListViewCoordinator
             self.onFinish(.newNoteIn(folder))
         }
     }
+
+    func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {}
 }

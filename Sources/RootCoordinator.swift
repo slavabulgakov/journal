@@ -104,6 +104,19 @@ extension RootCoordinator: NotesListViewCoordinatorProtocol {
         let vc = screenFactory.makeEditNoteView(note, coordinator: self)
         navigationController.pushViewController(vc)
     }
+
+    func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {
+        var coordinator: FolderPickerViewCoordinator!
+        coordinator = FolderPickerViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, onFinish: { [weak self] folder in
+            if let pickedFolder = folder {
+                onFinish(pickedFolder)
+            }
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
+    }
 }
 
 extension RootCoordinator: TrashViewCoordinator, SearchViewCoordinator, NoteViewCoordinatorProtocol, ActionLinkViewCoordinatorProtocol {}

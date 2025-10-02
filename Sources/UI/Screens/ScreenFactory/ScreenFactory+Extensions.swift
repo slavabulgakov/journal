@@ -79,4 +79,10 @@ extension ScreenFactory {
         let view = NoteView(viewModel: noteViewModel)
         return UIHostingController(rootView: view)
     }
+
+    func makeFolderPickerView(coordinator: FolderPickerViewCoordinator) -> UIViewController {
+        let viewModel = serviceLocator.make(factory: FolderPickerViewModel.init, parameters: coordinator)
+        let view = FolderPickerView(viewModel: viewModel)
+        return UIHostingController(rootView: view)
+    }
 }

@@ -19,6 +19,8 @@ extension FolderTemplatePickerCoordinator: NotesListViewCoordinatorProtocol, Sea
     func show(_ note: Note) {
         dismissAndReturn(note)
     }
+
+    func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {}
 }
 
 extension FolderTemplatePickerCoordinator: FoldersListViewCoordinator {

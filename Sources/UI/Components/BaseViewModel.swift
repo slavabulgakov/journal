@@ -22,7 +22,7 @@ class BaseViewModel: ObservableObject {
         }
     }
 
-    private func show(_ error: JournalError) {
+    func show(_ error: JournalError) {
         self.error = error
         log(error)
     }

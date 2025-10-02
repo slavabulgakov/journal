@@ -58,4 +58,22 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
             Note.makeDefaultFetchRequest()
         }
     }
+
+    func move(_ note: Note) {
+        coordinator.showFolderPicker { pickedFolder in
+            let folder: Folder? = switch pickedFolder {
+            case .folder(let folder):
+                folder
+            case .notesFolder:
+                nil
+            }
+            note.changeFolder(to: folder)
+            do throws(JournalError) {
+                try self.viewContext.journal.saveIfNeeded()
+            } catch {
+                self.viewContext.rollback()
+                self.show(error)
+            }
+        }
+    }
 }

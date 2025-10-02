@@ -319,6 +319,11 @@
 		DEE9B3542E2D54D20021292F /* ImportContentViewCoordinatorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE9B3532E2D54D20021292F /* ImportContentViewCoordinatorProtocol.swift */; };
 		DEE9B3552E2D54E10021292F /* ImportContentViewCoordinatorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE9B3532E2D54D20021292F /* ImportContentViewCoordinatorProtocol.swift */; };
 		DEE9B3572E2D62070021292F /* EmptyExternalContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE9B3562E2D62070021292F /* EmptyExternalContent.swift */; };
+		DEE9F7FA2E8BAD58007137D4 /* FolderPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE9F7F82E8BAD58007137D4 /* FolderPickerView.swift */; };
+		DEE9F7FF2E8BAE79007137D4 /* FolderPickerViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE9F7FE2E8BAE79007137D4 /* FolderPickerViewCoordinator.swift */; };
+		DEE9F8032E8BAFE7007137D4 /* FolderPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE9F8022E8BAFE7007137D4 /* FolderPickerViewModel.swift */; };
+		DEE9F8072E8D0450007137D4 /* PickedFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE9F8062E8D0450007137D4 /* PickedFolder.swift */; };
+		DEE9F8092E8E520D007137D4 /* PickedFolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE9F8062E8D0450007137D4 /* PickedFolder.swift */; };
 		DEEF5D8A2C30B15D001D1871 /* EditFieldViewModelDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEF5D892C30B15D001D1871 /* EditFieldViewModelDelegate.swift */; };
 		DEEF5D8C2C3182A9001D1871 /* String+Variables.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEF5D8B2C3182A9001D1871 /* String+Variables.swift */; };
 		DEEFC7C32D85CCD4003F3BA6 /* Module.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE42CE172D84249D00596DC9 /* Module.swift */; };
@@ -554,6 +559,10 @@
 		DEE9B34F2E2D53810021292F /* ImportContentViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentViewCoordinator.swift; sourceTree = "<group>"; };
 		DEE9B3532E2D54D20021292F /* ImportContentViewCoordinatorProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentViewCoordinatorProtocol.swift; sourceTree = "<group>"; };
 		DEE9B3562E2D62070021292F /* EmptyExternalContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyExternalContent.swift; sourceTree = "<group>"; };
+		DEE9F7F82E8BAD58007137D4 /* FolderPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderPickerView.swift; sourceTree = "<group>"; };
+		DEE9F7FE2E8BAE79007137D4 /* FolderPickerViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderPickerViewCoordinator.swift; sourceTree = "<group>"; };
+		DEE9F8022E8BAFE7007137D4 /* FolderPickerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderPickerViewModel.swift; sourceTree = "<group>"; };
+		DEE9F8062E8D0450007137D4 /* PickedFolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickedFolder.swift; sourceTree = "<group>"; };
 		DEEA841F2C39B3E500B7DFAC /* PlaceholderTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderTextView.swift; sourceTree = "<group>"; };
 		DEEF5D892C30B15D001D1871 /* EditFieldViewModelDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditFieldViewModelDelegate.swift; sourceTree = "<group>"; };
 		DEEF5D8B2C3182A9001D1871 /* String+Variables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Variables.swift"; sourceTree = "<group>"; };
@@ -1128,12 +1137,13 @@
 		DEBAE6942C14E52B008D89F0 /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				DEE9F8012E8BAE85007137D4 /* FolderPickerView */,
 				DEE9B3522E2D53B10021292F /* ImportContentView */,
 				DE126DD62BE0D1AF00EFE479 /* FolderView */,
 				DEDFB1BD2BDABB9200FD4B76 /* FoldersListView */,
 				DEF4B5FA2AC416C000A06A94 /* DebugPanel */,
 				DE041C0B2BBE86640092D8DF /* TrashView */,
-				7664819029C2110500F0FE1C /* ScreenFactory.swift */,
+				DEE9F8052E8C3CE5007137D4 /* ScreenFactory */,
 				76DE5C5529C2320E00923F0D /* MainListView */,
 				76DE5C5129C2318E00923F0D /* NotesListView */,
 				76DE5C5929C2325700923F0D /* NoteView */,
@@ -1143,7 +1153,6 @@
 				DE231FF52C24B82200CCF303 /* RegexView */,
 				DE22433F2C4065BF007AB5FC /* TransformationsView */,
 				DE2243442C406627007AB5FC /* TransformationView */,
-				DE31A0392DC916F4003D59BA /* ScreenFactory+Extensions.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -1227,6 +1236,26 @@
 				DE32D4622DCDDE5F00BF63E8 /* ImportFieldsView */,
 			);
 			path = ImportContentView;
+			sourceTree = "<group>";
+		};
+		DEE9F8012E8BAE85007137D4 /* FolderPickerView */ = {
+			isa = PBXGroup;
+			children = (
+				DEE9F8062E8D0450007137D4 /* PickedFolder.swift */,
+				DEE9F8022E8BAFE7007137D4 /* FolderPickerViewModel.swift */,
+				DEE9F7F82E8BAD58007137D4 /* FolderPickerView.swift */,
+				DEE9F7FE2E8BAE79007137D4 /* FolderPickerViewCoordinator.swift */,
+			);
+			path = FolderPickerView;
+			sourceTree = "<group>";
+		};
+		DEE9F8052E8C3CE5007137D4 /* ScreenFactory */ = {
+			isa = PBXGroup;
+			children = (
+				7664819029C2110500F0FE1C /* ScreenFactory.swift */,
+				DE31A0392DC916F4003D59BA /* ScreenFactory+Extensions.swift */,
+			);
+			path = ScreenFactory;
 			sourceTree = "<group>";
 		};
 		DEF4B5FA2AC416C000A06A94 /* DebugPanel */ = {
@@ -1442,6 +1471,7 @@
 				7664819E29C2110500F0FE1C /* NotesListViewModel.swift in Sources */,
 				DE5AD4BF2BA5CD8F000CE14E /* NoteViewCoordinator.swift in Sources */,
 				DE2713C32BFB3C1900C378DD /* NoteViewModel+EditNoteViewModel.swift in Sources */,
+				DEE9F8032E8BAFE7007137D4 /* FolderPickerViewModel.swift in Sources */,
 				DEA438212D0486AB00220030 /* ListViewModel.swift in Sources */,
 				DE22433B2C4064C3007AB5FC /* String+RemoveFirstSubstring.swift in Sources */,
 				DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */,
@@ -1468,6 +1498,7 @@
 				DECC4D202E1AF44600378D01 /* FilesRequest.swift in Sources */,
 				DE6336C42E1A8EA2000F16E7 /* ExternalContentRequest.swift in Sources */,
 				DE46B82E2C3C6CD20018EE26 /* TransformConfigView.swift in Sources */,
+				DEE9F7FA2E8BAD58007137D4 /* FolderPickerView.swift in Sources */,
 				DEEF5D8C2C3182A9001D1871 /* String+Variables.swift in Sources */,
 				DE730A112B4D13E3009EA7B3 /* JournalFileManager.swift in Sources */,
 				DED8FE132C1659AB00ACE60F /* SearchTextSource.swift in Sources */,
@@ -1507,6 +1538,7 @@
 				DEE6C09A2D842E2900F4E86C /* ContextProvider.swift in Sources */,
 				766481AA29C2110500F0FE1C /* Journal.xcdatamodeld in Sources */,
 				DEEFC7C42D85D781003F3BA6 /* ServiceLocator+Autowire.swift in Sources */,
+				DEE9F7FF2E8BAE79007137D4 /* FolderPickerViewCoordinator.swift in Sources */,
 				DEB4A6B62CAEA91F00B66184 /* DebugPerfomanceView.swift in Sources */,
 				76DE5C5429C231F000923F0D /* MainListItem.swift in Sources */,
 				DECC4D192E1AD7F100378D01 /* ImportFieldsViewModel.swift in Sources */,
@@ -1522,6 +1554,7 @@
 				DE2713BB2BF9F58200C378DD /* NoteViewModel+AddNoteStrategy.swift in Sources */,
 				DE4E187B2B1A46A70095A389 /* DebugDuplicationViewModel.swift in Sources */,
 				DEEFC7C62D862324003F3BA6 /* ServiceManager.swift in Sources */,
+				DEE9F8072E8D0450007137D4 /* PickedFolder.swift in Sources */,
 				DE8067202E11949F00E0E27D /* PlaceholderTextView.swift in Sources */,
 				DE42CE152D8344B600596DC9 /* MainModule.swift in Sources */,
 				DE1C9A1B2DE109CF00710873 /* FoldersListViewModel+Extensions.swift in Sources */,
@@ -1645,6 +1678,7 @@
 				DEA2F7242DCE5C7F00D9C01F /* ImportFieldsViewCoordinatorProtocol.swift in Sources */,
 				DE069B302D09F5D7000D1E62 /* ScreenFactory+Debug.swift in Sources */,
 				DE79BCD92C4BDDCA0008B98B /* Optional.swift in Sources */,
+				DEE9F8092E8E520D007137D4 /* PickedFolder.swift in Sources */,
 				DECC4D262E1AF8AC00378D01 /* NotesListViewCoordinatorProtocol.swift in Sources */,
 				DE33180E2E25810200E57821 /* PickedNote.swift in Sources */,
 				DE040C872DEDB12400BD99F3 /* ActionLinkViewModel+SchemeListItem.swift in Sources */,
