@@ -22,7 +22,7 @@ struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where Vi
         UnderlyingList<Item, ItemView>(
             items: FetchRequest(fetchRequest: fetchRequest),
             shouldShowLoadingCell: shouldShowLoadingCell,
-            header: viewModel.header,
+            headers: viewModel.headers,
             swipeAction: viewModel.swipeAction,
             onLoadingCellAppear: loadAllItems,
             onTap: viewModel.tap,
@@ -58,7 +58,7 @@ struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where Vi
 private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: View where ItemView.Item == Item {
     @FetchRequest var items: FetchedResults<Item>
     let shouldShowLoadingCell: Bool
-    let header: ListViewHeader?
+    let headers: [ListViewHeader]
     let swipeAction: ListViewSwipeAction<Item>
     let onLoadingCellAppear: () -> Void
     let onTap: (Item) -> Void
@@ -67,7 +67,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
 
     var body: some View {
         List {
-            if let header {
+            ForEach(headers, id: \.title) { header in
                 Button(action: { header.onTap() }, label: {
                     Label(header.title, systemImage: "folder")
                 })

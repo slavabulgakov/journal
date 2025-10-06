@@ -5,7 +5,7 @@ import CoreData
 final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
     var swipeAction: ListViewSwipeAction<Folder> = .none
     var title: String = ""
-    var header: ListViewHeader?
+    var headers: [ListViewHeader] = []
     var viewContext: NSManagedObjectContext { contextProvider.viewContext }
     private let contextProvider: ContextProvider
 

@@ -5,10 +5,15 @@ import Combine
 final class FoldersListViewModel: BaseViewModel, ListViewModel {
     let viewContext: NSManagedObjectContext
     var title: String = "Folders"
-    var header: ListViewHeader? {
-        .init(title: "All notes") {
-            self.coordinator.showAllNotes()
-        }
+    var headers: [ListViewHeader] {
+        [
+            .init(title: "All notes") {
+                self.coordinator.showAllNotes()
+            },
+            .init(title: "Notes") {
+                self.coordinator.showNotesFolder()
+            },
+        ]
     }
     let coordinator: FoldersListViewCoordinator
 

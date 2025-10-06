@@ -5,10 +5,12 @@ import Combine
 final class FolderPickerViewModel: BaseViewModel, ListViewModel {
     let viewContext: NSManagedObjectContext
     var title: String = "Select a Folder"
-    var header: ListViewHeader? {
-        .init(title: "Notes") { [weak self] in
-            self?.coordinator.dismissAndReturn(.notesFolder)
-        }
+    var headers: [ListViewHeader] {
+        [
+            .init(title: "Notes") { [weak self] in
+                self?.coordinator.dismissAndReturn(.notesFolder)
+            }
+        ]
     }
     let coordinator: FolderPickerViewCoordinator
     var swipeAction: ListViewSwipeAction<Folder> = .none

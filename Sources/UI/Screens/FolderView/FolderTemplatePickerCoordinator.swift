@@ -27,10 +27,14 @@ extension FolderTemplatePickerCoordinator: FoldersListViewCoordinator {
     func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {}
 
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeNotesListView(folder, coordinator: self, buttons: [.cancel, .bottomAdd]))
+        navigationController.pushViewController(screenFactory.makeNotesListView(.folder(folder), coordinator: self, buttons: [.cancel, .bottomAdd]))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeNotesListView(nil, coordinator: self, buttons: [.cancel, .bottomAdd]))
+        navigationController.pushViewController(screenFactory.makeNotesListView(.allNotes, coordinator: self, buttons: [.cancel, .bottomAdd]))
+    }
+
+    func showNotesFolder() {
+        navigationController.pushViewController(screenFactory.makeNotesListView(.notes, coordinator: self, buttons: [.cancel, .bottomAdd]))
     }
 }

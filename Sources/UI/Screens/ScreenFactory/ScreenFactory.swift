@@ -10,13 +10,16 @@ struct ScreenFactory {
         self.serviceLocator = serviceLocator
     }
 
-    func makeNotesListView(_ folder: Folder?, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator, buttons: NotesListView.Buttons) -> UIViewController {
-        let factory: SearchNotesFetchRequestFactory = if let folder {
+    func makeNotesListView(_ content: NotesListViewModel.Content, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator, buttons: NotesListView.Buttons) -> UIViewController {
+        let factory: SearchNotesFetchRequestFactory = switch content {
+        case .folder(let folder):
             SearchFolderNotesFetchRequestFactory(folder)
-        } else {
+        case .allNotes:
             SearchAllNotesFetchRequestFactory()
+        case .notes:
+            SearchNotesFolderFetchRequestFactory()
         }
-        let viewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: folder, coordinator)
+        let viewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: content, coordinator)
         let listView = NotesListView(viewModel: viewModel, buttons: buttons)
         return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: factory, coordinator: coordinator)
     }
