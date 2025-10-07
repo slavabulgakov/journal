@@ -69,7 +69,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
         List {
             ForEach(headers, id: \.title) { header in
                 Button(action: { header.onTap() }, label: {
-                    Label(header.title, systemImage: "folder")
+                    Label(header.title, systemImage: header.systemImage)
                 })
             }
             ForEach(items, id: \.objectID) { item in

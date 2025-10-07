@@ -14,7 +14,14 @@ protocol ListViewModel: BaseViewModel {
 
 struct ListViewHeader {
     let title: String
+    let systemImage: String
     let onTap: () -> Void
+
+    init(title: String, systemImage: String = "folder", onTap: @escaping () -> Void) {
+        self.title = title
+        self.systemImage = systemImage
+        self.onTap = onTap
+    }
 }
 
 enum ListViewSwipeAction<Model: NSManagedObject> {

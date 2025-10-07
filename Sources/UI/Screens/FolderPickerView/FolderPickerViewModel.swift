@@ -7,6 +7,14 @@ final class FolderPickerViewModel: BaseViewModel, ListViewModel {
     var title: String = "Select a Folder"
     var headers: [ListViewHeader] {
         [
+            .init(title: "New Folder", systemImage: "folder.badge.plus") { [weak self] in
+                Task {
+                    guard let self, let folderName = await self.coordinator.askFolderName() else { return }
+                    let folder = Folder.insert(into: self.viewContext)
+                    folder.change(title: folderName, template: nil)
+                    self.coordinator.dismissAndReturn(.folder(folder))
+                }
+            },
             .init(title: "Notes") { [weak self] in
                 self?.coordinator.dismissAndReturn(.notesFolder)
             }
