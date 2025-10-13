@@ -1,33 +1,48 @@
 import SwiftUI
 
 struct NotesListView: View {
-    @ObservedObject var viewModel: NotesListViewModel
-    var buttons: Buttons
+    @State private var error: Error? = nil
+    var content: UnderlyingNotesListViewModel.Content
+    var coordinator: NotesListViewCoordinatorProtocol
+    var entityListenersManager: EntityListenersManager
+    var contextProvider: ContextProvider
 
     var body: some View {
-        VStack {
-            ListView<NotesListViewModel, NoteListItemView>(viewModel: viewModel)
-                .toolbar(content: {
-                    ToolbarItem(placement: .navigationBarTrailing) {
-                        if buttons.contains(.add) {
-                            Button("Add", action: viewModel.add)
-                        }
-                        if buttons.contains(.cancel) {
-                            Button("Cancel", action: viewModel.cancel)
-                        }
-                    }
+        UnderlyingNotesListView(
+            content: content,
+            swipeAction: .action(title: "move", systemImage: "folder") { note in
+                move(note)
+            },
+            onTap: coordinator.show,
+            entityListenersManager: entityListenersManager,
+            contextProvider: contextProvider
+        )
+        .toolbar(content: {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Add", action: {
+                    coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
                 })
-            if buttons.contains(.bottomAdd) {
-                Button("Add", action: viewModel.add)
             }
-        }
+        })
+        .errorAlert(error: $error)
     }
 
-    struct Buttons: OptionSet {
-        let rawValue: Int
-
-        static let cancel = Buttons(rawValue: 1 << 0)
-        static let add = Buttons(rawValue: 1 << 1)
-        static let bottomAdd = Buttons(rawValue: 1 << 2)
+    private func move(_ note: Note) {
+        coordinator.showFolderPicker { pickedFolder in
+            let folder: Folder? = switch pickedFolder {
+            case .folder(let folder):
+                folder
+            case .notesFolder:
+                nil
+            }
+            note.changeFolder(to: folder)
+            let viewContext = contextProvider.viewContext
+            do throws(JournalError) {
+                try viewContext.journal.saveIfNeeded()
+            } catch {
+                viewContext.rollback()
+                self.error = error
+            }
+        }
     }
 }

@@ -10,18 +10,10 @@ struct ScreenFactory {
         self.serviceLocator = serviceLocator
     }
 
-    func makeNotesListView(_ content: NotesListViewModel.Content, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator, buttons: NotesListView.Buttons) -> UIViewController {
-        let factory: SearchNotesFetchRequestFactory = switch content {
-        case .folder(let folder):
-            SearchFolderNotesFetchRequestFactory(folder)
-        case .allNotes:
-            SearchAllNotesFetchRequestFactory()
-        case .notes:
-            SearchNotesFolderFetchRequestFactory()
-        }
-        let viewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: content, coordinator)
-        let listView = NotesListView(viewModel: viewModel, buttons: buttons)
-        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: factory, coordinator: coordinator)
+    func makeNotePickerView(_ content: UnderlyingNotesListViewModel.Content, coordinator: NotePickerCoordinator) -> UIViewController {
+        let view = serviceLocator.make(factory: NotePickerView.init, parameters: content, coordinator)
+        let factory = makeSearchNotesFetchRequestFactory(by: content)
+        return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
     }
 
     func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator, buttons: FoldersListView.Buttons) -> UIViewController {
@@ -46,6 +38,17 @@ struct ScreenFactory {
         searchController.searchBar.autocapitalizationType = .none
         searchController.searchResultsUpdater = searchTextSource
         return searchController
+    }
+
+    func makeSearchNotesFetchRequestFactory(by content: UnderlyingNotesListViewModel.Content) -> SearchNotesFetchRequestFactory {
+        switch content {
+        case .folder(let folder):
+            SearchFolderNotesFetchRequestFactory(folder)
+        case .allNotes:
+            SearchAllNotesFetchRequestFactory()
+        case .notes:
+            SearchNotesFolderFetchRequestFactory()
+        }
     }
 
     func makeActionLinkView(mode: ActionLinkViewModel.Mode, coordinator: ActionLinkViewCoordinatorProtocol) -> UIViewController {

@@ -78,15 +78,15 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
 
 extension RootCoordinator: FoldersListViewCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeNotesListView(.folder(folder), coordinator: self, buttons: .add))
+        navigationController.pushViewController(screenFactory.makeNotesListView(.folder(folder), coordinator: self))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeNotesListView(.allNotes, coordinator: self, buttons: .add))
+        navigationController.pushViewController(screenFactory.makeNotesListView(.allNotes, coordinator: self))
     }
 
     func showNotesFolder() {
-        navigationController.pushViewController(screenFactory.makeNotesListView(.notes, coordinator: self, buttons: .add))
+        navigationController.pushViewController(screenFactory.makeNotesListView(.notes, coordinator: self))
     }
 
     func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {
@@ -100,6 +100,10 @@ extension RootCoordinator: FoldersListViewCoordinator {
         })
         childCoordinators.append(coordinator)
         coordinator.start()
+    }
+
+    func dismiss() {
+        log(log: "The method `\(#function)` should be overridden.", type: .error)
     }
 }
 
@@ -121,9 +125,28 @@ extension RootCoordinator: NotesListViewCoordinatorProtocol {
         childCoordinators.append(coordinator)
         coordinator.start()
     }
+
+    func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
+        var coordinator: NoteViewCoordinator!
+        coordinator = NoteViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] note in
+            if let note {
+                onFinish(note)
+            }
+            self?.childCoordinators.removeAll { $0 === coordinator }
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
+    }
 }
 
-extension RootCoordinator: TrashViewCoordinator, SearchViewCoordinator, NoteViewCoordinatorProtocol, ActionLinkViewCoordinatorProtocol {}
+extension RootCoordinator: SearchViewCoordinator {
+    func select(_ note: Note) {
+        show(note)
+    }
+}
+
+extension RootCoordinator: TrashViewCoordinator, NoteViewCoordinatorProtocol, ActionLinkViewCoordinatorProtocol {}
 
 #if DEBUG
 extension RootCoordinator {

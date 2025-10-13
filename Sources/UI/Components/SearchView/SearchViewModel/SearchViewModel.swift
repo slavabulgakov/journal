@@ -49,8 +49,8 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
         }
     }
 
-    func showNote(at index: Int) {
-        coordinator.show(notes[index])
+    func selectNote(at index: Int) {
+        coordinator.select(notes[index])
     }
 
     func title(at index: Int) -> String {

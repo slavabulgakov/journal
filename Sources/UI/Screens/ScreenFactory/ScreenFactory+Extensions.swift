@@ -85,4 +85,16 @@ extension ScreenFactory {
         let view = FolderPickerView(viewModel: viewModel)
         return UIHostingController(rootView: view)
     }
+
+    func makeFolderTemplatePickerView(_ content: UnderlyingNotesListViewModel.Content, coordinator: FolderTemplatePickerCoordinator) -> UIViewController {
+        let view = serviceLocator.make(factory: FolderTemplatePickerView.init, parameters: content, coordinator)
+        let factory = makeSearchNotesFetchRequestFactory(by: content)
+        return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
+    }
+
+    func makeNotesListView(_ content: UnderlyingNotesListViewModel.Content, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: NotesListView.init, parameters: content, coordinator)
+        let factory = makeSearchNotesFetchRequestFactory(by: content)
+        return makeHostingControllerWithSearchBar(listView, title: content.description, factory: factory, coordinator: coordinator)
+    }
 }

@@ -1,8 +1,7 @@
-import SwiftUI
 import CoreData
 import Combine
 
-final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
+final class UnderlyingNotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     enum Content: CustomStringConvertible {
         case folder(Folder)
         case allNotes
@@ -28,28 +27,23 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     @Published var content: Content
     var title: String { content.description }
     var entity: Folder? { content.folder }
-    private let coordinator: NotesListViewCoordinatorProtocol
+    var swipeAction: ListViewSwipeAction<Note>
+    private let onTap: (Note) -> Void
     private var cancellables = [AnyCancellable]()
 
     init(
         content: Content,
-        coordinator: NotesListViewCoordinatorProtocol,
+        swipeAction: ListViewSwipeAction<Note>,
+        onTap: @escaping (Note) -> Void,
         entityListenersManager: EntityListenersManager,
         contextProvider: ContextProvider
     ) {
         viewContext = contextProvider.viewContext
         self.content = content
-        self.coordinator = coordinator
+        self.swipeAction = swipeAction
+        self.onTap = onTap
         super.init()
         entityListenersManager.add(listener: self).store(in: &cancellables)
-    }
-
-    func add() {
-        coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
-    }
-
-    func cancel() {
-        coordinator.dismiss()
     }
 
     func updated(_ folder: Folder) {
@@ -68,7 +62,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     }
 
     func tap(_ note: Note) {
-        coordinator.show(note)
+        onTap(note)
     }
 
     func makeFetchRequest() -> NSFetchRequest<Note> {
@@ -79,24 +73,6 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
             Note.makeDefaultFetchRequest(format: "%K == nil", args: #keyPath(Note.folder))
         case .folder(let folder):
             Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.folder), folder)
-        }
-    }
-
-    func move(_ note: Note) {
-        coordinator.showFolderPicker { pickedFolder in
-            let folder: Folder? = switch pickedFolder {
-            case .folder(let folder):
-                folder
-            case .notesFolder:
-                nil
-            }
-            note.changeFolder(to: folder)
-            do throws(JournalError) {
-                try self.viewContext.journal.saveIfNeeded()
-            } catch {
-                self.viewContext.rollback()
-                self.show(error)
-            }
         }
     }
 }
