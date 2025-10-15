@@ -14,14 +14,14 @@ final class RootCoordinator {
     }
     
     func start() {
-        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListView(coordinator: self)]
+        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListScreen(coordinator: self)]
         navigationController.setViewControllers(stack, animated: false)
     }
     
     func navigate(to note: Note) {
         let stack = [
             screenFactory.makeMainListView(coordinator: self),
-            screenFactory.makeFoldersListView(coordinator: self),
+            screenFactory.makeFoldersListScreen(coordinator: self),
             screenFactory.makeEditNoteView(note, coordinator: self)
         ]
         navigationController.setViewControllers(stack, animated: false)
@@ -44,7 +44,7 @@ final class RootCoordinator {
 
 extension RootCoordinator: MainListViewCoordinator {
     func showFoldersList() {
-        navigationController.pushViewController(screenFactory.makeFoldersListView(coordinator: self))
+        navigationController.pushViewController(screenFactory.makeFoldersListScreen(coordinator: self))
     }
 
     func showActionLinks() {
@@ -76,7 +76,7 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
     }
 }
 
-extension RootCoordinator: FoldersListViewCoordinator {
+extension RootCoordinator: FoldersListScreenCoordinator {
     func showNotes(for folder: Folder) {
         navigationController.pushViewController(screenFactory.makeNotesListScreen(.folder(folder), coordinator: self))
     }

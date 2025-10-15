@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct FoldersListView: View {
-    var coordinator: FoldersListViewCoordinator
+struct FoldersListScreen: View {
+    var coordinator: FoldersListScreenCoordinator
     var contextProvider: ContextProvider
 
     var body: some View {

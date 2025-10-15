@@ -16,8 +16,8 @@ struct ScreenFactory {
         return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
     }
 
-    func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator) -> UIViewController {
-        let listView = serviceLocator.make(factory: FoldersListView.init, parameters: coordinator)
+    func makeFoldersListScreen(coordinator: FoldersListScreenCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: FoldersListScreen.init, parameters: coordinator)
         return makeHostingControllerWithSearchBar(listView, title: "Folders", factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
     }
 

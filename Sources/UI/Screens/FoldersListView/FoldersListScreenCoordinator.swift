@@ -1,5 +1,5 @@
 @MainActor
-protocol FoldersListViewCoordinator {
+protocol FoldersListScreenCoordinator {
     func showNotes(for folder: Folder)
     func showAllNotes()
     func showNotesFolder()
