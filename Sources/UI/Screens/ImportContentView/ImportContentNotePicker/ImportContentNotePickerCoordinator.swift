@@ -9,7 +9,7 @@ final class ImportContentNotePickerCoordinator {
     private let onFinish: (PickedNote?) -> Void
     private weak var сontainer: ImportContentContainer?
     private lazy var notePickerViewController = {
-        let vc = screenFactory.makeImportContentNotePickerFoldersListView(coordinator: self)
+        let vc = screenFactory.makeImportContentNotePickerFoldersListScreen(coordinator: self)
         return UINavigationController(rootViewController: vc)
     }()
 
@@ -31,15 +31,15 @@ final class ImportContentNotePickerCoordinator {
 
 extension ImportContentNotePickerCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeImportContentNotesListView(.folder(folder), coordinator: self))
+        navigationController.pushViewController(screenFactory.makeImportContentNotesListScreen(.folder(folder), coordinator: self))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeImportContentNotesListView(.allNotes, coordinator: self))
+        navigationController.pushViewController(screenFactory.makeImportContentNotesListScreen(.allNotes, coordinator: self))
     }
 
     func showNotesFolder() {
-        navigationController.pushViewController(screenFactory.makeImportContentNotesListView(.notes, coordinator: self))
+        navigationController.pushViewController(screenFactory.makeImportContentNotesListScreen(.notes, coordinator: self))
     }
 }
 

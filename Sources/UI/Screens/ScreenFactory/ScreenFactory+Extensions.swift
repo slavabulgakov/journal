@@ -85,20 +85,20 @@ extension ScreenFactory {
         return UIHostingController(rootView: view)
     }
 
-    func makeFolderTemplatePickerNotesListView(_ content: UnderlyingNotesListViewModel.Content, coordinator: FolderTemplatePickerCoordinator) -> UIViewController {
-        let view = serviceLocator.make(factory: FolderTemplatePicker.NotesListView.init, parameters: content, coordinator)
+    func makeFolderTemplatePickerNotesListScreen(_ content: NotesListViewModel.Content, coordinator: FolderTemplatePickerCoordinator) -> UIViewController {
+        let view = serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: content, coordinator)
         let factory = makeSearchNotesFetchRequestFactory(by: content)
         return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
     }
 
-    func makeNotesListScreen(_ content: UnderlyingNotesListViewModel.Content, coordinator: NotesListScreenCoordinator & SearchViewCoordinator) -> UIViewController {
+    func makeNotesListScreen(_ content: NotesListViewModel.Content, coordinator: NotesListScreenCoordinator & SearchViewCoordinator) -> UIViewController {
         let listView = serviceLocator.make(factory: NotesListScreen.init, parameters: content, coordinator)
         let factory = makeSearchNotesFetchRequestFactory(by: content)
         return makeHostingControllerWithSearchBar(listView, title: content.description, factory: factory, coordinator: coordinator)
     }
 
-    func makeFolderTemplatePickerFoldersListView(coordinator: FolderTemplatePickerCoordinator & SearchViewCoordinator) -> UIViewController {
-        let listView = serviceLocator.make(factory: FolderTemplatePicker.FoldersListView.init, parameters: coordinator)
+    func makeFolderTemplatePickerFoldersListScreen(coordinator: FolderTemplatePickerCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: FolderTemplatePicker.FoldersListScreen.init, parameters: coordinator)
         return makeHostingControllerWithSearchBar(listView, title: "Folders", factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
     }
 }

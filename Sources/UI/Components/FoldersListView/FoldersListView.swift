@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct UnderlyingFoldersListView: View {
-    @StateObject var viewModel: UnderlyingFoldersListViewModel
+struct FoldersListView: View {
+    @StateObject var viewModel: FoldersListViewModel
 
     init(
         swipeAction: ListViewSwipeAction<Folder>,
@@ -10,7 +10,7 @@ struct UnderlyingFoldersListView: View {
         onTap: @escaping (Folder) -> Void,
         contextProvider: ContextProvider
     ) {
-        let vm = UnderlyingFoldersListViewModel(
+        let vm = FoldersListViewModel(
             swipeAction: swipeAction,
             onTap: onTap,
             title: title,
@@ -39,6 +39,6 @@ struct UnderlyingFoldersListView: View {
     }
 
     var body: some View {
-        ListView<UnderlyingFoldersListViewModel, FolderListItemView>(viewModel: viewModel)
+        ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
     }
 }

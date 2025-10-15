@@ -5,7 +5,7 @@ struct FoldersListScreen: View {
     var contextProvider: ContextProvider
 
     var body: some View {
-        UnderlyingFoldersListView(
+        FoldersListView(
             swipeAction: .action(title: "Edit", systemImage: "pencil", action: { [coordinator] folder in
                 coordinator.showSettings(for: folder, onFinish: { _ in })
             }),

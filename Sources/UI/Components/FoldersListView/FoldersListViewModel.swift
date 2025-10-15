@@ -1,6 +1,6 @@
 import CoreData
 
-final class UnderlyingFoldersListViewModel: BaseViewModel, ListViewModel {
+final class FoldersListViewModel: BaseViewModel, ListViewModel {
     let viewContext: NSManagedObjectContext
     let title: String
     let headers: [ListViewHeader]

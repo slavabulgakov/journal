@@ -10,8 +10,8 @@ struct ScreenFactory {
         self.serviceLocator = serviceLocator
     }
 
-    func makeImportContentNotesListView(_ content: UnderlyingNotesListViewModel.Content, coordinator: ImportContentNotePickerCoordinator) -> UIViewController {
-        let view = serviceLocator.make(factory: ImportContentNotePicker.NotesListView.init, parameters: content, coordinator)
+    func makeImportContentNotesListScreen(_ content: NotesListViewModel.Content, coordinator: ImportContentNotePickerCoordinator) -> UIViewController {
+        let view = serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: content, coordinator)
         let factory = makeSearchNotesFetchRequestFactory(by: content)
         return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
     }
@@ -21,8 +21,8 @@ struct ScreenFactory {
         return makeHostingControllerWithSearchBar(listView, title: "Folders", factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
     }
 
-    func makeImportContentNotePickerFoldersListView(coordinator: ImportContentNotePickerCoordinator & SearchViewCoordinator) -> UIViewController {
-        let listView = serviceLocator.make(factory: ImportContentNotePicker.FoldersListView.init, parameters: coordinator)
+    func makeImportContentNotePickerFoldersListScreen(coordinator: ImportContentNotePickerCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: ImportContentNotePicker.FoldersListScreen.init, parameters: coordinator)
         return makeHostingControllerWithSearchBar(listView, title: "Folders", factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
     }
 
@@ -44,7 +44,7 @@ struct ScreenFactory {
         return searchController
     }
 
-    func makeSearchNotesFetchRequestFactory(by content: UnderlyingNotesListViewModel.Content) -> SearchNotesFetchRequestFactory {
+    func makeSearchNotesFetchRequestFactory(by content: NotesListViewModel.Content) -> SearchNotesFetchRequestFactory {
         switch content {
         case .folder(let folder):
             SearchFolderNotesFetchRequestFactory(folder)

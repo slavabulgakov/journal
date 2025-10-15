@@ -5,7 +5,7 @@ struct FolderPickerView: View {
     var contextProvider: ContextProvider
 
     var body: some View {
-        UnderlyingFoldersListView(
+        FoldersListView(
             swipeAction: .none,
             headers: makeHeaders(),
             title: "Select a Folder",

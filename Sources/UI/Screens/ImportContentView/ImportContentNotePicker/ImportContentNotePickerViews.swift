@@ -1,12 +1,12 @@
 import SwiftUI
 
 enum ImportContentNotePicker {
-    struct FoldersListView: View {
+    struct FoldersListScreen: View {
         var coordinator: ImportContentNotePickerCoordinator
         var contextProvider: ContextProvider
 
         var body: some View {
-            UnderlyingFoldersListView(
+            FoldersListView(
                 swipeAction: .none,
                 onTap: coordinator.showNotes,
                 onTapAllNotes: coordinator.showAllNotes,
@@ -29,15 +29,15 @@ enum ImportContentNotePicker {
         }
     }
 
-    struct NotesListView: View {
-        var content: UnderlyingNotesListViewModel.Content
+    struct NotesListScreen: View {
+        var content: NotesListViewModel.Content
         var coordinator: ImportContentNotePickerCoordinator
         var entityListenersManager: EntityListenersManager
         var contextProvider: ContextProvider
 
         var body: some View {
             VStack {
-                UnderlyingNotesListView(
+                NotesListView(
                     content: content,
                     swipeAction: .none,
                     onTap: coordinator.select,

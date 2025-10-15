@@ -1,7 +1,7 @@
 import CoreData
 import Combine
 
-final class UnderlyingNotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
+final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     enum Content: CustomStringConvertible {
         case folder(Folder)
         case allNotes

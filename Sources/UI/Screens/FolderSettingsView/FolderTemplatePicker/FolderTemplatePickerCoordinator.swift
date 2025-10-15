@@ -9,7 +9,7 @@ final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
     }
 
     func start() {
-        let vc = screenFactory.makeFolderTemplatePickerFoldersListView(coordinator: self)
+        let vc = screenFactory.makeFolderTemplatePickerFoldersListScreen(coordinator: self)
         super.start(vc: vc)
     }
 }
@@ -22,14 +22,14 @@ extension FolderTemplatePickerCoordinator: SearchViewCoordinator {
 
 extension FolderTemplatePickerCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeFolderTemplatePickerNotesListView(.folder(folder), coordinator: self))
+        navigationController.pushViewController(screenFactory.makeFolderTemplatePickerNotesListScreen(.folder(folder), coordinator: self))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeFolderTemplatePickerNotesListView(.allNotes, coordinator: self))
+        navigationController.pushViewController(screenFactory.makeFolderTemplatePickerNotesListScreen(.allNotes, coordinator: self))
     }
 
     func showNotesFolder() {
-        navigationController.pushViewController(screenFactory.makeFolderTemplatePickerNotesListView(.notes, coordinator: self))
+        navigationController.pushViewController(screenFactory.makeFolderTemplatePickerNotesListScreen(.notes, coordinator: self))
     }
 }

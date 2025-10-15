@@ -1,16 +1,16 @@
 import SwiftUI
 
-struct UnderlyingNotesListView: View {
-    @StateObject var viewModel: UnderlyingNotesListViewModel
+struct NotesListView: View {
+    @StateObject var viewModel: NotesListViewModel
 
     init(
-        content: UnderlyingNotesListViewModel.Content,
+        content: NotesListViewModel.Content,
         swipeAction: ListViewSwipeAction<Note>,
         onTap: @escaping (Note) -> Void,
         entityListenersManager: EntityListenersManager,
         contextProvider: ContextProvider
     ) {
-        let vm = UnderlyingNotesListViewModel(
+        let vm = NotesListViewModel(
             content: content,
             swipeAction: swipeAction,
             onTap: onTap,
@@ -21,6 +21,6 @@ struct UnderlyingNotesListView: View {
     }
 
     var body: some View {
-        ListView<UnderlyingNotesListViewModel, NoteListItemView>(viewModel: viewModel)
+        ListView<NotesListViewModel, NoteListItemView>(viewModel: viewModel)
     }
 }

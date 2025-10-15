@@ -2,13 +2,13 @@ import SwiftUI
 
 struct NotesListScreen: View {
     @State private var error: Error? = nil
-    var content: UnderlyingNotesListViewModel.Content
+    var content: NotesListViewModel.Content
     var coordinator: NotesListScreenCoordinator
     var entityListenersManager: EntityListenersManager
     var contextProvider: ContextProvider
 
     var body: some View {
-        UnderlyingNotesListView(
+        NotesListView(
             content: content,
             swipeAction: .action(title: "move", systemImage: "folder") { note in
                 move(note)
