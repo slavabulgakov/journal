@@ -91,8 +91,8 @@ extension ScreenFactory {
         return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
     }
 
-    func makeNotesListView(_ content: UnderlyingNotesListViewModel.Content, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator) -> UIViewController {
-        let listView = serviceLocator.make(factory: NotesListView.init, parameters: content, coordinator)
+    func makeNotesListScreen(_ content: UnderlyingNotesListViewModel.Content, coordinator: NotesListScreenCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: NotesListScreen.init, parameters: content, coordinator)
         let factory = makeSearchNotesFetchRequestFactory(by: content)
         return makeHostingControllerWithSearchBar(listView, title: content.description, factory: factory, coordinator: coordinator)
     }

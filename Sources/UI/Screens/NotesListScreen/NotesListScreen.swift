@@ -1,9 +1,9 @@
 import SwiftUI
 
-struct NotesListView: View {
+struct NotesListScreen: View {
     @State private var error: Error? = nil
     var content: UnderlyingNotesListViewModel.Content
-    var coordinator: NotesListViewCoordinatorProtocol
+    var coordinator: NotesListScreenCoordinator
     var entityListenersManager: EntityListenersManager
     var contextProvider: ContextProvider
 

@@ -78,15 +78,15 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
 
 extension RootCoordinator: FoldersListViewCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeNotesListView(.folder(folder), coordinator: self))
+        navigationController.pushViewController(screenFactory.makeNotesListScreen(.folder(folder), coordinator: self))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeNotesListView(.allNotes, coordinator: self))
+        navigationController.pushViewController(screenFactory.makeNotesListScreen(.allNotes, coordinator: self))
     }
 
     func showNotesFolder() {
-        navigationController.pushViewController(screenFactory.makeNotesListView(.notes, coordinator: self))
+        navigationController.pushViewController(screenFactory.makeNotesListScreen(.notes, coordinator: self))
     }
 
     func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {
@@ -107,7 +107,7 @@ extension RootCoordinator: FoldersListViewCoordinator {
     }
 }
 
-extension RootCoordinator: NotesListViewCoordinatorProtocol {
+extension RootCoordinator: NotesListScreenCoordinator {
     func show(_ note: Note) {
         let vc = screenFactory.makeEditNoteView(note, coordinator: self)
         navigationController.pushViewController(vc)
