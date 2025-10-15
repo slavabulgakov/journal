@@ -1,15 +1,15 @@
 import CoreData
 
-final class FolderViewModel: BaseViewModel {
+final class FolderSettingsViewModel: BaseViewModel {
     @Published var folderName: String
     var templateName: String { template?.title ?? "No template" }
     var isRemoveTemplateButtonShown: Bool { template != nil }
-    private let coordinator: FolderViewCoordinator
+    private let coordinator: FolderSettingsViewCoordinator
     private let viewContext: NSManagedObjectContext
     private var folder: Folder?
     @Published var template: Note?
 
-    init(coordinator: FolderViewCoordinator, folder: Folder?, contextProvider: ContextProvider) {
+    init(coordinator: FolderSettingsViewCoordinator, folder: Folder?, contextProvider: ContextProvider) {
         viewContext = contextProvider.viewContext
         self.coordinator = coordinator
         self.folder = folder

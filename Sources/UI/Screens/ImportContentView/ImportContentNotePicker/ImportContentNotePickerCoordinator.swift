@@ -1,7 +1,7 @@
 import UIKit
 
 @MainActor
-final class NotePickerCoordinator {
+final class ImportContentNotePickerCoordinator {
     let screenFactory: ScreenFactory
     var navigationController: UINavigationController {
         notePickerViewController
@@ -9,7 +9,7 @@ final class NotePickerCoordinator {
     private let onFinish: (PickedNote?) -> Void
     private weak var сontainer: ImportContentContainer?
     private lazy var notePickerViewController = {
-        let vc = screenFactory.makeFoldersListView(coordinator: self, buttons: [.back, .cancel])
+        let vc = screenFactory.makeImportContentNotePickerFoldersListView(coordinator: self)
         return UINavigationController(rootViewController: vc)
     }()
 
@@ -29,23 +29,21 @@ final class NotePickerCoordinator {
     }
 }
 
-extension NotePickerCoordinator: FoldersListViewCoordinator {
-    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {}
-
+extension ImportContentNotePickerCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeNotePickerView(.folder(folder), coordinator: self))
+        navigationController.pushViewController(screenFactory.makeImportContentNotesListView(.folder(folder), coordinator: self))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeNotePickerView(.allNotes, coordinator: self))
+        navigationController.pushViewController(screenFactory.makeImportContentNotesListView(.allNotes, coordinator: self))
     }
 
     func showNotesFolder() {
-        navigationController.pushViewController(screenFactory.makeNotePickerView(.notes, coordinator: self))
+        navigationController.pushViewController(screenFactory.makeImportContentNotesListView(.notes, coordinator: self))
     }
 }
 
-extension NotePickerCoordinator: SearchViewCoordinator {
+extension ImportContentNotePickerCoordinator: SearchViewCoordinator {
     func select(_ note: Note) {
         onFinish(.note(note))
     }

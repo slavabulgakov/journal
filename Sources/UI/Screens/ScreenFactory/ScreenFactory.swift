@@ -10,16 +10,20 @@ struct ScreenFactory {
         self.serviceLocator = serviceLocator
     }
 
-    func makeNotePickerView(_ content: UnderlyingNotesListViewModel.Content, coordinator: NotePickerCoordinator) -> UIViewController {
-        let view = serviceLocator.make(factory: NotePickerView.init, parameters: content, coordinator)
+    func makeImportContentNotesListView(_ content: UnderlyingNotesListViewModel.Content, coordinator: ImportContentNotePickerCoordinator) -> UIViewController {
+        let view = serviceLocator.make(factory: ImportContentNotePicker.NotesListView.init, parameters: content, coordinator)
         let factory = makeSearchNotesFetchRequestFactory(by: content)
         return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
     }
 
-    func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator, buttons: FoldersListView.Buttons) -> UIViewController {
-        let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
-        let listView = FoldersListView(viewModel: viewModel, buttons: buttons)
-        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
+    func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: FoldersListView.init, parameters: coordinator)
+        return makeHostingControllerWithSearchBar(listView, title: "Folders", factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
+    }
+
+    func makeImportContentNotePickerFoldersListView(coordinator: ImportContentNotePickerCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: ImportContentNotePicker.FoldersListView.init, parameters: coordinator)
+        return makeHostingControllerWithSearchBar(listView, title: "Folders", factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
     }
 
     func makeHostingControllerWithSearchBar(_ view: some View, title: String, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UIViewController {

@@ -14,14 +14,14 @@ final class RootCoordinator {
     }
     
     func start() {
-        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListView(coordinator: self, buttons: .add)]
+        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListView(coordinator: self)]
         navigationController.setViewControllers(stack, animated: false)
     }
     
     func navigate(to note: Note) {
         let stack = [
             screenFactory.makeMainListView(coordinator: self),
-            screenFactory.makeFoldersListView(coordinator: self, buttons: .add),
+            screenFactory.makeFoldersListView(coordinator: self),
             screenFactory.makeEditNoteView(note, coordinator: self)
         ]
         navigationController.setViewControllers(stack, animated: false)
@@ -44,7 +44,7 @@ final class RootCoordinator {
 
 extension RootCoordinator: MainListViewCoordinator {
     func showFoldersList() {
-        navigationController.pushViewController(screenFactory.makeFoldersListView(coordinator: self, buttons: .add))
+        navigationController.pushViewController(screenFactory.makeFoldersListView(coordinator: self))
     }
 
     func showActionLinks() {
@@ -89,9 +89,9 @@ extension RootCoordinator: FoldersListViewCoordinator {
         navigationController.pushViewController(screenFactory.makeNotesListView(.notes, coordinator: self))
     }
 
-    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {
-        var coordinator: FolderViewCoordinator!
-        coordinator = FolderViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] folder in
+    func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {
+        var coordinator: FolderSettingsViewCoordinator!
+        coordinator = FolderSettingsViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] folder in
             if let folder {
                 onFinish(folder)
             }
