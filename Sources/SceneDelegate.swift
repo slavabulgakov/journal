@@ -30,7 +30,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         let nc = UINavigationController()
-        nc.navigationBar.prefersLargeTitles = true
         coordinator = serviceManager.make(factory: RootCoordinator.init, parameters: nc)
         coordinator.start()
         let window = JournalWindow(windowScene: windowScene)

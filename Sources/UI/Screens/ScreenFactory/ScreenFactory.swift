@@ -65,7 +65,6 @@ struct ScreenFactory {
         let viewModel = serviceLocator.make(factory: ImportFieldsViewModel.init, parameters: coodinator)
         let vc = UIHostingController(rootView: ImportFieldsView(viewModel: viewModel), title: "Journal")
         let nc = UINavigationController(rootViewController: vc)
-        nc.navigationBar.prefersLargeTitles = true
         return nc
     }
 
