@@ -1,18 +1,23 @@
 import SwiftUI
 import CoreData
 
-struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where ViewModel.Model == ItemView.Item {
-    typealias Item = ViewModel.Model
-    @ObservedObject var viewModel: ViewModel
+struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObject {
+    typealias Item = ItemView.Item
     @State private var fetchLimit = 1000
     @State private var hasFetchLimitReached = false
+    var makeFetchRequest: () -> NSFetchRequest<Item>
+    var headers: [ListViewHeader]
+    var swipeAction: ListViewSwipeAction<Item>
+    var onTap: (Item) -> Void
+    var onDelete: (Item) -> Void
+    var viewContext: NSManagedObjectContext
 
     private var shouldShowLoadingCell: Bool {
         fetchLimit > 0 && hasFetchLimitReached
     }
 
     private var fetchRequest: NSFetchRequest<Item> {
-        let request = viewModel.makeFetchRequest()
+        let request = makeFetchRequest()
         request.includesPropertyValues = false
         request.fetchLimit = fetchLimit
         return request
@@ -22,16 +27,14 @@ struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where Vi
         UnderlyingList<Item, ItemView>(
             items: FetchRequest(fetchRequest: fetchRequest),
             shouldShowLoadingCell: shouldShowLoadingCell,
-            headers: viewModel.headers,
-            swipeAction: viewModel.swipeAction,
+            headers: headers,
+            swipeAction: swipeAction,
             onLoadingCellAppear: loadAllItems,
-            onTap: viewModel.tap,
-            onDelete: viewModel.delete,
+            onTap: onTap,
+            onDelete: onDelete,
             onItemsCountUpdated: updateItemsCount
         )
-        .environment(\.managedObjectContext, viewModel.viewContext)
-        .navigationTitle(viewModel.title)
-        .errorAlert(error: $viewModel.error)
+        .environment(\.managedObjectContext, viewContext)
     }
 
     private func loadAllItems() {
@@ -42,16 +45,6 @@ struct ListView<ViewModel: ListViewModel, ItemView: ListItemView>: View where Vi
         if fetchLimit > 0 {
             hasFetchLimitReached = count >= fetchLimit
         }
-    }
-
-    func withAddToolbarButton(onTap: @escaping () -> Void) -> some View {
-        withToolbarButton(title: "Add", onTap: onTap)
-    }
-
-    func withToolbarButton(title: String, onTap: @escaping () -> Void) -> some View {
-        toolbar(content: {
-            Button(title, action: onTap)
-        })
     }
 }
 

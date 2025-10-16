@@ -3,7 +3,7 @@ import SwiftUI
 extension ScreenFactory {
     func makeTrashView(coordinator: TrashViewCoordinator & SearchViewCoordinator) -> UIViewController {
         let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
-        let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
+        let listView = TrashView(viewModel: viewModel)
         let factory = SearchTrashNotesFetchRequestFactory()
         return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: factory, coordinator: coordinator)
     }
@@ -16,8 +16,7 @@ extension ScreenFactory {
 
     func makeActionLinksView(coordinator: ActionLinksListViewCoordinator) -> UIViewController {
         let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: coordinator)
-        let view = ListView<ActionLinksListViewModel, ActionLinkListItemView>(viewModel: viewModel)
-            .withAddToolbarButton(onTap: viewModel.add)
+        let view = ActionLinksListView(viewModel: viewModel)
         return UIHostingController(rootView: view, title: viewModel.title)
     }
 

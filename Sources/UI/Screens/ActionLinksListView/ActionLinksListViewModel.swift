@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreData
 
-final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
+final class ActionLinksListViewModel: BaseViewModel {
     let viewContext: NSManagedObjectContext
     let title: String = "ActionLinksListViewModel"
     let headers: [ListViewHeader] = []

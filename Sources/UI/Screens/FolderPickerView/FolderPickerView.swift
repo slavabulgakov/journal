@@ -8,7 +8,6 @@ struct FolderPickerView: View {
         FoldersListView(
             swipeAction: .none,
             headers: makeHeaders(),
-            title: "Select a Folder",
             onTap: { coordinator.dismissAndReturn(.folder($0)) },
             contextProvider: contextProvider
         )
@@ -17,6 +16,7 @@ struct FolderPickerView: View {
                 Button("Cancel", action: coordinator.dismiss)
             }
         })
+        .navigationTitle("Select a Folder")
     }
 
     private func makeHeaders() -> [ListViewHeader] {
@@ -30,7 +30,7 @@ struct FolderPickerView: View {
                     coordinator.dismissAndReturn(.folder(folder))
                 }
             },
-            .init(title: "Notes") {
+            .makeFolderHeader(title: "Notes") {
                 coordinator.dismissAndReturn(.notesFolder)
             }
         ]

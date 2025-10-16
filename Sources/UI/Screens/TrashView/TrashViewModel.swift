@@ -1,7 +1,6 @@
 import CoreData
 
-final class TrashViewModel: BaseViewModel, ListViewModel {
-    let headers: [ListViewHeader] = []
+final class TrashViewModel: BaseViewModel {
     let title: String = "Trash"
     var viewContext: NSManagedObjectContext { contextProvider.viewContext }
     var swipeAction: ListViewSwipeAction<Note> {

@@ -1,7 +1,7 @@
 import CoreData
 import Combine
 
-final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
+final class NotesListViewModel: BaseViewModel, EntityListener {
     enum Content: CustomStringConvertible {
         case folder(Folder)
         case allNotes
@@ -29,7 +29,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
     var entity: Folder? { content.folder }
     var swipeAction: ListViewSwipeAction<Note>
     private let onTap: (Note) -> Void
-    private var cancellables = [AnyCancellable]()
+    private var cancellable: AnyCancellable?
 
     init(
         content: Content,
@@ -43,7 +43,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener, ListViewModel {
         self.swipeAction = swipeAction
         self.onTap = onTap
         super.init()
-        entityListenersManager.add(listener: self).store(in: &cancellables)
+        cancellable = entityListenersManager.add(listener: self)
     }
 
     func updated(_ folder: Folder) {

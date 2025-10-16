@@ -2,19 +2,29 @@
 import SwiftUI
 import CoreData
 
-final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
-    var swipeAction: ListViewSwipeAction<Folder> = .none
-    var title: String = ""
-    var headers: [ListViewHeader] = []
+struct DebugDuplicationView: View {
     var viewContext: NSManagedObjectContext { contextProvider.viewContext }
-    private let contextProvider: ContextProvider
+    var contextProvider: ContextProvider
 
-    init(_ contextProvider: ContextProvider) {
-        self.contextProvider = contextProvider
-        super.init()
+    var body: some View {
+        ListView<DebugDuplicationListItemView>(
+            makeFetchRequest: makeFetchRequest,
+            headers: [],
+            swipeAction: .none,
+            onTap: { _ in },
+            onDelete: { _ in },
+            viewContext: viewContext
+        )
+        .toolbar(content: {
+            Button("Generate", action: generate)
+        })
     }
-    
-    func generate() {
+
+    private func makeFetchRequest() -> NSFetchRequest<Folder> {
+        Folder.makeDefaultFetchRequest()
+    }
+
+    private func generate() {
         var notes = [Note]()
         var folders = [Folder]()
         let foldersMaxNumber = 20
@@ -46,14 +56,6 @@ final class DebugDuplicationViewModel: BaseViewModel, ListViewModel {
         let count = "\(max)".count
         let zeros = (0 ..< (count - "\(index)".count)).map({ _ in "0" }).joined()
         return "\(zeros)\(index)"
-    }
-
-    func tap(_ model: Folder) {}
-
-    func delete(_ model: Folder) {}
-
-    func makeFetchRequest() -> NSFetchRequest<Folder> {
-        Folder.makeDefaultFetchRequest()
     }
 }
 #endif

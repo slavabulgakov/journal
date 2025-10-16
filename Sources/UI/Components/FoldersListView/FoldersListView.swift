@@ -1,25 +1,42 @@
 import SwiftUI
+import CoreData
 
 struct FoldersListView: View {
-    @StateObject var viewModel: FoldersListViewModel
+    @State private var error: Error? = nil
+    var swipeAction: ListViewSwipeAction<Folder>
+    var headers: [ListViewHeader]
+    var onTap: (Folder) -> Void
+    var contextProvider: ContextProvider
 
-    init(
-        swipeAction: ListViewSwipeAction<Folder>,
-        headers: [ListViewHeader],
-        title: String = "Folders",
-        onTap: @escaping (Folder) -> Void,
-        contextProvider: ContextProvider
-    ) {
-        let vm = FoldersListViewModel(
+    var body: some View {
+        ListView<FolderListItemView>(
+            makeFetchRequest: makeFetchRequest,
+            headers: headers,
             swipeAction: swipeAction,
             onTap: onTap,
-            title: title,
-            headers: headers,
-            contextProvider: contextProvider
+            onDelete: delete,
+            viewContext: contextProvider.viewContext
         )
-        _viewModel = StateObject(wrappedValue: vm)
+        .errorAlert(error: $error)
     }
 
+    private func makeFetchRequest() -> NSFetchRequest<Folder> {
+        Folder.makeDefaultFetchRequest()
+    }
+
+    private func delete(_ folder: Folder) {
+        let viewContext = contextProvider.viewContext
+        viewContext.delete(folder)
+        do throws(JournalError) {
+            try viewContext.journal.saveIfNeeded()
+        } catch {
+            viewContext.rollback()
+            self.error = error
+        }
+    }
+}
+
+extension FoldersListView {
     init(
         swipeAction: ListViewSwipeAction<Folder>,
         onTap: @escaping (Folder) -> Void,
@@ -28,17 +45,13 @@ struct FoldersListView: View {
         contextProvider: ContextProvider
     ) {
         let headers: [ListViewHeader] = [
-            .init(title: "All notes") {
+            .makeFolderHeader(title: "All notes") {
                 onTapAllNotes()
             },
-            .init(title: "Notes") {
+            .makeFolderHeader(title: "Notes") {
                 onTapNotes()
             },
         ]
         self.init(swipeAction: swipeAction, headers: headers, onTap: onTap, contextProvider: contextProvider)
-    }
-
-    var body: some View {
-        ListView<FoldersListViewModel, FolderListItemView>(viewModel: viewModel)
     }
 }

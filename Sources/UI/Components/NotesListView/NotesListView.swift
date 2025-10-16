@@ -21,6 +21,15 @@ struct NotesListView: View {
     }
 
     var body: some View {
-        ListView<NotesListViewModel, NoteListItemView>(viewModel: viewModel)
+        ListView<NoteListItemView>(
+            makeFetchRequest: viewModel.makeFetchRequest,
+            headers: viewModel.headers,
+            swipeAction: viewModel.swipeAction,
+            onTap: viewModel.tap,
+            onDelete: viewModel.delete,
+            viewContext: viewModel.viewContext
+        )
+        .navigationTitle(viewModel.title)
+        .errorAlert(error: $viewModel.error)
     }
 }
