@@ -10,21 +10,20 @@ struct ScreenFactory {
         self.serviceLocator = serviceLocator
     }
 
-    func makeNotesListView(_ folder: Folder?, coordinator: NotesListViewCoordinatorProtocol & SearchViewCoordinator, buttons: NotesListView.Buttons) -> UIViewController {
-        let factory: SearchNotesFetchRequestFactory = if let folder {
-            SearchFolderNotesFetchRequestFactory(folder)
-        } else {
-            SearchAllNotesFetchRequestFactory()
-        }
-        let viewModel = serviceLocator.make(factory: NotesListViewModel.init, parameters: folder, coordinator)
-        let listView = NotesListView(viewModel: viewModel, buttons: buttons)
-        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: factory, coordinator: coordinator)
+    func makeImportContentNotesListScreen(_ content: NotesListViewModel.Content, coordinator: ImportContentNotePickerCoordinator) -> UIViewController {
+        let view = serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: content, coordinator)
+        let factory = makeSearchNotesFetchRequestFactory(by: content)
+        return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
     }
 
-    func makeFoldersListView(coordinator: FoldersListViewCoordinator & SearchViewCoordinator, buttons: FoldersListView.Buttons) -> UIViewController {
-        let viewModel = serviceLocator.make(factory: FoldersListViewModel.init, parameters: coordinator)
-        let listView = FoldersListView(viewModel: viewModel, buttons: buttons)
-        return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
+    func makeFoldersListScreen(coordinator: FoldersListScreenCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: FoldersListScreen.init, parameters: coordinator)
+        return makeHostingControllerWithSearchBar(listView, title: "Folders", factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
+    }
+
+    func makeImportContentNotePickerFoldersListScreen(coordinator: ImportContentNotePickerCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: ImportContentNotePicker.FoldersListScreen.init, parameters: coordinator)
+        return makeHostingControllerWithSearchBar(listView, title: "Folders", factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
     }
 
     func makeHostingControllerWithSearchBar(_ view: some View, title: String, factory: some SearchNotesFetchRequestFactory, coordinator: SearchViewCoordinator) -> UIViewController {
@@ -45,6 +44,17 @@ struct ScreenFactory {
         return searchController
     }
 
+    func makeSearchNotesFetchRequestFactory(by content: NotesListViewModel.Content) -> SearchNotesFetchRequestFactory {
+        switch content {
+        case .folder(let folder):
+            SearchFolderNotesFetchRequestFactory(folder)
+        case .allNotes:
+            SearchAllNotesFetchRequestFactory()
+        case .notes:
+            SearchNotesFolderFetchRequestFactory()
+        }
+    }
+
     func makeActionLinkView(mode: ActionLinkViewModel.Mode, coordinator: ActionLinkViewCoordinatorProtocol) -> UIViewController {
         let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: mode, coordinator)
         let view = ActionLinkView(viewModel: viewModel)
@@ -55,7 +65,6 @@ struct ScreenFactory {
         let viewModel = serviceLocator.make(factory: ImportFieldsViewModel.init, parameters: coodinator)
         let vc = UIHostingController(rootView: ImportFieldsView(viewModel: viewModel), title: "Journal")
         let nc = UINavigationController(rootViewController: vc)
-        nc.navigationBar.prefersLargeTitles = true
         return nc
     }
 

@@ -3,21 +3,20 @@ import SwiftUI
 extension ScreenFactory {
     func makeTrashView(coordinator: TrashViewCoordinator & SearchViewCoordinator) -> UIViewController {
         let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
-        let listView = ListView<TrashViewModel, TrashListItemView>(viewModel: viewModel)
+        let listView = TrashView(viewModel: viewModel)
         let factory = SearchTrashNotesFetchRequestFactory()
         return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: factory, coordinator: coordinator)
     }
 
-    func makeFolderView(_ folder: Folder?, coordinator: FolderViewCoordinator) -> UIViewController {
-        let viewModel = serviceLocator.make(factory: FolderViewModel.init, parameters: coordinator, folder)
-        let view = FolderView(viewModel: viewModel)
+    func makeFolderView(_ folder: Folder?, coordinator: FolderSettingsViewCoordinator) -> UIViewController {
+        let viewModel = serviceLocator.make(factory: FolderSettingsViewModel.init, parameters: coordinator, folder)
+        let view = FolderSettingsView(viewModel: viewModel)
         return UIHostingController(rootView: view, title: viewModel.folderName)
     }
 
     func makeActionLinksView(coordinator: ActionLinksListViewCoordinator) -> UIViewController {
         let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: coordinator)
-        let view = ListView<ActionLinksListViewModel, ActionLinkListItemView>(viewModel: viewModel)
-            .withAddToolbarButton(onTap: viewModel.add)
+        let view = ActionLinksListView(viewModel: viewModel)
         return UIHostingController(rootView: view, title: viewModel.title)
     }
 
@@ -78,5 +77,27 @@ extension ScreenFactory {
         let noteViewModel = NoteViewModel(strategy)
         let view = NoteView(viewModel: noteViewModel)
         return UIHostingController(rootView: view)
+    }
+
+    func makeFolderPickerView(coordinator: FolderPickerViewCoordinator) -> UIViewController {
+        let view = serviceLocator.make(factory: FolderPickerView.init, parameters: coordinator)
+        return UIHostingController(rootView: view)
+    }
+
+    func makeFolderTemplatePickerNotesListScreen(_ content: NotesListViewModel.Content, coordinator: FolderTemplatePickerCoordinator) -> UIViewController {
+        let view = serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: content, coordinator)
+        let factory = makeSearchNotesFetchRequestFactory(by: content)
+        return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
+    }
+
+    func makeNotesListScreen(_ content: NotesListViewModel.Content, coordinator: NotesListScreenCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: NotesListScreen.init, parameters: content, coordinator)
+        let factory = makeSearchNotesFetchRequestFactory(by: content)
+        return makeHostingControllerWithSearchBar(listView, title: content.description, factory: factory, coordinator: coordinator)
+    }
+
+    func makeFolderTemplatePickerFoldersListScreen(coordinator: FolderTemplatePickerCoordinator & SearchViewCoordinator) -> UIViewController {
+        let listView = serviceLocator.make(factory: FolderTemplatePicker.FoldersListScreen.init, parameters: coordinator)
+        return makeHostingControllerWithSearchBar(listView, title: "Folders", factory: SearchAllNotesFetchRequestFactory(), coordinator: coordinator)
     }
 }

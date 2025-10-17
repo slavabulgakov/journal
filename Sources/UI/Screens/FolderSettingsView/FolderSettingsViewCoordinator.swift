@@ -1,6 +1,6 @@
 import UIKit
 
-final class FolderViewCoordinator: BaseModalCoordinator<Folder> {
+final class FolderSettingsViewCoordinator: BaseModalCoordinator<Folder> {
     var coordinator: FolderTemplatePickerCoordinator?
     let screenFactory: ScreenFactory
     let folder: Folder?

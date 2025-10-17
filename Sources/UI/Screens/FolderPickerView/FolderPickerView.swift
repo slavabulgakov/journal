@@ -1,0 +1,38 @@
+import SwiftUI
+
+struct FolderPickerView: View {
+    var coordinator: FolderPickerViewCoordinator
+    var contextProvider: ContextProvider
+
+    var body: some View {
+        FoldersListView(
+            swipeAction: .none,
+            headers: makeHeaders(),
+            onTap: { coordinator.dismissAndReturn(.folder($0)) },
+            contextProvider: contextProvider
+        )
+        .toolbar(content: {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button("Cancel", action: coordinator.dismiss)
+            }
+        })
+        .navigationTitle("Select a Folder")
+    }
+
+    private func makeHeaders() -> [ListViewHeader] {
+        [
+            .init(title: "New Folder", systemImage: "folder.badge.plus") {
+                Task {
+                    guard let folderName = await coordinator.askFolderName() else { return }
+                    let viewContext = contextProvider.viewContext
+                    let folder = Folder.insert(into: viewContext)
+                    folder.change(title: folderName, template: nil)
+                    coordinator.dismissAndReturn(.folder(folder))
+                }
+            },
+            .makeFolderHeader(title: "Notes") {
+                coordinator.dismissAndReturn(.notesFolder)
+            }
+        ]
+    }
+}

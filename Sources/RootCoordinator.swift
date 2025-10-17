@@ -14,14 +14,14 @@ final class RootCoordinator {
     }
     
     func start() {
-        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListView(coordinator: self, buttons: .add)]
+        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListScreen(coordinator: self)]
         navigationController.setViewControllers(stack, animated: false)
     }
     
     func navigate(to note: Note) {
         let stack = [
             screenFactory.makeMainListView(coordinator: self),
-            screenFactory.makeFoldersListView(coordinator: self, buttons: .add),
+            screenFactory.makeFoldersListScreen(coordinator: self),
             screenFactory.makeEditNoteView(note, coordinator: self)
         ]
         navigationController.setViewControllers(stack, animated: false)
@@ -44,7 +44,7 @@ final class RootCoordinator {
 
 extension RootCoordinator: MainListViewCoordinator {
     func showFoldersList() {
-        navigationController.pushViewController(screenFactory.makeFoldersListView(coordinator: self, buttons: .add))
+        navigationController.pushViewController(screenFactory.makeFoldersListScreen(coordinator: self))
     }
 
     func showActionLinks() {
@@ -76,18 +76,22 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
     }
 }
 
-extension RootCoordinator: FoldersListViewCoordinator {
+extension RootCoordinator: FoldersListScreenCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeNotesListView(folder, coordinator: self, buttons: .add))
+        navigationController.pushViewController(screenFactory.makeNotesListScreen(.folder(folder), coordinator: self))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeNotesListView(nil, coordinator: self, buttons: .add))
+        navigationController.pushViewController(screenFactory.makeNotesListScreen(.allNotes, coordinator: self))
     }
 
-    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {
-        var coordinator: FolderViewCoordinator!
-        coordinator = FolderViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] folder in
+    func showNotesFolder() {
+        navigationController.pushViewController(screenFactory.makeNotesListScreen(.notes, coordinator: self))
+    }
+
+    func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {
+        var coordinator: FolderSettingsViewCoordinator!
+        coordinator = FolderSettingsViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] folder in
             if let folder {
                 onFinish(folder)
             }
@@ -99,14 +103,46 @@ extension RootCoordinator: FoldersListViewCoordinator {
     }
 }
 
-extension RootCoordinator: NotesListViewCoordinatorProtocol {
+extension RootCoordinator: NotesListScreenCoordinator {
     func show(_ note: Note) {
         let vc = screenFactory.makeEditNoteView(note, coordinator: self)
         navigationController.pushViewController(vc)
     }
+
+    func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {
+        var coordinator: FolderPickerViewCoordinator!
+        coordinator = FolderPickerViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, onFinish: { [weak self] folder in
+            if let pickedFolder = folder {
+                onFinish(pickedFolder)
+            }
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
+    }
+
+    func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
+        var coordinator: NoteViewCoordinator!
+        coordinator = NoteViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] note in
+            if let note {
+                onFinish(note)
+            }
+            self?.childCoordinators.removeAll { $0 === coordinator }
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
+    }
 }
 
-extension RootCoordinator: TrashViewCoordinator, SearchViewCoordinator, NoteViewCoordinatorProtocol, ActionLinkViewCoordinatorProtocol {}
+extension RootCoordinator: SearchViewCoordinator {
+    func select(_ note: Note) {
+        show(note)
+    }
+}
+
+extension RootCoordinator: TrashViewCoordinator, NoteViewCoordinatorProtocol, ActionLinkViewCoordinatorProtocol {}
 
 #if DEBUG
 extension RootCoordinator {

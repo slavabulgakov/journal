@@ -1,10 +1,10 @@
 import SwiftUI
 import CoreData
 
-final class ActionLinksListViewModel: BaseViewModel, ListViewModel {
+final class ActionLinksListViewModel: BaseViewModel {
     let viewContext: NSManagedObjectContext
     let title: String = "ActionLinksListViewModel"
-    let header: ListViewHeader? = nil
+    let headers: [ListViewHeader] = []
     let swipeAction: ListViewSwipeAction<ActionLink> = .onlyDelete
     private let coordinator: ActionLinksListViewCoordinator
 

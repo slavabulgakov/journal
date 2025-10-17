@@ -1,4 +1,4 @@
 @MainActor
 protocol SearchViewCoordinator {
-    func show(_ note: Note)
+    func select(_ note: Note)
 }

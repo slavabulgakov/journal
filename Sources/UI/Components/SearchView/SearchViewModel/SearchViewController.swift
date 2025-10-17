@@ -149,6 +149,6 @@ final class SearchViewController<Factory: SearchNotesFetchRequestFactory>: UIVie
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        viewModel.showNote(at: indexPath.row)
+        viewModel.selectNote(at: indexPath.row)
     }
 }

@@ -1,16 +1,15 @@
 import UIKit
 
 @MainActor
-final class NotePickerCoordinator {
+final class ImportContentNotePickerCoordinator {
     let screenFactory: ScreenFactory
-    var childCoordinators = [AnyObject]()
     var navigationController: UINavigationController {
         notePickerViewController
     }
     private let onFinish: (PickedNote?) -> Void
     private weak var сontainer: ImportContentContainer?
     private lazy var notePickerViewController = {
-        let vc = screenFactory.makeFoldersListView(coordinator: self, buttons: [.back, .cancel])
+        let vc = screenFactory.makeImportContentNotePickerFoldersListScreen(coordinator: self)
         return UINavigationController(rootViewController: vc)
     }()
 
@@ -30,20 +29,22 @@ final class NotePickerCoordinator {
     }
 }
 
-extension NotePickerCoordinator: FoldersListViewCoordinator {
-    func showFolder(_ folder: Folder?, onFinish: @escaping (Folder) -> Void) {}
-
+extension ImportContentNotePickerCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeNotesListView(folder, coordinator: self, buttons: [.cancel, .bottomAdd]))
+        navigationController.pushViewController(screenFactory.makeImportContentNotesListScreen(.folder(folder), coordinator: self))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeNotesListView(nil, coordinator: self, buttons: [.cancel, .bottomAdd]))
+        navigationController.pushViewController(screenFactory.makeImportContentNotesListScreen(.allNotes, coordinator: self))
+    }
+
+    func showNotesFolder() {
+        navigationController.pushViewController(screenFactory.makeImportContentNotesListScreen(.notes, coordinator: self))
     }
 }
 
-extension NotePickerCoordinator: SearchViewCoordinator, NotesListViewCoordinatorProtocol {
-    func show(_ note: Note) {
+extension ImportContentNotePickerCoordinator: SearchViewCoordinator {
+    func select(_ note: Note) {
         onFinish(.note(note))
     }
 
@@ -51,7 +52,7 @@ extension NotePickerCoordinator: SearchViewCoordinator, NotesListViewCoordinator
         onFinish(nil)
     }
 
-    func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
+    func createNewNote(in folder: Folder?) {
         if let folder {
             self.onFinish(.newNoteIn(folder))
         }

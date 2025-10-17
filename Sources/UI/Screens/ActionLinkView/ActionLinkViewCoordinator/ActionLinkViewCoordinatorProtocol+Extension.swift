@@ -62,4 +62,8 @@ extension ActionLinkViewCoordinatorProtocol {
         let vc = UIActivityViewController(activityItems: [url], applicationActivities: nil)
         navigationController.present(vc, animated: true)
     }
+
+    func dismiss() {
+        log(log: "The method `\(#function)` should be overridden.", type: .error)
+    }
 }

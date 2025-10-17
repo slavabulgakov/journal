@@ -74,7 +74,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         templateForFolders.insert(folder)
     }
 
-    func changeFolder(to folder: Folder) {
+    func changeFolder(to folder: Folder?) {
         self.folder = folder
     }
 }

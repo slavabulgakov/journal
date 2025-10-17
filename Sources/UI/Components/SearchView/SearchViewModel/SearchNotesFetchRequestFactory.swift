@@ -32,6 +32,18 @@ struct SearchFolderNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
     }
 }
 
+struct SearchNotesFolderFetchRequestFactory: SearchNotesFetchRequestFactory {
+    var text: String { "Notes for \"Notes\" folder" }
+
+    func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
+        let predicates = [
+            NSPredicate(format: "%K == nil", #keyPath(Note.folder)),
+            NSPredicate(format: "%K CONTAINS[cd] %@", #keyPath(Note.content), text.localizedLowercase),
+        ]
+        return Note.makeDefaultFetchRequest(predicates)
+    }
+}
+
 struct SearchTrashNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
     var text = "Notes for trash notes"
 
