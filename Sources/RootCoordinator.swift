@@ -101,10 +101,6 @@ extension RootCoordinator: FoldersListScreenCoordinator {
         childCoordinators.append(coordinator)
         coordinator.start()
     }
-
-    func dismiss() {
-        log(log: "The method `\(#function)` should be overridden.", type: .error)
-    }
 }
 
 extension RootCoordinator: NotesListScreenCoordinator {
