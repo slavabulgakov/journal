@@ -103,7 +103,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             entity.fill(by: currentState)
             self.entity = entity
             originalState = currentState
-            try viewContext.journal.saveIfNeeded()
+            try viewContext.journal.save()
             updateSavedState()
             coordinator.dismissAndReturn(entity)
         }

@@ -15,7 +15,7 @@ extension NSManagedObjectContext {
             return try result.get()
         }
 
-        func saveIfNeeded(path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) {
+        func save(path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) {
             if context.hasChanges {
                 try JournalError.wrap(context.save(), path: path, line: line, function: function)
             }

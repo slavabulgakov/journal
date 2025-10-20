@@ -57,7 +57,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
     func delete(_ note: Note) {
         run { () throws(JournalError) in
             note.markAsDeletedByUser()
-            try viewContext.journal.saveIfNeeded()
+            try viewContext.journal.save()
         }
     }
 

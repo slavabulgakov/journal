@@ -33,7 +33,7 @@ final class PersistentContainerProvider {
             for entity in duplicatableEntities {
                 entity.updateCreated(now)
             }
-            try backgroundContext.journal.saveIfNeeded()
+            try backgroundContext.journal.save()
         }
     }
     

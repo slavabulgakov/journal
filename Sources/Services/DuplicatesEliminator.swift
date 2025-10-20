@@ -79,7 +79,7 @@ actor DuplicatesEliminator {
                 let duplicatable = backgroundContext.object(with: id) as? any Duplicatable
                 try duplicatable?.deduplicate(backgroundContext)
             }
-            try backgroundContext.journal.saveIfNeeded()
+            try backgroundContext.journal.save()
         }
     }
 
@@ -121,7 +121,7 @@ actor DuplicatesEliminator {
         let predicate = NSPredicate(format: "\(Constants.DuplicatableFieldNames.deduplicated) != nil AND \(Constants.DuplicatableFieldNames.deduplicated) < %@", date as CVarArg)
         let duplicatableEntities = try persistentContainer.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: predicate)
         duplicatableEntities.forEach(context.delete)
-        try context.journal.saveIfNeeded()
+        try context.journal.save()
         if duplicatableEntities.count > 0 {
             log(log: "Removed duplicates: \(duplicatableEntities.count)")
         }

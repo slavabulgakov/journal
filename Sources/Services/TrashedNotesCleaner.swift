@@ -39,7 +39,7 @@ final class TrashedNotesCleaner {
                 for note in notes {
                     backgroundContext.delete(note)
                 }
-                try backgroundContext.journal.saveIfNeeded()
+                try backgroundContext.journal.save()
                 if notes.count > 0 {
                     log(log: "\(notes.count) trashed notes were removed")
                 }

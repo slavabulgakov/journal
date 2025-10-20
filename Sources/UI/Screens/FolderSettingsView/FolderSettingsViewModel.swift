@@ -21,7 +21,7 @@ final class FolderSettingsViewModel: BaseViewModel {
         run { () throws(JournalError) in
             let entity = self.folder ?? Folder.insert(into: viewContext)
             entity.change(title: folderName, template: template)
-            try viewContext.journal.saveIfNeeded()
+            try viewContext.journal.save()
             coordinator.dismissAndReturn(entity)
         }
     }

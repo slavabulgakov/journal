@@ -22,14 +22,14 @@ final class TrashViewModel: BaseViewModel {
     private func recover(note: Note) {
         run { () throws(JournalError) in
             note.recoverUserDeletion()
-            try viewContext.journal.saveIfNeeded()
+            try viewContext.journal.save()
         }
     }
 
     func delete(_ note: Note) {
         run { () throws(JournalError) in
             viewContext.delete(note)
-            try viewContext.journal.saveIfNeeded()
+            try viewContext.journal.save()
         }
     }
 
