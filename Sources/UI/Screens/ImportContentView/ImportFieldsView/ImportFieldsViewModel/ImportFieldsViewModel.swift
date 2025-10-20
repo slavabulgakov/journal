@@ -134,9 +134,8 @@ final class ImportFieldsViewModel: BaseViewModel {
                 let data = try JournalError.wrap(JSONEncoder().encode(allFields))
                 do throws(JournalError) {
                     try note.change(data: data)
-                    try viewContext.journal.saveIfNeeded()
+                    try viewContext.journal.saveOrRollback()
                 } catch {
-                    viewContext.rollback()
                     throw error
                 }
                 coordinator?.completeSharing()

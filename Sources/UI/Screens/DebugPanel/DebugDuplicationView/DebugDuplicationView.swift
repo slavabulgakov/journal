@@ -49,7 +49,7 @@ struct DebugDuplicationView: View {
             }
             notes.removeAll(where: { shuffledNotes.contains($0) })
         }
-        try! viewContext.journal.saveIfNeeded()
+        try! viewContext.journal.save()
     }
 
     private func makeTitle(_ index: Int, max: Int) -> String {

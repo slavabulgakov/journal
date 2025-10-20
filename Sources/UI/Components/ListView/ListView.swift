@@ -60,27 +60,32 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
 
     var body: some View {
         List {
-            ForEach(headers, id: \.title) { header in
-                Button(action: { header.onTap() }, label: {
-                    Label(header.title, systemImage: header.systemImage)
-                })
-            }
-            ForEach(items, id: \.objectID) { item in
-                Button(action: { onTap(item) }, label: { ItemView(item) })
-                    .swipeActions(content: { makeSwipeActions(item: item) })
-            }
-            if shouldShowLoadingCell {
-                ProgressView().task {
-                    do {
-                        try await Task.sleep(nanoseconds: NSEC_PER_SEC / 4)
-                    } catch {
-                        return
-                    }
-                    onLoadingCellAppear()
+            Section {
+                ForEach(headers, id: \.title) { header in
+                    Button(action: { header.onTap() }, label: {
+                        Label(header.title, systemImage: header.systemImage)
+                    })
                 }
-                .frame(maxWidth: .infinity, alignment: .center)
+                ForEach(items, id: \.objectID) { item in
+                    Button(action: { onTap(item) }, label: { ItemView(item) })
+                        .swipeActions(content: { makeSwipeActions(item: item) })
+                }
+                if shouldShowLoadingCell {
+                    ProgressView().task {
+                        do {
+                            try await Task.sleep(nanoseconds: NSEC_PER_SEC / 4)
+                        } catch {
+                            return
+                        }
+                        onLoadingCellAppear()
+                    }
+                    .frame(maxWidth: .infinity, alignment: .center)
+                }
+            } header: {
+                Color.clear.frame(height: 15).listRowInsets(.init())
             }
         }
+        .environment(\.defaultMinListHeaderHeight, 0)
         .onAppear {
             onItemsCountUpdated(items.count)
         }

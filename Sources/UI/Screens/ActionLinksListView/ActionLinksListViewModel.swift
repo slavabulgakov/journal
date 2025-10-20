@@ -23,7 +23,7 @@ final class ActionLinksListViewModel: BaseViewModel {
     func delete(_ actionLink: ActionLink) {
         run { () throws(JournalError) in
             viewContext.delete(actionLink)
-            try viewContext.journal.saveIfNeeded()
+            try viewContext.journal.save()
         }
     }
 
