@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct NotesListScreen: View {
-    @State private var error: Error? = nil
+    @State private var error: Error?
     var content: NotesListViewModel.Content
     var coordinator: NotesListScreenCoordinator
     var entityListenersManager: EntityListenersManager
@@ -19,12 +19,29 @@ struct NotesListScreen: View {
         )
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Add", action: {
-                    coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
-                })
+                if let folder = content.folder {
+                    Menu("More", systemImage: "ellipsis") {
+                        makeAddButton()
+                        makeEditButton(folder)
+                    }
+                } else {
+                    makeAddButton()
+                }
             }
         })
         .errorAlert(error: $error)
+    }
+
+    private func makeAddButton() -> some View {
+        Button("Add", systemImage: "plus", action: {
+            coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
+        })
+    }
+
+    private func makeEditButton(_ folder: Folder) -> some View {
+        Button("Edit", systemImage: "pencil", action: {
+            coordinator.showSettings(for: folder, onFinish: { _ in })
+        })
     }
 
     private func move(_ note: Note) {
@@ -36,13 +53,15 @@ struct NotesListScreen: View {
                 nil
             }
             note.changeFolder(to: folder)
-            let viewContext = contextProvider.viewContext
-            do throws(JournalError) {
-                try viewContext.journal.saveIfNeeded()
-            } catch {
-                viewContext.rollback()
-                self.error = error
-            }
+            save()
+        }
+    }
+
+    private func save() {
+        do throws(JournalError) {
+            try contextProvider.viewContext.journal.saveOrRollback()
+        } catch {
+            self.error = error
         }
     }
 }

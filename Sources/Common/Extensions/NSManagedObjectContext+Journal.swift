@@ -21,6 +21,17 @@ extension NSManagedObjectContext {
             }
         }
 
+        func saveOrRollback(path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) {
+            if context.hasChanges {
+                do throws(JournalError) {
+                    try JournalError.wrap(context.save(), path: path, line: line, function: function)
+                } catch {
+                    context.rollback()
+                    throw error
+                }
+            }
+        }
+
         func fetchFirst<T>(_ request: NSFetchRequest<T>, path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) -> T where T : NSFetchRequestResult {
             try fetch(request, path: path, line: line, function: function).first.unwrap(path: path, line: line, function: function)
         }

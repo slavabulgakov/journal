@@ -2,7 +2,7 @@ import SwiftUI
 import CoreData
 
 struct FoldersListView: View {
-    @State private var error: Error? = nil
+    @State private var error: Error?
     var swipeAction: ListViewSwipeAction<Folder>
     var headers: [ListViewHeader]
     var onTap: (Folder) -> Void
@@ -28,9 +28,8 @@ struct FoldersListView: View {
         let viewContext = contextProvider.viewContext
         viewContext.delete(folder)
         do throws(JournalError) {
-            try viewContext.journal.saveIfNeeded()
+            try viewContext.journal.saveOrRollback()
         } catch {
-            viewContext.rollback()
             self.error = error
         }
     }
