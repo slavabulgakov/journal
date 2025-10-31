@@ -70,7 +70,7 @@ struct WebView: View {
     }
 }
 
-final class WebViewCoordinator: NSObject, WKNavigationDelegate {
+private final class WebViewCoordinator: NSObject, WKNavigationDelegate {
     private let onURLChange: (URL) -> Void
     private let onContentChange: (String) -> Void
     private let onLoadingStateChange: (Bool) -> Void
