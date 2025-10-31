@@ -8,10 +8,13 @@ final class ImportFieldsViewModel: BaseViewModel {
     @Published var fields = [ImportFieldViewModel]()
     @Published var openInApp = false
     @Published var webViewState: ImportFieldsWebViewState?
+    @Published var needsCookieConsent: Bool = false
+    @Published var isLinkResolving: Bool = false
     @Published var text: String = "" {
         didSet {
             run { () throws(JournalError) in
                 try updateFields()
+                resolveLinks()
             }
         }
     }
@@ -24,6 +27,13 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
     private let externalContent: ExternalContent
     private let viewContext: NSManagedObjectContext
+    private var resolvedLinks: [URL: URL] = [:] {
+        didSet {
+            run { () throws(JournalError) in
+                try updateFields()
+            }
+        }
+    }
     var saveButtonTitle: String { openInApp ? "Open in App" : "Save" }
     var notePickerButtonFooterText: String {
         let text = "The selected fields will be saved"
@@ -49,7 +59,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
     private var cancellable: AnyCancellable?
     private var attachmentFields = [ImportFieldViewModel]()
-    private var webViewFields = [ImportFieldViewModel]()
+    private var resolveLinksTask: Task<Void, Error>?
     private var actionLinks = [ActionLink]()
     private var webViewFieldsTask: Task<Void, Never>?
 
@@ -69,11 +79,10 @@ final class ImportFieldsViewModel: BaseViewModel {
     func loadSharedContent() {
         Task {
             await run { () throws(JournalError) in
-                text = try await externalContent.load(TextRequest())
-                try await attachmentFields.append(contentsOf: makeAttachmentFields())
                 let fetchRequest = ActionLink.makeDefaultFetchRequest()
                 try actionLinks.append(contentsOf: viewContext.journal.fetch(fetchRequest))
-                try updateFields()
+                try await attachmentFields.append(contentsOf: makeAttachmentFields())
+                text = try await externalContent.load(TextRequest())
             }
         }
     }
@@ -169,8 +178,8 @@ final class ImportFieldsViewModel: BaseViewModel {
             fields.append(ImportFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(substring))))
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
+        try fields.append(contentsOf: makeActionLinkFields(for: resolvedLinks))
         fields.append(contentsOf: attachmentFields)
-        fields.append(contentsOf: webViewFields)
     }
 
     private func showWebView(_ url: URL) {
@@ -189,7 +198,6 @@ final class ImportFieldsViewModel: BaseViewModel {
             do {
                 let newFields = try makeActionLinkFields(for: url.absoluteString)
                 if !newFields.isEmpty {
-                    webViewFields = newFields
                     webViewState = .waitingNewWebViewFields
                     try await Task.sleep(nanoseconds: 2 * NSEC_PER_SEC)
                     webViewState = .finishing
@@ -211,5 +219,66 @@ final class ImportFieldsViewModel: BaseViewModel {
         await coordinator?.dismissWebView()
         self.error = error
         log(error)
+    }
+
+    func resolveLinks() {
+        let links = detectLinks(in: text)
+        let unresolvedLinks = links.filter({ !resolvedLinks.keys.contains($0) })
+        guard !unresolvedLinks.isEmpty else { return }
+        resolveLinksTask?.cancel()
+        resolveLinksTask = Task {
+            defer {
+                isLinkResolving = false
+            }
+            do {
+                try await Task.sleep(nanoseconds: NSEC_PER_MSEC * 500)
+                isLinkResolving = true
+                try await resolve(unresolvedLinks)
+            } catch let error as JournalError {
+                await show(error)
+            } catch is CancellationError {
+                return
+            } catch {
+                await show(.unexpected(localizedDescription: error.localizedDescription, originalError: error))
+            }
+        }
+    }
+
+    private func resolve(_ links: [URL]) async throws {
+        try await withThrowingTaskGroup { group in
+            for link in links {
+                let resolver = URLResolver()
+                group.addTask {
+                    let resolved = try await resolver.resolve(link)
+                    return (link, resolved)
+                }
+            }
+            var needsCookieConsent = false
+            for try await (link, resolved) in group {
+                if resolved.absoluteString.contains("consent.google.com") {
+                    needsCookieConsent = true
+                } else {
+                    resolvedLinks[link] = resolved
+                }
+            }
+            self.needsCookieConsent = needsCookieConsent
+        }
+    }
+
+    private func makeActionLinkFields(for links: [URL: URL]) throws(JournalError) -> [ImportFieldViewModel] {
+        var resolvedURLFields = [ImportFieldViewModel]()
+        for (_, resolvedURL) in links {
+            let fields = try makeActionLinkFields(for: resolvedURL.absoluteString)
+            resolvedURLFields.append(contentsOf: fields)
+        }
+        return resolvedURLFields
+    }
+
+    private func detectLinks(in string: String) -> [URL] {
+        run { () throws(JournalError) in
+            let detector = try JournalError.wrap(NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue))
+            let matches = detector.matches(in: string, options: [], range: NSRange(string.startIndex..., in: string))
+            return matches.compactMap(\.url)
+        } ?? []
     }
 }

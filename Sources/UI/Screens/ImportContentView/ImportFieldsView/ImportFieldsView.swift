@@ -2,9 +2,18 @@ import SwiftUI
 
 struct ImportFieldsView: View {
     @ObservedObject var viewModel: ImportFieldsViewModel
+    @State private var showGoogleConsentScreen = false
 
     var body: some View {
         List {
+            if viewModel.needsCookieConsent {
+                Section(
+                    header: Text("⚠️ Please accept cookies for Google."),
+                    footer: Text("Before providing the expanded link Google asks you to accept or decline cookies. Please tap to the button above to show the consent dialog. Then scroll to the bottom of the page and accecpt or decline cookies there.")
+                ) {
+                    Button("Show consent dialog", action: { showGoogleConsentScreen = true })
+                }
+            }
             Section(footer: Text("The app will open with this note after saving, if the toggle is on.")) {
                 Toggle("Open the note in app", isOn: $viewModel.openInApp)
             }
@@ -13,16 +22,27 @@ struct ImportFieldsView: View {
                     Text(viewModel.notePickerButtonText)
                 }
             }
-            Section(header: Text("This attachment will be saved")) {
-                TextView(text: $viewModel.text, selectedURL: $viewModel.selectedURL, isEditing: false)
-                    .frame(minHeight: 100)
-            }
-            Section(header: Text("Fields:")) {
+            Section(header: Text("Selected fields will be saved:")) {
                 ForEach(viewModel.fields, id: \.id) { field in
                     ImportFieldView(field: field)
                 }
             }
+            Section(
+                content: {
+                    TextView(text: $viewModel.text, selectedURL: .constant(nil), isEditing: false)
+                        .frame(minHeight: 100)
+                },
+                header: {
+                    HStack {
+                        Text("Fields will be extracted from this text:")
+                        Spacer()
+                        if viewModel.isLinkResolving {
+                            ProgressView()
+                        }
+                    }
+                })
         }
+        .animation(.default, value: viewModel.needsCookieConsent)
         .toolbar(content: {
             ToolbarItem(placement: .confirmationAction) {
                 Button(viewModel.saveButtonTitle, action: viewModel.save)
@@ -33,5 +53,8 @@ struct ImportFieldsView: View {
         })
         .onAppear(perform: viewModel.loadSharedContent)
         .errorAlert(error: $viewModel.error)
+        .sheet(isPresented: $showGoogleConsentScreen, onDismiss: viewModel.resolveLinks, content: {
+            WebScreen(url: URL(string: "https://www.google.com"), onDone: { showGoogleConsentScreen = false })
+        })
     }
 }
