@@ -188,7 +188,7 @@ final class ImportFieldsViewModel: BaseViewModel {
                 isLinkResolving = false
             }
             do {
-                try await Task.sleep(nanoseconds: NSEC_PER_MSEC * 500)
+                try await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 isLinkResolving = true
                 try await resolve(unresolvedLinks)
             } catch let error as JournalError {

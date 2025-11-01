@@ -33,12 +33,13 @@ struct ImportFieldsView: View {
                         .frame(minHeight: 100)
                 },
                 header: {
-                    HStack {
-                        Text("Fields will be extracted from this text:")
-                        Spacer()
-                        if viewModel.isLinkResolving {
+                    if viewModel.isLinkResolving {
+                        HStack {
+                            Text("Extracting fields...")
                             ProgressView()
                         }
+                    } else {
+                        Text("Fields are extracted from the text")
                     }
                 })
         }
