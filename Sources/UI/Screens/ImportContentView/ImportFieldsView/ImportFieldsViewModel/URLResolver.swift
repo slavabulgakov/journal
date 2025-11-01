@@ -4,7 +4,7 @@ import WebKit
 final class URLResolver: NSObject, WKNavigationDelegate {
     private var continuation: CheckedContinuation<URL, Error>?
     private var isNavigationFinished = false
-    private var task: Task<Void, Never>?
+    private var provideLinkDelayTask: Task<Void, Never>?
     private var isCancelled: Bool = false
     private lazy var webView: WKWebView = {
         let webView = WKWebView()
@@ -13,8 +13,8 @@ final class URLResolver: NSObject, WKNavigationDelegate {
         return webView
     }()
 
-    func resolve(_ url: URL) async throws -> URL {
-        webView.load(URLRequest(url: url))
+    func resolve(_ link: URL) async throws -> URL {
+        webView.load(URLRequest(url: link))
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 self.continuation = continuation
@@ -23,7 +23,7 @@ final class URLResolver: NSObject, WKNavigationDelegate {
             MainActor.assumeIsolated {
                 isCancelled = true
                 webView.stopLoading()
-                task?.cancel()
+                provideLinkDelayTask?.cancel()
                 continuation?.resume(throwing: CancellationError())
             }
         }
@@ -31,34 +31,37 @@ final class URLResolver: NSObject, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         guard !isCancelled else { return }
-        guard let url = webView.url else {
+        guard let link = webView.url else {
             continuation?.resume(throwing: JournalError.unexpected())
             return
         }
         isNavigationFinished = true
-        provide(url: url)
+        provide(link)
     }
 
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
         guard let newValue = change?[.newKey] else { return }
         switch newValue {
-        case let url as URL:
+        case let link as URL:
             MainActor.assumeIsolated {
                 guard !isCancelled, isNavigationFinished else { return }
-                provide(url: url)
+                provide(link)
             }
         default:
             break
         }
     }
 
-    private func provide(url: URL) {
-        task?.cancel()
-        task = Task {
+    private func provide(_ link: URL) {
+        provideLinkDelayTask?.cancel()
+        provideLinkDelayTask = Task {
             do {
                 try await Task.sleep(nanoseconds: 2 * NSEC_PER_SEC)
-                self.continuation?.resume(returning: url)
-            } catch {}
+                continuation?.resume(returning: link)
+            } catch is CancellationError {
+            } catch {
+                log(JournalError.unexpected(originalError: error))
+            }
         }
     }
 }

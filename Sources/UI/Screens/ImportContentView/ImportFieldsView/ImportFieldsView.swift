@@ -8,7 +8,7 @@ struct ImportFieldsView: View {
         List {
             if viewModel.needsCookieConsent {
                 Section(
-                    header: Text("⚠️ Please accept cookies for Google."),
+                    header: Text("⚠️ Please accept Google cookies."),
                     footer: Text("Before providing the expanded link Google asks you to accept or decline cookies. Please tap to the button above to show the consent dialog. Then scroll to the bottom of the page and accecpt or decline cookies there.")
                 ) {
                     Button("Show consent dialog", action: { showGoogleConsentScreen = true })
