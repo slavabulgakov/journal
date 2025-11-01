@@ -7,7 +7,6 @@ final class ImportFieldsViewModel: BaseViewModel {
     @Published var pickedNote: PickedNote?
     @Published var fields = [ImportFieldViewModel]()
     @Published var openInApp = false
-    @Published var webViewState: ImportFieldsWebViewState?
     @Published var needsCookieConsent: Bool = false
     @Published var isLinkResolving: Bool = false
     @Published var text: String = "" {
@@ -15,13 +14,6 @@ final class ImportFieldsViewModel: BaseViewModel {
             run { () throws(JournalError) in
                 try updateFields()
                 resolveLinks()
-            }
-        }
-    }
-    @Published var selectedURL: URL? {
-        didSet {
-            if let url = selectedURL {
-                showWebView(url)
             }
         }
     }
@@ -61,7 +53,6 @@ final class ImportFieldsViewModel: BaseViewModel {
     private var attachmentFields = [ImportFieldViewModel]()
     private var resolveLinksTask: Task<Void, Error>?
     private var actionLinks = [ActionLink]()
-    private var webViewFieldsTask: Task<Void, Never>?
 
     init(
         coordinator: ImportFieldsViewCoordinatorProtocol,
@@ -182,41 +173,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         fields.append(contentsOf: attachmentFields)
     }
 
-    private func showWebView(_ url: URL) {
-        let url = Binding<URL?>(get: { url }, set: { [weak self] url in
-            guard let url else { return }
-            self?.onWebViewURLChanged(url)
-        })
-        webViewState = nil
-        coordinator?.showWebView(url, state: _webViewState)
-    }
-
-    private func onWebViewURLChanged(_ url: URL) {
-        guard webViewState != .finishing else { return }
-        webViewFieldsTask?.cancel()
-        webViewFieldsTask = Task {
-            do {
-                let newFields = try makeActionLinkFields(for: url.absoluteString)
-                if !newFields.isEmpty {
-                    webViewState = .waitingNewWebViewFields
-                    try await Task.sleep(nanoseconds: 2 * NSEC_PER_SEC)
-                    webViewState = .finishing
-                    try await Task.sleep(nanoseconds: NSEC_PER_SEC)
-                    await coordinator?.dismissWebView()
-                    try updateFields()
-                }
-            } catch is CancellationError {
-                return
-            } catch let error as JournalError {
-                await show(error)
-            } catch {
-                await show(.unexpected(localizedDescription: error.localizedDescription, originalError: error))
-            }
-        }
-    }
-
     private func show(_ error: JournalError) async {
-        await coordinator?.dismissWebView()
         self.error = error
         log(error)
     }

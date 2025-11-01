@@ -6,7 +6,4 @@ protocol ImportFieldsViewCoordinatorProtocol: AnyObject {
     func cancelSharing()
     func completeSharing()
     func openNoteInApp(noteId: String) throws(JournalError)
-    func showWebView(_ url: Binding<URL?>, state: Published<ImportFieldsWebViewState?>)
-    func dismissWebView()
-    func dismissWebView() async
 }

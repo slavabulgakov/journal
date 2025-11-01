@@ -67,10 +67,4 @@ struct ScreenFactory {
         let nc = UINavigationController(rootViewController: vc)
         return nc
     }
-
-    func makeImportFieldsWebView(_ url: Binding<URL?>, state: Published<ImportFieldsWebViewState?>, coordinator: ImportFieldsViewCoordinatorProtocol) -> UIViewController {
-        let view = ImportFieldsWebView(url, state: state, coordinator: coordinator)
-        let vc = UIHostingController(rootView: view)
-        return UINavigationController(rootViewController: vc)
-    }
 }
