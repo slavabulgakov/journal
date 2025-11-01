@@ -202,7 +202,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     private func resolve(_ links: [URL]) async throws {
-        try await withThrowingTaskGroup { group in
+        try await withThrowingTaskGroup(of: (URL, URL).self) { group in
             for link in links {
                 let resolver = URLResolver()
                 group.addTask {
