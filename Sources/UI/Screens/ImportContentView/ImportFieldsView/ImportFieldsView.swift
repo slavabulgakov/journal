@@ -54,7 +54,7 @@ struct ImportFieldsView: View {
         .onAppear(perform: viewModel.loadSharedContent)
         .errorAlert(error: $viewModel.error)
         .sheet(isPresented: $showGoogleConsentScreen, onDismiss: viewModel.resolveLinks, content: {
-            WebScreen(url: URL(string: "https://www.google.com")!, onDone: { showGoogleConsentScreen = false })
+            GoogleConsentWebScreen(onDone: { showGoogleConsentScreen = false })
         })
     }
 }
