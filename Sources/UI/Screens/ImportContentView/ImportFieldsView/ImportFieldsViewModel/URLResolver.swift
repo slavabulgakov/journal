@@ -6,23 +6,19 @@ final class URLResolver: NSObject, WKNavigationDelegate {
     private var isNavigationFinished = false
     private var provideLinkDelayTask: Task<Void, Never>?
     private var isCancelled: Bool = false
-    private let webViewObserver = WebViewObserver()
+    private var urlObservation: NSKeyValueObservation?
     private let webView = WKWebView()
 
     override init() {
         super.init()
-        webView.addObserver(webViewObserver, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
+        urlObservation = webView.observe(\.url, options: .new) { [weak self] _, change in
+            MainActor.assumeIsolated {
+                let link = change.newValue.flatMap { $0 }
+                guard let self, !self.isCancelled, self.isNavigationFinished, let link = link else { return }
+                self.provide(link)
+            }
+        }
         webView.navigationDelegate = self
-        webViewObserver.onLinkChange = { [weak self] link in
-            guard let self, !isCancelled, isNavigationFinished else { return }
-            provide(link)
-        }
-    }
-
-    deinit {
-        Task { @MainActor [webViewObserver, webView] in
-            webView.removeObserver(webViewObserver, forKeyPath: #keyPath(WKWebView.url))
-        }
     }
 
     func resolve(_ link: URL) async throws -> URL {
@@ -62,23 +58,6 @@ final class URLResolver: NSObject, WKNavigationDelegate {
             } catch {
                 log(JournalError.unexpected(originalError: error))
             }
-        }
-    }
-}
-
-@MainActor
-private class WebViewObserver: NSObject {
-    var onLinkChange: ((URL) -> Void)?
-
-    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
-        guard let newValue = change?[.newKey] else { return }
-        switch newValue {
-        case let link as URL:
-            MainActor.assumeIsolated {
-                onLinkChange?(link)
-            }
-        default:
-            break
         }
     }
 }
