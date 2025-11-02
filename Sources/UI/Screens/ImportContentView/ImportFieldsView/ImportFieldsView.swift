@@ -22,26 +22,22 @@ struct ImportFieldsView: View {
                     Text(viewModel.notePickerButtonText)
                 }
             }
-            Section(header: Text("Selected fields will be saved:")) {
+            Section(content: {
                 ForEach(viewModel.fields, id: \.id) { field in
                     ImportFieldView(field: field)
                 }
-            }
-            Section(
-                content: {
-                    TextView(text: $viewModel.text, selectedURL: .constant(nil), isEditing: false)
-                        .frame(minHeight: 100)
-                },
-                header: {
+            }, header: {
+                HStack {
+                    Text("Extracted fields")
                     if viewModel.isLinkResolving {
-                        HStack {
-                            Text("Extracting fields...")
-                            ProgressView()
-                        }
-                    } else {
-                        Text("Fields are extracted from the text")
+                        ProgressView()
                     }
-                })
+                }
+            })
+            Section(header: Text("Fields are extracted from the text")) {
+                TextView(text: $viewModel.text, selectedURL: .constant(nil), isEditing: false)
+                    .frame(minHeight: 100)
+            }
         }
         .animation(.default, value: viewModel.needsCookieConsent)
         .toolbar(content: {

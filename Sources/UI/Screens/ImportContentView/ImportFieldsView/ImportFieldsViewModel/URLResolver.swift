@@ -6,12 +6,24 @@ final class URLResolver: NSObject, WKNavigationDelegate {
     private var isNavigationFinished = false
     private var provideLinkDelayTask: Task<Void, Never>?
     private var isCancelled: Bool = false
-    private lazy var webView: WKWebView = {
-        let webView = WKWebView()
+    private let webViewObserver = WebViewObserver()
+    private let webView = WKWebView()
+
+    override init() {
+        webView.addObserver(webViewObserver, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
+        super.init()
         webView.navigationDelegate = self
-        webView.addObserver(self, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
-        return webView
-    }()
+        webViewObserver.onLinkChange = { [weak self] link in
+            guard let self, !isCancelled, isNavigationFinished else { return }
+            provide(link)
+        }
+    }
+
+    deinit {
+        Task { @MainActor [webViewObserver, webView] in
+            webView.removeObserver(webViewObserver, forKeyPath: #keyPath(WKWebView.url))
+        }
+    }
 
     func resolve(_ link: URL) async throws -> URL {
         webView.load(URLRequest(url: link))
@@ -39,29 +51,34 @@ final class URLResolver: NSObject, WKNavigationDelegate {
         provide(link)
     }
 
-    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
-        guard let newValue = change?[.newKey] else { return }
-        switch newValue {
-        case let link as URL:
-            MainActor.assumeIsolated {
-                guard !isCancelled, isNavigationFinished else { return }
-                provide(link)
-            }
-        default:
-            break
-        }
-    }
-
     private func provide(_ link: URL) {
         provideLinkDelayTask?.cancel()
         provideLinkDelayTask = Task {
             do {
                 try await Task.sleep(nanoseconds: 2 * NSEC_PER_SEC)
                 continuation?.resume(returning: link)
+                continuation = nil
             } catch is CancellationError {
             } catch {
                 log(JournalError.unexpected(originalError: error))
             }
+        }
+    }
+}
+
+@MainActor
+private class WebViewObserver: NSObject {
+    var onLinkChange: ((URL) -> Void)?
+
+    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
+        guard let newValue = change?[.newKey] else { return }
+        switch newValue {
+        case let link as URL:
+            MainActor.assumeIsolated {
+                onLinkChange?(link)
+            }
+        default:
+            break
         }
     }
 }
