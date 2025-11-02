@@ -26,11 +26,16 @@ struct GoogleConsentWebScreen: View {
     }
 
     private struct WebViewWrapper: UIViewRepresentable {
-        var onLoadingStateChange: (Bool) -> Void
+        var onLoadingStateChange: @MainActor (Bool) -> Void
 
         func makeUIView(context: Context) -> WKWebView {
             let webView = WKWebView()
-            webView.addObserver(context.coordinator, forKeyPath: #keyPath(WKWebView.isLoading), options: .new, context: nil)
+            context.coordinator.isLoadingObservation = webView.observe(\.isLoading, options: .new) { _, change in
+                MainActor.assumeIsolated {
+                    guard let isLoading = change.newValue else { return }
+                    onLoadingStateChange(isLoading)
+                }
+            }
             let request = URLRequest(url: URL(string: "https://www.google.com")!)
             webView.load(request)
             return webView
@@ -38,33 +43,13 @@ struct GoogleConsentWebScreen: View {
 
         func updateUIView(_ webView: WKWebView, context: Context) {}
 
-        func makeCoordinator() -> WebViewCoordinator {
-            WebViewCoordinator(onLoadingStateChange: { isLoading in
-                DispatchQueue.main.async {
-                    self.onLoadingStateChange(isLoading)
-                }
-            })
+        func makeCoordinator() -> Coordinator {
+            Coordinator()
         }
     }
-}
 
-@MainActor
-private final class WebViewCoordinator: NSObject {
-    private let onLoadingStateChange: (Bool) -> Void
-
-    init(onLoadingStateChange: @escaping (Bool) -> Void) {
-        self.onLoadingStateChange = onLoadingStateChange
-    }
-
-    override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
-        guard let newValue = change?[.newKey] else { return }
-        switch newValue {
-        case let isLoading as Bool:
-            MainActor.assumeIsolated {
-                onLoadingStateChange(isLoading)
-            }
-        default:
-            break
-        }
+    @MainActor
+    private final class Coordinator: NSObject {
+        var isLoadingObservation: NSKeyValueObservation?
     }
 }
