@@ -10,8 +10,8 @@ final class URLResolver: NSObject, WKNavigationDelegate {
     private let webView = WKWebView()
 
     override init() {
-        webView.addObserver(webViewObserver, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
         super.init()
+        webView.addObserver(webViewObserver, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
         webView.navigationDelegate = self
         webViewObserver.onLinkChange = { [weak self] link in
             guard let self, !isCancelled, isNavigationFinished else { return }
