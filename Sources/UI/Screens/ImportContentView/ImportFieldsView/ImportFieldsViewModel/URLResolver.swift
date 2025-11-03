@@ -9,7 +9,7 @@ final class URLResolver: NSObject, WKNavigationDelegate {
     private var urlObservation: NSKeyValueObservation?
     private let webView = WKWebView()
 
-    override init() {
+    private override init() {
         super.init()
         urlObservation = webView.observe(\.url, options: .new) { [weak self] _, change in
             MainActor.assumeIsolated {
@@ -21,7 +21,11 @@ final class URLResolver: NSObject, WKNavigationDelegate {
         webView.navigationDelegate = self
     }
 
-    func resolve(_ link: URL) async throws -> URL {
+    static func resolve(_ link: URL) async throws -> URL {
+        try await URLResolver().resolve(link)
+    }
+
+    private func resolve(_ link: URL) async throws -> URL {
         webView.load(URLRequest(url: link))
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
