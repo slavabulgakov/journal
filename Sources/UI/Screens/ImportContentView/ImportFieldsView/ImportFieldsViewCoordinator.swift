@@ -48,22 +48,4 @@ extension ImportFieldsViewCoordinator: ImportFieldsViewCoordinatorProtocol {
         let url = try URL(string: "fild://note?id=\(noteId)").unwrap()
         сontainer?.open(url)
     }
-
-    func showWebView(_ url: Binding<URL?>, state: Published<ImportFieldsWebViewState?>) {
-        let vc = screenFactory.makeImportFieldsWebView(url, state: state, coordinator: self)
-        сontainer?.present(vc, animated: true)
-    }
-
-    func dismissWebView() {
-        сontainer?.dismiss(animated: true)
-    }
-
-    func dismissWebView() async {
-        guard сontainer?.presentedViewController != nil else { return }
-        await withCheckedContinuation { continuation in
-            сontainer?.dismiss(animated: true, completion: {
-                continuation.resume()
-            })
-        }
-    }
 }
