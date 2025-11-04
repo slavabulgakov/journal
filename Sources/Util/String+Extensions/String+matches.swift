@@ -13,11 +13,7 @@ extension String {
     }
 
     func matches(for variables: Set<String>, using regex: String) throws(JournalError) -> [[String: String]] {
-        if #available(iOS 16.0, *) {
-            try newMatches(for: variables, using: regex, in: self)
-        } else {
-            try oldMatches(for: variables, using: regex, in: self)
-        }
+        try newMatches(for: variables, using: regex, in: self)
     }
 
     @available(iOS, obsoleted: 16.0)

@@ -15,11 +15,7 @@ extension String {
     }
 
     private func variables(pattern: String) -> Set<String> {
-        if #available(iOS 16.0, *) {
-            newVariables(pattern: pattern)
-        } else {
-            oldVariables(pattern: pattern)
-        }
+        newVariables(pattern: pattern)
     }
 
     @available(iOS, obsoleted: 16.0)

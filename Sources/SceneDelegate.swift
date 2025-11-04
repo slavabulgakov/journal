@@ -7,7 +7,7 @@ import CloudKit
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private var serviceLocator: ServiceLocator!
-    private var coordinator: RootCoordinator!
+    private var coordinator: RootCoordinator2!
 
     func scene(
         _ scene: UIScene,
@@ -29,11 +29,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
-        let nc = UINavigationController()
-        coordinator = serviceManager.make(factory: RootCoordinator.init, parameters: nc)
-        coordinator.start()
         let window = JournalWindow(windowScene: windowScene)
-        window.rootViewController = nc
+        coordinator = serviceManager.make(factory: RootCoordinator2.init, parameters: window)
+        coordinator.start()
         window.makeKeyAndVisible()
         self.window = window
         Task {

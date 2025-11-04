@@ -16,11 +16,11 @@ struct FoldersListScreen: View {
         )
         .toolbar(content: {
             ToolbarItem(placement: .automatic) {
-                Button("Add") {
+                Button("Add", systemImage: "plus", action: {
                     coordinator.showSettings(for: nil) { [coordinator] folder in
                         coordinator.showNotes(for: folder)
                     }
-                }
+                })
             }
         })
     }
