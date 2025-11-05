@@ -28,7 +28,7 @@ final class FolderSettingsViewCoordinator: BaseModalCoordinator<Folder> {
     }
 }
 
-final class FolderSettingsViewCoordinator2: BaseModalCoordinator2<Folder>, ObservableObject {
+final class FolderSettingsViewCoordinator2: BaseModalCoordinator2<Folder, FolderSettingsView>, ObservableObject {
 //    var coordinator: FolderTemplatePickerCoordinator?
     let screenFactory: ScreenFactory
     let serviceLocator: ServiceLocator
@@ -53,70 +53,8 @@ final class FolderSettingsViewCoordinator2: BaseModalCoordinator2<Folder>, Obser
     }
 
     func start() {
-        let rootView = RootView2(coordinator: self) {
-            let viewModel = serviceLocator.make(factory: FolderSettingsViewModel.init, parameters: self, folder)
-            return FolderSettingsView(viewModel: viewModel)
-        }
-        let vc = UIHostingController(rootView: rootView)
-        super.start(vc: vc)
-    }
-
-    @ViewBuilder
-    private func destination(for screen: Screen) -> some View {
-        EmptyView()
-    }
-
-    struct RootView2<Content: View>: View {
-        @ObservedObject var coordinator: FolderSettingsViewCoordinator2
-        var content: Content
-
-        init(coordinator: FolderSettingsViewCoordinator2, @ViewBuilder content: () -> Content) {
-            self.coordinator = coordinator
-            self.content = content()
-        }
-
-        var body: some View {
-            NavigationStack(path: $coordinator.path) {
-                content
-                    .navigationDestination(for: Screen.self) { screen in
-                        coordinator.destination(for: screen)
-                    }
-            }
-        }
-    }
-}
-
-@MainActor
-class FooCoordinator<T: View>: ObservableObject {
-    @Published var path = NavigationPath()
-    struct RootView2: View {
-        @ObservedObject var coordinator: FooCoordinator<T>
-        var content: T
-
-        init(coordinator: FooCoordinator<T>, @ViewBuilder content: () -> T) {
-            self.coordinator = coordinator
-            self.content = content()
-        }
-
-        var body: some View {
-            NavigationStack(path: $coordinator.path) {
-                content
-                    .navigationDestination(for: Screen.self) { screen in
-                        coordinator.destination(for: screen)
-                    }
-            }
-        }
-    }
-
-    @ViewBuilder
-    func destination(for screen: Screen) -> some View {
-        EmptyView()
-    }
-
-    func makeController(view: T) -> UIViewController {
-        let rootView = RootView2(coordinator: self) {
-            view
-        }
-        return UIHostingController(rootView: rootView)
+        let viewModel = serviceLocator.make(factory: FolderSettingsViewModel.init, parameters: self, folder)
+        let view = FolderSettingsView(viewModel: viewModel)
+        super.start(view: view)
     }
 }

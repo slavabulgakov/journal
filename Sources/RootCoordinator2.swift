@@ -123,11 +123,3 @@ extension RootCoordinator2: NotesListScreenCoordinator {
 
     }
 }
-
-enum Screen: Hashable {
-    case foldersList
-    case actionLinks
-    case trash
-    case importContentView
-    case notesList(Folder)
-}

@@ -34,8 +34,11 @@ class BaseModalCoordinator<T>: NSObject, UIAdaptivePresentationControllerDelegat
     }
 }
 
+import SwiftUI
+
 @MainActor
-class BaseModalCoordinator2<T>: NSObject, UIAdaptivePresentationControllerDelegate {
+class BaseModalCoordinator2<T, Content: View>: NSObject, UIAdaptivePresentationControllerDelegate {
+    let fooCoordinator = FooCoordinator<Content>()
     let onFinish: ((T?) -> Void)
     var viewController: UIViewController
 
@@ -44,11 +47,11 @@ class BaseModalCoordinator2<T>: NSObject, UIAdaptivePresentationControllerDelega
         self.onFinish = onFinish
     }
 
-    func start(vc: UIViewController) {
+    func start(view: Content) {
         let rootViewController = viewController
-        viewController = vc
-        vc.presentationController?.delegate = self
-        rootViewController.present(vc, animated: true)
+        viewController = fooCoordinator.makeController(view: view)
+        viewController.presentationController?.delegate = self
+        rootViewController.present(viewController, animated: true)
     }
 
     func dismissAndReturn(_ result: T) {
@@ -66,4 +69,47 @@ class BaseModalCoordinator2<T>: NSObject, UIAdaptivePresentationControllerDelega
     func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
         onFinish(nil)
     }
+}
+
+@MainActor
+class FooCoordinator<T: View>: ObservableObject {
+    @Published var path = NavigationPath()
+
+    @ViewBuilder
+    func destination(for screen: Screen) -> some View {
+    }
+
+    func makeController(view: T) -> UIViewController {
+        let rootView = RootView2(coordinator: self) {
+            view
+        }
+        return UIHostingController(rootView: rootView)
+    }
+
+    struct RootView2: View {
+        @ObservedObject var coordinator: FooCoordinator<T>
+        var content: T
+
+        init(coordinator: FooCoordinator<T>, @ViewBuilder content: () -> T) {
+            self.coordinator = coordinator
+            self.content = content()
+        }
+
+        var body: some View {
+            NavigationStack(path: $coordinator.path) {
+                content
+                    .navigationDestination(for: Screen.self) { screen in
+                        coordinator.destination(for: screen)
+                    }
+            }
+        }
+    }
+}
+
+enum Screen: Hashable {
+    case foldersList
+    case actionLinks
+    case trash
+    case importContentView
+    case notesList(Folder)
 }
