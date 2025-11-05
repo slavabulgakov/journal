@@ -4,11 +4,14 @@ import SwiftUI
 final class RootCoordinator2: ObservableObject {
     @Published var path = NavigationPath()
     let serviceLocator: ServiceLocator
+    let screenFactory: ScreenFactory
+    var childCoordinators = [AnyObject]()
     let window: UIWindow
 
-    init(window: UIWindow, serviceLocator: ServiceLocator) {
+    init(window: UIWindow, serviceLocator: ServiceLocator, screenFactory: ScreenFactory) {
         self.serviceLocator = serviceLocator
         self.window = window
+        self.screenFactory = screenFactory
     }
 
     func start() {
@@ -94,7 +97,16 @@ extension RootCoordinator2: FoldersListScreenCoordinator {
     }
     
     func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {
-
+        var coordinator: FolderSettingsViewCoordinator2!
+        coordinator = FolderSettingsViewCoordinator2(viewController: window.rootViewController!, screenFactory: screenFactory, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] folder in
+            if let folder {
+                onFinish(folder)
+            }
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }
 

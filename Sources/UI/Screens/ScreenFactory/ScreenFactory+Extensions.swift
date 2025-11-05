@@ -8,7 +8,7 @@ extension ScreenFactory {
         return makeHostingControllerWithSearchBar(listView, title: viewModel.title, factory: factory, coordinator: coordinator)
     }
 
-    func makeFolderView(_ folder: Folder?, coordinator: FolderSettingsViewCoordinator) -> UIViewController {
+    func makeFolderView(_ folder: Folder?, coordinator: FolderSettingsViewCoordinator2) -> UIViewController {
         let viewModel = serviceLocator.make(factory: FolderSettingsViewModel.init, parameters: coordinator, folder)
         let view = FolderSettingsView(viewModel: viewModel)
         return UIHostingController(rootView: view, title: viewModel.folderName)
