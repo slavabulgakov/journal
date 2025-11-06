@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor
 final class RootCoordinator2: ObservableObject {
-    @Published var path = NavigationPath()
+    let navigator = NavigationStackCoordinator()
     let serviceLocator: ServiceLocator
     let screenFactory: ScreenFactory
     var childCoordinators = [AnyObject]()
@@ -15,11 +15,9 @@ final class RootCoordinator2: ObservableObject {
     }
 
     func start() {
-        let rootView = RootView2(coordinator: self) {
-            let mainListViewModel = MainListViewModel(coordinator: self)
-            return MainListView(viewModel: mainListViewModel)
-        }
-        window.rootViewController = UIHostingController(rootView: rootView)
+        let mainListViewModel = MainListViewModel(coordinator: self)
+        let mainListView = MainListView(viewModel: mainListViewModel)
+        window.rootViewController = navigator.makeViewController(content: mainListView, destination: destination)
     }
 
     func navigate(to note: Note) {
@@ -45,30 +43,11 @@ final class RootCoordinator2: ObservableObject {
             serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(folder), self)
         }
     }
-
-    struct RootView2<Content: View>: View {
-        @ObservedObject var coordinator: RootCoordinator2
-        var content: Content
-
-        init(coordinator: RootCoordinator2, @ViewBuilder content: () -> Content) {
-            self.coordinator = coordinator
-            self.content = content()
-        }
-
-        var body: some View {
-            NavigationStack(path: $coordinator.path) {
-                content
-                    .navigationDestination(for: Screen.self) { screen in
-                        coordinator.destination(for: screen)
-                    }
-            }
-        }
-    }
 }
 
 extension RootCoordinator2: MainListViewCoordinator {
     func showFoldersList() {
-        path.append(Screen.foldersList)
+        navigator.push(Screen.foldersList)
     }
     
     func showActionLinks() {
@@ -85,7 +64,7 @@ extension RootCoordinator2: MainListViewCoordinator {
 
 extension RootCoordinator2: FoldersListScreenCoordinator {
     func showNotes(for folder: Folder) {
-        path.append(Screen.notesList(folder))
+        navigator.push(Screen.notesList(folder))
     }
     
     func showAllNotes() {

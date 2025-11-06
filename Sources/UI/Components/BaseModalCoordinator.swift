@@ -37,8 +37,8 @@ class BaseModalCoordinator<T>: NSObject, UIAdaptivePresentationControllerDelegat
 import SwiftUI
 
 @MainActor
-class BaseModalCoordinator2<T, Content: View>: NSObject, UIAdaptivePresentationControllerDelegate {
-    let fooCoordinator = FooCoordinator<Content>()
+class BaseModalCoordinator2<T>: NSObject, UIAdaptivePresentationControllerDelegate {
+    let navigator = NavigationStackCoordinator()
     let onFinish: ((T?) -> Void)
     var viewController: UIViewController
 
@@ -47,9 +47,9 @@ class BaseModalCoordinator2<T, Content: View>: NSObject, UIAdaptivePresentationC
         self.onFinish = onFinish
     }
 
-    func start(view: Content) {
+    func start(view: some View, @ViewBuilder destination: @escaping (Screen) -> some View) {
         let rootViewController = viewController
-        viewController = fooCoordinator.makeController(view: view)
+        viewController = navigator.makeViewController(content: view, destination: destination)
         viewController.presentationController?.delegate = self
         rootViewController.present(viewController, animated: true)
     }
@@ -68,41 +68,6 @@ class BaseModalCoordinator2<T, Content: View>: NSObject, UIAdaptivePresentationC
 
     func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
         onFinish(nil)
-    }
-}
-
-@MainActor
-class FooCoordinator<T: View>: ObservableObject {
-    @Published var path = NavigationPath()
-
-    @ViewBuilder
-    func destination(for screen: Screen) -> some View {
-    }
-
-    func makeController(view: T) -> UIViewController {
-        let rootView = RootView2(coordinator: self) {
-            view
-        }
-        return UIHostingController(rootView: rootView)
-    }
-
-    struct RootView2: View {
-        @ObservedObject var coordinator: FooCoordinator<T>
-        var content: T
-
-        init(coordinator: FooCoordinator<T>, @ViewBuilder content: () -> T) {
-            self.coordinator = coordinator
-            self.content = content()
-        }
-
-        var body: some View {
-            NavigationStack(path: $coordinator.path) {
-                content
-                    .navigationDestination(for: Screen.self) { screen in
-                        coordinator.destination(for: screen)
-                    }
-            }
-        }
     }
 }
 

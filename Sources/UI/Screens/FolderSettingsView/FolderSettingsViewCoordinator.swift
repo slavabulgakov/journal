@@ -28,12 +28,11 @@ final class FolderSettingsViewCoordinator: BaseModalCoordinator<Folder> {
     }
 }
 
-final class FolderSettingsViewCoordinator2: BaseModalCoordinator2<Folder, FolderSettingsView>, ObservableObject {
-//    var coordinator: FolderTemplatePickerCoordinator?
+final class FolderSettingsViewCoordinator2: BaseModalCoordinator2<Folder> {
+    var coordinator: FolderTemplatePickerCoordinator?
     let screenFactory: ScreenFactory
     let serviceLocator: ServiceLocator
     let folder: Folder?
-    @Published var path = NavigationPath()
 
     init(viewController: UIViewController, screenFactory: ScreenFactory, serviceLocator: ServiceLocator, folder: Folder?, onFinish: @escaping (Folder?) -> Void) {
         self.screenFactory = screenFactory
@@ -50,11 +49,25 @@ final class FolderSettingsViewCoordinator2: BaseModalCoordinator2<Folder, Folder
 //            self?.coordinator = nil
 //        })
 //        coordinator?.start()
+        navigator.push(Screen.foldersList)
     }
 
     func start() {
         let viewModel = serviceLocator.make(factory: FolderSettingsViewModel.init, parameters: self, folder)
         let view = FolderSettingsView(viewModel: viewModel)
-        super.start(view: view)
+        super.start(view: view) { screen in
+            switch screen {
+            case .foldersList:
+                Text("Folders list")
+            case .actionLinks:
+                Text("Folders list")
+            case .trash:
+                Text("Folders list")
+            case .importContentView:
+                Text("Folders list")
+            case .notesList(let folder):
+                Text("Folders list")
+            }
+        }
     }
 }
