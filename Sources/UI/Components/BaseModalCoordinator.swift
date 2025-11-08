@@ -77,4 +77,6 @@ enum Screen: Hashable {
     case trash
     case importContentView
     case notesList(Folder)
+    case allNotes
+    case notesFolder
 }

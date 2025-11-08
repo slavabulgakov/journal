@@ -40,7 +40,11 @@ final class RootCoordinator2: ObservableObject {
         case .importContentView:
             EmptyView()
         case .notesList(let folder):
-            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(folder), self)
+            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
+        case .allNotes:
+            serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
+        case .notesFolder:
+            serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
         }
     }
 }
@@ -68,11 +72,11 @@ extension RootCoordinator2: FoldersListScreenCoordinator {
     }
     
     func showAllNotes() {
-
+        navigator.push(Screen.allNotes)
     }
     
     func showNotesFolder() {
-
+        navigator.push(Screen.notesFolder)
     }
     
     func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {

@@ -67,6 +67,8 @@ final class FolderSettingsViewCoordinator2: BaseModalCoordinator2<Folder> {
                 Text("Folders list")
             case .notesList(let folder):
                 Text("Folders list")
+            default:
+                Text("Folders list")
             }
         }
     }

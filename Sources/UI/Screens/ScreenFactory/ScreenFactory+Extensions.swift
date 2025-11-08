@@ -91,9 +91,10 @@ extension ScreenFactory {
     }
 
     func makeNotesListScreen(_ content: NotesListViewModel.Content, coordinator: NotesListScreenCoordinator & SearchViewCoordinator) -> UIViewController {
-        let listView = serviceLocator.make(factory: NotesListScreen.init, parameters: content, coordinator)
-        let factory = makeSearchNotesFetchRequestFactory(by: content)
-        return makeHostingControllerWithSearchBar(listView, title: content.description, factory: factory, coordinator: coordinator)
+        fatalError()
+//        let listView = serviceLocator.make(factory: NotesListScreen.init, parameters: content, coordinator)
+//        let factory = makeSearchNotesFetchRequestFactory(by: content)
+//        return makeHostingControllerWithSearchBar(listView, title: content.description, factory: factory, coordinator: coordinator)
     }
 
     func makeFolderTemplatePickerFoldersListScreen(coordinator: FolderTemplatePickerCoordinator & SearchViewCoordinator) -> UIViewController {

@@ -79,7 +79,7 @@ protocol SearchViewModelDelegate: AnyObject {
     func searchViewModelDidFinishSearching(with error: JournalError)
 }
 
-private extension String {
+extension String {
     func trim(around text: String) -> String {
         guard let range = self.range(of: text, options: .caseInsensitive) else { return "" }
         var prefix = ""
@@ -102,6 +102,15 @@ private extension String {
         let result = NSMutableAttributedString(string: self, attributes: [.font: UIFont.systemFont(ofSize: fontSize)])
         let range = NSString(string: self).range(of: fragment, options: .caseInsensitive)
         result.addAttribute(.font, value: UIFont.systemFont(ofSize: fontSize, weight: .bold), range: range)
+        return result
+    }
+
+    func bold2(fragment: String) -> AttributedString {
+        let fontSize = CGFloat(12)
+        var result = AttributedString(self, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: fontSize)]))
+        if let range = result.range(of: fragment, options: .caseInsensitive) {
+            result[range].font = UIFont.systemFont(ofSize: fontSize, weight: .bold)
+        }
         return result
     }
 }
