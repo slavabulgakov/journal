@@ -257,8 +257,6 @@
 		DEA438212D0486AB00220030 /* ListViewSwipeAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA4381F2D0486A000220030 /* ListViewSwipeAction.swift */; };
 		DEA907A02D82FC5F002F4B3E /* ServiceLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */; };
 		DEA907A12D82FC5F002F4B3E /* ServiceLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */; };
-		DEAB45882E81285A00230C2E /* ManagedCriticalState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAB45872E81285A00230C2E /* ManagedCriticalState.swift */; };
-		DEAB45892E81285A00230C2E /* ManagedCriticalState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAB45872E81285A00230C2E /* ManagedCriticalState.swift */; };
 		DEB4A6B62CAEA91F00B66184 /* DebugPerfomanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */; };
 		DEB4A6B72CAEA99900B66184 /* DebugPerfomanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */; };
 		DEB4A6B92CAEE23900B66184 /* DebugPerfomanceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4A6B82CAEE23900B66184 /* DebugPerfomanceViewModel.swift */; };
@@ -529,7 +527,6 @@
 		DEA4381F2D0486A000220030 /* ListViewSwipeAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewSwipeAction.swift; sourceTree = "<group>"; };
 		DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceLocator.swift; sourceTree = "<group>"; };
 		DEA9DE502C2769EC009F4255 /* TextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextView.swift; sourceTree = "<group>"; };
-		DEAB45872E81285A00230C2E /* ManagedCriticalState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedCriticalState.swift; sourceTree = "<group>"; };
 		DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPerfomanceView.swift; sourceTree = "<group>"; };
 		DEB4A6B82CAEE23900B66184 /* DebugPerfomanceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPerfomanceViewModel.swift; sourceTree = "<group>"; };
 		DEBAE6912C14E00A008D89F0 /* FieldViewModel+Kind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FieldViewModel+Kind.swift"; sourceTree = "<group>"; };
@@ -680,7 +677,6 @@
 			isa = PBXGroup;
 			children = (
 				DE3806772E81A668001BE93D /* os_unfair_lock_t+Convenience.swift */,
-				DEAB45872E81285A00230C2E /* ManagedCriticalState.swift */,
 				DE8DE5712E7B331F00F24A09 /* ErrorAlert */,
 				DE3D43EB2E05F27E00A34A43 /* SystemInfo.swift */,
 				DE040C8D2DEDFF8400BD99F3 /* WaitForDelayedViewController.swift */,
@@ -1525,7 +1521,6 @@
 				DE20D3E32DB8C9140060A01C /* RootCoordinator.swift in Sources */,
 				DE231FEB2C240EE000CCF303 /* EditFieldViewModel+Kind+AttachmentViewModel.swift in Sources */,
 				DE2C96D12DE902E300EA4DF0 /* TransferActionLink.swift in Sources */,
-				DEAB45882E81285A00230C2E /* ManagedCriticalState.swift in Sources */,
 				766481A829C2110500F0FE1C /* AppDelegate.swift in Sources */,
 				DEE9B3572E2D62070021292F /* EmptyExternalContent.swift in Sources */,
 				DE069B2F2D09F5D7000D1E62 /* ScreenFactory+Debug.swift in Sources */,
@@ -1738,7 +1733,6 @@
 				DE79BCD42C4BDD870008B98B /* JournalFileManager.swift in Sources */,
 				DEF13F702C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */,
 				DE64A9492C7790E000782906 /* DebugDuplicationListItemView.swift in Sources */,
-				DEAB45892E81285A00230C2E /* ManagedCriticalState.swift in Sources */,
 				DED3FC922D90748C0045E9CE /* TimestampManager.swift in Sources */,
 				DE79BD252C4BF8140008B98B /* JournalError.swift in Sources */,
 				DE25B9AA2D12B3A6004E244D /* NoteListItemView.swift in Sources */,
