@@ -23,5 +23,6 @@ struct FoldersListScreen: View {
                 })
             }
         })
+        .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider))
     }
 }

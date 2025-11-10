@@ -18,6 +18,7 @@ final class RootCoordinator2: ObservableObject {
         let mainListViewModel = MainListViewModel(coordinator: self)
         let mainListView = MainListView(viewModel: mainListViewModel)
         window.rootViewController = navigator.makeViewController(content: mainListView, destination: destination)
+        navigator.push(.foldersList)
     }
 
     func navigate(to note: Note) {
