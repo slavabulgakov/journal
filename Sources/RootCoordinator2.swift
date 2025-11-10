@@ -7,6 +7,13 @@ final class RootCoordinator2: ObservableObject {
     let screenFactory: ScreenFactory
     var childCoordinators = [AnyObject]()
     let window: UIWindow
+    lazy var viewController: UIViewController = {
+        let mainListViewModel = MainListViewModel(coordinator: self)
+        let mainListView = MainListView(viewModel: mainListViewModel)
+        return navigator.makeViewController(content: mainListView, destination: { [weak self] screen in
+            self?.destination(for: screen)
+        })
+    }()
 
     init(window: UIWindow, serviceLocator: ServiceLocator, screenFactory: ScreenFactory) {
         self.serviceLocator = serviceLocator
@@ -15,9 +22,7 @@ final class RootCoordinator2: ObservableObject {
     }
 
     func start() {
-        let mainListViewModel = MainListViewModel(coordinator: self)
-        let mainListView = MainListView(viewModel: mainListViewModel)
-        window.rootViewController = navigator.makeViewController(content: mainListView, destination: destination)
+        window.rootViewController = viewController
         navigator.push(.foldersList)
     }
 
@@ -26,6 +31,13 @@ final class RootCoordinator2: ObservableObject {
 
 #if DEBUG
     func showDebugPanel() {
+        var coordinator: DebugPanelViewCoordinator!
+        coordinator = DebugPanelViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] _ in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 #endif
 
@@ -46,6 +58,8 @@ final class RootCoordinator2: ObservableObject {
             serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
         case .notesFolder:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
+        default:
+            EmptyView()
         }
     }
 }

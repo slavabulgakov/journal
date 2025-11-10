@@ -79,4 +79,8 @@ enum Screen: Hashable {
     case notesList(Folder)
     case allNotes
     case notesFolder
+    #if DEBUG
+    case debugPerfomanceView
+    case debugDuplicationView
+    #endif
 }

@@ -5,7 +5,8 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
     private let searchTextSource: SearchTextSource
     private var searchTask: Task<Void, Never>?
     @Published var notes = [Note]()
-    weak var delegate: SearchViewModelDelegate?
+    @Published var isSearching = false
+    @Published var error: Error?
     var notesCount: Int { notes.count }
     let headerText: String
     @Published var searchText: String = "" {
@@ -27,14 +28,14 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
         searchTask = Task { [weak self] in
             let backgroundContext = contextProvider.makeNewBackgroundContext()
             for await text in stream where !text.isEmpty {
-                self?.delegate?.searchViewModelDidStartSearching()
+                self?.isSearching = true
                 do throws(JournalError) {
                     let ids = try await backgroundContext.journal.perform { @Sendable () throws(JournalError) -> [NSManagedObjectID] in
                         let fetchRequest = factory.makeFetchRequest(text: text)
                         let notes = try JournalError.wrap(fetchRequest.execute())
                         return notes.map(\.objectID)
                     }
-                    defer { self?.delegate?.searchViewModelDidFinishSearching() }
+                    defer { self?.isSearching = false }
                     guard !Task.isCancelled else {
                         return
                     }
@@ -46,7 +47,8 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
                     self?.notes = notes
                 } catch {
                     log(error)
-                    self?.delegate?.searchViewModelDidFinishSearching(with: error)
+                    self?.error = error
+                    self?.isSearching = false
                 }
             }
         }

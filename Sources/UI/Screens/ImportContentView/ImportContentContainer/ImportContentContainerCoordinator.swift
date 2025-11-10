@@ -14,13 +14,13 @@ protocol ImportContentContainerCoordinator: AnyObject {
 #if DEBUG
 extension ImportContentContainerCoordinator {
     func showDebugPanel() {
-        var coordinator: DebugPanelViewCoordinator!
-        coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] _ in
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-            coordinator = nil
-        })
-        childCoordinators.append(coordinator)
-        coordinator.start()
+//        var coordinator: DebugPanelViewCoordinator!
+//        coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] _ in
+//            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+//            coordinator = nil
+//        })
+//        childCoordinators.append(coordinator)
+//        coordinator.start()
     }
 }
 #endif
