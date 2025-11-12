@@ -4,7 +4,7 @@ import SwiftUI
 final class ImportFieldsViewCoordinator: ImportContentContainerCoordinator {
     var childCoordinators = [AnyObject]()
     var screenFactory: ScreenFactory
-    var navigationController: UINavigationController { contentViewController }
+    var viewController: UIViewController { contentViewController }
     private weak var сontainer: ImportContentContainer?
     private lazy var contentViewController: UINavigationController = screenFactory.makeImportFieldsView(coodinator: self)
 

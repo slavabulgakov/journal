@@ -1,12 +1,10 @@
 import UIKit
 
 final class WaitForDelayedViewController: UIViewController {
-    private let task: () async throws(JournalError) -> UIViewController
     private let cancel: () -> Void
 
-    init(cancel: @MainActor @escaping () -> Void, task: @escaping () async throws(JournalError) -> UIViewController) {
+    init(cancel: @MainActor @escaping () -> Void) {
         self.cancel = cancel
-        self.task = task
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -30,17 +28,5 @@ final class WaitForDelayedViewController: UIViewController {
     @objc
     private func cancelButtonTap() {
         cancel()
-    }
-
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        Task {
-            do throws(JournalError) {
-                let vc = try await task()
-                navigationController?.setViewControllers([vc], animated: false)
-            } catch {
-                presentError(error, onClose: { self.cancel() })
-            }
-        }
     }
 }

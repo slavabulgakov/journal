@@ -64,7 +64,7 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
 
     func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
         var coordinator: ActionLinkViewCoordinator!
-        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] actionLink in
+        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, viewController: navigationController, onFinish: { [weak self] actionLink in
             if let actionLink {
                 onFinish(actionLink)
             }
@@ -142,4 +142,7 @@ extension RootCoordinator: SearchViewCoordinator {
     }
 }
 
-extension RootCoordinator: TrashViewCoordinator, NoteViewCoordinatorProtocol, ActionLinkViewCoordinatorProtocol {}
+extension RootCoordinator: TrashViewCoordinator, NoteViewCoordinatorProtocol, ActionLinkViewCoordinatorProtocol {
+    var viewController: UIViewController { fatalError() }
+    var navigator: NavigationStackCoordinator { fatalError() }
+}

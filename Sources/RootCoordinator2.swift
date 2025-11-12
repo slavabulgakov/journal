@@ -58,6 +58,10 @@ final class RootCoordinator2: ObservableObject {
             serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
         case .notesFolder:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
+        case .note(let note):
+            let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, self)
+            let noteViewModel = NoteViewModel(strategy)
+            NoteView(viewModel: noteViewModel)
         default:
             EmptyView()
         }
@@ -110,7 +114,7 @@ extension RootCoordinator2: FoldersListScreenCoordinator {
 
 extension RootCoordinator2: NotesListScreenCoordinator {
     func show(_ note: Note) {
-
+        navigator.push(.note(note))
     }
     
     func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
@@ -121,3 +125,5 @@ extension RootCoordinator2: NotesListScreenCoordinator {
 
     }
 }
+
+extension RootCoordinator2: NoteViewCoordinatorProtocol {}

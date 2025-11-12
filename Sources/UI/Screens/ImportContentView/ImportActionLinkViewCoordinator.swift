@@ -3,22 +3,18 @@ import CoreData
 
 final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ImportContentContainerCoordinator {
     let screenFactory: ScreenFactory
-    var navigationController: UINavigationController {
-        actionLinkViewController
-    }
+    let navigator = NavigationStackCoordinator()
+    lazy var viewController: UIViewController = {
+        let wait = WaitForDelayedViewController(cancel: dismiss)
+        return UINavigationController(rootViewController: wait)
+    }()
     var childCoordinators = [AnyObject]()
     private let externalContent: ExternalContent
     private let contextProvider: ContextProvider
-    private weak var сontainer: ImportContentContainer?
-    private lazy var actionLinkViewController: UINavigationController = {
-        let vc = WaitForDelayedViewController(cancel: dismiss) { @MainActor () throws(JournalError) in
-            try await self.makeActionLinkViewController()
-        }
-        return UINavigationController(rootViewController: vc)
-    }()
+    private weak var container: ImportContentContainer?
 
     init(_ сontainer: ImportContentContainer, screenFactory: ScreenFactory, externalContent: ExternalContent, contextProvider: ContextProvider) {
-        self.сontainer = сontainer
+        self.container = сontainer
         self.screenFactory = screenFactory
         self.externalContent = externalContent
         self.contextProvider = contextProvider
@@ -28,11 +24,18 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-        return screenFactory.makeActionLinkView(mode: .import(actionLink), coordinator: self)
+        let viewModel = screenFactory.serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .import(actionLink), self)
+        let view = ActionLinkView(viewModel: viewModel)
+        return navigator.makeViewController(content: view, destination: { _ in })
     }
 
     func start() {
-        сontainer?.addContentViewController(vc: actionLinkViewController)
+        Task {
+            container?.addContentViewController(vc: viewController)
+            let vc = try await self.makeActionLinkViewController()
+            container?.removeContentViewController(vc: viewController)
+            container?.addContentViewController(vc: vc)
+        }
     }
 
     func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
@@ -45,11 +48,11 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
     }
 
     func dismissAndReturn(_ result: ActionLink) {
-        сontainer?.cancel()
+        container?.cancel()
     }
 
     func dismiss() {
-        сontainer?.cancel()
+        container?.cancel()
     }
 
     func shareFile(_ url: URL) {

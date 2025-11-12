@@ -2,7 +2,7 @@ import UIKit
 
 @MainActor
 protocol NoteViewCoordinatorProtocol: AnyObject {
-    var navigationController: UINavigationController { get }
+    var viewController: UIViewController { get }
     var screenFactory: ScreenFactory { get }
     var childCoordinators: [AnyObject] { get set }
 
@@ -13,7 +13,7 @@ protocol NoteViewCoordinatorProtocol: AnyObject {
 extension NoteViewCoordinatorProtocol {
     func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
         var coordinator: ActionLinkViewCoordinator!
-        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] actionLink in
+        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, viewController: viewController, onFinish: { [weak self] actionLink in
             if let actionLink {
                 onFinish(actionLink)
             }
@@ -25,6 +25,6 @@ extension NoteViewCoordinatorProtocol {
     }
 
     func showFile(_ url: URL) {
-        navigationController.presentViewController(screenFactory.makeQuickLookPreviewController(url: url), withNavigationController: false)
+        viewController.presentViewController(screenFactory.makeQuickLookPreviewController(url: url), withNavigationController: false)
     }
 }

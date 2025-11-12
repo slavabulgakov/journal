@@ -1,6 +1,6 @@
 import UIKit
 
-final class NoteViewCoordinator: BaseModalCoordinator<Note>, NoteViewCoordinatorProtocol {
+final class NoteViewCoordinator: BaseModalCoordinator2<Note>, NoteViewCoordinatorProtocol {
     let screenFactory: ScreenFactory
     var childCoordinators = [AnyObject]()
     private let folder: Folder?
@@ -12,7 +12,9 @@ final class NoteViewCoordinator: BaseModalCoordinator<Note>, NoteViewCoordinator
     }
 
     func start() {
-        let vc = screenFactory.makeAddNoteView(folder, coordinator: self)
-        super.start(vc: vc)
+        let strategy = screenFactory.serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, self)
+        let noteViewModel = NoteViewModel(strategy)
+        let view = NoteView(viewModel: noteViewModel)
+        super.start(view: view, destination: { _ in })
     }
 }
