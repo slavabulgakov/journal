@@ -2,7 +2,11 @@ import SwiftUI
 import CoreData
 
 struct ActionLinkView: View {
-    @ObservedObject var viewModel: ActionLinkViewModel
+    @StateObject var viewModel: ActionLinkViewModel
+
+    init(viewModel: ActionLinkViewModel) {
+        _viewModel = StateObject(wrappedValue: viewModel) 
+    }
 
     var body: some View {
         VStack {

@@ -78,8 +78,8 @@ class BaseModalCoordinator2<T>: NSObject, UIAdaptivePresentationControllerDelega
 enum Screen: Hashable {
     case foldersList
     case actionLinks
+    case actionLink(ActionLink)
     case trash
-    case importContentView
     case notesList(Folder)
     case allNotes
     case notesFolder
@@ -94,8 +94,8 @@ enum Screen: Hashable {
         switch self {
         case .foldersList: return "folders"
         case .actionLinks: return "actionLinks"
+        case .actionLink: return "actionLink"
         case .trash: return "trash"
-        case .importContentView: return "importContentView"
         case .notesList: return "notesList"
         case .allNotes: return "allNotes"
         case .notesFolder: return "notesFolder"

@@ -39,7 +39,7 @@ struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
             }
         })
         .errorAlert(error: $error)
-        .modifier(SearchNotesModifier(factory: factory, contextProvider: contextProvider))
+        .modifier(SearchNotesModifier(factory: factory, contextProvider: contextProvider, onTapNote: coordinator.show))
     }
 
     private func makeAddButton() -> some View {

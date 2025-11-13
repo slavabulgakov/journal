@@ -90,16 +90,6 @@ extension RootCoordinator: FoldersListScreenCoordinator {
     }
 
     func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {
-        var coordinator: FolderSettingsViewCoordinator!
-        coordinator = FolderSettingsViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] folder in
-            if let folder {
-                onFinish(folder)
-            }
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-            coordinator = nil
-        })
-        childCoordinators.append(coordinator)
-        coordinator.start()
     }
 }
 

@@ -27,6 +27,7 @@ final class RootCoordinator2: ObservableObject {
     }
 
     func navigate(to note: Note) {
+        navigator.push(.note(note))
     }
 
 #if DEBUG
@@ -47,11 +48,14 @@ final class RootCoordinator2: ObservableObject {
         case .foldersList:
             serviceLocator.make(factory: FoldersListScreen.init, parameters: self)
         case .actionLinks:
-            EmptyView()
+            let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: self)
+            ActionLinksListView(viewModel: viewModel)
+        case .actionLink(let actionLink):
+            let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .edit(actionLink), self)
+            ActionLinkView(viewModel: viewModel)
         case .trash:
-            EmptyView()
-        case .importContentView:
-            EmptyView()
+            let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: self)
+            TrashView(viewModel: viewModel)
         case .notesList(let folder):
             serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
         case .allNotes:
@@ -62,6 +66,13 @@ final class RootCoordinator2: ObservableObject {
             let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, self)
             let noteViewModel = NoteViewModel(strategy)
             NoteView(viewModel: noteViewModel)
+        case .transformConfigView(let transformConfig, let onTransformConfigChange):
+            let viewModel = TransformConfigViewModel(
+                coordinator: self,
+                transformConfig: transformConfig,
+                onTransformConfigChange: onTransformConfigChange
+            )
+            TransformConfigView(viewModel: viewModel)
         default:
             EmptyView()
         }
@@ -70,18 +81,29 @@ final class RootCoordinator2: ObservableObject {
 
 extension RootCoordinator2: MainListViewCoordinator {
     func showFoldersList() {
-        navigator.push(Screen.foldersList)
+        navigator.push(.foldersList)
     }
     
     func showActionLinks() {
+        navigator.push(.actionLinks)
     }
     
     func showTrash() {
-
+        navigator.push(.trash)
     }
     
     func showImportContentView(_ externalContent: any ExternalContent) {
-
+        var coordinator: ImportContentViewCoordinator!
+        let onFinish: () -> Void = { [weak self] in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        }
+        let serviceLocator = serviceLocator.newScope { sm in
+            sm.register(service: externalContent as ExternalContent)
+        }
+        coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: viewController, onFinish)
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }
 
@@ -99,8 +121,8 @@ extension RootCoordinator2: FoldersListScreenCoordinator {
     }
     
     func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {
-        var coordinator: FolderSettingsViewCoordinator2!
-        coordinator = FolderSettingsViewCoordinator2(viewController: window.rootViewController!, screenFactory: screenFactory, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] folder in
+        var coordinator: FolderSettingsViewCoordinator!
+        coordinator = FolderSettingsViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] folder in
             if let folder {
                 onFinish(folder)
             }
@@ -127,3 +149,10 @@ extension RootCoordinator2: NotesListScreenCoordinator {
 }
 
 extension RootCoordinator2: NoteViewCoordinatorProtocol {}
+extension RootCoordinator2: ActionLinksListViewCoordinator {
+    func show(_ actionLink: ActionLink) {
+        navigator.push(.actionLink(actionLink))
+    }
+}
+extension RootCoordinator2: ActionLinkViewCoordinatorProtocol {}
+extension RootCoordinator2: TrashViewCoordinator {}

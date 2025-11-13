@@ -13,5 +13,6 @@ struct TrashView: View {
             viewContext: viewModel.viewContext
         )
         .errorAlert(error: $viewModel.error)
+        .modifier(SearchNotesModifier(factory: SearchTrashNotesFetchRequestFactory(), contextProvider: viewModel.contextProvider, onTapNote: viewModel.tap))
     }
 }

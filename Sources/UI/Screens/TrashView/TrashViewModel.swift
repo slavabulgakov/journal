@@ -7,7 +7,7 @@ final class TrashViewModel: BaseViewModel {
         .action(title: "recover", systemImage: "arrow.up.trash", action: recover)
     }
     private let coordinator: TrashViewCoordinator
-    private let contextProvider: ContextProvider
+    let contextProvider: ContextProvider
 
     init(coordinator: TrashViewCoordinator, contextProvider: ContextProvider) {
         self.contextProvider = contextProvider
