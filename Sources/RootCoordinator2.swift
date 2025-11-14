@@ -4,7 +4,6 @@ import SwiftUI
 final class RootCoordinator2: ObservableObject {
     let navigator = NavigationStackCoordinator()
     let serviceLocator: ServiceLocator
-    let screenFactory: ScreenFactory
     var childCoordinators = [AnyObject]()
     let window: UIWindow
     lazy var viewController: UIViewController = {
@@ -15,10 +14,9 @@ final class RootCoordinator2: ObservableObject {
         })
     }()
 
-    init(window: UIWindow, serviceLocator: ServiceLocator, screenFactory: ScreenFactory) {
+    init(window: UIWindow, serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
         self.window = window
-        self.screenFactory = screenFactory
     }
 
     func start() {

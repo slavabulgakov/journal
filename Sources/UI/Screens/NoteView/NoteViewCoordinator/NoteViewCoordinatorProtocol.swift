@@ -3,7 +3,7 @@ import UIKit
 @MainActor
 protocol NoteViewCoordinatorProtocol: AnyObject {
     var viewController: UIViewController { get }
-    var screenFactory: ScreenFactory { get }
+    var serviceLocator: ServiceLocator { get }
     var childCoordinators: [AnyObject] { get set }
 
     func addActionLink(onFinish: @escaping (ActionLink) -> Void)
@@ -13,7 +13,7 @@ protocol NoteViewCoordinatorProtocol: AnyObject {
 extension NoteViewCoordinatorProtocol {
     func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
         var coordinator: ActionLinkViewCoordinator!
-        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, viewController: viewController, onFinish: { [weak self] actionLink in
+        coordinator = ActionLinkViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] actionLink in
             if let actionLink {
                 onFinish(actionLink)
             }
@@ -25,6 +25,6 @@ extension NoteViewCoordinatorProtocol {
     }
 
     func showFile(_ url: URL) {
-        viewController.presentViewController(screenFactory.makeQuickLookPreviewController(url: url), withNavigationController: false)
+        viewController.present(QuickLookPreviewController(url: url), animated: true)
     }
 }

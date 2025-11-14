@@ -1,12 +1,12 @@
 import UIKit
 
 final class TransformViewCoordinator: BaseModalCoordinator2<[ActionLink.Transform]> {
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
     let transform: ActionLink.Transform?
     let transforms: [ActionLink.Transform]
 
-    init(screenFactory: ScreenFactory, viewController: UIViewController, transform: ActionLink.Transform?, transforms: [ActionLink.Transform], onFinish: @escaping ([ActionLink.Transform]?) -> Void) {
-        self.screenFactory = screenFactory
+    init(serviceLocator: ServiceLocator, viewController: UIViewController, transform: ActionLink.Transform?, transforms: [ActionLink.Transform], onFinish: @escaping ([ActionLink.Transform]?) -> Void) {
+        self.serviceLocator = serviceLocator
         self.transform = transform
         self.transforms = transforms
         super.init(viewController, onFinish: onFinish)

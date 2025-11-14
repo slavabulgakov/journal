@@ -2,7 +2,7 @@ import UIKit
 import CoreData
 
 final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ImportContentContainerCoordinator {
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
     let navigator = NavigationStackCoordinator()
     lazy var viewController: UIViewController = {
         let wait = WaitForDelayedViewController(cancel: dismiss)
@@ -13,9 +13,9 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
     private let contextProvider: ContextProvider
     private weak var container: ImportContentContainer?
 
-    init(_ сontainer: ImportContentContainer, screenFactory: ScreenFactory, externalContent: ExternalContent, contextProvider: ContextProvider) {
+    init(_ сontainer: ImportContentContainer, serviceLocator: ServiceLocator, externalContent: ExternalContent, contextProvider: ContextProvider) {
         self.container = сontainer
-        self.screenFactory = screenFactory
+        self.serviceLocator = serviceLocator
         self.externalContent = externalContent
         self.contextProvider = contextProvider
     }
@@ -24,7 +24,7 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-        let viewModel = screenFactory.serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .import(actionLink), self)
+        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .import(actionLink), self)
         let view = ActionLinkView(viewModel: viewModel)
         return navigator.makeViewController(content: view, destination: { _ in })
     }

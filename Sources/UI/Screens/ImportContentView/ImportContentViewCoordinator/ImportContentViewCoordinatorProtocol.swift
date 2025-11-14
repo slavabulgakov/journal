@@ -12,7 +12,7 @@ extension ImportContentViewCoordinatorProtocol {
         if externalContent.hasContentConforming(to: FildRequest()) {
             coordinator = serviceLocator.make(factory: ImportActionLinkViewCoordinator.init, parameters: сontainer)
         } else {
-            coordinator = ImportFieldsViewCoordinator(сontainer, screenFactory: .init(serviceLocator))
+            coordinator = ImportFieldsViewCoordinator(сontainer, serviceLocator: serviceLocator)
         }
         coordinator?.start()
     }

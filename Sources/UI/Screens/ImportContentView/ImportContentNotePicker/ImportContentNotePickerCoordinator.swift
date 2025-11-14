@@ -2,26 +2,25 @@ import SwiftUI
 
 @MainActor
 final class ImportContentNotePickerCoordinator {
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
     let navigator = NavigationStackCoordinator()
     private let onFinish: (PickedNote?) -> Void
     private weak var сontainer: ImportContentContainer?
     private lazy var notePickerViewController = {
-        let view = screenFactory.serviceLocator.make(factory: ImportContentNotePicker.FoldersListScreen.init, parameters: self)
+        let view = serviceLocator.make(factory: ImportContentNotePicker.FoldersListScreen.init, parameters: self)
         return navigator.makeViewController(content: view) { screen in
             self.destination(screen: screen)
         }
     }()
 
-    init(_ сontainer: ImportContentContainer, screenFactory: ScreenFactory, onFinish: @escaping (PickedNote?) -> Void) {
+    init(_ сontainer: ImportContentContainer, serviceLocator: ServiceLocator, onFinish: @escaping (PickedNote?) -> Void) {
         self.сontainer = сontainer
-        self.screenFactory = screenFactory
+        self.serviceLocator = serviceLocator
         self.onFinish = onFinish
     }
 
     @ViewBuilder
     private func destination(screen: Screen) -> some View {
-        let serviceLocator = screenFactory.serviceLocator
         switch screen {
         case .notesList(let folder):
             serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))

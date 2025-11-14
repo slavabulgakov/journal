@@ -2,16 +2,16 @@ import UIKit
 import SwiftUI
 
 final class ActionLinkViewCoordinator: BaseModalCoordinator2<ActionLink>, ActionLinkViewCoordinatorProtocol {
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
 
-    init(screenFactory: ScreenFactory, viewController: UIViewController, onFinish: @escaping (ActionLink?) -> Void) {
-        self.screenFactory = screenFactory
+    init(serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping (ActionLink?) -> Void) {
+        self.serviceLocator = serviceLocator
         super.init(viewController, onFinish: onFinish)
     }
 
     func start() {
-        let viewModel = screenFactory.serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .add, self)
+        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .add, self)
         let view = ActionLinkView(viewModel: viewModel)
         super.start(view: view) { screen in
             switch screen {

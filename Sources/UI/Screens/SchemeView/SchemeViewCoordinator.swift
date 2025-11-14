@@ -3,12 +3,12 @@ import UIKit
 final class SchemeViewCoordinator: BaseModalCoordinator2<[ActionLink.Scheme]> {
     let scheme: ActionLink.Scheme?
     let schemes: [ActionLink.Scheme]
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
 
-    init(scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], screenFactory: ScreenFactory, viewController: UIViewController, onFinish: @escaping ([ActionLink.Scheme]?) -> Void) {
+    init(scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping ([ActionLink.Scheme]?) -> Void) {
         self.scheme = scheme
         self.schemes = schemes
-        self.screenFactory = screenFactory
+        self.serviceLocator = serviceLocator
         super.init(viewController, onFinish: onFinish)
     }
 

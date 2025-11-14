@@ -3,14 +3,18 @@ import SwiftUI
 @MainActor
 final class ImportFieldsViewCoordinator: ImportContentContainerCoordinator {
     var childCoordinators = [AnyObject]()
-    var screenFactory: ScreenFactory
+    var serviceLocator: ServiceLocator
     var viewController: UIViewController { contentViewController }
     private weak var сontainer: ImportContentContainer?
-    private lazy var contentViewController: UINavigationController = screenFactory.makeImportFieldsView(coodinator: self)
+    private lazy var contentViewController: UIViewController = {
+        let viewModel = MainActor.assumeIsolated { serviceLocator.make(factory: ImportFieldsViewModel.init, parameters: self) }
+        let view = ImportFieldsView(viewModel: viewModel)
+        return NavigationStackCoordinator().makeViewController(content: view, destination: { _ in })
+    }()
 
-    init(_ сontainer: ImportContentContainer, screenFactory: ScreenFactory) {
+    init(_ сontainer: ImportContentContainer, serviceLocator: ServiceLocator) {
         self.сontainer = сontainer
-        self.screenFactory = screenFactory
+        self.serviceLocator = serviceLocator
     }
 
     func start() {
@@ -26,7 +30,7 @@ extension ImportFieldsViewCoordinator: ImportFieldsViewCoordinatorProtocol {
             coordinator.showPicker()
             return
         }
-        let coordinator = ImportContentNotePickerCoordinator(сontainer, screenFactory: screenFactory, onFinish: { [weak сontainer, contentViewController] pickedEntity in
+        let coordinator = ImportContentNotePickerCoordinator(сontainer, serviceLocator: serviceLocator, onFinish: { [weak сontainer, contentViewController] pickedEntity in
             if let pickedEntity {
                 onFinish(pickedEntity)
             }
