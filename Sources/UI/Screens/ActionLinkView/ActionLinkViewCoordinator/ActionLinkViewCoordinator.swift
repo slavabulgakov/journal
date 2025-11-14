@@ -1,7 +1,6 @@
-import UIKit
 import SwiftUI
 
-final class ActionLinkViewCoordinator: BaseModalCoordinator2<ActionLink>, ActionLinkViewCoordinatorProtocol {
+final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink>, ActionLinkViewCoordinatorProtocol {
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
 

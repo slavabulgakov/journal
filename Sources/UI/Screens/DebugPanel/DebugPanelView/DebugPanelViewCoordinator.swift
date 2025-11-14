@@ -8,7 +8,7 @@ protocol DebugPanelViewCoordinatorProtocol: AnyObject {
     func dismiss()
 }
 
-final class DebugPanelViewCoordinator: BaseModalCoordinator2<Void>, DebugPanelViewCoordinatorProtocol {
+final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelViewCoordinatorProtocol {
     let serviceLocator: ServiceLocator
 
     init(serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping (Void?) -> Void) {

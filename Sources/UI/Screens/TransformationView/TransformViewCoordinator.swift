@@ -1,6 +1,6 @@
 import UIKit
 
-final class TransformViewCoordinator: BaseModalCoordinator2<[ActionLink.Transform]> {
+final class TransformViewCoordinator: BaseModalCoordinator<[ActionLink.Transform]> {
     let serviceLocator: ServiceLocator
     let transform: ActionLink.Transform?
     let transforms: [ActionLink.Transform]

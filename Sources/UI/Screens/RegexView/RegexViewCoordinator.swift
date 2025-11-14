@@ -1,6 +1,6 @@
 import UIKit
 
-final class RegexViewCoordinator: BaseModalCoordinator2<[String]> {
+final class RegexViewCoordinator: BaseModalCoordinator<[String]> {
     let regex: String?
     let regexes: [String]
     let serviceLocator: ServiceLocator

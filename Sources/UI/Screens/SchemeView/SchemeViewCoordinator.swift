@@ -1,6 +1,6 @@
 import UIKit
 
-final class SchemeViewCoordinator: BaseModalCoordinator2<[ActionLink.Scheme]> {
+final class SchemeViewCoordinator: BaseModalCoordinator<[ActionLink.Scheme]> {
     let scheme: ActionLink.Scheme?
     let schemes: [ActionLink.Scheme]
     let serviceLocator: ServiceLocator

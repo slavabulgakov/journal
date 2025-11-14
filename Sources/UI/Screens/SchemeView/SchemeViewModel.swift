@@ -11,9 +11,9 @@ final class SchemeViewModel: ObservableObject {
     }
     private let scheme: ActionLink.Scheme?
     private let schemes: [ActionLink.Scheme]
-    private var coordinator: BaseModalCoordinator2<[ActionLink.Scheme]>
+    private var coordinator: BaseModalCoordinator<[ActionLink.Scheme]>
 
-    init(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], coordinator: BaseModalCoordinator2<[ActionLink.Scheme]>) {
+    init(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], coordinator: BaseModalCoordinator<[ActionLink.Scheme]>) {
         name = scheme?.name ?? ""
         urlPattern = scheme?.urlPattern ?? ""
         self.scheme = scheme
