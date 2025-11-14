@@ -1,7 +1,7 @@
 import SwiftUI
 
 @MainActor
-final class RootCoordinator2: ObservableObject {
+final class RootCoordinator: ObservableObject {
     let navigator = NavigationStackCoordinator()
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
@@ -77,7 +77,7 @@ final class RootCoordinator2: ObservableObject {
     }
 }
 
-extension RootCoordinator2: MainListViewCoordinator {
+extension RootCoordinator: MainListViewCoordinator {
     func showFoldersList() {
         navigator.push(.foldersList)
     }
@@ -105,7 +105,7 @@ extension RootCoordinator2: MainListViewCoordinator {
     }
 }
 
-extension RootCoordinator2: FoldersListScreenCoordinator {
+extension RootCoordinator: FoldersListScreenCoordinator {
     func showNotes(for folder: Folder) {
         navigator.push(Screen.notesList(folder))
     }
@@ -132,7 +132,7 @@ extension RootCoordinator2: FoldersListScreenCoordinator {
     }
 }
 
-extension RootCoordinator2: NotesListScreenCoordinator {
+extension RootCoordinator: NotesListScreenCoordinator {
     func show(_ note: Note) {
         navigator.push(.note(note))
     }
@@ -146,11 +146,11 @@ extension RootCoordinator2: NotesListScreenCoordinator {
     }
 }
 
-extension RootCoordinator2: NoteViewCoordinatorProtocol {}
-extension RootCoordinator2: ActionLinksListViewCoordinator {
+extension RootCoordinator: NoteViewCoordinatorProtocol {}
+extension RootCoordinator: ActionLinksListViewCoordinator {
     func show(_ actionLink: ActionLink) {
         navigator.push(.actionLink(actionLink))
     }
 }
-extension RootCoordinator2: ActionLinkViewCoordinatorProtocol {}
-extension RootCoordinator2: TrashViewCoordinator {}
+extension RootCoordinator: ActionLinkViewCoordinatorProtocol {}
+extension RootCoordinator: TrashViewCoordinator {}
