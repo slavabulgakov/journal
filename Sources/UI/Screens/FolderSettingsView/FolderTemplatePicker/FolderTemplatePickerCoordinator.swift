@@ -24,9 +24,7 @@ final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
             }
         }
     }
-}
 
-extension FolderTemplatePickerCoordinator: SearchViewCoordinator {
     func select(_ note: Note) {
         dismissAndReturn(note)
     }

@@ -3,7 +3,7 @@ import UIKit
 extension ActionLinkViewCoordinatorProtocol {
     func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
         var coordinator: SchemeViewCoordinator!
-        coordinator = SchemeViewCoordinator(scheme: scheme, schemes: schemes, serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] schemes in
+        coordinator = SchemeViewCoordinator(scheme: scheme, schemes: schemes, viewController: viewController, onFinish: { [weak self] schemes in
             if let schemes {
                 onFinish(schemes)
             }
@@ -16,7 +16,7 @@ extension ActionLinkViewCoordinatorProtocol {
 
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
         var coordinator: RegexViewCoordinator!
-        coordinator = RegexViewCoordinator(regex: regex, regexes: regexes, serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] regexes in
+        coordinator = RegexViewCoordinator(regex: regex, regexes: regexes, viewController: viewController, onFinish: { [weak self] regexes in
             if let regexes {
                 onChanged(regexes)
             }
@@ -42,7 +42,7 @@ extension ActionLinkViewCoordinatorProtocol {
         onFinish: @escaping ([ActionLink.Transform]) -> Void
     ) {
         var coordinator: TransformViewCoordinator!
-        coordinator = TransformViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, transform: transform, transforms: transforms, onFinish: { [weak self] transforms in
+        coordinator = TransformViewCoordinator(viewController: viewController, transform: transform, transforms: transforms, onFinish: { [weak self] transforms in
             if let transforms {
                 onFinish(transforms)
             }

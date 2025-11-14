@@ -3,9 +3,9 @@ import UIKit
 final class FolderPickerViewCoordinator: BaseModalCoordinator<PickedFolder> {
     let serviceLocator: ServiceLocator
 
-    init(navigationController: UINavigationController, serviceLocator: ServiceLocator, onFinish: @escaping (PickedFolder?) -> Void) {
+    init(viewController: UIViewController, serviceLocator: ServiceLocator, onFinish: @escaping (PickedFolder?) -> Void) {
         self.serviceLocator = serviceLocator
-        super.init(navigationController, onFinish: onFinish)
+        super.init(viewController, onFinish: onFinish)
     }
     
     func start() {

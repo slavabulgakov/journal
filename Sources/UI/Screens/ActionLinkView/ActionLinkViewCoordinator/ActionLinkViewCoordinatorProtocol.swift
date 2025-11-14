@@ -3,7 +3,6 @@ import UIKit
 @MainActor
 protocol ActionLinkViewCoordinatorProtocol: AnyObject, TransformConfigViewCoordinator {
     var viewController: UIViewController { get }
-    var serviceLocator: ServiceLocator { get }
     var childCoordinators: [AnyObject] { get set }
     var navigator: NavigationStackCoordinator { get }
     func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void)

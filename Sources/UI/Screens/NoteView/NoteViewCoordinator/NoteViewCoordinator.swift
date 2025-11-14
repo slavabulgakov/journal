@@ -5,10 +5,10 @@ final class NoteViewCoordinator: BaseModalCoordinator<Note>, NoteViewCoordinator
     var childCoordinators = [AnyObject]()
     private let folder: Folder?
 
-    init(navigationController: UINavigationController, serviceLocator: ServiceLocator, folder: Folder?, onFinish: @escaping (Note?) -> Void) {
+    init(viewController: UIViewController, serviceLocator: ServiceLocator, folder: Folder?, onFinish: @escaping (Note?) -> Void) {
         self.serviceLocator = serviceLocator
         self.folder = folder
-        super.init(navigationController, onFinish: onFinish)
+        super.init(viewController, onFinish: onFinish)
     }
 
     func start() {

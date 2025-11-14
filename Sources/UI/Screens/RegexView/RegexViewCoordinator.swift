@@ -3,12 +3,10 @@ import UIKit
 final class RegexViewCoordinator: BaseModalCoordinator<[String]> {
     let regex: String?
     let regexes: [String]
-    let serviceLocator: ServiceLocator
 
-    init(regex: String?, regexes: [String], serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping ([String]?) -> Void) {
+    init(regex: String?, regexes: [String], viewController: UIViewController, onFinish: @escaping ([String]?) -> Void) {
         self.regex = regex
         self.regexes = regexes
-        self.serviceLocator = serviceLocator
         super.init(viewController, onFinish: onFinish)
     }
 

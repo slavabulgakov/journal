@@ -1,4 +1,5 @@
 import CoreData
+import UIKit
 
 @MainActor
 final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: ObservableObject {
@@ -7,7 +8,6 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
     @Published var notes = [Note]()
     @Published var isSearching = false
     @Published var error: Error?
-    var notesCount: Int { notes.count }
     let headerText: String
     @Published var searchText: String = "" {
         didSet {
@@ -62,11 +62,39 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
                 text.range(of: searchText, options: .caseInsensitive) != nil
             })?
             .trim(around: searchText)
-            .bold2(fragment: searchText)
+            .bold(fragment: searchText)
         return result ?? AttributedString()
     }
 
     deinit {
         searchTask?.cancel()
+    }
+}
+
+private extension String {
+    func trim(around text: String) -> String {
+        guard let range = self.range(of: text, options: .caseInsensitive) else { return "" }
+        var prefix = ""
+        var suffix = ""
+        var startIndex = self.startIndex
+        var endIndex = self.endIndex
+        if let index = self.index(range.lowerBound, offsetBy: -3, limitedBy: self.startIndex) {
+            prefix = "..."
+            startIndex = index
+        }
+        if let index = self.index(range.upperBound, offsetBy: 100, limitedBy: self.endIndex) {
+            suffix = "..."
+            endIndex = index
+        }
+        return prefix + self[startIndex ..< endIndex].trimmingCharacters(in: [" "]) + suffix
+    }
+
+    func bold(fragment: String) -> AttributedString {
+        let fontSize = CGFloat(12)
+        var result = AttributedString(self, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: fontSize)]))
+        if let range = result.range(of: fragment, options: .caseInsensitive) {
+            result[range].font = UIFont.systemFont(ofSize: fontSize, weight: .bold)
+        }
+        return result
     }
 }

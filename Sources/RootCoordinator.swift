@@ -138,11 +138,29 @@ extension RootCoordinator: NotesListScreenCoordinator {
     }
     
     func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
-
+        var coordinator: NoteViewCoordinator!
+        coordinator = NoteViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] note in
+            if let note {
+                onFinish(note)
+            }
+            self?.childCoordinators.removeAll { $0 === coordinator }
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
     
     func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {
-
+        var coordinator: FolderPickerViewCoordinator!
+        coordinator = FolderPickerViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, onFinish: { [weak self] folder in
+            if let pickedFolder = folder {
+                onFinish(pickedFolder)
+            }
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }
 

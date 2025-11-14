@@ -55,9 +55,7 @@ extension ImportContentNotePickerCoordinator {
     func showNotesFolder() {
         navigator.push(.notesFolder)
     }
-}
 
-extension ImportContentNotePickerCoordinator: SearchViewCoordinator {
     func select(_ note: Note) {
         onFinish(.note(note))
     }
