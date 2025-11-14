@@ -1,22 +1,37 @@
-import UIKit
+import SwiftUI
 
 @MainActor
 final class ImportContentNotePickerCoordinator {
     let screenFactory: ScreenFactory
-    var navigationController: UINavigationController {
-        notePickerViewController
-    }
+    let navigator = NavigationStackCoordinator()
     private let onFinish: (PickedNote?) -> Void
     private weak var сontainer: ImportContentContainer?
     private lazy var notePickerViewController = {
-        let vc = screenFactory.makeImportContentNotePickerFoldersListScreen(coordinator: self)
-        return UINavigationController(rootViewController: vc)
+        let view = screenFactory.serviceLocator.make(factory: ImportContentNotePicker.FoldersListScreen.init, parameters: self)
+        return navigator.makeViewController(content: view) { screen in
+            self.destination(screen: screen)
+        }
     }()
 
     init(_ сontainer: ImportContentContainer, screenFactory: ScreenFactory, onFinish: @escaping (PickedNote?) -> Void) {
         self.сontainer = сontainer
         self.screenFactory = screenFactory
         self.onFinish = onFinish
+    }
+
+    @ViewBuilder
+    private func destination(screen: Screen) -> some View {
+        let serviceLocator = screenFactory.serviceLocator
+        switch screen {
+        case .notesList(let folder):
+            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
+        case .allNotes:
+            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
+        case .notesFolder:
+            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
+        default:
+            EmptyView()
+        }
     }
 
     func start() {
@@ -31,15 +46,15 @@ final class ImportContentNotePickerCoordinator {
 
 extension ImportContentNotePickerCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeImportContentNotesListScreen(.folder(folder), coordinator: self))
+        navigator.push(.notesList(folder))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeImportContentNotesListScreen(.allNotes, coordinator: self))
+        navigator.push(.allNotes)
     }
 
     func showNotesFolder() {
-        navigationController.pushViewController(screenFactory.makeImportContentNotesListScreen(.notes, coordinator: self))
+        navigator.push(.notesFolder)
     }
 }
 

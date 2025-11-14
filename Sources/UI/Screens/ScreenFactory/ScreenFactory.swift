@@ -11,9 +11,7 @@ struct ScreenFactory {
     }
 
     func makeImportContentNotesListScreen(_ content: NotesListViewModel.Content, coordinator: ImportContentNotePickerCoordinator) -> UIViewController {
-        let view = serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: content, coordinator)
-        let factory = makeSearchNotesFetchRequestFactory(by: content)
-        return makeHostingControllerWithSearchBar(view, title: content.description, factory: factory, coordinator: coordinator)
+        fatalError()
     }
 
     func makeFoldersListScreen(coordinator: FoldersListScreenCoordinator & SearchViewCoordinator) -> UIViewController {
