@@ -1,4 +1,5 @@
 import UIKit
+import Combine
 import CoreData
 
 final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ImportContentContainerCoordinator {
@@ -24,7 +25,8 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .import(actionLink), self)
+        let onFinish = serviceLocator.getIfAvailable(PassthroughSubject<(), Never>.self)
+        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .import(actionLink), self, onFinish)
         let view = ActionLinkView(viewModel: viewModel)
         return navigator.makeViewController(content: view, destination: { _ in })
     }
@@ -45,10 +47,6 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
     }
 
     func showTransformConfigView(transformConfig: [String: ActionLink.VariableTransforms], onTransformConfigChange: @escaping ([String: ActionLink.VariableTransforms]) -> Void) {
-    }
-
-    func dismissAndReturn(_ result: ActionLink) {
-        container?.cancel()
     }
 
     func dismiss() {

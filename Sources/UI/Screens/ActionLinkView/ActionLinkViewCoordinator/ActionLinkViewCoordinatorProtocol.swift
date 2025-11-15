@@ -11,7 +11,6 @@ protocol ActionLinkViewCoordinatorProtocol: AnyObject, TransformConfigViewCoordi
         transformConfig: [String: ActionLink.VariableTransforms],
         onTransformConfigChange: @escaping ([String: ActionLink.VariableTransforms]) -> Void
     )
-    func dismissAndReturn(_ result: ActionLink)
     func dismiss()
     func shareFile(_ url: URL)
 }

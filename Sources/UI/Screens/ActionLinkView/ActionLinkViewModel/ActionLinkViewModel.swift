@@ -47,7 +47,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     private var cancellables = [AnyCancellable]()
     private var originalState: State
 
-    init(mode: Mode, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
+    init(mode: Mode, coordinator: ActionLinkViewCoordinatorProtocol, onFinish: PassthroughSubject<Void, Never>?, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
         let state = State(mode.actionLink)
         originalState = state
         currentState = originalState
@@ -68,6 +68,13 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }).store(in: &cancellables)
         updateKeyboardPickers()
         updateSavedState()
+
+        onFinish?.sink { [weak self] _ in
+            guard let self else { return }
+            if viewContext.hasChanges {
+                viewContext.rollback()
+            }
+        }.store(in: &cancellables)
     }
 
     func export() {
@@ -105,14 +112,11 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             originalState = currentState
             try viewContext.journal.save()
             updateSavedState()
-            coordinator.dismissAndReturn(entity)
+            coordinator.dismiss()
         }
     }
 
     func cancel() {
-        if viewContext.hasChanges {
-            viewContext.rollback()
-        }
         coordinator.dismiss()
     }
 

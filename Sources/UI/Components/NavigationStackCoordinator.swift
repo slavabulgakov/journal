@@ -36,4 +36,8 @@ final class NavigationStackCoordinator: ObservableObject {
     func push(_ screen: Screen) {
         path.append(screen)
     }
+
+    func reset(to screen: Screen) {
+        path = .init([screen])
+    }
 }
