@@ -25,8 +25,7 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-        let onFinish = serviceLocator.getIfAvailable(PassthroughSubject<(), Never>.self)
-        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .import(actionLink), self, onFinish)
+        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .import(actionLink), self)
         let view = ActionLinkView(viewModel: viewModel)
         return navigator.makeViewController(content: view, destination: { _ in })
     }
@@ -50,6 +49,10 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
     }
 
     func dismiss() {
+        container?.cancel()
+    }
+
+    func dismissAndReturn(_ result: ActionLink) {
         container?.cancel()
     }
 

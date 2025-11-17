@@ -10,8 +10,7 @@ final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
 
     func start() {
         let view = serviceLocator.make(factory: FolderTemplatePicker.FoldersListScreen.init, parameters: self)
-        let serviceLocator = serviceLocator
-        super.start(view: view) { screen in
+        super.start(view: view) { [serviceLocator] screen in
             switch screen {
             case .notesList(let folder):
                 serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
@@ -20,7 +19,7 @@ final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
             case .notesFolder:
                 serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
             default:
-                EmptyView()
+                UnexpectedScreen(screen)
             }
         }
     }

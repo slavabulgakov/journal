@@ -15,6 +15,6 @@ final class NoteViewCoordinator: BaseModalCoordinator<Note>, NoteViewCoordinator
         let strategy = serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, self)
         let noteViewModel = NoteViewModel(strategy)
         let view = NoteView(viewModel: noteViewModel)
-        super.start(view: view, destination: { _ in })
+        super.start(view: view)
     }
 }

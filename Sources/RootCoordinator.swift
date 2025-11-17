@@ -1,5 +1,4 @@
 import SwiftUI
-import Combine
 
 @MainActor
 final class RootCoordinator: ObservableObject {
@@ -14,7 +13,6 @@ final class RootCoordinator: ObservableObject {
             self?.destination(for: screen)
         })
     }()
-    private var cancellable: AnyCancellable?
 
     init(window: UIWindow, serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
@@ -74,7 +72,7 @@ final class RootCoordinator: ObservableObject {
             )
             TransformConfigView(viewModel: viewModel)
         default:
-            EmptyView()
+            UnexpectedScreen(screen)
         }
     }
 }
@@ -94,8 +92,7 @@ extension RootCoordinator: MainListViewCoordinator {
 
     func showImportContentView(_ externalContent: any ExternalContent) {
         var coordinator: ImportContentViewCoordinator!
-        let onFinish = PassthroughSubject<Void, Never>()
-        cancellable = onFinish.sink { [weak self] in
+        let onFinish: () -> Void = { [weak self] in
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
             coordinator = nil
         }
@@ -103,7 +100,7 @@ extension RootCoordinator: MainListViewCoordinator {
             sm.register(service: externalContent as ExternalContent)
             sm.register(service: onFinish)
         }
-        coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: viewController)
+        coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: viewController, onFinish)
         childCoordinators.append(coordinator)
         coordinator.start()
     }

@@ -29,7 +29,7 @@ final class ImportContentNotePickerCoordinator {
         case .notesFolder:
             serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
         default:
-            EmptyView()
+            UnexpectedScreen(screen)
         }
     }
 

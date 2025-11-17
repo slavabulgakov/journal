@@ -34,6 +34,8 @@ extension ActionLinkViewCoordinatorProtocol {
         navigator.push(.transformConfigView(transformConfig, onTransformConfigChange))
     }
 
+    func dismissAndReturn(_ result: ActionLink) {}
+
     func showTransformView(
         transform: ActionLink.Transform?,
         transforms: [ActionLink.Transform],

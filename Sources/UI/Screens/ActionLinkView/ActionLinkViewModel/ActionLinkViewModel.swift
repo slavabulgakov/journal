@@ -45,9 +45,10 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     private let coordinator: ActionLinkViewCoordinatorProtocol
     private let viewContext: NSManagedObjectContext
     private var cancellables = [AnyCancellable]()
+    private var entityListenerCancellable: AnyCancellable?
     private var originalState: State
 
-    init(mode: Mode, coordinator: ActionLinkViewCoordinatorProtocol, onFinish: PassthroughSubject<Void, Never>?, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
+    init(mode: Mode, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
         let state = State(mode.actionLink)
         originalState = state
         currentState = originalState
@@ -57,7 +58,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         self.coordinator = coordinator
         self.mode = mode
         super.init()
-        entityListenersManager.add(listener: self).store(in: &cancellables)
+        entityListenerCancellable = entityListenersManager.add(listener: self)
         $keyboardPickers.flatMap({ keyboards in
             Publishers
                 .MergeMany(keyboards.map(\.objectWillChange))
@@ -68,13 +69,6 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }).store(in: &cancellables)
         updateKeyboardPickers()
         updateSavedState()
-
-        onFinish?.sink { [weak self] _ in
-            guard let self else { return }
-            if viewContext.hasChanges {
-                viewContext.rollback()
-            }
-        }.store(in: &cancellables)
     }
 
     func export() {
@@ -112,11 +106,15 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             originalState = currentState
             try viewContext.journal.save()
             updateSavedState()
-            coordinator.dismiss()
+            coordinator.dismissAndReturn(entity)
         }
     }
 
     func cancel() {
+        entityListenerCancellable?.cancel()
+        if viewContext.hasChanges {
+            viewContext.rollback()
+        }
         coordinator.dismiss()
     }
 

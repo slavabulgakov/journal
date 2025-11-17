@@ -22,7 +22,7 @@ final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink>, ActionL
                 )
                 TransformConfigView(viewModel: viewModel)
             default:
-                EmptyView()
+                UnexpectedScreen(screen)
             }
         }
     }

@@ -6,7 +6,7 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
     private let serviceManager = ServiceManager()
     private var entityDeletedSubscriptionTask: Task<Void, Never>?
     var coordinator: ImportContentContainerCoordinator?
-    var сontainer: ImportContentContainer { self }
+    var container: ImportContentContainer { self }
 
     override func viewDidLoad() {
         super.viewDidLoad()

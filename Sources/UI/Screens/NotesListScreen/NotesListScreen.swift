@@ -4,17 +4,9 @@ struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
     @State private var error: Error?
     var content: NotesListViewModel.Content
     var coordinator: NotesListScreenCoordinator
+    var factory: Factory
     var entityListenersManager: EntityListenersManager
     var contextProvider: ContextProvider
-    var factory: Factory
-
-    init(content: NotesListViewModel.Content, coordinator: NotesListScreenCoordinator, factory: Factory, entityListenersManager: EntityListenersManager, contextProvider: ContextProvider) {
-        self.content = content
-        self.coordinator = coordinator
-        self.entityListenersManager = entityListenersManager
-        self.contextProvider = contextProvider
-        self.factory = factory
-    }
 
     var body: some View {
         NotesListView(

@@ -39,7 +39,7 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelVie
         case .debugDuplicationView:
             serviceLocator.make(factory: DebugDuplicationView.init)
         default:
-            EmptyView()
+            UnexpectedScreen(screen)
         }
     }
 }
