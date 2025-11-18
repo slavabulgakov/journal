@@ -22,5 +22,7 @@ struct MainModule: Module {
         let dataSyncer = sm.make(factory: DataSyncer.init, parameters: currentAuthor)
         dataSyncer.start()
         sm.register(service: dataSyncer)
+
+        sm.register { _ in TransformConfigHolder() }
     }
 }

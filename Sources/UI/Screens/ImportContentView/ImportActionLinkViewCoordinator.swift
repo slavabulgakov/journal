@@ -51,7 +51,7 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
     }
 
-    func showTransformConfigView(transformConfig: [String: ActionLink.VariableTransforms], onTransformConfigChange: @escaping ([String: ActionLink.VariableTransforms]) -> Void) {
+    func showTransformConfigView() {
     }
 
     func dismiss() {

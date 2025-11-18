@@ -63,12 +63,8 @@ final class RootCoordinator: ObservableObject {
             let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, self)
             let noteViewModel = NoteViewModel(strategy)
             NoteView(viewModel: noteViewModel)
-        case .transformConfigView(let transformConfig, let onTransformConfigChange):
-            let viewModel = TransformConfigViewModel(
-                coordinator: self,
-                transformConfig: transformConfig,
-                onTransformConfigChange: onTransformConfigChange
-            )
+        case .transformConfigView:
+            let viewModel = serviceLocator.make(factory: TransformConfigViewModel.init, parameters: self)
             TransformConfigView(viewModel: viewModel)
         default:
             UnexpectedScreen(screen)

@@ -7,7 +7,7 @@ enum Screen: Hashable {
     case allNotes
     case notesFolder
     case note(Note)
-    case transformConfigView([String: ActionLink.VariableTransforms], ([String: ActionLink.VariableTransforms]) -> Void)
+    case transformConfigView
     #if DEBUG
     case debugPerfomanceView
     case debugDuplicationView

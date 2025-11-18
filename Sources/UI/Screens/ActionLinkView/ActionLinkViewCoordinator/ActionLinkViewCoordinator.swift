@@ -11,14 +11,10 @@ final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink>, ActionL
 
     func start() {
         let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .add, self)
-        super.start(view: view) { screen in
+        super.start(view: view) { [serviceLocator] screen in
             switch screen {
-            case .transformConfigView(let transformConfig, let onTransformConfigChange):
-                let viewModel = TransformConfigViewModel(
-                    coordinator: self,
-                    transformConfig: transformConfig,
-                    onTransformConfigChange: onTransformConfigChange
-                )
+            case .transformConfigView:
+                let viewModel = serviceLocator.make(factory: TransformConfigViewModel.init, parameters: self)
                 TransformConfigView(viewModel: viewModel)
             default:
                 UnexpectedScreen(screen)

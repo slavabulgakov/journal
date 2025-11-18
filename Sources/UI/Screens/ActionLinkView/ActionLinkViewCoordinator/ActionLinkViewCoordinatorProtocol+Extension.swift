@@ -27,11 +27,8 @@ extension ActionLinkViewCoordinatorProtocol {
         coordinator.start()
     }
 
-    func showTransformConfigView(
-        transformConfig: [String: ActionLink.VariableTransforms],
-        onTransformConfigChange: @escaping ([String: ActionLink.VariableTransforms]) -> Void
-    ) {
-        navigator.push(.transformConfigView(transformConfig, onTransformConfigChange))
+    func showTransformConfigView() {
+        navigator.push(.transformConfigView)
     }
 
     func dismissAndReturn(_ result: ActionLink) {}
