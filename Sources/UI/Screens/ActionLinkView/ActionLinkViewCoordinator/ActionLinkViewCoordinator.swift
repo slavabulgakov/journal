@@ -10,8 +10,7 @@ final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink>, ActionL
     }
 
     func start() {
-        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .add, self)
-        let view = ActionLinkView(viewModel: viewModel)
+        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .add, self)
         super.start(view: view) { screen in
             switch screen {
             case .transformConfigView(let transformConfig, let onTransformConfigChange):

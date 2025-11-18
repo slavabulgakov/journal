@@ -4,8 +4,9 @@ import CoreData
 struct ActionLinkView: View {
     @StateObject var viewModel: ActionLinkViewModel
 
-    init(viewModel: ActionLinkViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel) 
+    init(mode: ActionLinkViewModel.Mode, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
+        let vm = ActionLinkViewModel(mode: mode, coordinator: coordinator, contextProvider: contextProvider, entityListenersManager: entityListenersManager)
+        _viewModel = StateObject(wrappedValue: vm)
     }
 
     var body: some View {

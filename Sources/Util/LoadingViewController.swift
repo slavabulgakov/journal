@@ -1,6 +1,6 @@
 import UIKit
 
-final class WaitForDelayedViewController: UIViewController {
+final class LoadingViewController: UIViewController {
     private let cancel: () -> Void
 
     init(cancel: @MainActor @escaping () -> Void) {

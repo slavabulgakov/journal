@@ -49,8 +49,7 @@ final class RootCoordinator: ObservableObject {
             let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: self)
             ActionLinksListView(viewModel: viewModel)
         case .actionLink(let actionLink):
-            let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .edit(actionLink), self)
-            ActionLinkView(viewModel: viewModel)
+            serviceLocator.make(factory: ActionLinkView.init, parameters: .edit(actionLink), self)
         case .trash:
             let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: self)
             TrashView(viewModel: viewModel)

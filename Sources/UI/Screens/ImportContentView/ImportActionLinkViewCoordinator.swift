@@ -6,8 +6,8 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
     let serviceLocator: ServiceLocator
     let navigator = NavigationStackCoordinator()
     lazy var viewController: UIViewController = {
-        let wait = WaitForDelayedViewController(cancel: dismiss)
-        return UINavigationController(rootViewController: wait)
+        let vc = LoadingViewController(cancel: dismiss)
+        return UINavigationController(rootViewController: vc)
     }()
     var childCoordinators = [AnyObject]()
     private let externalContent: ExternalContent
@@ -25,17 +25,23 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-        let viewModel = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: .import(actionLink), self)
-        let view = ActionLinkView(viewModel: viewModel)
+        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .import(actionLink), self)
         return navigator.makeViewController(content: view, destination: { _ in })
     }
 
     func start() {
         Task {
-            container?.addContentViewController(vc: viewController)
-            let vc = try await self.makeActionLinkViewController()
-            container?.removeContentViewController(vc: viewController)
-            container?.addContentViewController(vc: vc)
+            let initialVC = viewController
+            container?.addContentViewController(vc: initialVC)
+            do throws(JournalError) {
+                viewController = try await makeActionLinkViewController()
+                container?.addContentViewController(vc: viewController)
+            } catch {
+                container?.presentError(error) { [container] in
+                    container?.dismiss(animated: true)
+                }
+            }
+            container?.removeContentViewController(vc: initialVC)
         }
     }
 
