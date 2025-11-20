@@ -9,7 +9,7 @@ struct UnexpectedScreen: View {
     }
 
     init(_ screen: Screen, path: String = #file, line: Int = #line, function: String = #function) {
-        let message = "Unexpected destination screen: \(screen.rawValue)"
+        let message = "Unexpected destination screen: \(screen)"
         error = .unexpected(reason: message, path: path, line: line, function: function, originalError: nil)
         log(error)
     }
