@@ -5,7 +5,7 @@ final class ImportContentNotePickerCoordinator {
     let serviceLocator: ServiceLocator
     let navigator = NavigationStackCoordinator()
     private let onFinish: (PickedNote?) -> Void
-    private weak var сontainer: ImportContentContainer?
+    private weak var container: ImportContentContainer?
     private lazy var notePickerViewController = {
         let view = serviceLocator.make(factory: ImportContentNotePicker.FoldersListScreen.init, parameters: self)
         return navigator.makeViewController(content: view) { screen in
@@ -14,7 +14,7 @@ final class ImportContentNotePickerCoordinator {
     }()
 
     init(_ сontainer: ImportContentContainer, serviceLocator: ServiceLocator, onFinish: @escaping (PickedNote?) -> Void) {
-        self.сontainer = сontainer
+        self.container = сontainer
         self.serviceLocator = serviceLocator
         self.onFinish = onFinish
     }
@@ -37,12 +37,12 @@ final class ImportContentNotePickerCoordinator {
     }
 
     func start() {
-        сontainer?.addContentViewController(vc: notePickerViewController)
-        сontainer?.bringSubviewToFront(notePickerViewController.view)
+        container?.addContentViewController(vc: notePickerViewController)
+        container?.bringSubviewToFront(notePickerViewController.view)
     }
 
     func showPicker() {
-        сontainer?.bringSubviewToFront(notePickerViewController.view)
+        container?.bringSubviewToFront(notePickerViewController.view)
     }
 }
 
