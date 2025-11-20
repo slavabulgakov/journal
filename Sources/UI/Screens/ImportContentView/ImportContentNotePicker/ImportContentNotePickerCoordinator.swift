@@ -22,8 +22,11 @@ final class ImportContentNotePickerCoordinator {
     @ViewBuilder
     private func destination(screen: Screen) -> some View {
         switch screen {
-        case .notesList(let folder):
-            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
+        case .notesList(let id):
+            let screenBuilder = serviceLocator.get(ScreenBuilder.self)
+            screenBuilder.makeScreen(id: id) { (folder: Folder) -> ImportContentNotePicker.NotesListScreen in
+                serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
+            }
         case .allNotes:
             serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
         case .notesFolder:
@@ -45,7 +48,7 @@ final class ImportContentNotePickerCoordinator {
 
 extension ImportContentNotePickerCoordinator {
     func showNotes(for folder: Folder) {
-        navigator.push(.notesList(folder))
+        navigator.push(.notesList(folder.objectID))
     }
 
     func showAllNotes() {

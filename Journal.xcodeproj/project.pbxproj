@@ -264,6 +264,8 @@
 		DEC5C8682E71620100C655CB /* NSPersistentContainer+loadPersistentStores.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC5C8662E71620100C655CB /* NSPersistentContainer+loadPersistentStores.swift */; };
 		DEC929842ECCE0CD0067E1E2 /* TransformConfigHolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC929832ECCE0CD0067E1E2 /* TransformConfigHolder.swift */; };
 		DEC929852ECCE0CD0067E1E2 /* TransformConfigHolder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC929832ECCE0CD0067E1E2 /* TransformConfigHolder.swift */; };
+		DEC929872ECDB5E70067E1E2 /* ScreenBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC929862ECDB5E70067E1E2 /* ScreenBuilder.swift */; };
+		DEC929882ECDB5E70067E1E2 /* ScreenBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC929862ECDB5E70067E1E2 /* ScreenBuilder.swift */; };
 		DEC945E52C558933004EE8E5 /* EditFieldView+AttachmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC945E42C558933004EE8E5 /* EditFieldView+AttachmentView.swift */; };
 		DEC9AA132E08615E00D1AD06 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC9AA122E08615E00D1AD06 /* SceneDelegate.swift */; };
 		DECB79E82DBF64FC00CB2AF7 /* NoteViewCoordinatorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECB79E62DBF64FC00CB2AF7 /* NoteViewCoordinatorProtocol.swift */; };
@@ -520,6 +522,7 @@
 		DEC245452C3729E50039AB2C /* String+NonBreakingSpace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+NonBreakingSpace.swift"; sourceTree = "<group>"; };
 		DEC5C8662E71620100C655CB /* NSPersistentContainer+loadPersistentStores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSPersistentContainer+loadPersistentStores.swift"; sourceTree = "<group>"; };
 		DEC929832ECCE0CD0067E1E2 /* TransformConfigHolder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransformConfigHolder.swift; sourceTree = "<group>"; };
+		DEC929862ECDB5E70067E1E2 /* ScreenBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenBuilder.swift; sourceTree = "<group>"; };
 		DEC945E42C558933004EE8E5 /* EditFieldView+AttachmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldView+AttachmentView.swift"; sourceTree = "<group>"; };
 		DEC9AA122E08615E00D1AD06 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		DECB79E62DBF64FC00CB2AF7 /* NoteViewCoordinatorProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewCoordinatorProtocol.swift; sourceTree = "<group>"; };
@@ -584,6 +587,7 @@
 		764F8C842A24C4E20078F237 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				DEC929862ECDB5E70067E1E2 /* ScreenBuilder.swift */,
 				DEC929832ECCE0CD0067E1E2 /* TransformConfigHolder.swift */,
 				DED3FC902D90748C0045E9CE /* TimestampManager.swift */,
 				DE59E31E2D89585500E0810A /* TrashedNotesCleaner.swift */,
@@ -1535,6 +1539,7 @@
 				76DE5C5829C2323800923F0D /* NoteViewModel.swift in Sources */,
 				DECB79E82DBF64FC00CB2AF7 /* NoteViewCoordinatorProtocol.swift in Sources */,
 				DE0ADEDF2AA9D1DF009FB6B8 /* JournalError.swift in Sources */,
+				DEC929882ECDB5E70067E1E2 /* ScreenBuilder.swift in Sources */,
 				DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */,
 				DE2713BE2BFB3BA400C378DD /* NoteViewModel+Mode.swift in Sources */,
 				7664819C29C2110500F0FE1C /* SchemeView.swift in Sources */,
@@ -1687,6 +1692,7 @@
 				DE79BCCF2C4BDD3F0008B98B /* DuplicatesEliminator.swift in Sources */,
 				DED6EF372EBE5F930036BE60 /* SearchNotesModifierModel.swift in Sources */,
 				DE6336BA2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */,
+				DEC929872ECDB5E70067E1E2 /* ScreenBuilder.swift in Sources */,
 				DE79BCE12C4BDE2C0008B98B /* Folder.swift in Sources */,
 				DEA2F7342DCE75DD00D9C01F /* FilesRequest.swift in Sources */,
 				DE79BD502C4BFDFF0008B98B /* PlaceholderTextView.swift in Sources */,

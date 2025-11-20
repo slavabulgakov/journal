@@ -24,5 +24,6 @@ struct MainModule: Module {
         sm.register(service: dataSyncer)
 
         sm.register { _ in TransformConfigHolder() }
+        sm.register { locator in locator.make(factory: ScreenBuilder.init) }
     }
 }

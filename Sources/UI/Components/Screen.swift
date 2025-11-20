@@ -1,12 +1,14 @@
+import CoreData
+
 enum Screen: Hashable {
     case foldersList
     case actionLinks
-    case actionLink(ActionLink)
+    case actionLink(NSManagedObjectID)
     case trash
-    case notesList(Folder)
+    case notesList(NSManagedObjectID)
     case allNotes
     case notesFolder
-    case note(Note)
+    case note(NSManagedObjectID)
     case transformConfigView
     #if DEBUG
     case debugPerfomanceView

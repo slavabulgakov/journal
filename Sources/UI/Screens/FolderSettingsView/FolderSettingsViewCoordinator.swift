@@ -13,7 +13,7 @@ final class FolderSettingsViewCoordinator: BaseModalCoordinator<Folder> {
     }
 
     func showTemplatePicker(onFinish: @escaping (Note) -> Void) {
-        coordinator = FolderTemplatePickerCoordinator(viewController: viewController, serviceLocator: serviceLocator, onFinish: { [weak self] note in
+        coordinator = serviceLocator.make(factory: FolderTemplatePickerCoordinator.init, parameters: viewController, { [weak self] note in
             if let note {
                 onFinish(note)
             }
