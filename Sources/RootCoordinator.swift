@@ -1,8 +1,7 @@
 import SwiftUI
-import CoreData
 
 @MainActor
-final class RootCoordinator: ObservableObject {
+final class RootCoordinator {
     let router = Router()
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
@@ -97,7 +96,6 @@ extension RootCoordinator: MainListViewCoordinator {
         }
         let serviceLocator = serviceLocator.newScope { sm in
             sm.register(service: externalContent as ExternalContent)
-            sm.register(service: onFinish)
         }
         coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: viewController, onFinish)
         childCoordinators.append(coordinator)

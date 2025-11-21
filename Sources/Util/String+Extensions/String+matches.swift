@@ -13,13 +13,8 @@ extension String {
     }
 
     func matches(for variables: Set<String>, using regex: String) throws(JournalError) -> [[String: String]] {
-        try newMatches(for: variables, using: regex, in: self)
-    }
-
-    @available(iOS 16.0, *)
-    private func newMatches(for variables: Set<String>, using regex: String, in text: String) throws(JournalError) -> [[String: String]] {
         var result = [[String: String]]()
-        let matches = text.matches(of: try JournalError.wrap(Regex(regex), localizedDescription: makeErrorDescription(regex: regex)))
+        let matches = matches(of: try JournalError.wrap(Regex(regex), localizedDescription: makeErrorDescription(regex: regex)))
         for match in matches {
             var dictMatch = [String: String]()
             for variable in variables {
