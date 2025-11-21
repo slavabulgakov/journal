@@ -14,12 +14,10 @@ final class RootCoordinator: ObservableObject {
             self?.destination(for: screen)
         })
     }()
-    private var screenBuilder: ScreenBuilder
 
-    init(window: UIWindow, serviceLocator: ServiceLocator, screenBuilder: ScreenBuilder) {
+    init(window: UIWindow, serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
         self.window = window
-        self.screenBuilder = screenBuilder
     }
 
     func start() {
@@ -28,7 +26,7 @@ final class RootCoordinator: ObservableObject {
     }
 
     func navigate(to note: Note) {
-        navigator.push(.note(note.objectID))
+        navigator.push(.note(.init(note)))
     }
 
 #if DEBUG
@@ -51,25 +49,24 @@ final class RootCoordinator: ObservableObject {
         case .actionLinks:
             let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: self)
             ActionLinksListView(viewModel: viewModel)
-        case .actionLink(let id):
-            screenBuilder.makeScreen(id: id, map: ActionLinkViewModel.Mode.edit, factory: ActionLinkView.init, parameters: self)
+        case .actionLink(let entity):
+            let actionLink = entity.object(from: serviceLocator)
+            serviceLocator.make(factory: ActionLinkView.init, parameters: .edit(actionLink), self)
         case .trash:
             let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: self)
             TrashView(viewModel: viewModel)
-        case .notesList(let id):
-            screenBuilder.makeScreen(id: id) { (folder: Folder) -> NotesListScreen in
-                serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
-            }
+        case .notesList(let entity):
+            let folder = entity.object(from: serviceLocator)
+            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
         case .allNotes:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
         case .notesFolder:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
-        case .note(let id):
-            screenBuilder.makeScreen(id: id) { (note: Note) -> NoteView in
-                let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, self)
-                let noteViewModel = NoteViewModel(strategy)
-                return NoteView(viewModel: noteViewModel)
-            }
+        case .note(let entity):
+            let note = entity.object(from: serviceLocator)
+            let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, self)
+            let noteViewModel = NoteViewModel(strategy)
+            NoteView(viewModel: noteViewModel)
         case .transformConfigView:
             let viewModel = serviceLocator.make(factory: TransformConfigViewModel.init, parameters: self)
             TransformConfigView(viewModel: viewModel)
@@ -110,7 +107,7 @@ extension RootCoordinator: MainListViewCoordinator {
 
 extension RootCoordinator: FoldersListScreenCoordinator {
     func showNotes(for folder: Folder) {
-        navigator.push(.notesList(folder.objectID))
+        navigator.push(.notesList(.init(folder)))
     }
     
     func showAllNotes() {
@@ -137,7 +134,7 @@ extension RootCoordinator: FoldersListScreenCoordinator {
 
 extension RootCoordinator: NotesListScreenCoordinator {
     func show(_ note: Note) {
-        navigator.push(.note(note.objectID))
+        navigator.push(.note(.init(note)))
     }
     
     func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
@@ -170,7 +167,7 @@ extension RootCoordinator: NotesListScreenCoordinator {
 extension RootCoordinator: NoteViewCoordinatorProtocol {}
 extension RootCoordinator: ActionLinksListViewCoordinator {
     func show(_ actionLink: ActionLink) {
-        navigator.push(.actionLink(actionLink.objectID))
+        navigator.push(.actionLink(.init(actionLink)))
     }
 }
 extension RootCoordinator: ActionLinkViewCoordinatorProtocol {}

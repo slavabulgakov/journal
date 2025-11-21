@@ -3,11 +3,6 @@ import SwiftUI
 struct UnexpectedScreen: View {
     var error: JournalError
 
-    init(_ originalError: JournalError? = nil, path: String = #file, line: Int = #line, function: String = #function) {
-        error = .unexpected(path: path, line: line, function: function, originalError: originalError)
-        log(error)
-    }
-
     init(_ screen: Screen, path: String = #file, line: Int = #line, function: String = #function) {
         let message = "Unexpected destination screen: \(screen)"
         error = .unexpected(reason: message, path: path, line: line, function: function, originalError: nil)
