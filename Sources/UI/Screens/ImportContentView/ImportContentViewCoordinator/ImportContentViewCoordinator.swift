@@ -3,24 +3,25 @@ import UIKit
 @MainActor
 final class ImportContentViewCoordinator: NSObject, ImportContentViewCoordinatorProtocol, UIAdaptivePresentationControllerDelegate {
     let serviceLocator: ServiceLocator
-    let navigationController: UINavigationController
+    let viewController: UIViewController
     var coordinator: ImportContentContainerCoordinator?
-    lazy var сontainer: ImportContentContainer = ImportContentViewController(coordinator: self)
+    lazy var container: ImportContentContainer = ImportContentViewController(coordinator: self)
     private let onFinish: () -> Void
 
-    init(navigationController: UINavigationController, onFinish: @escaping () -> Void, serviceLocator: ServiceLocator) {
-        self.navigationController = navigationController
-        self.onFinish = onFinish
+    init(viewController: UIViewController, onFinish: @escaping () -> Void, serviceLocator: ServiceLocator) {
+        self.viewController = viewController
         self.serviceLocator = serviceLocator
+        self.onFinish = onFinish
     }
 
     func start() {
-        сontainer.presentationController?.delegate = self
-        navigationController.present(сontainer, animated: true)
+        container.presentationController?.delegate = self
+        container.isModalInPresentation = true
+        viewController.present(container, animated: true)
     }
 
     func dismiss() {
-        navigationController.dismiss(animated: true, completion: { [weak self] in self?.onFinish() })
+        viewController.dismiss(animated: true, completion: { [weak self] in self?.onFinish() })
     }
 
     func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {

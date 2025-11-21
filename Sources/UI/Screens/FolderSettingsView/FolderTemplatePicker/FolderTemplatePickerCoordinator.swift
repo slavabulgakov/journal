@@ -1,20 +1,30 @@
-import UIKit
+import SwiftUI
 
 final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
 
-    init(navigationController: UINavigationController, screenFactory: ScreenFactory, onFinish: @escaping (Note?) -> Void) {
-        self.screenFactory = screenFactory
-        super.init(navigationController, onFinish: onFinish)
+    init(viewController: UIViewController, onFinish: @escaping (Note?) -> Void, serviceLocator: ServiceLocator) {
+        self.serviceLocator = serviceLocator
+        super.init(viewController, onFinish: onFinish)
     }
 
     func start() {
-        let vc = screenFactory.makeFolderTemplatePickerFoldersListScreen(coordinator: self)
-        super.start(vc: vc)
+        let view = serviceLocator.make(factory: FolderTemplatePicker.FoldersListScreen.init, parameters: self)
+        super.start(view: view) { [serviceLocator] screen in
+            switch screen {
+            case .notesList(let id):
+                let folder = id.object(from: serviceLocator)
+                serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
+            case .allNotes:
+                serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
+            case .notesFolder:
+                serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
+            default:
+                UnexpectedScreen(screen)
+            }
+        }
     }
-}
 
-extension FolderTemplatePickerCoordinator: SearchViewCoordinator {
     func select(_ note: Note) {
         dismissAndReturn(note)
     }
@@ -22,14 +32,14 @@ extension FolderTemplatePickerCoordinator: SearchViewCoordinator {
 
 extension FolderTemplatePickerCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeFolderTemplatePickerNotesListScreen(.folder(folder), coordinator: self))
+        router.push(.notesList(.init(folder)))
     }
 
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeFolderTemplatePickerNotesListScreen(.allNotes, coordinator: self))
+        router.push(.allNotes)
     }
 
     func showNotesFolder() {
-        navigationController.pushViewController(screenFactory.makeFolderTemplatePickerNotesListScreen(.notes, coordinator: self))
+        router.push(.notesFolder)
     }
 }

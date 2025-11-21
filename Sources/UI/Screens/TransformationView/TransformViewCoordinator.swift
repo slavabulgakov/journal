@@ -1,19 +1,18 @@
 import UIKit
 
 final class TransformViewCoordinator: BaseModalCoordinator<[ActionLink.Transform]> {
-    let screenFactory: ScreenFactory
     let transform: ActionLink.Transform?
     let transforms: [ActionLink.Transform]
 
-    init(screenFactory: ScreenFactory, navigationController: UINavigationController, transform: ActionLink.Transform?, transforms: [ActionLink.Transform], onFinish: @escaping ([ActionLink.Transform]?) -> Void) {
-        self.screenFactory = screenFactory
+    init(viewController: UIViewController, transform: ActionLink.Transform?, transforms: [ActionLink.Transform], onFinish: @escaping ([ActionLink.Transform]?) -> Void) {
         self.transform = transform
         self.transforms = transforms
-        super.init(navigationController, onFinish: onFinish)
+        super.init(viewController, onFinish: onFinish)
     }
 
     func start() {
-        let vc = screenFactory.makeTransformView(transform: transform, transforms: transforms, coordinator: self)
-        super.start(vc: vc)
+        let viewModel = TransformViewModel(transform, transforms: transforms, coordinator: self)
+        let view = TransformView(viewModel: viewModel)
+        super.start(view: view)
     }
 }

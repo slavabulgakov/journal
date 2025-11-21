@@ -2,6 +2,7 @@ import UIKit
 
 protocol ImportContentContainer: UIViewController {
     func addContentViewController(vc: UIViewController)
+    func removeContentViewController(vc: UIViewController)
     func bringSubviewToFront(_ view: UIView)
     func cancel()
     func done()
@@ -20,6 +21,12 @@ extension ImportContentContainer {
             vc.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
         vc.didMove(toParent: self)
+    }
+
+    func removeContentViewController(vc: UIViewController) {
+        vc.willMove(toParent: nil)
+        vc.view.removeFromSuperview()
+        vc.removeFromParent()
     }
 
     func bringSubviewToFront(_ view: UIView) {

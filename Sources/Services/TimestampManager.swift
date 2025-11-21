@@ -1,7 +1,8 @@
 import Foundation
+import os
 
 struct TimestampManager: Sendable {
-    private let defaults = ManagedCriticalState(UserDefaults.appGroup)
+    private let defaults = OSAllocatedUnfairLock(uncheckedState: UserDefaults.appGroup)
     let uniqueKey: String
 
     func oldestTimestamp(for authors: [TransactionAuthor]) -> Date? {

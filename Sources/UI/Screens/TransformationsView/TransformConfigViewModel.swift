@@ -3,23 +3,22 @@ import Foundation
 final class TransformConfigViewModel: ObservableObject {
     @Published var transformConfig: [String: ActionLink.VariableTransforms] {
         didSet {
-            onTransformConfigChange(transformConfig)
+            holder.onTransformConfigChange?(transformConfig)
         }
     }
     var transformConfigArray: [ActionLink.VariableTransforms] {
         transformConfig.values.sorted { $0.variable.compare($1.variable) == .orderedAscending }
     }
     private let coordinator: TransformConfigViewCoordinator
-    private let onTransformConfigChange: ([String: ActionLink.VariableTransforms]) -> Void
+    private let holder: TransformConfigHolder
 
     init(
         coordinator: TransformConfigViewCoordinator,
-        transformConfig: [String: ActionLink.VariableTransforms],
-        onTransformConfigChange: @escaping ([String: ActionLink.VariableTransforms]) -> Void
+        holder: TransformConfigHolder
     ) {
         self.coordinator = coordinator
-        self.transformConfig = transformConfig
-        self.onTransformConfigChange = onTransformConfigChange
+        self.transformConfig = holder.transformConfig
+        self.holder = holder
     }
 
     @MainActor

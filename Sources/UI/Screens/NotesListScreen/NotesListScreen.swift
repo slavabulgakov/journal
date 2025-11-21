@@ -1,9 +1,10 @@
 import SwiftUI
 
-struct NotesListScreen: View {
+struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
     @State private var error: Error?
     var content: NotesListViewModel.Content
     var coordinator: NotesListScreenCoordinator
+    var factory: Factory
     var entityListenersManager: EntityListenersManager
     var contextProvider: ContextProvider
 
@@ -30,6 +31,7 @@ struct NotesListScreen: View {
             }
         })
         .errorAlert(error: $error)
+        .modifier(SearchNotesModifier(factory: factory, contextProvider: contextProvider, onTapNote: coordinator.show))
     }
 
     private func makeAddButton() -> some View {

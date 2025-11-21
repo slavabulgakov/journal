@@ -18,12 +18,14 @@ enum FolderTemplatePicker {
                     Button("Cancel", action: coordinator.dismiss)
                 }
             })
+            .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.select))
         }
     }
 
-    struct NotesListScreen: View {
+    struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
         var content: NotesListViewModel.Content
         var coordinator: FolderTemplatePickerCoordinator
+        var factory: Factory
         var entityListenersManager: EntityListenersManager
         var contextProvider: ContextProvider
 
@@ -40,6 +42,7 @@ enum FolderTemplatePicker {
                     Button("Cancel", action: coordinator.dismiss)
                 }
             })
+            .modifier(SearchNotesModifier(factory: factory, contextProvider: contextProvider, onTapNote: coordinator.select))
         }
     }
 

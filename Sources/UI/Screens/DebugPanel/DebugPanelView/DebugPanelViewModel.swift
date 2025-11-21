@@ -2,7 +2,6 @@
 import SwiftUI
 
 final class DebugPanelViewModel: BaseViewModel {
-    let title = "DebugPanelViewModel"
     @Published var allowCloudKitSync: Bool
     @Published var shouldRemoveCurrentDB = false
     var isCloudKitSyncDisabledByProcessArgument: Bool

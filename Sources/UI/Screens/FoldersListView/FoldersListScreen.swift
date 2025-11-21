@@ -16,12 +16,16 @@ struct FoldersListScreen: View {
         )
         .toolbar(content: {
             ToolbarItem(placement: .automatic) {
-                Button("Add") {
-                    coordinator.showSettings(for: nil) { [coordinator] folder in
-                        coordinator.showNotes(for: folder)
-                    }
-                }
+                Button(
+                    "Add",
+                    systemImage: "plus",
+                    action: {
+                        coordinator.showSettings(for: nil) { [coordinator] folder in
+                            coordinator.showNotes(for: folder)
+                        }
+                    })
             }
         })
+        .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.show))
     }
 }

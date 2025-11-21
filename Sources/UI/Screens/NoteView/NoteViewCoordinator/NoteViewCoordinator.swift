@@ -1,18 +1,20 @@
 import UIKit
 
 final class NoteViewCoordinator: BaseModalCoordinator<Note>, NoteViewCoordinatorProtocol {
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
     private let folder: Folder?
 
-    init(navigationController: UINavigationController, screenFactory: ScreenFactory, folder: Folder?, onFinish: @escaping (Note?) -> Void) {
-        self.screenFactory = screenFactory
+    init(viewController: UIViewController, serviceLocator: ServiceLocator, folder: Folder?, onFinish: @escaping (Note?) -> Void) {
+        self.serviceLocator = serviceLocator
         self.folder = folder
-        super.init(navigationController, onFinish: onFinish)
+        super.init(viewController, onFinish: onFinish)
     }
 
     func start() {
-        let vc = screenFactory.makeAddNoteView(folder, coordinator: self)
-        super.start(vc: vc)
+        let strategy = serviceLocator.make(factory: NoteViewModel.AddNoteStrategy.init, parameters: folder, self)
+        let noteViewModel = NoteViewModel(strategy)
+        let view = NoteView(viewModel: noteViewModel)
+        super.start(view: view)
     }
 }

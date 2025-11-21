@@ -1,16 +1,24 @@
-import UIKit
+import SwiftUI
 
 final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink>, ActionLinkViewCoordinatorProtocol {
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
 
-    init(screenFactory: ScreenFactory, navigationController: UINavigationController, onFinish: @escaping (ActionLink?) -> Void) {
-        self.screenFactory = screenFactory
-        super.init(navigationController, onFinish: onFinish)
+    init(serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping (ActionLink?) -> Void) {
+        self.serviceLocator = serviceLocator
+        super.init(viewController, onFinish: onFinish)
     }
 
     func start() {
-        let vc = screenFactory.makeActionLinkView(mode: .add, coordinator: self)
-        super.start(vc: vc)
+        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .add, self)
+        super.start(view: view) { [serviceLocator] screen in
+            switch screen {
+            case .transformConfigView:
+                let viewModel = serviceLocator.make(factory: TransformConfigViewModel.init, parameters: self)
+                TransformConfigView(viewModel: viewModel)
+            default:
+                UnexpectedScreen(screen)
+            }
+        }
     }
 }

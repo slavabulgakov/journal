@@ -26,12 +26,14 @@ enum ImportContentNotePicker {
                     Button("Cancel", action: coordinator.dismiss)
                 }
             })
+            .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.select))
         }
     }
 
-    struct NotesListScreen: View {
+    struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
         var content: NotesListViewModel.Content
         var coordinator: ImportContentNotePickerCoordinator
+        var factory: Factory
         var entityListenersManager: EntityListenersManager
         var contextProvider: ContextProvider
 
@@ -49,6 +51,7 @@ enum ImportContentNotePicker {
                         Button("Cancel", action: coordinator.dismiss)
                     }
                 })
+                .modifier(SearchNotesModifier(factory: factory, contextProvider: contextProvider, onTapNote: coordinator.select))
                 Button("Create New Note", action: { coordinator.createNewNote(in: content.folder) })
             }
         }

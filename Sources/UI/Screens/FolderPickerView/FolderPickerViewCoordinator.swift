@@ -1,16 +1,16 @@
 import UIKit
 
 final class FolderPickerViewCoordinator: BaseModalCoordinator<PickedFolder> {
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
 
-    init(navigationController: UINavigationController, screenFactory: ScreenFactory, onFinish: @escaping (PickedFolder?) -> Void) {
-        self.screenFactory = screenFactory
-        super.init(navigationController, onFinish: onFinish)
+    init(viewController: UIViewController, serviceLocator: ServiceLocator, onFinish: @escaping (PickedFolder?) -> Void) {
+        self.serviceLocator = serviceLocator
+        super.init(viewController, onFinish: onFinish)
     }
     
     func start() {
-        let vc = screenFactory.makeFolderPickerView(coordinator: self)
-        super.start(vc: vc)
+        let view = serviceLocator.make(factory: FolderPickerView.init, parameters: self)
+        super.start(view: view)
     }
 
     func askFolderName() async -> String? {
@@ -37,7 +37,7 @@ final class FolderPickerViewCoordinator: BaseModalCoordinator<PickedFolder> {
                 continuation.resume(returning: nil)
             }
             alert.addAction(cancel)
-            navigationController.present(alert, animated: true)
+            viewController.present(alert, animated: true)
         }
     }
 

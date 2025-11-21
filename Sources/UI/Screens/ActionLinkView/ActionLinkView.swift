@@ -2,7 +2,12 @@ import SwiftUI
 import CoreData
 
 struct ActionLinkView: View {
-    @ObservedObject var viewModel: ActionLinkViewModel
+    @StateObject var viewModel: ActionLinkViewModel
+
+    init(mode: ActionLinkViewModel.Mode, coordinator: ActionLinkViewCoordinatorProtocol, serviceLocator: ServiceLocator) {
+        let vm = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: mode, coordinator)
+        _viewModel = StateObject(wrappedValue: vm)
+    }
 
     var body: some View {
         VStack {

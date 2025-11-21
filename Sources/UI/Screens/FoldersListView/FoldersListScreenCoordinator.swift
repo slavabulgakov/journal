@@ -4,4 +4,5 @@ protocol FoldersListScreenCoordinator {
     func showAllNotes()
     func showNotesFolder()
     func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void)
+    func show(_ note: Note)
 }

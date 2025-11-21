@@ -1,33 +1,94 @@
-import UIKit
+import SwiftUI
 
 @MainActor
 final class RootCoordinator {
-    let navigationController: UINavigationController
-    let screenFactory: ScreenFactory
+    let router = Router()
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
+    let window: UIWindow
+    lazy var viewController: UIViewController = {
+        let mainListViewModel = MainListViewModel(coordinator: self)
+        let mainListView = MainListView(viewModel: mainListViewModel)
+        return router.makeViewController(content: mainListView, destination: { [weak self] screen in
+            self?.destination(for: screen)
+        })
+    }()
 
-    init(navigationController: UINavigationController, screenFactory: ScreenFactory, serviceLocator: ServiceLocator) {
-        self.navigationController = navigationController
-        self.screenFactory = screenFactory
+    init(window: UIWindow, serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
-    }
-    
-    func start() {
-        let stack = [screenFactory.makeMainListView(coordinator: self), screenFactory.makeFoldersListScreen(coordinator: self)]
-        navigationController.setViewControllers(stack, animated: false)
-    }
-    
-    func navigate(to note: Note) {
-        let stack = [
-            screenFactory.makeMainListView(coordinator: self),
-            screenFactory.makeFoldersListScreen(coordinator: self),
-            screenFactory.makeEditNoteView(note, coordinator: self)
-        ]
-        navigationController.setViewControllers(stack, animated: false)
+        self.window = window
     }
 
-    func showImportContentView(_ externalContent: ExternalContent) {
+    func start() {
+        window.rootViewController = viewController
+        router.reset(to: .foldersList)
+    }
+
+    func navigate(to note: Note) {
+        router.push(.note(.init(note)))
+    }
+
+#if DEBUG
+    func showDebugPanel() {
+        var coordinator: DebugPanelViewCoordinator!
+        coordinator = DebugPanelViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] _ in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
+    }
+#endif
+
+    @ViewBuilder
+    private func destination(for screen: Screen) -> some View {
+        switch screen {
+        case .foldersList:
+            serviceLocator.make(factory: FoldersListScreen.init, parameters: self)
+        case .actionLinks:
+            let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: self)
+            ActionLinksListView(viewModel: viewModel)
+        case .actionLink(let entity):
+            let actionLink = entity.object(from: serviceLocator)
+            serviceLocator.make(factory: ActionLinkView.init, parameters: .edit(actionLink), self)
+        case .trash:
+            let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: self)
+            TrashView(viewModel: viewModel)
+        case .notesList(let entity):
+            let folder = entity.object(from: serviceLocator)
+            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
+        case .allNotes:
+            serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
+        case .notesFolder:
+            serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
+        case .note(let entity):
+            let note = entity.object(from: serviceLocator)
+            let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, self)
+            let noteViewModel = NoteViewModel(strategy)
+            NoteView(viewModel: noteViewModel)
+        case .transformConfigView:
+            let viewModel = serviceLocator.make(factory: TransformConfigViewModel.init, parameters: self)
+            TransformConfigView(viewModel: viewModel)
+        default:
+            UnexpectedScreen(screen)
+        }
+    }
+}
+
+extension RootCoordinator: MainListViewCoordinator {
+    func showFoldersList() {
+        router.push(.foldersList)
+    }
+    
+    func showActionLinks() {
+        router.push(.actionLinks)
+    }
+    
+    func showTrash() {
+        router.push(.trash)
+    }
+
+    func showImportContentView(_ externalContent: any ExternalContent) {
         var coordinator: ImportContentViewCoordinator!
         let onFinish: () -> Void = { [weak self] in
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
@@ -36,41 +97,7 @@ final class RootCoordinator {
         let serviceLocator = serviceLocator.newScope { sm in
             sm.register(service: externalContent as ExternalContent)
         }
-        coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: navigationController, onFinish)
-        childCoordinators.append(coordinator)
-        coordinator.start()
-    }
-}
-
-extension RootCoordinator: MainListViewCoordinator {
-    func showFoldersList() {
-        navigationController.pushViewController(screenFactory.makeFoldersListScreen(coordinator: self))
-    }
-
-    func showActionLinks() {
-        navigationController.pushViewController(screenFactory.makeActionLinksView(coordinator: self))
-    }
-
-    func showTrash() {
-        navigationController.pushViewController(screenFactory.makeTrashView(coordinator: self))
-    }
-}
-
-extension RootCoordinator: ActionLinksListViewCoordinator {
-    func show(_ actionLink: ActionLink) {
-        let vc = screenFactory.makeActionLinkView(mode: .edit(actionLink), coordinator: self)
-        navigationController.pushViewController(vc)
-    }
-
-    func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
-        var coordinator: ActionLinkViewCoordinator!
-        coordinator = ActionLinkViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] actionLink in
-            if let actionLink {
-                onFinish(actionLink)
-            }
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-            coordinator = nil
-        })
+        coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: viewController, onFinish)
         childCoordinators.append(coordinator)
         coordinator.start()
     }
@@ -78,20 +105,20 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
 
 extension RootCoordinator: FoldersListScreenCoordinator {
     func showNotes(for folder: Folder) {
-        navigationController.pushViewController(screenFactory.makeNotesListScreen(.folder(folder), coordinator: self))
+        router.push(.notesList(.init(folder)))
     }
-
+    
     func showAllNotes() {
-        navigationController.pushViewController(screenFactory.makeNotesListScreen(.allNotes, coordinator: self))
+        router.push(Screen.allNotes)
     }
-
+    
     func showNotesFolder() {
-        navigationController.pushViewController(screenFactory.makeNotesListScreen(.notes, coordinator: self))
+        router.push(Screen.notesFolder)
     }
-
+    
     func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {
         var coordinator: FolderSettingsViewCoordinator!
-        coordinator = FolderSettingsViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] folder in
+        coordinator = FolderSettingsViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] folder in
             if let folder {
                 onFinish(folder)
             }
@@ -105,26 +132,12 @@ extension RootCoordinator: FoldersListScreenCoordinator {
 
 extension RootCoordinator: NotesListScreenCoordinator {
     func show(_ note: Note) {
-        let vc = screenFactory.makeEditNoteView(note, coordinator: self)
-        navigationController.pushViewController(vc)
+        router.push(.note(.init(note)))
     }
-
-    func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {
-        var coordinator: FolderPickerViewCoordinator!
-        coordinator = FolderPickerViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, onFinish: { [weak self] folder in
-            if let pickedFolder = folder {
-                onFinish(pickedFolder)
-            }
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-            coordinator = nil
-        })
-        childCoordinators.append(coordinator)
-        coordinator.start()
-    }
-
+    
     func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
         var coordinator: NoteViewCoordinator!
-        coordinator = NoteViewCoordinator(navigationController: navigationController, screenFactory: screenFactory, folder: folder, onFinish: { [weak self] note in
+        coordinator = NoteViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] note in
             if let note {
                 onFinish(note)
             }
@@ -134,21 +147,13 @@ extension RootCoordinator: NotesListScreenCoordinator {
         childCoordinators.append(coordinator)
         coordinator.start()
     }
-}
-
-extension RootCoordinator: SearchViewCoordinator {
-    func select(_ note: Note) {
-        show(note)
-    }
-}
-
-extension RootCoordinator: TrashViewCoordinator, NoteViewCoordinatorProtocol, ActionLinkViewCoordinatorProtocol {}
-
-#if DEBUG
-extension RootCoordinator {
-    func showDebugPanel() {
-        var coordinator: DebugPanelViewCoordinator!
-        coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] _ in
+    
+    func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {
+        var coordinator: FolderPickerViewCoordinator!
+        coordinator = FolderPickerViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, onFinish: { [weak self] folder in
+            if let pickedFolder = folder {
+                onFinish(pickedFolder)
+            }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
             coordinator = nil
         })
@@ -156,4 +161,12 @@ extension RootCoordinator {
         coordinator.start()
     }
 }
-#endif
+
+extension RootCoordinator: NoteViewCoordinatorProtocol {}
+extension RootCoordinator: ActionLinksListViewCoordinator {
+    func show(_ actionLink: ActionLink) {
+        router.push(.actionLink(.init(actionLink)))
+    }
+}
+extension RootCoordinator: ActionLinkViewCoordinatorProtocol {}
+extension RootCoordinator: TrashViewCoordinator {}

@@ -15,28 +15,7 @@ extension String {
     }
 
     private func variables(pattern: String) -> Set<String> {
-        if #available(iOS 16.0, *) {
-            newVariables(pattern: pattern)
-        } else {
-            oldVariables(pattern: pattern)
-        }
-    }
-
-    @available(iOS, obsoleted: 16.0)
-    private func oldVariables(pattern: String) -> Set<String> {
-        let stringRange = NSRange(location: 0, length: utf16.count)
-        let matches = try! NSRegularExpression(pattern: pattern, options: .anchorsMatchLines)
-            .matches(in: self, range: stringRange)
-        var result = Set<String>()
-        for match in matches {
-            for rangeIndex in 0 ..< match.numberOfRanges {
-                let range = match.range(at: rangeIndex)
-                guard !NSEqualRanges(range, NSMakeRange(NSNotFound, 0)) else { continue }
-                let string = (self as NSString).substring(with: range)
-                result.insert(string)
-            }
-        }
-        return result
+        newVariables(pattern: pattern)
     }
 
     @available(iOS 16.0, *)

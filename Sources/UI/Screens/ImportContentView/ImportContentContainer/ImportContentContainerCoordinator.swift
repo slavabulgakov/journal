@@ -2,8 +2,8 @@ import UIKit
 
 @MainActor
 protocol ImportContentContainerCoordinator: AnyObject {
-    var screenFactory: ScreenFactory { get }
-    var navigationController: UINavigationController { get }
+    var serviceLocator: ServiceLocator { get }
+    var viewController: UIViewController { get }
     var childCoordinators: [AnyObject] { get set }
     func start()
     #if DEBUG
@@ -15,7 +15,7 @@ protocol ImportContentContainerCoordinator: AnyObject {
 extension ImportContentContainerCoordinator {
     func showDebugPanel() {
         var coordinator: DebugPanelViewCoordinator!
-        coordinator = DebugPanelViewCoordinator(screenFactory: screenFactory, navigationController: navigationController, onFinish: { [weak self] _ in
+        coordinator = DebugPanelViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] _ in
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
             coordinator = nil
         })

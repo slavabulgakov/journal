@@ -1,18 +1,19 @@
 import UIKit
+import SwiftUI
 
 final class FolderSettingsViewCoordinator: BaseModalCoordinator<Folder> {
     var coordinator: FolderTemplatePickerCoordinator?
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
     let folder: Folder?
 
-    init(navigationController: UINavigationController, screenFactory: ScreenFactory, folder: Folder?, onFinish: @escaping (Folder?) -> Void) {
-        self.screenFactory = screenFactory
+    init(viewController: UIViewController, serviceLocator: ServiceLocator, folder: Folder?, onFinish: @escaping (Folder?) -> Void) {
+        self.serviceLocator = serviceLocator
         self.folder = folder
-        super.init(navigationController, onFinish: onFinish)
+        super.init(viewController, onFinish: onFinish)
     }
 
     func showTemplatePicker(onFinish: @escaping (Note) -> Void) {
-        coordinator = FolderTemplatePickerCoordinator(navigationController: navigationController, screenFactory: screenFactory, onFinish: { [weak self] note in
+        coordinator = serviceLocator.make(factory: FolderTemplatePickerCoordinator.init, parameters: viewController, { [weak self] note in
             if let note {
                 onFinish(note)
             }
@@ -22,7 +23,8 @@ final class FolderSettingsViewCoordinator: BaseModalCoordinator<Folder> {
     }
 
     func start() {
-        let vc = screenFactory.makeFolderView(folder, coordinator: self)
-        super.start(vc: vc)
+        let viewModel = serviceLocator.make(factory: FolderSettingsViewModel.init, parameters: self, folder)
+        let view = FolderSettingsView(viewModel: viewModel)
+        super.start(view: view)
     }
 }

@@ -1,30 +1,35 @@
-import UIKit
+import SwiftUI
 
 @MainActor
 class BaseModalCoordinator<T>: NSObject, UIAdaptivePresentationControllerDelegate {
+    let router = Router()
     let onFinish: ((T?) -> Void)
-    var navigationController: UINavigationController
+    var viewController: UIViewController
 
-    init(_ navigationController: UINavigationController, onFinish: @escaping ((T?) -> Void) = { _ in log(log: "Completion closure should be assigned", type: .error) }) {
-        self.navigationController = navigationController
+    init(_ viewController: UIViewController, onFinish: @escaping ((T?) -> Void) = { _ in log(log: "Completion closure should be assigned", type: .error) }) {
+        self.viewController = viewController
         self.onFinish = onFinish
     }
 
-    func start(vc: UIViewController) {
-        let rootNavigationController = navigationController
-        navigationController = UINavigationController(rootViewController: vc)
-        navigationController.presentationController?.delegate = self
-        rootNavigationController.present(navigationController, animated: true)
+    func start(view: some View, @ViewBuilder destination: @escaping (Screen) -> some View) {
+        let rootViewController = viewController
+        viewController = router.makeViewController(content: view, destination: destination)
+        viewController.presentationController?.delegate = self
+        rootViewController.present(viewController, animated: true)
+    }
+
+    func start(view: some View) {
+        start(view: view, destination: { _ in })
     }
 
     func dismissAndReturn(_ result: T) {
-        navigationController.dismiss(animated: true) {
+        viewController.dismiss(animated: true) {
             self.onFinish(result)
         }
     }
 
     func dismiss() {
-        navigationController.dismiss(animated: true) {
+        viewController.dismiss(animated: true) {
             self.onFinish(nil)
         }
     }

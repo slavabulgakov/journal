@@ -44,10 +44,12 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     private let mode: Mode
     private let coordinator: ActionLinkViewCoordinatorProtocol
     private let viewContext: NSManagedObjectContext
+    private let holder: TransformConfigHolder
     private var cancellables = [AnyCancellable]()
+    private var entityListenerCancellable: AnyCancellable?
     private var originalState: State
 
-    init(mode: Mode, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
+    init(mode: Mode, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager, holder: TransformConfigHolder) {
         let state = State(mode.actionLink)
         originalState = state
         currentState = originalState
@@ -56,8 +58,9 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         entity = mode.actionLink
         self.coordinator = coordinator
         self.mode = mode
+        self.holder = holder
         super.init()
-        entityListenersManager.add(listener: self).store(in: &cancellables)
+        entityListenerCancellable = entityListenersManager.add(listener: self)
         $keyboardPickers.flatMap({ keyboards in
             Publishers
                 .MergeMany(keyboards.map(\.objectWillChange))
@@ -110,6 +113,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     func cancel() {
+        entityListenerCancellable?.cancel()
         if viewContext.hasChanges {
             viewContext.rollback()
         }
@@ -156,9 +160,11 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     func showTransformConfigView() {
-        coordinator.showTransformConfigView(transformConfig: currentState.transformConfig) {
-            self.currentState.transformConfig = $0
+        holder.transformConfig = currentState.transformConfig
+        holder.onTransformConfigChange = { [weak self] in
+            self?.currentState.transformConfig = $0
         }
+        coordinator.showTransformConfigView()
     }
 }
 

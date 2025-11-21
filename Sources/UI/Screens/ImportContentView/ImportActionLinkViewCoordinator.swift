@@ -2,24 +2,20 @@ import UIKit
 import CoreData
 
 final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ImportContentContainerCoordinator {
-    let screenFactory: ScreenFactory
-    var navigationController: UINavigationController {
-        actionLinkViewController
-    }
+    let serviceLocator: ServiceLocator
+    let router = Router()
+    lazy var viewController: UIViewController = {
+        let vc = LoadingViewController(cancel: dismiss)
+        return UINavigationController(rootViewController: vc)
+    }()
     var childCoordinators = [AnyObject]()
     private let externalContent: ExternalContent
     private let contextProvider: ContextProvider
-    private weak var сontainer: ImportContentContainer?
-    private lazy var actionLinkViewController: UINavigationController = {
-        let vc = WaitForDelayedViewController(cancel: dismiss) { @MainActor () throws(JournalError) in
-            try await self.makeActionLinkViewController()
-        }
-        return UINavigationController(rootViewController: vc)
-    }()
+    private weak var container: ImportContentContainer?
 
-    init(_ сontainer: ImportContentContainer, screenFactory: ScreenFactory, externalContent: ExternalContent, contextProvider: ContextProvider) {
-        self.сontainer = сontainer
-        self.screenFactory = screenFactory
+    init(_ сontainer: ImportContentContainer, serviceLocator: ServiceLocator, externalContent: ExternalContent, contextProvider: ContextProvider) {
+        self.container = сontainer
+        self.serviceLocator = serviceLocator
         self.externalContent = externalContent
         self.contextProvider = contextProvider
     }
@@ -28,11 +24,24 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-        return screenFactory.makeActionLinkView(mode: .import(actionLink), coordinator: self)
+        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .import(actionLink), self)
+        return router.makeViewController(content: view, destination: { _ in })
     }
 
     func start() {
-        сontainer?.addContentViewController(vc: actionLinkViewController)
+        Task {
+            let initialVC = viewController
+            container?.addContentViewController(vc: initialVC)
+            do throws(JournalError) {
+                viewController = try await makeActionLinkViewController()
+                container?.addContentViewController(vc: viewController)
+            } catch {
+                container?.presentError(error) { [container] in
+                    container?.dismiss(animated: true)
+                }
+            }
+            container?.removeContentViewController(vc: initialVC)
+        }
     }
 
     func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
@@ -41,15 +50,15 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
     }
 
-    func showTransformConfigView(transformConfig: [String: ActionLink.VariableTransforms], onTransformConfigChange: @escaping ([String: ActionLink.VariableTransforms]) -> Void) {
-    }
-
-    func dismissAndReturn(_ result: ActionLink) {
-        сontainer?.cancel()
+    func showTransformConfigView() {
     }
 
     func dismiss() {
-        сontainer?.cancel()
+        container?.cancel()
+    }
+
+    func dismissAndReturn(_ result: ActionLink) {
+        container?.cancel()
     }
 
     func shareFile(_ url: URL) {

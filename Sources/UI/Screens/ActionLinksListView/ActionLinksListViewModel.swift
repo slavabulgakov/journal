@@ -3,7 +3,6 @@ import CoreData
 
 final class ActionLinksListViewModel: BaseViewModel {
     let viewContext: NSManagedObjectContext
-    let title: String = "ActionLinksListViewModel"
     let headers: [ListViewHeader] = []
     let swipeAction: ListViewSwipeAction<ActionLink> = .onlyDelete
     private let coordinator: ActionLinksListViewCoordinator

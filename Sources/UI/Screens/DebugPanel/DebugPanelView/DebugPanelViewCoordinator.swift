@@ -1,5 +1,5 @@
 #if DEBUG
-import UIKit
+import SwiftUI
 
 @MainActor
 protocol DebugPanelViewCoordinatorProtocol: AnyObject {
@@ -9,25 +9,38 @@ protocol DebugPanelViewCoordinatorProtocol: AnyObject {
 }
 
 final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelViewCoordinatorProtocol {
-    let screenFactory: ScreenFactory
+    let serviceLocator: ServiceLocator
 
-    init(screenFactory: ScreenFactory, navigationController: UINavigationController, onFinish: @escaping (Void?) -> Void) {
-        self.screenFactory = screenFactory
-        super.init(navigationController, onFinish: onFinish)
+    init(serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping (Void?) -> Void) {
+        self.serviceLocator = serviceLocator
+        super.init(viewController, onFinish: onFinish)
     }
 
     func showDebugDuplicationView() {
-        let vc = screenFactory.makeDebugDuplicationView()
-        navigationController.pushViewController(vc)
+        router.push(.debugDuplicationView)
     }
 
     func showDebugPerfomanceView() {
-        navigationController.pushViewController(screenFactory.makePerfomanceView())
+        router.push(.debugPerfomanceView)
     }
 
     func start() {
-        let vc = screenFactory.makeDebugPanel(coordinator: self)
-        super.start(vc: vc)
+        let viewModel = serviceLocator.make(factory: DebugPanelViewModel.init, parameters: self)
+        let view = DebugPanelView(viewModel: viewModel)
+        super.start(view: view, destination: destination)
+    }
+
+    @ViewBuilder
+    private func destination(_ screen: Screen) -> some View {
+        switch screen {
+        case .debugPerfomanceView:
+            let viewModel = serviceLocator.make(factory: DebugPerfomanceViewModel.init)
+            DebugPerfomanceView(viewModel: viewModel)
+        case .debugDuplicationView:
+            serviceLocator.make(factory: DebugDuplicationView.init)
+        default:
+            UnexpectedScreen(screen)
+        }
     }
 }
 

@@ -2,18 +2,22 @@ import CoreData
 import UIKit
 
 @MainActor
-final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
+final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: ObservableObject {
     private let searchTextSource: SearchTextSource
-    private let coordinator: SearchViewCoordinator
     private var searchTask: Task<Void, Never>?
-    private var notes = [Note]()
-    weak var delegate: SearchViewModelDelegate?
-    var notesCount: Int { notes.count }
+    @Published var notes = [Note]()
+    @Published var isSearching = false
+    @Published var error: Error?
     let headerText: String
+    @Published var searchText: String = "" {
+        didSet {
+            guard oldValue != searchText else { return }
+            searchTextSource.searchText = searchText
+        }
+    }
 
-    init(searchTextSource: SearchTextSource, coordinator: SearchViewCoordinator, factory: Factory, contextProvider: ContextProvider) {
-        self.searchTextSource = searchTextSource
-        self.coordinator = coordinator
+    init(factory: Factory, contextProvider: ContextProvider) {
+        self.searchTextSource = SearchTextSource()
         headerText = factory.text
 
         let stream = AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
@@ -24,14 +28,14 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
         searchTask = Task { [weak self] in
             let backgroundContext = contextProvider.makeNewBackgroundContext()
             for await text in stream where !text.isEmpty {
-                self?.delegate?.searchViewModelDidStartSearching()
+                self?.isSearching = true
                 do throws(JournalError) {
                     let ids = try await backgroundContext.journal.perform { @Sendable () throws(JournalError) -> [NSManagedObjectID] in
                         let fetchRequest = factory.makeFetchRequest(text: text)
                         let notes = try JournalError.wrap(fetchRequest.execute())
                         return notes.map(\.objectID)
                     }
-                    defer { self?.delegate?.searchViewModelDidFinishSearching() }
+                    defer { self?.isSearching = false }
                     guard !Task.isCancelled else {
                         return
                     }
@@ -43,40 +47,28 @@ final class SearchViewModel<Factory: SearchNotesFetchRequestFactory> {
                     self?.notes = notes
                 } catch {
                     log(error)
-                    self?.delegate?.searchViewModelDidFinishSearching(with: error)
+                    self?.error = error
+                    self?.isSearching = false
                 }
             }
         }
     }
 
-    func selectNote(at index: Int) {
-        coordinator.select(notes[index])
-    }
-
-    func title(at index: Int) -> String {
-        notes[index].title
-    }
-
-    func subtitle(at index: Int) -> NSAttributedString {
-        let note = notes[index]
+    func subtitle(for note: Note) -> AttributedString {
         let searchText = searchTextSource.searchText
         let components = note.content.components(separatedBy: "\n")
-        let result = components.first(where: { text in
-            text.range(of: searchText, options: .caseInsensitive) != nil
-        })?.trim(around: searchText).bold(fragment: searchText)
-        return result ?? NSAttributedString()
+        let result = components
+            .first(where: { text in
+                text.range(of: searchText, options: .caseInsensitive) != nil
+            })?
+            .trim(around: searchText)
+            .bold(fragment: searchText)
+        return result ?? AttributedString()
     }
 
     deinit {
         searchTask?.cancel()
     }
-}
-
-@MainActor
-protocol SearchViewModelDelegate: AnyObject {
-    func searchViewModelDidStartSearching()
-    func searchViewModelDidFinishSearching()
-    func searchViewModelDidFinishSearching(with error: JournalError)
 }
 
 private extension String {
@@ -97,11 +89,12 @@ private extension String {
         return prefix + self[startIndex ..< endIndex].trimmingCharacters(in: [" "]) + suffix
     }
 
-    func bold(fragment: String) -> NSAttributedString {
+    func bold(fragment: String) -> AttributedString {
         let fontSize = CGFloat(12)
-        let result = NSMutableAttributedString(string: self, attributes: [.font: UIFont.systemFont(ofSize: fontSize)])
-        let range = NSString(string: self).range(of: fragment, options: .caseInsensitive)
-        result.addAttribute(.font, value: UIFont.systemFont(ofSize: fontSize, weight: .bold), range: range)
+        var result = AttributedString(self, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: fontSize)]))
+        if let range = result.range(of: fragment, options: .caseInsensitive) {
+            result[range].font = UIFont.systemFont(ofSize: fontSize, weight: .bold)
+        }
         return result
     }
 }

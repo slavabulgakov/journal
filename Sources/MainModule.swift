@@ -4,7 +4,6 @@ struct MainModule: Module {
     let currentAuthor: TransactionAuthor
 
     func registerDependencies(in sm: ServiceManager) {
-        sm.register { ScreenFactory($0) }
         sm.register { _ in JournalFileManager() }
         sm.register { locator in
             let provider = PersistentContainerProvider(locator.get(), currentAuthor: currentAuthor)
@@ -23,5 +22,7 @@ struct MainModule: Module {
         let dataSyncer = sm.make(factory: DataSyncer.init, parameters: currentAuthor)
         dataSyncer.start()
         sm.register(service: dataSyncer)
+
+        sm.register { _ in TransformConfigHolder() }
     }
 }
