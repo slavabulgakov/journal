@@ -4,7 +4,7 @@ import CoreData
 
 final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ImportContentContainerCoordinator {
     let serviceLocator: ServiceLocator
-    let navigator = NavigationStackCoordinator()
+    let router = Router()
     lazy var viewController: UIViewController = {
         let vc = LoadingViewController(cancel: dismiss)
         return UINavigationController(rootViewController: vc)
@@ -26,7 +26,7 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
         let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .import(actionLink), self)
-        return navigator.makeViewController(content: view, destination: { _ in })
+        return router.makeViewController(content: view, destination: { _ in })
     }
 
     func start() {

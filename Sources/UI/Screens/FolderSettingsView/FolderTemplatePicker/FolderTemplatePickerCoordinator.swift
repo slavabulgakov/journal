@@ -32,14 +32,14 @@ final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
 
 extension FolderTemplatePickerCoordinator {
     func showNotes(for folder: Folder) {
-        navigator.push(.notesList(.init(folder)))
+        router.push(.notesList(.init(folder)))
     }
 
     func showAllNotes() {
-        navigator.push(.allNotes)
+        router.push(.allNotes)
     }
 
     func showNotesFolder() {
-        navigator.push(.notesFolder)
+        router.push(.notesFolder)
     }
 }

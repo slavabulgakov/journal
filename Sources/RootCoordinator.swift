@@ -3,14 +3,14 @@ import CoreData
 
 @MainActor
 final class RootCoordinator: ObservableObject {
-    let navigator = NavigationStackCoordinator()
+    let router = Router()
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
     let window: UIWindow
     lazy var viewController: UIViewController = {
         let mainListViewModel = MainListViewModel(coordinator: self)
         let mainListView = MainListView(viewModel: mainListViewModel)
-        return navigator.makeViewController(content: mainListView, destination: { [weak self] screen in
+        return router.makeViewController(content: mainListView, destination: { [weak self] screen in
             self?.destination(for: screen)
         })
     }()
@@ -22,11 +22,11 @@ final class RootCoordinator: ObservableObject {
 
     func start() {
         window.rootViewController = viewController
-        navigator.reset(to: .foldersList)
+        router.reset(to: .foldersList)
     }
 
     func navigate(to note: Note) {
-        navigator.push(.note(.init(note)))
+        router.push(.note(.init(note)))
     }
 
 #if DEBUG
@@ -78,15 +78,15 @@ final class RootCoordinator: ObservableObject {
 
 extension RootCoordinator: MainListViewCoordinator {
     func showFoldersList() {
-        navigator.push(.foldersList)
+        router.push(.foldersList)
     }
     
     func showActionLinks() {
-        navigator.push(.actionLinks)
+        router.push(.actionLinks)
     }
     
     func showTrash() {
-        navigator.push(.trash)
+        router.push(.trash)
     }
 
     func showImportContentView(_ externalContent: any ExternalContent) {
@@ -107,15 +107,15 @@ extension RootCoordinator: MainListViewCoordinator {
 
 extension RootCoordinator: FoldersListScreenCoordinator {
     func showNotes(for folder: Folder) {
-        navigator.push(.notesList(.init(folder)))
+        router.push(.notesList(.init(folder)))
     }
     
     func showAllNotes() {
-        navigator.push(Screen.allNotes)
+        router.push(Screen.allNotes)
     }
     
     func showNotesFolder() {
-        navigator.push(Screen.notesFolder)
+        router.push(Screen.notesFolder)
     }
     
     func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {
@@ -134,7 +134,7 @@ extension RootCoordinator: FoldersListScreenCoordinator {
 
 extension RootCoordinator: NotesListScreenCoordinator {
     func show(_ note: Note) {
-        navigator.push(.note(.init(note)))
+        router.push(.note(.init(note)))
     }
     
     func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
@@ -167,7 +167,7 @@ extension RootCoordinator: NotesListScreenCoordinator {
 extension RootCoordinator: NoteViewCoordinatorProtocol {}
 extension RootCoordinator: ActionLinksListViewCoordinator {
     func show(_ actionLink: ActionLink) {
-        navigator.push(.actionLink(.init(actionLink)))
+        router.push(.actionLink(.init(actionLink)))
     }
 }
 extension RootCoordinator: ActionLinkViewCoordinatorProtocol {}

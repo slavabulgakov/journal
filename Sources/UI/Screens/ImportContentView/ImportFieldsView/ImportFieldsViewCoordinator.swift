@@ -9,7 +9,7 @@ final class ImportFieldsViewCoordinator: ImportContentContainerCoordinator {
     private lazy var contentViewController: UIViewController = {
         let viewModel = MainActor.sync { serviceLocator.make(factory: ImportFieldsViewModel.init, parameters: self) }
         let view = ImportFieldsView(viewModel: viewModel)
-        return NavigationStackCoordinator().makeViewController(content: view, destination: { _ in })
+        return Router().makeViewController(content: view, destination: { _ in })
     }()
 
     init(_ сontainer: ImportContentContainer, serviceLocator: ServiceLocator) {

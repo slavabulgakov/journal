@@ -28,7 +28,7 @@ extension ActionLinkViewCoordinatorProtocol {
     }
 
     func showTransformConfigView() {
-        navigator.push(.transformConfigView)
+        router.push(.transformConfigView)
     }
 
     func dismissAndReturn(_ result: ActionLink) {}

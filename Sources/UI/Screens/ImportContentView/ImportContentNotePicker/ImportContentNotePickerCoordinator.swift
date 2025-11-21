@@ -3,12 +3,12 @@ import SwiftUI
 @MainActor
 final class ImportContentNotePickerCoordinator {
     let serviceLocator: ServiceLocator
-    let navigator = NavigationStackCoordinator()
+    let router = Router()
     private let onFinish: (PickedNote?) -> Void
     private weak var container: ImportContentContainer?
     private lazy var notePickerViewController = {
         let view = serviceLocator.make(factory: ImportContentNotePicker.FoldersListScreen.init, parameters: self)
-        return navigator.makeViewController(content: view) { screen in
+        return router.makeViewController(content: view) { screen in
             self.destination(screen: screen)
         }
     }()
@@ -46,15 +46,15 @@ final class ImportContentNotePickerCoordinator {
 
 extension ImportContentNotePickerCoordinator {
     func showNotes(for folder: Folder) {
-        navigator.push(.notesList(.init(folder)))
+        router.push(.notesList(.init(folder)))
     }
 
     func showAllNotes() {
-        navigator.push(.allNotes)
+        router.push(.allNotes)
     }
 
     func showNotesFolder() {
-        navigator.push(.notesFolder)
+        router.push(.notesFolder)
     }
 
     func select(_ note: Note) {
