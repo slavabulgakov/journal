@@ -3,12 +3,19 @@ import CoreData
 // Идею взял отсюда: https://fatbobman.com/en/posts/persistenthistorytracking/ и отсюда https://github.com/fatbobman/PersistentHistoryTrackingKit
 final class DataSyncer: Sendable {
     private let currentAuthor: TransactionAuthor
-    private let timestampManager = TimestampManager(uniqueKey: "DataSyncer.lastHistoryToken")
     private let persistentContainer: NSPersistentContainer
 
-    init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer) {
+    private let timestampManager: TimestampManager
+    private let baseTimestampKey = "DataSyncer.lastHistoryToken"
+    private var currentTimestampKey: String { makeKey(currentAuthor) }
+
+    init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer, timestampManager: TimestampManager) {
         self.currentAuthor = currentAuthor
         self.persistentContainer = persistentContainer
+        self.timestampManager = timestampManager
+        for author in TransactionAuthor.allCases {
+            timestampManager.registerKey(makeKey(author))
+        }
     }
 
     @MainActor
@@ -24,14 +31,13 @@ final class DataSyncer: Sendable {
         do throws(JournalError) {
             let transactions = try await fetch()
             sync(transactions)
-            try await clean()
         } catch {
             log(error)
         }
     }
 
     private func fetch() async throws(JournalError) -> [NSPersistentHistoryTransaction] {
-        let lastTimestamp = timestampManager.lastTimestamp(for: currentAuthor) ?? Date.distantPast
+        let lastTimestamp = timestampManager.lastTimestamp(for: currentTimestampKey) ?? Date.distantPast
         let backgroundContext = makeNewBackgroundContext()
         let transactions = try await backgroundContext.journal.perform { () throws(JournalError) in
             let historyChangeRequest = try self.makeFetchHistoryChangeRequest(from: lastTimestamp)
@@ -64,7 +70,7 @@ final class DataSyncer: Sendable {
     private func sync(_ transactions: [NSPersistentHistoryTransaction]) {
         guard let lastTimestamp = transactions.last?.timestamp else { return }
         merge(transactions, into: persistentContainer.viewContext)
-        timestampManager.updateLastTimestamp(for: currentAuthor, to: lastTimestamp)
+        timestampManager.updateLastTimestamp(for: currentTimestampKey, to: lastTimestamp)
         if !transactions.isEmpty {
             log(log: "Merged transactions: \(transactions.count), updated last history transaction timestamp to: \(dateFormatter.string(from: lastTimestamp)), for author: \(currentAuthor)")
         }
@@ -77,28 +83,8 @@ final class DataSyncer: Sendable {
         }
     }
 
-    private func clean() async throws(JournalError) {
-        guard let timestamp = timestampManager.oldestTimestamp(for: TransactionAuthor.allCases) else { return }
-        let backgroundContext = makeNewBackgroundContext()
-        try await backgroundContext.journal.perform { () throws(JournalError) in
-            let request = try self.makeDeleteHistoryChangeRequest(before: timestamp)
-            _ = try JournalError.wrap(backgroundContext.execute(request))
-        }
-    }
-
-    private func makeDeleteHistoryChangeRequest(before date: Date) throws(JournalError) -> NSPersistentHistoryChangeRequest {
-        let historyStoreRequest = NSPersistentHistoryChangeRequest.deleteHistory(before: date)
-        let fetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
-        fetchRequest.predicate = makePredicateForAllAuthors()
-        historyStoreRequest.fetchRequest = fetchRequest
-        return historyStoreRequest
-    }
-
-    private func makePredicateForAllAuthors() -> NSPredicate {
-        let predicates = TransactionAuthor.allCases.map({ author in
-            NSPredicate(format: "%K = %@", #keyPath(NSPersistentHistoryTransaction.author), author.rawValue)
-        })
-        return NSCompoundPredicate(type: .or, subpredicates: predicates)
+    private func makeKey(_ author: TransactionAuthor) -> String {
+        baseTimestampKey + ".\(author)"
     }
 
     private nonisolated func makeNewBackgroundContext() -> NSManagedObjectContext {

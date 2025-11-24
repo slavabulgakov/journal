@@ -1,31 +1,48 @@
 import Foundation
 import os
 
-struct TimestampManager: Sendable {
-    private let defaults = OSAllocatedUnfairLock(uncheckedState: UserDefaults.appGroup)
-    let uniqueKey: String
-
-    func oldestTimestamp(for authors: [TransactionAuthor]) -> Date? {
-        let sevenDaysAgo = Date().addingTimeInterval(-7 * 24 * 60 * 60)
-        let timestamp = authors.compactMap { lastTimestamp(for: $0) }.min() ?? sevenDaysAgo
-        return max(timestamp, sevenDaysAgo)
+final class TimestampManager: Sendable {
+    struct State {
+        let defaults = UserDefaults.appGroup
+        var allKeys = [String]()
     }
 
-    func lastTimestamp(for author: TransactionAuthor) -> Date? {
-        let key = key(for: author)
-        return defaults.withLock { state in
-            state.object(forKey: key) as? Date
-        }
-    }
+    private let defaults = OSAllocatedUnfairLock(uncheckedState: State())
+    private let rootKey = "TimestampManager"
 
-    func updateLastTimestamp(for author: TransactionAuthor, to newDate: Date?) {
-        let key = key(for: author)
+    func registerKey(_ key: String) {
         defaults.withLock { state in
-            state.set(newDate, forKey: key)
+            state.allKeys.append(key)
         }
     }
 
-    private func key(for author: TransactionAuthor) -> String {
-        uniqueKey + "." + author.rawValue
+    func oldestTimestamp() -> Date? {
+        defaults.withLock { state in
+            let sevenDaysAgo = Date().addingTimeInterval(-7 * 24 * 60 * 60)
+            let timestamp = state.allKeys.compactMap { lastTimestamp(for: $0, state: state) }.min() ?? sevenDaysAgo
+            return max(timestamp, sevenDaysAgo)
+        }
+    }
+
+    func lastTimestamp(for key: String) -> Date? {
+        defaults.withLock { state in
+            lastTimestamp(for: key, state: state)
+        }
+    }
+
+    private func lastTimestamp(for key: String, state: State) -> Date? {
+        precondition(state.allKeys.contains(key))
+        return state.defaults.object(forKey: makeKey(for: key)) as? Date
+    }
+
+    func updateLastTimestamp(for key: String, to newDate: Date?) {
+        defaults.withLock { state in
+            precondition(state.allKeys.contains(key))
+            return state.defaults.set(newDate, forKey: makeKey(for: key))
+        }
+    }
+
+    private func makeKey(for key: String) -> String {
+        rootKey + "." + key
     }
 }

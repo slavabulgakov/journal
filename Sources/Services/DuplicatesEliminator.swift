@@ -5,14 +5,17 @@ import Combine
 // так же детально описал источники в Obsidian
 actor DuplicatesEliminator {
     private let defaults = UserDefaults.appGroup
-    private let timestampManager = TimestampManager(uniqueKey: "DuplicatesEliminator.lastHistoryToken")
+    private let timestampKey = "DuplicatesEliminator.lastHistoryToken"
+    private let timestampManager: TimestampManager
     private let persistentContainer: NSPersistentContainer
     private let currentAuthor: TransactionAuthor
     private var cancellables: Set<AnyCancellable> = []
 
-    init(currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer) {
+    init(currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer, timestampManager: TimestampManager) {
         self.currentAuthor = currentAuthor
         self.persistentContainer = persistentContainer
+        self.timestampManager = timestampManager
+        timestampManager.registerKey(timestampKey)
         Task {
             await subscribe()
         }
@@ -55,7 +58,7 @@ actor DuplicatesEliminator {
             NSPredicate(format: "%K != %@", #keyPath(NSPersistentHistoryTransaction.author), $0.rawValue)
         }
         historyFetchRequest.predicate = NSCompoundPredicate(type: .and, subpredicates: predicates)
-        let lastHistoryTimestamp = self.timestampManager.lastTimestamp(for: self.currentAuthor)
+        let lastHistoryTimestamp = timestampManager.lastTimestamp(for: timestampKey)
         let changeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: lastHistoryTimestamp ?? Date.distantPast)
         changeRequest.fetchRequest = historyFetchRequest
         let historyResult = try JournalError.wrap(backgroundContext.execute(changeRequest)) as? NSPersistentHistoryResult
@@ -68,7 +71,7 @@ actor DuplicatesEliminator {
                 }
             }
             try self.deduplicate(ids: ids)
-            self.timestampManager.updateLastTimestamp(for: self.currentAuthor, to: transactions.last?.timestamp)
+            timestampManager.updateLastTimestamp(for: timestampKey, to: transactions.last?.timestamp)
         }
     }
 
