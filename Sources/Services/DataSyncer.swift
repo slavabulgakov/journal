@@ -84,7 +84,7 @@ final class DataSyncer: Sendable {
     }
 
     private func makeKey(_ author: TransactionAuthor) -> String {
-        baseTimestampKey + ".\(author)"
+        baseTimestampKey + ".\(author.rawValue)"
     }
 
     private nonisolated func makeNewBackgroundContext() -> NSManagedObjectContext {
