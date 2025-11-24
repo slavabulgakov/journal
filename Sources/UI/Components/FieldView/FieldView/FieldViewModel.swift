@@ -1,6 +1,7 @@
 import CoreData
 
 final class FieldViewModel: BaseViewModel, Identifiable {
+    @Published var showingOptions = false
     let id: UUID
     var title: String
     var kind: Kind
@@ -26,6 +27,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
     var actions: [Action] {
+        guard showingOptions else { return [] }
         var actions = [Action]()
         switch kind {
         case .text, .number, .note:
