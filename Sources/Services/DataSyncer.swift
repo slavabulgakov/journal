@@ -7,14 +7,14 @@ final class DataSyncer: Sendable {
 
     private let timestampManager: TimestampManager
     private let baseTimestampKey = "DataSyncer.lastHistoryToken"
-    private var currentTimestampKey: String { makeKey(currentAuthor) }
+    private var currentTimestampKey: String { makeTimestampKey(currentAuthor) }
 
     init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer, timestampManager: TimestampManager) {
         self.currentAuthor = currentAuthor
         self.persistentContainer = persistentContainer
         self.timestampManager = timestampManager
         for author in TransactionAuthor.allCases {
-            timestampManager.registerKey(makeKey(author))
+            timestampManager.registerKey(makeTimestampKey(author))
         }
     }
 
@@ -83,7 +83,7 @@ final class DataSyncer: Sendable {
         }
     }
 
-    private func makeKey(_ author: TransactionAuthor) -> String {
+    private func makeTimestampKey(_ author: TransactionAuthor) -> String {
         baseTimestampKey + ".\(author.rawValue)"
     }
 
