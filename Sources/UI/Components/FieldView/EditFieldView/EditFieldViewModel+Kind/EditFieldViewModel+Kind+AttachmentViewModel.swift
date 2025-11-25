@@ -35,7 +35,9 @@ extension EditFieldViewModel.Kind {
                     fileName = name ?? UUID().uuidString + ".jpg"
                 case .fileURL(let url):
                     fileName = url.lastPathComponent
-                    data = try JournalError.wrap(Data(contentsOf: url))
+                    data = try url.secure.access { url throws(JournalError) in
+                        try JournalError.wrap(Data(contentsOf: url))
+                    }
                 case .data(let d, let f):
                     data = d
                     fileName = f

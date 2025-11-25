@@ -116,7 +116,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 return
             }
 
-            if let uti = try JournalError.wrap(url.secure.resourceValues(forKeys: [.contentTypeKey])).contentType,
+            if let uti = try url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType,
                uti.conforms(to: .fild) {
                 coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
                 return
