@@ -167,7 +167,7 @@ final class ImportFieldsViewModel: BaseViewModel {
 
     private func updateFields() throws(JournalError) {
         fields.removeAll(keepingCapacity: true)
-        for substring in text.components(separatedBy: .newlines) where !substring.isEmpty {
+        for substring in text.components(separatedBy: .newlines) where !substring.trimmingCharacters(in: .whitespaces).isEmpty {
             fields.append(ImportFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(substring))))
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
