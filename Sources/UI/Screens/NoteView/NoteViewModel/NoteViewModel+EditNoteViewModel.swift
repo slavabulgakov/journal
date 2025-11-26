@@ -56,8 +56,8 @@ extension NoteViewModel {
                 }
                 let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input))
                 let ids = fetchIDs(for: fields)
-                let attachments: [UUID: Attachment] = try fetchEntities(ids: ids.attachments)
-                let actionLinks: [UUID: ActionLink] = try fetchEntities(ids: ids.actionLinks)
+                let attachments: [UUID: Attachment] = try fetchEntities(ids: ids.attachments, idFieldName: #keyPath(Attachment.id))
+                let actionLinks: [UUID: ActionLink] = try fetchEntities(ids: ids.actionLinks, idFieldName: #keyPath(ActionLink.id))
                 self.fields = try fields.map { field throws(JournalError) in
                     let kind = try makeKind(field.kind, actionLinks: actionLinks, attachments: attachments)
                     return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
@@ -81,13 +81,13 @@ extension NoteViewModel {
             return (actionLinkIds, attachmentIds)
         }
 
-        private func fetchEntities<T: Managed&Duplicatable>(ids: Set<UUID>) throws(JournalError) -> [UUID: T] {
+        private func fetchEntities<T: Managed&Duplicatable>(ids: Set<UUID>, idFieldName: String) throws(JournalError) -> [UUID: T] {
             guard !ids.isEmpty else { return [:] }
-            let predicate = NSPredicate(format: "%K IN %@", #keyPath(ActionLink.id), ids)
+            let predicate = NSPredicate(format: "%K IN %@", idFieldName, ids)
             let fetchRequest = T.makeDefaultFetchRequest([predicate])
-            fetchRequest.propertiesToFetch = [#keyPath(ActionLink.id)]
-            let actionLinks = try viewContext.journal.fetch(fetchRequest).map({ ($0.id, $0) })
-            return Dictionary(actionLinks, uniquingKeysWith: { first, _ in first })
+            fetchRequest.propertiesToFetch = [idFieldName]
+            let entities = try viewContext.journal.fetch(fetchRequest).map({ ($0.id, $0) })
+            return Dictionary(entities, uniquingKeysWith: { first, _ in first })
         }
 
         private func makeKind(_ kind: Field.Kind, actionLinks: [UUID: ActionLink], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
