@@ -54,10 +54,65 @@ extension NoteViewModel {
                     fields = []
                     return
                 }
-                fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input)).map({ field throws(JournalError) in
-                    try EditFieldViewModel(field: field, viewContext: viewContext, delegate: self)
-                })
+                let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input))
+                let ids = fetchIDs(for: fields)
+                let attachments: [UUID: Attachment] = try fetchEntities(ids: ids.attachments)
+                let actionLinks: [UUID: ActionLink] = try fetchEntities(ids: ids.actionLinks)
+                self.fields = try fields.map { field throws(JournalError) in
+                    let kind = try makeKind(field.kind, actionLinks: actionLinks, attachments: attachments)
+                    return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
+                }
             }
+        }
+
+        private func fetchIDs(for fields: [Field]) -> (actionLinks: Set<UUID>, attachments: Set<UUID>) {
+            var actionLinkIds = Set<UUID>()
+            var attachmentIds = Set<UUID>()
+            for field in fields {
+                switch field.kind {
+                case .actionLink(let linkId, _):
+                    actionLinkIds.insert(linkId)
+                case .attachment(let attachment?):
+                    attachmentIds.insert(attachment.id)
+                case .text, .number, .note, .unsupported, .attachment:
+                    break
+                }
+            }
+            return (actionLinkIds, attachmentIds)
+        }
+
+        private func fetchEntities<T: Managed&Duplicatable>(ids: Set<UUID>) throws(JournalError) -> [UUID: T] {
+            guard !ids.isEmpty else { return [:] }
+            let predicate = NSPredicate(format: "%K IN %@", #keyPath(ActionLink.id), ids)
+            let fetchRequest = T.makeDefaultFetchRequest([predicate])
+            fetchRequest.propertiesToFetch = [#keyPath(ActionLink.id)]
+            let actionLinks = try viewContext.journal.fetch(fetchRequest).map({ ($0.id, $0) })
+            return Dictionary(actionLinks, uniquingKeysWith: { first, _ in first })
+        }
+
+        private func makeKind(_ kind: Field.Kind, actionLinks: [UUID: ActionLink], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
+            let editFieldKind: EditFieldViewModel.Kind
+            switch kind {
+            case .actionLink(linkId: let linkId, let variableValues):
+                let link = try actionLinks[linkId].unwrap()
+                let values = variableValues.map({ variable, value in
+                    let keyboard = link.keyboards[variable] ?? .default
+                    return EditFieldViewModel.Kind.InputValueViewModel(variable: variable, value: value, keyboard: keyboard)
+                })
+                editFieldKind = .actionLink(.init(link: link, values: values))
+
+            case .attachment(let attachment):
+                let value = EditFieldViewModel.Kind.AttachmentViewModel(context: viewContext, attachment: nil)
+                if let attachmentId = attachment?.id {
+                    value.value = attachments[attachmentId]
+                }
+                editFieldKind = .attachment(value)
+            case .text(let text): editFieldKind = .text(.init(value: text))
+            case .number(let text): editFieldKind = .number(EditFieldViewModel.Kind.InputValueViewModel(value: text))
+            case .note(let text): editFieldKind = .note(EditFieldViewModel.Kind.InputValueViewModel(value: text))
+            case .unsupported: editFieldKind = .unsupported
+            }
+            return editFieldKind
         }
 
         func addNewActionLinkField() {

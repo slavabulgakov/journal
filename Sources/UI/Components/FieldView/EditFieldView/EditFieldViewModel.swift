@@ -11,14 +11,15 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
 
     init(
         field: Field,
+        kind: Kind,
         viewContext: NSManagedObjectContext,
         delegate: EditFieldViewModelDelegate
-    ) throws(JournalError) {
-        self.id = field.id
-        self.title = field.title
-        kind = try Kind(field.kind, viewContext: viewContext)
-        self.viewContext = viewContext
+    ) {
+        id = field.id
+        title = field.title
+        self.kind = kind
         self.delegate = delegate
+        self.viewContext = viewContext
         super.init()
     }
 
