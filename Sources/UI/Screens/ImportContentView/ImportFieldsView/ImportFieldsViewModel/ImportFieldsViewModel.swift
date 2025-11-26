@@ -155,7 +155,9 @@ final class ImportFieldsViewModel: BaseViewModel {
             fileName = name ?? UUID().uuidString + ".jpg"
         case .fileURL(let url):
             fileName = url.lastPathComponent
-            data = try JournalError.wrap(Data(contentsOf: url))
+            data = try url.secure.access { url throws(JournalError) in
+                try JournalError.wrap(Data(contentsOf: url))
+            }
         case .data(let d, let f):
             data = d
             fileName = f
@@ -165,7 +167,7 @@ final class ImportFieldsViewModel: BaseViewModel {
 
     private func updateFields() throws(JournalError) {
         fields.removeAll(keepingCapacity: true)
-        for substring in text.components(separatedBy: .newlines) {
+        for substring in text.components(separatedBy: .newlines) where !substring.trimmingCharacters(in: .whitespaces).isEmpty {
             fields.append(ImportFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(substring))))
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
