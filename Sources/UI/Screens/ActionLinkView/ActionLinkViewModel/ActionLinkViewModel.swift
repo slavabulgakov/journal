@@ -30,7 +30,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
     var title: String {
         didSet {
-            currentState.title = title
+            currentState.name = title
         }
     }
     var entity: ActionLink?
@@ -53,7 +53,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         let state = State(mode.actionLink)
         originalState = state
         currentState = originalState
-        title = state.title
+        title = state.name
         viewContext = contextProvider.viewContext
         entity = mode.actionLink
         self.coordinator = coordinator
@@ -78,7 +78,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             let actionLink = try entity.unwrap()
             let transfer = TransferContainer(actionLink, systemInfo: SystemInfo())
             let data = try JournalError.wrap(JSONEncoder().encode(transfer))
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.title).fild")
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.name).fild")
             try JournalError.wrap(data.write(to: url))
             coordinator.shareFile(url)
         }
@@ -170,7 +170,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
 private extension ActionLink {
     func fill(by state: ActionLinkViewModel.State) {
-        title = state.title
+        name = state.name
         schemes = state.schemes
         keyboards = state.keyboards
         setRegexes(state.regexes)

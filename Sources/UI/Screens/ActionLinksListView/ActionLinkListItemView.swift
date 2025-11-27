@@ -1,13 +1,13 @@
 import SwiftUI
 
 struct ActionLinkListItemView: ListItemView {
-    let title: String
+    let name: String
 
     init(_ actionLink: ActionLink) {
-        title = actionLink.title
+        name = actionLink.name
     }
 
     var body: some View {
-        Text(title)
+        Text(name)
     }
 }

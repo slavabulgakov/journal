@@ -2,7 +2,7 @@ import CoreData
 import UIKit
 
 final class ActionLink: NSManagedObject, Managed, Duplicatable {
-    @NSManaged var title: String
+    @NSManaged var name: String
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
@@ -80,7 +80,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
 
     static func insert(_ transferActionLink: TransferContainer.TransferActionLink, into context: NSManagedObjectContext) -> ActionLink {
         let object = ActionLink.insert(into: context)
-        object.title = transferActionLink.title
+        object.name = transferActionLink.name
         object.schemesRaw = transferActionLink.schemes
         object.regexes = transferActionLink.regexes
         object.transformConfigRaw = transferActionLink.transformConfig

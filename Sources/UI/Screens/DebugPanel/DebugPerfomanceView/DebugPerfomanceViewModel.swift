@@ -64,18 +64,18 @@ final class DebugPerfomanceViewModel: ObservableObject {
     }
 
     func generateActionLinks() {
-        let titlePrefix = titlePrefix
+        let namePrefix = titlePrefix
         let notesCount = maxCount
         status = .inProgress
         perform {
-            self.generateActionLinks($0, count: notesCount, titlePrefix: titlePrefix)
+            self.generateActionLinks($0, count: notesCount, namePrefix: namePrefix)
         }
     }
 
-    nonisolated private func generateActionLinks(_ context: NSManagedObjectContext, count: Int, titlePrefix: String) {
+    nonisolated private func generateActionLinks(_ context: NSManagedObjectContext, count: Int, namePrefix: String) {
         for index in 0 ..< count {
-            let note = ActionLink.insert(into: context)
-            note.title = "\(titlePrefix)title\(index)"
+            let actionLink = ActionLink.insert(into: context)
+            actionLink.name = "\(namePrefix)name\(index)"
         }
     }
 

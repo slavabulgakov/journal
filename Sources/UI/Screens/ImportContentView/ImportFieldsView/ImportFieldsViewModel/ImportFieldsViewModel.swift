@@ -95,7 +95,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         for actionLink in actionLinks {
             let matches = try matches(in: text, using: actionLink)
             for match in matches {
-                let field = Field(id: UUID(), title: actionLink.title, kind: .actionLink(linkId: actionLink.id, variableValues: match))
+                let field = Field(id: UUID(), title: actionLink.name, kind: .actionLink(linkId: actionLink.id, variableValues: match))
                 let fieldViewModel = ImportFieldViewModel(field: field)
                 fields.append(fieldViewModel)
             }

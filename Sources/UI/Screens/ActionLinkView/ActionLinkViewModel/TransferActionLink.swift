@@ -5,7 +5,7 @@ struct TransferContainer: Codable {
 
     init(_ actionLink: ActionLink, systemInfo: SystemInfo) {
         content = TransferActionLink(
-            title: actionLink.title,
+            name: actionLink.name,
             schemes: actionLink.schemesRaw,
             regexes: actionLink.regexes,
             transformConfig: actionLink.transformConfigRaw,
@@ -46,7 +46,7 @@ struct TransferContainer: Codable {
     }
 
     struct TransferActionLink: Codable {
-        var title: String
+        var name: String
         var schemes: [[String: String]]
         var regexes: [String]
         var transformConfig: [String: [[String: String]]]
