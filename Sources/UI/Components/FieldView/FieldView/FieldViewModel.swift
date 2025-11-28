@@ -33,8 +33,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .text, .number, .note:
             actions.append(CopyAction(value: value))
         case .actionLink(_, let link, let variableValues):
-            let schemeActions = run { () throws(JournalError) in
-                try link.value
+            let schemeActions = run { () throws(JournalError) -> [URLSchemeAction] in
+                guard let value = try link.value else { return [] }
+                return value
                     .schemes
                     .map({ scheme in URLSchemeAction(scheme, variableValues: variableValues) })
             } ?? []

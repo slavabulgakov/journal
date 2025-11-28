@@ -6,7 +6,7 @@ extension FieldViewModel {
         case text(String)
         case number(String)
         case note(String)
-        case actionLink(name: String, link: ValueFetcher<ActionLink>, variableValues: [String: String])
+        case actionLink(name: String, link: ValueFetcher<ActionLink?>, variableValues: [String: String])
         case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
         case unsupported
 
@@ -19,7 +19,7 @@ extension FieldViewModel {
             case .note(let string):
                 self = .note(string)
             case .actionLink(let name, let variableValues):
-                let fetcher = ValueFetcher<ActionLink>({ () throws(JournalError) in
+                let fetcher = ValueFetcher<ActionLink?>({ () throws(JournalError) in
                     try Self.fetchActionLink(viewContext, name: name)
                 })
                 self = .actionLink(name: name, link: fetcher, variableValues: variableValues)
@@ -37,10 +37,10 @@ extension FieldViewModel {
             }
         }
 
-        private static func fetchActionLink(_ context: NSManagedObjectContext, name: String) throws(JournalError) -> ActionLink {
+        private static func fetchActionLink(_ context: NSManagedObjectContext, name: String) throws(JournalError) -> ActionLink? {
             let predicate = NSPredicate(format: "%K == %@", #keyPath(ActionLink.name), name)
             let fetchRequest = ActionLink.makeDefaultFetchRequest([predicate])
-            return try context.journal.fetchFirst(fetchRequest)
+            return try context.journal.fetch(fetchRequest).first
         }
 
         private static func fetchAttachment(_ context: NSManagedObjectContext, id: UUID) throws(JournalError) -> Attachment {
