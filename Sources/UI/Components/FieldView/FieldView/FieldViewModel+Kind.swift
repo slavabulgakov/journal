@@ -6,7 +6,7 @@ extension FieldViewModel {
         case text(String)
         case number(String)
         case note(String)
-        case actionLink(linkId: UUID, link: ValueFetcher<ActionLink>, variableValues: [String: String])
+        case actionLink(name: String, link: ValueFetcher<ActionLink>, variableValues: [String: String])
         case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
         case unsupported
 
@@ -18,11 +18,11 @@ extension FieldViewModel {
                 self = .number(string)
             case .note(let string):
                 self = .note(string)
-            case .actionLink(let linkId, let variableValues):
+            case .actionLink(let name, let variableValues):
                 let fetcher = ValueFetcher<ActionLink>({ () throws(JournalError) in
-                    try Self.fetchActionLink(viewContext, id: linkId)
+                    try Self.fetchActionLink(viewContext, name: name)
                 })
-                self = .actionLink(linkId: linkId, link: fetcher, variableValues: variableValues)
+                self = .actionLink(name: name, link: fetcher, variableValues: variableValues)
             case .attachment(let a):
                 let attachment = ValueFetcher<Attachment?>({ () throws(JournalError) in
                     if let a {
@@ -37,8 +37,8 @@ extension FieldViewModel {
             }
         }
 
-        private static func fetchActionLink(_ context: NSManagedObjectContext, id: UUID) throws(JournalError) -> ActionLink {
-            let predicate = NSPredicate(format: "%K == %@", #keyPath(ActionLink.id), id as CVarArg)
+        private static func fetchActionLink(_ context: NSManagedObjectContext, name: String) throws(JournalError) -> ActionLink {
+            let predicate = NSPredicate(format: "%K == %@", #keyPath(ActionLink.name), name)
             let fetchRequest = ActionLink.makeDefaultFetchRequest([predicate])
             return try context.journal.fetchFirst(fetchRequest)
         }
