@@ -13,7 +13,7 @@ struct ActionLinkView: View {
         VStack {
             List {
                 Section {
-                    TextInput("Name", text: $viewModel.title)
+                    TextInput("Name", text: $viewModel.name)
                 }
 
                 Section("Schemes") {

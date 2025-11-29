@@ -28,9 +28,9 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             )
         }
     }
-    var title: String {
+    var name: String {
         didSet {
-            currentState.name = title
+            currentState.name = name
         }
     }
     var entity: ActionLink?
@@ -53,7 +53,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         let state = State(mode.actionLink)
         originalState = state
         currentState = originalState
-        title = state.name
+        name = state.name
         viewContext = contextProvider.viewContext
         entity = mode.actionLink
         self.coordinator = coordinator
@@ -99,10 +99,10 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     func saveButtonTap() {
         run { () throws(JournalError) in
-            if title.isEmpty {
+            if name.isEmpty {
                 throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
             }
-            if try hasActionLink(withName: title) {
+            if try hasActionLink(withName: name) {
                 throw JournalError.expected(localizedDescription: "Action Link with this name already exists. Please choose another one.")
             }
             let entity = entity ?? ActionLink.insert(into: viewContext)
@@ -117,7 +117,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     private func hasActionLink(withName name: String) throws(JournalError) -> Bool {
         var predicates = [
-            NSPredicate(format: "%K == %@", #keyPath(ActionLink.name), title)
+            NSPredicate(format: "%K == %@", #keyPath(ActionLink.name), name)
         ]
         if let id = entity?.id {
             predicates.append(NSPredicate(format: "%K != %@", #keyPath(ActionLink.id), id as CVarArg))
@@ -142,7 +142,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     private func updateSavedState() {
-        isSaved = (currentState == originalState && mode.isEditable) || title.isEmpty
+        isSaved = (currentState == originalState && mode.isEditable) || name.isEmpty
     }
 
     func updated(_ entity: ActionLink) {
