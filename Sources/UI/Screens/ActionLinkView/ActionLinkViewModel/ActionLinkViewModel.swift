@@ -102,6 +102,9 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             if title.isEmpty {
                 throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
             }
+            if try hasActionLink(withName: title) {
+                throw JournalError.expected(localizedDescription: "Action Link with this name already exists. Please choose another one.")
+            }
             let entity = entity ?? ActionLink.insert(into: viewContext)
             entity.fill(by: currentState)
             self.entity = entity
@@ -110,6 +113,18 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             updateSavedState()
             coordinator.dismissAndReturn(entity)
         }
+    }
+
+    private func hasActionLink(withName name: String) throws(JournalError) -> Bool {
+        var predicates = [
+            NSPredicate(format: "%K == %@", #keyPath(ActionLink.name), title)
+        ]
+        if let id = entity?.id {
+            predicates.append(NSPredicate(format: "%K != %@", #keyPath(ActionLink.id), id as CVarArg))
+        }
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
+        let fetchRequest = ActionLink.makeDefaultFetchRequest([predicate])
+        return try JournalError.wrap(viewContext.count(for: fetchRequest)) > 0
     }
 
     func cancel() {
