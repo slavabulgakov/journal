@@ -1,0 +1,42 @@
+{
+    "content": {
+        "name": "Place",
+        "regexes": [
+            "@(?<latitude>-?[0-9.]+),(?<longitude>-?[0-9.]+)",
+            "=(?<latitude>-?[0-9.]+),(?<longitude>-?[0-9.]+)",
+            "=ll.(?<latitude>-?[0-9.]+)%2C(?<longitude>-?[0-9.]+)",
+            "\/?=(?<longitude>-?[0-9.]+)%2C(?<latitude>-?[0-9.]+)",
+            "coordinate=(?<latitude>-?[0-9.]+),(?<longitude>-?[0-9.]+)&name=(?<place>[\\w]+)",
+            "\\\/place\\\/(?<place>[\\w]+).+\\\/@(?<latitude>-?[0-9.]+),(?<longitude>-?[0-9.]+)"
+        ],
+        "transformConfig": {},
+        "keyboards": {
+            "longitude": 0,
+            "latitude": 0,
+            "place": 0
+        },
+        "schemes": [
+            {
+                "Apple Maps": "http:\/\/maps.apple.com\/?ll=<latitude>,<longitude>&q=<place>"
+            },
+            {
+                "Google maps": "comgooglemapsurl:\/\/maps.google.com\/?q=@<latitude>,<longitude>"
+            },
+            {
+                "Waze": "https:\/\/waze.com\/ul?ll=<latitude>,<longitude>&z=10&navigate=yes"
+            }
+        ]
+    },
+    "version": {
+        "major": 0,
+        "minor": 0
+    },
+    "authorSystemInfo": {
+        "deviceName": "iPhone",
+        "appVersion": "1.0.0 (33)",
+        "deviceOS": "iOS",
+        "userLocale": "en_RU (fixed en_RU)",
+        "deviceTime": "27-11-25 18:09:48 0890",
+        "deviceOSVersion": "26.1"
+    }
+}

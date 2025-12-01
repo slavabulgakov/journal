@@ -21,11 +21,11 @@ final class RootCoordinator {
 
     func start() {
         window.rootViewController = viewController
-        router.reset(to: .foldersList)
+        router.reset(to: [.foldersList])
     }
 
     func navigate(to note: Note) {
-        router.push(.note(.init(note)))
+        router.reset(to: [.foldersList, .note(.init(note))])
     }
 
 #if DEBUG
@@ -89,17 +89,19 @@ extension RootCoordinator: MainListViewCoordinator {
     }
 
     func showImportContentView(_ externalContent: any ExternalContent) {
-        var coordinator: ImportContentViewCoordinator!
-        let onFinish: () -> Void = { [weak self] in
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-            coordinator = nil
+        viewController.dismiss(animated: true) {
+            var coordinator: ImportContentViewCoordinator!
+            let onFinish: () -> Void = { [weak self] in
+                self?.childCoordinators.removeAll(where: { $0 === coordinator })
+                coordinator = nil
+            }
+            let serviceLocator = self.serviceLocator.newScope { sm in
+                sm.register(service: externalContent as ExternalContent)
+            }
+            coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: self.viewController, onFinish)
+            self.childCoordinators.append(coordinator)
+            coordinator.start()
         }
-        let serviceLocator = serviceLocator.newScope { sm in
-            sm.register(service: externalContent as ExternalContent)
-        }
-        coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: viewController, onFinish)
-        childCoordinators.append(coordinator)
-        coordinator.start()
     }
 }
 

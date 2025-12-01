@@ -6,6 +6,7 @@ final class ActionLinksListViewModel: BaseViewModel {
     let headers: [ListViewHeader] = []
     let swipeAction: ListViewSwipeAction<ActionLink> = .onlyDelete
     private let coordinator: ActionLinksListViewCoordinator
+    @Published var showGallery = false
 
     init(coordinator: ActionLinksListViewCoordinator, contextProvider: ContextProvider) {
         viewContext = contextProvider.viewContext

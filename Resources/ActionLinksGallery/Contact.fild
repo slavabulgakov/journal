@@ -1,0 +1,53 @@
+{
+    "content": {
+        "regexes": [
+            "(?<phone>8\\([0-9]{3}\\)[0-9]{3}-[0-9]{2}-[0-9]{2})",
+            "(?<phone>\\+49 [0-9]{3} [0-9]+)",
+            "(?<phone>\\+49[0-9]+)",
+            "(?<phone>01[0-9]{6,10})"
+        ],
+        "keyboards": {
+            "phone": 0
+        },
+        "schemes": [
+            {
+                "WhatsApp": "https:\/\/wa.me\/<phone>"
+            },
+            {
+                "Phone": "tel:\/\/<phone>"
+            },
+            {
+                "Telegram": "tg:\/\/msg?to=<phone>"
+            }
+        ],
+        "transformConfig": {
+            "phone": [
+                {
+                    "(?<block1>[8])\\((?<block2>[(0-9)]+)\\)(?<block3>[(0-9)]+)-(?<block4>[(0-9)]+)-(?<block5>[(0-9)]+)": "+7<block2><block3><block4><block5>"
+                },
+                {
+                    "\\+7 (?<block2>[(0-9)]+) (?<block3>[(0-9)]+)-(?<block4>[(0-9)]+)-(?<block5>[(0-9)]+)": "+7<block2><block3><block4><block5>"
+                },
+                {
+                    "\\+49 (?<block2>[(0-9)]{3}) (?<block3>[(0-9)]+)": "+49<block2><block3>"
+                },
+                {
+                    "01(?<block3>[(0-9)]{6,10})": "+491<block3>"
+                }
+            ]
+        },
+        "name": "Contact"
+    },
+    "version": {
+        "minor": 0,
+        "major": 0
+    },
+    "authorSystemInfo": {
+        "deviceOS": "iOS",
+        "deviceOSVersion": "26.1",
+        "deviceTime": "27-11-25 18:09:14 7100",
+        "appVersion": "1.0.0 (33)",
+        "userLocale": "en_RU (fixed en_RU)",
+        "deviceName": "iPhone"
+    }
+}

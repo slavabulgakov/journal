@@ -13,7 +13,15 @@ struct ActionLinksListView: View {
             viewContext: viewModel.viewContext
         )
         .toolbar(content: {
-            Button("Add", action: viewModel.add)
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Menu("More", systemImage: "ellipsis") {
+                    Button("Add", systemImage: "plus", action: viewModel.add)
+                    Button("Import", systemImage: "square.and.arrow.down", action: { viewModel.showGallery = true })
+                }
+            }
+        })
+        .sheet(isPresented: $viewModel.showGallery, content: {
+            ActionLinksGalleryScreen()
         })
         .errorAlert(error: $viewModel.error)
     }

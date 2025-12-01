@@ -37,7 +37,7 @@ final class Router: ObservableObject {
         path.append(screen)
     }
 
-    func reset(to screen: Screen) {
-        path = .init([screen])
+    func reset(to screens: [Screen]) {
+        path = .init(screens)
     }
 }
