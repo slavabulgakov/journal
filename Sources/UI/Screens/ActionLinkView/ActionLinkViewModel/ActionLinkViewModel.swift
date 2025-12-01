@@ -100,7 +100,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     func saveButtonTap() {
         run { () throws(JournalError) in
             if name.isEmpty {
-                throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
+                throw JournalError.unexpected(localizedDescription: "Name cannot be empty")
             }
             if try hasActionLink(withName: name) {
                 throw JournalError.expected(localizedDescription: "Action Link with this name already exists. Please choose another one.")
