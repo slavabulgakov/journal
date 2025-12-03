@@ -44,9 +44,7 @@ extension FieldViewModel {
         }
 
         private static func fetchAttachment(_ context: NSManagedObjectContext, id: UUID) throws(JournalError) -> Attachment {
-            let predicate = NSPredicate(format: "%K == %@", #keyPath(Attachment.id), id as CVarArg)
-            let fetchRequest = Attachment.makeDefaultFetchRequest([predicate])
-            return try context.journal.fetchFirst(fetchRequest)
+            try Attachment.findOrFetch(in: context, id: id).unwrap()
         }
     }
 }

@@ -89,19 +89,17 @@ extension RootCoordinator: MainListViewCoordinator {
     }
 
     func showImportContentView(_ externalContent: any ExternalContent) {
-        viewController.dismiss(animated: true) {
-            var coordinator: ImportContentViewCoordinator!
-            let onFinish: () -> Void = { [weak self] in
-                self?.childCoordinators.removeAll(where: { $0 === coordinator })
-                coordinator = nil
-            }
-            let serviceLocator = self.serviceLocator.newScope { sm in
-                sm.register(service: externalContent as ExternalContent)
-            }
-            coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: self.viewController, onFinish)
-            self.childCoordinators.append(coordinator)
-            coordinator.start()
+        var coordinator: ImportContentViewCoordinator!
+        let onFinish: () -> Void = { [weak self] in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
         }
+        let serviceLocator = serviceLocator.newScope { sm in
+            sm.register(service: externalContent as ExternalContent)
+        }
+        coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: viewController, onFinish)
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }
 
@@ -168,6 +166,16 @@ extension RootCoordinator: NoteViewCoordinatorProtocol {}
 extension RootCoordinator: ActionLinksListViewCoordinator {
     func show(_ actionLink: ActionLink) {
         router.push(.actionLink(.init(actionLink)))
+    }
+
+    func showActionLinksGallery() {
+        var coordinator: ActionLinksGalleryCoordinator!
+        coordinator = serviceLocator.make(factory: ActionLinksGalleryCoordinator.init, parameters: viewController, { [weak self] _ in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }
 extension RootCoordinator: ActionLinkViewCoordinatorProtocol {}

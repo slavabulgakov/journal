@@ -6,7 +6,6 @@ final class ActionLinksListViewModel: BaseViewModel {
     let headers: [ListViewHeader] = []
     let swipeAction: ListViewSwipeAction<ActionLink> = .onlyDelete
     private let coordinator: ActionLinksListViewCoordinator
-    @Published var showGallery = false
 
     init(coordinator: ActionLinksListViewCoordinator, contextProvider: ContextProvider) {
         viewContext = contextProvider.viewContext
@@ -33,5 +32,9 @@ final class ActionLinksListViewModel: BaseViewModel {
 
     func makeFetchRequest() -> NSFetchRequest<ActionLink> {
         ActionLink.makeDefaultFetchRequest()
+    }
+
+    func showGallery() {
+        coordinator.showActionLinksGallery()
     }
 }

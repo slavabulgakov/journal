@@ -55,9 +55,9 @@ extension NoteViewModel {
                     return
                 }
                 let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input))
-                let ids = fetchIDs(for: fields)
-                let attachments: [UUID: Attachment] = try fetchEntities(ids: ids.attachments, idFieldName: #keyPath(Attachment.id), keyPath: \Attachment.id)
-                let actionLinks: [String: ActionLink] = try fetchEntities(ids: ids.actionLinks, idFieldName: #keyPath(ActionLink.name), keyPath: \ActionLink.name)
+                let keys = fetchKeys(for: fields)
+                let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
+                let actionLinks: [String: ActionLink] = try fetchEntities(keys: keys.actionLinks, keyPath: \ActionLink.name)
                 self.fields = try fields.map { field throws(JournalError) in
                     let kind = try makeKind(field.kind, actionLinks: actionLinks, attachments: attachments)
                     return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
@@ -65,7 +65,7 @@ extension NoteViewModel {
             }
         }
 
-        private func fetchIDs(for fields: [Field]) -> (actionLinks: Set<String>, attachments: Set<UUID>) {
+        private func fetchKeys(for fields: [Field]) -> (actionLinks: Set<String>, attachments: Set<UUID>) {
             var actionLinkIds = Set<String>()
             var attachmentIds = Set<UUID>()
             for field in fields {
@@ -82,14 +82,14 @@ extension NoteViewModel {
         }
 
         private func fetchEntities<Entity: Managed&Duplicatable, Key: Hashable>(
-            ids: Set<Key>,
-            idFieldName: String,
+            keys: Set<Key>,
             keyPath: KeyPath<Entity, Key>
         ) throws(JournalError) -> [Key: Entity] {
-            guard !ids.isEmpty else { return [:] }
-            let predicate = NSPredicate(format: "%K IN %@", idFieldName, ids)
+            guard !keys.isEmpty else { return [:] }
+            let keyFieldName = NSExpression(forKeyPath: keyPath).keyPath
+            let predicate = NSPredicate(format: "%K IN %@", keyFieldName, keys)
             let fetchRequest = Entity.makeDefaultFetchRequest([predicate])
-            fetchRequest.propertiesToFetch = [idFieldName]
+            fetchRequest.returnsObjectsAsFaults = false
             let entities = try viewContext.journal.fetch(fetchRequest).map({ ($0[keyPath: keyPath], $0) })
             return Dictionary(entities, uniquingKeysWith: { first, _ in first })
         }

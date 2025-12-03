@@ -16,12 +16,9 @@ struct ActionLinksListView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Menu("More", systemImage: "ellipsis") {
                     Button("Add", systemImage: "plus", action: viewModel.add)
-                    Button("Import", systemImage: "square.and.arrow.down", action: { viewModel.showGallery = true })
+                    Button("Import", systemImage: "square.and.arrow.down", action: viewModel.showGallery)
                 }
             }
-        })
-        .sheet(isPresented: $viewModel.showGallery, content: {
-            ActionLinksGalleryScreen()
         })
         .errorAlert(error: $viewModel.error)
     }
