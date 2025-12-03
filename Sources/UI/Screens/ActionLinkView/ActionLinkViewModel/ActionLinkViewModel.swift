@@ -117,7 +117,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     private func hasActionLink(withName name: String) throws(JournalError) -> Bool {
         var predicates = [
-            NSPredicate(format: "%K == %@", #keyPath(ActionLink.name), name)
+            NSPredicate(format: "%K ==[c] %@", #keyPath(ActionLink.name), name)
         ]
         if let id = entity?.id {
             predicates.append(NSPredicate(format: "%K != %@", #keyPath(ActionLink.id), id as CVarArg))
