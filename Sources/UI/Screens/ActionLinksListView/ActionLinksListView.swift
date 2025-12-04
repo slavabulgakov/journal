@@ -9,7 +9,7 @@ struct ActionLinksListView: View {
             headers: viewModel.headers,
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
-            onDelete: viewModel.onDelete,
+            onDelete: viewModel.delete,
             viewContext: viewModel.viewContext
         )
         .toolbar(content: {
@@ -19,11 +19,6 @@ struct ActionLinksListView: View {
                     Button("Import", systemImage: "square.and.arrow.down", action: viewModel.showGallery)
                 }
             }
-        })
-        .alert("Are you sure?", isPresented: $viewModel.isActionLinkDeleting, actions: {
-            Button("Delete", role: .destructive, action: viewModel.delete)
-        }, message: {
-            Text("Action Link will be permanently deleted.")
         })
         .errorAlert(error: $viewModel.error)
     }
