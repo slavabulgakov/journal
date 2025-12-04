@@ -5,6 +5,8 @@ final class ActionLinksListViewModel: BaseViewModel {
     let viewContext: NSManagedObjectContext
     let headers: [ListViewHeader] = []
     let swipeAction: ListViewSwipeAction<ActionLink> = .onlyDelete
+    var deletingActionLink: ActionLink?
+    @Published var isActionLinkDeleting = false
     private let coordinator: ActionLinksListViewCoordinator
 
     init(coordinator: ActionLinksListViewCoordinator, contextProvider: ContextProvider) {
@@ -19,8 +21,9 @@ final class ActionLinksListViewModel: BaseViewModel {
         }
     }
 
-    func delete(_ actionLink: ActionLink) {
+    func delete() {
         run { () throws(JournalError) in
+            let actionLink = try deletingActionLink.unwrap()
             viewContext.delete(actionLink)
             try viewContext.journal.save()
         }
@@ -36,5 +39,10 @@ final class ActionLinksListViewModel: BaseViewModel {
 
     func showGallery() {
         coordinator.showActionLinksGallery()
+    }
+
+    func onDelete(_ actionLink: ActionLink) {
+        deletingActionLink = actionLink
+        isActionLinkDeleting = true
     }
 }

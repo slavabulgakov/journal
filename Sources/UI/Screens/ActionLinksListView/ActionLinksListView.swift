@@ -2,7 +2,6 @@ import SwiftUI
 
 struct ActionLinksListView: View {
     @ObservedObject var viewModel: ActionLinksListViewModel
-    @State private var deletingActionLink: ActionLink?
 
     var body: some View {
         ListView<ActionLinkListItemView>(
@@ -10,7 +9,7 @@ struct ActionLinksListView: View {
             headers: viewModel.headers,
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
-            onDelete: { deletingActionLink = $0 },
+            onDelete: viewModel.onDelete,
             viewContext: viewModel.viewContext
         )
         .toolbar(content: {
@@ -21,11 +20,8 @@ struct ActionLinksListView: View {
                 }
             }
         })
-        .alert("Are you sure?", isPresented: .constant(deletingActionLink != nil), actions: {
-            Button("Delete", role: .destructive) {
-                guard let deletingActionLink else { return }
-                viewModel.delete(deletingActionLink)
-            }
+        .alert("Are you sure?", isPresented: $viewModel.isActionLinkDeleting, actions: {
+            Button("Delete", role: .destructive, action: viewModel.delete)
         }, message: {
             Text("Action Link will be permanently deleted.")
         })
