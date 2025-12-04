@@ -98,7 +98,10 @@ extension NoteViewModel {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
             case .actionLink(let name, let variableValues):
-                let link = try actionLinks[name].unwrap()
+                guard let link = actionLinks[name] else {
+                    editFieldKind = .unsupported
+                    break
+                }
                 let values = variableValues.map({ variable, value in
                     let keyboard = link.keyboards[variable] ?? .default
                     return EditFieldViewModel.Kind.InputValueViewModel(variable: variable, value: value, keyboard: keyboard)
@@ -156,7 +159,7 @@ extension NoteViewModel {
                 let variableValues = Dictionary(link.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
                 kind = .actionLink(name: link.link.name, variableValues: variableValues)
             case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
-            case .unsupported: throw JournalError.unexpected(localizedDescription: "Cannot save the field with unsupported type.")
+            case .unsupported: throw JournalError.expected(localizedDescription: "Cannot save the field with unsupported type.")
             }
 
             return Field(id: field.id, title: field.title, kind: kind)
