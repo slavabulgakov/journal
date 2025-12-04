@@ -174,6 +174,10 @@
 		DE730A112B4D13E3009EA7B3 /* JournalFileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */; };
 		DE730A132B4D3245009EA7B3 /* PersistentContainerProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A122B4D3245009EA7B3 /* PersistentContainerProvider.swift */; };
 		DE730A152B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */; };
+		DE7615972EDB414600C2EF5F /* ActionLinksGallery in Resources */ = {isa = PBXBuildFile; fileRef = DE7615962EDB413300C2EF5F /* ActionLinksGallery */; };
+		DE7615992EDB490800C2EF5F /* ActionLinksGalleryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7615982EDB490800C2EF5F /* ActionLinksGalleryScreen.swift */; };
+		DE76159B2EDDB77900C2EF5F /* ActionLinksGalleryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE76159A2EDDB77900C2EF5F /* ActionLinksGalleryViewModel.swift */; };
+		DE76159E2EDED8B600C2EF5F /* ActionLinksGalleryCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE76159D2EDED8B600C2EF5F /* ActionLinksGalleryCoordinator.swift */; };
 		DE76A8ED2DC7A5F4003DE894 /* ImportFieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE76A8EC2DC7A5F4003DE894 /* ImportFieldsView.swift */; };
 		DE781D482E577B9100E8E30B /* UTType+fild.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE781D472E577B9100E8E30B /* UTType+fild.swift */; };
 		DE781D492E577B9100E8E30B /* UTType+fild.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE781D472E577B9100E8E30B /* UTType+fild.swift */; };
@@ -478,6 +482,10 @@
 		DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalFileManager.swift; sourceTree = "<group>"; };
 		DE730A122B4D3245009EA7B3 /* PersistentContainerProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentContainerProvider.swift; sourceTree = "<group>"; };
 		DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectModel+fetchDuplicatableEntities.swift"; sourceTree = "<group>"; };
+		DE7615962EDB413300C2EF5F /* ActionLinksGallery */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ActionLinksGallery; sourceTree = "<group>"; };
+		DE7615982EDB490800C2EF5F /* ActionLinksGalleryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionLinksGalleryScreen.swift; sourceTree = "<group>"; };
+		DE76159A2EDDB77900C2EF5F /* ActionLinksGalleryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionLinksGalleryViewModel.swift; sourceTree = "<group>"; };
+		DE76159D2EDED8B600C2EF5F /* ActionLinksGalleryCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionLinksGalleryCoordinator.swift; sourceTree = "<group>"; };
 		DE76A8EC2DC7A5F4003DE894 /* ImportFieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFieldsView.swift; sourceTree = "<group>"; };
 		DE781D472E577B9100E8E30B /* UTType+fild.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UTType+fild.swift"; sourceTree = "<group>"; };
 		DE79BCBC2C4BD2DB0008B98B /* ShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -628,6 +636,7 @@
 		7664819529C2110500F0FE1C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				DE7615962EDB413300C2EF5F /* ActionLinksGallery */,
 				DEF4879A2B55671E00559456 /* DefaultDataSet */,
 				7664819629C2110500F0FE1C /* Journal.xcdatamodeld */,
 				7664819829C2110500F0FE1C /* Assets.xcassets */,
@@ -1007,6 +1016,16 @@
 			path = Extensions;
 			sourceTree = "<group>";
 		};
+		DE76159C2EDDB79D00C2EF5F /* ActionLinksGalleryScreen */ = {
+			isa = PBXGroup;
+			children = (
+				DE76159D2EDED8B600C2EF5F /* ActionLinksGalleryCoordinator.swift */,
+				DE76159A2EDDB77900C2EF5F /* ActionLinksGalleryViewModel.swift */,
+				DE7615982EDB490800C2EF5F /* ActionLinksGalleryScreen.swift */,
+			);
+			path = ActionLinksGalleryScreen;
+			sourceTree = "<group>";
+		};
 		DE79BCBD2C4BD2DB0008B98B /* ShareExtension */ = {
 			isa = PBXGroup;
 			children = (
@@ -1090,6 +1109,7 @@
 		DEBAE6942C14E52B008D89F0 /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				DE76159C2EDDB79D00C2EF5F /* ActionLinksGalleryScreen */,
 				DEE9F8012E8BAE85007137D4 /* FolderPickerView */,
 				DEE9B3522E2D53B10021292F /* ImportContentView */,
 				DE126DD62BE0D1AF00EFE479 /* FolderSettingsView */,
@@ -1355,6 +1375,7 @@
 			files = (
 				766481AB29C2110500F0FE1C /* Assets.xcassets in Resources */,
 				DEF4879B2B55671E00559456 /* DefaultDataSet in Resources */,
+				DE7615972EDB414600C2EF5F /* ActionLinksGallery in Resources */,
 				766481AC29C2110500F0FE1C /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1454,6 +1475,7 @@
 				DE2F4B242DC54204002235BD /* SchemeViewCoordinator.swift in Sources */,
 				766481A729C2110500F0FE1C /* EditFieldView.swift in Sources */,
 				DEB522CB2ED4420A00A7AFC8 /* PersistentHistoryCleaner.swift in Sources */,
+				DE76159E2EDED8B600C2EF5F /* ActionLinksGalleryCoordinator.swift in Sources */,
 				DE6336C32E1A8E99000F16E7 /* ExternalContent.swift in Sources */,
 				DE2F4B1F2DC525D9002235BD /* ActionLinkViewCoordinatorProtocol.swift in Sources */,
 				DED6EF352EBE5EE10036BE60 /* SearchNotesModifier.swift in Sources */,
@@ -1498,6 +1520,7 @@
 				DECC4D1B2E1AD8D700378D01 /* ImportFieldViewModel.swift in Sources */,
 				DEE6C09A2D842E2900F4E86C /* ContextProvider.swift in Sources */,
 				DEDE48772EA10CA3003EBC2E /* ActionLinksListView.swift in Sources */,
+				DE76159B2EDDB77900C2EF5F /* ActionLinksGalleryViewModel.swift in Sources */,
 				766481AA29C2110500F0FE1C /* Journal.xcdatamodeld in Sources */,
 				DEEFC7C42D85D781003F3BA6 /* ServiceLocator+Autowire.swift in Sources */,
 				DEE9F7FF2E8BAE79007137D4 /* FolderPickerViewCoordinator.swift in Sources */,
@@ -1580,6 +1603,7 @@
 				DEF777C12B8E590D00E0A61E /* Managed+Duplicatable.swift in Sources */,
 				DE25B9A72D12B2FD004E244D /* FolderListItemView.swift in Sources */,
 				DEC9AA132E08615E00D1AD06 /* SceneDelegate.swift in Sources */,
+				DE7615992EDB490800C2EF5F /* ActionLinksGalleryScreen.swift in Sources */,
 				DEE9B34D2E2D53650021292F /* ImportContentViewController.swift in Sources */,
 				DE2E51262BDA38E80042F4D9 /* Folder.swift in Sources */,
 				DECC4D1A2E1AD7FC00378D01 /* ImportFieldsView.swift in Sources */,

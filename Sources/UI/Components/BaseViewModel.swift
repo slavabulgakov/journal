@@ -26,7 +26,7 @@ class BaseViewModel: ObservableObject {
         /*
          Wrap in DispatchQueue.main.async to get rid of the warning:
          Publishing changes from within view updates is not allowed, this will cause undefined behavior.
-         I am not sure this is the right approach, but I don't know a better way yet.
+         Iam not sure this is the right approach, but I don't know a better way yet.
          */
         DispatchQueue.main.async {
             self.error = error
