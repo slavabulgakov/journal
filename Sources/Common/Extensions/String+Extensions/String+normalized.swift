@@ -7,7 +7,7 @@ extension String {
      Florian Kugler
      This material may be protected by copyright.
 
-     Добавил для нормализции аттрибута ActionLink.name для связи между ActionLink и
+     Добавил для нормализации атрибута ActionLink.name для связи между ActionLink и
      Field.Kind.actionLink.
      */
     var normalized: String {
