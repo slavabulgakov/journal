@@ -57,7 +57,7 @@ extension NoteViewModel {
                 let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input))
                 let keys = fetchKeys(for: fields)
                 let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
-                let actionLinks: [String: ActionLink] = try fetchEntities(keys: keys.actionLinks, keyPath: \ActionLink.name)
+                let actionLinks: [String: ActionLink] = try fetchEntities(keys: keys.actionLinks, keyPath: \ActionLink.normalizedName)
                 self.fields = try fields.map { field throws(JournalError) in
                     let kind = try makeKind(field.kind, actionLinks: actionLinks, attachments: attachments)
                     return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
@@ -71,7 +71,7 @@ extension NoteViewModel {
             for field in fields {
                 switch field.kind {
                 case .actionLink(let name, _):
-                    actionLinkIds.insert(name)
+                    actionLinkIds.insert(name.normalized)
                 case .attachment(let attachment?):
                     attachmentIds.insert(attachment.id)
                 case .text, .number, .note, .unsupported, .attachment:
@@ -98,7 +98,7 @@ extension NoteViewModel {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
             case .actionLink(let name, let variableValues):
-                guard let link = actionLinks[name] else {
+                guard let link = actionLinks[name.normalized] else {
                     editFieldKind = .unsupported
                     break
                 }

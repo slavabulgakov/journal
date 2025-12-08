@@ -38,7 +38,7 @@ extension FieldViewModel {
         }
 
         private static func fetchActionLink(_ context: NSManagedObjectContext, name: String) throws(JournalError) -> ActionLink? {
-            let predicate = NSPredicate(format: "%K == %@", #keyPath(ActionLink.name), name)
+            let predicate = NSPredicate(format: "%K == %@", #keyPath(ActionLink.normalizedName), name.normalized)
             let fetchRequest = ActionLink.makeDefaultFetchRequest([predicate])
             return try context.journal.fetch(fetchRequest).first
         }

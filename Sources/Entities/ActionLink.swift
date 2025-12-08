@@ -2,7 +2,8 @@ import CoreData
 import UIKit
 
 final class ActionLink: NSManagedObject, Managed, Duplicatable {
-    @NSManaged var name: String
+    @NSManaged fileprivate var primitiveName: String
+    @NSManaged fileprivate(set) var normalizedName: String
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
@@ -10,6 +11,21 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var regexes: [String]
     @NSManaged fileprivate(set) var transformConfigRaw: [String: [[String: String]]]
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
+
+    @objc var name: String {
+        set {
+            willChangeValue(forKey: #keyPath(ActionLink.name))
+            primitiveName = newValue
+            normalizedName = newValue.normalized
+            didChangeValue(forKey: #keyPath(ActionLink.name))
+        }
+        get {
+            willAccessValue(forKey: #keyPath(ActionLink.name))
+            let value = primitiveName
+            didAccessValue(forKey: #keyPath(ActionLink.name))
+            return value
+        }
+    }
 
     var keyboards: [String: UIKeyboardType] {
         get { makeKeyboards() }

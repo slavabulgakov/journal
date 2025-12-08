@@ -47,6 +47,10 @@ struct TransferContainer: Codable {
 
     struct TransferActionLink: Codable {
         var name: String
+        /*
+         намеренно не добавляю normalizedName чтобы нормализация строки всегда
+         всегда происходила в приложении перед сохранением ActionLink в локальную бд.
+        */
         var schemes: [[String: String]]
         var regexes: [String]
         var transformConfig: [String: [[String: String]]]
