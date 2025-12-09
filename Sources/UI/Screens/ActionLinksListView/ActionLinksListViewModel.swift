@@ -33,4 +33,8 @@ final class ActionLinksListViewModel: BaseViewModel {
     func makeFetchRequest() -> NSFetchRequest<ActionLink> {
         ActionLink.makeDefaultFetchRequest()
     }
+
+    func showGallery() {
+        coordinator.showActionLinksGallery()
+    }
 }

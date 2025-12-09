@@ -28,27 +28,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var actions: [Action] {
         guard showingOptions else { return [] }
-        var actions = [Action]()
-        switch kind {
-        case .text, .number, .note:
-            actions.append(CopyAction(value: value))
-        case .actionLink(_, let link, let variableValues):
-            let schemeActions = run { () throws(JournalError) in
-                try link.value
-                    .schemes
-                    .map({ scheme in URLSchemeAction(scheme, variableValues: variableValues) })
-            } ?? []
-            actions.append(contentsOf: schemeActions)
-            actions.append(CopyAction(value: value))
-        case .attachment(_, let attachment):
-            run { () throws(JournalError) in
-                if let attachment = try attachment.value {
-                    actions.append(AttachmentShowAction(attachment, showFile: showFile))
-                }
-            }
-        case .unsupported: break
-        }
-        return actions
+        return run { () throws(JournalError) in
+            try makeActions(for: kind)
+        } ?? []
     }
     private let showFile: (URL) -> Void
     private var isEmpty: Bool {
@@ -65,5 +47,26 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         title = field.title
         self.showFile = showFile
         kind = Kind(field.kind, viewContext: viewContext)
+    }
+
+    private func makeActions(for kind: Kind) throws(JournalError) -> [Action] {
+        var actions = [Action]()
+        switch kind {
+        case .text, .number, .note:
+            actions.append(CopyAction(value: value))
+        case .actionLink(_, let link, let variableValues):
+            let schemeActions = try link
+                .value?
+                .schemes
+                .map({ scheme in URLSchemeAction(scheme, variableValues: variableValues) }) ?? []
+            actions.append(contentsOf: schemeActions)
+            actions.append(CopyAction(value: value))
+        case .attachment(_, let attachment):
+            if let attachment = try attachment.value {
+                actions.append(AttachmentShowAction(attachment, showFile: showFile))
+            }
+        case .unsupported: break
+        }
+        return actions
     }
 }

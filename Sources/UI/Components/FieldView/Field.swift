@@ -24,7 +24,7 @@ struct Field: Codable {
         }
 
         enum ActionLinkCodingKeys: CodingKey {
-            case linkId
+            case name
             case variableValues
         }
 
@@ -35,7 +35,7 @@ struct Field: Codable {
         case text(String)
         case number(String)
         case note(String)
-        case actionLink(linkId: UUID, variableValues: [String: String])
+        case actionLink(name: String, variableValues: [String: String])
         case attachment(Attachment?)
         case unsupported
 
@@ -76,9 +76,9 @@ struct Field: Codable {
                 self = .note(try nestedContainer.decode(String.self, forKey: .text))
             case .actionLink:
                 let nestedContainer = try container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
-                let linkId = try nestedContainer.decode(UUID.self, forKey: .linkId)
+                let name = try nestedContainer.decode(String.self, forKey: .name)
                 let variableValues = try nestedContainer.decode([String: String].self, forKey: .variableValues)
-                self = .actionLink(linkId: linkId, variableValues: variableValues)
+                self = .actionLink(name: name, variableValues: variableValues)
             case .attachment:
                 let nestedContainer = try container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)
                 self = .attachment(try nestedContainer.decodeIfPresent(Attachment.self, forKey: .attachment))
@@ -97,9 +97,9 @@ struct Field: Codable {
             case .note(let value):
                 var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .note)
                 try nestedContainer.encode(value, forKey: .text)
-            case .actionLink(let linkId, let variableValues):
+            case .actionLink(let name, let variableValues):
                 var nestedContainer = container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
-                try nestedContainer.encode(linkId, forKey: .linkId)
+                try nestedContainer.encode(name, forKey: .name)
                 try nestedContainer.encode(variableValues, forKey: .variableValues)
             case .attachment(let attachment):
                 var nestedContainer = container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)

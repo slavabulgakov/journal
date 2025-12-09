@@ -28,9 +28,9 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             )
         }
     }
-    var title: String {
+    var name: String {
         didSet {
-            currentState.title = title
+            currentState.name = name
         }
     }
     var entity: ActionLink?
@@ -53,7 +53,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         let state = State(mode.actionLink)
         originalState = state
         currentState = originalState
-        title = state.title
+        name = state.name
         viewContext = contextProvider.viewContext
         entity = mode.actionLink
         self.coordinator = coordinator
@@ -78,7 +78,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             let actionLink = try entity.unwrap()
             let transfer = TransferContainer(actionLink, systemInfo: SystemInfo())
             let data = try JournalError.wrap(JSONEncoder().encode(transfer))
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.title).fild")
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.name).fild")
             try JournalError.wrap(data.write(to: url))
             coordinator.shareFile(url)
         }
@@ -99,17 +99,44 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     func saveButtonTap() {
         run { () throws(JournalError) in
-            if title.isEmpty {
-                throw JournalError.unexpected(localizedDescription: "Title cannot be empty")
+            if name.isEmpty {
+                throw JournalError.unexpected(localizedDescription: "Name cannot be empty")
             }
-            let entity = entity ?? ActionLink.insert(into: viewContext)
-            entity.fill(by: currentState)
+            if try hasActionLink(withName: name) {
+                throw JournalError.expected(localizedDescription: "Action Link with this name already exists. Please choose another one.")
+            }
+            let entity = updateEntity(by: currentState)
             self.entity = entity
             originalState = currentState
             try viewContext.journal.save()
             updateSavedState()
             coordinator.dismissAndReturn(entity)
         }
+    }
+
+    private func updateEntity(by state: State) -> ActionLink {
+        let entity = if let entity {
+            with(entity, configure: { $0.name = state.name })
+        } else {
+            ActionLink.insert(into: viewContext, name: state.name)
+        }
+        entity.schemes = state.schemes
+        entity.keyboards = state.keyboards
+        entity.setRegexes(state.regexes)
+        entity.transformConfig = state.transformConfig
+        return entity
+    }
+
+    private func hasActionLink(withName name: String) throws(JournalError) -> Bool {
+        var predicates = [
+            NSPredicate(format: "%K == %@", #keyPath(ActionLink.normalizedName), name.normalized)
+        ]
+        if let id = entity?.id {
+            predicates.append(NSPredicate(format: "%K != %@", #keyPath(ActionLink.id), id as CVarArg))
+        }
+        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
+        let fetchRequest = ActionLink.makeDefaultFetchRequest([predicate])
+        return try JournalError.wrap(viewContext.count(for: fetchRequest)) > 0
     }
 
     func cancel() {
@@ -127,7 +154,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 
     private func updateSavedState() {
-        isSaved = (currentState == originalState && mode.isEditable) || title.isEmpty
+        isSaved = (currentState == originalState && mode.isEditable) || name.isEmpty
     }
 
     func updated(_ entity: ActionLink) {
@@ -165,16 +192,6 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             self?.currentState.transformConfig = $0
         }
         coordinator.showTransformConfigView()
-    }
-}
-
-private extension ActionLink {
-    func fill(by state: ActionLinkViewModel.State) {
-        title = state.title
-        schemes = state.schemes
-        keyboards = state.keyboards
-        setRegexes(state.regexes)
-        transformConfig = state.transformConfig
     }
 }
 

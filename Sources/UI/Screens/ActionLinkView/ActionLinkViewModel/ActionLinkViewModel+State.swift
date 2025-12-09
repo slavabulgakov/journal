@@ -2,7 +2,7 @@ import UIKit
 
 extension ActionLinkViewModel {
     struct State: Equatable {
-        var title = ""
+        var name = ""
         var regexes = [String]()
         var keyboards = [String: UIKeyboardType]()
         var transformConfig = [String: ActionLink.VariableTransforms]()
@@ -14,7 +14,7 @@ extension ActionLinkViewModel {
 
         init(_ link: ActionLink?) {
             guard let link else { return }
-            title = link.title
+            name = link.name
             schemes = link.schemes
             regexes = link.regexes
             keyboards = link.keyboards

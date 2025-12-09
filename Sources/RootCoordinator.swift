@@ -21,11 +21,11 @@ final class RootCoordinator {
 
     func start() {
         window.rootViewController = viewController
-        router.reset(to: .foldersList)
+        router.reset(to: [.foldersList])
     }
 
     func navigate(to note: Note) {
-        router.push(.note(.init(note)))
+        router.reset(to: [.foldersList, .note(.init(note))])
     }
 
 #if DEBUG
@@ -166,6 +166,16 @@ extension RootCoordinator: NoteViewCoordinatorProtocol {}
 extension RootCoordinator: ActionLinksListViewCoordinator {
     func show(_ actionLink: ActionLink) {
         router.push(.actionLink(.init(actionLink)))
+    }
+
+    func showActionLinksGallery() {
+        var coordinator: ActionLinksGalleryCoordinator!
+        coordinator = serviceLocator.make(factory: ActionLinksGalleryCoordinator.init, parameters: viewController, { [weak self] _ in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        })
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }
 extension RootCoordinator: ActionLinkViewCoordinatorProtocol {}
