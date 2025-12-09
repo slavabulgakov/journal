@@ -87,16 +87,16 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         ]
     }
 
-    static func insert(into context: NSManagedObjectContext) -> ActionLink {
+    static func insert(into context: NSManagedObjectContext, name: String) -> ActionLink {
         let object = ActionLink(context: context)
         object.id = UUID()
         object.created = .now
+        object.name = name
         return object
     }
 
     static func insert(_ transferActionLink: TransferContainer.TransferActionLink, into context: NSManagedObjectContext) -> ActionLink {
-        let object = ActionLink.insert(into: context)
-        object.name = transferActionLink.name
+        let object = ActionLink.insert(into: context, name: transferActionLink.name)
         object.schemesRaw = transferActionLink.schemes
         object.regexes = transferActionLink.regexes
         object.transformConfigRaw = transferActionLink.transformConfig

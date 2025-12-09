@@ -74,8 +74,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
 
     nonisolated private func generateActionLinks(_ context: NSManagedObjectContext, count: Int, namePrefix: String) {
         for index in 0 ..< count {
-            let actionLink = ActionLink.insert(into: context)
-            actionLink.name = "\(namePrefix)name\(index)"
+            _ = ActionLink.insert(into: context, name: "\(namePrefix)name\(index)")
         }
     }
 

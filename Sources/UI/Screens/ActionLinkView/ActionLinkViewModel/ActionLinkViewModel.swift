@@ -105,14 +105,26 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             if try hasActionLink(withName: name) {
                 throw JournalError.expected(localizedDescription: "Action Link with this name already exists. Please choose another one.")
             }
-            let entity = entity ?? ActionLink.insert(into: viewContext)
-            entity.fill(by: currentState)
+            let entity = updateEntity(by: currentState)
             self.entity = entity
             originalState = currentState
             try viewContext.journal.save()
             updateSavedState()
             coordinator.dismissAndReturn(entity)
         }
+    }
+
+    private func updateEntity(by state: State) -> ActionLink {
+        let entity = if let entity {
+            with(entity, configure: { $0.name = state.name })
+        } else {
+            ActionLink.insert(into: viewContext, name: state.name)
+        }
+        entity.schemes = state.schemes
+        entity.keyboards = state.keyboards
+        entity.setRegexes(state.regexes)
+        entity.transformConfig = state.transformConfig
+        return entity
     }
 
     private func hasActionLink(withName name: String) throws(JournalError) -> Bool {
@@ -180,16 +192,6 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             self?.currentState.transformConfig = $0
         }
         coordinator.showTransformConfigView()
-    }
-}
-
-private extension ActionLink {
-    func fill(by state: ActionLinkViewModel.State) {
-        name = state.name
-        schemes = state.schemes
-        keyboards = state.keyboards
-        setRegexes(state.regexes)
-        transformConfig = state.transformConfig
     }
 }
 
