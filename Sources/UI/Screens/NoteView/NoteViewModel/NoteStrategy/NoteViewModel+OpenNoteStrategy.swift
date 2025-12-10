@@ -54,10 +54,6 @@ extension NoteViewModel {
         }
 
         func cancel() {
-            if viewContext.hasChanges {
-                viewContext.rollback()
-            }
-
             mode.value = .view(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
     }
