@@ -62,7 +62,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let error = initializeCloudKitSchema(for: container) {
             message = error.localizedDescription
         } else {
-            message = "Cloud Kit Schema succesfully initialized."
+            message = "Cloud Kit Schema successfully initialized."
         }
         let window = UIWindow(windowScene: windowScene)
         window.rootViewController = UIHostingController(rootView: Text(message))
