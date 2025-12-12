@@ -19,7 +19,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
     private let externalContent: ExternalContent
     private let viewContext: NSManagedObjectContext
-    private var resolvedLinks: [URL: URL] = [:] {
+    private var resolvedLinks: [URL: [URL]] = [:] {
         didSet {
             run { () throws(JournalError) in
                 try updateFields()
@@ -205,32 +205,41 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     private func resolve(_ links: [URL]) async throws {
-        try await withThrowingTaskGroup(of: (URL, URL).self) { group in
+        try await withThrowingTaskGroup(of: Void.self) { group in
             for link in links {
                 group.addTask {
-                    let resolved = try await URLResolver.resolve(link)
-                    return (link, resolved)
+                    await self.resolve(link)
                 }
             }
-            var needsCookieConsent = false
-            for try await (link, resolved) in group {
-                if resolved.absoluteString.contains("consent.google.com") {
-                    needsCookieConsent = true
-                } else {
-                    resolvedLinks[link] = resolved
-                }
-            }
-            self.needsCookieConsent = needsCookieConsent
+            needsCookieConsent = false
+            try await group.waitForAll()
         }
     }
 
-    private func makeActionLinkFields(for links: [URL: URL]) throws(JournalError) -> [ImportFieldViewModel] {
-        var resolvedURLFields = [ImportFieldViewModel]()
-        for (_, resolvedURL) in links {
-            let fields = try makeActionLinkFields(for: resolvedURL.absoluteString)
-            resolvedURLFields.append(contentsOf: fields)
+    private func resolve(_ link: URL) async {
+        let stream = URLResolver.resolve(link)
+        for await resolved in stream {
+            if resolved.absoluteString.contains("consent.google.com") {
+                needsCookieConsent = true
+                resolveLinksTask?.cancel()
+            } else {
+                var links = resolvedLinks[link] ?? []
+                links.append(resolved)
+                resolvedLinks[link] = links
+            }
         }
-        return resolvedURLFields
+    }
+
+    private func makeActionLinkFields(for links: [URL: [URL]]) throws(JournalError) -> [ImportFieldViewModel] {
+        var resolvedURLFields = [URL: [ImportFieldViewModel]]()
+        for (link, resolvedLinks) in links {
+            for resolvedLink in resolvedLinks {
+                let fields = try makeActionLinkFields(for: resolvedLink.absoluteString)
+                guard !fields.isEmpty else { continue }
+                resolvedURLFields[link] = fields
+            }
+        }
+        return resolvedURLFields.values.flatMap({ $0 })
     }
 
     private func detectLinks(in string: String) -> [URL] {

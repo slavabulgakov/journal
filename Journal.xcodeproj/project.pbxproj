@@ -155,6 +155,8 @@
 		DE5E9A5F2DCB77DF00782477 /* ImportFieldsViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5E9A5E2DCB77DF00782477 /* ImportFieldsViewCoordinator.swift */; };
 		DE623A472BB5511D002B9F1B /* MainListViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE623A462BB5511D002B9F1B /* MainListViewCoordinator.swift */; };
 		DE623A492BB553E4002B9F1B /* DebugPanelViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */; };
+		DE62B2E52EEAF8C20041E9FF /* MainActor+sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE62B2E42EEAF8C20041E9FF /* MainActor+sync.swift */; };
+		DE62B2E62EEAF8C20041E9FF /* MainActor+sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE62B2E42EEAF8C20041E9FF /* MainActor+sync.swift */; };
 		DE6336BA2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */; };
 		DE6336BB2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */; };
 		DE6336C22E1A8E8F000F16E7 /* ImportContentContainerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3D43E62E059EDF00A34A43 /* ImportContentContainerCoordinator.swift */; };
@@ -479,6 +481,7 @@
 		DE5E9A5E2DCB77DF00782477 /* ImportFieldsViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFieldsViewCoordinator.swift; sourceTree = "<group>"; };
 		DE623A462BB5511D002B9F1B /* MainListViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainListViewCoordinator.swift; sourceTree = "<group>"; };
 		DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewCoordinator.swift; sourceTree = "<group>"; };
+		DE62B2E42EEAF8C20041E9FF /* MainActor+sync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MainActor+sync.swift"; sourceTree = "<group>"; };
 		DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentContainer.swift; sourceTree = "<group>"; };
 		DE6534E62DD11A6200DC0006 /* ImportFieldsViewModel+matches.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImportFieldsViewModel+matches.swift"; sourceTree = "<group>"; };
 		DE6534E92DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImportFieldsViewModel+EntityListener.swift"; sourceTree = "<group>"; };
@@ -674,6 +677,7 @@
 		76B614582A0FE102002DC470 /* Util */ = {
 			isa = PBXGroup;
 			children = (
+				DE62B2E42EEAF8C20041E9FF /* MainActor+sync.swift */,
 				DEAE8F5F2EE847A0003BF2A4 /* With.swift */,
 				DE8DE5712E7B331F00F24A09 /* ErrorAlert */,
 				DE3D43EB2E05F27E00A34A43 /* SystemInfo.swift */,
@@ -1604,6 +1608,7 @@
 				DE0434522E67541800073CCA /* String+matches.swift in Sources */,
 				76DE5C6029C2338900923F0D /* EditFieldViewModel.swift in Sources */,
 				DEAE8F612EE847A0003BF2A4 /* With.swift in Sources */,
+				DE62B2E62EEAF8C20041E9FF /* MainActor+sync.swift in Sources */,
 				DECD51352EAD184100550F17 /* URLResolver.swift in Sources */,
 				DEC245462C3729E50039AB2C /* String+NonBreakingSpace.swift in Sources */,
 				DEF777C12B8E590D00E0A61E /* Managed+Duplicatable.swift in Sources */,
@@ -1702,6 +1707,7 @@
 				DE64A9472C7790CF00782906 /* DebugDuplicationView.swift in Sources */,
 				DE79BCDA2C4BDDCF0008B98B /* String+RemoveFirstSubstring.swift in Sources */,
 				DE25B9A62D12B2FD004E244D /* FolderListItemView.swift in Sources */,
+				DE62B2E52EEAF8C20041E9FF /* MainActor+sync.swift in Sources */,
 				DE8DE56F2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */,
 				DE79BD302C4BFC1D0008B98B /* Sequence+Scheme.swift in Sources */,
 				DEA2F7382DCF562500D9C01F /* ImportFieldViewModel.swift in Sources */,

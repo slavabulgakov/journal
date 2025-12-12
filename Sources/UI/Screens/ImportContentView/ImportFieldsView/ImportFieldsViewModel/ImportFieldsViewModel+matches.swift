@@ -7,10 +7,9 @@ extension ImportFieldsViewModel {
     private func extractMatches(in text: String, using actionLink: ActionLink) throws(JournalError) -> [[String: String]] {
         var result = Set<[String: String]>()
         let variables = Set(actionLink.regexes.flatMap(\.namedCapturingGroup)).intersection(actionLink.schemes.variables)
-        log(log: "\(variables)")
         for regex in actionLink.regexes {
             let matches = try text.matches(for: variables, using: regex)
-            log(log: "\(matches)")
+            log(log: "action link `\(actionLink.name)`, regex: `\(regex)`, variables: `\(variables)`, matches: `\(matches)`, text: `\(text)`")
             result.formUnion(matches)
         }
         return Array(result)
