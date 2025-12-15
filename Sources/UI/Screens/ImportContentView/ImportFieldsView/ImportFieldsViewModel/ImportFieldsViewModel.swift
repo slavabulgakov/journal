@@ -223,9 +223,7 @@ final class ImportFieldsViewModel: BaseViewModel {
                 needsCookieConsent = true
                 resolveLinksTask?.cancel()
             } else {
-                var links = resolvedLinks[link] ?? []
-                links.append(resolved)
-                resolvedLinks[link] = links
+                resolvedLinks[link, default: []].append(resolved)
             }
         }
     }

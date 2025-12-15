@@ -30,7 +30,7 @@ final class URLResolver: NSObject, WKNavigationDelegate {
             }
             resolver.onFinish = continuation.finish
             continuation.onTermination = { _ in
-                MainActor.sync {
+                Task { @MainActor in
                     resolver.stop()
                 }
             }
