@@ -74,9 +74,9 @@ final class URLResolver: NSObject, WKNavigationDelegate {
 
     private func provide(_ link: URL) {
         log(log: link.absoluteString, type: .debug)
+        provideLinkDelayTask?.cancel()
         onLinkProvided?(link)
         guard isNavigationFinished else { return }
-        provideLinkDelayTask?.cancel()
         provideLinkDelayTask = Task {
             do {
                 try await Task.sleep(nanoseconds: 2 * NSEC_PER_SEC)
