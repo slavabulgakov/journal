@@ -110,39 +110,39 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     func cancel() {
+        resolveLinksTask?.cancel()
         coordinator?.cancelSharing()
     }
 
     func save() {
-        Task {
-            await run { () throws(JournalError) in
-                let note: Note
-                let existingFields: [Field]
-                switch pickedNote {
-                case .note(let pickedNote):
-                    note = pickedNote
-                    existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
-                case .newNoteIn(let folder):
-                    note = Note.insert(into: viewContext)
-                    note.folder = folder
-                    existingFields = []
-                case nil:
-                    note = Note.insert(into: viewContext)
-                    existingFields = []
-                }
-                let selectedFields = fields.filter(\.selected).map(\.field)
-                let allFields = existingFields + selectedFields
-                let data = try JournalError.wrap(JSONEncoder().encode(allFields))
-                do throws(JournalError) {
-                    try note.change(data: data)
-                    try viewContext.journal.saveOrRollback()
-                } catch {
-                    throw error
-                }
-                coordinator?.completeSharing()
-                if openInApp {
-                    try coordinator?.openNoteInApp(noteId: note.id.uuidString)
-                }
+        resolveLinksTask?.cancel()
+        run { () throws(JournalError) in
+            let note: Note
+            let existingFields: [Field]
+            switch pickedNote {
+            case .note(let pickedNote):
+                note = pickedNote
+                existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
+            case .newNoteIn(let folder):
+                note = Note.insert(into: viewContext)
+                note.folder = folder
+                existingFields = []
+            case nil:
+                note = Note.insert(into: viewContext)
+                existingFields = []
+            }
+            let selectedFields = fields.filter(\.selected).map(\.field)
+            let allFields = existingFields + selectedFields
+            let data = try JournalError.wrap(JSONEncoder().encode(allFields))
+            do throws(JournalError) {
+                try note.change(data: data)
+                try viewContext.journal.saveOrRollback()
+            } catch {
+                throw error
+            }
+            coordinator?.completeSharing()
+            if openInApp {
+                try coordinator?.openNoteInApp(noteId: note.id.uuidString)
             }
         }
     }
