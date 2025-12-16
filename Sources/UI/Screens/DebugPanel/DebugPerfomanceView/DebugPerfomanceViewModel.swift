@@ -84,7 +84,7 @@ final class DebugPerfomanceViewModel: ObservableObject {
             let title = "\(titlePrefix)title\(index) \(randomString)"
             let field = Field(id: UUID(), title: title, kind: .text(randomString))
             let data = try! JSONEncoder().encode([field])
-            let note = Note.insert(context: context, folder: folder)
+            let note = Note.insert(into: context, folder: folder)
             if isDeleted {
                 note.markAsDeletedByUser()
             }

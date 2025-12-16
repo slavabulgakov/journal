@@ -11,7 +11,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var folder: Folder?
     @NSManaged fileprivate(set) var content: String
 
-    static func insert(context: NSManagedObjectContext, folder: Folder?) -> Note {
+    static func insert(into context: NSManagedObjectContext, folder: Folder?) -> Note {
         let object = Note(context: context)
         object.id = UUID()
         object.created = .now

@@ -11,9 +11,9 @@ final class Attachment: NSManagedObject, Managed, Duplicatable {
     static func insert(context: NSManagedObjectContext, data: Data, fileName: String) -> Attachment {
         let object = Attachment(context: context)
         object.id = UUID()
+        object.created = .now
         object.data = data
         object.fileName = fileName
-        object.created = .now
         return object
     }
     

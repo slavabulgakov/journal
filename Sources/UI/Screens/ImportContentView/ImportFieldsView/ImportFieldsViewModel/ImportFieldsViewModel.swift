@@ -19,7 +19,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
     private let externalContent: ExternalContent
     private let viewContext: NSManagedObjectContext
-    private var resolvedLinks: [URL: URL] = [:] {
+    private var resolvedLinks: [URL: [ImportFieldViewModel]] = [:] {
         didSet {
             run { () throws(JournalError) in
                 try updateFields()
@@ -110,38 +110,38 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     func cancel() {
+        resolveLinksTask?.cancel()
         coordinator?.cancelSharing()
     }
 
     func save() {
-        Task {
-            await run { () throws(JournalError) in
-                let note: Note
-                let existingFields: [Field]
-                switch pickedNote {
-                case .note(let pickedNote):
-                    note = pickedNote
-                    existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
-                case .newNoteIn(let folder):
-                    note = Note.insert(context: viewContext, folder: folder)
-                    existingFields = []
-                case nil:
-                    note = Note.insert(context: viewContext, folder: nil)
-                    existingFields = []
-                }
-                let selectedFields = fields.filter(\.selected).map(\.field)
-                let allFields = existingFields + selectedFields
-                let data = try JournalError.wrap(JSONEncoder().encode(allFields))
-                do throws(JournalError) {
-                    try note.change(data: data)
-                    try viewContext.journal.saveOrRollback()
-                } catch {
-                    throw error
-                }
-                coordinator?.completeSharing()
-                if openInApp {
-                    try coordinator?.openNoteInApp(noteId: note.id.uuidString)
-                }
+        resolveLinksTask?.cancel()
+        run { () throws(JournalError) in
+            let note: Note
+            let existingFields: [Field]
+            switch pickedNote {
+            case .note(let pickedNote):
+                note = pickedNote
+                existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
+            case .newNoteIn(let folder):
+                note = Note.insert(into: viewContext, folder: folder)
+                existingFields = []
+            case nil:
+                note = Note.insert(into: viewContext, folder: nil)
+                existingFields = []
+            }
+            let selectedFields = fields.filter(\.selected).map(\.field)
+            let allFields = existingFields + selectedFields
+            let data = try JournalError.wrap(JSONEncoder().encode(allFields))
+            do throws(JournalError) {
+                try note.change(data: data)
+                try viewContext.journal.saveOrRollback()
+            } catch {
+                throw error
+            }
+            coordinator?.completeSharing()
+            if openInApp {
+                try coordinator?.openNoteInApp(noteId: note.id.uuidString)
             }
         }
     }
@@ -171,7 +171,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             fields.append(ImportFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(substring))))
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
-        try fields.append(contentsOf: makeActionLinkFields(for: resolvedLinks))
+        fields.append(contentsOf: resolvedLinks.values.flatMap(\.self))
         fields.append(contentsOf: attachmentFields)
     }
 
@@ -182,8 +182,7 @@ final class ImportFieldsViewModel: BaseViewModel {
 
     func resolveLinks() {
         let links = detectLinks(in: text)
-        let unresolvedLinks = links.filter({ !resolvedLinks.keys.contains($0) })
-        guard !unresolvedLinks.isEmpty else { return }
+        guard !links.isEmpty else { return }
         resolveLinksTask?.cancel()
         resolveLinksTask = Task {
             defer {
@@ -192,7 +191,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 isLinkResolving = true
-                try await resolve(unresolvedLinks)
+                try await resolve(links)
             } catch let error as JournalError {
                 await show(error)
             } catch is CancellationError {
@@ -204,32 +203,37 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     private func resolve(_ links: [URL]) async throws {
-        try await withThrowingTaskGroup(of: (URL, URL).self) { group in
+        try await withThrowingTaskGroup(of: Void.self) { group in
             for link in links {
                 group.addTask {
-                    let resolved = try await URLResolver.resolve(link)
-                    return (link, resolved)
+                    try await self.resolve(link)
                 }
             }
-            var needsCookieConsent = false
-            for try await (link, resolved) in group {
-                if resolved.absoluteString.contains("consent.google.com") {
-                    needsCookieConsent = true
-                } else {
-                    resolvedLinks[link] = resolved
-                }
-            }
-            self.needsCookieConsent = needsCookieConsent
+            needsCookieConsent = false
+            try await group.waitForAll()
         }
     }
 
-    private func makeActionLinkFields(for links: [URL: URL]) throws(JournalError) -> [ImportFieldViewModel] {
-        var resolvedURLFields = [ImportFieldViewModel]()
-        for (_, resolvedURL) in links {
-            let fields = try makeActionLinkFields(for: resolvedURL.absoluteString)
-            resolvedURLFields.append(contentsOf: fields)
+    private func resolve(_ link: URL) async throws(JournalError) {
+        let stream = URLResolver.resolve(link)
+        do {
+            for try await resolved in stream {
+                if resolved.absoluteString.contains("consent.google.com") {
+                    needsCookieConsent = true
+                    resolveLinksTask?.cancel()
+                } else {
+                    let fields = try makeActionLinkFields(for: resolved.absoluteString)
+                    if !fields.isEmpty {
+                        // "last wins": Only the last successful link resolution will be saved, because initial Google Maps links may contain 0,0 coordinates.
+                        resolvedLinks[link, default: []] = fields
+                    }
+                }
+            }
+        } catch let error as JournalError {
+            throw error
+        } catch {
+            throw .unexpected(originalError: error)
         }
-        return resolvedURLFields
     }
 
     private func detectLinks(in string: String) -> [URL] {
