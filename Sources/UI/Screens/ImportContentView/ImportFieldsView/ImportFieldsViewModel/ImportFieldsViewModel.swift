@@ -19,7 +19,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
     private let externalContent: ExternalContent
     private let viewContext: NSManagedObjectContext
-    private var resolvedLinks: [URL: [URL]] = [:] {
+    private var resolvedLinks: [URL: [ImportFieldViewModel]] = [:] {
         didSet {
             run { () throws(JournalError) in
                 try updateFields()
@@ -172,7 +172,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             fields.append(ImportFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(substring))))
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
-        try fields.append(contentsOf: makeActionLinkFields(for: resolvedLinks))
+        fields.append(contentsOf: resolvedLinks.values.flatMap(\.self))
         fields.append(contentsOf: attachmentFields)
     }
 
@@ -183,8 +183,7 @@ final class ImportFieldsViewModel: BaseViewModel {
 
     func resolveLinks() {
         let links = detectLinks(in: text)
-        let unresolvedLinks = links.filter({ !resolvedLinks.keys.contains($0) })
-        guard !unresolvedLinks.isEmpty else { return }
+        guard !links.isEmpty else { return }
         resolveLinksTask?.cancel()
         resolveLinksTask = Task {
             defer {
@@ -193,7 +192,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 isLinkResolving = true
-                try await resolve(unresolvedLinks)
+                try await resolve(links)
             } catch let error as JournalError {
                 await show(error)
             } catch is CancellationError {
@@ -208,7 +207,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         try await withThrowingTaskGroup(of: Void.self) { group in
             for link in links {
                 group.addTask {
-                    await self.resolve(link)
+                    try await self.resolve(link)
                 }
             }
             needsCookieConsent = false
@@ -216,15 +215,25 @@ final class ImportFieldsViewModel: BaseViewModel {
         }
     }
 
-    private func resolve(_ link: URL) async {
+    private func resolve(_ link: URL) async throws(JournalError) {
         let stream = URLResolver.resolve(link)
-        for await resolved in stream {
-            if resolved.absoluteString.contains("consent.google.com") {
-                needsCookieConsent = true
-                resolveLinksTask?.cancel()
-            } else {
-                resolvedLinks[link, default: []].append(resolved)
+        do {
+            for try await resolved in stream {
+                if resolved.absoluteString.contains("consent.google.com") {
+                    needsCookieConsent = true
+                    resolveLinksTask?.cancel()
+                } else {
+                    let fields = try makeActionLinkFields(for: resolved.absoluteString)
+                    if !fields.isEmpty {
+                        // "last wins": Только последнее успешное разрешение ссылки будет сохранено, потому что первые ссылки Google Maps содержат 0,0 координаты.
+                        resolvedLinks[link, default: []] = fields
+                    }
+                }
             }
+        } catch let error as JournalError {
+            throw error
+        } catch {
+            throw .unexpected(originalError: error)
         }
     }
 

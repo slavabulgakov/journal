@@ -9,6 +9,7 @@ final class URLResolver: NSObject, WKNavigationDelegate {
     private let webView = WKWebView()
     private var onLinkProvided: ((URL) -> Void)?
     private var onFinish: (() -> Void)?
+    private var onFailure: ((JournalError) -> Void)?
 
     private override init() {
         super.init()
@@ -22,13 +23,18 @@ final class URLResolver: NSObject, WKNavigationDelegate {
         webView.navigationDelegate = self
     }
 
-    static func resolve(_ link: URL) -> AsyncStream<URL> {
-        AsyncStream(URL.self, bufferingPolicy: .bufferingNewest(5)) { continuation in
+    static func resolve(_ link: URL) -> AsyncThrowingStream<URL, Error> {
+        AsyncThrowingStream(URL.self, bufferingPolicy: .bufferingNewest(5)) { continuation in
             let resolver = URLResolver()
             resolver.onLinkProvided = {
                 continuation.yield($0)
             }
-            resolver.onFinish = continuation.finish
+            resolver.onFinish = {
+                continuation.finish()
+            }
+            resolver.onFailure = { error in
+                continuation.finish(throwing: error)
+            }
             continuation.onTermination = { _ in
                 Task { @MainActor in
                     resolver.stop()
@@ -51,14 +57,23 @@ final class URLResolver: NSObject, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         guard !isCancelled else { return }
         guard let link = webView.url else {
-            log(JournalError.unexpected())
+            onFailure?(JournalError.unexpected())
             return
         }
         isNavigationFinished = true
         provide(link)
     }
 
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
+        onFailure?(.unexpected(originalError: error))
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) {
+        onFailure?(.unexpected(originalError: error))
+    }
+
     private func provide(_ link: URL) {
+        log(log: link.absoluteString, type: .debug)
         onLinkProvided?(link)
         guard isNavigationFinished else { return }
         provideLinkDelayTask?.cancel()
@@ -68,7 +83,7 @@ final class URLResolver: NSObject, WKNavigationDelegate {
             } catch is CancellationError {
                 return
             } catch {
-                log(JournalError.unexpected(originalError: error))
+                onFailure?(JournalError.unexpected(originalError: error))
             }
             onFinish?()
         }
