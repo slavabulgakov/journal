@@ -237,18 +237,6 @@ final class ImportFieldsViewModel: BaseViewModel {
         }
     }
 
-    private func makeActionLinkFields(for links: [URL: [URL]]) throws(JournalError) -> [ImportFieldViewModel] {
-        var resolvedURLFields = [URL: [ImportFieldViewModel]]()
-        for (link, resolvedLinks) in links {
-            for resolvedLink in resolvedLinks {
-                let fields = try makeActionLinkFields(for: resolvedLink.absoluteString)
-                guard !fields.isEmpty else { continue }
-                resolvedURLFields[link] = fields
-            }
-        }
-        return resolvedURLFields.values.flatMap({ $0 })
-    }
-
     private func detectLinks(in string: String) -> [URL] {
         run { () throws(JournalError) in
             let detector = try JournalError.wrap(NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue))
