@@ -225,7 +225,7 @@ final class ImportFieldsViewModel: BaseViewModel {
                 } else {
                     let fields = try makeActionLinkFields(for: resolved.absoluteString)
                     if !fields.isEmpty {
-                        // "last wins": Только последнее успешное разрешение ссылки будет сохранено, потому что первые ссылки Google Maps содержат 0,0 координаты.
+                        // "last wins": Only the last successful link resolution will be saved, because initial Google Maps links may contain 0,0 coordinates.
                         resolvedLinks[link, default: []] = fields
                     }
                 }
