@@ -8,13 +8,14 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var templateForFolders: Set<Folder>
-    @NSManaged var folder: Folder?
+    @NSManaged fileprivate(set) var folder: Folder?
     @NSManaged fileprivate(set) var content: String
 
-    static func insert(into context: NSManagedObjectContext) -> Note {
+    static func insert(into context: NSManagedObjectContext, folder: Folder?) -> Note {
         let object = Note(context: context)
         object.id = UUID()
         object.created = .now
+        object.folder = folder
         return object
     }
 

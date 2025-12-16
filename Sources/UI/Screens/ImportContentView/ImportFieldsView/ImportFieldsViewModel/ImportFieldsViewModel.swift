@@ -124,11 +124,10 @@ final class ImportFieldsViewModel: BaseViewModel {
                 note = pickedNote
                 existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
             case .newNoteIn(let folder):
-                note = Note.insert(into: viewContext)
-                note.folder = folder
+                note = Note.insert(into: viewContext, folder: folder)
                 existingFields = []
             case nil:
-                note = Note.insert(into: viewContext)
+                note = Note.insert(into: viewContext, folder: nil)
                 existingFields = []
             }
             let selectedFields = fields.filter(\.selected).map(\.field)
