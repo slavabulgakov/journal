@@ -109,6 +109,8 @@
 		DE2882572BE0D0DD003D27CD /* FolderSettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2882562BE0D0DD003D27CD /* FolderSettingsViewModel.swift */; };
 		DE2C96D12DE902E300EA4DF0 /* TransferActionLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2C96D02DE902E300EA4DF0 /* TransferActionLink.swift */; };
 		DE2E51262BDA38E80042F4D9 /* Folder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2E51252BDA38E80042F4D9 /* Folder.swift */; };
+		DE2EDD582EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2EDD572EF3E71B00C1ADE2 /* SyncMonitor.swift */; };
+		DE2EDD592EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2EDD572EF3E71B00C1ADE2 /* SyncMonitor.swift */; };
 		DE2F4B1C2DC5048B002235BD /* BaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1B2DC5048B002235BD /* BaseModalCoordinator.swift */; };
 		DE2F4B1D2DC5048B002235BD /* BaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1B2DC5048B002235BD /* BaseModalCoordinator.swift */; };
 		DE2F4B1F2DC525D9002235BD /* ActionLinkViewCoordinatorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1E2DC525D9002235BD /* ActionLinkViewCoordinatorProtocol.swift */; };
@@ -443,6 +445,7 @@
 		DE2882562BE0D0DD003D27CD /* FolderSettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSettingsViewModel.swift; sourceTree = "<group>"; };
 		DE2C96D02DE902E300EA4DF0 /* TransferActionLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferActionLink.swift; sourceTree = "<group>"; };
 		DE2E51252BDA38E80042F4D9 /* Folder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folder.swift; sourceTree = "<group>"; };
+		DE2EDD572EF3E71B00C1ADE2 /* SyncMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMonitor.swift; sourceTree = "<group>"; };
 		DE2F4B1B2DC5048B002235BD /* BaseModalCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseModalCoordinator.swift; sourceTree = "<group>"; };
 		DE2F4B1E2DC525D9002235BD /* ActionLinkViewCoordinatorProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionLinkViewCoordinatorProtocol.swift; sourceTree = "<group>"; };
 		DE2F4B222DC54204002235BD /* SchemeViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchemeViewCoordinator.swift; sourceTree = "<group>"; };
@@ -596,6 +599,7 @@
 		764F8C842A24C4E20078F237 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				DE2EDD572EF3E71B00C1ADE2 /* SyncMonitor.swift */,
 				DEB522C92ED4420A00A7AFC8 /* PersistentHistoryCleaner.swift */,
 				DEC929832ECCE0CD0067E1E2 /* TransformConfigHolder.swift */,
 				DED3FC902D90748C0045E9CE /* TimestampManager.swift */,
@@ -1574,6 +1578,7 @@
 				76DE5C5B29C232A200923F0D /* FieldView.swift in Sources */,
 				DEA2FF562D70534500ED593A /* DataSyncer.swift in Sources */,
 				DE0F80F22EBA278F00B5A375 /* RootCoordinator.swift in Sources */,
+				DE2EDD592EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,
 				DE2713B92BF9F54400C378DD /* NoteStrategy.swift in Sources */,
 				DE2713CA2BFB3CBA00C378DD /* NoteView+ViewNoteView.swift in Sources */,
 				DEE9B3502E2D53810021292F /* ImportContentViewCoordinator.swift in Sources */,
@@ -1666,6 +1671,7 @@
 				DE0434542E67564600073CCA /* String+matches.swift in Sources */,
 				DEF4430C2E9D616A003E95AA /* NotesListViewModel.swift in Sources */,
 				DE3D43E72E059EDF00A34A43 /* ImportContentContainerCoordinator.swift in Sources */,
+				DE2EDD582EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,
 				DEA2F7322DCE75D500D9C01F /* TextRequest.swift in Sources */,
 				DEEFC7C72D862324003F3BA6 /* ServiceManager.swift in Sources */,
 				DE8E402D2D7F4B0A00A37B7D /* TransactionAuthor.swift in Sources */,

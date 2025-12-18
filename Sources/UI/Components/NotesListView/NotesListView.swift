@@ -8,14 +8,16 @@ struct NotesListView: View {
         swipeAction: ListViewSwipeAction<Note>,
         onTap: @escaping (Note) -> Void,
         entityListenersManager: EntityListenersManager,
-        contextProvider: ContextProvider
+        contextProvider: ContextProvider,
+        syncMonitor: SyncMonitor
     ) {
         let vm = NotesListViewModel(
             content: content,
             swipeAction: swipeAction,
             onTap: onTap,
             entityListenersManager: entityListenersManager,
-            contextProvider: contextProvider
+            contextProvider: contextProvider,
+            syncMonitor: syncMonitor
         )
         _viewModel = StateObject(wrappedValue: vm)
     }
@@ -30,6 +32,7 @@ struct NotesListView: View {
             viewContext: viewModel.viewContext
         )
         .navigationTitle(viewModel.title)
+        .navigationBarTitleDisplayMode(.inline)
         .errorAlert(error: $viewModel.error)
     }
 }

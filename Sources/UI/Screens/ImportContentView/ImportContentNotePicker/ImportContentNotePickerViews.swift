@@ -36,6 +36,7 @@ enum ImportContentNotePicker {
         var factory: Factory
         var entityListenersManager: EntityListenersManager
         var contextProvider: ContextProvider
+        var syncMonitor: SyncMonitor
 
         var body: some View {
             VStack {
@@ -44,7 +45,8 @@ enum ImportContentNotePicker {
                     swipeAction: .none,
                     onTap: coordinator.select,
                     entityListenersManager: entityListenersManager,
-                    contextProvider: contextProvider
+                    contextProvider: contextProvider,
+                    syncMonitor: syncMonitor
                 )
                 .toolbar(content: {
                     ToolbarItem(placement: .navigationBarTrailing) {

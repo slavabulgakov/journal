@@ -25,25 +25,32 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
     let viewContext: NSManagedObjectContext
     let headers: [ListViewHeader] = []
     @Published var content: Content
-    var title: String { content.description }
+    @Published var title: String
     var entity: Folder? { content.folder }
     var swipeAction: ListViewSwipeAction<Note>
     private let onTap: (Note) -> Void
-    private var cancellable: AnyCancellable?
+    private var cancellables: [AnyCancellable] = []
+    private var syncMonitor: SyncMonitor
 
     init(
         content: Content,
         swipeAction: ListViewSwipeAction<Note>,
         onTap: @escaping (Note) -> Void,
         entityListenersManager: EntityListenersManager,
-        contextProvider: ContextProvider
+        contextProvider: ContextProvider,
+        syncMonitor: SyncMonitor
     ) {
         viewContext = contextProvider.viewContext
         self.content = content
         self.swipeAction = swipeAction
         self.onTap = onTap
+        self.syncMonitor = syncMonitor
+        title = content.description
         super.init()
-        cancellable = entityListenersManager.add(listener: self)
+        entityListenersManager.add(listener: self).store(in: &cancellables)
+        syncMonitor.$isInProgress.sink { [weak self] isInProgress in
+            self?.title = content.description + (isInProgress ? " (Syncing...)" : "")
+        }.store(in: &cancellables)
     }
 
     func updated(_ folder: Folder) {
