@@ -77,6 +77,8 @@
 		DE10B4012C69463300B2BE20 /* Managed+Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF777C02B8E590D00E0A61E /* Managed+Duplicatable.swift */; };
 		DE126DD82BE0D2D200EFE479 /* FolderSettingsViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE126DD72BE0D2D200EFE479 /* FolderSettingsViewCoordinator.swift */; };
 		DE1C94292B8487A9002B07B4 /* ValueFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */; };
+		DE1D80252EF5AEDE001BBC08 /* View+navigationTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1D80242EF5AEDE001BBC08 /* View+navigationTitle.swift */; };
+		DE1D80262EF5AEDE001BBC08 /* View+navigationTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1D80242EF5AEDE001BBC08 /* View+navigationTitle.swift */; };
 		DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20039F2B0ACA80002A6425 /* Duplicatable.swift */; };
 		DE20D3E72DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3E62DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift */; };
 		DE2243392C406420007AB5FC /* String+ReplaceVariablesByValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2243382C40641E007AB5FC /* String+ReplaceVariablesByValues.swift */; };
@@ -415,6 +417,7 @@
 		DE0F80F12EBA278F00B5A375 /* RootCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootCoordinator.swift; sourceTree = "<group>"; };
 		DE126DD72BE0D2D200EFE479 /* FolderSettingsViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSettingsViewCoordinator.swift; sourceTree = "<group>"; };
 		DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueFetcher.swift; sourceTree = "<group>"; };
+		DE1D80242EF5AEDE001BBC08 /* View+navigationTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+navigationTitle.swift"; sourceTree = "<group>"; };
 		DE20039F2B0ACA80002A6425 /* Duplicatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Duplicatable.swift; sourceTree = "<group>"; };
 		DE20D3E62DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentNotePickerCoordinator.swift; sourceTree = "<group>"; };
 		DE2243382C40641E007AB5FC /* String+ReplaceVariablesByValues.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "String+ReplaceVariablesByValues.swift"; sourceTree = "<group>"; };
@@ -1013,6 +1016,7 @@
 		DE6E49822D9C4857001779C6 /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				DE1D80242EF5AEDE001BBC08 /* View+navigationTitle.swift */,
 				DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */,
 				DEBFAD3B2D817EA30006C863 /* NSPersistentContainer+newBackgroundContext.swift */,
 				DE7D55442D638EC4004EE698 /* NSManagedObjectContext+Journal.swift */,
@@ -1563,6 +1567,7 @@
 				DE8DE5702E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */,
 				DEF13F6F2C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */,
 				DE25B9A92D12B3A6004E244D /* NoteListItemView.swift in Sources */,
+				DE1D80262EF5AEDE001BBC08 /* View+navigationTitle.swift in Sources */,
 				760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift in Sources */,
 				76DE5C5829C2323800923F0D /* NoteViewModel.swift in Sources */,
 				DECB79E82DBF64FC00CB2AF7 /* NoteViewCoordinatorProtocol.swift in Sources */,
@@ -1689,6 +1694,7 @@
 				DE6534EA2DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift in Sources */,
 				DE79BCD32C4BDD800008B98B /* PersistentContainerProvider.swift in Sources */,
 				DE64A9432C7790AE00782906 /* DebugPanelViewCoordinator.swift in Sources */,
+				DE1D80252EF5AEDE001BBC08 /* View+navigationTitle.swift in Sources */,
 				DEA2FF572D70534500ED593A /* DataSyncer.swift in Sources */,
 				DE20D3E72DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift in Sources */,
 				DE79BD0C2C4BF5C70008B98B /* Duplicatable.swift in Sources */,

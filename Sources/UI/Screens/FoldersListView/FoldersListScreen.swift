@@ -3,6 +3,7 @@ import SwiftUI
 struct FoldersListScreen: View {
     var coordinator: FoldersListScreenCoordinator
     var contextProvider: ContextProvider
+    @ObservedObject var syncMonitor: SyncMonitor
 
     var body: some View {
         FoldersListView(
@@ -26,7 +27,7 @@ struct FoldersListScreen: View {
                     })
             }
         })
-        .navigationTitle("Folders")
+        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress)
         .navigationBarTitleDisplayMode(.inline)
         .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.show))
     }
