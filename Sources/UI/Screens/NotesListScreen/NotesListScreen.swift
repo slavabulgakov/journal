@@ -7,6 +7,7 @@ struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
     var factory: Factory
     var entityListenersManager: EntityListenersManager
     var contextProvider: ContextProvider
+    var syncMonitor: SyncMonitor
 
     var body: some View {
         NotesListView(
@@ -16,7 +17,8 @@ struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
             },
             onTap: coordinator.show,
             entityListenersManager: entityListenersManager,
-            contextProvider: contextProvider
+            contextProvider: contextProvider,
+            syncMonitor: syncMonitor
         )
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {

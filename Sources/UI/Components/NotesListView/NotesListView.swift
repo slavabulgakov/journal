@@ -2,13 +2,15 @@ import SwiftUI
 
 struct NotesListView: View {
     @StateObject var viewModel: NotesListViewModel
+    @ObservedObject var syncMonitor: SyncMonitor
 
     init(
         content: NotesListViewModel.Content,
         swipeAction: ListViewSwipeAction<Note>,
         onTap: @escaping (Note) -> Void,
         entityListenersManager: EntityListenersManager,
-        contextProvider: ContextProvider
+        contextProvider: ContextProvider,
+        syncMonitor: SyncMonitor
     ) {
         let vm = NotesListViewModel(
             content: content,
@@ -18,6 +20,7 @@ struct NotesListView: View {
             contextProvider: contextProvider
         )
         _viewModel = StateObject(wrappedValue: vm)
+        self.syncMonitor = syncMonitor
     }
 
     var body: some View {
@@ -29,7 +32,8 @@ struct NotesListView: View {
             onDelete: viewModel.delete,
             viewContext: viewModel.viewContext
         )
-        .navigationTitle(viewModel.title)
+        .navigationTitle(viewModel.title, isSyncing: syncMonitor.isInProgress)
+        .navigationBarTitleDisplayMode(.inline)
         .errorAlert(error: $viewModel.error)
     }
 }

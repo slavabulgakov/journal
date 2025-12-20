@@ -48,8 +48,9 @@ final class RegexViewModel: ObservableObject {
 
     private func findMatches() {
         do throws(JournalError) {
-            let count = try example.matches(for: regex.variables, using: regex).count
-            exampleMatches = "\(count) match(es)"
+            let matches = try example.matches(for: regex.variables, using: regex)
+            let data = try JournalError.wrap(JSONSerialization.data(withJSONObject: matches, options: [.prettyPrinted]))
+            exampleMatches = try String(data: data, encoding: .utf8).unwrap()
         } catch {
             var message = "Error: \(error.localizedDescription)"
             switch error {

@@ -30,5 +30,6 @@ struct MainModule: Module {
         sm.register(service: persistentHistoryCleaner)
 
         sm.register { _ in TransformConfigHolder() }
+        sm.register { _ in SyncMonitor() }
     }
 }

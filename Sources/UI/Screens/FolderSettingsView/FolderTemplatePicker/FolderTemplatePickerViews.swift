@@ -28,6 +28,7 @@ enum FolderTemplatePicker {
         var factory: Factory
         var entityListenersManager: EntityListenersManager
         var contextProvider: ContextProvider
+        var syncMonitor: SyncMonitor
 
         var body: some View {
             NotesListView(
@@ -35,7 +36,8 @@ enum FolderTemplatePicker {
                 swipeAction: .none,
                 onTap: coordinator.select,
                 entityListenersManager: entityListenersManager,
-                contextProvider: contextProvider
+                contextProvider: contextProvider,
+                syncMonitor: syncMonitor
             )
             .toolbar(content: {
                 ToolbarItem(placement: .navigationBarTrailing) {
