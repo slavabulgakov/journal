@@ -29,7 +29,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
 
     var keyboards: [String: UIKeyboardType] {
         get { makeKeyboards() }
-        set { keyboardsRaw = makeKeyboardsRaw() }
+        set { keyboardsRaw = makeKeyboardsRaw(newKeyboards: newValue) }
     }
 
     private func makeKeyboards() -> [String: UIKeyboardType] {
@@ -40,10 +40,10 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         })
     }
 
-    private func makeKeyboardsRaw() -> [String: Int8] {
+    private func makeKeyboardsRaw(newKeyboards: [String: UIKeyboardType]) -> [String: Int8] {
         var result = [String: Int8]()
         for variable in schemes.variables {
-            result[variable] = Int8((keyboards[variable] ?? .default).rawValue)
+            result[variable] = Int8((newKeyboards[variable] ?? .default).rawValue)
         }
         return result
     }
