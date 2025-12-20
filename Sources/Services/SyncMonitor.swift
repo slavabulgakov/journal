@@ -49,18 +49,12 @@ final class SyncMonitor: ObservableObject {
     }
 
     struct SyncEvent {
-        var type: NSPersistentCloudKitContainer.EventType
         var startDate: Date?
         var endDate: Date?
-        var succeeded: Bool
-        var error: Error?
 
         init(from cloudKitEvent: NSPersistentCloudKitContainer.Event) {
-            self.type = cloudKitEvent.type
             self.startDate = cloudKitEvent.startDate
             self.endDate = cloudKitEvent.endDate
-            self.succeeded = cloudKitEvent.succeeded
-            self.error = cloudKitEvent.error
         }
     }
 }
