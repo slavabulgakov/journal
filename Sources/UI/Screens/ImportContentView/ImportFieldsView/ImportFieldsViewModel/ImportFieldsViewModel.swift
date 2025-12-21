@@ -191,6 +191,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 isLinkResolving = true
+                resolvedLinks.removeAll()
                 try await resolve(links)
             } catch let error as JournalError {
                 await show(error)
@@ -222,11 +223,7 @@ final class ImportFieldsViewModel: BaseViewModel {
                     needsCookieConsent = true
                     resolveLinksTask?.cancel()
                 } else {
-                    let fields = try makeActionLinkFields(for: resolved.absoluteString)
-                    if !fields.isEmpty {
-                        // "last wins": Only the last successful link resolution will be saved, because initial Google Maps links may contain 0,0 coordinates.
-                        resolvedLinks[link, default: []] = fields
-                    }
+                    resolvedLinks[link, default: []] += try makeActionLinkFields(for: resolved.absoluteString)
                 }
             }
         } catch let error as JournalError {
