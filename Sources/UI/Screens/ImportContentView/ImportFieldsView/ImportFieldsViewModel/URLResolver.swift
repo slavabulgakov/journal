@@ -65,11 +65,11 @@ final class URLResolver: NSObject, WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
-        onFailure?(.unexpected(originalError: error))
+        onFailure?(.unexpected(localizedDescription: error.localizedDescription, originalError: error))
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) {
-        onFailure?(.unexpected(originalError: error))
+        onFailure?(.unexpected(localizedDescription: error.localizedDescription, originalError: error))
     }
 
     private func provide(_ link: URL) {
