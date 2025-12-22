@@ -35,7 +35,7 @@ struct ImportFieldsView: View {
                 }
             })
             Section(header: Text("Fields are extracted from this text:")) {
-                TextView(text: $viewModel.text, selectedURL: .constant(nil), isEditing: false)
+                TextView(text: $viewModel.text, selectedURL: .constant(nil), isEditing: $viewModel.isTextEditing)
                     .frame(minHeight: 100)
             }
         }

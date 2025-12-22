@@ -3,17 +3,17 @@ import SwiftUI
 struct TextView: View {
     @Binding var text: String
     @Binding var selectedURL: URL?
+    @Binding var isEditing: Bool
     @State var width: CGFloat = 0
-    let isEditing: Bool
 
-    init(text: Binding<String>, selectedURL: Binding<URL?>, isEditing: Bool) {
+    init(text: Binding<String>, selectedURL: Binding<URL?>, isEditing: Binding<Bool>) {
         _text = text
         _selectedURL = selectedURL
-        self.isEditing = isEditing
+        _isEditing = isEditing
     }
 
     var body: some View {
-        TextViewWrapper(text: $text, selectedURL: $selectedURL, isEditing: isEditing, width: width)
+        TextViewWrapper(text: $text, selectedURL: $selectedURL, isEditing: $isEditing, width: width)
             .background(GeometryReader { geometry in
                 Color.clear
                     .preference(key: WidthKey.self, value: geometry.size.width)
@@ -33,7 +33,7 @@ struct TextView: View {
     private struct TextViewWrapper: UIViewRepresentable {
         @Binding var text: String
         @Binding var selectedURL: URL?
-        let isEditing: Bool
+        @Binding var isEditing: Bool
         let width: CGFloat
 
         func makeUIView(context: Context) -> PlaceholderTextView {
@@ -56,6 +56,9 @@ struct TextView: View {
             }
             coordinator.onTapOnLink = {
                 selectedURL = $0
+            }
+            coordinator.onEditingStateChanged = { isEditing in
+                self.isEditing = isEditing
             }
             coordinator.textView = textView
 
@@ -99,6 +102,7 @@ struct TextView: View {
 private final class TextViewCoordinator: NSObject, UITextViewDelegate {
     var onTextChange: (String) -> Void = { _ in }
     var onTapOnLink: (URL) -> Void = { _ in }
+    var onEditingStateChanged: (Bool) -> Void = { _ in }
     weak var textView: UITextView?
 
     func textViewDidChange(_ textView: UITextView) {
@@ -108,6 +112,7 @@ private final class TextViewCoordinator: NSObject, UITextViewDelegate {
     @objc 
     func doneButtonTap() {
         textView?.isEditable = false
+        onEditingStateChanged(false)
     }
 
     @objc
@@ -153,5 +158,6 @@ private final class TextViewCoordinator: NSObject, UITextViewDelegate {
     private func changeTextViewToEditableState(_ textView: UITextView) {
         textView.isEditable = true
         textView.becomeFirstResponder()
+        onEditingStateChanged(true)
     }
 }

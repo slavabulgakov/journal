@@ -11,10 +11,13 @@ final class ImportFieldsViewModel: BaseViewModel {
     @Published var isLinkResolving: Bool = false
     @Published var text: String = "" {
         didSet {
-            run { () throws(JournalError) in
-                try updateFields()
-                resolveLinks()
-            }
+            onTextViewChanged()
+        }
+    }
+    var isTextEditing = false {
+        didSet {
+            guard oldValue != isTextEditing else { return }
+            onTextViewChanged()
         }
     }
     private let externalContent: ExternalContent
@@ -264,6 +267,14 @@ final class ImportFieldsViewModel: BaseViewModel {
             let matches = detector.matches(in: string, options: [], range: NSRange(string.startIndex..., in: string))
             return matches.compactMap(\.url)
         } ?? []
+    }
+
+    private func onTextViewChanged() {
+        guard !isTextEditing else { return }
+        run { () throws(JournalError) in
+            try updateFields()
+            resolveLinks()
+        }
     }
 }
 
