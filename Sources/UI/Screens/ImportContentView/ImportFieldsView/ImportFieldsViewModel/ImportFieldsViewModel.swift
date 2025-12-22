@@ -19,7 +19,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
     private let externalContent: ExternalContent
     private let viewContext: NSManagedObjectContext
-    private var resolvedLinks: [URL: [ImportFieldViewModel]] = [:] {
+    private var resolvedLinks = [URL]() {
         didSet {
             run { () throws(JournalError) in
                 try updateFields()
@@ -171,7 +171,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             fields.append(ImportFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(substring))))
         }
         try fields.append(contentsOf: makeActionLinkFields(for: text))
-        fields.append(contentsOf: resolvedLinks.values.flatMap(\.self))
+        try fields.append(contentsOf: makeActionLinkFields(for: resolvedLinks))
         fields.append(contentsOf: attachmentFields)
     }
 
@@ -223,7 +223,9 @@ final class ImportFieldsViewModel: BaseViewModel {
                     needsCookieConsent = true
                     resolveLinksTask?.cancel()
                 } else {
-                    resolvedLinks[link, default: []] += try makeActionLinkFields(for: resolved.absoluteString)
+                    if !resolvedLinks.contains(resolved) {
+                        resolvedLinks.append(resolved)
+                    }
                 }
             }
         } catch let error as JournalError {
@@ -231,6 +233,16 @@ final class ImportFieldsViewModel: BaseViewModel {
         } catch {
             throw .unexpected(originalError: error)
         }
+    }
+
+    private func makeActionLinkFields(for resolvedLinks: [URL]) throws(JournalError) -> [ImportFieldViewModel] {
+        var resolvedURLFields = [ImportFieldViewModel]()
+        for resolvedLink in resolvedLinks {
+            let fields = try makeActionLinkFields(for: resolvedLink.absoluteString)
+            guard !fields.isEmpty else { continue }
+            resolvedURLFields.append(contentsOf: fields)
+        }
+        return resolvedURLFields
     }
 
     private func detectLinks(in string: String) -> [URL] {
