@@ -5,8 +5,8 @@ struct Field: Codable {
     let title: String
     let kind: Kind
 
-    enum Kind: CustomStringConvertible, Codable {
-        struct Attachment: Codable {
+    enum Kind: CustomStringConvertible, Codable, Hashable {
+        struct Attachment: Codable, Hashable {
             let id: UUID
             let fileName: String
         }

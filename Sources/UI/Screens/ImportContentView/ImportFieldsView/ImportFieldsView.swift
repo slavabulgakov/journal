@@ -23,7 +23,7 @@ struct ImportFieldsView: View {
                 }
             }
             Section(content: {
-                ForEach(viewModel.fields, id: \.id) { field in
+                ForEach(viewModel.fieldViewModels, id: \.id) { field in
                     ImportFieldView(field: field)
                 }
             }, header: {
