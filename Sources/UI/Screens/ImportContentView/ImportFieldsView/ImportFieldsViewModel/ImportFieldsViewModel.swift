@@ -200,7 +200,7 @@ final class ImportFieldsViewModel: BaseViewModel {
 
         // Ниже код добавляет новые поля вниз существующего списка и удаляет поля, которые уже не присутствуют в данном тексте.
         // Код такой сложный потому что он сохраняет порядок существующих полей.
-        // Этап 1: добвление новых полей вниз списка.
+        // Этап 1: добавление новых полей вниз списка.
         var fieldViewModelsWithNewFields = fieldViewModels
         for kind in kinds {
             guard !fieldViewModelsWithNewFields.lazy.map(\.field.kind).contains(kind) else { continue }
