@@ -38,10 +38,6 @@ struct EditFieldView: View {
             InputWrapperView(viewModel: value) {
                 TextInput("Text", text: $0)
             }
-        case .number(let value):
-            InputWrapperView(viewModel: value) {
-                TextInput("Number", text: $0)
-            }
         case .note(let value):
             InputWrapperView(viewModel: value) {
                 TextEditor(text: $0).frame(minHeight: 50)

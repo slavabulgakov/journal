@@ -13,7 +13,6 @@ struct Field: Codable {
 
         enum CodingKeys: CodingKey {
             case text
-            case number
             case note
             case actionLink
             case attachment
@@ -33,7 +32,6 @@ struct Field: Codable {
         }
 
         case text(String)
-        case number(String)
         case note(String)
         case actionLink(name: String, variableValues: [String: String])
         case attachment(Attachment?)
@@ -41,7 +39,7 @@ struct Field: Codable {
 
         var description: String {
             switch self {
-            case .text(let string), .number(let string), .note(let string):
+            case .text(let string), .note(let string):
                 string
             case .actionLink(_, let variableValues):
                 variableValues.map { variable, value in "\(variable): \(value)" }.joined(separator: ", ")
@@ -68,9 +66,6 @@ struct Field: Codable {
             case .text:
                 let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
                 self = .text(try nestedContainer.decode(String.self, forKey: .text))
-            case .number:
-                let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .number)
-                self = .number(try nestedContainer.decode(String.self, forKey: .text))
             case .note:
                 let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .note)
                 self = .note(try nestedContainer.decode(String.self, forKey: .text))
@@ -90,9 +85,6 @@ struct Field: Codable {
             switch self {
             case .text(let value):
                 var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
-                try nestedContainer.encode(value, forKey: .text)
-            case .number(let value):
-                var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .number)
                 try nestedContainer.encode(value, forKey: .text)
             case .note(let value):
                 var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .note)
