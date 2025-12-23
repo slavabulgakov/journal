@@ -32,6 +32,10 @@ struct ImportFieldsView: View {
                     if viewModel.isLinkResolving {
                         ProgressView()
                     }
+                    Spacer()
+                    if viewModel.isSelectFieldsButtonShown {
+                        Button(viewModel.selectButtonTitle, action: viewModel.onSelectButtonTapped)
+                    }
                 }
             })
             Section(header: Text("Fields are extracted from this text:")) {

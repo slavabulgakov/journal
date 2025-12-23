@@ -5,10 +5,16 @@ import SwiftUI
 @MainActor
 final class ImportFieldsViewModel: BaseViewModel {
     @Published var pickedNote: PickedNote?
-    @Published var fieldViewModels = [ImportFieldViewModel]()
+    @Published var fieldViewModels = [ImportFieldViewModel]() {
+        didSet {
+            isSelectFieldsButtonShown = !fieldViewModels.isEmpty
+        }
+    }
     @Published var openInApp = false
     @Published var needsCookieConsent: Bool = false
     @Published var isLinkResolving: Bool = false
+    @Published var isSelectFieldsButtonShown: Bool = false
+    @Published var selectButtonTitle: String = ""
     @Published var text: String = "" {
         didSet {
             onTextViewChanged()
@@ -22,6 +28,9 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
     private let externalContent: ExternalContent
     private let viewContext: NSManagedObjectContext
+    private var areAllFieldsSelected: Bool {
+        fieldViewModels.allSatisfy(\.selected)
+    }
     private var resolvedLinks = [URL]() {
         didSet {
             run { () throws(JournalError) in
@@ -52,7 +61,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         }
     }
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
-    private var cancellable: AnyCancellable?
+    private var cancellables = [AnyCancellable]()
     private var attachmentFieldKinds = [Field.Kind]()
     private var resolveLinksTask: Task<Void, Error>?
     private var actionLinks = [ActionLink]()
@@ -67,7 +76,15 @@ final class ImportFieldsViewModel: BaseViewModel {
         self.externalContent = externalContent
         viewContext = contextProvider.viewContext
         super.init()
-        cancellable = entityListenersManager.add(listener: self)
+        entityListenersManager.add(listener: self).store(in: &cancellables)
+        $fieldViewModels.flatMap({ fieldViewModels in
+            Publishers
+                .MergeMany(fieldViewModels.map({ $0.$selected }))
+                .receive(on: DispatchQueue.main)
+        }).sink(receiveValue: { [weak self] _ in
+            guard let self else { return }
+            selectButtonTitle = areAllFieldsSelected ? "Deselect all" : "Select all"
+        }).store(in: &cancellables)
     }
 
     func loadSharedContent() {
@@ -142,6 +159,14 @@ final class ImportFieldsViewModel: BaseViewModel {
             if openInApp {
                 try coordinator?.openNoteInApp(noteId: note.id.uuidString)
             }
+        }
+    }
+
+    func onSelectButtonTapped() {
+        if areAllFieldsSelected {
+            fieldViewModels.forEach({ $0.selected = false })
+        } else {
+            fieldViewModels.forEach({ $0.selected = true })
         }
     }
 
