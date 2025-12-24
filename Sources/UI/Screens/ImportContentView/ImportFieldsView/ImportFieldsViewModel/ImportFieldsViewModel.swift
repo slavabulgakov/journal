@@ -17,6 +17,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     @Published var selectButtonTitle: String = ""
     @Published var text: String = "" {
         didSet {
+            guard !text.isEmpty, oldValue != text else { return }
             handleTextOrEditingStateChange()
         }
     }
