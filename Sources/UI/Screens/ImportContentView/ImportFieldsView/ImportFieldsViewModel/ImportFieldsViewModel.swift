@@ -17,13 +17,13 @@ final class ImportFieldsViewModel: BaseViewModel {
     @Published var selectButtonTitle: String = ""
     @Published var text: String = "" {
         didSet {
-            onTextViewChanged()
+            handleTextOrEditingStateChange()
         }
     }
     var isTextEditing = false {
         didSet {
             guard oldValue != isTextEditing else { return }
-            onTextViewChanged()
+            handleTextOrEditingStateChange()
         }
     }
     private let externalContent: ExternalContent
@@ -77,11 +77,12 @@ final class ImportFieldsViewModel: BaseViewModel {
         viewContext = contextProvider.viewContext
         super.init()
         entityListenersManager.add(listener: self).store(in: &cancellables)
-        $fieldViewModels.flatMap({ fieldViewModels in
+        $fieldViewModels.map({ fieldViewModels in
             Publishers
                 .MergeMany(fieldViewModels.map({ $0.$selected }))
-                .receive(on: DispatchQueue.main)
-        }).sink(receiveValue: { [weak self] _ in
+        })
+        .switchToLatest()
+        .sink(receiveValue: { [weak self] _ in
             guard let self else { return }
             selectButtonTitle = areAllFieldsSelected ? "Deselect all" : "Select all"
         }).store(in: &cancellables)
@@ -294,7 +295,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         } ?? []
     }
 
-    private func onTextViewChanged() {
+    private func handleTextOrEditingStateChange() {
         guard !isTextEditing else { return }
         run { () throws(JournalError) in
             try updateFields()
