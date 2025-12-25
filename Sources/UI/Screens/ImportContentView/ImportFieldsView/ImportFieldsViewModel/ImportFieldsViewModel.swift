@@ -292,7 +292,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         run { () throws(JournalError) in
             let detector = try JournalError.wrap(NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue))
             let matches = detector.matches(in: string, options: [], range: NSRange(string.startIndex..., in: string))
-            return matches.compactMap(\.url)
+            return matches.compactMap(\.url).filter({ $0.scheme == "http" || $0.scheme == "https" })
         } ?? []
     }
 
