@@ -73,7 +73,7 @@ struct ImportFieldsView: View {
             GoogleConsentWebScreen(onDone: { showGoogleConsentScreen = false })
         })
         .onChange(of: isTextEditorFocused) { value in
-            viewModel.isTextEditing = value
+            viewModel.isTextEditorFocused = value
         }
     }
 }

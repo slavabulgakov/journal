@@ -21,9 +21,9 @@ final class ImportFieldsViewModel: BaseViewModel {
             handleTextOrEditingStateChange()
         }
     }
-    var isTextEditing = false {
+    var isTextEditorFocused = false {
         didSet {
-            guard oldValue != isTextEditing else { return }
+            guard oldValue != isTextEditorFocused else { return }
             handleTextOrEditingStateChange()
         }
     }
@@ -304,7 +304,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     private func handleTextOrEditingStateChange() {
-        guard !isTextEditing else { return }
+        guard !isTextEditorFocused else { return }
         run { () throws(JournalError) in
             try updateFields()
             resolveLinks()
