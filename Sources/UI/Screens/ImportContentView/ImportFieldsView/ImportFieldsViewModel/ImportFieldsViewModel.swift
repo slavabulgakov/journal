@@ -200,9 +200,9 @@ final class ImportFieldsViewModel: BaseViewModel {
         try kinds.formUnion(makeActionLinkFieldKinds(for: resolvedLinks))
         kinds.formUnion(attachmentFieldKinds)
 
-        // Ниже код добавляет новые поля вниз существующего списка и удаляет поля, которые уже не присутствуют в данном тексте.
-        // Код такой сложный потому что он сохраняет порядок существующих полей.
-        // Этап 1: добавление новых полей вниз списка.
+        // The code below apends the new fields to the end of the existing list and removes fields that are no longer present in the current text.
+        // The logic it complex because it preserves the order of the existing fields.
+        // Step 1: add new fields to the bottom of the list.
         var fieldViewModelsWithNewFields = fieldViewModels
         var existingKinds = Set(fieldViewModelsWithNewFields.map { $0.field.kind })
         for kind in kinds {
@@ -210,7 +210,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             fieldViewModelsWithNewFields.append(ImportFieldViewModel(field: .init(id: UUID(), title: kind.title, kind: kind)))
             existingKinds.insert(kind)
         }
-        // Этап 2: удаление полей, которые отсутствуют в текущем тексте.
+        // Step 2: remove fields that are missing from the current text.
         var fieldViewModelsWithoutUnavailableFields = [ImportFieldViewModel]()
         for fieldViewModel in fieldViewModelsWithNewFields {
             guard kinds.contains(fieldViewModel.field.kind) else { continue }
