@@ -33,7 +33,6 @@ extension NoteViewModel {
         lazy var menuCommands: [MenuCommand] = {
             [
                 makeAddFieldCommand(id: "text", name: "Text", makeKind: { _ in .text(.init(value: "")) }),
-                makeAddFieldCommand(id: "number", name: "Number", makeKind: { _ in .number(.init(value: "")) }),
                 makeAddFieldCommand(id: "note", name: "Note", makeKind: { _ in .note(.init(value: "")) }),
                 makeAddFieldCommand(id: "attachment", name: "Attachment", makeKind: { .attachment(.init(context: $0, attachment: nil)) })
             ]
@@ -74,7 +73,7 @@ extension NoteViewModel {
                     actionLinkIds.insert(name.normalized)
                 case .attachment(let attachment?):
                     attachmentIds.insert(attachment.id)
-                case .text, .number, .note, .unsupported, .attachment:
+                case .text, .note, .unsupported, .attachment:
                     break
                 }
             }
@@ -115,8 +114,7 @@ extension NoteViewModel {
                 }
                 editFieldKind = .attachment(value)
             case .text(let text): editFieldKind = .text(.init(value: text))
-            case .number(let text): editFieldKind = .number(EditFieldViewModel.Kind.InputValueViewModel(value: text))
-            case .note(let text): editFieldKind = .note(EditFieldViewModel.Kind.InputValueViewModel(value: text))
+            case .note(let text): editFieldKind = .note(.init(value: text))
             case .unsupported: editFieldKind = .unsupported
             }
             return editFieldKind
@@ -153,7 +151,6 @@ extension NoteViewModel {
             let kind: Field.Kind
             switch field.kind {
             case .text(let value): kind = .text(value.value)
-            case .number(let value): kind = .number(value.value)
             case .note(let value): kind = .note(value.value)
             case .actionLink(let link): 
                 let variableValues = Dictionary(link.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })

@@ -61,11 +61,13 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         self.holder = holder
         super.init()
         entityListenerCancellable = entityListenersManager.add(listener: self)
-        $keyboardPickers.flatMap({ keyboards in
+        $keyboardPickers.map({ keyboards in
             Publishers
                 .MergeMany(keyboards.map(\.objectWillChange))
                 .receive(on: DispatchQueue.main)
-        }).sink(receiveValue: { [weak self] _ in
+        })
+        .switchToLatest()
+        .sink(receiveValue: { [weak self] _ in
             guard let self else { return }
             currentState.updateKeyboards(by: keyboardPickers)
         }).store(in: &cancellables)

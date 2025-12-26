@@ -5,21 +5,34 @@ import SwiftUI
 @MainActor
 final class ImportFieldsViewModel: BaseViewModel {
     @Published var pickedNote: PickedNote?
-    @Published var fields = [ImportFieldViewModel]()
+    @Published var fieldViewModels = [ImportFieldViewModel]() {
+        didSet {
+            isSelectFieldsButtonShown = !fieldViewModels.isEmpty
+        }
+    }
     @Published var openInApp = false
     @Published var needsCookieConsent: Bool = false
     @Published var isLinkResolving: Bool = false
+    @Published var isSelectFieldsButtonShown: Bool = false
+    @Published var selectButtonTitle: String = ""
     @Published var text: String = "" {
         didSet {
-            run { () throws(JournalError) in
-                try updateFields()
-                resolveLinks()
-            }
+            guard oldValue != text else { return }
+            handleTextOrEditingStateChange()
+        }
+    }
+    var isTextEditorFocused = false {
+        didSet {
+            guard oldValue != isTextEditorFocused else { return }
+            handleTextOrEditingStateChange()
         }
     }
     private let externalContent: ExternalContent
     private let viewContext: NSManagedObjectContext
-    private var resolvedLinks: [URL: [ImportFieldViewModel]] = [:] {
+    private var areAllFieldsSelected: Bool {
+        fieldViewModels.allSatisfy(\.selected)
+    }
+    private var resolvedLinks = [URL]() {
         didSet {
             run { () throws(JournalError) in
                 try updateFields()
@@ -49,8 +62,8 @@ final class ImportFieldsViewModel: BaseViewModel {
         }
     }
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
-    private var cancellable: AnyCancellable?
-    private var attachmentFields = [ImportFieldViewModel]()
+    private var cancellables = [AnyCancellable]()
+    private var attachmentFieldKinds = [Field.Kind]()
     private var resolveLinksTask: Task<Void, Error>?
     private var actionLinks = [ActionLink]()
 
@@ -64,7 +77,16 @@ final class ImportFieldsViewModel: BaseViewModel {
         self.externalContent = externalContent
         viewContext = contextProvider.viewContext
         super.init()
-        cancellable = entityListenersManager.add(listener: self)
+        entityListenersManager.add(listener: self).store(in: &cancellables)
+        $fieldViewModels.map({ fieldViewModels in
+            Publishers
+                .MergeMany(fieldViewModels.map({ $0.$selected }))
+        })
+        .switchToLatest()
+        .sink(receiveValue: { [weak self] _ in
+            guard let self else { return }
+            selectButtonTitle = areAllFieldsSelected ? "Deselect all" : "Select all"
+        }).store(in: &cancellables)
     }
 
     func loadSharedContent() {
@@ -72,35 +94,31 @@ final class ImportFieldsViewModel: BaseViewModel {
             await run { () throws(JournalError) in
                 let fetchRequest = ActionLink.makeDefaultFetchRequest()
                 try actionLinks.append(contentsOf: viewContext.journal.fetch(fetchRequest))
-                try await attachmentFields.append(contentsOf: makeAttachmentFields())
+                try await attachmentFieldKinds.append(contentsOf: makeAttachmentFieldKinds())
                 text = try await externalContent.load(TextRequest())
             }
         }
     }
 
-    private func makeAttachmentFields() async throws(JournalError) -> [ImportFieldViewModel] {
-        var fields = [ImportFieldViewModel]()
+    private func makeAttachmentFieldKinds() async throws(JournalError) -> [Field.Kind] {
+        var kinds = [Field.Kind]()
         let attachmentContentArray = try await externalContent.load(FilesRequest())
         for attachmentContent in attachmentContentArray {
             let attachment = try makeAttachment(attachmentContent)
-            let field = Field(id: UUID(), title: "File", kind: .attachment(.init(id: attachment.id, fileName: attachment.fileName)))
-            let fieldViewModel = ImportFieldViewModel(field: field)
-            fields.append(fieldViewModel)
+            kinds.append(.attachment(.init(id: attachment.id, fileName: attachment.fileName)))
         }
-        return fields
+        return kinds
     }
 
-    private func makeActionLinkFields(for text: String) throws(JournalError) -> [ImportFieldViewModel] {
-        var fields = [ImportFieldViewModel]()
+    private func makeActionLinkFieldKinds(for text: String) throws(JournalError) -> [Field.Kind] {
+        var kinds = [Field.Kind]()
         for actionLink in actionLinks {
             let matches = try matches(in: text, using: actionLink)
             for match in matches {
-                let field = Field(id: UUID(), title: actionLink.name, kind: .actionLink(name: actionLink.name, variableValues: match))
-                let fieldViewModel = ImportFieldViewModel(field: field)
-                fields.append(fieldViewModel)
+                kinds.append(.actionLink(name: actionLink.name, variableValues: match))
             }
         }
-        return fields
+        return kinds
     }
 
     func showNotePicker() {
@@ -130,7 +148,7 @@ final class ImportFieldsViewModel: BaseViewModel {
                 note = Note.insert(into: viewContext, folder: nil)
                 existingFields = []
             }
-            let selectedFields = fields.filter(\.selected).map(\.field)
+            let selectedFields = fieldViewModels.filter(\.selected).map(\.field)
             let allFields = existingFields + selectedFields
             let data = try JournalError.wrap(JSONEncoder().encode(allFields))
             do throws(JournalError) {
@@ -143,6 +161,14 @@ final class ImportFieldsViewModel: BaseViewModel {
             if openInApp {
                 try coordinator?.openNoteInApp(noteId: note.id.uuidString)
             }
+        }
+    }
+
+    func onSelectButtonTapped() {
+        if areAllFieldsSelected {
+            fieldViewModels.forEach({ $0.selected = false })
+        } else {
+            fieldViewModels.forEach({ $0.selected = true })
         }
     }
 
@@ -166,13 +192,32 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     private func updateFields() throws(JournalError) {
-        fields.removeAll(keepingCapacity: true)
+        var kinds = Set<Field.Kind>()
         for substring in text.components(separatedBy: .newlines) where !substring.trimmingCharacters(in: .whitespaces).isEmpty {
-            fields.append(ImportFieldViewModel(field: Field(id: UUID(), title: "Text", kind: .text(substring))))
+            kinds.insert(.text(substring))
         }
-        try fields.append(contentsOf: makeActionLinkFields(for: text))
-        fields.append(contentsOf: resolvedLinks.values.flatMap(\.self))
-        fields.append(contentsOf: attachmentFields)
+        try kinds.formUnion(makeActionLinkFieldKinds(for: text))
+        try kinds.formUnion(makeActionLinkFieldKinds(for: resolvedLinks))
+        kinds.formUnion(attachmentFieldKinds)
+
+        // The code below appends the new fields to the end of the existing list and removes fields that are no longer present in the current text.
+        // The logic is complex because it preserves the order of the existing fields.
+        // Step 1: add new fields to the bottom of the list.
+        var fieldViewModelsWithNewFields = fieldViewModels
+        var existingKinds = Set(fieldViewModelsWithNewFields.map { $0.field.kind })
+        for kind in kinds {
+            guard !existingKinds.contains(kind) else { continue }
+            fieldViewModelsWithNewFields.append(ImportFieldViewModel(field: .init(id: UUID(), title: kind.title, kind: kind)))
+            existingKinds.insert(kind)
+        }
+        // Step 2: remove fields that are missing from the current text.
+        var fieldViewModelsWithoutUnavailableFields = [ImportFieldViewModel]()
+        for fieldViewModel in fieldViewModelsWithNewFields {
+            guard kinds.contains(fieldViewModel.field.kind) else { continue }
+            fieldViewModelsWithoutUnavailableFields.append(fieldViewModel)
+        }
+
+        fieldViewModels = fieldViewModelsWithoutUnavailableFields
     }
 
     private func show(_ error: JournalError) async {
@@ -181,8 +226,6 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     func resolveLinks() {
-        let links = detectLinks(in: text)
-        guard !links.isEmpty else { return }
         resolveLinksTask?.cancel()
         resolveLinksTask = Task {
             defer {
@@ -191,6 +234,9 @@ final class ImportFieldsViewModel: BaseViewModel {
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 isLinkResolving = true
+                resolvedLinks.removeAll()
+                let links = detectLinks(in: text)
+                guard !links.isEmpty else { return }
                 try await resolve(links)
             } catch let error as JournalError {
                 await show(error)
@@ -222,10 +268,8 @@ final class ImportFieldsViewModel: BaseViewModel {
                     needsCookieConsent = true
                     resolveLinksTask?.cancel()
                 } else {
-                    let fields = try makeActionLinkFields(for: resolved.absoluteString)
-                    if !fields.isEmpty {
-                        // "last wins": Only the last successful link resolution will be saved, because initial Google Maps links may contain 0,0 coordinates.
-                        resolvedLinks[link, default: []] = fields
+                    if !resolvedLinks.contains(resolved) {
+                        resolvedLinks.append(resolved)
                     }
                 }
             }
@@ -236,11 +280,46 @@ final class ImportFieldsViewModel: BaseViewModel {
         }
     }
 
+    private func makeActionLinkFieldKinds(for resolvedLinks: [URL]) throws(JournalError) -> [Field.Kind] {
+        var kinds = [Field.Kind]()
+        for resolvedLink in resolvedLinks {
+            let fields = try makeActionLinkFieldKinds(for: resolvedLink.absoluteString)
+            guard !fields.isEmpty else { continue }
+            kinds.append(contentsOf: fields)
+        }
+        return kinds
+    }
+
     private func detectLinks(in string: String) -> [URL] {
         run { () throws(JournalError) in
             let detector = try JournalError.wrap(NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue))
             let matches = detector.matches(in: string, options: [], range: NSRange(string.startIndex..., in: string))
-            return matches.compactMap(\.url)
+            return matches
+                .compactMap(\.url)
+                .filter({ url -> Bool in
+                    guard let scheme = url.scheme?.lowercased() else { return false }
+                    return scheme == "http" || scheme == "https"
+                })
         } ?? []
+    }
+
+    private func handleTextOrEditingStateChange() {
+        guard !isTextEditorFocused else { return }
+        run { () throws(JournalError) in
+            try updateFields()
+            resolveLinks()
+        }
+    }
+}
+
+private extension Field.Kind {
+    var title: String {
+        switch self {
+        case .text: "Text"
+        case .note: "Note"
+        case .actionLink(let name, _): name
+        case .attachment: "File"
+        case .unsupported: "Unknown"
+        }
     }
 }

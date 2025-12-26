@@ -3,6 +3,7 @@ import SwiftUI
 struct ImportFieldsView: View {
     @ObservedObject var viewModel: ImportFieldsViewModel
     @State private var showGoogleConsentScreen = false
+    @FocusState private var isTextEditorFocused: Bool
 
     var body: some View {
         List {
@@ -23,8 +24,12 @@ struct ImportFieldsView: View {
                 }
             }
             Section(content: {
-                ForEach(viewModel.fields, id: \.id) { field in
-                    ImportFieldView(field: field)
+                if viewModel.fieldViewModels.isEmpty {
+                    Text("No fields found.")
+                } else {
+                    ForEach(viewModel.fieldViewModels, id: \.id) { field in
+                        ImportFieldView(field: field)
+                    }
                 }
             }, header: {
                 HStack {
@@ -32,11 +37,25 @@ struct ImportFieldsView: View {
                     if viewModel.isLinkResolving {
                         ProgressView()
                     }
+                    Spacer()
+                    if viewModel.isSelectFieldsButtonShown {
+                        Button(viewModel.selectButtonTitle, action: viewModel.onSelectButtonTapped)
+                    }
                 }
             })
             Section(header: Text("Fields are extracted from this text:")) {
-                TextView(text: $viewModel.text, selectedURL: .constant(nil), isEditing: false)
+                TextEditor(text: $viewModel.text)
                     .frame(minHeight: 100)
+                    .focused($isTextEditorFocused)
+                    .toolbar {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button("Done") {
+                                isTextEditorFocused = false
+                            }
+                        }
+                    }
+                    .textInputAutocapitalization(.never)
             }
         }
         .animation(.default, value: viewModel.needsCookieConsent)
@@ -53,5 +72,8 @@ struct ImportFieldsView: View {
         .sheet(isPresented: $showGoogleConsentScreen, onDismiss: viewModel.resolveLinks, content: {
             GoogleConsentWebScreen(onDone: { showGoogleConsentScreen = false })
         })
+        .onChange(of: isTextEditorFocused) { value in
+            viewModel.isTextEditorFocused = value
+        }
     }
 }

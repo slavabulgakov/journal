@@ -4,7 +4,6 @@ import CoreData
 extension FieldViewModel {
     enum Kind {
         case text(String)
-        case number(String)
         case note(String)
         case actionLink(name: String, link: ValueFetcher<ActionLink?>, variableValues: [String: String])
         case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
@@ -14,8 +13,6 @@ extension FieldViewModel {
             switch kind {
             case .text(let string):
                 self = .text(string)
-            case .number(let string):
-                self = .number(string)
             case .note(let string):
                 self = .note(string)
             case .actionLink(let name, let variableValues):
