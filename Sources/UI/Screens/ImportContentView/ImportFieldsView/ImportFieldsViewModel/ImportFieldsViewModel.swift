@@ -226,8 +226,6 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     func resolveLinks() {
-        let links = detectLinks(in: text)
-        guard !links.isEmpty else { return }
         resolveLinksTask?.cancel()
         resolveLinksTask = Task {
             defer {
@@ -237,6 +235,8 @@ final class ImportFieldsViewModel: BaseViewModel {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 isLinkResolving = true
                 resolvedLinks.removeAll()
+                let links = detectLinks(in: text)
+                guard !links.isEmpty else { return }
                 try await resolve(links)
             } catch let error as JournalError {
                 await show(error)
