@@ -200,8 +200,8 @@ final class ImportFieldsViewModel: BaseViewModel {
         try kinds.formUnion(makeActionLinkFieldKinds(for: resolvedLinks))
         kinds.formUnion(attachmentFieldKinds)
 
-        // The code below apends the new fields to the end of the existing list and removes fields that are no longer present in the current text.
-        // The logic it complex because it preserves the order of the existing fields.
+        // The code below appends the new fields to the end of the existing list and removes fields that are no longer present in the current text.
+        // The logic is complex because it preserves the order of the existing fields.
         // Step 1: add new fields to the bottom of the list.
         var fieldViewModelsWithNewFields = fieldViewModels
         var existingKinds = Set(fieldViewModelsWithNewFields.map { $0.field.kind })
