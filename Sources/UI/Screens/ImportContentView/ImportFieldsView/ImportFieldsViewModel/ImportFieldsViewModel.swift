@@ -204,9 +204,11 @@ final class ImportFieldsViewModel: BaseViewModel {
         // Код такой сложный потому что он сохраняет порядок существующих полей.
         // Этап 1: добавление новых полей вниз списка.
         var fieldViewModelsWithNewFields = fieldViewModels
+        var existingKinds = Set(fieldViewModelsWithNewFields.map { $0.field.kind })
         for kind in kinds {
-            guard !fieldViewModelsWithNewFields.lazy.map(\.field.kind).contains(kind) else { continue }
+            guard !existingKinds.contains(kind) else { continue }
             fieldViewModelsWithNewFields.append(ImportFieldViewModel(field: .init(id: UUID(), title: kind.title, kind: kind)))
+            existingKinds.insert(kind)
         }
         // Этап 2: удаление полей, которые отсутствуют в текущем тексте.
         var fieldViewModelsWithoutUnavailableFields = [ImportFieldViewModel]()
