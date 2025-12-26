@@ -3,6 +3,7 @@ import SwiftUI
 struct ImportFieldsView: View {
     @ObservedObject var viewModel: ImportFieldsViewModel
     @State private var showGoogleConsentScreen = false
+    @FocusState private var isTextEditorFocused: Bool
 
     var body: some View {
         List {
@@ -41,6 +42,16 @@ struct ImportFieldsView: View {
             Section(header: Text("Fields are extracted from this text:")) {
                 TextEditor(text: $viewModel.text)
                     .frame(minHeight: 100)
+                    .focused($isTextEditorFocused)
+                    .toolbar {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button("Done") {
+                                isTextEditorFocused = false
+                            }
+                        }
+                    }
+                    .textInputAutocapitalization(.never)
             }
         }
         .animation(.default, value: viewModel.needsCookieConsent)
@@ -57,5 +68,8 @@ struct ImportFieldsView: View {
         .sheet(isPresented: $showGoogleConsentScreen, onDismiss: viewModel.resolveLinks, content: {
             GoogleConsentWebScreen(onDone: { showGoogleConsentScreen = false })
         })
+        .onChange(of: isTextEditorFocused) { value in
+            viewModel.isTextEditing = value
+        }
     }
 }
