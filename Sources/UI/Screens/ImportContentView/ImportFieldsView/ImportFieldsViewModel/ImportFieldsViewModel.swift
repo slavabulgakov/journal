@@ -96,6 +96,7 @@ final class ImportFieldsViewModel: BaseViewModel {
                 try actionLinks.append(contentsOf: viewContext.journal.fetch(fetchRequest))
                 try await attachmentFieldKinds.append(contentsOf: makeAttachmentFieldKinds())
                 text = try await externalContent.load(TextRequest())
+                try updateFields()
             }
         }
     }
@@ -267,10 +268,8 @@ final class ImportFieldsViewModel: BaseViewModel {
                 if resolved.absoluteString.contains("consent.google.com") {
                     needsCookieConsent = true
                     resolveLinksTask?.cancel()
-                } else {
-                    if !resolvedLinks.contains(resolved) {
-                        resolvedLinks.append(resolved)
-                    }
+                } else if !resolvedLinks.contains(resolved) {
+                    resolvedLinks.append(resolved)
                 }
             }
         } catch let error as JournalError {

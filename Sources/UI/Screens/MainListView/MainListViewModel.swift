@@ -4,7 +4,6 @@ import UIKit
 
 final class MainListViewModel: BaseViewModel {
     let appVersion: String
-    var title: String = "MainListViewModel"
     @Published var hasPasteboardContent: Bool = false
     private(set) var items = [MainListItem]()
     private let coordinator: MainListViewCoordinator

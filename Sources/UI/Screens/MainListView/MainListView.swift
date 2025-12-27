@@ -10,7 +10,7 @@ struct MainListView: View {
 
     var body: some View {
         List {
-            Section("Main menu") {
+            Section {
                 ForEach(viewModel.items) {  item in
                     Button(item.title, action: {
                         viewModel.tap(item: item)
@@ -33,7 +33,7 @@ struct MainListView: View {
                     }
                 }
             }
-            Section("App information") {
+            Section {
                 HStack {
                     Text("App version")
                     Spacer()
@@ -41,7 +41,6 @@ struct MainListView: View {
                 }
             }
         }
-        .navigationTitle(viewModel.title)
         .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.importFromFile(_:))
         .errorAlert(error: $viewModel.error)
     }
