@@ -21,7 +21,7 @@ extension NoteViewModel {
             self.note = note
             self.coordinator = coordinator
             viewContext = contextProvider.viewContext
-            mode = CurrentValueSubject(.view(.init(data: note.data, viewContext: viewContext, coordinator: coordinator)))
+            mode = CurrentValueSubject(.view(.init(data: note.data, created: note.created, viewContext: viewContext, coordinator: coordinator)))
             cancellable = entityListenersManager.add(listener: self)
         }
 
@@ -50,11 +50,11 @@ extension NoteViewModel {
             try note.change(data: viewModel.output)
             try viewContext.journal.save()
 
-            mode.value = .view(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
+            mode.value = .view(.init(data: note.data, created: note.created, viewContext: viewContext, coordinator: coordinator))
         }
 
         func cancel() {
-            mode.value = .view(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
+            mode.value = .view(.init(data: note.data, created: note.created, viewContext: viewContext, coordinator: coordinator))
         }
     }
 }

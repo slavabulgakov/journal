@@ -9,11 +9,22 @@ extension NoteViewModel {
                 loadFields()
             }
         }
+        var createdText: String {
+            "Created: " + dateFormatter.string(from: created)
+        }
+        private var created: Date
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
+        private let dateFormatter: DateFormatter = {
+            let formatter = DateFormatter()
+            formatter.dateStyle = .full
+            formatter.timeStyle = .medium
+            return formatter
+        }()
 
-        init(data: Data, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
+        init(data: Data, created: Date, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
             self.input = data
+            self.created = created
             self.viewContext = viewContext
             self.coordinator = coordinator
         }
