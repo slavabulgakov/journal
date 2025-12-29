@@ -4,6 +4,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var deletedByUser: Date?
     @NSManaged fileprivate(set) var created: Date
+    @NSManaged fileprivate(set) var edited: Date
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var id: UUID
@@ -14,7 +15,9 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     static func insert(into context: NSManagedObjectContext, folder: Folder?) -> Note {
         let object = Note(context: context)
         object.id = UUID()
-        object.created = .now
+        let created = Date.now
+        object.created = created
+        object.edited = created
         object.folder = folder
         return object
     }
@@ -27,6 +30,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         }
         title = firstField.kind.description
         content = makeContent(fields: fields)
+        edited = .now
     }
 
     static var defaultPredicate: NSPredicate? {
@@ -52,6 +56,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     
     func updateCreated(_ date: Date) {
         created = date
+        edited = date
     }
     
     func markAsDeduplicated() {
