@@ -9,19 +9,13 @@ extension NoteViewModel {
                 loadFields()
             }
         }
-        var datesText: String {
-            "Last edited: \(dateFormatter.string(from: edited))\nCreated: \(dateFormatter.string(from: created))"
+        var datesText: LocalizedStringKey {
+            "Last edited: \(edited, format: .full)\nCreated: \(created, format: .full)"
         }
         private var created: Date
         private var edited: Date
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
-        private let dateFormatter: DateFormatter = {
-            let formatter = DateFormatter()
-            formatter.dateStyle = .full
-            formatter.timeStyle = .medium
-            return formatter
-        }()
 
         init(data: Data, created: Date, edited: Date, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
             self.input = data
