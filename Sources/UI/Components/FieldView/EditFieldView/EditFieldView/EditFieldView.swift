@@ -27,7 +27,9 @@ struct EditFieldView: View {
             } else {
                 ForEach(link.values, id: \.variable, content: { value in
                     InputWrapperView(viewModel: value) {
-                        TextInput(value.variable, text: $0).keyboardType(value.keyboard)
+                        TextInput(value.variable, text: $0)
+                            .keyboardType(value.keyboard)
+                            .textInputAutocapitalization(.never)
                     }
                     if value.variable != link.values.last?.variable {
                         Divider()
