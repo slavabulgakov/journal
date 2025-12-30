@@ -6,10 +6,10 @@ struct RegexView: View {
     var body: some View {
         List {
             Section("Regular expression") {
-                TextEditor(text: $viewModel.regex).frame(height: 100)
+                TextEditor(text: $viewModel.regex).frame(minHeight: 100)
             }
             Section(content: {
-                TextEditor(text: $viewModel.example).frame(height: 100)
+                TextEditor(text: $viewModel.example).frame(minHeight: 100)
             }, header: { Text("Exmaple") }, footer: { Text(viewModel.exampleMatches) })
         }
         .toolbar(content: {

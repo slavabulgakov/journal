@@ -40,7 +40,7 @@ struct EditFieldView: View {
             }
         case .note(let value):
             InputWrapperView(viewModel: value) {
-                TextEditor(text: $0).frame(minHeight: 50)
+                TextEditor(text: $0).frame(minHeight: 100)
             }
         case .attachment(let value):
             AttachmentView(viewModel: value)
