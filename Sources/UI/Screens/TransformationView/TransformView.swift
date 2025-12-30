@@ -13,7 +13,7 @@ struct TransformView: View {
             }
             Section(content: {
                 TextEditor(text: $viewModel.example).frame(minHeight: 100)
-            }, header: { Text("Exmaple") }, footer: { Text(viewModel.transformedExample) })
+            }, header: { Text("Example") }, footer: { Text(viewModel.transformedExample) })
         }
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
