@@ -79,7 +79,7 @@ actor DuplicatesEliminator {
         let backgroundContext = makeNewBackgroundContext()
         try backgroundContext.journal.performAndWait { () throws(JournalError) in
             for id in ids {
-                let duplicatable = backgroundContext.object(with: id) as? any Duplicatable
+                let duplicatable = try JournalError.wrap(backgroundContext.existingObject(with: id)) as? any Duplicatable
                 try duplicatable?.deduplicate(backgroundContext)
             }
             try backgroundContext.journal.save()
