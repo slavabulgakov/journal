@@ -6,7 +6,10 @@ extension NoteView {
 
         var body: some View {
             List {
-                ForEach(viewModel.fields, content: FieldView.init)
+                Section {
+                    ForEach(viewModel.fields, content: FieldView.init)
+                }
+                Section(footer: Text(viewModel.datesText)) {}
             }
             .onAppear {
                 viewModel.loadFields()

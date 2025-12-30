@@ -1,0 +1,29 @@
+{
+    "authorSystemInfo": {
+        "appVersion": "1.0.0 (40)",
+        "deviceOSVersion": "26.2",
+        "deviceOS": "iOS",
+        "deviceTime": "30-12-25 11:18:40 9990",
+        "deviceName": "iPhone",
+        "userLocale": "en_RU (fixed en_RU)"
+    },
+    "content": {
+        "keyboards": {
+            "email": 7
+        },
+        "transformConfig": {},
+        "regexes": [
+            "^(?<email>[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,})$"
+        ],
+        "name": "Email",
+        "schemes": [
+            {
+                "Compose an email": "mailto:<email>"
+            }
+        ]
+    },
+    "version": {
+        "major": 0,
+        "minor": 0
+    }
+}

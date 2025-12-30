@@ -7,6 +7,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
+    @NSManaged fileprivate(set) var edited: Date
     @NSManaged fileprivate(set) var schemesRaw: [[String: String]]
     @NSManaged fileprivate(set) var regexes: [String]
     @NSManaged fileprivate(set) var transformConfigRaw: [String: [[String: String]]]
@@ -17,6 +18,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
             willChangeValue(forKey: #keyPath(ActionLink.name))
             primitiveName = newValue
             normalizedName = newValue.normalized
+            edited = .now
             didChangeValue(forKey: #keyPath(ActionLink.name))
         }
         get {
@@ -29,7 +31,10 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
 
     var keyboards: [String: UIKeyboardType] {
         get { makeKeyboards() }
-        set { keyboardsRaw = makeKeyboardsRaw(newKeyboards: newValue) }
+        set {
+            keyboardsRaw = makeKeyboardsRaw(newKeyboards: newValue)
+            edited = .now
+        }
     }
 
     private func makeKeyboards() -> [String: UIKeyboardType] {
@@ -54,12 +59,18 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
             assert2(schemesRaw.count == result.count, "Some schemes are missing")
             return result
         }
-        set { schemesRaw = newValue.map({ [$0.name: $0.urlPattern] }) }
+        set {
+            schemesRaw = newValue.map({ [$0.name: $0.urlPattern] })
+            edited = .now
+        }
     }
 
     var transformConfig: [String: VariableTransforms] {
         get { makeTransformConfig() }
-        set { transformConfigRaw = makeTransformConfigRaw(newValue) }
+        set {
+            transformConfigRaw = makeTransformConfigRaw(newValue)
+            edited = .now
+        }
     }
 
     private func makeTransformConfig() -> [String: VariableTransforms] {
@@ -83,14 +94,16 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [
-            NSSortDescriptor(key: #keyPath(created), ascending: false),
+            NSSortDescriptor(key: #keyPath(edited), ascending: false),
         ]
     }
 
     static func insert(into context: NSManagedObjectContext, name: String) -> ActionLink {
         let object = ActionLink(context: context)
         object.id = UUID()
-        object.created = .now
+        let created = Date.now
+        object.created = created
+        object.edited = created
         object.name = name
         return object
     }
@@ -108,6 +121,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
     
     func updateCreated(_ date: Date) {
         created = date
+        edited = date
     }
     
     func markAsDeduplicated() {

@@ -1,4 +1,5 @@
 import CoreData
+import SwiftUI
 import UIKit
 import Combine
 
@@ -41,6 +42,12 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     var isModal: Bool { mode.isModal }
     var exportEnabled: Bool { mode.exportEnabled }
     var regexListItems: [String] { currentState.regexes }
+    var datesText: LocalizedStringKey? {
+        guard let entity else { return nil }
+        let edited = entity.edited
+        let created = entity.created
+        return "Last edited: \(edited, format: .full)\nCreated: \(created, format: .full)"
+    }
     private let mode: Mode
     private let coordinator: ActionLinkViewCoordinatorProtocol
     private let viewContext: NSManagedObjectContext

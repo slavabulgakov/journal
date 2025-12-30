@@ -10,7 +10,7 @@ struct SchemeView: View {
                 TextInput("Title", text: $viewModel.name)
                     .focused($focused)
                 Section("URL pattern") {
-                    TextEditor(text: $viewModel.urlPattern).frame(height: 100)
+                    TextEditor(text: $viewModel.urlPattern).frame(minHeight: 100)
                 }
             }
         }

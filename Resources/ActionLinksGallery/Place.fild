@@ -1,6 +1,30 @@
 {
+    "version": {
+        "minor": 0,
+        "major": 0
+    },
+    "authorSystemInfo": {
+        "userLocale": "en_RU (fixed en_RU)",
+        "deviceTime": "30-12-25 11:19:02 4210",
+        "appVersion": "1.0.0 (40)",
+        "deviceOS": "iOS",
+        "deviceOSVersion": "26.2",
+        "deviceName": "iPhone"
+    },
     "content": {
+        "transformConfig": {},
         "name": "Place",
+        "schemes": [
+            {
+                "Open Apple Maps": "http:\/\/maps.apple.com\/?ll=<latitude>,<longitude>&q=<place>"
+            },
+            {
+                "Open Google Maps": "comgooglemapsurl:\/\/maps.google.com\/?q=@<latitude>,<longitude>"
+            },
+            {
+                "Open Waze": "https:\/\/waze.com\/ul?ll=<latitude>,<longitude>&z=10&navigate=yes"
+            }
+        ],
         "regexes": [
             "@(?<latitude>-?[0-9.]+),(?<longitude>-?[0-9.]+)",
             "=(?<latitude>-?[0-9.]+),(?<longitude>-?[0-9.]+)",
@@ -9,34 +33,10 @@
             "coordinate=(?<latitude>-?[0-9.]+),(?<longitude>-?[0-9.]+)&name=(?<place>[\\w]+)",
             "\\\/place\\\/(?<place>[\\w]+).+\\\/@(?<latitude>-?[0-9.]+),(?<longitude>-?[0-9.]+)"
         ],
-        "transformConfig": {},
         "keyboards": {
-            "longitude": 0,
-            "latitude": 0,
-            "place": 0
-        },
-        "schemes": [
-            {
-                "Apple Maps": "http:\/\/maps.apple.com\/?ll=<latitude>,<longitude>&q=<place>"
-            },
-            {
-                "Google maps": "comgooglemapsurl:\/\/maps.google.com\/?q=@<latitude>,<longitude>"
-            },
-            {
-                "Waze": "https:\/\/waze.com\/ul?ll=<latitude>,<longitude>&z=10&navigate=yes"
-            }
-        ]
-    },
-    "version": {
-        "major": 0,
-        "minor": 0
-    },
-    "authorSystemInfo": {
-        "deviceName": "iPhone",
-        "appVersion": "1.0.0 (33)",
-        "deviceOS": "iOS",
-        "userLocale": "en_RU (fixed en_RU)",
-        "deviceTime": "27-11-25 18:09:48 0890",
-        "deviceOSVersion": "26.1"
+            "place": 0,
+            "longitude": 2,
+            "latitude": 2
+        }
     }
 }

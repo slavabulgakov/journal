@@ -55,6 +55,9 @@ struct ActionLinkView: View {
                     }
                 }
                 .disabled(!viewModel.isEditable)
+                if let datesText = viewModel.datesText {
+                    Section(footer: Text(datesText)) {}
+                }
             }
         }
         .navigationTitle("Action Link")
