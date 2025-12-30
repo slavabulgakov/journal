@@ -39,7 +39,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [
-            NSSortDescriptor(key: #keyPath(created), ascending: false),
+            NSSortDescriptor(key: #keyPath(edited), ascending: false),
         ]
     }
     
