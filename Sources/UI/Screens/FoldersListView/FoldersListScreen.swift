@@ -28,7 +28,6 @@ struct FoldersListScreen: View {
             }
         })
         .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress)
-        .navigationBarTitleDisplayMode(.inline)
         .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.show))
     }
 }

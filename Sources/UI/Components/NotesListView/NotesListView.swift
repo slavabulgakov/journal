@@ -33,7 +33,6 @@ struct NotesListView: View {
             viewContext: viewModel.viewContext
         )
         .navigationTitle(viewModel.title, isSyncing: syncMonitor.isInProgress)
-        .navigationBarTitleDisplayMode(.inline)
         .errorAlert(error: $viewModel.error)
     }
 }
