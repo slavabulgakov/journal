@@ -1,4 +1,5 @@
 import os.log
+import Sentry
 
 extension Logger {
     static let logger = Logger(subsystem: "Journal", category: "Journal")
@@ -40,9 +41,18 @@ func log(log: String? = nil, path: String = #file, line: Int = #line, function: 
     switch type {
     case .debug:
         Logger.logger.debug("\(message)")
+        #if !DEBUG
+        let crumb = Breadcrumb()
+        crumb.level = .debug
+        crumb.message = message
+        SentrySDK.addBreadcrumb(crumb)
+        #endif
     case .error:
         Logger.logger.critical("\(message)")
         assertionFailure(message)
+        #if !DEBUG
+        SentrySDK.capture(message: message)
+        #endif
     }
 }
 

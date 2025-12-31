@@ -256,6 +256,7 @@
 		DEA907A12D82FC5F002F4B3E /* ServiceLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */; };
 		DEAE8F602EE847A0003BF2A4 /* With.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAE8F5F2EE847A0003BF2A4 /* With.swift */; };
 		DEAE8F612EE847A0003BF2A4 /* With.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAE8F5F2EE847A0003BF2A4 /* With.swift */; };
+		DEB3E6552F043AAD00FADEA8 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = DEB3E6542F043AAD00FADEA8 /* Sentry */; };
 		DEB4A6B62CAEA91F00B66184 /* DebugPerfomanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */; };
 		DEB4A6B72CAEA99900B66184 /* DebugPerfomanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */; };
 		DEB4A6B92CAEE23900B66184 /* DebugPerfomanceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4A6B82CAEE23900B66184 /* DebugPerfomanceViewModel.swift */; };
@@ -583,6 +584,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DEB3E6552F043AAD00FADEA8 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1358,6 +1360,9 @@
 				Base,
 			);
 			mainGroup = 7692D2F5293D33D6003FCC13;
+			packageReferences = (
+				DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+			);
 			productRefGroup = 7692D2FF293D33D6003FCC13 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -2075,6 +2080,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DEB3E6542F043AAD00FADEA8 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		7664819629C2110500F0FE1C /* Journal.xcdatamodeld */ = {
