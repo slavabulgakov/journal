@@ -33,6 +33,22 @@ final class DebugPanelViewModel: BaseViewModel {
         coordinator.showDebugPerfomanceView()
     }
 
+    func testErrorLog() {
+        let message = "Test error log"
+        let originalError = NSError(domain: "Debug Panel", code: 12345, userInfo: [NSLocalizedDescriptionKey: "Original error localized description: \(message)"])
+        log(
+            .unexpected(
+                localizedDescription: "Localized description: \(message)",
+                reason: "Reason: \(message)",
+                originalError: originalError
+            )
+        )
+    }
+
+    func testDebugLog() {
+        log(.expected(localizedDescription: "Test debug log"))
+    }
+
     func cancel() {
         coordinator.dismiss()
     }

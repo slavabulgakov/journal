@@ -10,6 +10,8 @@ struct DebugPanelView: View {
             Toggle("Delete the current db", isOn: $viewModel.shouldRemoveCurrentDB)
             Button("Debug duplication", action: { viewModel.showDebugDuplication() })
             Button("Debug perfomance", action: viewModel.showDebugPerfomanceView)
+            Button("Test error log", action: viewModel.testErrorLog)
+            Button("Test debug log", action: viewModel.testDebugLog)
         }.toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Apply and close", action: viewModel.applyAndClose)
