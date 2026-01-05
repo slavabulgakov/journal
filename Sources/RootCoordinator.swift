@@ -28,7 +28,6 @@ final class RootCoordinator {
         router.reset(to: [.foldersList, .note(.init(note))])
     }
 
-#if DEBUG
     func showDebugPanel() {
         var coordinator: DebugPanelViewCoordinator!
         coordinator = DebugPanelViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] _ in
@@ -38,7 +37,6 @@ final class RootCoordinator {
         childCoordinators.append(coordinator)
         coordinator.start()
     }
-#endif
 
     @ViewBuilder
     private func destination(for screen: Screen) -> some View {

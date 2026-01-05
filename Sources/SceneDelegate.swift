@@ -24,8 +24,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             initializeCloudKitSchemaAndShowResult(in: windowScene)
             return
         }
-        setupDebug()
         #endif
+        setupDebug()
 
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))

@@ -1,4 +1,3 @@
-#if DEBUG
 import SwiftUI
 
 final class DebugPanelViewModel: BaseViewModel {
@@ -25,6 +24,7 @@ final class DebugPanelViewModel: BaseViewModel {
         }
     }
 
+    #if DEBUG
     func showDebugDuplication() {
         coordinator.showDebugDuplicationView()
     }
@@ -32,6 +32,7 @@ final class DebugPanelViewModel: BaseViewModel {
     func showDebugPerfomanceView() {
         coordinator.showDebugPerfomanceView()
     }
+    #endif
 
     func testErrorLog() {
         let message = "Test error log"
@@ -53,4 +54,3 @@ final class DebugPanelViewModel: BaseViewModel {
         coordinator.dismiss()
     }
 }
-#endif
