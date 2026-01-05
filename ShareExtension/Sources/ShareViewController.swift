@@ -35,6 +35,12 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
             }
         }
         #endif
+
+        Task {
+            for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
+                coordinator?.showDebugPanel()
+            }
+        }
     }
 
     override func viewDidDisappear(_ animated: Bool) {

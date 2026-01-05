@@ -42,15 +42,22 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         handleOpenURLContexts(connectionOptions.urlContexts)
     }
 
-#if DEBUG
     private func setupDebug() {
+#if DEBUG
         Task {
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
                 coordinator.showDebugPanel()
             }
         }
+#endif
+        Task {
+            for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
+                coordinator.showDebugPanel()
+            }
+        }
     }
 
+#if DEBUG
     private func initializeCloudKitSchemaAndShowResult(in windowScene: UIWindowScene) {
         let fileManager = JournalFileManager()
         let provider = PersistentContainerProvider(fileManager, currentAuthor: .mainApp)

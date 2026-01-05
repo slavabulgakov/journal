@@ -33,7 +33,12 @@ struct MainListView: View {
                     }
                 }
             }
-            Section(footer: Text("App version: \(viewModel.appVersion)")) {}
+            Section(content: {}, footer: {
+                Text("App version: \(viewModel.appVersion)")
+                    .onTapGesture(count: Constants.showDebugPanelTapNumberThreshold, perform: {
+                        NotificationCenter.default.post(name: .debugPanelHasActivated, object: nil)
+                    })
+            })
         }
         .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.importFromFile(_:))
         .navigationTitle("Menu")

@@ -18,10 +18,17 @@ struct ImportFieldsView: View {
             Section(footer: Text("The app will open with this note after saving, if the toggle is on.")) {
                 Toggle("Open the note in app", isOn: $viewModel.openInApp)
             }
-            Section(header: Text("Save to:"), footer: Text(viewModel.notePickerButtonFooterText)) {
+            Section {
                 Button(action: viewModel.showNotePicker) {
                     Text(viewModel.notePickerButtonText)
                 }
+            } header: {
+                Text("Save to:")
+                    .onTapGesture(count: Constants.showDebugPanelTapNumberThreshold, perform: {
+                        NotificationCenter.default.post(name: .debugPanelHasActivated, object: nil)
+                    })
+            } footer: {
+                Text(viewModel.notePickerButtonFooterText)
             }
             Section(content: {
                 if viewModel.fieldViewModels.isEmpty {
