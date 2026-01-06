@@ -36,7 +36,7 @@ final class DebugPanelViewModel: BaseViewModel {
     }
     #endif
 
-    func testErrorLog() {
+    func sendTestErrorLog() {
         let message = "Test error log"
         let originalError = NSError(domain: "Debug Panel", code: 12345, userInfo: [NSLocalizedDescriptionKey: "Original error localized description: \(message)"])
         log(
@@ -50,7 +50,7 @@ final class DebugPanelViewModel: BaseViewModel {
         isLogAlertShown = true
     }
 
-    func testDebugLog() {
+    func sendTestDebugLog() {
         let message = "Test debug log"
         log(.expected(localizedDescription: message))
         logAlertMessage = message

@@ -11,8 +11,8 @@ struct DebugPanelView: View {
             Button("Debug duplication", action: { viewModel.showDebugDuplication() })
             Button("Debug perfomance", action: viewModel.showDebugPerfomanceView)
 #endif
-            Button("Test error log", action: viewModel.testErrorLog)
-            Button("Test debug log", action: viewModel.testDebugLog)
+            Button("Test error log", action: viewModel.sendTestErrorLog)
+            Button("Test debug log", action: viewModel.sendTestDebugLog)
         }.toolbar(content: {
 #if DEBUG
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -25,7 +25,7 @@ struct DebugPanelView: View {
         })
         .errorAlert(error: $viewModel.error)
         .alert(
-            "Test log is written",
+            "Test log is sent",
             isPresented: $viewModel.isLogAlertShown,
             actions: { Button("Close", action: {}) },
             message: {  Text(viewModel.logAlertMessage) }
