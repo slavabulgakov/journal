@@ -25,7 +25,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return
         }
         #endif
-        setupDebug()
+        setupDebugPanel()
 
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
@@ -42,7 +42,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         handleOpenURLContexts(connectionOptions.urlContexts)
     }
 
-    private func setupDebug() {
+    private func setupDebugPanel() {
 #if DEBUG
         Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
