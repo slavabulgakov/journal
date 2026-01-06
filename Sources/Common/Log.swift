@@ -1,7 +1,5 @@
 import os.log
-#if !DEBUG
 import Sentry
-#endif
 
 extension Logger {
     static let logger = Logger(subsystem: "Journal", category: "Journal")

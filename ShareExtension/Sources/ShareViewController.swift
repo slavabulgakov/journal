@@ -11,9 +11,7 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        SentrySDK.start { options in
-            options.dsn = Constants.sentryDSN
-        }
+        SentrySDK.start()
 
         let externalContent = ShareExternalContent(extensionContext)
         serviceManager.register(MainModule(currentAuthor: .shareExtension))
