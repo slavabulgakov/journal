@@ -35,9 +35,7 @@ struct MainListView: View {
             }
             Section(content: {}, footer: {
                 Text("App version: \(viewModel.appVersion)")
-                    .onTapGesture(count: Constants.showDebugPanelTapNumberThreshold, perform: {
-                        NotificationCenter.default.post(name: .debugPanelHasActivated, object: nil)
-                    })
+                    .debugPanel()
             })
         }
         .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.importFromFile(_:))

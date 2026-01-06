@@ -18,13 +18,6 @@ enum Constants {
     static let cloudKitLastImportDateKey = "cloud_kit_last_import_date"
     static let lastRemoveDeduplicatedRecordsDateKey = "last_remove_deduplicated_records_date"
     static let sentryDSN = processEnvironmentVariable(for: "SENTRY_DSN")
-    static var showDebugPanelTapNumberThreshold: Int {
-        #if DEBUG
-        2
-        #else
-        20
-        #endif
-    }
 }
 
 private func processEnvironmentVariable(for key: String) -> String? {

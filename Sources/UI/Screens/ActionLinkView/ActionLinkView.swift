@@ -25,9 +25,7 @@ struct ActionLinkView: View {
                     }
                 }, header: {
                     Text("Schemes")
-                        .onTapGesture(count: Constants.showDebugPanelTapNumberThreshold) {
-                            NotificationCenter.default.post(name: .debugPanelHasActivated, object: nil)
-                        }
+                        .debugPanel()
                 })
 
                 Section("Regexes") {

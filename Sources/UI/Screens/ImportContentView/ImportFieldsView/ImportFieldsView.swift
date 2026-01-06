@@ -24,9 +24,7 @@ struct ImportFieldsView: View {
                 }
             } header: {
                 Text("Save to:")
-                    .onTapGesture(count: Constants.showDebugPanelTapNumberThreshold, perform: {
-                        NotificationCenter.default.post(name: .debugPanelHasActivated, object: nil)
-                    })
+                    .debugPanel()
             } footer: {
                 Text(viewModel.notePickerButtonFooterText)
             }
