@@ -24,6 +24,12 @@ struct DebugPanelView: View {
             }
         })
         .errorAlert(error: $viewModel.error)
+        .alert(
+            "Test log is written",
+            isPresented: $viewModel.isLogAlertShown,
+            actions: { Button("Close", action: {}) },
+            message: {  Text(viewModel.logAlertMessage) }
+        )
     }
 }
 

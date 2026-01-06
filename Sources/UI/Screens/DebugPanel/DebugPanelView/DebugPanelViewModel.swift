@@ -3,6 +3,8 @@ import SwiftUI
 final class DebugPanelViewModel: BaseViewModel {
     @Published var allowCloudKitSync: Bool
     @Published var shouldRemoveCurrentDB = false
+    @Published var isLogAlertShown = false
+    var logAlertMessage = ""
     var isCloudKitSyncDisabledByProcessArgument: Bool
     private let fileManager: JournalFileManager
     private let coordinator: DebugPanelViewCoordinatorProtocol
@@ -44,10 +46,15 @@ final class DebugPanelViewModel: BaseViewModel {
                 originalError: originalError
             )
         )
+        logAlertMessage = message
+        isLogAlertShown = true
     }
 
     func testDebugLog() {
-        log(.expected(localizedDescription: "Test debug log"))
+        let message = "Test debug log"
+        log(.expected(localizedDescription: message))
+        logAlertMessage = message
+        isLogAlertShown = true
     }
 
     func cancel() {
