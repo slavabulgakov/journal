@@ -16,13 +16,13 @@ if [[ $(command -v sentry-cli) == "" ]]; then
   curl -sL https://sentry.io/get-cli/ | bash
 fi
 
-if [ -z "${SENTRY_AUTH_TOKEN:-}" ]; then
-  echo "Error: SENTRY_AUTH_TOKEN environment variable is not set. Cannot authenticate to Sentry."
+if [ -z "${SENTRY_AUTH_TOKEN:-}" ] || [ -z "${SENTRY_ORG:-}" ] || [ -z "${SENTRY_PROJECT:-}" ]; then
+  echo "Error: SENTRY_AUTH_TOKEN, SENTRY_ORG, and SENTRY_PROJECT must be set. Cannot upload files to Sentry."
   exit 1
 fi
 
 echo "Authenticate to Sentry"
-sentry-cli login --auth-token "$SENTRY_AUTH_TOKEN"
+sentry-cli login --auth-token $SENTRY_AUTH_TOKEN
 
 echo "Uploading dSYM to Sentry"
 sentry-cli debug-files upload -o $SENTRY_ORG -p $SENTRY_PROJECT $CI_ARCHIVE_PATH
