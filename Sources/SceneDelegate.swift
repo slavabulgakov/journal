@@ -44,15 +44,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private func setupDebug() {
 #if DEBUG
-        Task {
+        Task { [weak coordinator] in
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                coordinator.showDebugPanel()
+                coordinator?.showDebugPanel()
             }
         }
 #endif
-        Task {
+        Task { [weak coordinator] in
             for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
-                coordinator.showDebugPanel()
+                coordinator?.showDebugPanel()
             }
         }
     }

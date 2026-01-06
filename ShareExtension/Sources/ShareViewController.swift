@@ -32,14 +32,14 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
         }
 
         #if DEBUG
-        Task {
+        Task { [weak coordinator] in
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
                 coordinator?.showDebugPanel()
             }
         }
         #endif
 
-        Task {
+        Task { [weak coordinator] in
             for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
                 coordinator?.showDebugPanel()
             }
