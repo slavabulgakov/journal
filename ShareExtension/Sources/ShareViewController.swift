@@ -1,4 +1,5 @@
 import UIKit
+import Sentry
 
 final class ShareViewController: UIViewController, ImportContentContainer, ImportContentViewCoordinatorProtocol {
     // periphery:ignore
@@ -10,6 +11,10 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        SentrySDK.start { options in
+            options.dsn = Constants.sentryDSN
+        }
+
         let externalContent = ShareExternalContent(extensionContext)
         serviceManager.register(MainModule(currentAuthor: .shareExtension))
         serviceManager.register(service: externalContent as ExternalContent)

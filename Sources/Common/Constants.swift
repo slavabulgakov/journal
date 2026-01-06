@@ -17,7 +17,7 @@ enum Constants {
     static let cloudKitLastExportDateKey = "cloud_kit_last_export_date"
     static let cloudKitLastImportDateKey = "cloud_kit_last_import_date"
     static let lastRemoveDeduplicatedRecordsDateKey = "last_remove_deduplicated_records_date"
-    static let sentryDNS = "https://972b1a7863b421d69309a5d4aecc6d79@o4510624811909120.ingest.de.sentry.io/4510624817348688"
+    static let sentryDSN = "https://972b1a7863b421d69309a5d4aecc6d79@o4510624811909120.ingest.de.sentry.io/4510624817348688"
     static var showDebugPanelTapNumberThreshold: Int {
         #if DEBUG
         2
