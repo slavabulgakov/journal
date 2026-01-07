@@ -13,8 +13,9 @@ final class PersistentHistoryCleaner: Sendable {
 
     @MainActor
     func start() {
-        Task {
+        Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
+                guard let self else { return }
                 do throws(JournalError) {
                     try await clean()
                 } catch {

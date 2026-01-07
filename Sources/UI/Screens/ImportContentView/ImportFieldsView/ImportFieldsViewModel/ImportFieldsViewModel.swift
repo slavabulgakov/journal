@@ -224,23 +224,24 @@ final class ImportFieldsViewModel: BaseViewModel {
 
     func resolveLinks() {
         resolveLinksTask?.cancel()
-        resolveLinksTask = Task {
+        resolveLinksTask = Task { [weak self] in
             defer {
-                isLinkResolving = false
+                self?.isLinkResolving = false
             }
             do {
                 try await Task.sleep(nanoseconds: NSEC_PER_SEC)
+                guard let self else { return }
                 isLinkResolving = true
                 resolvedLinks.removeAll()
                 let links = detectLinks(in: text)
                 guard !links.isEmpty else { return }
                 try await resolve(links)
             } catch let error as JournalError {
-                await show(error)
+                await self?.show(error)
             } catch is CancellationError {
                 return
             } catch {
-                await show(.unexpected(localizedDescription: error.localizedDescription, originalError: error))
+                await self?.show(.unexpected(localizedDescription: error.localizedDescription, originalError: error))
             }
         }
     }
