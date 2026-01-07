@@ -3,7 +3,7 @@ import Foundation
 import CoreData
 
 @MainActor
-final class DebugPerfomanceViewModel: ObservableObject {
+final class DebugPerformanceViewModel: ObservableObject {
     enum Status: String {
         case idle
         case inProgress

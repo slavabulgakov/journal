@@ -11,7 +11,7 @@ enum Screen: Hashable {
     case note(Entity<Note>)
     case transformConfigView
     #if DEBUG
-    case debugPerfomanceView
+    case debugPerformanceView
     case debugDuplicationView
     #endif
 

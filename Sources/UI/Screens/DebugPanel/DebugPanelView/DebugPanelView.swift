@@ -9,7 +9,7 @@ struct DebugPanelView: View {
             Toggle("iCloud sync is on", isOn: $viewModel.allowCloudKitSync).disabled(viewModel.isCloudKitSyncDisabledByProcessArgument)
             Toggle("Delete the current db", isOn: $viewModel.shouldRemoveCurrentDB)
             Button("Debug duplication", action: { viewModel.showDebugDuplication() })
-            Button("Debug perfomance", action: viewModel.showDebugPerfomanceView)
+            Button("Debug performance", action: viewModel.showDebugPerformanceView)
 #endif
             Button("Test error log", action: viewModel.sendTestErrorLog)
             Button("Test debug log", action: viewModel.sendTestDebugLog)
