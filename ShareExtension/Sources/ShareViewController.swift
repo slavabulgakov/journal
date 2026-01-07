@@ -6,6 +6,8 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
     var serviceLocator: ServiceLocator { serviceManager }
     private let serviceManager = ServiceManager()
     private var entityDeletedSubscriptionTask: Task<Void, Never>?
+    private var debugPanelActivateTask: Task<Void, Never>?
+    private var detectMotionShakeTask: Task<Void, Never>?
     var coordinator: ImportContentContainerCoordinator?
     var container: ImportContentContainer { self }
 
@@ -32,14 +34,14 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
         }
 
         #if DEBUG
-        Task { [weak self] in
+        detectMotionShakeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
                 self?.coordinator?.showDebugPanel()
             }
         }
         #endif
 
-        Task { [weak self] in
+        debugPanelActivateTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
                 self?.coordinator?.showDebugPanel()
             }
@@ -48,11 +50,13 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        if isMovingFromParent {
-            entityDeletedSubscriptionTask?.cancel()
-            entityDeletedSubscriptionTask = nil
-            extensionContext?.cancelRequest(withError: CancelShareExtensionError())
-        }
+        entityDeletedSubscriptionTask?.cancel()
+        entityDeletedSubscriptionTask = nil
+        debugPanelActivateTask?.cancel()
+        debugPanelActivateTask = nil
+        detectMotionShakeTask?.cancel()
+        detectMotionShakeTask = nil
+        extensionContext?.cancelRequest(withError: CancelShareExtensionError())
     }
 
     #if DEBUG
