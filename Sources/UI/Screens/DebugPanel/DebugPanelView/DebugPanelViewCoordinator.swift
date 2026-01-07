@@ -49,8 +49,10 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelVie
     }
 }
 
+#if DEBUG
 final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinatorProtocol {
     func showDebugDuplicationView() {}
     func showDebugPerformanceView() {}
     func dismiss() {}
 }
+#endif
