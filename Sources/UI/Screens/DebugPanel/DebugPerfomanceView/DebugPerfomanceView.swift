@@ -1,8 +1,8 @@
 #if DEBUG
 import SwiftUI
 
-struct DebugPerfomanceView: View {
-    @ObservedObject var viewModel: DebugPerfomanceViewModel
+struct DebugPerformanceView: View {
+    @ObservedObject var viewModel: DebugPerformanceViewModel
 
     var body: some View {
         List {

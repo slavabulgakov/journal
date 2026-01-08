@@ -16,14 +16,17 @@ struct ActionLinkView: View {
                     TextInput("Name", text: $viewModel.name)
                 }
 
-                Section("Schemes") {
+                Section(content: {
                     ForEach(viewModel.schemeListItems) { item in
                         makeRow(title: item.title, tap: item.tap, delete: item.delete)
                     }
                     if viewModel.isEditable {
                         Button("Add scheme", systemImage: "plus", role: nil, action: viewModel.addScheme)
                     }
-                }
+                }, header: {
+                    Text("Schemes")
+                        .debugPanelGesture()
+                })
 
                 Section("Regexes") {
                     ForEach(viewModel.regexListItems, id: \.self) { regex in

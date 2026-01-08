@@ -1,15 +1,20 @@
 import UIKit
+import Sentry
 
 final class ShareViewController: UIViewController, ImportContentContainer, ImportContentViewCoordinatorProtocol {
     // periphery:ignore
     var serviceLocator: ServiceLocator { serviceManager }
     private let serviceManager = ServiceManager()
     private var entityDeletedSubscriptionTask: Task<Void, Never>?
+    private var debugPanelActivateTask: Task<Void, Never>?
+    private var detectMotionShakeTask: Task<Void, Never>?
     var coordinator: ImportContentContainerCoordinator?
     var container: ImportContentContainer { self }
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        SentrySDK.start()
+
         let externalContent = ShareExternalContent(extensionContext)
         serviceManager.register(MainModule(currentAuthor: .shareExtension))
         serviceManager.register(service: externalContent as ExternalContent)
@@ -29,21 +34,29 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
         }
 
         #if DEBUG
-        Task {
+        detectMotionShakeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                coordinator?.showDebugPanel()
+                self?.coordinator?.showDebugPanel()
             }
         }
         #endif
+
+        debugPanelActivateTask = Task { [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
+                self?.coordinator?.showDebugPanel()
+            }
+        }
     }
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        if isMovingFromParent {
-            entityDeletedSubscriptionTask?.cancel()
-            entityDeletedSubscriptionTask = nil
-            extensionContext?.cancelRequest(withError: CancelShareExtensionError())
-        }
+        entityDeletedSubscriptionTask?.cancel()
+        entityDeletedSubscriptionTask = nil
+        debugPanelActivateTask?.cancel()
+        debugPanelActivateTask = nil
+        detectMotionShakeTask?.cancel()
+        detectMotionShakeTask = nil
+        extensionContext?.cancelRequest(withError: CancelShareExtensionError())
     }
 
     #if DEBUG

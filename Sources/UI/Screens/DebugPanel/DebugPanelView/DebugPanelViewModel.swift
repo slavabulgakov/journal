@@ -1,9 +1,10 @@
-#if DEBUG
 import SwiftUI
 
 final class DebugPanelViewModel: BaseViewModel {
     @Published var allowCloudKitSync: Bool
     @Published var shouldRemoveCurrentDB = false
+    @Published var isLogAlertShown = false
+    var logAlertMessage = ""
     var isCloudKitSyncDisabledByProcessArgument: Bool
     private let fileManager: JournalFileManager
     private let coordinator: DebugPanelViewCoordinatorProtocol
@@ -25,16 +26,38 @@ final class DebugPanelViewModel: BaseViewModel {
         }
     }
 
+    #if DEBUG
     func showDebugDuplication() {
         coordinator.showDebugDuplicationView()
     }
 
-    func showDebugPerfomanceView() {
-        coordinator.showDebugPerfomanceView()
+    func showDebugPerformanceView() {
+        coordinator.showDebugPerformanceView()
+    }
+    #endif
+
+    func sendTestErrorLog() {
+        let message = "Test error log"
+        let originalError = NSError(domain: "Debug Panel", code: 12345, userInfo: [NSLocalizedDescriptionKey: "Original error localized description: \(message)"])
+        log(
+            .unexpected(
+                localizedDescription: "Localized description: \(message)",
+                reason: "Reason: \(message)",
+                originalError: originalError
+            )
+        )
+        logAlertMessage = message
+        isLogAlertShown = true
+    }
+
+    func sendTestDebugLog() {
+        let message = "Test debug log"
+        log(.expected(localizedDescription: message))
+        logAlertMessage = message
+        isLogAlertShown = true
     }
 
     func cancel() {
         coordinator.dismiss()
     }
 }
-#endif

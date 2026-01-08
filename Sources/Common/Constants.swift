@@ -17,6 +17,7 @@ enum Constants {
     static let cloudKitLastExportDateKey = "cloud_kit_last_export_date"
     static let cloudKitLastImportDateKey = "cloud_kit_last_import_date"
     static let lastRemoveDeduplicatedRecordsDateKey = "last_remove_deduplicated_records_date"
+    static let sentryDSN = Bundle.main.object(forInfoDictionaryKey: "SentryDSN") as? String
 }
 
 private func processEnvironmentVariable(for key: String) -> String? {

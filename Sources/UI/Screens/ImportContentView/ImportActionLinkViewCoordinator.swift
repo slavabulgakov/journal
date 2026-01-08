@@ -66,9 +66,4 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
 
     func showTransformView(transform: ActionLink.Transform?, transforms: [ActionLink.Transform], onFinish: @escaping ([ActionLink.Transform]) -> Void) {
     }
-
-#if DEBUG
-    func showDebugPanel() {
-    }
-#endif
 }

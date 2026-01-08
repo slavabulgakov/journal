@@ -6,12 +6,9 @@ protocol ImportContentContainerCoordinator: AnyObject {
     var viewController: UIViewController { get }
     var childCoordinators: [AnyObject] { get set }
     func start()
-    #if DEBUG
     func showDebugPanel()
-    #endif
 }
 
-#if DEBUG
 extension ImportContentContainerCoordinator {
     func showDebugPanel() {
         var coordinator: DebugPanelViewCoordinator!
@@ -23,4 +20,3 @@ extension ImportContentContainerCoordinator {
         coordinator.start()
     }
 }
-#endif

@@ -33,15 +33,13 @@ struct MainListView: View {
                     }
                 }
             }
-            Section {
-                HStack {
-                    Text("App version")
-                    Spacer()
-                    Text(viewModel.appVersion)
-                }
-            }
+            Section(content: {}, footer: {
+                Text("App version: \(viewModel.appVersion)")
+                    .debugPanelGesture()
+            })
         }
         .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.importFromFile(_:))
+        .navigationTitle("Menu")
         .errorAlert(error: $viewModel.error)
     }
 }

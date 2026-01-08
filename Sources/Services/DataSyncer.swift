@@ -20,8 +20,9 @@ final class DataSyncer: Sendable {
 
     @MainActor
     func start() {
-        Task {
+        Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
+                guard let self else { return }
                 await process()
             }
         }

@@ -24,8 +24,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             initializeCloudKitSchemaAndShowResult(in: windowScene)
             return
         }
-        setupDebug()
         #endif
+        setupDebugPanel()
 
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
@@ -42,15 +42,22 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         handleOpenURLContexts(connectionOptions.urlContexts)
     }
 
+    private func setupDebugPanel() {
 #if DEBUG
-    private func setupDebug() {
-        Task {
+        Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                coordinator.showDebugPanel()
+                self?.coordinator.showDebugPanel()
+            }
+        }
+#endif
+        Task { [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
+                self?.coordinator.showDebugPanel()
             }
         }
     }
 
+#if DEBUG
     private func initializeCloudKitSchemaAndShowResult(in windowScene: UIWindowScene) {
         let fileManager = JournalFileManager()
         let provider = PersistentContainerProvider(fileManager, currentAuthor: .mainApp)

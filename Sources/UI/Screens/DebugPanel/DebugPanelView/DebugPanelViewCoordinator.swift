@@ -1,10 +1,11 @@
-#if DEBUG
 import SwiftUI
 
 @MainActor
 protocol DebugPanelViewCoordinatorProtocol: AnyObject {
+#if DEBUG
     func showDebugDuplicationView()
-    func showDebugPerfomanceView()
+    func showDebugPerformanceView()
+#endif
     func dismiss()
 }
 
@@ -16,13 +17,15 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelVie
         super.init(viewController, onFinish: onFinish)
     }
 
+    #if DEBUG
     func showDebugDuplicationView() {
         router.push(.debugDuplicationView)
     }
 
-    func showDebugPerfomanceView() {
-        router.push(.debugPerfomanceView)
+    func showDebugPerformanceView() {
+        router.push(.debugPerformanceView)
     }
+    #endif
 
     func start() {
         let viewModel = serviceLocator.make(factory: DebugPanelViewModel.init, parameters: self)
@@ -33,20 +36,23 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelVie
     @ViewBuilder
     private func destination(_ screen: Screen) -> some View {
         switch screen {
-        case .debugPerfomanceView:
-            let viewModel = serviceLocator.make(factory: DebugPerfomanceViewModel.init)
-            DebugPerfomanceView(viewModel: viewModel)
+#if DEBUG
+        case .debugPerformanceView:
+            let viewModel = serviceLocator.make(factory: DebugPerformanceViewModel.init)
+            DebugPerformanceView(viewModel: viewModel)
         case .debugDuplicationView:
             serviceLocator.make(factory: DebugDuplicationView.init)
+#endif
         default:
             UnexpectedScreen(screen)
         }
     }
 }
 
+#if DEBUG
 final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinatorProtocol {
     func showDebugDuplicationView() {}
-    func showDebugPerfomanceView() {}
+    func showDebugPerformanceView() {}
     func dismiss() {}
 }
 #endif
