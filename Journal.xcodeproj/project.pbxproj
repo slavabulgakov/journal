@@ -666,7 +666,7 @@
 		7692D2F5293D33D6003FCC13 = {
 			isa = PBXGroup;
 			children = (
-				DEB38B6B2F0FC203000DDDE2 /* Cloud.xcconfig */,
+				DEB38B6C2F0FF965000DDDE2 /* Config */,
 				768053952A1AA7090080598B /* README.md */,
 				760678B02A00187C000C9B86 /* Journal.entitlements */,
 				766481AD29C2111B00F0FE1C /* Info.plist */,
@@ -1100,6 +1100,14 @@
 				DEA4381C2D04822A00220030 /* ListView.swift */,
 			);
 			path = ListView;
+			sourceTree = "<group>";
+		};
+		DEB38B6C2F0FF965000DDDE2 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				DEB38B6B2F0FC203000DDDE2 /* Cloud.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		DEB4A6BA2CAEE25700B66184 /* DebugPerfomanceView */ = {
