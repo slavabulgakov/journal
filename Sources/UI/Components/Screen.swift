@@ -10,10 +10,8 @@ enum Screen: Hashable {
     case notesFolder
     case note(Entity<Note>)
     case transformConfigView
-    #if DEBUG
     case debugPerformanceView
     case debugDuplicationView
-    #endif
 
     @MainActor
     struct Entity<T: NSManagedObject>: Hashable {
