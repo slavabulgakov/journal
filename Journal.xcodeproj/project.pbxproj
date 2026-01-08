@@ -534,6 +534,7 @@
 		DEA4381F2D0486A000220030 /* ListViewSwipeAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewSwipeAction.swift; sourceTree = "<group>"; };
 		DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceLocator.swift; sourceTree = "<group>"; };
 		DEAE8F5F2EE847A0003BF2A4 /* With.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = With.swift; sourceTree = "<group>"; };
+		DEB38B6B2F0FC203000DDDE2 /* Cloud.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Cloud.xcconfig; sourceTree = "<group>"; };
 		DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPerfomanceView.swift; sourceTree = "<group>"; };
 		DEB4A6B82CAEE23900B66184 /* DebugPerfomanceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPerfomanceViewModel.swift; sourceTree = "<group>"; };
 		DEB522C92ED4420A00A7AFC8 /* PersistentHistoryCleaner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentHistoryCleaner.swift; sourceTree = "<group>"; };
@@ -665,6 +666,7 @@
 		7692D2F5293D33D6003FCC13 = {
 			isa = PBXGroup;
 			children = (
+				DEB38B6B2F0FC203000DDDE2 /* Cloud.xcconfig */,
 				768053952A1AA7090080598B /* README.md */,
 				760678B02A00187C000C9B86 /* Journal.entitlements */,
 				766481AD29C2111B00F0FE1C /* Info.plist */,
@@ -1857,6 +1859,7 @@
 		};
 		7692D314293D33D7003FCC13 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DEB38B6B2F0FC203000DDDE2 /* Cloud.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
