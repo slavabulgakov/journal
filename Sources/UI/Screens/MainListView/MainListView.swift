@@ -35,7 +35,7 @@ struct MainListView: View {
             }
             Section(content: {}, footer: {
                 Text("App version: \(viewModel.appVersion)")
-                    .debugPanel()
+                    .debugPanelGesture()
             })
         }
         .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.importFromFile(_:))

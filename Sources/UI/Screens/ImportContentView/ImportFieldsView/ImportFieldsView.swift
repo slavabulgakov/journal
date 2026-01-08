@@ -24,7 +24,7 @@ struct ImportFieldsView: View {
                 }
             } header: {
                 Text("Save to:")
-                    .debugPanel()
+                    .debugPanelGesture()
             } footer: {
                 Text(viewModel.notePickerButtonFooterText)
             }

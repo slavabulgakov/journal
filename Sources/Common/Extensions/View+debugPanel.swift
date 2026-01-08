@@ -9,7 +9,7 @@ extension View {
 #endif
     }
 
-    func debugPanel() -> some View {
+    func debugPanelGesture() -> some View {
         onTapGesture(count: count) {
             NotificationCenter.default.post(name: .debugPanelHasActivated, object: nil)
         }

@@ -25,7 +25,7 @@ struct ActionLinkView: View {
                     }
                 }, header: {
                     Text("Schemes")
-                        .debugPanel()
+                        .debugPanelGesture()
                 })
 
                 Section("Regexes") {
