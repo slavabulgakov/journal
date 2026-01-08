@@ -2,5 +2,6 @@
 // https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project
 
 // Source: https://chatgpt.com/s/t_695fd013622481918fdf915ea620ff16
-
+// SENTRY_DSN should be provided by Xcode Cloud or other environment-specific
+// configuration at build time.
 SENTRY_DSN = $(SENTRY_DSN)
