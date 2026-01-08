@@ -33,6 +33,8 @@ struct DebugPanelView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     DebugPanelView(viewModel: DebugPanelViewModel(coordinator: DebugPanelViewCoordinatorMock(), fileManager: JournalFileManager()))
 }
+#endif
