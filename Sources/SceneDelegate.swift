@@ -8,6 +8,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private var serviceLocator: ServiceLocator!
     private var coordinator: RootCoordinator!
+    private var displayableEntityHasBeenDeletedTask: Task<Void, Never>?
+    private var detectedMotionShakeTask: Task<Void, Never>?
+    private var debugPanelHasActivatedTask: Task<Void, Never>?
+
+    deinit {
+        displayableEntityHasBeenDeletedTask?.cancel()
+        displayableEntityHasBeenDeletedTask = nil
+        detectedMotionShakeTask?.cancel()
+        detectedMotionShakeTask = nil
+        debugPanelHasActivatedTask?.cancel()
+        debugPanelHasActivatedTask = nil
+    }
 
     func scene(
         _ scene: UIScene,
@@ -34,9 +46,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         coordinator.start()
         window.makeKeyAndVisible()
         self.window = window
-        Task {
+        displayableEntityHasBeenDeletedTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in }) {
-                coordinator.start()
+                self?.coordinator.start()
             }
         }
         handleOpenURLContexts(connectionOptions.urlContexts)
@@ -44,13 +56,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private func setupDebugPanel() {
 #if DEBUG
-        Task { [weak self] in
+        detectedMotionShakeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
                 self?.coordinator.showDebugPanel()
             }
         }
 #endif
-        Task { [weak self] in
+        debugPanelHasActivatedTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
                 self?.coordinator.showDebugPanel()
             }

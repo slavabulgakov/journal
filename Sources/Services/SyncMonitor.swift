@@ -8,16 +8,14 @@ final class SyncMonitor: ObservableObject {
     private var monitoringTask: Task<Void, Error>?
 
     init() {
-        monitoringTask = Task {
-            await self.listenToSyncEvents()
-        }
+        listenToSyncEvents()
     }
 
     deinit {
         monitoringTask?.cancel()
     }
 
-    private func listenToSyncEvents() async {
+    private func listenToSyncEvents() {
         let notificationCenter = NotificationCenter.default
         let syncEventStream = notificationCenter.notifications(named: NSPersistentCloudKitContainer.eventChangedNotification)
             .compactMap { notification -> SyncEvent? in
@@ -27,16 +25,18 @@ final class SyncMonitor: ObservableObject {
                 return SyncEvent(from: cloudKitEvent)
             }
 
-        do {
-            for await event in syncEventStream {
-                try Task.checkCancellation()
-                processSyncEvent(event)
+        monitoringTask = Task { [weak self] in
+            do {
+                for await event in syncEventStream {
+                    try Task.checkCancellation()
+                    self?.processSyncEvent(event)
+                }
+            } catch is CancellationError {
+            } catch let error as JournalError {
+                log(error)
+            } catch {
+                log(.unexpected(originalError: error))
             }
-        } catch is CancellationError {
-        } catch let error as JournalError {
-            log(error)
-        } catch {
-            log(.unexpected(originalError: error))
         }
     }
 

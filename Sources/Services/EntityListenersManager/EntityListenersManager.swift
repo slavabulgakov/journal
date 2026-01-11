@@ -3,7 +3,7 @@ import Combine
 
 final class EntityListenersManager {
     private var listeners = [RefBox<(any EntityListener)?>]()
-    private var task: Task<Void, Never>?
+    private var managedObjectContextObjectsDidChangeTask: Task<Void, Never>?
 
     struct Changes {
         let updated: Set<NSManagedObject>
@@ -20,7 +20,7 @@ final class EntityListenersManager {
     @MainActor
     init(contextProvider: ContextProvider) {
         let viewContext = contextProvider.viewContext
-        task = Task { [weak self] in
+        managedObjectContextObjectsDidChangeTask = Task { [weak self] in
             for await changes in NotificationCenter.default.notifications(named: .NSManagedObjectContextObjectsDidChange, object: viewContext).map({ Changes($0) }) {
                 guard let self else { return }
                 let listeners = listeners.compactMap(\.value)
@@ -41,7 +41,7 @@ final class EntityListenersManager {
     }
 
     deinit {
-        task?.cancel()
+        managedObjectContextObjectsDidChangeTask?.cancel()
     }
 
     func add(listener: any EntityListener) -> AnyCancellable {

@@ -1,29 +1,35 @@
 import CoreData
 
 // Идею взял отсюда: https://fatbobman.com/en/posts/persistenthistorytracking/ и отсюда https://github.com/fatbobman/PersistentHistoryTrackingKit
-final class DataSyncer: Sendable {
+actor DataSyncer {
     private let currentAuthor: TransactionAuthor
     private let persistentContainer: NSPersistentContainer
-
     private let timestampManager: TimestampManager
     private let baseTimestampKey = "DataSyncer.lastHistoryToken"
     private var currentTimestampKey: String { makeTimestampKey(currentAuthor) }
+    private var persistentStoreRemoteChangeTask: Task<Void, Never>?
 
     init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer, timestampManager: TimestampManager) {
         self.currentAuthor = currentAuthor
         self.persistentContainer = persistentContainer
         self.timestampManager = timestampManager
-        for author in TransactionAuthor.allCases {
-            timestampManager.registerKey(makeTimestampKey(author))
+        Task {
+            await start()
         }
     }
 
-    @MainActor
-    func start() {
-        Task { [weak self] in
+    deinit {
+        persistentStoreRemoteChangeTask?.cancel()
+        persistentStoreRemoteChangeTask = nil
+    }
+
+    private func start() {
+        for author in TransactionAuthor.allCases {
+            timestampManager.registerKey(makeTimestampKey(author))
+        }
+        persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
-                guard let self else { return }
-                await process()
+                await self?.process()
             }
         }
     }
@@ -52,7 +58,7 @@ final class DataSyncer: Sendable {
         return transactions
     }
 
-    private func makeFetchHistoryChangeRequest(from date: Date) throws(JournalError) -> NSPersistentHistoryChangeRequest {
+    private nonisolated func makeFetchHistoryChangeRequest(from date: Date) throws(JournalError) -> NSPersistentHistoryChangeRequest {
         let historyChangeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: date)
         let fetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
         fetchRequest.predicate = makePredicateForAllAuthors(except: currentAuthor)
@@ -60,7 +66,7 @@ final class DataSyncer: Sendable {
         return historyChangeRequest
     }
 
-    private func makePredicateForAllAuthors(except currentAuthor: TransactionAuthor) -> NSPredicate {
+    private nonisolated func makePredicateForAllAuthors(except currentAuthor: TransactionAuthor) -> NSPredicate {
         let predicates = TransactionAuthor.allCases.filter { $0 != currentAuthor }
             .map { author in
                 NSPredicate(format: "%K = %@", #keyPath(NSPersistentHistoryTransaction.author), author.rawValue)

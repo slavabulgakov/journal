@@ -1,23 +1,28 @@
 import CoreData
 
-final class PersistentHistoryCleaner: Sendable {
+actor PersistentHistoryCleaner {
     private let timestampManager: TimestampManager
     private let persistentContainer: NSPersistentContainer
     private let currentAuthor: TransactionAuthor
+    private var persistentStoreRemoteChangeTask: Task<Void, Never>?
 
     init(_ currentAuthor: TransactionAuthor, persistentContainer: NSPersistentContainer, timestampManager: TimestampManager) {
         self.currentAuthor = currentAuthor
         self.persistentContainer = persistentContainer
         self.timestampManager = timestampManager
+        Task { await start() }
     }
 
-    @MainActor
-    func start() {
-        Task { [weak self] in
+    deinit {
+        persistentStoreRemoteChangeTask?.cancel()
+        persistentStoreRemoteChangeTask = nil
+    }
+
+    private func start() {
+        persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
-                guard let self else { return }
                 do throws(JournalError) {
-                    try await clean()
+                    try await self?.clean()
                 } catch {
                     log(error)
                 }
@@ -34,7 +39,7 @@ final class PersistentHistoryCleaner: Sendable {
         }
     }
 
-    private func makeDeleteHistoryChangeRequest(before date: Date) throws(JournalError) -> NSPersistentHistoryChangeRequest {
+    private nonisolated func makeDeleteHistoryChangeRequest(before date: Date) throws(JournalError) -> NSPersistentHistoryChangeRequest {
         let historyStoreRequest = NSPersistentHistoryChangeRequest.deleteHistory(before: date)
         let fetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
         fetchRequest.predicate = makePredicateForAllAuthors()
@@ -42,7 +47,7 @@ final class PersistentHistoryCleaner: Sendable {
         return historyStoreRequest
     }
 
-    private func makePredicateForAllAuthors() -> NSPredicate {
+    private nonisolated func makePredicateForAllAuthors() -> NSPredicate {
         let predicates = TransactionAuthor.allCases.map({ author in
             NSPredicate(format: "%K = %@", #keyPath(NSPersistentHistoryTransaction.author), author.rawValue)
         })

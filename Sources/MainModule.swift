@@ -22,11 +22,9 @@ struct MainModule: Module {
         sm.register(service: entityListenersManager)
 
         let dataSyncer = sm.make(factory: DataSyncer.init, parameters: currentAuthor)
-        dataSyncer.start()
         sm.register(service: dataSyncer)
 
         let persistentHistoryCleaner = sm.make(factory: PersistentHistoryCleaner.init, parameters: currentAuthor)
-        persistentHistoryCleaner.start()
         sm.register(service: persistentHistoryCleaner)
 
         sm.register { _ in TransformConfigHolder() }
