@@ -5,7 +5,7 @@ import CoreData
 @MainActor
 final class SyncMonitor: ObservableObject {
     @Published var isInProgress = false
-    private var monitoringTask: Task<Void, Error>?
+    private var monitoringTask: Task<Void, Never>?
 
     init() {
         listenToSyncEvents()
