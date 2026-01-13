@@ -16,7 +16,7 @@ final class ImportContentViewCoordinator: NSObject, ImportContentViewCoordinator
 
     func start() {
         container.presentationController?.delegate = self
-        container.isModalInPresentation = true
+        container.isModalInPresentation = true // don't remove this line until ticket [gz0qbvNJ] is complete
         viewController.present(container, animated: true)
     }
 

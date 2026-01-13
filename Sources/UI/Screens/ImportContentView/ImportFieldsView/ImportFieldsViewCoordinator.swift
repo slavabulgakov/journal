@@ -26,15 +26,14 @@ final class ImportFieldsViewCoordinator: ImportContentContainerCoordinator {
 extension ImportFieldsViewCoordinator: ImportFieldsViewCoordinatorProtocol {
     func showNotePicker(onFinish: @escaping (PickedNote) -> Void) {
         guard let container else { return }
-        if let coordinator = childCoordinators.lazy.compactMap({ $0 as? ImportContentNotePickerCoordinator }).first {
-            coordinator.showPicker()
-            return
-        }
-        let coordinator = ImportContentNotePickerCoordinator(container, serviceLocator: serviceLocator, onFinish: { [weak container, contentViewController] pickedEntity in
+        var coordinator: ImportContentNotePickerCoordinator!
+        coordinator = ImportContentNotePickerCoordinator(container, serviceLocator: serviceLocator, onFinish: { [weak self, contentViewController] pickedEntity in
             if let pickedEntity {
                 onFinish(pickedEntity)
             }
-            container?.bringSubviewToFront(contentViewController.view)
+            self?.container?.bringSubviewToFront(contentViewController.view)
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
         })
         childCoordinators.append(coordinator)
         coordinator.start()

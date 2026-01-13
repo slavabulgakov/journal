@@ -13,6 +13,7 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        isModalInPresentation = true // don't remove this line until ticket [gz0qbvNJ] is complete
         SentrySDK.start()
 
         let externalContent = ShareExternalContent(extensionContext)

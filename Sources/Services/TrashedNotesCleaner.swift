@@ -3,15 +3,21 @@ import UIKit
 final class TrashedNotesCleaner {
     private let contextProvider: ContextProvider
     private var backgroundTaskID: UIBackgroundTaskIdentifier?
+    private var didEnterBackgroundNotificationTask: Task<Void, Never>?
 
     @MainActor
     init(contextProvider: ContextProvider) {
         self.contextProvider = contextProvider
-        Task {
+        didEnterBackgroundNotificationTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in () }) {
-                await clean()
+                await self?.clean()
             }
         }
+    }
+
+    deinit {
+        didEnterBackgroundNotificationTask?.cancel()
+        didEnterBackgroundNotificationTask = nil
     }
 
     @MainActor
