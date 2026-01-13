@@ -4,11 +4,19 @@ import CoreData
 final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ImportContentContainerCoordinator {
     let serviceLocator: ServiceLocator
     let router = Router()
-    lazy var viewController: UIViewController = {
-        let vc = LoadingViewController(cancel: dismiss)
+    var viewController: UIViewController {
+        guard let actionLinkViewController else {
+            log(.unexpected(reason: "ActionLinkViewController is not set"))
+            return loadingViewController
+        }
+        return actionLinkViewController
+    }
+    var childCoordinators = [AnyObject]()
+    private lazy var loadingViewController: UIViewController = {
+        let vc = LoadingViewController(cancel: { [weak self] in self?.dismiss() })
         return UINavigationController(rootViewController: vc)
     }()
-    var childCoordinators = [AnyObject]()
+    private weak var actionLinkViewController: UIViewController?
     private let externalContent: ExternalContent
     private let contextProvider: ContextProvider
     private weak var container: ImportContentContainer?
@@ -30,17 +38,17 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
 
     func start() {
         Task {
-            let initialVC = viewController
-            container?.addContentViewController(vc: initialVC)
+            container?.addContentViewController(vc: loadingViewController)
             do throws(JournalError) {
-                viewController = try await makeActionLinkViewController()
+                let viewController = try await makeActionLinkViewController()
                 container?.addContentViewController(vc: viewController)
+                actionLinkViewController = viewController
             } catch {
                 container?.presentError(error) { [container] in
                     container?.dismiss(animated: true)
                 }
             }
-            container?.removeContentViewController(vc: initialVC)
+            container?.removeContentViewController(vc: loadingViewController)
         }
     }
 
