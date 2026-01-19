@@ -16,14 +16,6 @@ final class TimestampManager: Sendable {
         }
     }
 
-    func oldestTimestamp() -> Date? {
-        state.withLock { state in
-            let sevenDaysAgo = Date().addingTimeInterval(-7 * 24 * 60 * 60)
-            let timestamp = state.allKeys.compactMap { lastTimestamp(for: $0, state: state) }.min() ?? sevenDaysAgo
-            return max(timestamp, sevenDaysAgo)
-        }
-    }
-
     func lastTimestamp(for key: String) -> Date? {
         state.withLock { state in
             lastTimestamp(for: key, state: state)

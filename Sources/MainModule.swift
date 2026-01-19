@@ -24,9 +24,6 @@ struct MainModule: Module {
         let dataSyncer = sm.make(factory: DataSyncer.init, parameters: currentAuthor)
         sm.register(service: dataSyncer)
 
-        let persistentHistoryCleaner = sm.make(factory: PersistentHistoryCleaner.init, parameters: currentAuthor)
-        sm.register(service: persistentHistoryCleaner)
-
         sm.register { _ in TransformConfigHolder() }
         sm.register { _ in SyncMonitor() }
     }
