@@ -131,6 +131,7 @@
 		DE33180E2E25810200E57821 /* PickedNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE33180C2E25810200E57821 /* PickedNote.swift */; };
 		DE374E4E2EE6FCCE003C98FD /* String+normalized.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE374E4D2EE6FCCE003C98FD /* String+normalized.swift */; };
 		DE374E4F2EE6FCCE003C98FD /* String+normalized.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE374E4D2EE6FCCE003C98FD /* String+normalized.swift */; };
+		DE38D72C2F1E6D8F002FE395 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = DE38D72B2F1E6D8F002FE395 /* Sentry */; };
 		DE38F58D2C42FBAE007E5E7D /* TransformConfigViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE38F58C2C42FBAE007E5E7D /* TransformConfigViewModel.swift */; };
 		DE39BCAE2E0C826F00BF37D9 /* ActionLinkViewModel+State.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE39BCAD2E0C826F00BF37D9 /* ActionLinkViewModel+State.swift */; };
 		DE39BCAF2E0C826F00BF37D9 /* ActionLinkViewModel+State.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE39BCAD2E0C826F00BF37D9 /* ActionLinkViewModel+State.swift */; };
@@ -597,6 +598,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DE38D72C2F1E6D8F002FE395 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -671,6 +673,7 @@
 				DE79BCBD2C4BD2DB0008B98B /* ShareExtension */,
 				7692D2FF293D33D6003FCC13 /* Products */,
 				DEFACB4F2F0BE5E8006F1734 /* ci_scripts */,
+				DE38D72A2F1E6D8F002FE395 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -956,6 +959,13 @@
 				DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */,
 			);
 			path = ImportContentContainer;
+			sourceTree = "<group>";
+		};
+		DE38D72A2F1E6D8F002FE395 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		DE42CE1A2D8424A700596DC9 /* ServiceLocator */ = {
@@ -2120,6 +2130,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		DE38D72B2F1E6D8F002FE395 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
 		DEB3E6542F043AAD00FADEA8 /* Sentry */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
