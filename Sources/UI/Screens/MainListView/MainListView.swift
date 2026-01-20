@@ -2,20 +2,20 @@ import SwiftUI
 
 struct MainListView: View {
     @ObservedObject var viewModel: MainListViewModel
+    private var coordinator: MainListViewCoordinator
     @State private var filePickerIsShown = false
 
-    init(viewModel: MainListViewModel) {
+    init(viewModel: MainListViewModel, coordinator: MainListViewCoordinator) {
         self.viewModel = viewModel
+        self.coordinator = coordinator
     }
 
     var body: some View {
         List {
             Section {
-                ForEach(viewModel.items) {  item in
-                    Button(item.title, action: {
-                        viewModel.tap(item: item)
-                    })
-                }
+                Button("Folders", action: coordinator.showFoldersList)
+                Button("Action Links", action: coordinator.showActionLinks)
+                Button("Trash", action: coordinator.showTrash)
             }
             Section {
                 Menu {
