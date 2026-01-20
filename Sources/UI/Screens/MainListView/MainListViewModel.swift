@@ -5,9 +5,7 @@ import UIKit
 final class MainListViewModel: BaseViewModel {
     let appVersion: String
     @Published var hasPasteboardContent: Bool = false
-    private(set) var items = [MainListItem]()
     private let coordinator: MainListViewCoordinator
-    private var showCallbacks = [UUID: () -> Void]()
     private var supportedUTTypes: [UTType] {
         let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
         return requests.flatMap(\.types)
@@ -18,22 +16,9 @@ final class MainListViewModel: BaseViewModel {
         self.coordinator = coordinator
         appVersion = SystemInfo().appVersion
         super.init()
-        add(title: "Folders", show: coordinator.showFoldersList)
-        add(title: "Action Links", show: coordinator.showActionLinks)
-        add(title: "Trash", show: coordinator.showTrash)
 
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIPasteboard.changedNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIScene.willEnterForegroundNotification, object: nil)
-    }
-
-    private func add(title: String, show: @escaping () -> Void) {
-        let id = UUID()
-        items.append(MainListItem(id: id, title: title))
-        showCallbacks[id] = show
-    }
-
-    func tap(item: MainListItem) {
-        showCallbacks[item.id]?()
     }
 
     @MainActor

@@ -8,7 +8,7 @@ final class RootCoordinator {
     let window: UIWindow
     lazy var viewController: UIViewController = {
         let mainListViewModel = MainListViewModel(coordinator: self)
-        let mainListView = MainListView(viewModel: mainListViewModel)
+        let mainListView = MainListView(viewModel: mainListViewModel, coordinator: self)
         return router.makeViewController(content: mainListView, destination: { [weak self] screen in
             self?.destination(for: screen)
         })
