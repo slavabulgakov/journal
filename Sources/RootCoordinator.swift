@@ -45,13 +45,13 @@ final class RootCoordinator {
             serviceLocator.make(factory: FoldersListScreen.init, parameters: self)
         case .actionLinks:
             let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: self)
-            ActionLinksListView(viewModel: viewModel)
+            serviceLocator.make(factory: ActionLinksListView.init, parameters: viewModel)
         case .actionLink(let entity):
             let actionLink = entity.object(from: serviceLocator)
             serviceLocator.make(factory: ActionLinkView.init, parameters: .edit(actionLink), self)
         case .trash:
             let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: self)
-            TrashView(viewModel: viewModel)
+            serviceLocator.make(factory: TrashView.init, parameters: viewModel)
         case .notesList(let entity):
             let folder = entity.object(from: serviceLocator)
             serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))

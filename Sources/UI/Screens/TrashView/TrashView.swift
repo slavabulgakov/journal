@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TrashView: View {
     @ObservedObject var viewModel: TrashViewModel
+    @ObservedObject var syncMonitor: SyncMonitor
 
     var body: some View {
         ListView<TrashListItemView>(
@@ -13,6 +14,7 @@ struct TrashView: View {
             viewContext: viewModel.viewContext
         )
         .errorAlert(error: $viewModel.error)
+        .navigationTitle("Trash", isSyncing: syncMonitor.isInProgress)
         .modifier(SearchNotesModifier(factory: SearchTrashNotesFetchRequestFactory(), contextProvider: viewModel.contextProvider, onTapNote: viewModel.tap))
     }
 }

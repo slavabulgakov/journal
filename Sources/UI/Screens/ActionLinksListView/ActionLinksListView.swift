@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ActionLinksListView: View {
     @ObservedObject var viewModel: ActionLinksListViewModel
+    @ObservedObject var syncMonitor: SyncMonitor
 
     var body: some View {
         ListView<ActionLinkListItemView>(
@@ -20,6 +21,7 @@ struct ActionLinksListView: View {
                 }
             }
         })
+        .navigationTitle("Action Links", isSyncing: syncMonitor.isInProgress)
         .errorAlert(error: $viewModel.error)
     }
 }
