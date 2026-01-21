@@ -325,6 +325,8 @@
 		DEEFC7C42D85D781003F3BA6 /* ServiceLocator+Autowire.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE42CE1B2D84252700596DC9 /* ServiceLocator+Autowire.swift */; };
 		DEEFC7C62D862324003F3BA6 /* ServiceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEFC7C52D862324003F3BA6 /* ServiceManager.swift */; };
 		DEEFC7C72D862324003F3BA6 /* ServiceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEFC7C52D862324003F3BA6 /* ServiceManager.swift */; };
+		DEF06C6C2F211A94007BE085 /* EntityCountMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF06C6B2F211A94007BE085 /* EntityCountMonitor.swift */; };
+		DEF06C6D2F211A94007BE085 /* EntityCountMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF06C6B2F211A94007BE085 /* EntityCountMonitor.swift */; };
 		DEF095742D997A8C00B922AB /* DateFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF095732D997A8C00B922AB /* DateFormatter.swift */; };
 		DEF095752D997A8C00B922AB /* DateFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF095732D997A8C00B922AB /* DateFormatter.swift */; };
 		DEF13F6F2C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF13F6E2C67EE5E00DB4FA3 /* AttachmentContent.swift */; };
@@ -566,6 +568,7 @@
 		DEEF5D892C30B15D001D1871 /* EditFieldViewModelDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditFieldViewModelDelegate.swift; sourceTree = "<group>"; };
 		DEEF5D8B2C3182A9001D1871 /* String+Variables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Variables.swift"; sourceTree = "<group>"; };
 		DEEFC7C52D862324003F3BA6 /* ServiceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceManager.swift; sourceTree = "<group>"; };
+		DEF06C6B2F211A94007BE085 /* EntityCountMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityCountMonitor.swift; sourceTree = "<group>"; };
 		DEF095732D997A8C00B922AB /* DateFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateFormatter.swift; sourceTree = "<group>"; };
 		DEF13F6E2C67EE5E00DB4FA3 /* AttachmentContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentContent.swift; sourceTree = "<group>"; };
 		DEF41A2E2A50BE1300589C6B /* Attachment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Attachment.swift; sourceTree = "<group>"; };
@@ -606,6 +609,7 @@
 		764F8C842A24C4E20078F237 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				DEF06C6B2F211A94007BE085 /* EntityCountMonitor.swift */,
 				DE2EDD572EF3E71B00C1ADE2 /* SyncMonitor.swift */,
 				DEC929832ECCE0CD0067E1E2 /* TransformConfigHolder.swift */,
 				DED3FC902D90748C0045E9CE /* TimestampManager.swift */,
@@ -1625,6 +1629,7 @@
 				DE0B81472B8A085E009D0030 /* Sequence+Scheme.swift in Sources */,
 				DE126DD82BE0D2D200EFE479 /* FolderSettingsViewCoordinator.swift in Sources */,
 				DE2713C82BFB3CAF00C378DD /* NoteView.swift in Sources */,
+				DEF06C6D2F211A94007BE085 /* EntityCountMonitor.swift in Sources */,
 				DE2713B72BF9D31B00C378DD /* NoteViewModel+OpenNoteStrategy.swift in Sources */,
 				7697911329E2EB32004A9BEC /* ActionLinkViewModel+SchemeListItem.swift in Sources */,
 				DE2F4B292DC55793002235BD /* TransformViewCoordinator.swift in Sources */,
@@ -1661,6 +1666,7 @@
 				DEDE48752EA102E7003EBC2E /* ListViewHeader.swift in Sources */,
 				DE79BCD82C4BDDB90008B98B /* Managed.swift in Sources */,
 				DEA2F72B2DCE745C00D9C01F /* ExternalContent.swift in Sources */,
+				DEF06C6C2F211A94007BE085 /* EntityCountMonitor.swift in Sources */,
 				DE2FBEA22C4C03F500C14F90 /* Journal.xcdatamodeld in Sources */,
 				DE040C892DEDB16C00BD99F3 /* KeyboardPickerView.swift in Sources */,
 				DE42CE1C2D84252700596DC9 /* ServiceLocator+Autowire.swift in Sources */,
