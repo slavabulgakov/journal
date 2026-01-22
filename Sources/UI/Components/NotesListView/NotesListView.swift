@@ -3,6 +3,7 @@ import SwiftUI
 struct NotesListView: View {
     @StateObject var viewModel: NotesListViewModel
     @ObservedObject var syncMonitor: SyncMonitor
+    @StateObject var entityCountMonitor: EntityCountMonitor<Note>
 
     init(
         content: NotesListViewModel.Content,
@@ -20,6 +21,7 @@ struct NotesListView: View {
             contextProvider: contextProvider
         )
         _viewModel = StateObject(wrappedValue: vm)
+        _entityCountMonitor = StateObject(wrappedValue: EntityCountMonitor<Note>(fetchRequest: vm.makeFetchRequest(), viewContext: vm.viewContext))
         self.syncMonitor = syncMonitor
     }
 
@@ -32,7 +34,7 @@ struct NotesListView: View {
             onDelete: viewModel.delete,
             viewContext: viewModel.viewContext
         )
-        .navigationTitle(viewModel.title, isSyncing: syncMonitor.isInProgress)
+        .navigationTitle(viewModel.title, isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .errorAlert(error: $viewModel.error)
     }
 }

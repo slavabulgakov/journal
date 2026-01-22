@@ -4,6 +4,14 @@ struct FoldersListScreen: View {
     var coordinator: FoldersListScreenCoordinator
     var contextProvider: ContextProvider
     @ObservedObject var syncMonitor: SyncMonitor
+    @StateObject var entityCountMonitor: EntityCountMonitor<Folder>
+
+    init(coordinator: FoldersListScreenCoordinator, contextProvider: ContextProvider, syncMonitor: SyncMonitor) {
+        self.coordinator = coordinator
+        self.contextProvider = contextProvider
+        self.syncMonitor = syncMonitor
+        _entityCountMonitor = StateObject(wrappedValue: .init(fetchRequest: FoldersListView.makeFetchRequest(), viewContext: contextProvider.viewContext))
+    }
 
     var body: some View {
         FoldersListView(
@@ -27,7 +35,7 @@ struct FoldersListScreen: View {
                     })
             }
         })
-        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress)
+        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count + 2)
         .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.show))
     }
 }
