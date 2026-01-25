@@ -2,20 +2,17 @@ import CoreData
 
 @MainActor
 final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
-    private var fetchRequest: NSFetchRequest<Entity>
+    private var makeFetchRequest: () -> NSFetchRequest<Entity>
     private var persistentStoreRemoteChangeTask: Task<Void, Never>?
-    private let viewContext: NSManagedObjectContext
     private var lastTimestamp = Date.now
-    @Published var count: Int
+    private let persistentContainer: NSPersistentContainer
+    @Published var count: Int?
 
-    init(fetchRequest: NSFetchRequest<Entity>, viewContext: NSManagedObjectContext) {
-        self.fetchRequest = fetchRequest
-        self.viewContext = viewContext
-        do {
-            count = try Self.fetchCount(context: viewContext, request: fetchRequest)
-        } catch {
-            count = 0
-            log(error)
+    init(makeFetchRequest: @escaping () -> NSFetchRequest<Entity>, persistentContainer: NSPersistentContainer) {
+        self.makeFetchRequest = makeFetchRequest
+        self.persistentContainer = persistentContainer
+        Task {
+            await updateCount(forced: true)
         }
         start()
     }
@@ -28,53 +25,74 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     private func start() {
         persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
-                await self?.process()
+                await self?.updateCount(forced: false)
             }
         }
     }
 
-    private func process() async {
-        defer {
-            lastTimestamp = .now
-        }
+    private func updateCount(forced: Bool) async {
         do throws(JournalError) {
-            let transactions = try await fetch()
-            try updateCount(with: transactions)
+            if let c = try await fetchCount(forceFetch: forced) {
+                count = c
+            }
         } catch {
             log(error)
         }
     }
 
-    private func fetch() async throws(JournalError) -> [NSPersistentHistoryTransaction] {
+    private func fetchCount(forceFetch: Bool) async throws(JournalError) -> Int? {
         let lastTimestamp = lastTimestamp
-        let viewContext = viewContext
-        let transactions = try await viewContext.journal.perform { () throws(JournalError) in
-            let historyChangeRequest = try self.makeFetchHistoryChangeRequest(from: lastTimestamp)
-            let historyResult = try JournalError.wrap(viewContext.execute(historyChangeRequest)) as? NSPersistentHistoryResult
-            return historyResult?.result as? [NSPersistentHistoryTransaction] ?? []
+        self.lastTimestamp = .now
+        let backgroundContext = makeNewBackgroundContext()
+        return try await backgroundContext.journal.perform { () throws(JournalError) in
+            if forceFetch {
+                return try self.fetchCount(from: backgroundContext)
+            } else if try self.shouldFetchCount(backgroundContext: backgroundContext, after: lastTimestamp) {
+                return try self.fetchCount(from: backgroundContext)
+            }
+            return nil
         }
-        return transactions
     }
 
-    private func updateCount(with transactions: [NSPersistentHistoryTransaction]) throws(JournalError) {
+    private nonisolated func fetchCount(from backgroundContext: NSManagedObjectContext) throws(JournalError) -> Int {
+        let request = DispatchQueue.main.sync {
+            self.makeFetchRequest()
+        }
+        return try JournalError.wrap(backgroundContext.count(for: request))
+    }
+
+    private nonisolated func shouldFetchCount(backgroundContext: NSManagedObjectContext, after date: Date) throws(JournalError) -> Bool {
+        let transactions = try fetchTransactions(from: backgroundContext, after: date)
         for transaction in transactions {
             let changes = transaction.changes ?? []
             for change in changes {
                 if (change.changeType == .insert || change.changeType == .delete) && change.changedObjectID.entity.name == Entity.self.entity().name {
-                    count = try Self.fetchCount(context: viewContext, request: fetchRequest)
-                    return
+                    return true
                 }
             }
         }
+        return false
     }
 
-    private nonisolated func makeFetchHistoryChangeRequest(from date: Date) throws(JournalError) -> NSPersistentHistoryChangeRequest {
+    private nonisolated func fetchTransactions(from backgroundContext: NSManagedObjectContext, after date: Date) throws(JournalError) -> [NSPersistentHistoryTransaction] {
+        let historyChangeRequest = try self.makeFetchHistoryChangeRequest(after: date)
+        let historyResult = try JournalError.wrap(backgroundContext.execute(historyChangeRequest)) as? NSPersistentHistoryResult
+        return historyResult?.result as? [NSPersistentHistoryTransaction] ?? []
+    }
+
+    private nonisolated func makeFetchHistoryChangeRequest(after date: Date) throws(JournalError) -> NSPersistentHistoryChangeRequest {
         let historyChangeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: date)
         historyChangeRequest.fetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
         return historyChangeRequest
     }
 
-    private static func fetchCount(context: NSManagedObjectContext, request: NSFetchRequest<Entity>) throws(JournalError) -> Int {
-        try JournalError.wrap(context.count(for: request))
+    private nonisolated func makeNewBackgroundContext() -> NSManagedObjectContext {
+        // i created a context without an author because i use this created context only for reading, not writing.
+        // if i created it for writing, i would use an author.
+        let backgroundContext = persistentContainer.newBackgroundContext()
+
+        backgroundContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
+        backgroundContext.undoManager = nil
+        return backgroundContext
     }
 }

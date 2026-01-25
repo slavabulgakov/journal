@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreData
 
 enum ImportContentNotePicker {
     struct FoldersListScreen: View {
@@ -37,6 +38,7 @@ enum ImportContentNotePicker {
         var entityListenersManager: EntityListenersManager
         var contextProvider: ContextProvider
         var syncMonitor: SyncMonitor
+        var persistentContainer: NSPersistentContainer
 
         var body: some View {
             VStack {
@@ -46,7 +48,8 @@ enum ImportContentNotePicker {
                     onTap: coordinator.select,
                     entityListenersManager: entityListenersManager,
                     contextProvider: contextProvider,
-                    syncMonitor: syncMonitor
+                    syncMonitor: syncMonitor,
+                    persistentContainer: persistentContainer
                 )
                 .toolbar(content: {
                     ToolbarItem(placement: .navigationBarTrailing) {

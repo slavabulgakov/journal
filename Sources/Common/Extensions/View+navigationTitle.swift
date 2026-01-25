@@ -2,7 +2,7 @@ import SwiftUI
 
 extension View {
     @ViewBuilder
-    func navigationTitle(_ title: String, isSyncing: Bool, count: Int) -> some View {
+    func navigationTitle(_ title: String, isSyncing: Bool, count: Int?) -> some View {
         modifier(NavigationTitleAndSyncState(title: title, isSyncing: isSyncing, count: count))
     }
 }
@@ -10,7 +10,7 @@ extension View {
 private struct NavigationTitleAndSyncState: ViewModifier {
     var title: String
     var isSyncing: Bool
-    var count: Int
+    var count: Int?
     var stateString: String {
         isSyncing ? " (Syncing...)" : ""
     }
@@ -19,7 +19,7 @@ private struct NavigationTitleAndSyncState: ViewModifier {
         if #available(iOS 26, *) {
             content
                 .navigationTitle(title)
-                .navigationSubtitle("\(count) Items\(stateString)")
+                .navigationSubtitle("\(count, default: "－") items\(stateString)")
         } else {
             content.navigationTitle(title)
         }

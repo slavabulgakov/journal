@@ -1,14 +1,16 @@
 import SwiftUI
+import CoreData
 
 struct ActionLinksListView: View {
     @ObservedObject var viewModel: ActionLinksListViewModel
     @ObservedObject var syncMonitor: SyncMonitor
     @StateObject var entityCountMonitor: EntityCountMonitor<ActionLink>
 
-    init(viewModel: ActionLinksListViewModel, syncMonitor: SyncMonitor) {
+    init(viewModel: ActionLinksListViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
         self.viewModel = viewModel
         self.syncMonitor = syncMonitor
-        _entityCountMonitor = StateObject(wrappedValue: .init(fetchRequest: viewModel.makeFetchRequest(), viewContext: viewModel.viewContext))
+        let monitor = EntityCountMonitor(makeFetchRequest: viewModel.makeFetchRequest, persistentContainer: persistentContainer)
+        _entityCountMonitor = StateObject(wrappedValue: monitor)
     }
 
     var body: some View {

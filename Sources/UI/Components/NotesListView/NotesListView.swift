@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreData
 
 struct NotesListView: View {
     @StateObject var viewModel: NotesListViewModel
@@ -11,7 +12,8 @@ struct NotesListView: View {
         onTap: @escaping (Note) -> Void,
         entityListenersManager: EntityListenersManager,
         contextProvider: ContextProvider,
-        syncMonitor: SyncMonitor
+        syncMonitor: SyncMonitor,
+        persistentContainer: NSPersistentContainer
     ) {
         let vm = NotesListViewModel(
             content: content,
@@ -21,7 +23,8 @@ struct NotesListView: View {
             contextProvider: contextProvider
         )
         _viewModel = StateObject(wrappedValue: vm)
-        _entityCountMonitor = StateObject(wrappedValue: EntityCountMonitor<Note>(fetchRequest: vm.makeFetchRequest(), viewContext: vm.viewContext))
+        let monitor = EntityCountMonitor<Note>(makeFetchRequest: vm.makeFetchRequest, persistentContainer: persistentContainer)
+        _entityCountMonitor = StateObject(wrappedValue: monitor)
         self.syncMonitor = syncMonitor
     }
 
