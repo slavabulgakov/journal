@@ -55,6 +55,7 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     }
 
     private nonisolated func fetchCount(from backgroundContext: NSManagedObjectContext) throws(JournalError) -> Int {
+        assert2(!Thread.isMainThread, "This method must not be called from the main thread.")
         let request = DispatchQueue.main.sync {
             self.makeFetchRequest()
         }
