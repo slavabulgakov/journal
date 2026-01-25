@@ -19,7 +19,7 @@ private struct NavigationTitleAndSyncState: ViewModifier {
         if #available(iOS 26, *) {
             content
                 .navigationTitle(title)
-                .navigationSubtitle("\(count, default: "－") items\(stateString)")
+                .navigationSubtitle("\(count, default: "—") items\(stateString)")
         } else {
             content.navigationTitle(title)
         }
