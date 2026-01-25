@@ -194,7 +194,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             kinds.insert(.text(substring))
         }
         try kinds.formUnion(makeActionLinkFieldKinds(for: text))
-        try kinds.formUnion(makeActionLinkFieldKinds(for: resolvedLinks))
+        try kinds.formUnion(makeActionLinkFieldKinds(for: resolvedLinks.reversed()))
         kinds.formUnion(attachmentFieldKinds)
 
         // The code below appends the new fields to the end of the existing list and removes fields that are no longer present in the current text.
