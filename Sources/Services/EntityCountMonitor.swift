@@ -1,16 +1,16 @@
-import CoreData
+@preconcurrency import CoreData
 
 @MainActor
 final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
-    private var makeFetchRequest: () -> NSFetchRequest<Entity>
+    private let fetchRequest: NSFetchRequest<Entity>
     private var persistentStoreRemoteChangeTask: Task<Void, Never>?
     private var lastTimestamp = Date.now
     private let persistentContainer: NSPersistentContainer
     private let debouncer = Debouncer()
     @Published var count: Int?
 
-    init(makeFetchRequest: @escaping () -> NSFetchRequest<Entity>, persistentContainer: NSPersistentContainer) {
-        self.makeFetchRequest = makeFetchRequest
+    init(fetchRequest: NSFetchRequest<Entity>, persistentContainer: NSPersistentContainer) {
+        self.fetchRequest = fetchRequest
         self.persistentContainer = persistentContainer
         Task {
             await updateCount(forced: true)
@@ -47,22 +47,19 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
         let lastTimestamp = lastTimestamp
         self.lastTimestamp = .now
         let backgroundContext = makeNewBackgroundContext()
+        let fetchRequest = self.fetchRequest
         return try await backgroundContext.journal.perform { () throws(JournalError) in
             if forceFetch {
-                return try self.fetchCount(from: backgroundContext)
+                return try self.fetchCount(from: backgroundContext, for: fetchRequest)
             } else if try self.shouldFetchCount(backgroundContext: backgroundContext, after: lastTimestamp) {
-                return try self.fetchCount(from: backgroundContext)
+                return try self.fetchCount(from: backgroundContext, for: fetchRequest)
             }
             return nil
         }
     }
 
-    private nonisolated func fetchCount(from backgroundContext: NSManagedObjectContext) throws(JournalError) -> Int {
-        assert2(!Thread.isMainThread, "This method must not be called from the main thread.")
-        let request = DispatchQueue.main.sync {
-            self.makeFetchRequest()
-        }
-        return try JournalError.wrap(backgroundContext.count(for: request))
+    private nonisolated func fetchCount(from backgroundContext: NSManagedObjectContext, for fetchRequest: NSFetchRequest<Entity>) throws(JournalError) -> Int {
+        return try JournalError.wrap(backgroundContext.count(for: fetchRequest))
     }
 
     private nonisolated func shouldFetchCount(backgroundContext: NSManagedObjectContext, after date: Date) throws(JournalError) -> Bool {

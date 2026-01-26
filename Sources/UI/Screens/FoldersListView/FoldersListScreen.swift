@@ -11,7 +11,7 @@ struct FoldersListScreen: View {
         self.coordinator = coordinator
         self.contextProvider = contextProvider
         self.syncMonitor = syncMonitor
-        let monitor = EntityCountMonitor(makeFetchRequest: FoldersListView.makeFetchRequest, persistentContainer: persistentContainer)
+        let monitor = EntityCountMonitor(fetchRequest: FoldersListView.makeFetchRequest(), persistentContainer: persistentContainer)
         _entityCountMonitor = StateObject(wrappedValue: monitor)
     }
 
