@@ -37,7 +37,7 @@ struct FoldersListScreen: View {
                     })
             }
         })
-        // "+2" because we have two default folders: "All Notes", "Notes"
+        // If count exists, add 2 to account for the two default folders: "All Notes", "Notes"
         .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 2 }))
         .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.show))
     }
