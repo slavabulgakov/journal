@@ -6,6 +6,7 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     private var persistentStoreRemoteChangeTask: Task<Void, Never>?
     private var lastTimestamp = Date.now
     private let persistentContainer: NSPersistentContainer
+    private let debouncer = Debouncer()
     @Published var count: Int?
 
     init(makeFetchRequest: @escaping () -> NSFetchRequest<Entity>, persistentContainer: NSPersistentContainer) {
@@ -25,7 +26,9 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     private func start() {
         persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
-                await self?.updateCount(forced: false)
+                self?.debouncer.schedule(delay: .milliseconds(500)) { [weak self] in
+                    await self?.updateCount(forced: false)
+                }
             }
         }
     }
