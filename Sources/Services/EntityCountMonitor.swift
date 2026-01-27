@@ -7,6 +7,7 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     private var lastTimestamp = Date.now
     private let persistentContainer: NSPersistentContainer
     private var debouncerTask: Task<Void, Never>?
+    private let entityName = Entity.self.entity().name!
     @Published var count: Int?
 
     init(fetchRequest: NSFetchRequest<Entity>, persistentContainer: NSPersistentContainer) {
@@ -77,7 +78,7 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
         for transaction in transactions {
             let changes = transaction.changes ?? []
             for change in changes {
-                if (change.changeType == .insert || change.changeType == .delete) && change.changedObjectID.entity.name == Entity.self.entity().name {
+                if (change.changeType == .insert || change.changeType == .delete) && change.changedObjectID.entity.name == entityName {
                     return true
                 }
             }
