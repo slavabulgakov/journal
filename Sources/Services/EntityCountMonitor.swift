@@ -22,6 +22,8 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     deinit {
         persistentStoreRemoteChangeTask?.cancel()
         persistentStoreRemoteChangeTask = nil
+        debouncerTask?.cancel()
+        debouncerTask = nil
     }
 
     private func start() {
