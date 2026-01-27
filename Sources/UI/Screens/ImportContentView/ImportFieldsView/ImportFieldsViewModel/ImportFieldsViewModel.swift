@@ -82,6 +82,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         $fieldViewModels.map({ fieldViewModels in
             Publishers
                 .MergeMany(fieldViewModels.map({ $0.$selected }))
+                .receive(on: DispatchQueue.main)
         })
         .switchToLatest()
         .sink(receiveValue: { [weak self] _ in
