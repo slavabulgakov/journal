@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreData
 
 enum FolderTemplatePicker {
     struct FoldersListScreen: View {
@@ -29,6 +30,7 @@ enum FolderTemplatePicker {
         var entityListenersManager: EntityListenersManager
         var contextProvider: ContextProvider
         var syncMonitor: SyncMonitor
+        var persistentContainer: NSPersistentContainer
 
         var body: some View {
             NotesListView(
@@ -37,7 +39,8 @@ enum FolderTemplatePicker {
                 onTap: coordinator.select,
                 entityListenersManager: entityListenersManager,
                 contextProvider: contextProvider,
-                syncMonitor: syncMonitor
+                syncMonitor: syncMonitor,
+                persistentContainer: persistentContainer
             )
             .toolbar(content: {
                 ToolbarItem(placement: .navigationBarTrailing) {

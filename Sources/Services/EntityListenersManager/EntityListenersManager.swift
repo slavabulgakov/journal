@@ -1,4 +1,4 @@
-@preconcurrency import CoreData
+import CoreData
 import Combine
 
 final class EntityListenersManager {

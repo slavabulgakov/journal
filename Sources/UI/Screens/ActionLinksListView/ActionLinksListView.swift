@@ -1,8 +1,17 @@
 import SwiftUI
+import CoreData
 
 struct ActionLinksListView: View {
     @ObservedObject var viewModel: ActionLinksListViewModel
     @ObservedObject var syncMonitor: SyncMonitor
+    @StateObject var entityCountMonitor: EntityCountMonitor<ActionLink>
+
+    init(viewModel: ActionLinksListViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
+        self.viewModel = viewModel
+        self.syncMonitor = syncMonitor
+        let monitor = EntityCountMonitor(fetchRequest: viewModel.makeFetchRequest(), persistentContainer: persistentContainer)
+        _entityCountMonitor = StateObject(wrappedValue: monitor)
+    }
 
     var body: some View {
         ListView<ActionLinkListItemView>(
@@ -21,7 +30,7 @@ struct ActionLinksListView: View {
                 }
             }
         })
-        .navigationTitle("Action Links", isSyncing: syncMonitor.isInProgress)
+        .navigationTitle("Action Links", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .errorAlert(error: $viewModel.error)
     }
 }

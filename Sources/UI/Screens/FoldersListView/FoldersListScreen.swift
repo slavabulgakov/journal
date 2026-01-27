@@ -1,9 +1,19 @@
 import SwiftUI
+import CoreData
 
 struct FoldersListScreen: View {
     var coordinator: FoldersListScreenCoordinator
     var contextProvider: ContextProvider
     @ObservedObject var syncMonitor: SyncMonitor
+    @StateObject var entityCountMonitor: EntityCountMonitor<Folder>
+
+    init(coordinator: FoldersListScreenCoordinator, contextProvider: ContextProvider, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
+        self.coordinator = coordinator
+        self.contextProvider = contextProvider
+        self.syncMonitor = syncMonitor
+        let monitor = EntityCountMonitor(fetchRequest: FoldersListView.makeFetchRequest(), persistentContainer: persistentContainer)
+        _entityCountMonitor = StateObject(wrappedValue: monitor)
+    }
 
     var body: some View {
         FoldersListView(
@@ -27,7 +37,8 @@ struct FoldersListScreen: View {
                     })
             }
         })
-        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress)
+        // If count exists, add 2 to account for the two default folders: "All notes", "Notes"
+        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 2 }))
         .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.show))
     }
 }

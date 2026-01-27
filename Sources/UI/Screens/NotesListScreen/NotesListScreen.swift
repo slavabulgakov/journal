@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreData
 
 struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
     @State private var error: Error?
@@ -8,6 +9,7 @@ struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
     var entityListenersManager: EntityListenersManager
     var contextProvider: ContextProvider
     var syncMonitor: SyncMonitor
+    var persistentContainer: NSPersistentContainer
 
     var body: some View {
         NotesListView(
@@ -18,7 +20,8 @@ struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
             onTap: coordinator.show,
             entityListenersManager: entityListenersManager,
             contextProvider: contextProvider,
-            syncMonitor: syncMonitor
+            syncMonitor: syncMonitor,
+            persistentContainer: persistentContainer
         )
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {

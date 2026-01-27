@@ -10,7 +10,7 @@ struct FoldersListView: View {
 
     var body: some View {
         ListView<FolderListItemView>(
-            makeFetchRequest: makeFetchRequest,
+            makeFetchRequest: Self.makeFetchRequest,
             headers: headers,
             swipeAction: swipeAction,
             onTap: onTap,
@@ -20,7 +20,7 @@ struct FoldersListView: View {
         .errorAlert(error: $error)
     }
 
-    private func makeFetchRequest() -> NSFetchRequest<Folder> {
+    static func makeFetchRequest() -> NSFetchRequest<Folder> {
         Folder.makeDefaultFetchRequest()
     }
 

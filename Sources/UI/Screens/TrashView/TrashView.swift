@@ -1,8 +1,17 @@
 import SwiftUI
+import CoreData
 
 struct TrashView: View {
     @ObservedObject var viewModel: TrashViewModel
     @ObservedObject var syncMonitor: SyncMonitor
+    @StateObject var entityCountMonitor: EntityCountMonitor<Note>
+
+    init(viewModel: TrashViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
+        self.viewModel = viewModel
+        self.syncMonitor = syncMonitor
+        let monitor = EntityCountMonitor(fetchRequest: viewModel.makeFetchRequest(), persistentContainer: persistentContainer)
+        _entityCountMonitor = StateObject(wrappedValue: monitor)
+    }
 
     var body: some View {
         ListView<TrashListItemView>(
@@ -14,7 +23,7 @@ struct TrashView: View {
             viewContext: viewModel.viewContext
         )
         .errorAlert(error: $viewModel.error)
-        .navigationTitle("Trash", isSyncing: syncMonitor.isInProgress)
+        .navigationTitle("Trash", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .modifier(SearchNotesModifier(factory: SearchTrashNotesFetchRequestFactory(), contextProvider: viewModel.contextProvider, onTapNote: viewModel.tap))
     }
 }
