@@ -32,7 +32,7 @@ struct ImportFieldsView: View {
                 if viewModel.fieldViewModels.isEmpty {
                     Text("No fields found.")
                 } else {
-                    ForEach(viewModel.fieldViewModels, id: \.id) { field in
+                    ForEach(viewModel.reversedFieldViewModels, id: \.id) { field in
                         ImportFieldView(field: field)
                     }
                 }

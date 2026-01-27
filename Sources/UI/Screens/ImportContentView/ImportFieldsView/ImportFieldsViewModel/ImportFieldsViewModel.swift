@@ -61,6 +61,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             "New note"
         }
     }
+    var reversedFieldViewModels: [ImportFieldViewModel] { fieldViewModels.reversed() }
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
     private var cancellables = [AnyCancellable]()
     private var attachmentFieldKinds = [Field.Kind]()
