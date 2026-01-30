@@ -63,6 +63,7 @@ struct ImportFieldsView: View {
                     .textInputAutocapitalization(.never)
             }
         }
+        .scrollDismissesKeyboard(.interactively)
         .animation(.default, value: viewModel.needsCookieConsent)
         .toolbar(content: {
             ToolbarItem(placement: .confirmationAction) {
