@@ -38,7 +38,7 @@ struct MainListView: View {
                     .debugPanelGesture()
             })
         }
-        .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.importFromFile(_:))
+        .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: true, onCompletion: viewModel.importFromFile(_:))
         .navigationTitle("Menu")
         .errorAlert(error: $viewModel.error)
     }

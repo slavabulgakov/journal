@@ -55,13 +55,14 @@ final class MainListViewModel: BaseViewModel {
 
     func importFromFile(_ result: Result<[URL], Error>) {
         run { () throws(JournalError) in
-            var externalContentItems = [UTType: ExternalContentItem]()
-            let url = try JournalError.wrap(result.get()).first.unwrap()
+            var externalContentItems = [UTType: [ExternalContentItem]]()
+            let urls = try JournalError.wrap(result.get())
+            let url = try urls.first.unwrap()
             let uti = try url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType.unwrap()
             if uti.conforms(to: .fild) {
-                externalContentItems[.fild] = .fileURL(url)
+                externalContentItems[.fild] = [.fileURL(url)]
             } else {
-                externalContentItems[.fileURL] = .fileURL(url)
+                externalContentItems[.fileURL] = urls.map(ExternalContentItem.fileURL)
             }
             coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
