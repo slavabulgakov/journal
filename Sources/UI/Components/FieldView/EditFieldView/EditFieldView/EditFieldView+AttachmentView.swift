@@ -17,7 +17,6 @@ extension EditFieldView {
             }
         }
 
-        @available(iOS 16.0, *)
         @ViewBuilder
         private func makeButton(attachment: Attachment?) -> some View {
             Button {

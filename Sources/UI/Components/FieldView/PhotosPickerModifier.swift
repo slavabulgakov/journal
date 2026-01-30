@@ -2,7 +2,6 @@ import SwiftUI
 @preconcurrency import PhotosUI
 import Combine
 
-@available(iOS 16.0, *)
 struct PhotosPickerModifier: ViewModifier {
     @ObservedObject var viewModel: PhotosPickerModifierViewModel
     
@@ -12,7 +11,6 @@ struct PhotosPickerModifier: ViewModifier {
     }
 }
 
-@available(iOS 16.0, *)
 final class PhotosPickerModifierViewModel: ObservableObject {
     var photoPickerIsShown: Binding<Bool>
     @Published var item: PhotosPickerItem?
@@ -46,7 +44,6 @@ final class PhotosPickerModifierViewModel: ObservableObject {
     }
 }
 
-@available(iOS 16.0, *)
 extension View {
     func photosPicker(isPresented: Binding<Bool>, onCompletion: @MainActor @escaping (Result<AttachmentContent, JournalError>) -> Void) -> some View {
         modifier(PhotosPickerModifier(viewModel: PhotosPickerModifierViewModel(photoPickerIsShown: isPresented, completion: onCompletion)))
