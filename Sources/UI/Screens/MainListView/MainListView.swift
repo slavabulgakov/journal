@@ -4,6 +4,8 @@ struct MainListView: View {
     @ObservedObject var viewModel: MainListViewModel
     private var coordinator: MainListViewCoordinator
     @State private var filePickerIsShown = false
+    @State private var photoPickerIsShown = false
+    @State private var settingsAlertIsShown = false
 
     init(viewModel: MainListViewModel, coordinator: MainListViewCoordinator) {
         self.viewModel = viewModel
@@ -19,18 +21,27 @@ struct MainListView: View {
             }
             Section {
                 Menu {
-                    Button("File...", action: { filePickerIsShown.toggle() })
-                    Button("Text...", action: viewModel.importFromText)
-                        .onAppear(perform: viewModel.checkPasteboardContent)
-                    if viewModel.hasPasteboardContent {
-                        Button("Paste...", action: viewModel.importFromPasteboard)
+                    Section {
+                        Button("Files", action: { filePickerIsShown.toggle() })
+                        Button("Photos", action: {
+                            Task {
+                                if await requestGalleryAuthorizationIfNeeded() {
+                                    photoPickerIsShown.toggle()
+                                } else {
+                                    settingsAlertIsShown.toggle()
+                                }
+                            }
+                        })
+                        Button("From text", action: viewModel.importFromText)
+                            .onAppear(perform: viewModel.checkPasteboardContent)
+                        if viewModel.hasPasteboardContent {
+                            Button("From pasteboard", action: viewModel.importFromPasteboard)
+                        }
+                    } header: {
+                        Text("Import...")
                     }
                 } label: {
-                    HStack {
-                        Text("Import...")
-                        Spacer()
-                        Image(systemName: "square.and.arrow.down")
-                    }
+                    Text("Import...")
                 }
             }
             Section(content: {}, footer: {
@@ -39,6 +50,13 @@ struct MainListView: View {
             })
         }
         .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: true, onCompletion: viewModel.importFromFile(_:))
+        .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachments)
+        .alert("The gallery access required.", isPresented: $settingsAlertIsShown, actions: {
+            Button("Yes", action: openSettingsApp)
+            Button("No", role: .cancel, action: {})
+        }, message: {
+            Text("You have not given permission to access the gallery. To be able to use this function, you must reactivate the permission in your settings. Please note that the app will restart after changing the authorization and your previous entries will be lost. Do you want to go to the settings?")
+        })
         .navigationTitle("Menu")
         .errorAlert(error: $viewModel.error)
     }

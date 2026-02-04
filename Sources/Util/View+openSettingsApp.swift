@@ -1,6 +1,6 @@
-import UIKit
+import SwiftUI
 
-extension EditFieldViewModel.Kind.AttachmentViewModel {
+extension View {
     func openSettingsApp() {
         guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else { return }
         UIApplication.shared.open(settingsUrl)

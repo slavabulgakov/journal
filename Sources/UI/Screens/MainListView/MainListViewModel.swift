@@ -1,4 +1,5 @@
 import SwiftUI
+import Photos
 import UniformTypeIdentifiers
 import UIKit
 
@@ -63,6 +64,24 @@ final class MainListViewModel: BaseViewModel {
                 externalContentItems[.fild] = [.fileURL(url)]
             } else {
                 externalContentItems[.fileURL] = urls.map(ExternalContentItem.fileURL)
+            }
+            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
+        }
+    }
+
+    func addAttachments(_ result: Result<[AttachmentContent], JournalError>) {
+        run { () throws(JournalError) in
+            var externalContentItems = [UTType: [ExternalContentItem]]()
+            let attachments = try result.get()
+            for attachmentContent in attachments {
+                switch attachmentContent {
+                case .image(let image, let fileName):
+                    externalContentItems[.image, default: []].append(.image(image: image, fileName: fileName))
+                case .fileURL(let url):
+                    externalContentItems[.image, default: []].append(.fileURL(url))
+                case .data(let data, fileName: let fileName):
+                    externalContentItems[.data, default: []].append(.data(data, fileName: fileName))
+                }
             }
             coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
