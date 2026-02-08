@@ -78,7 +78,7 @@ final class MainListViewModel: BaseViewModel {
                 case .image(let image, let fileName):
                     externalContentItems[.image, default: []].append(.image(image: image, fileName: fileName))
                 case .fileURL(let url):
-                    externalContentItems[.image, default: []].append(.fileURL(url))
+                    externalContentItems[.fileURL, default: []].append(.fileURL(url))
                 case .data(let data, fileName: let fileName):
                     externalContentItems[.data, default: []].append(.data(data, fileName: fileName))
                 }
