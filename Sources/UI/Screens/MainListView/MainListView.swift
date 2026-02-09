@@ -1,9 +1,21 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct MainListView: View {
+    struct FilesPickerConfig {
+        var filesPickerIsShown = false
+        var allowsMultipleSelection = false
+        var allowedContentTypes = [UTType]()
+        static var files: Self {
+            .init(filesPickerIsShown: true, allowsMultipleSelection: true, allowedContentTypes: [.item])
+        }
+        static var actionLink: Self {
+            .init(filesPickerIsShown: true, allowsMultipleSelection: false, allowedContentTypes: [.fild])
+        }
+    }
     @ObservedObject var viewModel: MainListViewModel
     private var coordinator: MainListViewCoordinator
-    @State private var filePickerIsShown = false
+    @State private var filesPickerConfig = FilesPickerConfig()
     @State private var photoPickerIsShown = false
     @State private var settingsAlertIsShown = false
 
@@ -22,7 +34,8 @@ struct MainListView: View {
             Section {
                 Menu {
                     Section {
-                        Button("Files", action: { filePickerIsShown.toggle() })
+                        Button("Files", action: { filesPickerConfig = .files })
+                        Button("Action link", action: { filesPickerConfig = .actionLink })
                         Button("Photos", action: {
                             Task {
                                 if await requestGalleryAuthorizationIfNeeded() {
@@ -49,7 +62,6 @@ struct MainListView: View {
                     .debugPanelGesture()
             })
         }
-        .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: true, onCompletion: viewModel.importFromFile(_:))
         .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachments)
         .alert("Gallery access is required.", isPresented: $settingsAlertIsShown, actions: {
             Button("Yes", action: openSettingsApp)
@@ -59,5 +71,11 @@ struct MainListView: View {
         })
         .navigationTitle("Menu")
         .errorAlert(error: $viewModel.error)
+        .fileImporter(
+            isPresented: $filesPickerConfig.filesPickerIsShown,
+            allowedContentTypes: filesPickerConfig.allowedContentTypes,
+            allowsMultipleSelection: filesPickerConfig.allowsMultipleSelection,
+            onCompletion: viewModel.importFiles(_:)
+        )
     }
 }

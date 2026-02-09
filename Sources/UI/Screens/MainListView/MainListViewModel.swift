@@ -53,18 +53,24 @@ final class MainListViewModel: BaseViewModel {
         }
     }
 
-    func importFromFile(_ result: Result<[URL], Error>) {
+    func importFiles(_ result: Result<[URL], Error>) {
         run { () throws(JournalError) in
-            var externalContentItems = [UTType: [ExternalContentItem]]()
+            let urls = try JournalError.wrap(result.get())
+            let externalContentItems: [UTType: [ExternalContentItem]] = [.fileURL: urls.map(ExternalContentItem.fileURL)]
+            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
+        }
+    }
+
+    func importActionLink(_ result: Result<[URL], Error>) {
+        run { () throws(JournalError) in
             let urls = try JournalError.wrap(result.get())
             let url = try urls.first.unwrap()
             let uti = try url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType.unwrap()
             if uti.conforms(to: .fild) {
-                externalContentItems[.fild] = [.fileURL(url)]
+                coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
             } else {
-                externalContentItems[.fileURL] = urls.map(ExternalContentItem.fileURL)
+                throw JournalError.unexpected()
             }
-            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
     }
 
