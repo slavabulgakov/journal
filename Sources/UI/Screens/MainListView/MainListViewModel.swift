@@ -91,6 +91,7 @@ final class MainListViewModel: BaseViewModel {
                     externalContentItems[.data, default: []].append(.data(data, fileName: fileName))
                 }
             }
+            assert2(!externalContentItems.values.flatMap(\.self).isEmpty)
             coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
     }
