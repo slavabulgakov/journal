@@ -53,6 +53,7 @@ private struct MultiplePhotosPickerModifier: ViewModifier {
         content
             .photosPicker(isPresented: $photoPickerIsShown, selection: $items, photoLibrary: .shared())
             .onChange(of: items) { newValue in
+                guard newValue.count > 0 else { return }
                 Task {
                     await handleSelectionChange(items: newValue)
                     items.removeAll()
