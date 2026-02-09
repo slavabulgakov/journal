@@ -56,24 +56,30 @@ final class MainListViewModel: BaseViewModel {
         }
     }
 
-    func importFiles(_ result: Result<[URL], Error>) {
+    func importFiles(_ result: Result<[URL], Error>, isActionLink: Bool) {
         run { () throws(JournalError) in
-            let urls = try JournalError.wrap(result.get())
-            let externalContentItems: [UTType: [ExternalContentItem]] = [.fileURL: urls.map(ExternalContentItem.fileURL)]
-            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
+            if isActionLink {
+                try importActionLink(result)
+            } else {
+                try importAnyFiles(result: result)
+            }
         }
     }
 
-    func importActionLink(_ result: Result<[URL], Error>) {
-        run { () throws(JournalError) in
-            let urls = try JournalError.wrap(result.get())
-            let url = try urls.first.unwrap()
-            let uti = try url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType.unwrap()
-            if uti.conforms(to: .fild) {
-                coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
-            } else {
-                throw JournalError.unexpected()
-            }
+    private func importAnyFiles(result: Result<[URL], Error>) throws(JournalError) {
+        let urls = try JournalError.wrap(result.get())
+        let externalContentItems: [UTType: [ExternalContentItem]] = [.fileURL: urls.map(ExternalContentItem.fileURL)]
+        coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
+    }
+
+    private func importActionLink(_ result: Result<[URL], Error>) throws(JournalError) {
+        let urls = try JournalError.wrap(result.get())
+        let url = try urls.first.unwrap()
+        let uti = try url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType.unwrap()
+        if uti.conforms(to: .fild) {
+            coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
+        } else {
+            throw JournalError.unexpected()
         }
     }
 

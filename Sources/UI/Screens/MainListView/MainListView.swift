@@ -2,20 +2,19 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct MainListView: View {
-    struct FilesPickerConfig {
-        var filesPickerIsShown = false
-        var allowsMultipleSelection = false
-        var allowedContentTypes = [UTType]()
-        static var files: Self {
-            .init(filesPickerIsShown: true, allowsMultipleSelection: true, allowedContentTypes: [.item])
+    struct FilesPickerState {
+        var hasShown = false
+        var isActionLink = false
+        static var filesPickerHasShown: Self {
+            .init(hasShown: true, isActionLink: false)
         }
-        static var actionLink: Self {
-            .init(filesPickerIsShown: true, allowsMultipleSelection: false, allowedContentTypes: [.fild])
+        static var actionLinkPickerHasShown: Self {
+            .init(hasShown: true, isActionLink: true)
         }
     }
     @ObservedObject var viewModel: MainListViewModel
     private var coordinator: MainListViewCoordinator
-    @State private var filesPickerConfig = FilesPickerConfig()
+    @State private var filesPickerState = FilesPickerState()
     @State private var photoPickerIsShown = false
     @State private var settingsAlertIsShown = false
 
@@ -34,8 +33,8 @@ struct MainListView: View {
             Section {
                 Menu {
                     Section {
-                        Button("Files", action: { filesPickerConfig = .files })
-                        Button("Action link", action: { filesPickerConfig = .actionLink })
+                        Button("Files", action: { filesPickerState = .filesPickerHasShown })
+                        Button("Action link", action: { filesPickerState = .actionLinkPickerHasShown })
                         Button("Photos", action: {
                             Task {
                                 if await requestGalleryAuthorizationIfNeeded() {
@@ -72,10 +71,12 @@ struct MainListView: View {
         .navigationTitle("Menu")
         .errorAlert(error: $viewModel.error)
         .fileImporter(
-            isPresented: $filesPickerConfig.filesPickerIsShown,
-            allowedContentTypes: filesPickerConfig.allowedContentTypes,
-            allowsMultipleSelection: filesPickerConfig.allowsMultipleSelection,
-            onCompletion: viewModel.importFiles(_:)
+            isPresented: $filesPickerState.hasShown,
+            allowedContentTypes: filesPickerState.isActionLink ? [.fild] : [.item],
+            allowsMultipleSelection: filesPickerState.isActionLink ? false : true,
+            onCompletion: { result in
+                viewModel.importFiles(result, isActionLink: filesPickerState.isActionLink)
+            }
         )
     }
 }
