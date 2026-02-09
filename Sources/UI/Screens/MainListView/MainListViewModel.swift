@@ -30,7 +30,7 @@ final class MainListViewModel: BaseViewModel {
     func importFromPasteboard() {
         var externalContentItems = [UTType: ExternalContentItem]()
         let pasteboard = UIPasteboard.general
-        for type in supportedUTTypes {
+        loop: for type in supportedUTTypes {
             switch type {
             case .text:
                 if let string = pasteboard.string {
@@ -38,12 +38,15 @@ final class MainListViewModel: BaseViewModel {
                 }
             case .image:
                 if let image = pasteboard.image {
-                    externalContentItems[type] = .image(image: image, fileName: nil)
+                    let fileName = pasteboard.itemProviders.first?.suggestedName
+                    externalContentItems[type] = .image(image: image, fileName: fileName)
+                    break loop
                 }
-            case .fild:
+            case .fild, .data:
                 if let data = pasteboard.data(forPasteboardType: type.identifier) {
                     let fileName = pasteboard.itemProviders.first?.suggestedName ?? ""
                     externalContentItems[type] = .data(data, fileName: fileName)
+                    break loop
                 }
             default: break
             }
