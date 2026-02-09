@@ -51,7 +51,7 @@ struct MainListView: View {
         }
         .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: true, onCompletion: viewModel.importFromFile(_:))
         .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachments)
-        .alert("The gallery access required.", isPresented: $settingsAlertIsShown, actions: {
+        .alert("Gallery access is required.", isPresented: $settingsAlertIsShown, actions: {
             Button("Yes", action: openSettingsApp)
             Button("No", role: .cancel, action: {})
         }, message: {
