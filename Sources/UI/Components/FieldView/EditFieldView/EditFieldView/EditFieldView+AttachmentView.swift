@@ -43,7 +43,7 @@ extension EditFieldView {
             .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.addAttachment)
             .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachment)
             .fullScreenCover(isPresented: $cameraIsShown, content: { ImagePicker(completion: viewModel.addAttachment).ignoresSafeArea(.all) })
-            .alert("The gallery access required.", isPresented: $settingsAlertIsShown, actions: {
+            .alert("Gallery access is required.", isPresented: $settingsAlertIsShown, actions: {
                 Button("Yes", action: openSettingsApp)
                 Button("No", role: .cancel, action: {})
             }, message: {
