@@ -44,7 +44,7 @@ private final class PhotosPickerModifierViewModel: ObservableObject {
     }
 }
 
-private struct MutiplePhotosPickerModifier: ViewModifier {
+private struct MultiplePhotosPickerModifier: ViewModifier {
     @State var items = [PhotosPickerItem]()
     @Binding var photoPickerIsShown: Bool
     var completion: (Result<[AttachmentContent], JournalError>) -> Void
@@ -93,6 +93,6 @@ extension View {
     }
 
     func photosPicker(isPresented: Binding<Bool>, onCompletion: @escaping (Result<[AttachmentContent], JournalError>) -> Void) -> some View {
-        modifier(MutiplePhotosPickerModifier(photoPickerIsShown: isPresented, completion: onCompletion))
+        modifier(MultiplePhotosPickerModifier(photoPickerIsShown: isPresented, completion: onCompletion))
     }
 }
