@@ -38,7 +38,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         #endif
         setupDebugPanel()
-
+        configureShortcutItems()
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         let window = JournalWindow(windowScene: windowScene)
@@ -57,13 +57,24 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
     }
 
+    private func configureShortcutItems() {
+        let pasteImport = UIApplicationShortcutItem(
+            type: ShortcutItemType.pasteboardAndImport.rawValue,
+            localizedTitle: "Paste and import",
+            localizedSubtitle: nil,
+            icon: UIApplicationShortcutIcon(systemImageName: "document.on.clipboard"),
+            userInfo: nil
+        )
+        UIApplication.shared.shortcutItems = [pasteImport]
+    }
+
     func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
         let handled = handleShortcut(shortcutItem)
         completionHandler(handled)
     }
 
     private func handleShortcut(_ shortcutItem: UIApplicationShortcutItem) -> Bool {
-        if shortcutItem.type == "PasteboardAction" {
+        if shortcutItem.type == ShortcutItemType.pasteboardAndImport.rawValue {
             NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
             return true
         }
@@ -160,4 +171,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             window?.rootViewController?.presentError(error)
         }
     }
+}
+
+enum ShortcutItemType: String {
+    case pasteboardAndImport = "com.slavabulgakov.fild.pasteAndImport"
 }
