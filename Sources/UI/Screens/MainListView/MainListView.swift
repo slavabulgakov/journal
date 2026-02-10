@@ -48,6 +48,7 @@ struct MainListView: View {
                                 }
                             }
                         })
+                        Button("From camera") { viewModel.importPhotoFromCamera() }
                         Button("From text", action: viewModel.importFromText)
                             .onAppear(perform: viewModel.checkPasteboardContent)
                         if viewModel.hasPasteboardContent {
@@ -67,6 +68,12 @@ struct MainListView: View {
         }
         .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachments)
         .galleryAccessAlert(isPresented: $settingsAlertIsShown)
+        .fullScreenCover(
+            isPresented: $viewModel.cameraIsShown,
+            content: { ImagePicker(completion: { result in
+                viewModel.addAttachments(result.map({ [$0] }))
+            }).ignoresSafeArea(.all) }
+        )
         .navigationTitle("Menu")
         .errorAlert(error: $viewModel.error)
         .fileImporter(

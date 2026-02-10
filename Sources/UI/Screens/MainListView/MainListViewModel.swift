@@ -5,6 +5,7 @@ import UIKit
 final class MainListViewModel: BaseViewModel {
     let appVersion: String
     @Published var hasPasteboardContent: Bool = false
+    @Published var cameraIsShown = false
     private let coordinator: MainListViewCoordinator
     private var supportedUTTypes: [UTType] {
         let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
@@ -19,10 +20,15 @@ final class MainListViewModel: BaseViewModel {
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIPasteboard.changedNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIScene.willEnterForegroundNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(importFromPasteboard), name: .importFromPasteboardActivated, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(importPhotoFromCamera), name: .importPhotoFromCameraActivated, object: nil)
     }
 
     func importFromText() {
         coordinator.showImportContentView(EmptyExternalContent())
+    }
+
+    @objc func importPhotoFromCamera() {
+        cameraIsShown = true
     }
 
     @objc func importFromPasteboard() {

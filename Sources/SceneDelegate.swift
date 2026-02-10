@@ -62,10 +62,17 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             type: ShortcutItemType.pasteboardAndImport.rawValue,
             localizedTitle: "Paste and import",
             localizedSubtitle: nil,
-            icon: UIApplicationShortcutIcon(systemImageName: "document.on.clipboard"),
+            icon: .init(systemImageName: "document.on.clipboard"),
             userInfo: nil
         )
-        UIApplication.shared.shortcutItems = [pasteImport]
+        let cameraImport = UIApplicationShortcutItem(
+            type: ShortcutItemType.cameraImport.rawValue,
+            localizedTitle: "Camera import",
+            localizedSubtitle: nil,
+            icon: .init(type: .capturePhoto),
+            userInfo: nil
+        )
+        UIApplication.shared.shortcutItems = [cameraImport, pasteImport]
     }
 
     func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
@@ -74,11 +81,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private func handleShortcut(_ shortcutItem: UIApplicationShortcutItem) -> Bool {
-        if shortcutItem.type == ShortcutItemType.pasteboardAndImport.rawValue {
+        guard let item = ShortcutItemType(rawValue: shortcutItem.type) else {
+            log(.unexpected())
+            return false
+        }
+        switch item {
+        case .pasteboardAndImport:
             NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
             return true
+        case .cameraImport:
+            NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
+            return true
         }
-        return false
     }
 
     private func setupDebugPanel() {
@@ -175,4 +189,5 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 enum ShortcutItemType: String {
     case pasteboardAndImport = "com.slavabulgakov.fild.pasteAndImport"
+    case cameraImport = "com.slavabulgakov.fild.cameraImport"
 }
