@@ -41,8 +41,7 @@ final class MainListViewModel: BaseViewModel {
                     break loop
                 }
             case .fild, .data:
-                if let data = pasteboard.data(forPasteboardType: type.identifier) {
-                    let fileName = pasteboard.itemProviders.first?.suggestedName ?? ""
+                if let data = pasteboard.data(forPasteboardType: type.identifier), let fileName = pasteboard.itemProviders.first?.suggestedName {
                     externalContentItems[type] = .data(data, fileName: fileName)
                     break loop
                 }
