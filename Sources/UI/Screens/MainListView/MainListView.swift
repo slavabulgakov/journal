@@ -68,12 +68,9 @@ struct MainListView: View {
         }
         .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachments)
         .galleryAccessAlert(isPresented: $settingsAlertIsShown)
-        .fullScreenCover(
-            isPresented: $viewModel.cameraIsShown,
-            content: { ImagePicker(completion: { result in
-                viewModel.addAttachments(result.map({ [$0] }))
-            }).ignoresSafeArea(.all) }
-        )
+        .camera(isPresented: $viewModel.cameraIsShown, completion: { result in
+            viewModel.addAttachments(result.map({ [$0] }))
+        })
         .navigationTitle("Menu")
         .errorAlert(error: $viewModel.error)
         .fileImporter(
