@@ -1,7 +1,7 @@
 import UniformTypeIdentifiers
 
 struct FilesRequest: ExternalContentRequest {
-    let types: [UTType] = [.image, .movie, .fileURL]
+    let types: [UTType] = [.image, .movie, .fileURL, .data]
     let excludedTypes = [UTType]()
 
     func makeResponse(from items: [ExternalContentItem]) -> [AttachmentContent] {

@@ -1,9 +1,26 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct MainListView: View {
+    struct FilesPickerState {
+        var isPresented = false
+        var isActionLink = false
+
+        mutating func presentFilesPicker() {
+            isActionLink = false
+            isPresented = true
+        }
+
+        mutating func presentActionLinkPicker() {
+            isActionLink = true
+            isPresented = true
+        }
+    }
     @ObservedObject var viewModel: MainListViewModel
     private var coordinator: MainListViewCoordinator
-    @State private var filePickerIsShown = false
+    @State private var filesPickerState = FilesPickerState()
+    @State private var photoPickerIsShown = false
+    @State private var settingsAlertIsShown = false
 
     init(viewModel: MainListViewModel, coordinator: MainListViewCoordinator) {
         self.viewModel = viewModel
@@ -19,18 +36,28 @@ struct MainListView: View {
             }
             Section {
                 Menu {
-                    Button("File...", action: { filePickerIsShown.toggle() })
-                    Button("Text...", action: viewModel.importFromText)
-                        .onAppear(perform: viewModel.checkPasteboardContent)
-                    if viewModel.hasPasteboardContent {
-                        Button("Paste...", action: viewModel.importFromPasteboard)
+                    Section {
+                        Button("Files", action: { filesPickerState.presentFilesPicker() })
+                        Button("Action link", action: { filesPickerState.presentActionLinkPicker() })
+                        Button("Photos", action: {
+                            Task {
+                                if await requestGalleryAuthorizationIfNeeded() {
+                                    photoPickerIsShown.toggle()
+                                } else {
+                                    settingsAlertIsShown.toggle()
+                                }
+                            }
+                        })
+                        Button("From text", action: viewModel.importFromText)
+                            .onAppear(perform: viewModel.checkPasteboardContent)
+                        if viewModel.hasPasteboardContent {
+                            Button("From pasteboard", action: viewModel.importFromPasteboard)
+                        }
+                    } header: {
+                        Text("Import...")
                     }
                 } label: {
-                    HStack {
-                        Text("Import...")
-                        Spacer()
-                        Image(systemName: "square.and.arrow.down")
-                    }
+                    Text("Import...")
                 }
             }
             Section(content: {}, footer: {
@@ -38,8 +65,17 @@ struct MainListView: View {
                     .debugPanelGesture()
             })
         }
-        .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.importFromFile(_:))
+        .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachments)
+        .galleryAccessAlert(isPresented: $settingsAlertIsShown)
         .navigationTitle("Menu")
         .errorAlert(error: $viewModel.error)
+        .fileImporter(
+            isPresented: $filesPickerState.isPresented,
+            allowedContentTypes: filesPickerState.isActionLink ? [.fild] : [.item],
+            allowsMultipleSelection: filesPickerState.isActionLink ? false : true,
+            onCompletion: { result in
+                viewModel.importFiles(result, isActionLink: filesPickerState.isActionLink)
+            }
+        )
     }
 }

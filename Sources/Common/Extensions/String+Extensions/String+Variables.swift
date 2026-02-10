@@ -18,7 +18,6 @@ extension String {
         newVariables(pattern: pattern)
     }
 
-    @available(iOS 16.0, *)
     private func newVariables(pattern: String) -> Set<String> {
         let regex = try! Regex(pattern)
         return Set(matches(of: regex).map({ String(self[$0.range]) }))

@@ -30,7 +30,7 @@ final class MainListViewModel: BaseViewModel {
     func importFromPasteboard() {
         var externalContentItems = [UTType: ExternalContentItem]()
         let pasteboard = UIPasteboard.general
-        for type in supportedUTTypes {
+        loop: for type in supportedUTTypes {
             switch type {
             case .text:
                 if let string = pasteboard.string {
@@ -38,12 +38,15 @@ final class MainListViewModel: BaseViewModel {
                 }
             case .image:
                 if let image = pasteboard.image {
-                    externalContentItems[type] = .image(image: image, fileName: nil)
+                    let fileName = pasteboard.itemProviders.first?.suggestedName
+                    externalContentItems[type] = .image(image: image, fileName: fileName)
+                    break loop
                 }
-            case .fild:
+            case .fild, .data:
                 if let data = pasteboard.data(forPasteboardType: type.identifier) {
                     let fileName = pasteboard.itemProviders.first?.suggestedName ?? ""
                     externalContentItems[type] = .data(data, fileName: fileName)
+                    break loop
                 }
             default: break
             }
@@ -53,16 +56,48 @@ final class MainListViewModel: BaseViewModel {
         }
     }
 
-    func importFromFile(_ result: Result<[URL], Error>) {
+    func importFiles(_ result: Result<[URL], Error>, isActionLink: Bool) {
         run { () throws(JournalError) in
-            var externalContentItems = [UTType: ExternalContentItem]()
-            let url = try JournalError.wrap(result.get()).first.unwrap()
-            let uti = try url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType.unwrap()
-            if uti.conforms(to: .fild) {
-                externalContentItems[.fild] = .fileURL(url)
+            if isActionLink {
+                try importActionLink(result)
             } else {
-                externalContentItems[.fileURL] = .fileURL(url)
+                try importAnyFiles(result: result)
             }
+        }
+    }
+
+    private func importAnyFiles(result: Result<[URL], Error>) throws(JournalError) {
+        let urls = try JournalError.wrap(result.get())
+        let externalContentItems: [UTType: [ExternalContentItem]] = [.fileURL: urls.map(ExternalContentItem.fileURL)]
+        coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
+    }
+
+    private func importActionLink(_ result: Result<[URL], Error>) throws(JournalError) {
+        let urls = try JournalError.wrap(result.get())
+        let url = try urls.first.unwrap()
+        let uti = try url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType.unwrap()
+        if uti.conforms(to: .fild) {
+            coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
+        } else {
+            throw JournalError.unexpected()
+        }
+    }
+
+    func addAttachments(_ result: Result<[AttachmentContent], JournalError>) {
+        run { () throws(JournalError) in
+            var externalContentItems = [UTType: [ExternalContentItem]]()
+            let attachments = try result.get()
+            for attachmentContent in attachments {
+                switch attachmentContent {
+                case .image(let image, let fileName):
+                    externalContentItems[.image, default: []].append(.image(image: image, fileName: fileName))
+                case .fileURL(let url):
+                    externalContentItems[.fileURL, default: []].append(.fileURL(url))
+                case .data(let data, fileName: let fileName):
+                    externalContentItems[.data, default: []].append(.data(data, fileName: fileName))
+                }
+            }
+            assert2(!externalContentItems.values.flatMap(\.self).isEmpty)
             coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
     }
