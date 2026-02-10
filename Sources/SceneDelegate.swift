@@ -52,6 +52,22 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
         handleOpenURLContexts(connectionOptions.urlContexts)
+        if let shortcutItem = connectionOptions.shortcutItem {
+            _ = handleShortcut(shortcutItem)
+        }
+    }
+
+    func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        let handled = handleShortcut(shortcutItem)
+        completionHandler(handled)
+    }
+
+    private func handleShortcut(_ shortcutItem: UIApplicationShortcutItem) -> Bool {
+        if shortcutItem.type == "PasteboardAction" {
+            NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
+            return true
+        }
+        return false
     }
 
     private func setupDebugPanel() {

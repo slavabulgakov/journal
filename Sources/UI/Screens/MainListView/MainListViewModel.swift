@@ -11,7 +11,6 @@ final class MainListViewModel: BaseViewModel {
         return requests.flatMap(\.types)
     }
 
-    @MainActor
     init(coordinator: MainListViewCoordinator) {
         self.coordinator = coordinator
         appVersion = SystemInfo().appVersion
@@ -19,15 +18,14 @@ final class MainListViewModel: BaseViewModel {
 
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIPasteboard.changedNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIScene.willEnterForegroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(importFromPasteboard), name: .importFromPasteboardActivated, object: nil)
     }
 
-    @MainActor
     func importFromText() {
         coordinator.showImportContentView(EmptyExternalContent())
     }
 
-    @MainActor
-    func importFromPasteboard() {
+    @objc func importFromPasteboard() {
         var externalContentItems = [UTType: ExternalContentItem]()
         let pasteboard = UIPasteboard.general
         loop: for type in supportedUTTypes {
@@ -102,7 +100,6 @@ final class MainListViewModel: BaseViewModel {
         }
     }
 
-    @MainActor
     @objc
     func checkPasteboardContent() {
         hasPasteboardContent = UIPasteboard.general.contains(pasteboardTypes: supportedUTTypes.map(\.identifier))

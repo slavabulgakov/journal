@@ -4,4 +4,5 @@ extension NSNotification.Name {
     static let displayableEntityHasBeenDeleted = NSNotification.Name(rawValue: "\(Bundle.main.bundleIdentifier ?? "").reset")
     static let detectedMotionShake = NSNotification.Name(rawValue: "\(Bundle.main.bundleIdentifier ?? "").motionShake")
     static let debugPanelHasActivated = NSNotification.Name(rawValue: "\(Bundle.main.bundleIdentifier ?? "").debugPanelHasActivated")
+    static let importFromPasteboardActivated = NSNotification.Name(rawValue: "\(Bundle.main.bundleIdentifier ?? "").importFromPasteboardActivated")
 }
