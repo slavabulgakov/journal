@@ -3,13 +3,17 @@ import UniformTypeIdentifiers
 
 struct MainListView: View {
     struct FilesPickerState {
-        var hasShown = false
+        var isPresented = false
         var isActionLink = false
-        static var filesPickerHasShown: Self {
-            .init(hasShown: true, isActionLink: false)
+
+        mutating func presentFilesPicker() {
+            isActionLink = false
+            isPresented = true
         }
-        static var actionLinkPickerHasShown: Self {
-            .init(hasShown: true, isActionLink: true)
+
+        mutating func presentActionLinkPicker() {
+            isActionLink = true
+            isPresented = true
         }
     }
     @ObservedObject var viewModel: MainListViewModel
@@ -33,8 +37,8 @@ struct MainListView: View {
             Section {
                 Menu {
                     Section {
-                        Button("Files", action: { filesPickerState = .filesPickerHasShown })
-                        Button("Action link", action: { filesPickerState = .actionLinkPickerHasShown })
+                        Button("Files", action: { filesPickerState.presentFilesPicker() })
+                        Button("Action link", action: { filesPickerState.presentActionLinkPicker() })
                         Button("Photos", action: {
                             Task {
                                 if await requestGalleryAuthorizationIfNeeded() {
@@ -66,7 +70,7 @@ struct MainListView: View {
         .navigationTitle("Menu")
         .errorAlert(error: $viewModel.error)
         .fileImporter(
-            isPresented: $filesPickerState.hasShown,
+            isPresented: $filesPickerState.isPresented,
             allowedContentTypes: filesPickerState.isActionLink ? [.fild] : [.item],
             allowsMultipleSelection: filesPickerState.isActionLink ? false : true,
             onCompletion: { result in
