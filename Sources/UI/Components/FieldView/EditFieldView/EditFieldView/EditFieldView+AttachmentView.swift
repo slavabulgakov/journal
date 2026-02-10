@@ -36,8 +36,10 @@ extension EditFieldView {
                         }
                     }
                 }
-                Button("Camera...") {
-                    cameraIsShown.toggle()
+                if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                    Button("Camera...") {
+                        cameraIsShown.toggle()
+                    }
                 }
             }
             .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.addAttachment)

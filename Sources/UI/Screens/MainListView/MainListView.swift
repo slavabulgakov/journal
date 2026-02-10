@@ -48,7 +48,9 @@ struct MainListView: View {
                                 }
                             }
                         })
-                        Button("From camera") { viewModel.importPhotoFromCamera() }
+                        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                            Button("From camera") { viewModel.importPhotoFromCamera() }
+                        }
                         Button("From text", action: viewModel.importFromText)
                             .onAppear(perform: viewModel.checkPasteboardContent)
                         if viewModel.hasPasteboardContent {

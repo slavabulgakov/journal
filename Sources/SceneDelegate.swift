@@ -58,21 +58,25 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private func configureShortcutItems() {
-        let pasteImport = UIApplicationShortcutItem(
-            type: ShortcutItemType.pasteboardAndImport.rawValue,
-            localizedTitle: "Paste and import",
-            localizedSubtitle: nil,
-            icon: .init(systemImageName: "document.on.clipboard"),
-            userInfo: nil
-        )
-        let cameraImport = UIApplicationShortcutItem(
-            type: ShortcutItemType.cameraImport.rawValue,
-            localizedTitle: "Camera import",
-            localizedSubtitle: nil,
-            icon: .init(type: .capturePhoto),
-            userInfo: nil
-        )
-        UIApplication.shared.shortcutItems = [cameraImport, pasteImport]
+        var shortcutItems: [UIApplicationShortcutItem] = [
+            .init(
+                type: ShortcutItemType.pasteboardAndImport.rawValue,
+                localizedTitle: "Paste and import",
+                localizedSubtitle: nil,
+                icon: .init(systemImageName: "document.on.clipboard"),
+                userInfo: nil
+            )
+        ]
+        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+            shortcutItems.append(.init(
+                type: ShortcutItemType.camera.rawValue,
+                localizedTitle: "Camera",
+                localizedSubtitle: nil,
+                icon: .init(type: .capturePhoto),
+                userInfo: nil
+            ))
+        }
+        UIApplication.shared.shortcutItems = shortcutItems
     }
 
     func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
@@ -89,7 +93,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         case .pasteboardAndImport:
             NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
             return true
-        case .cameraImport:
+        case .camera:
             NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
             return true
         }
@@ -189,5 +193,5 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 enum ShortcutItemType: String {
     case pasteboardAndImport = "com.slavabulgakov.fild.pasteAndImport"
-    case cameraImport = "com.slavabulgakov.fild.cameraImport"
+    case camera = "com.slavabulgakov.fild.camera"
 }
