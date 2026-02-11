@@ -14,8 +14,11 @@ extension View {
                 }
             )
         } else {
-            alert("Camera not available", isPresented: isPresented) {
-                Button("Close", action: {})
+            task(id: isPresented.wrappedValue) {
+                if isPresented.wrappedValue {
+                    isPresented.wrappedValue = false
+                    completion(.failure(.expected(localizedDescription: "Camera not available")))
+                }
             }
         }
     }
