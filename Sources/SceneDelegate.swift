@@ -38,7 +38,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         #endif
         setupDebugPanel()
-        configureShortcutItems()
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         let window = JournalWindow(windowScene: windowScene)
@@ -55,6 +54,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let shortcutItem = connectionOptions.shortcutItem {
             _ = handleShortcut(shortcutItem)
         }
+    }
+
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        configureShortcutItems()
     }
 
     private func configureShortcutItems() {
@@ -94,6 +97,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
             return true
         case .camera:
+            coordinator.navigateToMainListScreen()
             NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
             return true
         }

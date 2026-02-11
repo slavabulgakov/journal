@@ -28,6 +28,10 @@ final class RootCoordinator {
         router.reset(to: [.foldersList, .note(.init(note))])
     }
 
+    func navigateToMainListScreen() {
+        router.reset(to: [])
+    }
+
     func showDebugPanel() {
         var coordinator: DebugPanelViewCoordinator!
         coordinator = DebugPanelViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] _ in
