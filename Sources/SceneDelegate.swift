@@ -61,24 +61,23 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private func configureShortcutItems() {
-        var shortcutItems: [UIApplicationShortcutItem] = [
-            .init(
-                type: ShortcutItemType.pasteboardAndImport.rawValue,
-                localizedTitle: "Paste and import",
-                localizedSubtitle: nil,
-                icon: .init(systemImageName: "document.on.clipboard"),
-                userInfo: nil
-            )
-        ]
+        var shortcutItems: [UIApplicationShortcutItem] = []
         if UIImagePickerController.isSourceTypeAvailable(.camera) {
             shortcutItems.append(.init(
                 type: ShortcutItemType.camera.rawValue,
                 localizedTitle: "Camera",
-                localizedSubtitle: nil,
+                localizedSubtitle: "Import picture or video",
                 icon: .init(type: .capturePhoto),
                 userInfo: nil
             ))
         }
+        shortcutItems.append(.init(
+            type: ShortcutItemType.pasteboard.rawValue,
+            localizedTitle: "Pasteboard",
+            localizedSubtitle: "Paste and import",
+            icon: .init(systemImageName: "document.on.clipboard"),
+            userInfo: nil
+        ))
         UIApplication.shared.shortcutItems = shortcutItems
     }
 
@@ -93,7 +92,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return false
         }
         switch item {
-        case .pasteboardAndImport:
+        case .pasteboard:
             NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
             return true
         case .camera:
@@ -196,6 +195,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 }
 
 enum ShortcutItemType: String {
-    case pasteboardAndImport = "com.slavabulgakov.fild.pasteAndImport"
+    case pasteboard = "com.slavabulgakov.fild.pasteboard"
     case camera = "com.slavabulgakov.fild.camera"
 }
