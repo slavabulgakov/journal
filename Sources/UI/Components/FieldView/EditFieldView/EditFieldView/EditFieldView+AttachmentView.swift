@@ -36,14 +36,16 @@ extension EditFieldView {
                         }
                     }
                 }
-                Button("Camera...") {
-                    cameraIsShown.toggle()
+                if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                    Button("Camera...") {
+                        cameraIsShown.toggle()
+                    }
                 }
             }
             .fileImporter(isPresented: $filePickerIsShown, allowedContentTypes: [.item], allowsMultipleSelection: false, onCompletion: viewModel.addAttachment)
             .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachment)
             .galleryAccessAlert(isPresented: $settingsAlertIsShown)
-            .fullScreenCover(isPresented: $cameraIsShown, content: { ImagePicker(completion: viewModel.addAttachment).ignoresSafeArea(.all) })
+            .camera(isPresented: $cameraIsShown, completion: viewModel.addAttachment)
         }
     }
 }

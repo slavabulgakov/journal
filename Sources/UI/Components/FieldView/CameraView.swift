@@ -38,8 +38,9 @@ struct ImagePicker: UIViewControllerRepresentable {
                     throw JournalError.unexpected()
                 }
             })
-            completion(result)
-            picker.dismiss(animated: true)
+            picker.dismiss(animated: true) {
+                self.completion(result)
+            }
         }
     }
 }

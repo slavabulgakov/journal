@@ -38,7 +38,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         #endif
         setupDebugPanel()
-        configureShortcutItems()
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         let window = JournalWindow(windowScene: windowScene)
@@ -57,15 +56,29 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
     }
 
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        configureShortcutItems()
+    }
+
     private func configureShortcutItems() {
-        let pasteImport = UIApplicationShortcutItem(
-            type: ShortcutItemType.pasteboardAndImport.rawValue,
-            localizedTitle: "Paste and import",
-            localizedSubtitle: nil,
-            icon: UIApplicationShortcutIcon(systemImageName: "document.on.clipboard"),
+        var shortcutItems: [UIApplicationShortcutItem] = []
+        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+            shortcutItems.append(.init(
+                type: ShortcutItemType.camera.rawValue,
+                localizedTitle: "Camera",
+                localizedSubtitle: "Import picture or video",
+                icon: .init(type: .capturePhoto),
+                userInfo: nil
+            ))
+        }
+        shortcutItems.append(.init(
+            type: ShortcutItemType.pasteboard.rawValue,
+            localizedTitle: "Pasteboard",
+            localizedSubtitle: "Paste and import",
+            icon: .init(systemImageName: "document.on.clipboard"),
             userInfo: nil
-        )
-        UIApplication.shared.shortcutItems = [pasteImport]
+        ))
+        UIApplication.shared.shortcutItems = shortcutItems
     }
 
     func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
@@ -74,11 +87,19 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private func handleShortcut(_ shortcutItem: UIApplicationShortcutItem) -> Bool {
-        if shortcutItem.type == ShortcutItemType.pasteboardAndImport.rawValue {
+        guard let item = ShortcutItemType(rawValue: shortcutItem.type) else {
+            log(.unexpected())
+            return false
+        }
+        switch item {
+        case .pasteboard:
             NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
             return true
+        case .camera:
+            coordinator.navigateToMainListScreen()
+            NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
+            return true
         }
-        return false
     }
 
     private func setupDebugPanel() {
@@ -174,5 +195,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 }
 
 enum ShortcutItemType: String {
-    case pasteboardAndImport = "com.slavabulgakov.fild.pasteAndImport"
+    case pasteboard = "com.slavabulgakov.fild.pasteboard"
+    case camera = "com.slavabulgakov.fild.camera"
 }
