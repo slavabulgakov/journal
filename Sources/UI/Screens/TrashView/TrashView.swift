@@ -24,6 +24,6 @@ struct TrashView: View {
         )
         .errorAlert(error: $viewModel.error)
         .navigationTitle("Trash", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
-        .modifier(SearchNotesModifier(factory: SearchTrashNotesFetchRequestFactory(), contextProvider: viewModel.contextProvider, onTapNote: viewModel.tap))
+        .notesSearchable(factory: SearchTrashNotesFetchRequestFactory(), contextProvider: viewModel.contextProvider, onTapNote: viewModel.tap)
     }
 }

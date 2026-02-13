@@ -19,7 +19,7 @@ enum FolderTemplatePicker {
                     Button("Cancel", action: coordinator.dismiss)
                 }
             })
-            .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.select))
+            .notesSearchable(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.select)
         }
     }
 
@@ -47,7 +47,7 @@ enum FolderTemplatePicker {
                     Button("Cancel", action: coordinator.dismiss)
                 }
             })
-            .modifier(SearchNotesModifier(factory: factory, contextProvider: contextProvider, onTapNote: coordinator.select))
+            .notesSearchable(factory: factory, contextProvider: contextProvider, onTapNote: coordinator.select)
         }
     }
 
