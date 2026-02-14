@@ -78,13 +78,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             icon: .init(systemImageName: "document.on.clipboard"),
             userInfo: nil
         ))
-        shortcutItems.append(.init(
-            type: ShortcutItemType.search.rawValue,
-            localizedTitle: "Search",
-            localizedSubtitle: nil,
-            icon: .init(type: .search),
-            userInfo: nil
-        ))
+        if #available(iOS 17, *) {
+            shortcutItems.append(.init(
+                type: ShortcutItemType.search.rawValue,
+                localizedTitle: "Search",
+                localizedSubtitle: nil,
+                icon: .init(type: .search),
+                userInfo: nil
+            ))
+        }
         UIApplication.shared.shortcutItems = shortcutItems
     }
 

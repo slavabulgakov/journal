@@ -22,7 +22,8 @@ private struct PresentableSearchNotesModifier<Factory: SearchNotesFetchRequestFa
     }
 
     func body(content: Content) -> some View {
-        content.modifier(UnderlyingSearchNotesModifier(viewModel: viewModel, onTapNote: onTapNote))
+        content
+            .modifier(UnderlyingSearchNotesModifier(viewModel: viewModel, onTapNote: onTapNote))
             .modifier(Searchable(isPresented: $isPresented, searchText: $viewModel.searchText))
     }
 }
@@ -37,7 +38,8 @@ private struct SearchNotesModifier<Factory: SearchNotesFetchRequestFactory>: Vie
     }
 
     func body(content: Content) -> some View {
-        content.modifier(UnderlyingSearchNotesModifier(viewModel: viewModel, onTapNote: onTapNote))
+        content
+            .modifier(UnderlyingSearchNotesModifier(viewModel: viewModel, onTapNote: onTapNote))
             .searchable(text: $viewModel.searchText)
     }
 }
