@@ -6,7 +6,7 @@ struct FoldersListScreen: View {
     var contextProvider: ContextProvider
     @ObservedObject var syncMonitor: SyncMonitor
     @StateObject var entityCountMonitor: EntityCountMonitor<Folder>
-    @State var isSearchPresented: Bool = false
+    @State private var isSearchPresented: Bool = false
 
     init(coordinator: FoldersListScreenCoordinator, contextProvider: ContextProvider, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
         self.coordinator = coordinator
