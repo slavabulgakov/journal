@@ -77,7 +77,7 @@ private struct UnderlyingSearchNotesModifier<Factory: SearchNotesFetchRequestFac
     }
 }
 
-@available(iOS, deprecated: 17, message: "Remove .backports when targeting iOS 17 or later")
+@available(iOS, deprecated: 17, message: "Remove Searchable modifier when targeting iOS 17 or later")
 private struct Searchable: ViewModifier {
     var isPresented: Binding<Bool>
     var searchText: Binding<String>
