@@ -78,6 +78,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             icon: .init(systemImageName: "document.on.clipboard"),
             userInfo: nil
         ))
+        if #available(iOS 17, *) {
+            shortcutItems.append(.init(
+                type: ShortcutItemType.search.rawValue,
+                localizedTitle: "Search",
+                localizedSubtitle: nil,
+                icon: .init(type: .search),
+                userInfo: nil
+            ))
+        }
         UIApplication.shared.shortcutItems = shortcutItems
     }
 
@@ -94,12 +103,16 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         switch item {
         case .pasteboard:
             NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
-            return true
         case .camera:
             coordinator.navigateToMainListScreen()
             NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
-            return true
+        case .search:
+            coordinator.start()
+            DispatchQueue.main.async {
+                NotificationCenter.default.post(name: .searchActivated, object: nil)
+            }
         }
+        return true
     }
 
     private func setupDebugPanel() {
@@ -197,4 +210,5 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 enum ShortcutItemType: String {
     case pasteboard = "com.slavabulgakov.fild.pasteboard"
     case camera = "com.slavabulgakov.fild.camera"
+    case search = "com.slavabulgakov.fild.search"
 }

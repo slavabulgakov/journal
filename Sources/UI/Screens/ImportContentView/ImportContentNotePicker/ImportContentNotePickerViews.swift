@@ -27,7 +27,7 @@ enum ImportContentNotePicker {
                     Button("Cancel", action: coordinator.dismiss)
                 }
             })
-            .modifier(SearchNotesModifier(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.select))
+            .notesSearchable(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, onTapNote: coordinator.select)
         }
     }
 
@@ -56,7 +56,7 @@ enum ImportContentNotePicker {
                         Button("Cancel", action: coordinator.dismiss)
                     }
                 })
-                .modifier(SearchNotesModifier(factory: factory, contextProvider: contextProvider, onTapNote: coordinator.select))
+                .notesSearchable(factory: factory, contextProvider: contextProvider, onTapNote: coordinator.select)
                 Button("Create New Note", action: { coordinator.createNewNote(in: content.folder) })
             }
         }
