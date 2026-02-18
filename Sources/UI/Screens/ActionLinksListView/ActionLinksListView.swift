@@ -5,6 +5,8 @@ struct ActionLinksListView: View {
     @ObservedObject var viewModel: ActionLinksListViewModel
     @ObservedObject var syncMonitor: SyncMonitor
     @StateObject var entityCountMonitor: EntityCountMonitor<ActionLink>
+    @State private var showDeleteAlert = false
+    @State private var deletingActionLink: ActionLink?
 
     init(viewModel: ActionLinksListViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
         self.viewModel = viewModel
@@ -19,7 +21,10 @@ struct ActionLinksListView: View {
             headers: viewModel.headers,
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
-            onDelete: viewModel.delete,
+            onDelete: { actionLink in
+                deletingActionLink = actionLink
+                showDeleteAlert = true
+            },
             viewContext: viewModel.viewContext
         )
         .toolbar(content: {
@@ -32,5 +37,18 @@ struct ActionLinksListView: View {
         })
         .navigationTitle("Action Links", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .errorAlert(error: $viewModel.error)
+        .alert("Remove \"\(deletingActionLink?.name, default: "")\"?", isPresented: $showDeleteAlert) {
+            Button("Delete", role: .destructive) {
+                if let deletingActionLink {
+                    viewModel.delete(deletingActionLink)
+                    self.deletingActionLink = nil
+                } else {
+                    log(.unexpected())
+                }
+            }
+            Button("Cancel", role: .cancel, action: {})
+        } message: {
+            Text("Once deleted, this action link cannot be restored.")
+        }
     }
 }

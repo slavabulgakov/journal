@@ -109,9 +109,12 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
     }
 
     private func makeDeleteActionButton(item: Item) -> some View {
-        Button(role: .destructive, action: {
+        Button(action: {
             onDelete(item)
-        }, label: { Label("delete", systemImage: "trash") })
+        }, label: {
+            Label("Delete", systemImage: "trash")
+        })
+        .tint(.red)
     }
 }
 
