@@ -5,8 +5,17 @@ struct ActionLinksListView: View {
     @ObservedObject var viewModel: ActionLinksListViewModel
     @ObservedObject var syncMonitor: SyncMonitor
     @StateObject var entityCountMonitor: EntityCountMonitor<ActionLink>
-    @State private var showDeleteAlert = false
-    @State private var deletingActionLink: ActionLink?
+    private var showDeleteAlert: Binding<Bool> {
+        Binding(
+            get: { actionLinkToDelete != nil },
+            set: { value in
+                if !value {
+                    actionLinkToDelete = nil
+                }
+            }
+        )
+    }
+    @State private var actionLinkToDelete: ActionLink?
 
     init(viewModel: ActionLinksListViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
         self.viewModel = viewModel
@@ -22,8 +31,7 @@ struct ActionLinksListView: View {
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
             onDelete: { actionLink in
-                deletingActionLink = actionLink
-                showDeleteAlert = true
+                actionLinkToDelete = actionLink
             },
             viewContext: viewModel.viewContext
         )
@@ -37,9 +45,9 @@ struct ActionLinksListView: View {
         })
         .navigationTitle("Action Links", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .errorAlert(error: $viewModel.error)
-        .alert("Remove \"\(deletingActionLink?.name, default: "")\"?", isPresented: $showDeleteAlert, presenting: deletingActionLink) { deletingActionLink in
+        .alert("Remove \"\(actionLinkToDelete?.name, default: "")\"?", isPresented: showDeleteAlert, presenting: actionLinkToDelete) { actionLink in
             Button("Delete", role: .destructive) {
-                viewModel.delete(deletingActionLink)
+                viewModel.delete(actionLink)
             }
             Button("Cancel", role: .cancel, action: {})
         } message: { _ in
