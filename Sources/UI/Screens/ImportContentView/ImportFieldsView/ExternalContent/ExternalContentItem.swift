@@ -24,6 +24,8 @@ enum ExternalContentItem {
             } else {
                 self = .text(url.absoluteString)
             }
+        case (.data, let text as String):
+            self = .text(text)
         default:
             throw JournalError.unexpected(localizedDescription: "The app doesn't currently support this data type. We are working to support it.")
         }

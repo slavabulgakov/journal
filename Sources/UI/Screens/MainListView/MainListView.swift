@@ -60,7 +60,11 @@ struct MainListView: View {
                         Text("Import...")
                     }
                 } label: {
-                    Text("Import...")
+                    HStack {
+                        Label("Import...", systemImage: "square.and.arrow.down")
+                        Spacer()
+                        Image(systemName: "chevron.down")
+                    }
                 }
             }
             Section(content: {}, footer: {
