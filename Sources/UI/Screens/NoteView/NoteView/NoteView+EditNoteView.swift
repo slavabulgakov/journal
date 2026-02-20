@@ -13,17 +13,21 @@ extension NoteView {
                     viewModel.fields.move(fromOffsets: from, toOffset: to)
                 }
                 Menu {
-                    if viewModel.areMenuCommandsLoaded {
-                        ForEach(viewModel.menuCommands, id: \.self) { command in
-                            Button(command.name, action: command.action)
+                    Section {
+                        if viewModel.areMenuCommandsLoaded {
+                            ForEach(viewModel.menuCommands, id: \.self) { command in
+                                Button(command.name, action: command.action)
+                            }
+                            Divider()
                         }
-                        Divider()
+                        Button("Add new Action Link...", action: viewModel.addNewActionLinkField)
+                            .onAppear(perform: viewModel.loadActionLinkMenuCommands)
+                    } header: {
+                        Text("Add more")
                     }
-                    Button("Add new Action Link...", action: viewModel.addNewActionLinkField)
-                        .onAppear(perform: viewModel.loadActionLinkMenuCommands)
                 } label: {
                     HStack {
-                        Label("add more", systemImage: "plus")
+                        Label("Add more", systemImage: "plus")
                         Spacer()
                         Image(systemName: "chevron.down")
                     }
