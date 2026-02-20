@@ -37,17 +37,12 @@ struct ActionLinksListView: View {
         })
         .navigationTitle("Action Links", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .errorAlert(error: $viewModel.error)
-        .alert("Remove \"\(deletingActionLink?.name, default: "")\"?", isPresented: $showDeleteAlert) {
+        .alert("Remove \"\(deletingActionLink?.name, default: "")\"?", isPresented: $showDeleteAlert, presenting: deletingActionLink) { deletingActionLink in
             Button("Delete", role: .destructive) {
-                if let deletingActionLink {
-                    viewModel.delete(deletingActionLink)
-                    self.deletingActionLink = nil
-                } else {
-                    log(.unexpected())
-                }
+                viewModel.delete(deletingActionLink)
             }
             Button("Cancel", role: .cancel, action: {})
-        } message: {
+        } message: { _ in
             Text("Once deleted, this action link cannot be restored.")
         }
     }
