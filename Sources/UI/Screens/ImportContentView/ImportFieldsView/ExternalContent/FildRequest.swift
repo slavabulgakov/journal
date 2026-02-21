@@ -23,7 +23,7 @@ private extension ExternalContentItem {
                 }
             case .fild(let data, _):
                 data
-            case .image, .text:
+            case .image, .text, .attachments:
                 nil
             }
         }
