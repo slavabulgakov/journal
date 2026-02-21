@@ -46,9 +46,9 @@ final class MainListViewModel: BaseViewModel {
                     externalContentItems[type] = .image(image: image, fileName: fileName)
                     break loop
                 }
-            case .fild, .data:
+            case .fild:
                 if let data = pasteboard.data(forPasteboardType: type.identifier), let fileName = pasteboard.itemProviders.first?.suggestedName {
-                    externalContentItems[type] = .data(data, fileName: fileName)
+                    externalContentItems[type] = .fild(data, fileName: fileName)
                     break loop
                 }
             default: break

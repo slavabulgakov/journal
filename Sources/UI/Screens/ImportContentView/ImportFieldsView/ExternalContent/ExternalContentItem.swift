@@ -5,7 +5,7 @@ enum ExternalContentItem {
     case image(image: UIImage, fileName: String?)
     case fileURL(URL)
     case text(String)
-    case data(Data, fileName: String)
+    case fild(Data, fileName: String)
 
     init(_ type: UTType, object: NSSecureCoding, fileName: String?) throws(JournalError) {
         switch (type, object) {
