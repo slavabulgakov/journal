@@ -1,7 +1,7 @@
 import UniformTypeIdentifiers
 
 struct FilesRequest: ExternalContentRequest {
-    let types: [UTType] = [.image, .movie, .fileURL, .data]
+    let types: [UTType] = [.image, .movie, .fileURL]
     let excludedTypes = [UTType]()
 
     func makeResponse(from items: [ExternalContentItem]) -> [AttachmentContent] {
@@ -10,10 +10,10 @@ struct FilesRequest: ExternalContentRequest {
             switch item {
             case .image(let image, let fileName):
                 files.append(.image(image: image, fileName: fileName))
-            case .data(let data, let fileName):
-                files.append(.data(data, fileName: fileName))
             case .fileURL(let url):
                 files.append(.fileURL(url))
+            case .attachments(let content):
+                files.append(contentsOf: content)
             default:
                 continue
             }

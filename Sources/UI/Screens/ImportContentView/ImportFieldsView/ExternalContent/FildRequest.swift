@@ -21,9 +21,9 @@ private extension ExternalContentItem {
                 try url.secure.access { url throws(JournalError) in
                     try JournalError.wrap(Data(contentsOf: url))
                 }
-            case .data(let data, _):
+            case .fild(let data, _):
                 data
-            case .image, .text:
+            case .image, .text, .attachments:
                 nil
             }
         }

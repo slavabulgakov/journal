@@ -46,9 +46,9 @@ final class MainListViewModel: BaseViewModel {
                     externalContentItems[type] = .image(image: image, fileName: fileName)
                     break loop
                 }
-            case .fild, .data:
+            case .fild:
                 if let data = pasteboard.data(forPasteboardType: type.identifier), let fileName = pasteboard.itemProviders.first?.suggestedName {
-                    externalContentItems[type] = .data(data, fileName: fileName)
+                    externalContentItems[type] = .fild(data, fileName: fileName)
                     break loop
                 }
             default: break
@@ -88,20 +88,8 @@ final class MainListViewModel: BaseViewModel {
 
     func addAttachments(_ result: Result<[AttachmentContent], JournalError>) {
         run { () throws(JournalError) in
-            var externalContentItems = [UTType: [ExternalContentItem]]()
             let attachments = try result.get()
-            for attachmentContent in attachments {
-                switch attachmentContent {
-                case .image(let image, let fileName):
-                    externalContentItems[.image, default: []].append(.image(image: image, fileName: fileName))
-                case .fileURL(let url):
-                    externalContentItems[.fileURL, default: []].append(.fileURL(url))
-                case .data(let data, fileName: let fileName):
-                    externalContentItems[.data, default: []].append(.data(data, fileName: fileName))
-                }
-            }
-            assert2(!externalContentItems.values.flatMap(\.self).isEmpty)
-            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
+            coordinator.showImportContentView(AttachmentsExternalContent(attachments))
         }
     }
 

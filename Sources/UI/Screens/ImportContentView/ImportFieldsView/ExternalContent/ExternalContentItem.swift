@@ -5,7 +5,8 @@ enum ExternalContentItem {
     case image(image: UIImage, fileName: String?)
     case fileURL(URL)
     case text(String)
-    case data(Data, fileName: String)
+    case fild(Data, fileName: String)
+    case attachments([AttachmentContent])
 
     init(_ type: UTType, object: NSSecureCoding, fileName: String?) throws(JournalError) {
         switch (type, object) {
@@ -24,8 +25,6 @@ enum ExternalContentItem {
             } else {
                 self = .text(url.absoluteString)
             }
-        case (.data, let text as String):
-            self = .text(text)
         default:
             throw JournalError.unexpected(localizedDescription: "The app doesn't currently support this data type. We are working to support it.")
         }
