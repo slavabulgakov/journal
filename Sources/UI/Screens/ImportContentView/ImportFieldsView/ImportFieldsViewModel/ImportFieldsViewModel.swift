@@ -61,7 +61,6 @@ final class ImportFieldsViewModel: BaseViewModel {
             "New note"
         }
     }
-    var reversedFieldViewModels: [ImportFieldViewModel] { fieldViewModels.reversed() }
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
     private var cancellables = [AnyCancellable]()
     private var attachmentFieldKinds = [Field.Kind]()
@@ -191,32 +190,25 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     private func updateFields() throws(JournalError) {
-        var kinds = Set<Field.Kind>()
+        var kinds = [(Bool, Field.Kind)]()
         for substring in text.components(separatedBy: .newlines) where !substring.trimmingCharacters(in: .whitespaces).isEmpty {
-            kinds.insert(.text(substring))
+            kinds.append((true, .text(substring)))
         }
-        try kinds.formUnion(makeActionLinkFieldKinds(for: text))
-        try kinds.formUnion(makeActionLinkFieldKinds(for: resolvedLinks))
-        kinds.formUnion(attachmentFieldKinds)
+        try kinds.append(contentsOf: makeActionLinkFieldKinds(for: text).map({ (true, $0) }))
+        try kinds.append(contentsOf: makeActionLinkFieldKinds(for: resolvedLinks.reversed()).map({ (false, $0) }))
+        kinds.append(contentsOf: attachmentFieldKinds.map({ (true, $0) }))
 
-        // The code below appends the new fields to the end of the existing list and removes fields that are no longer present in the current text.
-        // The logic is complex because it preserves the order of the existing fields.
-        // Step 1: add new fields to the bottom of the list.
-        var fieldViewModelsWithNewFields = fieldViewModels
-        var existingKinds = Set(fieldViewModelsWithNewFields.map { $0.field.kind })
-        for kind in kinds {
-            guard !existingKinds.contains(kind) else { continue }
-            fieldViewModelsWithNewFields.append(ImportFieldViewModel(field: .init(id: UUID(), title: kind.title, kind: kind)))
-            existingKinds.insert(kind)
+        var updatedFieldViewModels = [ImportFieldViewModel]()
+        var fieldViewModels = fieldViewModels
+        for (selected, kind) in kinds {
+            let viewModel = if let index = fieldViewModels.firstIndex(where: { $0.field.kind == kind }) {
+                fieldViewModels.remove(at: index)
+            } else {
+                ImportFieldViewModel(field: .init(id: UUID(), title: kind.title, kind: kind), selected: selected)
+            }
+            updatedFieldViewModels.append(viewModel)
         }
-        // Step 2: remove fields that are missing from the current text.
-        var fieldViewModelsWithoutUnavailableFields = [ImportFieldViewModel]()
-        for fieldViewModel in fieldViewModelsWithNewFields {
-            guard kinds.contains(fieldViewModel.field.kind) else { continue }
-            fieldViewModelsWithoutUnavailableFields.append(fieldViewModel)
-        }
-
-        fieldViewModels = fieldViewModelsWithoutUnavailableFields
+        fieldViewModels = updatedFieldViewModels
     }
 
     private func show(_ error: JournalError) async {
