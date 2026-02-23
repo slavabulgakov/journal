@@ -199,16 +199,18 @@ final class ImportFieldsViewModel: BaseViewModel {
         kinds.append(contentsOf: attachmentFieldKinds.map({ (true, $0) }))
 
         var updatedFieldViewModels = [ImportFieldViewModel]()
+        var existingKinds = Set<Field.Kind>()
         var fieldViewModels = fieldViewModels
-        for (selected, kind) in kinds {
+        for (selected, kind) in kinds where !existingKinds.contains(kind) {
             let viewModel = if let index = fieldViewModels.firstIndex(where: { $0.field.kind == kind }) {
                 fieldViewModels.remove(at: index)
             } else {
                 ImportFieldViewModel(field: .init(id: UUID(), title: kind.title, kind: kind), selected: selected)
             }
             updatedFieldViewModels.append(viewModel)
+            existingKinds.insert(kind)
         }
-        fieldViewModels = updatedFieldViewModels
+        self.fieldViewModels = updatedFieldViewModels
     }
 
     private func show(_ error: JournalError) async {
