@@ -2,12 +2,13 @@ import Foundation
 
 final class ImportFieldViewModel: ObservableObject {
     let field: Field
-    @Published var selected = false
+    @Published var selected: Bool
     var id: UUID { field.id }
     var title: String { field.title }
 
-    init(field: Field) {
+    init(field: Field, selected: Bool) {
         self.field = field
+        self.selected = selected
     }
 
     var value: String {
