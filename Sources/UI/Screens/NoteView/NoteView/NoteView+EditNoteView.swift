@@ -8,7 +8,8 @@ extension NoteView {
         var body: some View {
             List {
                 ForEach(viewModel.fields) { fieldViewModel in
-                    EditFieldView(viewModel: fieldViewModel, focusedField: $focusedField, id: fieldViewModel.id)
+                    EditFieldView(viewModel: fieldViewModel, focusedField: $focusedField)
+                        .id(fieldViewModel.id)
                 }
                 .onMove { from, to in
                     viewModel.fields.move(fromOffsets: from, toOffset: to)
