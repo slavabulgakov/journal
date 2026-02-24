@@ -3,6 +3,7 @@ import CoreData
 
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
+    @FocusState.Binding var focusedField: AnyHashable?
 
     var body: some View {
         HStack {
@@ -26,10 +27,17 @@ struct EditFieldView: View {
                 Text("There is no slots for values.")
             } else {
                 ForEach(link.values, id: \.variable, content: { value in
-                    InputWrapperView(viewModel: value) {
-                        TextInput(value.variable, text: $0)
-                            .keyboardType(value.keyboard)
-                            .textInputAutocapitalization(.never)
+                    InputWrapperView(viewModel: value) { text in
+                        Group {
+                            if value.variable == link.values.first?.variable {
+                                TextInput(value.variable, text: text)
+                                    .focused($focusedField, equals: viewModel.id)
+                            } else {
+                                TextInput(value.variable, text: text)
+                            }
+                        }
+                        .keyboardType(value.keyboard)
+                        .textInputAutocapitalization(.never)
                     }
                     if value.variable != link.values.last?.variable {
                         Divider()
@@ -39,10 +47,12 @@ struct EditFieldView: View {
         case .text(let value):
             InputWrapperView(viewModel: value) {
                 TextInput("Text", text: $0)
+                    .focused($focusedField, equals: viewModel.id)
             }
         case .note(let value):
             InputWrapperView(viewModel: value) {
                 TextEditor(text: $0).frame(minHeight: 100)
+                    .focused($focusedField, equals: viewModel.id)
             }
         case .attachment(let value):
             AttachmentView(viewModel: value)

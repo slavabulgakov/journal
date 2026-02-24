@@ -18,6 +18,7 @@ extension NoteViewModel {
         }
         @Published var fields = [EditFieldViewModel]()
         @Published var areMenuCommandsLoaded = false
+        @Published var focusedField: AnyHashable?
         var input: Data? {
             didSet {
                 loadFields()
@@ -144,6 +145,7 @@ extension NoteViewModel {
                 guard let self else { return }
                 let field = EditFieldViewModel(kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
                 fields.append(field)
+                focusedField = field.id
             })
         }
 
