@@ -3,7 +3,7 @@ import CoreData
 
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
-    @FocusState.Binding var focusedField: AnyHashable?
+    @FocusState.Binding var focusedField: UUID?
 
     var body: some View {
         HStack {
