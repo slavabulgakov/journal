@@ -23,17 +23,20 @@ struct EditFieldView: View {
     private func makeValueView() -> some View {
         switch viewModel.kind {
         case .actionLink(let link):
-            if link.values.count == 0 {
+            let values = link.values
+            let firstValueVariable = values.first?.variable
+            let lastValueVariable = values.last?.variable
+            if values.count == 0 {
                 Text("There is no slots for values.")
             } else {
-                ForEach(link.values, id: \.variable, content: { value in
+                ForEach(values, id: \.variable, content: { value in
                     InputWrapperView(viewModel: value) { text in
                         TextInput(value.variable, text: text)
-                            .focused($focusedField, equals: viewModel.id, when: value.variable == link.values.first?.variable)
+                            .focused($focusedField, equals: viewModel.id, when: value.variable == firstValueVariable)
                             .keyboardType(value.keyboard)
                             .textInputAutocapitalization(.never)
                     }
-                    if value.variable != link.values.last?.variable {
+                    if value.variable != lastValueVariable {
                         Divider()
                     }
                 })
