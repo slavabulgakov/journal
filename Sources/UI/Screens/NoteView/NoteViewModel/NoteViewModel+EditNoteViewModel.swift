@@ -18,7 +18,7 @@ extension NoteViewModel {
         }
         @Published var fields = [EditFieldViewModel]()
         @Published var areMenuCommandsLoaded = false
-        @Published var focusedField: AnyHashable?
+        @Published var focusedField: UUID?
         var input: Data? {
             didSet {
                 loadFields()
