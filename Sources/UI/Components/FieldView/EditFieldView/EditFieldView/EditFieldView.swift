@@ -27,7 +27,7 @@ struct EditFieldView: View {
             let firstValueVariable = values.first?.variable
             let lastValueVariable = values.last?.variable
             if values.count == 0 {
-                Text("There is no slots for values.")
+                Text("There are no slots for values.")
             } else {
                 ForEach(values, id: \.variable, content: { value in
                     InputWrapperView(viewModel: value) { text in
