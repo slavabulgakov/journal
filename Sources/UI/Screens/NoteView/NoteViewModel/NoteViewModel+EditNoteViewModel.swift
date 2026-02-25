@@ -145,6 +145,10 @@ extension NoteViewModel {
                 guard let self else { return }
                 let field = EditFieldViewModel(kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
                 fields.append(field)
+                // Only set focus for fields that have focusable inputs (i.e., not attachments).
+                if case .attachment = field.kind {
+                    return
+                }
                 focusedField = field.id
             })
         }
