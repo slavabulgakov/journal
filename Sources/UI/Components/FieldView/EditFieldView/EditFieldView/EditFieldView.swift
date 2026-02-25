@@ -28,16 +28,10 @@ struct EditFieldView: View {
             } else {
                 ForEach(link.values, id: \.variable, content: { value in
                     InputWrapperView(viewModel: value) { text in
-                        Group {
-                            if value.variable == link.values.first?.variable {
-                                TextInput(value.variable, text: text)
-                                    .focused($focusedField, equals: viewModel.id)
-                            } else {
-                                TextInput(value.variable, text: text)
-                            }
-                        }
-                        .keyboardType(value.keyboard)
-                        .textInputAutocapitalization(.never)
+                        TextInput(value.variable, text: text)
+                            .focused($focusedField, equals: viewModel.id, when: value.variable == link.values.first?.variable)
+                            .keyboardType(value.keyboard)
+                            .textInputAutocapitalization(.never)
                     }
                     if value.variable != link.values.last?.variable {
                         Divider()
