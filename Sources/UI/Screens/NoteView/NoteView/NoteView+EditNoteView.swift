@@ -3,7 +3,7 @@ import SwiftUI
 extension NoteView {
     struct EditNoteView: View {
         @ObservedObject var viewModel: NoteViewModel.EditNoteViewModel
-        @FocusState private var focusedField: AnyHashable?
+        @FocusState private var focusedField: UUID?
 
         var body: some View {
             List {
