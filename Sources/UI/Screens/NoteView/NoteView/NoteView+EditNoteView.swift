@@ -3,11 +3,12 @@ import SwiftUI
 extension NoteView {
     struct EditNoteView: View {
         @ObservedObject var viewModel: NoteViewModel.EditNoteViewModel
+        @FocusState private var focusedField: UUID?
 
         var body: some View {
             List {
                 ForEach(viewModel.fields) { fieldViewModel in
-                    EditFieldView(viewModel: fieldViewModel)
+                    EditFieldView(viewModel: fieldViewModel, focusedField: $focusedField)
                 }
                 .onMove { from, to in
                     viewModel.fields.move(fromOffsets: from, toOffset: to)
@@ -36,6 +37,9 @@ extension NoteView {
             .listRowSpacing(10)
             .onAppear(perform: {
                 viewModel.loadFields()
+            })
+            .onReceive(viewModel.$focusedField, perform: { field in
+                focusedField = field
             })
             .errorAlert(error: $viewModel.error)
         }

@@ -3,6 +3,7 @@ import CoreData
 
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
+    @FocusState.Binding var focusedField: UUID?
 
     var body: some View {
         HStack {
@@ -22,16 +23,20 @@ struct EditFieldView: View {
     private func makeValueView() -> some View {
         switch viewModel.kind {
         case .actionLink(let link):
-            if link.values.count == 0 {
-                Text("There is no slots for values.")
+            let values = link.values
+            let firstValueVariable = values.first?.variable
+            let lastValueVariable = values.last?.variable
+            if values.count == 0 {
+                Text("There are no slots for values.")
             } else {
-                ForEach(link.values, id: \.variable, content: { value in
-                    InputWrapperView(viewModel: value) {
-                        TextInput(value.variable, text: $0)
+                ForEach(values, id: \.variable, content: { value in
+                    InputWrapperView(viewModel: value) { text in
+                        TextInput(value.variable, text: text)
+                            .focused($focusedField, equals: viewModel.id, when: value.variable == firstValueVariable)
                             .keyboardType(value.keyboard)
                             .textInputAutocapitalization(.never)
                     }
-                    if value.variable != link.values.last?.variable {
+                    if value.variable != lastValueVariable {
                         Divider()
                     }
                 })
@@ -39,10 +44,12 @@ struct EditFieldView: View {
         case .text(let value):
             InputWrapperView(viewModel: value) {
                 TextInput("Text", text: $0)
+                    .focused($focusedField, equals: viewModel.id)
             }
         case .note(let value):
             InputWrapperView(viewModel: value) {
                 TextEditor(text: $0).frame(minHeight: 100)
+                    .focused($focusedField, equals: viewModel.id)
             }
         case .attachment(let value):
             AttachmentView(viewModel: value)

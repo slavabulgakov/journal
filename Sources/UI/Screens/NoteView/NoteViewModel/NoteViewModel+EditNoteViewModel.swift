@@ -18,6 +18,7 @@ extension NoteViewModel {
         }
         @Published var fields = [EditFieldViewModel]()
         @Published var areMenuCommandsLoaded = false
+        @Published var focusedField: UUID?
         var input: Data? {
             didSet {
                 loadFields()
@@ -144,6 +145,12 @@ extension NoteViewModel {
                 guard let self else { return }
                 let field = EditFieldViewModel(kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
                 fields.append(field)
+                switch field.kind {
+                case .text, .note, .actionLink:
+                    focusedField = field.id
+                case .attachment, .unsupported:
+                    break
+                }
             })
         }
 
