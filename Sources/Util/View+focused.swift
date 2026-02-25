@@ -2,9 +2,9 @@ import SwiftUI
 
 extension View {
     @ViewBuilder
-    func focused(
-        _ focusedField: FocusState<AnyHashable?>.Binding,
-        equals value: AnyHashable,
+    func focused<Value: Hashable>(
+        _ focusedField: FocusState<Value?>.Binding,
+        equals value: Value,
         when condition: Bool
     ) -> some View {
         if condition {
