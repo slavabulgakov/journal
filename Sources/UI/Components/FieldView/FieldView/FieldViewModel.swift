@@ -8,7 +8,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     var value: String {
         guard !isEmpty else { return "Empty" }
         switch kind {
-        case .text(let text), .note(let text):
+        case .text(let text):
             return text
         case .actionLink(_, _, let variableValues):
             let tuples: [(variable: String, value: String)] = variableValues
@@ -22,7 +22,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var isDisabled: Bool {
         switch kind {
-        case .text, .note, .actionLink, .attachment: isEmpty
+        case .text, .actionLink, .attachment: isEmpty
         case .unsupported: true
         }
     }
@@ -35,7 +35,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private let showFile: (URL) -> Void
     private var isEmpty: Bool {
         switch kind {
-        case .text(let text), .note(let text): text.isEmpty
+        case .text(let text): text.isEmpty
         case .actionLink(_, _, let values): values.isEmpty
         case .attachment(let attachmentId, _): attachmentId == nil
         case .unsupported: false
@@ -52,7 +52,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private func makeActions(for kind: Kind) throws(JournalError) -> [Action] {
         var actions = [Action]()
         switch kind {
-        case .text, .note:
+        case .text:
             actions.append(CopyAction(value: value))
         case .actionLink(_, let link, let variableValues):
             let schemeActions = try link
