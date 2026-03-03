@@ -4,6 +4,9 @@ import CoreData
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
     @FocusState.Binding var focusedField: UUID?
+    @State var isTextExpanded = false
+    @State var text = ""
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         HStack {
@@ -42,9 +45,8 @@ struct EditFieldView: View {
                 })
             }
         case .text(let value):
-            InputWrapperView(viewModel: value) {
-                TextEditor(text: $0)
-                    .frame(minHeight: 100)
+            InputWrapperView(viewModel: value) { value in
+                TextEditorView(text: value)
                     .focused($focusedField, equals: viewModel.id)
             }
         case .attachment(let value):

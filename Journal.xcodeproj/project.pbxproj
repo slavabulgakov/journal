@@ -299,6 +299,7 @@
 		DECD51352EAD184100550F17 /* URLResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECD51342EAD184100550F17 /* URLResolver.swift */; };
 		DECD51362EAD184100550F17 /* URLResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECD51342EAD184100550F17 /* URLResolver.swift */; };
 		DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED08EFB2A34A0E4004A4177 /* TextInput.swift */; };
+		DED1FC3E2F57438B00004B5D /* TextEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED1FC3D2F57438B00004B5D /* TextEditorView.swift */; };
 		DED3FC912D90748C0045E9CE /* TimestampManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED3FC902D90748C0045E9CE /* TimestampManager.swift */; };
 		DED3FC922D90748C0045E9CE /* TimestampManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED3FC902D90748C0045E9CE /* TimestampManager.swift */; };
 		DED6EF342EBE5EE10036BE60 /* SearchNotesModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED6EF332EBE5EE00036BE60 /* SearchNotesModifier.swift */; };
@@ -556,6 +557,7 @@
 		DECD349A2F49FFA7007E20ED /* AttachmentsExternalContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentsExternalContent.swift; sourceTree = "<group>"; };
 		DECD51342EAD184100550F17 /* URLResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLResolver.swift; sourceTree = "<group>"; };
 		DED08EFB2A34A0E4004A4177 /* TextInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInput.swift; sourceTree = "<group>"; };
+		DED1FC3D2F57438B00004B5D /* TextEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditorView.swift; sourceTree = "<group>"; };
 		DED3FC902D90748C0045E9CE /* TimestampManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimestampManager.swift; sourceTree = "<group>"; };
 		DED6EF332EBE5EE00036BE60 /* SearchNotesModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchNotesModifier.swift; sourceTree = "<group>"; };
 		DED6EF362EBE5F930036BE60 /* SearchNotesModifierModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchNotesModifierModel.swift; sourceTree = "<group>"; };
@@ -1191,6 +1193,7 @@
 		DEBAE6962C14E642008D89F0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				DED1FC3D2F57438B00004B5D /* TextEditorView.swift */,
 				DE027F862ECB274900FC4EC9 /* UnexpectedScreen.swift */,
 				DE027F832ECB273600FC4EC9 /* Screen.swift */,
 				DED6EF392EBE5F9C0036BE60 /* SearchNotesModifier */,
@@ -1517,6 +1520,7 @@
 				DE5AD4BF2BA5CD8F000CE14E /* NoteViewCoordinator.swift in Sources */,
 				DE2713C32BFB3C1900C378DD /* NoteViewModel+EditNoteViewModel.swift in Sources */,
 				DEA438212D0486AB00220030 /* ListViewSwipeAction.swift in Sources */,
+				DED1FC3E2F57438B00004B5D /* TextEditorView.swift in Sources */,
 				DE22433B2C4064C3007AB5FC /* String+RemoveFirstSubstring.swift in Sources */,
 				DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */,
 				DE51DB4A2ABEF08A009B9E4B /* Constants.swift in Sources */,
