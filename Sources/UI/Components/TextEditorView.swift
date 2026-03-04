@@ -14,7 +14,7 @@ struct TextEditorView: View {
             Button(action: {
                 isFullsceenEditorPresented = true
             }, label: {
-                Image(systemName: "arrow.up.left.and.arrow.down.right")
+                Image(systemName: "arrow.down.left.and.arrow.up.right")
             })
             .buttonStyle(.bordered)
         }
@@ -34,7 +34,11 @@ struct TextEditorView: View {
                     }
                     .toolbar(content: {
                         ToolbarItem(placement: .automatic) {
-                            Button("Done", action: { isTextExpanded = false })
+                            Button(action: {
+                                isTextExpanded = false
+                            }, label: {
+                                Image(systemName: "arrow.up.right.and.arrow.down.left")
+                            })
                         }
                     })
             }

@@ -49,8 +49,7 @@ struct ImportFieldsView: View {
                 }
             })
             Section(header: Text("Fields are extracted from this text:")) {
-                TextEditor(text: $viewModel.text)
-                    .frame(minHeight: 100)
+                TextEditorView(text: $viewModel.text)
                     .focused($isTextEditorFocused)
                     .toolbar {
                         ToolbarItemGroup(placement: .keyboard) {

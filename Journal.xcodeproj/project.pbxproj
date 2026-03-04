@@ -300,6 +300,7 @@
 		DECD51362EAD184100550F17 /* URLResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECD51342EAD184100550F17 /* URLResolver.swift */; };
 		DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED08EFB2A34A0E4004A4177 /* TextInput.swift */; };
 		DED1FC3E2F57438B00004B5D /* TextEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED1FC3D2F57438B00004B5D /* TextEditorView.swift */; };
+		DED1FC402F574E1600004B5D /* TextEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED1FC3D2F57438B00004B5D /* TextEditorView.swift */; };
 		DED3FC912D90748C0045E9CE /* TimestampManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED3FC902D90748C0045E9CE /* TimestampManager.swift */; };
 		DED3FC922D90748C0045E9CE /* TimestampManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED3FC902D90748C0045E9CE /* TimestampManager.swift */; };
 		DED6EF342EBE5EE10036BE60 /* SearchNotesModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED6EF332EBE5EE00036BE60 /* SearchNotesModifier.swift */; };
@@ -1781,6 +1782,7 @@
 				DED3FC922D90748C0045E9CE /* TimestampManager.swift in Sources */,
 				DE79BD252C4BF8140008B98B /* JournalError.swift in Sources */,
 				DE25B9AA2D12B3A6004E244D /* NoteListItemView.swift in Sources */,
+				DED1FC402F574E1600004B5D /* TextEditorView.swift in Sources */,
 				DE374E4F2EE6FCCE003C98FD /* String+normalized.swift in Sources */,
 				DE781D492E577B9100E8E30B /* UTType+fild.swift in Sources */,
 				DE040C862DEDB11300BD99F3 /* KeyboardPickerViewModel.swift in Sources */,

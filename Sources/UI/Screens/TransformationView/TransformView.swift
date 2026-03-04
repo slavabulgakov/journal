@@ -6,13 +6,13 @@ struct TransformView: View {
     var body: some View {
         List {
             Section("Regular expression") {
-                TextEditor(text: $viewModel.regex).frame(minHeight: 100)
+                TextEditorView(text: $viewModel.regex)
             }
             Section("Pattern") {
-                TextEditor(text: $viewModel.pattern).frame(minHeight: 100)
+                TextEditorView(text: $viewModel.pattern)
             }
             Section(content: {
-                TextEditor(text: $viewModel.example).frame(minHeight: 100)
+                TextEditorView(text: $viewModel.example)
             }, header: { Text("Example") }, footer: { Text(viewModel.transformedExample) })
         }
         .toolbar(content: {
