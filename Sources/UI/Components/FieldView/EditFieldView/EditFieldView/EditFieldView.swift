@@ -4,9 +4,6 @@ import CoreData
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
     @FocusState.Binding var focusedField: UUID?
-    @State var isTextExpanded = false
-    @State var text = ""
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         HStack {
