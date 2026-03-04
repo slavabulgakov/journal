@@ -5,19 +5,20 @@ struct TextEditorView: View {
     @State private var isFullsceenEditorPresented: Bool = false
 
     var body: some View {
-        ZStack(alignment: .bottomTrailing) {
-            TextEditor(text: $text)
-                .frame(idealHeight: 150, maxHeight: 150)
-                .sheet(isPresented: $isFullsceenEditorPresented, content: {
-                    InputView(text: $text, isTextExpanded: $isFullsceenEditorPresented)
-                })
-            Button(action: {
-                isFullsceenEditorPresented = true
-            }, label: {
-                Image(systemName: "arrow.down.left.and.arrow.up.right")
+        TextEditor(text: $text)
+            .frame(idealHeight: 150, maxHeight: 150)
+            .sheet(isPresented: $isFullsceenEditorPresented, content: {
+                InputView(text: $text, isTextExpanded: $isFullsceenEditorPresented)
             })
-            .buttonStyle(.bordered)
-        }
+            .overlay(alignment: .bottomTrailing) {
+                Button(action: {
+                    isFullsceenEditorPresented = true
+                }, label: {
+                    Image(systemName: "arrow.down.left.and.arrow.up.right")
+                        .opacity(0.5)
+                })
+                .buttonStyle(.plain)
+            }
     }
 
     struct InputView: View {
