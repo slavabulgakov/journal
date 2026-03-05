@@ -16,6 +16,8 @@ struct TextEditorView: View {
                 }, label: {
                     Image(systemName: "arrow.down.left.and.arrow.up.right")
                         .opacity(0.5)
+                        .frame(width: 40, height: 40)
+                        .contentShape(Rectangle())
                 })
                 .buttonStyle(.plain)
             }
