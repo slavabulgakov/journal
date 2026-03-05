@@ -2,17 +2,17 @@ import SwiftUI
 
 struct TextEditorView: View {
     @Binding var text: String
-    @State private var isFullsceenEditorPresented: Bool = false
+    @State private var isFullscreenEditorPresented: Bool = false
 
     var body: some View {
         TextEditor(text: $text)
             .frame(idealHeight: 150, maxHeight: 150)
-            .sheet(isPresented: $isFullsceenEditorPresented, content: {
-                InputView(text: $text, isTextExpanded: $isFullsceenEditorPresented)
+            .sheet(isPresented: $isFullscreenEditorPresented, content: {
+                InputView(text: $text, isTextExpanded: $isFullscreenEditorPresented)
             })
             .overlay(alignment: .bottomTrailing) {
                 Button(action: {
-                    isFullsceenEditorPresented = true
+                    isFullscreenEditorPresented = true
                 }, label: {
                     Image(systemName: "arrow.down.left.and.arrow.up.right")
                         .opacity(0.5)
