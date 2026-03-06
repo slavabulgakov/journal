@@ -108,7 +108,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
         case .search:
             coordinator.start()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            Task {
+                await Task.yield();
                 NotificationCenter.default.post(name: .searchActivated, object: nil)
             }
         }
