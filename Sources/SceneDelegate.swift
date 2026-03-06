@@ -109,7 +109,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         case .search:
             coordinator.start()
             Task {
-                await Task.yield();
+                await Task.yield()
                 NotificationCenter.default.post(name: .searchActivated, object: nil)
             }
         }
