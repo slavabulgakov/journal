@@ -6,6 +6,8 @@ struct TextEditorView: View {
 
     var body: some View {
         TextEditor(text: $text)
+            .backports
+            .contentMargins(.bottom, 30)
             .frame(idealHeight: 150, maxHeight: 150)
             .sheet(isPresented: $isEditorPresented, content: {
                 InputView(text: $text, isTextExpanded: $isEditorPresented)
@@ -14,10 +16,10 @@ struct TextEditorView: View {
                 Button(action: {
                     isEditorPresented = true
                 }, label: {
-                    Image(systemName: "arrow.down.left.and.arrow.up.right")
-                        .opacity(0.5)
+                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                        .opacity(0.3)
                         .frame(width: 40, height: 40)
-                        .contentShape(Rectangle())
+                        .background(.regularMaterial, in: Circle())
                 })
                 .buttonStyle(.plain)
             }
@@ -40,7 +42,7 @@ struct TextEditorView: View {
                             Button(action: {
                                 isTextExpanded = false
                             }, label: {
-                                Image(systemName: "arrow.up.right.and.arrow.down.left")
+                                Image(systemName: "arrow.down.right.and.arrow.up.left")
                             })
                         }
                     })
