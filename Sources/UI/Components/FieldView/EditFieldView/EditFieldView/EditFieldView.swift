@@ -42,13 +42,8 @@ struct EditFieldView: View {
                 })
             }
         case .text(let value):
-            InputWrapperView(viewModel: value) {
-                TextInput("Text", text: $0)
-                    .focused($focusedField, equals: viewModel.id)
-            }
-        case .note(let value):
-            InputWrapperView(viewModel: value) {
-                TextEditor(text: $0).frame(minHeight: 100)
+            InputWrapperView(viewModel: value) { value in
+                TextEditorView(text: value)
                     .focused($focusedField, equals: viewModel.id)
             }
         case .attachment(let value):

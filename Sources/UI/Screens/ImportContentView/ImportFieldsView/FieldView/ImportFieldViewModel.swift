@@ -14,7 +14,7 @@ final class ImportFieldViewModel: ObservableObject {
     var value: String {
         guard !isEmpty else { return "Empty" }
         switch field.kind {
-        case .text(let text), .note(let text):
+        case .text(let text):
             return text
         case .actionLink(_, let variableValues):
             let tuples: [(variable: String, value: String)] = variableValues
@@ -29,7 +29,7 @@ final class ImportFieldViewModel: ObservableObject {
 
     var isEmpty: Bool {
         switch field.kind {
-        case .text(let text), .note(let text): text.isEmpty
+        case .text(let text): text.isEmpty
         case .actionLink(_, let values): values.isEmpty
         case .attachment(let attachment): attachment == nil
         case .unsupported: false

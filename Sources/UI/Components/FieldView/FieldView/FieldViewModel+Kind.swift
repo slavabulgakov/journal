@@ -4,7 +4,6 @@ import CoreData
 extension FieldViewModel {
     enum Kind {
         case text(String)
-        case note(String)
         case actionLink(name: String, link: ValueFetcher<ActionLink?>, variableValues: [String: String])
         case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
         case unsupported
@@ -13,8 +12,6 @@ extension FieldViewModel {
             switch kind {
             case .text(let string):
                 self = .text(string)
-            case .note(let string):
-                self = .note(string)
             case .actionLink(let name, let variableValues):
                 let fetcher = ValueFetcher<ActionLink?>({ () throws(JournalError) in
                     try Self.fetchActionLink(viewContext, name: name)

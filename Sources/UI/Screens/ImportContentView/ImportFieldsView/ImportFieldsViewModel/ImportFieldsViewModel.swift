@@ -308,7 +308,6 @@ private extension Field.Kind {
     var title: String {
         switch self {
         case .text: "Text"
-        case .note: "Note"
         case .actionLink(let name, _): name
         case .attachment: "File"
         case .unsupported: "Unknown"

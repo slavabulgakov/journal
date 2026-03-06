@@ -24,7 +24,8 @@ private struct PresentableSearchNotesModifier<Factory: SearchNotesFetchRequestFa
     func body(content: Content) -> some View {
         content
             .modifier(UnderlyingSearchNotesModifier(viewModel: viewModel, onTapNote: onTapNote))
-            .modifier(Searchable(isPresented: $isPresented, searchText: $viewModel.searchText))
+            .backports
+            .searchable(text: $viewModel.searchText, isPresented: $isPresented)
     }
 }
 
@@ -74,19 +75,5 @@ private struct UnderlyingSearchNotesModifier<Factory: SearchNotesFetchRequestFac
             }
         }
         .errorAlert(error: $viewModel.error)
-    }
-}
-
-@available(iOS, deprecated: 17, message: "Remove Searchable modifier when targeting iOS 17 or later")
-private struct Searchable: ViewModifier {
-    var isPresented: Binding<Bool>
-    var searchText: Binding<String>
-
-    func body(content: Content) -> some View {
-        if #available(iOS 17, *) {
-            content.searchable(text: searchText, isPresented: isPresented)
-        } else {
-            content.searchable(text: searchText)
-        }
     }
 }

@@ -13,7 +13,6 @@ struct Field: Codable {
 
         enum CodingKeys: CodingKey {
             case text
-            case note
             case actionLink
             case attachment
         }
@@ -32,14 +31,13 @@ struct Field: Codable {
         }
 
         case text(String)
-        case note(String)
         case actionLink(name: String, variableValues: [String: String])
         case attachment(Attachment?)
         case unsupported
 
         var description: String {
             switch self {
-            case .text(let string), .note(let string):
+            case .text(let string):
                 string
             case .actionLink(_, let variableValues):
                 variableValues.map { variable, value in "\(variable): \(value)" }.joined(separator: ", ")
@@ -66,9 +64,6 @@ struct Field: Codable {
             case .text:
                 let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
                 self = .text(try nestedContainer.decode(String.self, forKey: .text))
-            case .note:
-                let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .note)
-                self = .note(try nestedContainer.decode(String.self, forKey: .text))
             case .actionLink:
                 let nestedContainer = try container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
                 let name = try nestedContainer.decode(String.self, forKey: .name)
@@ -85,9 +80,6 @@ struct Field: Codable {
             switch self {
             case .text(let value):
                 var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
-                try nestedContainer.encode(value, forKey: .text)
-            case .note(let value):
-                var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .note)
                 try nestedContainer.encode(value, forKey: .text)
             case .actionLink(let name, let variableValues):
                 var nestedContainer = container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
