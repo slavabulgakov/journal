@@ -102,7 +102,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         switch item {
         case .pasteboard:
-            NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
+            Task {
+                await Task.yield()
+                NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
+            }
         case .camera:
             coordinator.navigateToMainListScreen()
             NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
