@@ -19,7 +19,7 @@ struct FoldersListScreen: View {
     var body: some View {
         FoldersListView(
             swipeAction: .action(title: "Edit", systemImage: "pencil", action: { [coordinator] folder in
-                coordinator.showSettings(for: Entity(folder), onFinish: { _ in })
+                coordinator.showSettings(for: EntityID(folder), onFinish: { _ in })
             }),
             onTap: coordinator.showNotes,
             onTapAllNotes: coordinator.showAllNotes,

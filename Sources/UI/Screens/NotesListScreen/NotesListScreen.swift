@@ -45,7 +45,7 @@ struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
         })
     }
 
-    private func makeEditButton(_ folder: Entity<Folder>) -> some View {
+    private func makeEditButton(_ folder: EntityID<Folder>) -> some View {
         Button("Edit", systemImage: "pencil", action: {
             coordinator.showSettings(for: folder, onFinish: { _ in })
         })

@@ -9,7 +9,7 @@ extension NoteViewModel {
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
 
-        init(folder: Entity<Folder>?, coordinator: NoteViewCoordinator, contextProvider: ContextProvider) {
+        init(folder: EntityID<Folder>?, coordinator: NoteViewCoordinator, contextProvider: ContextProvider) {
             viewContext = contextProvider.viewContext
             let folder = folder?.object(from: viewContext)
             self.folder = folder

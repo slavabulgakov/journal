@@ -1,10 +1,10 @@
 extension ActionLinkViewModel {
     enum Mode {
         case add
-        case edit(Entity<ActionLink>)
-        case `import`(Entity<ActionLink>)
+        case edit(EntityID<ActionLink>)
+        case `import`(EntityID<ActionLink>)
 
-        var actionLink: Entity<ActionLink>? {
+        var actionLink: EntityID<ActionLink>? {
             switch self {
             case .add: nil
             case .edit(let link), .import(let link): link

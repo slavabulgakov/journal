@@ -1,6 +1,6 @@
 import CoreData
 
-struct Entity<T: NSManagedObject>: Sendable, Hashable {
+struct EntityID<T: NSManagedObject>: Sendable, Hashable {
     var id: NSManagedObjectID
 
     init(_ entity: T) {

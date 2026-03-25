@@ -9,7 +9,7 @@ final class FolderSettingsViewModel: BaseViewModel {
     private var folder: Folder?
     @Published var template: Note?
 
-    init(coordinator: FolderSettingsViewCoordinator, folder: Entity<Folder>?, contextProvider: ContextProvider) {
+    init(coordinator: FolderSettingsViewCoordinator, folder: EntityID<Folder>?, contextProvider: ContextProvider) {
         viewContext = contextProvider.viewContext
         self.coordinator = coordinator
         let folder = folder?.object(from: viewContext)

@@ -115,7 +115,7 @@ extension RootCoordinator: FoldersListScreenCoordinator {
         router.push(Screen.notesFolder)
     }
     
-    func showSettings(for folder: Entity<Folder>?, onFinish: @escaping (Folder) -> Void) {
+    func showSettings(for folder: EntityID<Folder>?, onFinish: @escaping (Folder) -> Void) {
         var coordinator: FolderSettingsViewCoordinator!
         coordinator = FolderSettingsViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] folder in
             if let folder {
@@ -134,7 +134,7 @@ extension RootCoordinator: NotesListScreenCoordinator {
         router.push(.note(.init(note)))
     }
     
-    func addNewNote(to folder: Entity<Folder>?, onFinish: @escaping (Note) -> Void) {
+    func addNewNote(to folder: EntityID<Folder>?, onFinish: @escaping (Note) -> Void) {
         var coordinator: NoteViewCoordinator!
         coordinator = NoteViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] note in
             if let note {

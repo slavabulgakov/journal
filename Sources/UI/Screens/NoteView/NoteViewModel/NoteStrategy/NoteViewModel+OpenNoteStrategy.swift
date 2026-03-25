@@ -13,7 +13,7 @@ extension NoteViewModel {
         private var cancellable: AnyCancellable?
 
         init(
-            note: Entity<Note>,
+            note: EntityID<Note>,
             coordinator: NoteViewCoordinatorProtocol,
             entityListenersManager: EntityListenersManager,
             contextProvider: ContextProvider

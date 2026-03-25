@@ -71,7 +71,7 @@ extension ImportContentNotePickerCoordinator {
         finish(nil)
     }
 
-    func createNewNote(in folder: Entity<Folder>?) {
+    func createNewNote(in folder: EntityID<Folder>?) {
         finish(folder.map({ PickedNote.newNoteIn($0) }))
     }
 }

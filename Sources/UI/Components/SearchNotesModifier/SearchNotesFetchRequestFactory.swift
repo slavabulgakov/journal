@@ -16,7 +16,7 @@ struct SearchAllNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
 }
 
 struct SearchFolderNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
-    let folder: Entity<Folder>
+    let folder: EntityID<Folder>
 
     func makeText(viewContext: NSManagedObjectContext) -> String {
         let folder = folder.object(from: viewContext)

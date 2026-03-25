@@ -4,9 +4,9 @@ import SwiftUI
 final class FolderSettingsViewCoordinator: BaseModalCoordinator<Folder> {
     var coordinator: FolderTemplatePickerCoordinator?
     let serviceLocator: ServiceLocator
-    let folder: Entity<Folder>?
+    let folder: EntityID<Folder>?
 
-    init(viewController: UIViewController, serviceLocator: ServiceLocator, folder: Entity<Folder>?, onFinish: @escaping (Folder?) -> Void) {
+    init(viewController: UIViewController, serviceLocator: ServiceLocator, folder: EntityID<Folder>?, onFinish: @escaping (Folder?) -> Void) {
         self.serviceLocator = serviceLocator
         self.folder = folder
         super.init(viewController, onFinish: onFinish)

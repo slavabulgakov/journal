@@ -3,11 +3,11 @@ import Combine
 
 final class NotesListViewModel: BaseViewModel, EntityListener {
     enum Content {
-        case folder(Entity<Folder>)
+        case folder(EntityID<Folder>)
         case allNotes
         case notes
 
-        var folder: Entity<Folder>? {
+        var folder: EntityID<Folder>? {
             switch self {
             case .folder(let folder): folder
             case .allNotes, .notes: nil
