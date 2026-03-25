@@ -1,8 +1,8 @@
-@preconcurrency import CoreData
+import CoreData
 
 @MainActor
 final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
-    private let fetchRequest: NSFetchRequest<Entity>
+    private let makeFetchRequest: @Sendable (NSManagedObjectContext) -> NSFetchRequest<Entity>
     private var persistentStoreRemoteChangeTask: Task<Void, Never>?
     private var lastTimestamp = Date.now
     private let persistentContainer: NSPersistentContainer
@@ -10,8 +10,8 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     private let entityName = Entity.self.entity().name!
     @Published var count: Int?
 
-    init(fetchRequest: NSFetchRequest<Entity>, persistentContainer: NSPersistentContainer) {
-        self.fetchRequest = fetchRequest
+    init(makeFetchRequest: @escaping @Sendable (NSManagedObjectContext) -> NSFetchRequest<Entity>, persistentContainer: NSPersistentContainer) {
+        self.makeFetchRequest = makeFetchRequest
         self.persistentContainer = persistentContainer
         Task {
             await updateCount(forced: true)
@@ -60,8 +60,9 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
         let lastTimestamp = lastTimestamp
         self.lastTimestamp = .now
         let backgroundContext = makeNewBackgroundContext()
-        let fetchRequest = self.fetchRequest
+        let makeFetchRequest = makeFetchRequest
         return try await backgroundContext.journal.perform { () throws(JournalError) in
+            let fetchRequest = makeFetchRequest(backgroundContext)
             if forceFetch {
                 return try self.fetchCount(from: backgroundContext, for: fetchRequest)
             } else if try self.shouldFetchCount(backgroundContext: backgroundContext, after: lastTimestamp) {
@@ -72,7 +73,7 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     }
 
     private nonisolated func fetchCount(from backgroundContext: NSManagedObjectContext, for fetchRequest: NSFetchRequest<Entity>) throws(JournalError) -> Int {
-        return try JournalError.wrap(backgroundContext.count(for: fetchRequest))
+        try JournalError.wrap(backgroundContext.count(for: fetchRequest))
     }
 
     private nonisolated func shouldFetchCount(backgroundContext: NSManagedObjectContext, after date: Date) throws(JournalError) -> Bool {
@@ -89,7 +90,7 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     }
 
     private nonisolated func fetchTransactions(from backgroundContext: NSManagedObjectContext, after date: Date) throws(JournalError) -> [NSPersistentHistoryTransaction] {
-        let historyChangeRequest = try self.makeFetchHistoryChangeRequest(after: date)
+        let historyChangeRequest = try makeFetchHistoryChangeRequest(after: date)
         let historyResult = try JournalError.wrap(backgroundContext.execute(historyChangeRequest)) as? NSPersistentHistoryResult
         return historyResult?.result as? [NSPersistentHistoryTransaction] ?? []
     }

@@ -3,9 +3,9 @@ import UIKit
 final class NoteViewCoordinator: BaseModalCoordinator<Note>, NoteViewCoordinatorProtocol {
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
-    private let folder: Folder?
+    private let folder: Entity<Folder>?
 
-    init(viewController: UIViewController, serviceLocator: ServiceLocator, folder: Folder?, onFinish: @escaping (Note?) -> Void) {
+    init(viewController: UIViewController, serviceLocator: ServiceLocator, folder: Entity<Folder>?, onFinish: @escaping (Note?) -> Void) {
         self.serviceLocator = serviceLocator
         self.folder = folder
         super.init(viewController, onFinish: onFinish)

@@ -18,7 +18,7 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
 
     init(factory: Factory, contextProvider: ContextProvider) {
         self.searchTextSource = SearchTextSource()
-        headerText = factory.text
+        headerText = factory.makeText(viewContext: contextProvider.viewContext)
 
         let stream = AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             searchTextSource.onChange = { text in

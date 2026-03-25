@@ -46,6 +46,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         case .note(let note):
             return "\(text) to the note \"\(note.title)\"."
         case .newNoteIn(let folder):
+            let folder = folder.object(from: viewContext)
             return "\(text) in a new note in the folder \"\(folder.title)\"."
         case nil:
             return "\(text) in a new note."
@@ -54,11 +55,12 @@ final class ImportFieldsViewModel: BaseViewModel {
     var notePickerButtonText: String {
         switch pickedNote {
         case .note(let note):
-            note.title
+            return note.title
         case .newNoteIn(let folder):
-            "\(folder.title) — New note"
+            let folder = folder.object(from: viewContext)
+            return "\(folder.title) — New note"
         case nil:
-            "New note"
+            return "New note"
         }
     }
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
@@ -144,6 +146,7 @@ final class ImportFieldsViewModel: BaseViewModel {
                 note = pickedNote
                 existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
             case .newNoteIn(let folder):
+                let folder = folder.object(from: viewContext)
                 note = Note.insert(into: viewContext, folder: folder)
                 existingFields = []
             case nil:

@@ -51,21 +51,18 @@ final class RootCoordinator {
             let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: self)
             serviceLocator.make(factory: ActionLinksListView.init, parameters: viewModel)
         case .actionLink(let entity):
-            let actionLink = entity.object(from: serviceLocator)
-            serviceLocator.make(factory: ActionLinkView.init, parameters: .edit(actionLink), self)
+            serviceLocator.make(factory: ActionLinkView.init, parameters: .edit(entity), self)
         case .trash:
             let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: self)
             serviceLocator.make(factory: TrashView.init, parameters: viewModel)
         case .notesList(let entity):
-            let folder = entity.object(from: serviceLocator)
-            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
+            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(entity), self, SearchFolderNotesFetchRequestFactory(folder: entity))
         case .allNotes:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
         case .notesFolder:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
         case .note(let entity):
-            let note = entity.object(from: serviceLocator)
-            let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: note, self)
+            let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: entity, self)
             let noteViewModel = NoteViewModel(strategy)
             NoteView(viewModel: noteViewModel)
         case .transformConfigView:
@@ -118,7 +115,7 @@ extension RootCoordinator: FoldersListScreenCoordinator {
         router.push(Screen.notesFolder)
     }
     
-    func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void) {
+    func showSettings(for folder: Entity<Folder>?, onFinish: @escaping (Folder) -> Void) {
         var coordinator: FolderSettingsViewCoordinator!
         coordinator = FolderSettingsViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] folder in
             if let folder {
@@ -137,7 +134,7 @@ extension RootCoordinator: NotesListScreenCoordinator {
         router.push(.note(.init(note)))
     }
     
-    func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void) {
+    func addNewNote(to folder: Entity<Folder>?, onFinish: @escaping (Note) -> Void) {
         var coordinator: NoteViewCoordinator!
         coordinator = NoteViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] note in
             if let note {

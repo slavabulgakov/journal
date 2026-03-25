@@ -1,6 +1,6 @@
 enum PickedNote {
     case note(Note)
-    case newNoteIn(Folder)
+    case newNoteIn(Entity<Folder>)
     
     var note: Note? {
         switch self {

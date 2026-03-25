@@ -9,9 +9,10 @@ extension NoteViewModel {
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
 
-        init(folder: Folder?, coordinator: NoteViewCoordinator, contextProvider: ContextProvider) {
-            self.folder = folder
+        init(folder: Entity<Folder>?, coordinator: NoteViewCoordinator, contextProvider: ContextProvider) {
             viewContext = contextProvider.viewContext
+            let folder = folder?.object(from: viewContext)
+            self.folder = folder
             self.coordinator = coordinator
             let template = folder?.template
             mode = CurrentValueSubject(.edit(.init(data: template?.data, viewContext: viewContext, coordinator: coordinator)))

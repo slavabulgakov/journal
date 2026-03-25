@@ -12,18 +12,4 @@ enum Screen: Hashable {
     case transformConfigView
     case debugPerformanceView
     case debugDuplicationView
-
-    @MainActor
-    struct Entity<T: NSManagedObject>: Hashable {
-        let id: NSManagedObjectID
-
-        init(_ entity: T) {
-            id = entity.objectID
-        }
-
-        func object(from serviceLocator: ServiceLocator) -> T {
-            let viewContext = serviceLocator.get(ContextProvider.self).viewContext
-            return viewContext.object(with: id) as! T
-        }
-    }
 }

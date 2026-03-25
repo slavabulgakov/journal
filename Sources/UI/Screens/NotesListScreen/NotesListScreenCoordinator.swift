@@ -3,7 +3,7 @@ import UIKit
 @MainActor
 protocol NotesListScreenCoordinator: AnyObject {
     func show(_ note: Note)
-    func addNewNote(to folder: Folder?, onFinish: @escaping (Note) -> Void)
+    func addNewNote(to folder: Entity<Folder>?, onFinish: @escaping (Note) -> Void)
     func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void)
-    func showSettings(for folder: Folder?, onFinish: @escaping (Folder) -> Void)
+    func showSettings(for folder: Entity<Folder>?, onFinish: @escaping (Folder) -> Void)
 }

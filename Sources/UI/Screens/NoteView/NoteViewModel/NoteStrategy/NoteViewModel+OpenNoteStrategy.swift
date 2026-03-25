@@ -13,14 +13,15 @@ extension NoteViewModel {
         private var cancellable: AnyCancellable?
 
         init(
-            note: Note,
+            note: Entity<Note>,
             coordinator: NoteViewCoordinatorProtocol,
             entityListenersManager: EntityListenersManager,
             contextProvider: ContextProvider
         ) {
+            viewContext = contextProvider.viewContext
+            let note = note.object(from: viewContext)
             self.note = note
             self.coordinator = coordinator
-            viewContext = contextProvider.viewContext
             mode = CurrentValueSubject(.view(.init(
                 data: note.data,
                 created: note.created,

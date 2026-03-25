@@ -13,8 +13,7 @@ final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
         super.start(view: view) { [serviceLocator] screen in
             switch screen {
             case .notesList(let id):
-                let folder = id.object(from: serviceLocator)
-                serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
+                serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .folder(id), self, SearchFolderNotesFetchRequestFactory(folder: id))
             case .allNotes:
                 serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
             case .notesFolder:

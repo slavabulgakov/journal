@@ -32,7 +32,14 @@ final class TrashViewModel: BaseViewModel {
         }
     }
 
-    func makeFetchRequest() -> NSFetchRequest<Note> {
+    nonisolated func makeFetchRequest() -> NSFetchRequest<Note> {
         Note.makeBaseFetchRequest(format: "\(Constants.DuplicatableFieldNames.deduplicated) == nil AND \(#keyPath(Note.deletedByUser)) != nil")
+    }
+
+    func makeFetchRequestFactory() -> (@Sendable (NSManagedObjectContext) -> NSFetchRequest<Note>) {
+        let makeFetchRequest = makeFetchRequest
+        return { _ in
+            makeFetchRequest()
+        }
     }
 }

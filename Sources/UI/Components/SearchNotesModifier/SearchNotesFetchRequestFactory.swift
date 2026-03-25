@@ -1,12 +1,14 @@
 import CoreData
 
 protocol SearchNotesFetchRequestFactory: Sendable {
-    var text: String { get }
+    func makeText(viewContext: NSManagedObjectContext) -> String
     func makeFetchRequest(text: String) -> NSFetchRequest<Note>
 }
 
 struct SearchAllNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
-    var text = "Notes for all folders"
+    func makeText(viewContext: NSManagedObjectContext) -> String {
+        "Notes for all folders"
+    }
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
         Note.makeDefaultFetchRequest(format: "%K CONTAINS[cd] %@", args: #keyPath(Note.content), text.localizedLowercase)
@@ -14,18 +16,16 @@ struct SearchAllNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
 }
 
 struct SearchFolderNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
-    let folder: NSManagedObjectID
-    let folderTitle: String
-    var text: String { "Notes for \"\(folderTitle)\" folder" }
+    let folder: Entity<Folder>
 
-    init(_ folder: Folder) {
-        self.folder = folder.objectID
-        folderTitle = folder.title
+    func makeText(viewContext: NSManagedObjectContext) -> String {
+        let folder = folder.object(from: viewContext)
+        return "Notes for \"\(folder.title)\" folder"
     }
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
         let predicates = [
-            NSPredicate(format: "%K == %@", #keyPath(Note.folder), folder),
+            NSPredicate(format: "%K == %@", #keyPath(Note.folder), folder.id),
             NSPredicate(format: "%K CONTAINS[cd] %@", #keyPath(Note.content), text.localizedLowercase),
         ]
         return Note.makeDefaultFetchRequest(predicates)
@@ -33,7 +33,9 @@ struct SearchFolderNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
 }
 
 struct SearchNotesFolderFetchRequestFactory: SearchNotesFetchRequestFactory {
-    var text: String { "Notes for \"Notes\" folder" }
+    func makeText(viewContext: NSManagedObjectContext) -> String {
+        "Notes for \"Notes\" folder"
+    }
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
         let predicates = [
@@ -45,7 +47,9 @@ struct SearchNotesFolderFetchRequestFactory: SearchNotesFetchRequestFactory {
 }
 
 struct SearchTrashNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
-    var text = "Notes for trash notes"
+    func makeText(viewContext: NSManagedObjectContext) -> String {
+        "Notes for trash notes"
+    }
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
         let predicates = [
