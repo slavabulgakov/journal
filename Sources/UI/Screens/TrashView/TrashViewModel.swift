@@ -37,8 +37,7 @@ final class TrashViewModel: BaseViewModel {
     }
 
     func makeFetchRequestFactory() -> (@Sendable (NSManagedObjectContext) -> NSFetchRequest<Note>) {
-        let makeFetchRequest = makeFetchRequest
-        return { _ in
+        { [makeFetchRequest] _ in
             makeFetchRequest()
         }
     }

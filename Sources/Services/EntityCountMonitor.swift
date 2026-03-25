@@ -60,8 +60,7 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
         let lastTimestamp = lastTimestamp
         self.lastTimestamp = .now
         let backgroundContext = makeNewBackgroundContext()
-        let makeFetchRequest = makeFetchRequest
-        return try await backgroundContext.journal.perform { () throws(JournalError) in
+        return try await backgroundContext.journal.perform { [makeFetchRequest] () throws(JournalError) in
             let fetchRequest = makeFetchRequest(backgroundContext)
             if forceFetch {
                 return try self.fetchCount(from: backgroundContext, for: fetchRequest)

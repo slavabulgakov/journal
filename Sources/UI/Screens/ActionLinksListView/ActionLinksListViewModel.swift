@@ -35,8 +35,7 @@ final class ActionLinksListViewModel: BaseViewModel {
     }
 
     func makeFetchRequestFactory() -> (@Sendable (NSManagedObjectContext) -> NSFetchRequest<ActionLink>) {
-        let makeFetchRequest = makeFetchRequest
-        return { _ in
+        { [makeFetchRequest] _ in
             makeFetchRequest()
         }
     }
