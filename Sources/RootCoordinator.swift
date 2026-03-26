@@ -56,7 +56,7 @@ final class RootCoordinator {
             let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: self)
             serviceLocator.make(factory: TrashView.init, parameters: viewModel)
         case .notesList(let entity):
-            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(entity), self, SearchFolderNotesFetchRequestFactory(folder: entity))
+            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(entity), self, SearchRealFolderFetchRequestFactory(folder: entity))
         case .allNotes:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
         case .notesFolder:
