@@ -83,12 +83,11 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         { [content] context in
             switch content {
             case .allNotes:
-                return Note.makeDefaultFetchRequest()
+                Note.makeDefaultFetchRequest()
             case .notes:
-                return Note.makeDefaultFetchRequest(format: "%K == nil", args: #keyPath(Note.folder))
+                Note.makeDefaultFetchRequest(format: "%K == nil", args: #keyPath(Note.folder))
             case .folder(let folder):
-                let folder = folder.object(from: context)
-                return Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.folder), folder)
+                Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.folder), folder.id)
             }
         }
     }
