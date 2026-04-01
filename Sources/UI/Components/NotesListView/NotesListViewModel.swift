@@ -80,7 +80,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
     }
 
     func makeFetchRequestFactory() -> @Sendable (NSManagedObjectContext) -> NSFetchRequest<Note> {
-        { [content] context in
+        { [content] _ in
             switch content {
             case .allNotes:
                 Note.makeDefaultFetchRequest()
