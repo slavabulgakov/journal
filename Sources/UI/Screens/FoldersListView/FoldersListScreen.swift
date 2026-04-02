@@ -12,14 +12,14 @@ struct FoldersListScreen: View {
         self.coordinator = coordinator
         self.contextProvider = contextProvider
         self.syncMonitor = syncMonitor
-        let monitor = EntityCountMonitor(fetchRequest: FoldersListView.makeFetchRequest(), persistentContainer: persistentContainer)
+        let monitor = EntityCountMonitor<Folder>(makeFetchRequest: FoldersListView.makeFetchRequestFactory(), persistentContainer: persistentContainer)
         _entityCountMonitor = StateObject(wrappedValue: monitor)
     }
 
     var body: some View {
         FoldersListView(
             swipeAction: .action(title: "Edit", systemImage: "pencil", action: { [coordinator] folder in
-                coordinator.showSettings(for: folder, onFinish: { _ in })
+                coordinator.showSettings(for: EntityID(folder), onFinish: { _ in })
             }),
             onTap: coordinator.showNotes,
             onTapAllNotes: coordinator.showAllNotes,

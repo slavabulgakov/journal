@@ -23,7 +23,7 @@ struct NotesListView: View {
             contextProvider: contextProvider
         )
         _viewModel = StateObject(wrappedValue: vm)
-        let monitor = EntityCountMonitor<Note>(fetchRequest: vm.makeFetchRequest(), persistentContainer: persistentContainer)
+        let monitor = EntityCountMonitor<Note>(makeFetchRequest: vm.makeFetchRequestFactory(), persistentContainer: persistentContainer)
         _entityCountMonitor = StateObject(wrappedValue: monitor)
         self.syncMonitor = syncMonitor
     }

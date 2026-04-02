@@ -2,20 +2,12 @@ import CoreData
 import Combine
 
 final class NotesListViewModel: BaseViewModel, EntityListener {
-    enum Content: CustomStringConvertible {
-        case folder(Folder)
+    enum Content {
+        case folder(EntityID<Folder>)
         case allNotes
         case notes
 
-        var description: String {
-            switch self {
-            case .folder(let folder): folder.title
-            case .allNotes: "All notes"
-            case .notes: "Notes"
-            }
-        }
-
-        var folder: Folder? {
+        var folder: EntityID<Folder>? {
             switch self {
             case .folder(let folder): folder
             case .allNotes, .notes: nil
@@ -25,8 +17,8 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
     let viewContext: NSManagedObjectContext
     let headers: [ListViewHeader] = []
     @Published var content: Content
-    var title: String { content.description }
-    var entity: Folder? { content.folder }
+    var title: String = ""
+    var entity: Folder?
     var swipeAction: ListViewSwipeAction<Note>
     private let onTap: (Note) -> Void
     private var cancellable: AnyCancellable?
@@ -44,10 +36,27 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         self.onTap = onTap
         super.init()
         cancellable = entityListenersManager.add(listener: self)
+        update(content: content)
+    }
+
+    private func update(content: Content) {
+        switch content {
+        case .folder(let folder):
+            let folder = folder.object(from: viewContext)
+            title = folder.title
+            entity = folder
+        case .allNotes:
+            title = "All notes"
+            entity = nil
+        case .notes:
+            title = "Notes"
+            entity = nil
+        }
     }
 
     func updated(_ folder: Folder) {
-        content = .folder(folder)
+        content = .folder(.init(folder))
+        update(content: content)
     }
 
     func deleted() {
@@ -66,13 +75,20 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
     }
 
     func makeFetchRequest() -> NSFetchRequest<Note> {
-        switch content {
-        case .allNotes:
-            Note.makeDefaultFetchRequest()
-        case .notes:
-            Note.makeDefaultFetchRequest(format: "%K == nil", args: #keyPath(Note.folder))
-        case .folder(let folder):
-            Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.folder), folder)
+        let factory = makeFetchRequestFactory()
+        return factory(viewContext)
+    }
+
+    func makeFetchRequestFactory() -> @Sendable (NSManagedObjectContext) -> NSFetchRequest<Note> {
+        { [content] _ in
+            switch content {
+            case .allNotes:
+                Note.makeDefaultFetchRequest()
+            case .notes:
+                Note.makeDefaultFetchRequest(format: "%K == nil", args: #keyPath(Note.folder))
+            case .folder(let folder):
+                Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.folder), folder.id)
+            }
         }
     }
 }

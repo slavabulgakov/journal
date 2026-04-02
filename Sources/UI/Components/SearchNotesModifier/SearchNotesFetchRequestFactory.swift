@@ -13,19 +13,19 @@ struct SearchAllNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
     }
 }
 
-struct SearchFolderNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
-    let folder: NSManagedObjectID
+struct SearchRealFolderFetchRequestFactory: SearchNotesFetchRequestFactory {
     let folderTitle: String
+    let folder: EntityID<Folder>
     var text: String { "Notes for \"\(folderTitle)\" folder" }
 
-    init(_ folder: Folder) {
-        self.folder = folder.objectID
-        folderTitle = folder.title
+    init(_ folder: EntityID<Folder>, contextProvider: ContextProvider) {
+        self.folder = folder
+        folderTitle = folder.object(from: contextProvider.viewContext).title
     }
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
         let predicates = [
-            NSPredicate(format: "%K == %@", #keyPath(Note.folder), folder),
+            NSPredicate(format: "%K == %@", #keyPath(Note.folder), folder.id),
             NSPredicate(format: "%K CONTAINS[cd] %@", #keyPath(Note.content), text.localizedLowercase),
         ]
         return Note.makeDefaultFetchRequest(predicates)

@@ -18,8 +18,8 @@ final class ImportContentNotePickerCoordinator {
     private func destination(screen: Screen) -> some View {
         switch screen {
         case .notesList(let entity):
-            let folder = entity.object(from: serviceLocator)
-            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .folder(folder), self, SearchFolderNotesFetchRequestFactory(folder))
+            let factory = serviceLocator.make(factory: SearchRealFolderFetchRequestFactory.init, parameters: entity)
+            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .folder(entity), self, factory)
         case .allNotes:
             serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
         case .notesFolder:
@@ -64,7 +64,7 @@ extension ImportContentNotePickerCoordinator {
         router.push(.notesFolder)
     }
 
-    func select(_ note: Note) {
+    func select(_ note: EntityID<Note>) {
         finish(.note(note))
     }
 
@@ -72,7 +72,7 @@ extension ImportContentNotePickerCoordinator {
         finish(nil)
     }
 
-    func createNewNote(in folder: Folder?) {
+    func createNewNote(in folder: EntityID<Folder>?) {
         finish(folder.map({ PickedNote.newNoteIn($0) }))
     }
 }

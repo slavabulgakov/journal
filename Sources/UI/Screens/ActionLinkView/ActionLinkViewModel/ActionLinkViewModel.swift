@@ -57,12 +57,13 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     private var originalState: State
 
     init(mode: Mode, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager, holder: TransformConfigHolder) {
-        let state = State(mode.actionLink)
+        viewContext = contextProvider.viewContext
+        let actionLink = mode.actionLink?.object(from: viewContext)
+        let state = State(actionLink)
         originalState = state
         currentState = originalState
         name = state.name
-        viewContext = contextProvider.viewContext
-        entity = mode.actionLink
+        entity = actionLink
         self.coordinator = coordinator
         self.mode = mode
         self.holder = holder

@@ -32,7 +32,7 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
-        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .import(actionLink), self)
+        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .import(.init(actionLink)), self)
         return router.makeViewController(content: view, destination: { _ in })
     }
 
