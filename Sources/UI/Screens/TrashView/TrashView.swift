@@ -9,7 +9,7 @@ struct TrashView: View {
     init(viewModel: TrashViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
         self.viewModel = viewModel
         self.syncMonitor = syncMonitor
-        let monitor = EntityCountMonitor(fetchRequest: viewModel.makeFetchRequest(), persistentContainer: persistentContainer)
+        let monitor = EntityCountMonitor<Note>(makeFetchRequest: viewModel.makeFetchRequestFactory(), persistentContainer: persistentContainer)
         _entityCountMonitor = StateObject(wrappedValue: monitor)
     }
 

@@ -20,8 +20,14 @@ struct FoldersListView: View {
         .errorAlert(error: $error)
     }
 
-    static func makeFetchRequest() -> NSFetchRequest<Folder> {
+    nonisolated static func makeFetchRequest() -> NSFetchRequest<Folder> {
         Folder.makeDefaultFetchRequest()
+    }
+
+    static func makeFetchRequestFactory() -> (@Sendable (NSManagedObjectContext) -> NSFetchRequest<Folder>) {
+        { _ in 
+            Self.makeFetchRequest()
+        }
     }
 
     private func delete(_ folder: Folder) {

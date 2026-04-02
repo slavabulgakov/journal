@@ -30,8 +30,14 @@ final class ActionLinksListViewModel: BaseViewModel {
         coordinator.show(actionLink)
     }
 
-    func makeFetchRequest() -> NSFetchRequest<ActionLink> {
+    nonisolated func makeFetchRequest() -> NSFetchRequest<ActionLink> {
         ActionLink.makeDefaultFetchRequest()
+    }
+
+    func makeFetchRequestFactory() -> (@Sendable (NSManagedObjectContext) -> NSFetchRequest<ActionLink>) {
+        { [makeFetchRequest] _ in
+            makeFetchRequest()
+        }
     }
 
     func showGallery() {

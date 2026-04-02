@@ -1,8 +1,8 @@
 enum PickedNote {
-    case note(Note)
-    case newNoteIn(Folder)
+    case note(EntityID<Note>)
+    case newNoteIn(EntityID<Folder>)
     
-    var note: Note? {
+    var note: EntityID<Note>? {
         switch self {
         case .note(let note): note
         case .newNoteIn: nil

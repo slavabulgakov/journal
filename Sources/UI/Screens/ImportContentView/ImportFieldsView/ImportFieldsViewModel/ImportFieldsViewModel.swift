@@ -28,7 +28,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         }
     }
     private let externalContent: ExternalContent
-    private let viewContext: NSManagedObjectContext
+    let viewContext: NSManagedObjectContext
     private var areAllFieldsSelected: Bool {
         fieldViewModels.allSatisfy(\.selected)
     }
@@ -44,8 +44,10 @@ final class ImportFieldsViewModel: BaseViewModel {
         let text = "The selected fields will be saved"
         switch pickedNote {
         case .note(let note):
+            let note = note.object(from: viewContext)
             return "\(text) to the note \"\(note.title)\"."
         case .newNoteIn(let folder):
+            let folder = folder.object(from: viewContext)
             return "\(text) in a new note in the folder \"\(folder.title)\"."
         case nil:
             return "\(text) in a new note."
@@ -54,11 +56,13 @@ final class ImportFieldsViewModel: BaseViewModel {
     var notePickerButtonText: String {
         switch pickedNote {
         case .note(let note):
-            note.title
+            let note = note.object(from: viewContext)
+            return note.title
         case .newNoteIn(let folder):
-            "\(folder.title) — New note"
+            let folder = folder.object(from: viewContext)
+            return "\(folder.title) — New note"
         case nil:
-            "New note"
+            return "New note"
         }
     }
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
@@ -141,9 +145,10 @@ final class ImportFieldsViewModel: BaseViewModel {
             let existingFields: [Field]
             switch pickedNote {
             case .note(let pickedNote):
-                note = pickedNote
+                note = pickedNote.object(from: viewContext)
                 existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
             case .newNoteIn(let folder):
+                let folder = folder.object(from: viewContext)
                 note = Note.insert(into: viewContext, folder: folder)
                 existingFields = []
             case nil:
