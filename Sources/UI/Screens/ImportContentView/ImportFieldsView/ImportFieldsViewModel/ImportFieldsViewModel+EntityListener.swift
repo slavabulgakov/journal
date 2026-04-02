@@ -1,7 +1,9 @@
 import Foundation
 
 extension ImportFieldsViewModel: EntityListener {
-    var entity: Note? { pickedNote?.note }
+    var entity: Note? {
+        pickedNote?.note?.object(from: viewContext)
+    }
 
     func updated(_ entity: Note) {}
 

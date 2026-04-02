@@ -28,7 +28,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         }
     }
     private let externalContent: ExternalContent
-    private let viewContext: NSManagedObjectContext
+    let viewContext: NSManagedObjectContext
     private var areAllFieldsSelected: Bool {
         fieldViewModels.allSatisfy(\.selected)
     }
@@ -44,6 +44,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         let text = "The selected fields will be saved"
         switch pickedNote {
         case .note(let note):
+            let note = note.object(from: viewContext)
             return "\(text) to the note \"\(note.title)\"."
         case .newNoteIn(let folder):
             let folder = folder.object(from: viewContext)
@@ -55,6 +56,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     var notePickerButtonText: String {
         switch pickedNote {
         case .note(let note):
+            let note = note.object(from: viewContext)
             return note.title
         case .newNoteIn(let folder):
             let folder = folder.object(from: viewContext)
@@ -143,7 +145,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             let existingFields: [Field]
             switch pickedNote {
             case .note(let pickedNote):
-                note = pickedNote
+                note = pickedNote.object(from: viewContext)
                 existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
             case .newNoteIn(let folder):
                 let folder = folder.object(from: viewContext)

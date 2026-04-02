@@ -64,7 +64,7 @@ extension ImportContentNotePickerCoordinator {
         router.push(.notesFolder)
     }
 
-    func select(_ note: Note) {
+    func select(_ note: EntityID<Note>) {
         finish(.note(note))
     }
 
