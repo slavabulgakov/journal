@@ -63,15 +63,15 @@ private struct UnderlyingSearchNotesModifier<Factory: SearchNotesFetchRequestFac
                             Button(action: {
                                 onTapNote(note)
                             }) {
-                                VStack(alignment: .leading) {
-                                    Text(note.title)
-                                    Text(viewModel.subtitle(for: note))
-                                }
+                                NoteRowView(
+                                    title: note.title,
+                                    subtitle: viewModel.subtitle(for: note),
+                                    folder: viewModel.folderTitle(for: note)
+                                )
                             }
                         }
                     }
                 }
-                .listStyle(.plain)
             }
         }
         .errorAlert(error: $viewModel.error)

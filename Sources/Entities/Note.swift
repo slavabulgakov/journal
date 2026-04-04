@@ -7,6 +7,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var edited: Date
     @NSManaged fileprivate(set) var data: Data
     @NSManaged fileprivate(set) var title: String
+    @NSManaged fileprivate(set) var subtitle: String
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var templateForFolders: Set<Folder>
     @NSManaged fileprivate(set) var folder: Folder?
@@ -31,6 +32,12 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         title = firstField.kind.description
         content = makeContent(fields: fields)
         edited = .now
+        let date = "\(edited.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year()))"
+        if let secondField = fields[safe: 1] {
+            subtitle = "\(date) \(secondField.kind)"
+        } else {
+            subtitle = "\(date) No additional fields"
+        }
     }
 
     static var defaultPredicate: NSPredicate? {

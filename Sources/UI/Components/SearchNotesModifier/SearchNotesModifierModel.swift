@@ -5,6 +5,7 @@ import UIKit
 final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: ObservableObject {
     private let searchTextSource: SearchTextSource
     private var searchTask: Task<Void, Never>?
+    private let isAllNotesFolder: Bool
     @Published var notes = [Note]()
     @Published var isSearching = false
     @Published var error: Error?
@@ -19,6 +20,7 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
     init(factory: Factory, contextProvider: ContextProvider) {
         self.searchTextSource = SearchTextSource()
         headerText = factory.text
+        isAllNotesFolder = factory.isAllNotesFolder
 
         let stream = AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             searchTextSource.onChange = { text in
@@ -62,8 +64,13 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
                 text.range(of: searchText, options: .caseInsensitive) != nil
             })?
             .trim(around: searchText)
-            .bold(fragment: searchText)
+            .highlight(fragment: searchText)
         return result ?? AttributedString()
+    }
+
+    func folderTitle(for note: Note) -> String? {
+        guard isAllNotesFolder else { return nil }
+        return note.folder?.title ?? "Notes"
     }
 
     deinit {
@@ -89,11 +96,10 @@ private extension String {
         return prefix + self[startIndex ..< endIndex].trimmingCharacters(in: [" "]) + suffix
     }
 
-    func bold(fragment: String) -> AttributedString {
-        let fontSize = CGFloat(12)
-        var result = AttributedString(self, attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: fontSize)]))
+    func highlight(fragment: String) -> AttributedString {
+        var result = AttributedString(self, attributes: AttributeContainer([.font: UIFont.preferredFont(forTextStyle: .subheadline), .foregroundColor: UIColor.secondaryLabel]))
         if let range = result.range(of: fragment, options: .caseInsensitive) {
-            result[range].font = UIFont.systemFont(ofSize: fontSize, weight: .bold)
+            result[range].foregroundColor = .label
         }
         return result
     }
