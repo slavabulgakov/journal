@@ -2,7 +2,7 @@ import CoreData
 import UIKit
 
 @MainActor
-final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: ObservableObject {
+final class SearchNotesModifierModel<Config: SearchNotesConfig>: ObservableObject {
     private let searchTextSource: SearchTextSource
     private var searchTask: Task<Void, Never>?
     private let isAllNotesFolder: Bool
@@ -17,10 +17,10 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
         }
     }
 
-    init(factory: Factory, contextProvider: ContextProvider) {
+    init(config: Config, contextProvider: ContextProvider) {
         self.searchTextSource = SearchTextSource()
-        headerText = factory.text
-        isAllNotesFolder = factory.isAllNotesFolder
+        headerText = config.header
+        isAllNotesFolder = config.isAllNotesFolder
 
         let stream = AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             searchTextSource.onChange = { text in
@@ -33,7 +33,7 @@ final class SearchNotesModifierModel<Factory: SearchNotesFetchRequestFactory>: O
                 self?.isSearching = true
                 do throws(JournalError) {
                     let ids = try await backgroundContext.journal.perform { @Sendable () throws(JournalError) -> [NSManagedObjectID] in
-                        let fetchRequest = factory.makeFetchRequest(text: text)
+                        let fetchRequest = config.makeFetchRequest(text: text)
                         let notes = try JournalError.wrap(fetchRequest.execute())
                         return notes.map(\.objectID)
                     }

@@ -1,13 +1,13 @@
 import CoreData
 
-protocol SearchNotesFetchRequestFactory: Sendable {
-    var text: String { get }
+protocol SearchNotesConfig: Sendable {
+    var header: String { get }
     var isAllNotesFolder: Bool { get }
     func makeFetchRequest(text: String) -> NSFetchRequest<Note>
 }
 
-struct SearchAllNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
-    var text = "Notes for all folders"
+struct SearchAllNotesConfig: SearchNotesConfig {
+    var header = "Notes for all folders"
     var isAllNotesFolder = true
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
@@ -15,10 +15,10 @@ struct SearchAllNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
     }
 }
 
-struct SearchRealFolderFetchRequestFactory: SearchNotesFetchRequestFactory {
+struct SearchRealFolderConfig: SearchNotesConfig {
     let folderTitle: String
     let folder: EntityID<Folder>
-    var text: String { "Notes for \"\(folderTitle)\" folder" }
+    var header: String { "Notes for \"\(folderTitle)\" folder" }
     var isAllNotesFolder = false
 
     init(_ folder: EntityID<Folder>, contextProvider: ContextProvider) {
@@ -35,8 +35,8 @@ struct SearchRealFolderFetchRequestFactory: SearchNotesFetchRequestFactory {
     }
 }
 
-struct SearchNotesFolderFetchRequestFactory: SearchNotesFetchRequestFactory {
-    var text: String { "Notes for \"Notes\" folder" }
+struct SearchNotesFolderConfig: SearchNotesConfig {
+    var header: String { "Notes for \"Notes\" folder" }
     var isAllNotesFolder = false
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
@@ -48,8 +48,8 @@ struct SearchNotesFolderFetchRequestFactory: SearchNotesFetchRequestFactory {
     }
 }
 
-struct SearchTrashNotesFetchRequestFactory: SearchNotesFetchRequestFactory {
-    var text = "Notes for trash notes"
+struct SearchTrashNotesConfig: SearchNotesConfig {
+    var header = "Notes for trash notes"
     var isAllNotesFolder = false
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {

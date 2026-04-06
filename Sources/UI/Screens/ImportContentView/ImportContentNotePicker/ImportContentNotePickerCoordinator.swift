@@ -18,12 +18,12 @@ final class ImportContentNotePickerCoordinator {
     private func destination(screen: Screen) -> some View {
         switch screen {
         case .notesList(let entity):
-            let factory = serviceLocator.make(factory: SearchRealFolderFetchRequestFactory.init, parameters: entity)
-            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .folder(entity), self, factory)
+            let config = serviceLocator.make(factory: SearchRealFolderConfig.init, parameters: entity)
+            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .folder(entity), self, config)
         case .allNotes:
-            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesFetchRequestFactory())
+            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesConfig())
         case .notesFolder:
-            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .notes, self, SearchNotesFolderFetchRequestFactory())
+            serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .notes, self, SearchNotesFolderConfig())
         default:
             UnexpectedScreen(screen)
         }

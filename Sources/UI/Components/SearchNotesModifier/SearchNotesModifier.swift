@@ -1,53 +1,53 @@
 import SwiftUI
 
 extension View {
-    func notesSearchable<Factory: SearchNotesFetchRequestFactory>(factory: Factory, contextProvider: ContextProvider, onTapNote: @escaping (Note) -> Void) -> some View {
-        self.modifier(SearchNotesModifier(factory: factory, contextProvider: contextProvider, onTapNote: onTapNote))
+    func notesSearchable<Config: SearchNotesConfig>(config: Config, contextProvider: ContextProvider, onNoteTap: @escaping (Note) -> Void) -> some View {
+        modifier(SearchNotesModifier(config: config, contextProvider: contextProvider, onNoteTap: onNoteTap))
     }
 
-    func notesSearchable<Factory: SearchNotesFetchRequestFactory>(factory: Factory, contextProvider: ContextProvider, isPresented: Binding<Bool>, onTapNote: @escaping (Note) -> Void) -> some View {
-        self.modifier(PresentableSearchNotesModifier(factory: factory, contextProvider: contextProvider, isPresented: isPresented, onTapNote: onTapNote))
+    func notesSearchable<Config: SearchNotesConfig>(config: Config, contextProvider: ContextProvider, isPresented: Binding<Bool>, onNoteTap: @escaping (Note) -> Void) -> some View {
+        modifier(PresentableSearchNotesModifier(config: config, contextProvider: contextProvider, isPresented: isPresented, onNoteTap: onNoteTap))
     }
 }
 
-private struct PresentableSearchNotesModifier<Factory: SearchNotesFetchRequestFactory>: ViewModifier {
+private struct PresentableSearchNotesModifier<Config: SearchNotesConfig>: ViewModifier {
     @Binding private var isPresented: Bool
-    private var onTapNote: (Note) -> Void
-    @StateObject private var viewModel: SearchNotesModifierModel<Factory>
+    private var onNoteTap: (Note) -> Void
+    @StateObject private var viewModel: SearchNotesModifierModel<Config>
 
-    init(factory: Factory, contextProvider: ContextProvider, isPresented: Binding<Bool>, onTapNote: @escaping (Note) -> Void) {
-        self.onTapNote = onTapNote
-        _viewModel = StateObject(wrappedValue: SearchNotesModifierModel(factory: factory, contextProvider: contextProvider))
+    init(config: Config, contextProvider: ContextProvider, isPresented: Binding<Bool>, onNoteTap: @escaping (Note) -> Void) {
+        self.onNoteTap = onNoteTap
+        _viewModel = StateObject(wrappedValue: SearchNotesModifierModel(config: config, contextProvider: contextProvider))
         _isPresented = isPresented
     }
 
     func body(content: Content) -> some View {
         content
-            .modifier(UnderlyingSearchNotesModifier(viewModel: viewModel, onTapNote: onTapNote))
+            .modifier(UnderlyingSearchNotesModifier(viewModel: viewModel, onNoteTap: onNoteTap))
             .backports
             .searchable(text: $viewModel.searchText, isPresented: $isPresented)
     }
 }
 
-private struct SearchNotesModifier<Factory: SearchNotesFetchRequestFactory>: ViewModifier {
-    private var onTapNote: (Note) -> Void
-    @StateObject private var viewModel: SearchNotesModifierModel<Factory>
+private struct SearchNotesModifier<Config: SearchNotesConfig>: ViewModifier {
+    private var onNoteTap: (Note) -> Void
+    @StateObject private var viewModel: SearchNotesModifierModel<Config>
 
-    init(factory: Factory, contextProvider: ContextProvider, onTapNote: @escaping (Note) -> Void) {
-        self.onTapNote = onTapNote
-        _viewModel = StateObject(wrappedValue: SearchNotesModifierModel(factory: factory, contextProvider: contextProvider))
+    init(config: Config, contextProvider: ContextProvider, onNoteTap: @escaping (Note) -> Void) {
+        self.onNoteTap = onNoteTap
+        _viewModel = StateObject(wrappedValue: SearchNotesModifierModel(config: config, contextProvider: contextProvider))
     }
 
     func body(content: Content) -> some View {
         content
-            .modifier(UnderlyingSearchNotesModifier(viewModel: viewModel, onTapNote: onTapNote))
+            .modifier(UnderlyingSearchNotesModifier(viewModel: viewModel, onNoteTap: onNoteTap))
             .searchable(text: $viewModel.searchText)
     }
 }
 
-private struct UnderlyingSearchNotesModifier<Factory: SearchNotesFetchRequestFactory>: ViewModifier {
+private struct UnderlyingSearchNotesModifier<Factory: SearchNotesConfig>: ViewModifier {
     @ObservedObject var viewModel: SearchNotesModifierModel<Factory>
-    var onTapNote: (Note) -> Void
+    var onNoteTap: (Note) -> Void
 
     func body(content: Content) -> some View {
         Group {
@@ -61,7 +61,7 @@ private struct UnderlyingSearchNotesModifier<Factory: SearchNotesFetchRequestFac
                     Section(header: Text(viewModel.headerText)) {
                         ForEach(viewModel.notes, id: \.objectID) { note in
                             Button(action: {
-                                onTapNote(note)
+                                onNoteTap(note)
                             }) {
                                 NoteRowView(
                                     title: note.title,
