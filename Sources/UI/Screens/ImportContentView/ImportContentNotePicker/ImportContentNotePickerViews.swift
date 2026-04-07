@@ -58,8 +58,12 @@ enum ImportContentNotePicker {
                         Button("Cancel", action: coordinator.dismiss)
                     }
                 })
-                .notesSearchable(config: config, contextProvider: contextProvider, onNoteTap: { coordinator.select(EntityID($0)) })
-                Button("Create New Note", action: { coordinator.createNewNote(in: content.folder) })
+                .toolbar(content: {
+                    ToolbarItem(placement: .bottomBar) {
+                        Button("Create New Note", action: { coordinator.createNewNote(in: content.folder) })
+                            .frame(maxWidth: .infinity)
+                    }
+                })
             }
         }
     }
