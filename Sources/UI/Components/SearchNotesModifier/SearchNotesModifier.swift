@@ -45,8 +45,8 @@ private struct SearchNotesModifier<Config: SearchNotesConfig>: ViewModifier {
     }
 }
 
-private struct UnderlyingSearchNotesModifier<Factory: SearchNotesConfig>: ViewModifier {
-    @ObservedObject var viewModel: SearchNotesModifierModel<Factory>
+private struct UnderlyingSearchNotesModifier<Config: SearchNotesConfig>: ViewModifier {
+    @ObservedObject var viewModel: SearchNotesModifierModel<Config>
     var onNoteTap: (Note) -> Void
 
     func body(content: Content) -> some View {
