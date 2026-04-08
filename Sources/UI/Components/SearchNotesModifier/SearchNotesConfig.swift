@@ -15,7 +15,7 @@ struct SearchAllNotesConfig: SearchNotesConfig {
     }
 }
 
-struct SearchRealFolderConfig: SearchNotesConfig {
+struct SearchRegularFolderConfig: SearchNotesConfig {
     let folderTitle: String
     let folder: EntityID<Folder>
     var header: String { "Notes for \"\(folderTitle)\" folder" }
