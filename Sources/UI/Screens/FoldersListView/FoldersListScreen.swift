@@ -40,7 +40,7 @@ struct FoldersListScreen: View {
         })
         // If count exists, add 2 to account for the two default folders: "All notes", "Notes"
         .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 2 }))
-        .notesSearchable(factory: SearchAllNotesFetchRequestFactory(), contextProvider: contextProvider, isPresented: $isSearchPresented, onTapNote: coordinator.show)
+        .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
             isSearchPresented = true
         })

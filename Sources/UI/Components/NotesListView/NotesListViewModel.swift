@@ -20,6 +20,12 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
     var title: String = ""
     var entity: Folder?
     var swipeAction: ListViewSwipeAction<Note>
+    var isAllNotesFolder: Bool {
+        switch content {
+        case .allNotes: true
+        case .folder, .notes: false
+        }
+    }
     private let onTap: (Note) -> Void
     private var cancellable: AnyCancellable?
 

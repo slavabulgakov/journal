@@ -1,11 +1,11 @@
 import SwiftUI
 import CoreData
 
-struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
+struct NotesListScreen<Config: SearchNotesConfig>: View {
     @State private var error: Error?
     var content: NotesListViewModel.Content
     var coordinator: NotesListScreenCoordinator
-    var factory: Factory
+    var config: Config
     var entityListenersManager: EntityListenersManager
     var contextProvider: ContextProvider
     var syncMonitor: SyncMonitor
@@ -36,7 +36,7 @@ struct NotesListScreen<Factory: SearchNotesFetchRequestFactory>: View {
             }
         })
         .errorAlert(error: $error)
-        .notesSearchable(factory: factory, contextProvider: contextProvider, onTapNote: coordinator.show)
+        .notesSearchable(config: config, contextProvider: contextProvider, onNoteTap: coordinator.show)
     }
 
     private func makeAddButton() -> some View {

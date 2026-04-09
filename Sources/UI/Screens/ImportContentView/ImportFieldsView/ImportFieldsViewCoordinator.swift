@@ -24,13 +24,11 @@ final class ImportFieldsViewCoordinator: ImportContentContainerCoordinator {
 }
 
 extension ImportFieldsViewCoordinator: ImportFieldsViewCoordinatorProtocol {
-    func showNotePicker(onFinish: @escaping (PickedNote) -> Void) {
+    func showNotePicker(onFinish: @escaping (PickedNote?) -> Void) {
         guard let container else { return }
         var coordinator: ImportContentNotePickerCoordinator!
         coordinator = ImportContentNotePickerCoordinator(container, serviceLocator: serviceLocator, onFinish: { [weak self, contentViewController] pickedEntity in
-            if let pickedEntity {
-                onFinish(pickedEntity)
-            }
+            onFinish(pickedEntity)
             self?.container?.bringSubviewToFront(contentViewController.view)
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
             coordinator = nil

@@ -29,7 +29,7 @@ struct NotesListView: View {
     }
 
     var body: some View {
-        ListView<NoteListItemView>(
+        ListView<NotesListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
             headers: viewModel.headers,
             swipeAction: viewModel.swipeAction,
@@ -39,5 +39,6 @@ struct NotesListView: View {
         )
         .navigationTitle(viewModel.title, isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .errorAlert(error: $viewModel.error)
+        .environment(\.isAllNotesFolder, viewModel.isAllNotesFolder)
     }
 }
