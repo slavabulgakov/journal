@@ -2,7 +2,6 @@ import UIKit
 import Sentry
 
 final class ShareViewController: UIViewController, ImportContentContainer, ImportContentViewCoordinatorProtocol {
-    // periphery:ignore
     var serviceLocator: ServiceLocator { serviceManager }
     private let serviceManager = ServiceManager()
     private var entityDeletedSubscriptionTask: Task<Void, Never>?

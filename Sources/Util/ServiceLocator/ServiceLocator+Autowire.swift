@@ -1,4 +1,3 @@
-// periphery:ignore
 extension ServiceLocator {
     func make<T, each D>(factory: (repeat each D) -> T) -> T {
         factory(repeat get((each D).self))
