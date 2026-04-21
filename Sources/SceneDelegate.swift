@@ -11,6 +11,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private var displayableEntityHasBeenDeletedTask: Task<Void, Never>?
     private var detectedMotionShakeTask: Task<Void, Never>?
     private var debugPanelHasActivatedTask: Task<Void, Never>?
+    private var feedbackHasActivatedTask: Task<Void, Never>?
 
     deinit {
         displayableEntityHasBeenDeletedTask?.cancel()
@@ -19,6 +20,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         detectedMotionShakeTask = nil
         debugPanelHasActivatedTask?.cancel()
         debugPanelHasActivatedTask = nil
+        feedbackHasActivatedTask?.cancel()
+        feedbackHasActivatedTask = nil
     }
 
     func scene(
@@ -26,6 +29,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         willConnectTo session: UISceneSession,
         options connectionOptions: UIScene.ConnectionOptions
     ) {
+        if !UserDefaults.appGroup.bool(forKey: Constants.hasLaunchedBefore) {
+            UserDefaults.appGroup.set(true, forKey: Constants.hasLaunchedBefore)
+            UserDefaults.appGroup.set(true, forKey: Constants.isShakeToFeedbackEnabled)
+        }
         guard let windowScene = scene as? UIWindowScene else { return }
 
         let serviceManager = ServiceManager()
@@ -37,7 +44,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return
         }
         #endif
-        setupDebugPanel()
+        subscribeOnNotificationCenter()
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         let window = JournalWindow(windowScene: windowScene)
@@ -119,17 +126,22 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         return true
     }
 
-    private func setupDebugPanel() {
-#if DEBUG
+    private func subscribeOnNotificationCenter() {
         detectedMotionShakeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                self?.coordinator.showDebugPanel()
+                if UserDefaults.appGroup.bool(forKey: Constants.isShakeToFeedbackEnabled) {
+                    self?.coordinator.showFeedbackPrompt()
+                }
             }
         }
-#endif
         debugPanelHasActivatedTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
                 self?.coordinator.showDebugPanel()
+            }
+        }
+        feedbackHasActivatedTask = Task { [weak self] in
+            for await config in NotificationCenter.default.notifications(named: .feedbackHasActivated).map(FeedbackScreenConfig.init) {
+                self?.coordinator.showFeedback(showShakeToFeedbackToggle: config.showShakeToFeedbackToggle)
             }
         }
     }

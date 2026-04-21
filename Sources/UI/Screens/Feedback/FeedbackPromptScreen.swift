@@ -1,0 +1,81 @@
+import SwiftUI
+import UIKit
+
+struct FeedbackPromptScreen: View {
+    enum Screen {
+        case feedback
+        case debugPanel
+    }
+    @AppStorage(Constants.isShakeToFeedbackEnabled, store: .appGroup)
+    private var isShakeToFeedbackEnabled = true
+    @Environment(\.dismiss) private var dismiss
+    @State private var nextScreen: Screen?
+#if DEBUG
+    private var count = 2
+#else
+    private var count = 20
+#endif
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text("Report a bug?")
+                .font(.title)
+                .onTapGesture(count: count) {
+                    nextScreen = .debugPanel
+                    dismiss()
+                }
+            Text("If something isn't working correctly, you can report it to help improve ChatGPT for everyone.")
+                .fixedSize(horizontal: false, vertical: true)
+            Button(action: {
+                nextScreen = .feedback
+                dismiss()
+            }) {
+                Text("Report bug")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            Divider()
+            Toggle(isOn: $isShakeToFeedbackEnabled) {
+                Text("Shake iPhone to report a bug")
+                Text("Toggle off to disable")
+            }
+        }
+        .padding()
+        .onDisappear {
+            switch nextScreen {
+            case .feedback:
+                NotificationCenter.default.post(
+                    name: .feedbackHasActivated,
+                    object: nil,
+                    userInfo: FeedbackScreenConfig(showShakeToFeedbackToggle: false).makeDictionary()
+                )
+            case .debugPanel:
+                NotificationCenter.default.post(name: .debugPanelHasActivated, object: nil)
+            case nil: break
+            }
+        }
+    }
+
+    static func makeViewController() -> UIViewController {
+        let vc = UIHostingController(rootView: FeedbackPromptScreen())
+        vc.modalPresentationStyle = .pageSheet
+        vc.sizingOptions = [.preferredContentSize]
+        if let sheet = vc.sheetPresentationController {
+            sheet.detents = [
+                .custom(identifier: .init("content")) { context in
+                    max(250, vc.preferredContentSize.height)
+                }
+            ]
+            vc.sheetPresentationController?.animateChanges {
+                vc.sheetPresentationController?.invalidateDetents()
+            }
+        }
+        return vc
+    }
+}
+
+#if DEBUG
+#Preview {
+    FeedbackPromptScreen()
+}
+#endif

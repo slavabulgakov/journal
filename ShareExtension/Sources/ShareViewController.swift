@@ -8,6 +8,7 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
     private var entityDeletedSubscriptionTask: Task<Void, Never>?
     private var debugPanelActivateTask: Task<Void, Never>?
     private var detectMotionShakeTask: Task<Void, Never>?
+    private var feedbackHasActivatedTask: Task<Void, Never>?
     var coordinator: ImportContentContainerCoordinator?
     var container: ImportContentContainer { self }
 
@@ -34,17 +35,22 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
             }
         }
 
-        #if DEBUG
         detectMotionShakeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                self?.coordinator?.showDebugPanel()
+                if UserDefaults.appGroup.bool(forKey: Constants.isShakeToFeedbackEnabled) {
+                    self?.coordinator?.showFeedbackPrompt()
+                }
             }
         }
-        #endif
 
         debugPanelActivateTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
                 self?.coordinator?.showDebugPanel()
+            }
+        }
+        feedbackHasActivatedTask = Task { [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: .feedbackHasActivated).map({ _ in }) {
+                self?.coordinator?.showFeedback()
             }
         }
     }
@@ -60,14 +66,12 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
         extensionContext?.cancelRequest(withError: CancelShareExtensionError())
     }
 
-    #if DEBUG
     override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
         if motion == .motionShake {
             NotificationCenter.default.post(name: .detectedMotionShake, object: nil)
         }
         super.motionEnded(motion, with: event)
     }
-    #endif
 
     func cancel() {
         extensionContext?.cancelRequest(withError: CancelShareExtensionError())
