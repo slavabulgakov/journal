@@ -24,7 +24,7 @@ struct FeedbackPromptScreen: View {
                     nextScreen = .debugPanel
                     dismiss()
                 }
-            Text("If something isn't working correctly, you can report it to help improve ChatGPT for everyone.")
+            Text("If something isn't working correctly, you can report it to help improve Fild for everyone.")
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: {
                 nextScreen = .feedback
