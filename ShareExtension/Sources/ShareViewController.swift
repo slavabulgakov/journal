@@ -63,6 +63,8 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
         debugPanelActivateTask = nil
         detectMotionShakeTask?.cancel()
         detectMotionShakeTask = nil
+        feedbackHasActivatedTask?.cancel()
+        feedbackHasActivatedTask = nil
         extensionContext?.cancelRequest(withError: CancelShareExtensionError())
     }
 
