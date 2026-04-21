@@ -29,10 +29,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         willConnectTo session: UISceneSession,
         options connectionOptions: UIScene.ConnectionOptions
     ) {
-        if !UserDefaults.appGroup.bool(forKey: Constants.hasLaunchedBefore) {
-            UserDefaults.appGroup.set(true, forKey: Constants.hasLaunchedBefore)
-            UserDefaults.appGroup.set(true, forKey: Constants.isShakeToFeedbackEnabled)
-        }
+        UserDefaults.appGroup.register(defaults: [Constants.isShakeToFeedbackEnabled: true])
         guard let windowScene = scene as? UIWindowScene else { return }
 
         let serviceManager = ServiceManager()
