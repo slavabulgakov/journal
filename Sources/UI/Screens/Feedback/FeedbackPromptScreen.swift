@@ -17,9 +17,10 @@ struct FeedbackPromptScreen: View {
 #endif
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(alignment: .leading, spacing: 30) {
             Text("Report a bug?")
                 .font(.title)
+                .padding(.top, 30)
                 .onTapGesture(count: count) {
                     nextScreen = .debugPanel
                     dismiss()
@@ -31,7 +32,9 @@ struct FeedbackPromptScreen: View {
                 dismiss()
             }) {
                 Text("Report bug")
-                    .frame(maxWidth: .infinity)
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: 25)
+                    .padding(.vertical, 8)
             }
             .buttonStyle(.borderedProminent)
             Divider()
@@ -40,7 +43,7 @@ struct FeedbackPromptScreen: View {
                 Text("Toggle off to disable")
             }
         }
-        .padding()
+        .padding(30)
         .onDisappear {
             switch nextScreen {
             case .feedback:
