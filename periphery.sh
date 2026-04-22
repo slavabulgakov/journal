@@ -16,9 +16,8 @@ fi
 
 cd "$PROJECT_DIR"
 
-# `--no-superfluous-ignore-comments` should be removed once the issue https://github.com/peripheryapp/periphery/issues/1081 is fixed
 periphery scan \
-    --no-superfluous-ignore-comments \
+    --retain-swift-ui-previews \
     --project Journal.xcodeproj \
     --schemes Journal ShareExtension \
     --format xcode | tee periphery_results.txt

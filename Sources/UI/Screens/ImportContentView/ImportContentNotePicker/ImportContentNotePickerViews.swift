@@ -33,10 +33,9 @@ enum ImportContentNotePicker {
         }
     }
 
-    struct NotesListScreen<Config: SearchNotesConfig>: View {
+    struct NotesListScreen: View {
         var content: NotesListViewModel.Content
         var coordinator: ImportContentNotePickerCoordinator
-        var config: Config
         var entityListenersManager: EntityListenersManager
         var contextProvider: ContextProvider
         var syncMonitor: SyncMonitor

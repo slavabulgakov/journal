@@ -48,13 +48,3 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelVie
         }
     }
 }
-
-#if DEBUG
-// DebugPanelViewCoordinatorMock is used in DebugPanelView #Preview. `periphery:ignore` was added because Periphery complains "Unused class 'DebugPanelViewCoordinatorMock'"
-// periphery:ignore
-final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinatorProtocol {
-    func showDebugDuplicationView() {}
-    func showDebugPerformanceView() {}
-    func dismiss() {}
-}
-#endif

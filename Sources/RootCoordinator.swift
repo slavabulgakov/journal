@@ -42,6 +42,16 @@ final class RootCoordinator {
         coordinator.start()
     }
 
+    func showFeedbackPrompt() {
+        viewController.present(FeedbackPromptScreen.makeViewController(), animated: true)
+    }
+
+    func showFeedback(showShakeToFeedbackToggle: Bool) {
+        let screenshot = viewController.view.window!.makeSnapshot()
+        let feedbackScreen = FeedbackScreen(screenshot: screenshot, showShakeToFeedbackToggle: showShakeToFeedbackToggle)
+        viewController.present(UIHostingController(rootView: feedbackScreen), animated: true)
+    }
+
     @ViewBuilder
     private func destination(for screen: Screen) -> some View {
         switch screen {

@@ -34,6 +34,12 @@ struct DebugPanelView: View {
 }
 
 #if DEBUG
+final class DebugPanelViewCoordinatorMock: DebugPanelViewCoordinatorProtocol {
+    func showDebugDuplicationView() {}
+    func showDebugPerformanceView() {}
+    func dismiss() {}
+}
+
 #Preview {
     DebugPanelView(viewModel: DebugPanelViewModel(coordinator: DebugPanelViewCoordinatorMock(), fileManager: JournalFileManager()))
 }

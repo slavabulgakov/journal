@@ -13,13 +13,12 @@ enum Constants {
     static let removeDeduplicatedRecordsInterval = TimeInterval(60)
 #else
     static let removeDeduplicatedRecordsInterval = TimeInterval(2 * 30 * 24 * 60 * 60) // 2 months
+    static let sentryDSN = Bundle.main.object(forInfoDictionaryKey: "SentryDSN") as? String
 #endif
     static let cloudKitLastExportDateKey = "cloud_kit_last_export_date"
     static let cloudKitLastImportDateKey = "cloud_kit_last_import_date"
     static let lastRemoveDeduplicatedRecordsDateKey = "last_remove_deduplicated_records_date"
-    #if !DEBUG
-    static let sentryDSN = Bundle.main.object(forInfoDictionaryKey: "SentryDSN") as? String
-    #endif
+    static let isShakeToFeedbackEnabled = "is_shake_to_feedback_enabled"
 }
 
 private func processEnvironmentVariable(for key: String) -> String? {

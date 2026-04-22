@@ -1,4 +1,4 @@
-import UIKit
+import SwiftUI
 
 @MainActor
 protocol ImportContentContainerCoordinator: AnyObject {
@@ -7,6 +7,8 @@ protocol ImportContentContainerCoordinator: AnyObject {
     var childCoordinators: [AnyObject] { get set }
     func start()
     func showDebugPanel()
+    func showFeedbackPrompt()
+    func showFeedback()
 }
 
 extension ImportContentContainerCoordinator {
@@ -18,5 +20,15 @@ extension ImportContentContainerCoordinator {
         })
         childCoordinators.append(coordinator)
         coordinator.start()
+    }
+
+    func showFeedbackPrompt() {
+        viewController.present(FeedbackPromptScreen.makeViewController(), animated: true)
+    }
+
+    func showFeedback() {
+        let screenshot = viewController.view.window!.makeSnapshot()
+        let feedbackScreen = FeedbackScreen(screenshot: screenshot, showShakeToFeedbackToggle: false)
+        viewController.present(UIHostingController(rootView: feedbackScreen), animated: true)
     }
 }

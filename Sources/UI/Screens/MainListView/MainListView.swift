@@ -67,10 +67,16 @@ struct MainListView: View {
                     }
                 }
             }
-            Section(content: {}, footer: {
+            Section("About") {
+                Button("Report bug") {
+                    NotificationCenter.default.post(
+                        name: .feedbackHasActivated,
+                        object: nil,
+                        userInfo: FeedbackScreenConfig(showShakeToFeedbackToggle: true).makeDictionary()
+                    )
+                }
                 Text("App version: \(viewModel.appVersion)")
-                    .debugPanelGesture()
-            })
+            }
         }
         .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachments)
         .galleryAccessAlert(isPresented: $settingsAlertIsShown)
