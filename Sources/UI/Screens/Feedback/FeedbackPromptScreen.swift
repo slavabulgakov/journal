@@ -33,8 +33,8 @@ struct FeedbackPromptScreen: View {
             }) {
                 Text("Report bug")
                     .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 40)
+                    .frame(maxWidth: .infinity, minHeight: 25)
+                    .padding(.vertical, 8)
             }
             .buttonStyle(.borderedProminent)
             Divider()
