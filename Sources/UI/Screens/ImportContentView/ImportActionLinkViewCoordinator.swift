@@ -52,7 +52,7 @@ final class ImportCustomFieldDefinitionsViewCoordinator: CustomFieldDefinitionVi
         }
     }
 
-    func show(_ scheme: CustomFieldDefinition.Scheme?, schemes: [CustomFieldDefinition.Scheme], onFinish: @escaping ([CustomFieldDefinition.Scheme]) -> Void) {
+    func show(_ action: CustomFieldDefinition.Action?, actions: [CustomFieldDefinition.Action], onFinish: @escaping ([CustomFieldDefinition.Action]) -> Void) {
     }
 
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {

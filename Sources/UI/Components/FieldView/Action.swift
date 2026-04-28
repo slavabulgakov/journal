@@ -21,20 +21,20 @@ struct CopyAction: Action {
     }
 }
 
-struct URLSchemeAction: Action {
-    var id: String { "scheme-\(scheme.name)" }
+struct CustomAction: Action {
+    var id: String { "action-\(action.name)" }
     let title: String
-    private let scheme: CustomFieldDefinition.Scheme
+    private let action: CustomFieldDefinition.Action
     private let variableValues: [String: String]
 
-    init(_ scheme: CustomFieldDefinition.Scheme, variableValues: [String: String]) {
-        title = scheme.name
-        self.scheme = scheme
+    init(_ action: CustomFieldDefinition.Action, variableValues: [String: String]) {
+        title = action.name
+        self.action = action
         self.variableValues = variableValues
     }
 
     func execute() throws(JournalError) {
-        let result = scheme.urlPattern.replaceVariablesByValues(variableValues)
+        let result = action.urlPattern.replaceVariablesByValues(variableValues)
         let url = try URL(string: result).unwrap()
         UIApplication.shared.open(url)
     }

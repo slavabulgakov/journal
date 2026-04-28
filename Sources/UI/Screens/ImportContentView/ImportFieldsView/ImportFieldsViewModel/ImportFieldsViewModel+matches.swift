@@ -6,7 +6,7 @@ extension ImportFieldsViewModel {
 
     private func extractMatches(in text: String, using customFieldDefinition: CustomFieldDefinition) throws(JournalError) -> [[String: String]] {
         var result = Set<[String: String]>()
-        let variables = Set(customFieldDefinition.regexes.flatMap(\.namedCapturingGroup)).intersection(customFieldDefinition.schemes.variables)
+        let variables = Set(customFieldDefinition.regexes.flatMap(\.namedCapturingGroup)).intersection(customFieldDefinition.actions.variables)
         for regex in customFieldDefinition.regexes {
             let matches = try text.matches(for: variables, using: regex)
             log(log: "action link `\(customFieldDefinition.name)`, regex: `\(regex)`, variables: `\(variables)`, matches: `\(matches)`, text: `\(text)`")

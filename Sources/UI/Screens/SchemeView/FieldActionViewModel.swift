@@ -1,0 +1,43 @@
+import CoreData
+import Combine
+
+@MainActor
+final class FieldActionViewModel: ObservableObject {
+    @Published var name: String
+    @Published var urlPattern: String
+    @Published var isAlertShown = false
+    var alertMessage: String {
+        "The field action with name `\(name)` is already exist."
+    }
+    private let action: CustomFieldDefinition.Action?
+    private let actions: [CustomFieldDefinition.Action]
+    private var coordinator: BaseModalCoordinator<[CustomFieldDefinition.Action]>
+
+    init(_ action: CustomFieldDefinition.Action?, actions: [CustomFieldDefinition.Action], coordinator: BaseModalCoordinator<[CustomFieldDefinition.Action]>) {
+        name = action?.name ?? ""
+        urlPattern = action?.urlPattern ?? ""
+        self.action = action
+        self.actions = actions
+        self.coordinator = coordinator
+    }
+
+    func done() {
+        var actions = actions
+        var index = actions.count
+        if let action, let i = actions.firstIndex(of: action) {
+            index = i
+            actions.removeAll(where: { $0.name == action.name })
+        }
+        let action = CustomFieldDefinition.Action(name: name.trimmingCharacters(in: .whitespaces), urlPattern: urlPattern)
+        if actions.contains(where: { $0.name == action.name }) {
+            isAlertShown = true
+            return
+        }
+        actions.insert(action, at: index)
+        coordinator.dismissAndReturn(actions)
+    }
+
+    func cancel() {
+        coordinator.dismiss()
+    }
+}

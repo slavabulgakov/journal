@@ -13,18 +13,18 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             updateSavedState()
         }
     }
-    var schemeListItems: [SchemeListItem] {
-        currentState.schemes.map { scheme in
-            SchemeListItem(
-                id: scheme.name,
-                title: scheme.name,
+    var actionListItems: [ActionListItem] {
+        currentState.actions.map { action in
+            ActionListItem(
+                id: action.name,
+                title: action.name,
                 tap: {
-                    self.coordinator.show(scheme, schemes: self.currentState.schemes) {
-                        self.currentState.schemes = $0
+                    self.coordinator.show(action, actions: self.currentState.actions) {
+                        self.currentState.actions = $0
                     }
                 },
                 delete: {
-                    self.currentState.remove(scheme)
+                    self.currentState.remove(action)
                 }
             )
         }
@@ -96,7 +96,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
 
     private func updateKeyboardPickers() {
         var keyboardPickers = [KeyboardPickerViewModel]()
-        for variable in currentState.schemes.variables {
+        for variable in currentState.actions.variables {
             let keyboard = currentState.keyboards[variable]
             let picker = self.keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: keyboard ?? .default)
             keyboardPickers.append(picker)
@@ -130,7 +130,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         } else {
             CustomFieldDefinition.insert(into: viewContext, name: state.name)
         }
-        entity.schemes = state.schemes
+        entity.actions = state.actions
         entity.keyboards = state.keyboards
         entity.setRegexes(state.regexes)
         entity.transformConfig = state.transformConfig
@@ -154,9 +154,9 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         coordinator.dismiss()
     }
 
-    func addScheme() {
-        coordinator.show(nil, schemes: currentState.schemes) {
-            self.currentState.schemes = $0
+    func addAction() {
+        coordinator.show(nil, actions: currentState.actions) {
+            self.currentState.actions = $0
         }
     }
 

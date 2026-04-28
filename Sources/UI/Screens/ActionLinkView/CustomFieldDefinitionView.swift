@@ -17,14 +17,14 @@ struct CustomFieldDefinitionView: View {
                 }
 
                 Section(content: {
-                    ForEach(viewModel.schemeListItems) { item in
+                    ForEach(viewModel.actionListItems) { item in
                         makeRow(title: item.title, tap: item.tap, delete: item.delete)
                     }
                     if viewModel.isEditable {
-                        Button("Add scheme", systemImage: "plus", role: nil, action: viewModel.addScheme)
+                        Button("Add field action", systemImage: "plus", role: nil, action: viewModel.addAction)
                     }
                 }, header: {
-                    Text("Schemes")
+                    Text("Field actions")
                 })
 
                 Section("Regexes") {

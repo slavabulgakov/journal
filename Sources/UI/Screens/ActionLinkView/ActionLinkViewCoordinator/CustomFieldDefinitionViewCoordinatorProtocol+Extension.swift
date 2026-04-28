@@ -1,11 +1,11 @@
 import UIKit
 
 extension CustomFieldDefinitionViewCoordinatorProtocol {
-    func show(_ scheme: CustomFieldDefinition.Scheme?, schemes: [CustomFieldDefinition.Scheme], onFinish: @escaping ([CustomFieldDefinition.Scheme]) -> Void) {
-        var coordinator: SchemeViewCoordinator!
-        coordinator = SchemeViewCoordinator(scheme: scheme, schemes: schemes, viewController: viewController, onFinish: { [weak self] schemes in
-            if let schemes {
-                onFinish(schemes)
+    func show(_ action: CustomFieldDefinition.Action?, actions: [CustomFieldDefinition.Action], onFinish: @escaping ([CustomFieldDefinition.Action]) -> Void) {
+        var coordinator: FieldActionViewCoordinator!
+        coordinator = FieldActionViewCoordinator(action: action, actions: actions, viewController: viewController, onFinish: { [weak self] actions in
+            if let actions {
+                onFinish(actions)
             }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
             coordinator = nil

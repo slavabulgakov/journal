@@ -3,7 +3,7 @@ extension EditFieldViewModel.Kind {
         let customFieldDefinition: CustomFieldDefinition
         var values: [InputValueViewModel] {
             var updatedValues = [InputValueViewModel]()
-            for variable in customFieldDefinition.schemes.variables {
+            for variable in customFieldDefinition.actions.variables {
                 let keyboard = customFieldDefinition.keyboards[variable] ?? .default
                 updatedValues.append(_values.first(where: { $0.variable == variable }) ?? InputValueViewModel(variable: variable, value: "", keyboard: keyboard))
             }

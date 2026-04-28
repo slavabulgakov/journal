@@ -1,7 +1,7 @@
 import Foundation
 
 extension CustomFieldDefinitionViewModel {
-    struct SchemeListItem: Identifiable {
+    struct ActionListItem: Identifiable {
         let title: String
         let id: String
         let tap: () -> Void

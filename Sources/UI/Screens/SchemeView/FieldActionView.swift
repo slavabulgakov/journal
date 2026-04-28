@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct SchemeView: View {
-    @ObservedObject var viewModel: SchemeViewModel
+struct FieldActionView: View {
+    @ObservedObject var viewModel: FieldActionViewModel
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -9,12 +9,12 @@ struct SchemeView: View {
             List {
                 TextInput("Title", text: $viewModel.name)
                     .focused($focused)
-                Section("URL pattern") {
+                Section("URL template") {
                     TextEditorView(text: $viewModel.urlPattern)
                 }
             }
         }
-        .navigationTitle("SchemeView")
+        .navigationTitle("Field Action")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done", action: { viewModel.done() })

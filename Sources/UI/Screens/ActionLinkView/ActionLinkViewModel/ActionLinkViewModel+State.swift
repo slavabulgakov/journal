@@ -6,31 +6,31 @@ extension CustomFieldDefinitionViewModel {
         var regexes = [String]()
         var keyboards = [String: UIKeyboardType]()
         var transformConfig = [String: CustomFieldDefinition.VariableTransforms]()
-        var schemes = [CustomFieldDefinition.Scheme]() {
+        var actions = [CustomFieldDefinition.Action]() {
             didSet {
-                transformConfig = transformConfig.updated(by: schemes)
+                transformConfig = transformConfig.updated(by: actions)
             }
         }
 
-        init(_ link: CustomFieldDefinition?) {
-            guard let link else { return }
-            name = link.name
-            schemes = link.schemes
-            regexes = link.regexes
-            keyboards = link.keyboards
-            transformConfig = link.transformConfig.updated(by: schemes)
+        init(_ customFieldDefinition: CustomFieldDefinition?) {
+            guard let customFieldDefinition else { return }
+            name = customFieldDefinition.name
+            actions = customFieldDefinition.actions
+            regexes = customFieldDefinition.regexes
+            keyboards = customFieldDefinition.keyboards
+            transformConfig = customFieldDefinition.transformConfig.updated(by: actions)
         }
 
-        mutating func remove(_ scheme: CustomFieldDefinition.Scheme) {
-            schemes.removeAll(where: { $0.name == scheme.name })
+        mutating func remove(_ action: CustomFieldDefinition.Action) {
+            actions.removeAll(where: { $0.name == action.name })
         }
     }
 }
 
 private extension Dictionary where Key == String, Value == CustomFieldDefinition.VariableTransforms {
-    func updated(by schemes: [CustomFieldDefinition.Scheme]) -> [String: CustomFieldDefinition.VariableTransforms] {
+    func updated(by actions: [CustomFieldDefinition.Action]) -> [String: CustomFieldDefinition.VariableTransforms] {
         var result = [String: CustomFieldDefinition.VariableTransforms]()
-        for variable in schemes.variables {
+        for variable in actions.variables {
             result[variable] = self[variable] ?? CustomFieldDefinition.VariableTransforms(variable: variable, transforms: [])
         }
         return result

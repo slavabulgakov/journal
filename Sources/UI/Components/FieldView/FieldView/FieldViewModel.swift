@@ -55,11 +55,11 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .text:
             actions.append(CopyAction(value: value))
         case .customFieldDefinition(_, let customFieldDefinition, let variableValues):
-            let schemeActions = try customFieldDefinition
+            let customActions = try customFieldDefinition
                 .value?
-                .schemes
-                .map({ scheme in URLSchemeAction(scheme, variableValues: variableValues) }) ?? []
-            actions.append(contentsOf: schemeActions)
+                .actions
+                .map({ action in CustomAction(action, variableValues: variableValues) }) ?? []
+            actions.append(contentsOf: customActions)
             actions.append(CopyAction(value: value))
         case .attachment(_, let attachment):
             if let attachment = try attachment.value {

@@ -8,7 +8,7 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var edited: Date
-    @NSManaged fileprivate(set) var schemesRaw: [[String: String]]
+    @NSManaged fileprivate(set) var actionsRaw: [[String: String]]
     @NSManaged fileprivate(set) var regexes: [String]
     @NSManaged fileprivate(set) var transformConfigRaw: [String: [[String: String]]]
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
@@ -47,20 +47,20 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
 
     private func makeKeyboardsRaw(newKeyboards: [String: UIKeyboardType]) -> [String: Int8] {
         var result = [String: Int8]()
-        for variable in schemes.variables {
+        for variable in actions.variables {
             result[variable] = Int8((newKeyboards[variable] ?? .default).rawValue)
         }
         return result
     }
     
-    var schemes: [Scheme] {
+    var actions: [Action] {
         get {
-            let result = schemesRaw.compactMap(\.first).map(Scheme.init)
-            assert2(schemesRaw.count == result.count, "Some schemes are missing")
+            let result = actionsRaw.compactMap(\.first).map(Action.init)
+            assert2(actionsRaw.count == result.count, "Some actions are missing")
             return result
         }
         set {
-            schemesRaw = newValue.map({ [$0.name: $0.urlPattern] })
+            actionsRaw = newValue.map({ [$0.name: $0.urlPattern] })
             edited = .now
         }
     }
@@ -110,7 +110,7 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
 
     static func insert(_ transferCustomFieldDefinition: TransferContainer.TransferCustomFieldDefinition, into context: NSManagedObjectContext) -> CustomFieldDefinition {
         let object = CustomFieldDefinition.insert(into: context, name: transferCustomFieldDefinition.name)
-        object.schemesRaw = transferCustomFieldDefinition.schemes
+        object.actionsRaw = transferCustomFieldDefinition.actions
         object.regexes = transferCustomFieldDefinition.regexes
         object.transformConfigRaw = transferCustomFieldDefinition.transformConfig
         object.keyboardsRaw = transferCustomFieldDefinition.keyboards
@@ -142,7 +142,7 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         let pattern: String
     }
     
-    struct Scheme: Equatable {
+    struct Action: Equatable {
         let name: String
         let urlPattern: String
     }
