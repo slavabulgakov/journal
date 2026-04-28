@@ -1,7 +1,7 @@
 import CoreData
 import UIKit
 
-final class ActionLink: NSManagedObject, Managed, Duplicatable {
+final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate var primitiveName: String
     @NSManaged fileprivate(set) var normalizedName: String
     @NSManaged fileprivate(set) var deduplicated: Date?
@@ -15,16 +15,16 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
 
     @objc var name: String {
         set {
-            willChangeValue(forKey: #keyPath(ActionLink.name))
+            willChangeValue(forKey: #keyPath(CustomFieldDefinition.name))
             primitiveName = newValue
             normalizedName = newValue.normalized
             edited = .now
-            didChangeValue(forKey: #keyPath(ActionLink.name))
+            didChangeValue(forKey: #keyPath(CustomFieldDefinition.name))
         }
         get {
-            willAccessValue(forKey: #keyPath(ActionLink.name))
+            willAccessValue(forKey: #keyPath(CustomFieldDefinition.name))
             let value = primitiveName
-            didAccessValue(forKey: #keyPath(ActionLink.name))
+            didAccessValue(forKey: #keyPath(CustomFieldDefinition.name))
             return value
         }
     }
@@ -98,8 +98,8 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         ]
     }
 
-    static func insert(into context: NSManagedObjectContext, name: String) -> ActionLink {
-        let object = ActionLink(context: context)
+    static func insert(into context: NSManagedObjectContext, name: String) -> CustomFieldDefinition {
+        let object = CustomFieldDefinition(context: context)
         object.id = UUID()
         let created = Date.now
         object.created = created
@@ -108,8 +108,8 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
-    static func insert(_ transferActionLink: TransferContainer.TransferActionLink, into context: NSManagedObjectContext) -> ActionLink {
-        let object = ActionLink.insert(into: context, name: transferActionLink.name)
+    static func insert(_ transferActionLink: TransferContainer.TransferActionLink, into context: NSManagedObjectContext) -> CustomFieldDefinition {
+        let object = CustomFieldDefinition.insert(into: context, name: transferActionLink.name)
         object.schemesRaw = transferActionLink.schemes
         object.regexes = transferActionLink.regexes
         object.transformConfigRaw = transferActionLink.transformConfig
@@ -117,7 +117,7 @@ final class ActionLink: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
-    func reconnectRelationships(to winner: ActionLink) {}
+    func reconnectRelationships(to winner: CustomFieldDefinition) {}
     
     func updateCreated(_ date: Date) {
         created = date

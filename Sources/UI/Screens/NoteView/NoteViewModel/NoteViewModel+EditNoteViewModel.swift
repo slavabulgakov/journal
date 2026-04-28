@@ -56,7 +56,7 @@ extension NoteViewModel {
                 let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input))
                 let keys = fetchKeys(for: fields)
                 let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
-                let actionLinks: [String: ActionLink] = try fetchEntities(keys: keys.actionLinks, keyPath: \ActionLink.normalizedName)
+                let actionLinks: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.actionLinks, keyPath: \CustomFieldDefinition.normalizedName)
                 self.fields = try fields.map { field throws(JournalError) in
                     let kind = try makeKind(field.kind, actionLinks: actionLinks, attachments: attachments)
                     return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
@@ -93,7 +93,7 @@ extension NoteViewModel {
             return Dictionary(entities, uniquingKeysWith: { first, _ in first })
         }
 
-        private func makeKind(_ kind: Field.Kind, actionLinks: [String: ActionLink], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
+        private func makeKind(_ kind: Field.Kind, actionLinks: [String: CustomFieldDefinition], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
             case .actionLink(let name, let variableValues):
@@ -130,7 +130,7 @@ extension NoteViewModel {
         func loadActionLinkMenuCommands() {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
-                let fetchRequest = ActionLink.makeDefaultFetchRequest()
+                let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
                 menuCommands += try viewContext.journal.fetch(fetchRequest).map({ link in
                     makeAddFieldCommand(id: "actionLink\(link.id)", name: link.name, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
                 })

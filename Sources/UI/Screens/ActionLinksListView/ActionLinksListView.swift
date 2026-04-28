@@ -4,7 +4,7 @@ import CoreData
 struct ActionLinksListView: View {
     @ObservedObject var viewModel: ActionLinksListViewModel
     @ObservedObject var syncMonitor: SyncMonitor
-    @StateObject var entityCountMonitor: EntityCountMonitor<ActionLink>
+    @StateObject var entityCountMonitor: EntityCountMonitor<CustomFieldDefinition>
     private var showDeleteAlert: Binding<Bool> {
         Binding(
             get: { actionLinkToDelete != nil },
@@ -15,7 +15,7 @@ struct ActionLinksListView: View {
             }
         )
     }
-    @State private var actionLinkToDelete: ActionLink?
+    @State private var actionLinkToDelete: CustomFieldDefinition?
 
     init(viewModel: ActionLinksListViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
         self.viewModel = viewModel

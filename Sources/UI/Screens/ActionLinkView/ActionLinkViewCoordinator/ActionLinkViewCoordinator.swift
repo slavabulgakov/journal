@@ -1,10 +1,10 @@
 import SwiftUI
 
-final class ActionLinkViewCoordinator: BaseModalCoordinator<ActionLink>, ActionLinkViewCoordinatorProtocol {
+final class ActionLinkViewCoordinator: BaseModalCoordinator<CustomFieldDefinition>, ActionLinkViewCoordinatorProtocol {
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
 
-    init(serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping (ActionLink?) -> Void) {
+    init(serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping (CustomFieldDefinition?) -> Void) {
         self.serviceLocator = serviceLocator
         super.init(viewController, onFinish: onFinish)
     }

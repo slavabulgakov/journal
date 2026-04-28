@@ -1,7 +1,7 @@
 import UIKit
 
 extension ActionLinkViewCoordinatorProtocol {
-    func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
+    func show(_ scheme: CustomFieldDefinition.Scheme?, schemes: [CustomFieldDefinition.Scheme], onFinish: @escaping ([CustomFieldDefinition.Scheme]) -> Void) {
         var coordinator: SchemeViewCoordinator!
         coordinator = SchemeViewCoordinator(scheme: scheme, schemes: schemes, viewController: viewController, onFinish: { [weak self] schemes in
             if let schemes {
@@ -31,12 +31,12 @@ extension ActionLinkViewCoordinatorProtocol {
         router.push(.transformConfigView)
     }
 
-    func dismissAndReturn(_ result: ActionLink) {}
+    func dismissAndReturn(_ result: CustomFieldDefinition) {}
 
     func showTransformView(
-        transform: ActionLink.Transform?,
-        transforms: [ActionLink.Transform],
-        onFinish: @escaping ([ActionLink.Transform]) -> Void
+        transform: CustomFieldDefinition.Transform?,
+        transforms: [CustomFieldDefinition.Transform],
+        onFinish: @escaping ([CustomFieldDefinition.Transform]) -> Void
     ) {
         var coordinator: TransformViewCoordinator!
         coordinator = TransformViewCoordinator(viewController: viewController, transform: transform, transforms: transforms, onFinish: { [weak self] transforms in

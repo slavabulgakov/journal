@@ -1,4 +1,4 @@
 final class TransformConfigHolder {
-    var transformConfig = [String: ActionLink.VariableTransforms]()
-    var onTransformConfigChange: (([String: ActionLink.VariableTransforms]) -> Void)?
+    var transformConfig = [String: CustomFieldDefinition.VariableTransforms]()
+    var onTransformConfigChange: (([String: CustomFieldDefinition.VariableTransforms]) -> Void)?
 }

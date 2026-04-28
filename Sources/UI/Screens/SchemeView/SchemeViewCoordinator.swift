@@ -1,10 +1,10 @@
 import UIKit
 
-final class SchemeViewCoordinator: BaseModalCoordinator<[ActionLink.Scheme]> {
-    let scheme: ActionLink.Scheme?
-    let schemes: [ActionLink.Scheme]
+final class SchemeViewCoordinator: BaseModalCoordinator<[CustomFieldDefinition.Scheme]> {
+    let scheme: CustomFieldDefinition.Scheme?
+    let schemes: [CustomFieldDefinition.Scheme]
 
-    init(scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], viewController: UIViewController, onFinish: @escaping ([ActionLink.Scheme]?) -> Void) {
+    init(scheme: CustomFieldDefinition.Scheme?, schemes: [CustomFieldDefinition.Scheme], viewController: UIViewController, onFinish: @escaping ([CustomFieldDefinition.Scheme]?) -> Void) {
         self.scheme = scheme
         self.schemes = schemes
         super.init(viewController, onFinish: onFinish)

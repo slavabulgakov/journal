@@ -69,7 +69,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     private var cancellables = [AnyCancellable]()
     private var attachmentFieldKinds = [Field.Kind]()
     private var resolveLinksTask: Task<Void, Error>?
-    private var actionLinks = [ActionLink]()
+    private var actionLinks = [CustomFieldDefinition]()
 
     init(
         coordinator: ImportFieldsViewCoordinatorProtocol,
@@ -97,7 +97,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     func loadSharedContent() {
         Task {
             await run { () throws(JournalError) in
-                let fetchRequest = ActionLink.makeDefaultFetchRequest()
+                let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
                 try actionLinks.append(contentsOf: viewContext.journal.fetch(fetchRequest))
                 try await attachmentFieldKinds.append(contentsOf: makeAttachmentFieldKinds())
                 text = try await externalContent.load(TextRequest())

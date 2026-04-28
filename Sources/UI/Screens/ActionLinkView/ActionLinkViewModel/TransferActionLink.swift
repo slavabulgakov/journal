@@ -3,7 +3,7 @@ struct TransferContainer: Codable {
     var content: TransferActionLink
     private let authorSystemInfo: SystemInfo?
 
-    init(_ actionLink: ActionLink, systemInfo: SystemInfo) {
+    init(_ actionLink: CustomFieldDefinition, systemInfo: SystemInfo) {
         content = TransferActionLink(
             name: actionLink.name,
             schemes: actionLink.schemesRaw,
@@ -49,7 +49,7 @@ struct TransferContainer: Codable {
         var name: String
         /*
          намеренно не добавляю normalizedName чтобы нормализация строки всегда
-         происходила в приложении перед сохранением ActionLink в локальную бд.
+         происходила в приложении перед сохранением CustomFieldDefinition в локальную бд.
         */
         var schemes: [[String: String]]
         var regexes: [String]

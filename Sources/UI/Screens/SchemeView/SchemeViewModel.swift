@@ -9,11 +9,11 @@ final class SchemeViewModel: ObservableObject {
     var alertMessage: String {
         "The scheme with name `\(name)` is already exist."
     }
-    private let scheme: ActionLink.Scheme?
-    private let schemes: [ActionLink.Scheme]
-    private var coordinator: BaseModalCoordinator<[ActionLink.Scheme]>
+    private let scheme: CustomFieldDefinition.Scheme?
+    private let schemes: [CustomFieldDefinition.Scheme]
+    private var coordinator: BaseModalCoordinator<[CustomFieldDefinition.Scheme]>
 
-    init(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], coordinator: BaseModalCoordinator<[ActionLink.Scheme]>) {
+    init(_ scheme: CustomFieldDefinition.Scheme?, schemes: [CustomFieldDefinition.Scheme], coordinator: BaseModalCoordinator<[CustomFieldDefinition.Scheme]>) {
         name = scheme?.name ?? ""
         urlPattern = scheme?.urlPattern ?? ""
         self.scheme = scheme
@@ -28,7 +28,7 @@ final class SchemeViewModel: ObservableObject {
             index = i
             schemes.removeAll(where: { $0.name == scheme.name })
         }
-        let scheme = ActionLink.Scheme(name: name.trimmingCharacters(in: .whitespaces), urlPattern: urlPattern)
+        let scheme = CustomFieldDefinition.Scheme(name: name.trimmingCharacters(in: .whitespaces), urlPattern: urlPattern)
         if schemes.contains(where: { $0.name == scheme.name }) {
             isAlertShown = true
             return

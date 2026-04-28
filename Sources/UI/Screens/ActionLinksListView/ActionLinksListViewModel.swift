@@ -4,7 +4,7 @@ import CoreData
 final class ActionLinksListViewModel: BaseViewModel {
     let viewContext: NSManagedObjectContext
     let headers: [ListViewHeader] = []
-    let swipeAction: ListViewSwipeAction<ActionLink> = .onlyDelete
+    let swipeAction: ListViewSwipeAction<CustomFieldDefinition> = .onlyDelete
     private let coordinator: ActionLinksListViewCoordinator
 
     init(coordinator: ActionLinksListViewCoordinator, contextProvider: ContextProvider) {
@@ -19,22 +19,22 @@ final class ActionLinksListViewModel: BaseViewModel {
         }
     }
 
-    func delete(_ actionLink: ActionLink) {
+    func delete(_ actionLink: CustomFieldDefinition) {
         run { () throws(JournalError) in
             viewContext.delete(actionLink)
             try viewContext.journal.save()
         }
     }
 
-    func tap(_ actionLink: ActionLink) {
+    func tap(_ actionLink: CustomFieldDefinition) {
         coordinator.show(actionLink)
     }
 
-    nonisolated func makeFetchRequest() -> NSFetchRequest<ActionLink> {
-        ActionLink.makeDefaultFetchRequest()
+    nonisolated func makeFetchRequest() -> NSFetchRequest<CustomFieldDefinition> {
+        CustomFieldDefinition.makeDefaultFetchRequest()
     }
 
-    func makeFetchRequestFactory() -> (@Sendable (NSManagedObjectContext) -> NSFetchRequest<ActionLink>) {
+    func makeFetchRequestFactory() -> (@Sendable (NSManagedObjectContext) -> NSFetchRequest<CustomFieldDefinition>) {
         { [makeFetchRequest] _ in
             makeFetchRequest()
         }

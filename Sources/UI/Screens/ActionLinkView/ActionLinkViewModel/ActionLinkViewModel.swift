@@ -34,7 +34,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             currentState.name = name
         }
     }
-    var entity: ActionLink?
+    var entity: CustomFieldDefinition?
     var transformConfigRowText: String {
         "Transforms (\(currentState.transformConfig.values.map(\.transforms.count).reduce(0, +)))"
     }
@@ -124,11 +124,11 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         }
     }
 
-    private func updateEntity(by state: State) -> ActionLink {
+    private func updateEntity(by state: State) -> CustomFieldDefinition {
         let entity = if let entity {
             with(entity, configure: { $0.name = state.name })
         } else {
-            ActionLink.insert(into: viewContext, name: state.name)
+            CustomFieldDefinition.insert(into: viewContext, name: state.name)
         }
         entity.schemes = state.schemes
         entity.keyboards = state.keyboards
@@ -139,13 +139,13 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     private func hasActionLink(withName name: String) throws(JournalError) -> Bool {
         var predicates = [
-            NSPredicate(format: "%K == %@", #keyPath(ActionLink.normalizedName), name.normalized)
+            NSPredicate(format: "%K == %@", #keyPath(CustomFieldDefinition.normalizedName), name.normalized)
         ]
         if let id = entity?.id {
-            predicates.append(NSPredicate(format: "%K != %@", #keyPath(ActionLink.id), id as CVarArg))
+            predicates.append(NSPredicate(format: "%K != %@", #keyPath(CustomFieldDefinition.id), id as CVarArg))
         }
         let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
-        let fetchRequest = ActionLink.makeDefaultFetchRequest([predicate])
+        let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest([predicate])
         return try JournalError.wrap(viewContext.count(for: fetchRequest)) > 0
     }
 
@@ -164,7 +164,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         isSaved = (currentState == originalState && mode.isEditable) || name.isEmpty
     }
 
-    func updated(_ entity: ActionLink) {
+    func updated(_ entity: CustomFieldDefinition) {
         guard entity.objectID == self.entity?.objectID else { return }
         self.entity = entity
         originalState = State(entity)

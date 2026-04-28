@@ -31,7 +31,7 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
     private func makeActionLinkViewController() async throws(JournalError) -> UIViewController {
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
-        let actionLink = ActionLink.insert(transferContainer.content, into: viewContext)
+        let actionLink = CustomFieldDefinition.insert(transferContainer.content, into: viewContext)
         let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .import(.init(actionLink)), self)
         return router.makeViewController(content: view, destination: { _ in })
     }
@@ -52,7 +52,7 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         }
     }
 
-    func show(_ scheme: ActionLink.Scheme?, schemes: [ActionLink.Scheme], onFinish: @escaping ([ActionLink.Scheme]) -> Void) {
+    func show(_ scheme: CustomFieldDefinition.Scheme?, schemes: [CustomFieldDefinition.Scheme], onFinish: @escaping ([CustomFieldDefinition.Scheme]) -> Void) {
     }
 
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
@@ -65,13 +65,13 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         container?.cancel()
     }
 
-    func dismissAndReturn(_ result: ActionLink) {
+    func dismissAndReturn(_ result: CustomFieldDefinition) {
         container?.cancel()
     }
 
     func shareFile(_ url: URL) {
     }
 
-    func showTransformView(transform: ActionLink.Transform?, transforms: [ActionLink.Transform], onFinish: @escaping ([ActionLink.Transform]) -> Void) {
+    func showTransformView(transform: CustomFieldDefinition.Transform?, transforms: [CustomFieldDefinition.Transform], onFinish: @escaping ([CustomFieldDefinition.Transform]) -> Void) {
     }
 }

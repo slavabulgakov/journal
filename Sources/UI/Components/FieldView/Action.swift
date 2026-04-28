@@ -24,10 +24,10 @@ struct CopyAction: Action {
 struct URLSchemeAction: Action {
     var id: String { "scheme-\(scheme.name)" }
     let title: String
-    private let scheme: ActionLink.Scheme
+    private let scheme: CustomFieldDefinition.Scheme
     private let variableValues: [String: String]
 
-    init(_ scheme: ActionLink.Scheme, variableValues: [String: String]) {
+    init(_ scheme: CustomFieldDefinition.Scheme, variableValues: [String: String]) {
         title = scheme.name
         self.scheme = scheme
         self.variableValues = variableValues

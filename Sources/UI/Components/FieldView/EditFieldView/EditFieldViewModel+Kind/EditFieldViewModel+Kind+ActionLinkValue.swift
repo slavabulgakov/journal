@@ -1,6 +1,6 @@
 extension EditFieldViewModel.Kind {
     final class ActionLinkValue {
-        let link: ActionLink
+        let link: CustomFieldDefinition
         var values: [InputValueViewModel] {
             var updatedValues = [InputValueViewModel]()
             for variable in link.schemes.variables {
@@ -13,7 +13,7 @@ extension EditFieldViewModel.Kind {
         }
         private var _values: [InputValueViewModel]
 
-        init(link: ActionLink, values: [InputValueViewModel]) {
+        init(link: CustomFieldDefinition, values: [InputValueViewModel]) {
             self.link = link
             _values = values
         }

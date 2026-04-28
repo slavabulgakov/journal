@@ -6,12 +6,12 @@ protocol NoteViewCoordinatorProtocol: AnyObject {
     var serviceLocator: ServiceLocator { get }
     var childCoordinators: [AnyObject] { get set }
 
-    func addActionLink(onFinish: @escaping (ActionLink) -> Void)
+    func addActionLink(onFinish: @escaping (CustomFieldDefinition) -> Void)
     func showFile(_ url: URL)
 }
 
 extension NoteViewCoordinatorProtocol {
-    func addActionLink(onFinish: @escaping (ActionLink) -> Void) {
+    func addActionLink(onFinish: @escaping (CustomFieldDefinition) -> Void) {
         var coordinator: ActionLinkViewCoordinator!
         coordinator = ActionLinkViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] actionLink in
             if let actionLink {

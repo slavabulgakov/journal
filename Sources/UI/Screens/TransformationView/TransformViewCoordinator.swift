@@ -1,10 +1,10 @@
 import UIKit
 
-final class TransformViewCoordinator: BaseModalCoordinator<[ActionLink.Transform]> {
-    let transform: ActionLink.Transform?
-    let transforms: [ActionLink.Transform]
+final class TransformViewCoordinator: BaseModalCoordinator<[CustomFieldDefinition.Transform]> {
+    let transform: CustomFieldDefinition.Transform?
+    let transforms: [CustomFieldDefinition.Transform]
 
-    init(viewController: UIViewController, transform: ActionLink.Transform?, transforms: [ActionLink.Transform], onFinish: @escaping ([ActionLink.Transform]?) -> Void) {
+    init(viewController: UIViewController, transform: CustomFieldDefinition.Transform?, transforms: [CustomFieldDefinition.Transform], onFinish: @escaping ([CustomFieldDefinition.Transform]?) -> Void) {
         self.transform = transform
         self.transforms = transforms
         super.init(viewController, onFinish: onFinish)
