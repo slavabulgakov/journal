@@ -56,28 +56,28 @@ extension NoteViewModel {
                 let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input))
                 let keys = fetchKeys(for: fields)
                 let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
-                let actionLinks: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.actionLinks, keyPath: \CustomFieldDefinition.normalizedName)
+                let customFieldDefinitions: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.customFieldDefinitions, keyPath: \CustomFieldDefinition.normalizedName)
                 self.fields = try fields.map { field throws(JournalError) in
-                    let kind = try makeKind(field.kind, actionLinks: actionLinks, attachments: attachments)
+                    let kind = try makeKind(field.kind, customFieldDefinitions: customFieldDefinitions, attachments: attachments)
                     return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
                 }
             }
         }
 
-        private func fetchKeys(for fields: [Field]) -> (actionLinks: Set<String>, attachments: Set<UUID>) {
-            var actionLinkIds = Set<String>()
+        private func fetchKeys(for fields: [Field]) -> (customFieldDefinitions: Set<String>, attachments: Set<UUID>) {
+            var customFieldDefinitionNames = Set<String>()
             var attachmentIds = Set<UUID>()
             for field in fields {
                 switch field.kind {
                 case .customFieldDefinition(let name, _):
-                    actionLinkIds.insert(name.normalized)
+                    customFieldDefinitionNames.insert(name.normalized)
                 case .attachment(let attachment?):
                     attachmentIds.insert(attachment.id)
                 case .text, .unsupported, .attachment:
                     break
                 }
             }
-            return (actionLinkIds, attachmentIds)
+            return (customFieldDefinitionNames, attachmentIds)
         }
 
         private func fetchEntities<Entity: Managed&Duplicatable, Key: Hashable>(
@@ -93,19 +93,19 @@ extension NoteViewModel {
             return Dictionary(entities, uniquingKeysWith: { first, _ in first })
         }
 
-        private func makeKind(_ kind: Field.Kind, actionLinks: [String: CustomFieldDefinition], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
+        private func makeKind(_ kind: Field.Kind, customFieldDefinitions: [String: CustomFieldDefinition], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
             case .customFieldDefinition(let name, let variableValues):
-                guard let link = actionLinks[name.normalized] else {
+                guard let customFieldDefinition = customFieldDefinitions[name.normalized] else {
                     editFieldKind = .unsupported
                     break
                 }
                 let values = variableValues.map({ variable, value in
-                    let keyboard = link.keyboards[variable] ?? .default
+                    let keyboard = customFieldDefinition.keyboards[variable] ?? .default
                     return EditFieldViewModel.Kind.InputValueViewModel(variable: variable, value: value, keyboard: keyboard)
                 })
-                editFieldKind = .actionLink(.init(link: link, values: values))
+                editFieldKind = .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: values))
 
             case .attachment(let attachment):
                 let value = EditFieldViewModel.Kind.AttachmentViewModel(context: viewContext, attachment: nil)
@@ -120,8 +120,8 @@ extension NoteViewModel {
         }
 
         func addNewActionLinkField() {
-            coordinator.addActionLink { link in
-                let command = self.makeAddFieldCommand(id: "\(link.id)", name: link.name, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
+            coordinator.addActionLink { customFieldDefinition in
+                let command = self.makeAddFieldCommand(id: "\(customFieldDefinition.id)", name: customFieldDefinition.name, makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) })
                 self.menuCommands.append(command)
                 command.action()
             }
@@ -131,8 +131,8 @@ extension NoteViewModel {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
                 let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
-                menuCommands += try viewContext.journal.fetch(fetchRequest).map({ link in
-                    makeAddFieldCommand(id: "customFieldDefinition\(link.id)", name: link.name, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
+                menuCommands += try viewContext.journal.fetch(fetchRequest).map({ customFieldDefinition in
+                    makeAddFieldCommand(id: "customFieldDefinition\(customFieldDefinition.id)", name: customFieldDefinition.name, makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) })
                 })
                 areMenuCommandsLoaded = true
             }
@@ -144,7 +144,7 @@ extension NoteViewModel {
                 let field = EditFieldViewModel(kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
                 fields.append(field)
                 switch field.kind {
-                case .text, .actionLink:
+                case .text, .customFieldDefinition:
                     focusedField = field.id
                 case .attachment, .unsupported:
                     break
@@ -156,9 +156,9 @@ extension NoteViewModel {
             let kind: Field.Kind
             switch field.kind {
             case .text(let value): kind = .text(value.value)
-            case .actionLink(let link): 
-                let variableValues = Dictionary(link.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
-                kind = .customFieldDefinition(name: link.link.name, variableValues: variableValues)
+            case .customFieldDefinition(let customFieldDefinition):
+                let variableValues = Dictionary(customFieldDefinition.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
+                kind = .customFieldDefinition(name: customFieldDefinition.customFieldDefinition.name, variableValues: variableValues)
             case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
             case .unsupported: throw JournalError.expected(localizedDescription: "Cannot save the field with unsupported type.")
             }
