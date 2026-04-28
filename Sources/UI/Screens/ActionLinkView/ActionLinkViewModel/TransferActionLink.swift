@@ -3,13 +3,13 @@ struct TransferContainer: Codable {
     var content: TransferActionLink
     private let authorSystemInfo: SystemInfo?
 
-    init(_ actionLink: CustomFieldDefinition, systemInfo: SystemInfo) {
+    init(_ customFieldDefinition: CustomFieldDefinition, systemInfo: SystemInfo) {
         content = TransferActionLink(
-            name: actionLink.name,
-            schemes: actionLink.schemesRaw,
-            regexes: actionLink.regexes,
-            transformConfig: actionLink.transformConfigRaw,
-            keyboards: actionLink.keyboardsRaw
+            name: customFieldDefinition.name,
+            schemes: customFieldDefinition.schemesRaw,
+            regexes: customFieldDefinition.regexes,
+            transformConfig: customFieldDefinition.transformConfigRaw,
+            keyboards: customFieldDefinition.keyboardsRaw
         )
         authorSystemInfo = systemInfo
     }

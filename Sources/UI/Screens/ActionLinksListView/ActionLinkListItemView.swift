@@ -3,8 +3,8 @@ import SwiftUI
 struct ActionLinkListItemView: ListItemView {
     let name: String
 
-    init(_ actionLink: CustomFieldDefinition) {
-        name = actionLink.name
+    init(_ customFieldDefinition: CustomFieldDefinition) {
+        name = customFieldDefinition.name
     }
 
     var body: some View {

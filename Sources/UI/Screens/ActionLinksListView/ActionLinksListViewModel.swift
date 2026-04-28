@@ -19,15 +19,15 @@ final class ActionLinksListViewModel: BaseViewModel {
         }
     }
 
-    func delete(_ actionLink: CustomFieldDefinition) {
+    func delete(_ customFieldDefinition: CustomFieldDefinition) {
         run { () throws(JournalError) in
-            viewContext.delete(actionLink)
+            viewContext.delete(customFieldDefinition)
             try viewContext.journal.save()
         }
     }
 
-    func tap(_ actionLink: CustomFieldDefinition) {
-        coordinator.show(actionLink)
+    func tap(_ customFieldDefinition: CustomFieldDefinition) {
+        coordinator.show(customFieldDefinition)
     }
 
     nonisolated func makeFetchRequest() -> NSFetchRequest<CustomFieldDefinition> {

@@ -174,8 +174,8 @@ extension RootCoordinator: NotesListScreenCoordinator {
 
 extension RootCoordinator: NoteViewCoordinatorProtocol {}
 extension RootCoordinator: ActionLinksListViewCoordinator {
-    func show(_ actionLink: CustomFieldDefinition) {
-        router.push(.actionLink(.init(actionLink)))
+    func show(_ customFieldDefinition: CustomFieldDefinition) {
+        router.push(.actionLink(.init(customFieldDefinition)))
     }
 
     func showActionLinksGallery() {
