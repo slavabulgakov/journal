@@ -1,7 +1,7 @@
 import UIKit
 import CoreData
 
-final class ImportCustomFieldDefinitionsViewCoordinator: CustomFieldDefinitionViewCoordinatorProtocol, ImportContentContainerCoordinator {
+final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionViewCoordinatorProtocol, ImportContentContainerCoordinator {
     let serviceLocator: ServiceLocator
     let router = Router()
     var viewController: UIViewController {

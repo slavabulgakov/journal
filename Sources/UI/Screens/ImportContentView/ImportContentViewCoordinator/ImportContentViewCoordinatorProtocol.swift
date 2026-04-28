@@ -10,7 +10,7 @@ extension ImportContentViewCoordinatorProtocol {
     func showContent() {
         let externalContent: ExternalContent = serviceLocator.get()
         if externalContent.hasContentConforming(to: FildRequest()) {
-            coordinator = serviceLocator.make(factory: ImportCustomFieldDefinitionsViewCoordinator.init, parameters: container)
+            coordinator = serviceLocator.make(factory: ImportCustomFieldDefinitionViewCoordinator.init, parameters: container)
         } else {
             coordinator = ImportFieldsViewCoordinator(container, serviceLocator: serviceLocator)
         }
