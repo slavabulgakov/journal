@@ -12,10 +12,10 @@ protocol NoteViewCoordinatorProtocol: AnyObject {
 
 extension NoteViewCoordinatorProtocol {
     func addCustomFieldDefinition(onFinish: @escaping (CustomFieldDefinition) -> Void) {
-        var coordinator: ActionLinkViewCoordinator!
-        coordinator = ActionLinkViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] actionLink in
-            if let actionLink {
-                onFinish(actionLink)
+        var coordinator: CustomFieldDefinitionViewCoordinator!
+        coordinator = CustomFieldDefinitionViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] customFieldDefinition in
+            if let customFieldDefinition {
+                onFinish(customFieldDefinition)
             }
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
             coordinator = nil

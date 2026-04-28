@@ -1,10 +1,10 @@
 struct TransferContainer: Codable {
     static let version = Version(major: 0, minor: 0)
-    var content: TransferActionLink
+    var content: TransferCustomFieldDefinition
     private let authorSystemInfo: SystemInfo?
 
     init(_ customFieldDefinition: CustomFieldDefinition, systemInfo: SystemInfo) {
-        content = TransferActionLink(
+        content = TransferCustomFieldDefinition(
             name: customFieldDefinition.name,
             schemes: customFieldDefinition.schemesRaw,
             regexes: customFieldDefinition.regexes,
@@ -21,7 +21,7 @@ struct TransferContainer: Codable {
             let text = "The file format is not supported by this version of the app. Please update the app to the latest version."
             throw JournalError.expected(localizedDescription: text)
         }
-        content = try container.decode(TransferActionLink.self, forKey: .content)
+        content = try container.decode(TransferCustomFieldDefinition.self, forKey: .content)
         authorSystemInfo = nil
     }
 
@@ -45,7 +45,7 @@ struct TransferContainer: Codable {
         var minor: Int
     }
 
-    struct TransferActionLink: Codable {
+    struct TransferCustomFieldDefinition: Codable {
         var name: String
         /*
          намеренно не добавляю normalizedName чтобы нормализация строки всегда

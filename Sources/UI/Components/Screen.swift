@@ -2,8 +2,8 @@ import CoreData
 
 enum Screen: Hashable {
     case foldersList
-    case actionLinks
-    case actionLink(EntityID<CustomFieldDefinition>)
+    case customFieldDefinitions
+    case customFieldDefinition(EntityID<CustomFieldDefinition>)
     case trash
     case notesList(EntityID<Folder>)
     case allNotes

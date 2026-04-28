@@ -1,11 +1,11 @@
 import SwiftUI
 import CoreData
 
-struct ActionLinkView: View {
-    @StateObject var viewModel: ActionLinkViewModel
+struct CustomFieldDefinitionView: View {
+    @StateObject var viewModel: CustomFieldDefinitionViewModel
 
-    init(mode: ActionLinkViewModel.Mode, coordinator: ActionLinkViewCoordinatorProtocol, serviceLocator: ServiceLocator) {
-        let vm = serviceLocator.make(factory: ActionLinkViewModel.init, parameters: mode, coordinator)
+    init(mode: CustomFieldDefinitionViewModel.Mode, coordinator: CustomFieldDefinitionViewCoordinatorProtocol, serviceLocator: ServiceLocator) {
+        let vm = serviceLocator.make(factory: CustomFieldDefinitionViewModel.init, parameters: mode, coordinator)
         _viewModel = StateObject(wrappedValue: vm)
     }
 

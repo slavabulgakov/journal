@@ -1,7 +1,7 @@
 import UIKit
 
 @MainActor
-protocol ActionLinkViewCoordinatorProtocol: AnyObject, TransformConfigViewCoordinator {
+protocol CustomFieldDefinitionViewCoordinatorProtocol: AnyObject, TransformConfigViewCoordinator {
     var viewController: UIViewController { get }
     var childCoordinators: [AnyObject] { get set }
     var router: Router { get }

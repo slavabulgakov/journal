@@ -1,23 +1,23 @@
 import SwiftUI
 import CoreData
 
-struct ActionLinksListView: View {
-    @ObservedObject var viewModel: ActionLinksListViewModel
+struct CustomFieldDefinitionsListView: View {
+    @ObservedObject var viewModel: CustomFieldDefinitionsListViewModel
     @ObservedObject var syncMonitor: SyncMonitor
     @StateObject var entityCountMonitor: EntityCountMonitor<CustomFieldDefinition>
     private var showDeleteAlert: Binding<Bool> {
         Binding(
-            get: { actionLinkToDelete != nil },
+            get: { customFieldDefinitionToDelete != nil },
             set: { value in
                 if !value {
-                    actionLinkToDelete = nil
+                    customFieldDefinitionToDelete = nil
                 }
             }
         )
     }
-    @State private var actionLinkToDelete: CustomFieldDefinition?
+    @State private var customFieldDefinitionToDelete: CustomFieldDefinition?
 
-    init(viewModel: ActionLinksListViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
+    init(viewModel: CustomFieldDefinitionsListViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
         self.viewModel = viewModel
         self.syncMonitor = syncMonitor
         let monitor = EntityCountMonitor(makeFetchRequest: viewModel.makeFetchRequestFactory(), persistentContainer: persistentContainer)
@@ -25,13 +25,13 @@ struct ActionLinksListView: View {
     }
 
     var body: some View {
-        ListView<ActionLinkListItemView>(
+        ListView<CustomFieldDefinitionListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
             headers: viewModel.headers,
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
-            onDelete: { actionLink in
-                actionLinkToDelete = actionLink
+            onDelete: { customFieldDefinition in
+                customFieldDefinitionToDelete = customFieldDefinition
             },
             viewContext: viewModel.viewContext
         )
@@ -45,9 +45,9 @@ struct ActionLinksListView: View {
         })
         .navigationTitle("Action Links", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .errorAlert(error: $viewModel.error)
-        .alert("Remove \"\(actionLinkToDelete?.name, default: "")\"?", isPresented: showDeleteAlert, presenting: actionLinkToDelete) { actionLink in
+        .alert("Remove \"\(customFieldDefinitionToDelete?.name, default: "")\"?", isPresented: showDeleteAlert, presenting: customFieldDefinitionToDelete) { customFieldDefinition in
             Button("Delete", role: .destructive) {
-                viewModel.delete(actionLink)
+                viewModel.delete(customFieldDefinition)
             }
             Button("Cancel", role: .cancel, action: {})
         } message: { _ in

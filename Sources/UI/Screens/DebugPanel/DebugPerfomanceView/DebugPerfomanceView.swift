@@ -14,7 +14,7 @@ struct DebugPerformanceView: View {
                 Button("Generate notes in folder", action: viewModel.generateFolderWithNotes)
                 Button("Generate folders", action: viewModel.generateFolders)
                 Button("Generate folders with deleted notes", action: viewModel.generateFoldersWithDeletedNotes)
-                Button("Generate action links", action: viewModel.generateActionLinks)
+                Button("Generate custom field definitions", action: viewModel.generateCustomFieldDefinitions)
             }
             Section("Change folder title") {
                 TextInput("Title", text: $viewModel.folderTitle)

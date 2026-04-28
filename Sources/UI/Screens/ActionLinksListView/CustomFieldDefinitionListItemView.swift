@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ActionLinkListItemView: ListItemView {
+struct CustomFieldDefinitionListItemView: ListItemView {
     let name: String
 
     init(_ customFieldDefinition: CustomFieldDefinition) {

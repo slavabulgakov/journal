@@ -1,6 +1,6 @@
 import Foundation
 
-extension ActionLinkViewModel {
+extension CustomFieldDefinitionViewModel {
     struct SchemeListItem: Identifiable {
         let title: String
         let id: String

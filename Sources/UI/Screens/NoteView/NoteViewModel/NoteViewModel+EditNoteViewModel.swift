@@ -119,7 +119,7 @@ extension NoteViewModel {
             return editFieldKind
         }
 
-        func addNewActionLinkField() {
+        func addNewCustomFieldDefinition() {
             coordinator.addCustomFieldDefinition { customFieldDefinition in
                 let command = self.makeAddFieldCommand(id: "\(customFieldDefinition.id)", name: customFieldDefinition.name, makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) })
                 self.menuCommands.append(command)
@@ -127,7 +127,7 @@ extension NoteViewModel {
             }
         }
 
-        func loadActionLinkMenuCommands() {
+        func loadCustomFieldMenuCommands() {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
                 let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()

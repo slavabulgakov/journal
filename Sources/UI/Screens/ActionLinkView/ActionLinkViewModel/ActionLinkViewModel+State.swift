@@ -1,6 +1,6 @@
 import UIKit
 
-extension ActionLinkViewModel {
+extension CustomFieldDefinitionViewModel {
     struct State: Equatable {
         var name = ""
         var regexes = [String]()

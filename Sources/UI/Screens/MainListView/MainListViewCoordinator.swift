@@ -1,7 +1,7 @@
 @MainActor
 protocol MainListViewCoordinator {
     func showFoldersList()
-    func showActionLinks()
+    func showCustomFieldDefinitions()
     func showTrash()
     func showImportContentView(_ externalContent: ExternalContent)
 }

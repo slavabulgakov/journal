@@ -1,22 +1,22 @@
 import UIKit
 import CoreData
 
-final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, ImportContentContainerCoordinator {
+final class ImportCustomFieldDefinitionsViewCoordinator: CustomFieldDefinitionViewCoordinatorProtocol, ImportContentContainerCoordinator {
     let serviceLocator: ServiceLocator
     let router = Router()
     var viewController: UIViewController {
-        guard let actionLinkViewController else {
-            log(.unexpected(reason: "ActionLinkViewController is not set"))
+        guard let customFieldDefinitionViewController else {
+            log(.unexpected(reason: "CustomFieldDefinitionViewController is not set"))
             return loadingViewController
         }
-        return actionLinkViewController
+        return customFieldDefinitionViewController
     }
     var childCoordinators = [AnyObject]()
     private lazy var loadingViewController: UIViewController = {
         let vc = LoadingViewController(cancel: { [weak self] in self?.dismiss() })
         return UINavigationController(rootViewController: vc)
     }()
-    private weak var actionLinkViewController: UIViewController?
+    private weak var customFieldDefinitionViewController: UIViewController?
     private let externalContent: ExternalContent
     private let contextProvider: ContextProvider
     private weak var container: ImportContentContainer?
@@ -28,11 +28,11 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         self.contextProvider = contextProvider
     }
 
-    private func makeActionLinkViewController() async throws(JournalError) -> UIViewController {
+    private func makeCustomFieldDefinitionViewController() async throws(JournalError) -> UIViewController {
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
         let customFieldDefinition = CustomFieldDefinition.insert(transferContainer.content, into: viewContext)
-        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .import(.init(customFieldDefinition)), self)
+        let view = serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .import(.init(customFieldDefinition)), self)
         return router.makeViewController(content: view, destination: { _ in })
     }
 
@@ -40,9 +40,9 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
         Task {
             container?.addContentViewController(vc: loadingViewController)
             do throws(JournalError) {
-                let viewController = try await makeActionLinkViewController()
+                let viewController = try await makeCustomFieldDefinitionViewController()
                 container?.addContentViewController(vc: viewController)
-                actionLinkViewController = viewController
+                customFieldDefinitionViewController = viewController
             } catch {
                 container?.presentError(error) { [container] in
                     container?.dismiss(animated: true)

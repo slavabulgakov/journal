@@ -1,6 +1,6 @@
 import UIKit
 
-final class ActionLinksGalleryCoordinator: BaseModalCoordinator<Void> {
+final class CustomFieldDefinitionsGalleryCoordinator: BaseModalCoordinator<Void> {
     var childCoordinators = [AnyObject]()
     let serviceLocator: ServiceLocator
 
@@ -10,7 +10,7 @@ final class ActionLinksGalleryCoordinator: BaseModalCoordinator<Void> {
     }
 
     func start() {
-        super.start(view: ActionLinksGalleryScreen(coordinator: self))
+        super.start(view: CustomFieldDefinitionsGalleryScreen(coordinator: self))
     }
 
     func showImportContentView(_ externalContent: any ExternalContent) {

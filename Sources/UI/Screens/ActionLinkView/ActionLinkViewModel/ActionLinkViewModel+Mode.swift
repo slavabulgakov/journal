@@ -1,10 +1,10 @@
-extension ActionLinkViewModel {
+extension CustomFieldDefinitionViewModel {
     enum Mode {
         case add
         case edit(EntityID<CustomFieldDefinition>)
         case `import`(EntityID<CustomFieldDefinition>)
 
-        var actionLink: EntityID<CustomFieldDefinition>? {
+        var customFieldDefinition: EntityID<CustomFieldDefinition>? {
             switch self {
             case .add: nil
             case .edit(let link), .import(let link): link

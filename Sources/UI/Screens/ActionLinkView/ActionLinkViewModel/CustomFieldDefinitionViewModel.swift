@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 import Combine
 
-final class ActionLinkViewModel: BaseViewModel, EntityListener {
+final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     @Published var isSaved = true
     @Published var keyboardPickers = [KeyboardPickerViewModel]()
     @Published var currentState: State {
@@ -49,21 +49,21 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         return "Last edited: \(edited, format: .full)\nCreated: \(created, format: .full)"
     }
     private let mode: Mode
-    private let coordinator: ActionLinkViewCoordinatorProtocol
+    private let coordinator: CustomFieldDefinitionViewCoordinatorProtocol
     private let viewContext: NSManagedObjectContext
     private let holder: TransformConfigHolder
     private var cancellables = [AnyCancellable]()
     private var entityListenerCancellable: AnyCancellable?
     private var originalState: State
 
-    init(mode: Mode, coordinator: ActionLinkViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager, holder: TransformConfigHolder) {
+    init(mode: Mode, coordinator: CustomFieldDefinitionViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager, holder: TransformConfigHolder) {
         viewContext = contextProvider.viewContext
-        let actionLink = mode.actionLink?.object(from: viewContext)
-        let state = State(actionLink)
+        let customFieldDefinition = mode.customFieldDefinition?.object(from: viewContext)
+        let state = State(customFieldDefinition)
         originalState = state
         currentState = originalState
         name = state.name
-        entity = actionLink
+        entity = customFieldDefinition
         self.coordinator = coordinator
         self.mode = mode
         self.holder = holder
@@ -85,8 +85,8 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
 
     func export() {
         run { () throws(JournalError) in
-            let actionLink = try entity.unwrap()
-            let transfer = TransferContainer(actionLink, systemInfo: SystemInfo())
+            let customFieldDefinition = try entity.unwrap()
+            let transfer = TransferContainer(customFieldDefinition, systemInfo: SystemInfo())
             let data = try JournalError.wrap(JSONEncoder().encode(transfer))
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.name).fild")
             try JournalError.wrap(data.write(to: url))
@@ -112,7 +112,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
             if name.isEmpty {
                 throw JournalError.unexpected(localizedDescription: "Name cannot be empty")
             }
-            if try hasActionLink(withName: name) {
+            if try hasCustomFieldDefinition(withName: name) {
                 throw JournalError.expected(localizedDescription: "Action Link with this name already exists. Please choose another one.")
             }
             let entity = updateEntity(by: currentState)
@@ -137,7 +137,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
         return entity
     }
 
-    private func hasActionLink(withName name: String) throws(JournalError) -> Bool {
+    private func hasCustomFieldDefinition(withName name: String) throws(JournalError) -> Bool {
         var predicates = [
             NSPredicate(format: "%K == %@", #keyPath(CustomFieldDefinition.normalizedName), name.normalized)
         ]
@@ -202,7 +202,7 @@ final class ActionLinkViewModel: BaseViewModel, EntityListener {
     }
 }
 
-private extension ActionLinkViewModel.State {
+private extension CustomFieldDefinitionViewModel.State {
     mutating func updateKeyboards(by keyboardPickers: [KeyboardPickerViewModel]) {
         let tuples = keyboardPickers.map({ ($0.variable, $0.keyboard) })
         keyboards = Dictionary(tuples, uniquingKeysWith: { first, _ in first })

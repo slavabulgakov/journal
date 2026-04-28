@@ -108,12 +108,12 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
-    static func insert(_ transferActionLink: TransferContainer.TransferActionLink, into context: NSManagedObjectContext) -> CustomFieldDefinition {
-        let object = CustomFieldDefinition.insert(into: context, name: transferActionLink.name)
-        object.schemesRaw = transferActionLink.schemes
-        object.regexes = transferActionLink.regexes
-        object.transformConfigRaw = transferActionLink.transformConfig
-        object.keyboardsRaw = transferActionLink.keyboards
+    static func insert(_ transferCustomFieldDefinition: TransferContainer.TransferCustomFieldDefinition, into context: NSManagedObjectContext) -> CustomFieldDefinition {
+        let object = CustomFieldDefinition.insert(into: context, name: transferCustomFieldDefinition.name)
+        object.schemesRaw = transferCustomFieldDefinition.schemes
+        object.regexes = transferCustomFieldDefinition.regexes
+        object.transformConfigRaw = transferCustomFieldDefinition.transformConfig
+        object.keyboardsRaw = transferCustomFieldDefinition.keyboards
         return object
     }
 

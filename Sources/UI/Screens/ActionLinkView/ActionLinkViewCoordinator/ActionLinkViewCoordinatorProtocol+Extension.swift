@@ -1,6 +1,6 @@
 import UIKit
 
-extension ActionLinkViewCoordinatorProtocol {
+extension CustomFieldDefinitionViewCoordinatorProtocol {
     func show(_ scheme: CustomFieldDefinition.Scheme?, schemes: [CustomFieldDefinition.Scheme], onFinish: @escaping ([CustomFieldDefinition.Scheme]) -> Void) {
         var coordinator: SchemeViewCoordinator!
         coordinator = SchemeViewCoordinator(scheme: scheme, schemes: schemes, viewController: viewController, onFinish: { [weak self] schemes in

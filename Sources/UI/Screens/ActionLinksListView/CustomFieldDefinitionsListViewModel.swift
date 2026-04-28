@@ -1,13 +1,13 @@
 import SwiftUI
 import CoreData
 
-final class ActionLinksListViewModel: BaseViewModel {
+final class CustomFieldDefinitionsListViewModel: BaseViewModel {
     let viewContext: NSManagedObjectContext
     let headers: [ListViewHeader] = []
     let swipeAction: ListViewSwipeAction<CustomFieldDefinition> = .onlyDelete
-    private let coordinator: ActionLinksListViewCoordinator
+    private let coordinator: CustomFieldDefinitionsListViewCoordinator
 
-    init(coordinator: ActionLinksListViewCoordinator, contextProvider: ContextProvider) {
+    init(coordinator: CustomFieldDefinitionsListViewCoordinator, contextProvider: ContextProvider) {
         viewContext = contextProvider.viewContext
         self.coordinator = coordinator
         super.init()
@@ -41,6 +41,6 @@ final class ActionLinksListViewModel: BaseViewModel {
     }
 
     func showGallery() {
-        coordinator.showActionLinksGallery()
+        coordinator.showCustomFieldDefinitionsGallery()
     }
 }

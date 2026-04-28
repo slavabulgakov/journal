@@ -1,6 +1,6 @@
 @MainActor
-protocol ActionLinksListViewCoordinator: AnyObject {
+protocol CustomFieldDefinitionsListViewCoordinator: AnyObject {
     func show(_ customFieldDefinition: CustomFieldDefinition)
     func addCustomFieldDefinition(onFinish: @escaping (CustomFieldDefinition) -> Void)
-    func showActionLinksGallery()
+    func showCustomFieldDefinitionsGallery()
 }

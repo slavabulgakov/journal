@@ -21,8 +21,8 @@ extension NoteView {
                             }
                             Divider()
                         }
-                        Button("Add new Action Link...", action: viewModel.addNewActionLinkField)
-                            .onAppear(perform: viewModel.loadActionLinkMenuCommands)
+                        Button("Add new field...", action: viewModel.addNewCustomFieldDefinition)
+                            .onAppear(perform: viewModel.loadCustomFieldMenuCommands)
                     } header: {
                         Text("Add more")
                     }

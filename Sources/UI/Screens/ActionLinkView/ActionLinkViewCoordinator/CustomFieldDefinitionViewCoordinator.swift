@@ -1,6 +1,6 @@
 import SwiftUI
 
-final class ActionLinkViewCoordinator: BaseModalCoordinator<CustomFieldDefinition>, ActionLinkViewCoordinatorProtocol {
+final class CustomFieldDefinitionViewCoordinator: BaseModalCoordinator<CustomFieldDefinition>, CustomFieldDefinitionViewCoordinatorProtocol {
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
 
@@ -10,7 +10,7 @@ final class ActionLinkViewCoordinator: BaseModalCoordinator<CustomFieldDefinitio
     }
 
     func start() {
-        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .add, self)
+        let view = serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .add, self)
         super.start(view: view) { [serviceLocator] screen in
             switch screen {
             case .transformConfigView:
