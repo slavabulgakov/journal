@@ -4,14 +4,37 @@
         "major": 0
     },
     "authorSystemInfo": {
-        "deviceTime": "30-12-25 11:19:09 9950",
-        "deviceOSVersion": "26.2",
+        "deviceOSVersion": "26.4.2",
+        "userLocale": "en_RU (fixed en_RU)",
         "deviceOS": "iOS",
-        "appVersion": "1.0.0 (40)",
         "deviceName": "iPhone",
-        "userLocale": "en_RU (fixed en_RU)"
+        "appVersion": "1.0.0 (80)",
+        "deviceTime": "28-04-26 17:12:57 1170"
     },
     "content": {
+        "name": "Phone number",
+        "actions": [
+            {
+                "Open in WhatsApp": "https:\/\/wa.me\/<phone>"
+            },
+            {
+                "Call the phone number": "tel:\/\/<phone>"
+            },
+            {
+                "Open Telegram": "tg:\/\/msg?to=<phone>"
+            }
+        ],
+        "regexes": [
+            "(?<phone>8\\([0-9]{3}\\)[0-9]{3}-[0-9]{2}-[0-9]{2})",
+            "(?<phone>\\+49 [0-9]{3} [0-9]+)",
+            "(?<phone>\\+49[0-9]+)",
+            "(?<phone>01[0-9]{6,10})",
+            "(?<phone>8\\([0-9]{3}\\)[0-9]{7})",
+            "(?<phone>\\+7 \\([0-9]{3}\\) [0-9]{3}-[0-9]{2}-[0-9]{2})"
+        ],
+        "keyboards": {
+            "phone": 5
+        },
         "transformConfig": {
             "phone": [
                 {
@@ -30,29 +53,6 @@
                     "(?<block1>[8])\\((?<block2>[(0-9)]+)\\)(?<block3>[(0-9)]+)": "+7<block2><block3>"
                 }
             ]
-        },
-        "schemes": [
-            {
-                "Open in WhatsApp": "https:\/\/wa.me\/<phone>"
-            },
-            {
-                "Call the phone number": "tel:\/\/<phone>"
-            },
-            {
-                "Open Telegram": "tg:\/\/msg?to=<phone>"
-            }
-        ],
-        "keyboards": {
-            "phone": 5
-        },
-        "name": "Phone number",
-        "regexes": [
-            "(?<phone>8\\([0-9]{3}\\)[0-9]{3}-[0-9]{2}-[0-9]{2})",
-            "(?<phone>\\+49 [0-9]{3} [0-9]+)",
-            "(?<phone>\\+49[0-9]+)",
-            "(?<phone>01[0-9]{6,10})",
-            "(?<phone>8\\([0-9]{3}\\)[0-9]{7})",
-            "(?<phone>\\+7 \\([0-9]{3}\\) [0-9]{3}-[0-9]{2}-[0-9]{2})"
-        ]
+        }
     }
 }

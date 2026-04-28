@@ -43,7 +43,7 @@ struct CustomFieldDefinitionsListView: View {
                 }
             }
         })
-        .navigationTitle("Action Links", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
+        .navigationTitle("Fields", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .errorAlert(error: $viewModel.error)
         .alert("Remove \"\(customFieldDefinitionToDelete?.name, default: "")\"?", isPresented: showDeleteAlert, presenting: customFieldDefinitionToDelete) { customFieldDefinition in
             Button("Delete", role: .destructive) {
