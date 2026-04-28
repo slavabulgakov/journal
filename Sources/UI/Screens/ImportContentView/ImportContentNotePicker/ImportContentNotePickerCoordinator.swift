@@ -8,8 +8,8 @@ final class ImportContentNotePickerCoordinator {
     private weak var container: ImportContentContainer?
     private weak var notePickerViewController: UIViewController?
 
-    init(_ сontainer: ImportContentContainer, serviceLocator: ServiceLocator, onFinish: @escaping (PickedNote?) -> Void) {
-        self.container = сontainer
+    init(_ container: ImportContentContainer, serviceLocator: ServiceLocator, onFinish: @escaping (PickedNote?) -> Void) {
+        self.container = container
         self.serviceLocator = serviceLocator
         self.onFinish = onFinish
     }

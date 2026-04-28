@@ -21,8 +21,8 @@ final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionVie
     private let contextProvider: ContextProvider
     private weak var container: ImportContentContainer?
 
-    init(_ сontainer: ImportContentContainer, serviceLocator: ServiceLocator, externalContent: ExternalContent, contextProvider: ContextProvider) {
-        self.container = сontainer
+    init(_ container: ImportContentContainer, serviceLocator: ServiceLocator, externalContent: ExternalContent, contextProvider: ContextProvider) {
+        self.container = container
         self.serviceLocator = serviceLocator
         self.externalContent = externalContent
         self.contextProvider = contextProvider
