@@ -69,7 +69,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     private var cancellables = [AnyCancellable]()
     private var attachmentFieldKinds = [Field.Kind]()
     private var resolveLinksTask: Task<Void, Error>?
-    private var actionLinks = [CustomFieldDefinition]()
+    private var customFieldDefinitions = [CustomFieldDefinition]()
 
     init(
         coordinator: ImportFieldsViewCoordinatorProtocol,
@@ -98,7 +98,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         Task {
             await run { () throws(JournalError) in
                 let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
-                try actionLinks.append(contentsOf: viewContext.journal.fetch(fetchRequest))
+                try customFieldDefinitions.append(contentsOf: viewContext.journal.fetch(fetchRequest))
                 try await attachmentFieldKinds.append(contentsOf: makeAttachmentFieldKinds())
                 text = try await externalContent.load(TextRequest())
                 try updateFields()
@@ -118,10 +118,10 @@ final class ImportFieldsViewModel: BaseViewModel {
 
     private func makeActionLinkFieldKinds(for text: String) throws(JournalError) -> [Field.Kind] {
         var kinds = [Field.Kind]()
-        for actionLink in actionLinks {
-            let matches = try matches(in: text, using: actionLink)
+        for customFieldDefinition in customFieldDefinitions {
+            let matches = try matches(in: text, using: customFieldDefinition)
             for match in matches {
-                kinds.append(.customFieldDefinition(name: actionLink.name, variableValues: match))
+                kinds.append(.customFieldDefinition(name: customFieldDefinition.name, variableValues: match))
             }
         }
         return kinds

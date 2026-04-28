@@ -14,7 +14,7 @@ final class ActionLinksListViewModel: BaseViewModel {
     }
 
     func add() {
-        coordinator.addActionLink { [weak coordinator] entity in
+        coordinator.addCustomFieldDefinition { [weak coordinator] entity in
             coordinator?.show(entity)
         }
     }

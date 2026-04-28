@@ -120,7 +120,7 @@ extension NoteViewModel {
         }
 
         func addNewActionLinkField() {
-            coordinator.addActionLink { customFieldDefinition in
+            coordinator.addCustomFieldDefinition { customFieldDefinition in
                 let command = self.makeAddFieldCommand(id: "\(customFieldDefinition.id)", name: customFieldDefinition.name, makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) })
                 self.menuCommands.append(command)
                 command.action()

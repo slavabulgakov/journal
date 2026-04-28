@@ -13,7 +13,7 @@ struct Field: Codable {
 
         enum CodingKeys: CodingKey {
             case text
-            case actionLink
+            case customFieldDefinition
             case attachment
         }
 
@@ -21,7 +21,7 @@ struct Field: Codable {
             case text
         }
 
-        enum ActionLinkCodingKeys: CodingKey {
+        enum CustomFieldDefinitionCodingKeys: CodingKey {
             case name
             case variableValues
         }
@@ -64,8 +64,8 @@ struct Field: Codable {
             case .text:
                 let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
                 self = .text(try nestedContainer.decode(String.self, forKey: .text))
-            case .actionLink:
-                let nestedContainer = try container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
+            case .customFieldDefinition:
+                let nestedContainer = try container.nestedContainer(keyedBy: CustomFieldDefinitionCodingKeys.self, forKey: .customFieldDefinition)
                 let name = try nestedContainer.decode(String.self, forKey: .name)
                 let variableValues = try nestedContainer.decode([String: String].self, forKey: .variableValues)
                 self = .customFieldDefinition(name: name, variableValues: variableValues)
@@ -82,7 +82,7 @@ struct Field: Codable {
                 var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
                 try nestedContainer.encode(value, forKey: .text)
             case .customFieldDefinition(let name, let variableValues):
-                var nestedContainer = container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
+                var nestedContainer = container.nestedContainer(keyedBy: CustomFieldDefinitionCodingKeys.self, forKey: .customFieldDefinition)
                 try nestedContainer.encode(name, forKey: .name)
                 try nestedContainer.encode(variableValues, forKey: .variableValues)
             case .attachment(let attachment):

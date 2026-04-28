@@ -14,7 +14,7 @@ extension FieldViewModel {
                 self = .text(string)
             case .customFieldDefinition(let name, let variableValues):
                 let fetcher = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
-                    try Self.fetchActionLink(viewContext, name: name)
+                    try Self.fetchCustomFieldDefinition(viewContext, name: name)
                 })
                 self = .customFieldDefinition(name: name, customFieldDefinition: fetcher, variableValues: variableValues)
             case .attachment(let a):
@@ -31,7 +31,7 @@ extension FieldViewModel {
             }
         }
 
-        private static func fetchActionLink(_ context: NSManagedObjectContext, name: String) throws(JournalError) -> CustomFieldDefinition? {
+        private static func fetchCustomFieldDefinition(_ context: NSManagedObjectContext, name: String) throws(JournalError) -> CustomFieldDefinition? {
             let predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldDefinition.normalizedName), name.normalized)
             let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest([predicate])
             return try context.journal.fetch(fetchRequest).first

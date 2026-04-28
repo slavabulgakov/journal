@@ -31,8 +31,8 @@ final class ImportActionLinkViewCoordinator: ActionLinkViewCoordinatorProtocol, 
     private func makeActionLinkViewController() async throws(JournalError) -> UIViewController {
         let transferContainer = try await externalContent.load(FildRequest())
         let viewContext = contextProvider.viewContext
-        let actionLink = CustomFieldDefinition.insert(transferContainer.content, into: viewContext)
-        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .import(.init(actionLink)), self)
+        let customFieldDefinition = CustomFieldDefinition.insert(transferContainer.content, into: viewContext)
+        let view = serviceLocator.make(factory: ActionLinkView.init, parameters: .import(.init(customFieldDefinition)), self)
         return router.makeViewController(content: view, destination: { _ in })
     }
 
