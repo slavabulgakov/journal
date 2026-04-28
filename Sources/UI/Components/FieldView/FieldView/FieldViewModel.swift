@@ -10,7 +10,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text(let text):
             return text
-        case .actionLink(_, _, let variableValues):
+        case .customFieldDefinition(_, _, let variableValues):
             let tuples: [(variable: String, value: String)] = variableValues
                 .map({ (variable: $0.key, value: $0.value) })
                 .sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
@@ -22,7 +22,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var isDisabled: Bool {
         switch kind {
-        case .text, .actionLink, .attachment: isEmpty
+        case .text, .customFieldDefinition, .attachment: isEmpty
         case .unsupported: true
         }
     }
@@ -36,7 +36,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private var isEmpty: Bool {
         switch kind {
         case .text(let text): text.isEmpty
-        case .actionLink(_, _, let values): values.isEmpty
+        case .customFieldDefinition(_, _, let values): values.isEmpty
         case .attachment(let attachmentId, _): attachmentId == nil
         case .unsupported: false
         }
@@ -54,8 +54,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text:
             actions.append(CopyAction(value: value))
-        case .actionLink(_, let link, let variableValues):
-            let schemeActions = try link
+        case .customFieldDefinition(_, let customFieldDefinition, let variableValues):
+            let schemeActions = try customFieldDefinition
                 .value?
                 .schemes
                 .map({ scheme in URLSchemeAction(scheme, variableValues: variableValues) }) ?? []
