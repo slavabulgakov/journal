@@ -34,7 +34,7 @@ struct CustomAction: Action {
     }
 
     func execute() throws(JournalError) {
-        let result = action.urlPattern.replaceVariablesByValues(variableValues)
+        let result = action.urlTemplate.replaceVariablesByValues(variableValues)
         let url = try URL(string: result).unwrap()
         UIApplication.shared.open(url)
     }

@@ -4,7 +4,7 @@ import Combine
 @MainActor
 final class FieldActionViewModel: ObservableObject {
     @Published var name: String
-    @Published var urlPattern: String
+    @Published var urlTemplate: String
     @Published var isAlertShown = false
     var alertMessage: String {
         "The field action with name `\(name)` is already exist."
@@ -15,7 +15,7 @@ final class FieldActionViewModel: ObservableObject {
 
     init(_ action: CustomFieldDefinition.Action?, actions: [CustomFieldDefinition.Action], coordinator: BaseModalCoordinator<[CustomFieldDefinition.Action]>) {
         name = action?.name ?? ""
-        urlPattern = action?.urlPattern ?? ""
+        urlTemplate = action?.urlTemplate ?? ""
         self.action = action
         self.actions = actions
         self.coordinator = coordinator
@@ -28,7 +28,7 @@ final class FieldActionViewModel: ObservableObject {
             index = i
             actions.removeAll(where: { $0.name == action.name })
         }
-        let action = CustomFieldDefinition.Action(name: name.trimmingCharacters(in: .whitespaces), urlPattern: urlPattern)
+        let action = CustomFieldDefinition.Action(name: name.trimmingCharacters(in: .whitespaces), urlTemplate: urlTemplate)
         if actions.contains(where: { $0.name == action.name }) {
             isAlertShown = true
             return

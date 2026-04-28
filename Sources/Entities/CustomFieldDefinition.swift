@@ -60,7 +60,7 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
             return result
         }
         set {
-            actionsRaw = newValue.map({ [$0.name: $0.urlPattern] })
+            actionsRaw = newValue.map({ [$0.name: $0.urlTemplate] })
             edited = .now
         }
     }
@@ -144,6 +144,6 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     
     struct Action: Equatable {
         let name: String
-        let urlPattern: String
+        let urlTemplate: String
     }
 }

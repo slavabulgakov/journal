@@ -10,7 +10,7 @@ struct FieldActionView: View {
                 TextInput("Title", text: $viewModel.name)
                     .focused($focused)
                 Section("URL template") {
-                    TextEditorView(text: $viewModel.urlPattern)
+                    TextEditorView(text: $viewModel.urlTemplate)
                 }
             }
         }
