@@ -69,7 +69,7 @@ extension NoteViewModel {
             var attachmentIds = Set<UUID>()
             for field in fields {
                 switch field.kind {
-                case .actionLink(let name, _):
+                case .customFieldDefinition(let name, _):
                     actionLinkIds.insert(name.normalized)
                 case .attachment(let attachment?):
                     attachmentIds.insert(attachment.id)
@@ -96,7 +96,7 @@ extension NoteViewModel {
         private func makeKind(_ kind: Field.Kind, actionLinks: [String: CustomFieldDefinition], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
-            case .actionLink(let name, let variableValues):
+            case .customFieldDefinition(let name, let variableValues):
                 guard let link = actionLinks[name.normalized] else {
                     editFieldKind = .unsupported
                     break
@@ -132,7 +132,7 @@ extension NoteViewModel {
             run { () throws(JournalError) in
                 let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
                 menuCommands += try viewContext.journal.fetch(fetchRequest).map({ link in
-                    makeAddFieldCommand(id: "actionLink\(link.id)", name: link.name, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
+                    makeAddFieldCommand(id: "customFieldDefinition\(link.id)", name: link.name, makeKind: { _ in .actionLink(.init(link: link, values: [])) })
                 })
                 areMenuCommandsLoaded = true
             }
@@ -158,7 +158,7 @@ extension NoteViewModel {
             case .text(let value): kind = .text(value.value)
             case .actionLink(let link): 
                 let variableValues = Dictionary(link.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
-                kind = .actionLink(name: link.link.name, variableValues: variableValues)
+                kind = .customFieldDefinition(name: link.link.name, variableValues: variableValues)
             case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
             case .unsupported: throw JournalError.expected(localizedDescription: "Cannot save the field with unsupported type.")
             }

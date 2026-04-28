@@ -12,7 +12,7 @@ extension FieldViewModel {
             switch kind {
             case .text(let string):
                 self = .text(string)
-            case .actionLink(let name, let variableValues):
+            case .customFieldDefinition(let name, let variableValues):
                 let fetcher = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
                     try Self.fetchActionLink(viewContext, name: name)
                 })

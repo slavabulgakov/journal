@@ -121,7 +121,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         for actionLink in actionLinks {
             let matches = try matches(in: text, using: actionLink)
             for match in matches {
-                kinds.append(.actionLink(name: actionLink.name, variableValues: match))
+                kinds.append(.customFieldDefinition(name: actionLink.name, variableValues: match))
             }
         }
         return kinds
@@ -313,7 +313,7 @@ private extension Field.Kind {
     var title: String {
         switch self {
         case .text: "Text"
-        case .actionLink(let name, _): name
+        case .customFieldDefinition(let name, _): name
         case .attachment: "File"
         case .unsupported: "Unknown"
         }
