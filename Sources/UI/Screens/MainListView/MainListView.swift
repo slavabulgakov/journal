@@ -32,7 +32,6 @@ struct MainListView: View {
             Section {
                 Button("Folders", action: coordinator.showFoldersList)
                 Button("Fields", action: coordinator.showCustomFieldDefinitions)
-                Button("Trash", action: coordinator.showTrash)
             }
             Section {
                 Menu {

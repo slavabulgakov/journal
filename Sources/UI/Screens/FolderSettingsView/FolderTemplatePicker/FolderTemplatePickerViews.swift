@@ -9,6 +9,7 @@ enum FolderTemplatePicker {
         var body: some View {
             FoldersListView(
                 swipeAction: .none,
+                footers: [],
                 onTap: coordinator.showNotes,
                 onTapAllNotes: coordinator.showAllNotes,
                 onTapNotes: coordinator.showNotesFolder,

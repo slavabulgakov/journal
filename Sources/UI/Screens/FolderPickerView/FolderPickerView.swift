@@ -8,6 +8,7 @@ struct FolderPickerView: View {
         FoldersListView(
             swipeAction: .none,
             headers: makeHeaders(),
+            footers: [],
             onTap: { coordinator.dismissAndReturn(.folder($0)) },
             contextProvider: contextProvider
         )
@@ -19,7 +20,7 @@ struct FolderPickerView: View {
         .navigationTitle("Select a Folder")
     }
 
-    private func makeHeaders() -> [ListViewHeader] {
+    private func makeHeaders() -> [ListViewSupplementaryItem] {
         [
             .init(title: "New Folder", systemImage: "folder.badge.plus") {
                 Task {

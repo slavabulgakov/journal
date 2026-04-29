@@ -94,10 +94,6 @@ extension RootCoordinator: MainListViewCoordinator {
         router.push(.customFieldDefinitions)
     }
     
-    func showTrash() {
-        router.push(.trash)
-    }
-
     func showImportContentView(_ externalContent: any ExternalContent) {
         var coordinator: ImportContentViewCoordinator!
         let onFinish: () -> Void = { [weak self] in
@@ -120,6 +116,10 @@ extension RootCoordinator: FoldersListScreenCoordinator {
     
     func showAllNotes() {
         router.push(Screen.allNotes)
+    }
+    
+    func showTrash() {
+        router.push(.trash)
     }
     
     func showNotesFolder() {

@@ -17,6 +17,7 @@ struct TrashView: View {
         ListView<TrashListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
             headers: [],
+            footers: [],
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
             onDelete: viewModel.delete,

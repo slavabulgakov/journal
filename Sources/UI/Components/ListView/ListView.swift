@@ -6,7 +6,8 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
     @State private var fetchLimit = 1000
     @State private var hasFetchLimitReached = false
     var makeFetchRequest: () -> NSFetchRequest<Item>
-    var headers: [ListViewHeader]
+    var headers: [ListViewSupplementaryItem]
+    var footers: [ListViewSupplementaryItem]
     var swipeAction: ListViewSwipeAction<Item>
     var onTap: (Item) -> Void
     var onDelete: (Item) -> Void
@@ -28,6 +29,7 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
             items: FetchRequest(fetchRequest: fetchRequest),
             shouldShowLoadingCell: shouldShowLoadingCell,
             headers: headers,
+            footers: footers,
             swipeAction: swipeAction,
             onLoadingCellAppear: loadAllItems,
             onTap: onTap,
@@ -51,7 +53,8 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
 private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: View where ItemView.Item == Item {
     @FetchRequest var items: FetchedResults<Item>
     let shouldShowLoadingCell: Bool
-    let headers: [ListViewHeader]
+    let headers: [ListViewSupplementaryItem]
+    let footers: [ListViewSupplementaryItem]
     let swipeAction: ListViewSwipeAction<Item>
     let onLoadingCellAppear: () -> Void
     let onTap: (Item) -> Void
@@ -69,6 +72,11 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                 ForEach(items, id: \.objectID) { item in
                     Button(action: { onTap(item) }, label: { ItemView(item) })
                         .swipeActions(content: { makeSwipeActions(item: item) })
+                }
+                ForEach(footers, id: \.title) { item in
+                    Button(action: { item.onTap() }, label: {
+                        Label(item.title, systemImage: item.systemImage)
+                    })
                 }
                 if shouldShowLoadingCell {
                     ProgressView().task {

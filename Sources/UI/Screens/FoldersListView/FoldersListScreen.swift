@@ -21,6 +21,11 @@ struct FoldersListScreen: View {
             swipeAction: .action(title: "Edit", systemImage: "pencil", action: { [coordinator] folder in
                 coordinator.showSettings(for: EntityID(folder), onFinish: { _ in })
             }),
+            footers: [
+                .init(title: "Trash", systemImage: "trash", onTap: {
+                    coordinator.showTrash()
+                })
+            ],
             onTap: coordinator.showNotes,
             onTapAllNotes: coordinator.showAllNotes,
             onTapNotes: coordinator.showNotesFolder,
