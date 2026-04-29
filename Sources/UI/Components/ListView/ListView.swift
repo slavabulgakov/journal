@@ -73,11 +73,6 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                     Button(action: { onTap(item) }, label: { ItemView(item) })
                         .swipeActions(content: { makeSwipeActions(item: item) })
                 }
-                ForEach(footers, id: \.title) { item in
-                    Button(action: { item.onTap() }, label: {
-                        Label(item.title, systemImage: item.systemImage)
-                    })
-                }
                 if shouldShowLoadingCell {
                     ProgressView().task {
                         do {
@@ -88,6 +83,12 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                         onLoadingCellAppear()
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
+                } else {
+                    ForEach(footers, id: \.title) { item in
+                        Button(action: { item.onTap() }, label: {
+                            Label(item.title, systemImage: item.systemImage)
+                        })
+                    }
                 }
             } header: {
                 Color.clear.frame(height: 15).listRowInsets(.init())
