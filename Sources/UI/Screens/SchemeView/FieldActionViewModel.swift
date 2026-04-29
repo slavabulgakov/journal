@@ -1,4 +1,3 @@
-import CoreData
 import Combine
 
 @MainActor

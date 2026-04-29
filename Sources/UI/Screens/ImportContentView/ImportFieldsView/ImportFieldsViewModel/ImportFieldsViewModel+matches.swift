@@ -34,7 +34,7 @@ extension ImportFieldsViewModel {
     private func transform(value: String, by transforms: [CustomFieldDefinition.Transform]) throws(JournalError) -> String {
         var transformedValue = value
         for transformation in transforms {
-            transformedValue = try value.transform(regex: transformation.regex, pattern: transformation.pattern) ?? value
+            transformedValue = try transformedValue.transform(regex: transformation.regex, pattern: transformation.pattern) ?? transformedValue
         }
         return transformedValue
     }
