@@ -22,7 +22,7 @@ struct CopyAction: Action {
 }
 
 struct CustomAction: Action {
-    var id: String { "action-\(action.name)" }
+    var id: String { "custom-action-\(action.name)" }
     let title: String
     private let action: CustomFieldDefinition.Action
     private let variableValues: [String: String]

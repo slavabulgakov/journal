@@ -88,7 +88,7 @@ struct MainListView: View {
         .fileImporter(
             isPresented: $filesPickerState.isPresented,
             allowedContentTypes: filesPickerState.isCustomFieldDefinition ? [.fild] : [.item],
-            allowsMultipleSelection: filesPickerState.isCustomFieldDefinition ? false : true,
+            allowsMultipleSelection: !filesPickerState.isCustomFieldDefinition,
             onCompletion: { result in
                 viewModel.importFiles(result, isCustomFieldDefinition: filesPickerState.isCustomFieldDefinition)
             }

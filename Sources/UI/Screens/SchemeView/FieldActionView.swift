@@ -14,7 +14,7 @@ struct FieldActionView: View {
                 }
             }
         }
-        .navigationTitle("Field Action")
+        .navigationTitle(viewModel.navigationTitle)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done", action: { viewModel.done() })

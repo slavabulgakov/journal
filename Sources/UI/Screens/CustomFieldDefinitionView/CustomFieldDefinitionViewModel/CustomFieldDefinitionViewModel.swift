@@ -34,6 +34,9 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             currentState.name = name
         }
     }
+    var navigationTitle: String {
+        name.isEmpty ? "New field" : name
+    }
     var entity: CustomFieldDefinition?
     var transformConfigRowText: String {
         "Transforms (\(currentState.transformConfig.values.map(\.transforms.count).reduce(0, +)))"

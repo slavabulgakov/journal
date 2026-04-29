@@ -56,7 +56,7 @@ extension NoteViewModel {
                 let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input))
                 let keys = fetchKeys(for: fields)
                 let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
-                let customFieldDefinitions: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.customFieldDefinitions, keyPath: \CustomFieldDefinition.normalizedName)
+                let customFieldDefinitions: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.customFieldDefinitionNames, keyPath: \CustomFieldDefinition.normalizedName)
                 self.fields = try fields.map { field throws(JournalError) in
                     let kind = try makeKind(field.kind, customFieldDefinitions: customFieldDefinitions, attachments: attachments)
                     return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
@@ -64,7 +64,7 @@ extension NoteViewModel {
             }
         }
 
-        private func fetchKeys(for fields: [Field]) -> (customFieldDefinitions: Set<String>, attachments: Set<UUID>) {
+        private func fetchKeys(for fields: [Field]) -> (customFieldDefinitionNames: Set<String>, attachments: Set<UUID>) {
             var customFieldDefinitionNames = Set<String>()
             var attachmentIds = Set<UUID>()
             for field in fields {

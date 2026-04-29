@@ -6,6 +6,9 @@ final class FieldActionViewModel: ObservableObject {
     @Published var name: String
     @Published var urlTemplate: String
     @Published var isAlertShown = false
+    var navigationTitle: String {
+        name.isEmpty ? "New Field Action" : name
+    }
     var alertMessage: String {
         "The field action with name `\(name)` already exists."
     }
