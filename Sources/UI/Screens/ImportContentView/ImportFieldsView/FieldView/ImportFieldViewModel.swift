@@ -16,7 +16,7 @@ final class ImportFieldViewModel: ObservableObject {
         switch field.kind {
         case .text(let text):
             return text
-        case .actionLink(_, let variableValues):
+        case .customFieldDefinition(_, let variableValues):
             let tuples: [(variable: String, value: String)] = variableValues
                 .map({ (variable: $0.key, value: $0.value) })
                 .sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
@@ -30,7 +30,7 @@ final class ImportFieldViewModel: ObservableObject {
     var isEmpty: Bool {
         switch field.kind {
         case .text(let text): text.isEmpty
-        case .actionLink(_, let values): values.isEmpty
+        case .customFieldDefinition(_, let values): values.isEmpty
         case .attachment(let attachment): attachment == nil
         case .unsupported: false
         }

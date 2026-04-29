@@ -4,15 +4,15 @@ import UniformTypeIdentifiers
 struct MainListView: View {
     struct FilesPickerState {
         var isPresented = false
-        var isActionLink = false
+        var isCustomFieldDefinition = false
 
         mutating func presentFilesPicker() {
-            isActionLink = false
+            isCustomFieldDefinition = false
             isPresented = true
         }
 
-        mutating func presentActionLinkPicker() {
-            isActionLink = true
+        mutating func presentCustomFieldDefinitionPicker() {
+            isCustomFieldDefinition = true
             isPresented = true
         }
     }
@@ -31,14 +31,14 @@ struct MainListView: View {
         List {
             Section {
                 Button("Folders", action: coordinator.showFoldersList)
-                Button("Action Links", action: coordinator.showActionLinks)
+                Button("Fields", action: coordinator.showCustomFieldDefinitions)
                 Button("Trash", action: coordinator.showTrash)
             }
             Section {
                 Menu {
                     Section {
                         Button("Files", action: { filesPickerState.presentFilesPicker() })
-                        Button("Action link", action: { filesPickerState.presentActionLinkPicker() })
+                        Button("Field", action: { filesPickerState.presentCustomFieldDefinitionPicker() })
                         Button("Photos", action: {
                             Task {
                                 if await requestGalleryAuthorizationIfNeeded() {
@@ -87,10 +87,10 @@ struct MainListView: View {
         .errorAlert(error: $viewModel.error)
         .fileImporter(
             isPresented: $filesPickerState.isPresented,
-            allowedContentTypes: filesPickerState.isActionLink ? [.fild] : [.item],
-            allowsMultipleSelection: filesPickerState.isActionLink ? false : true,
+            allowedContentTypes: filesPickerState.isCustomFieldDefinition ? [.fild] : [.item],
+            allowsMultipleSelection: !filesPickerState.isCustomFieldDefinition,
             onCompletion: { result in
-                viewModel.importFiles(result, isActionLink: filesPickerState.isActionLink)
+                viewModel.importFiles(result, isCustomFieldDefinition: filesPickerState.isCustomFieldDefinition)
             }
         )
     }

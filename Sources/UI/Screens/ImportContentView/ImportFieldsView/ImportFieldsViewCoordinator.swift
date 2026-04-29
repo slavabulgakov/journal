@@ -12,8 +12,8 @@ final class ImportFieldsViewCoordinator: ImportContentContainerCoordinator {
         return Router().makeViewController(content: view, destination: { _ in })
     }()
 
-    init(_ сontainer: ImportContentContainer, serviceLocator: ServiceLocator) {
-        self.container = сontainer
+    init(_ container: ImportContentContainer, serviceLocator: ServiceLocator) {
+        self.container = container
         self.serviceLocator = serviceLocator
     }
 

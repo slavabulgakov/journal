@@ -1,12 +1,12 @@
 import Foundation
 
 final class TransformConfigViewModel: ObservableObject {
-    @Published var transformConfig: [String: ActionLink.VariableTransforms] {
+    @Published var transformConfig: [String: CustomFieldDefinition.VariableTransforms] {
         didSet {
             holder.onTransformConfigChange?(transformConfig)
         }
     }
-    var transformConfigArray: [ActionLink.VariableTransforms] {
+    var transformConfigArray: [CustomFieldDefinition.VariableTransforms] {
         transformConfig.values.sorted { $0.variable.compare($1.variable) == .orderedAscending }
     }
     private let coordinator: TransformConfigViewCoordinator
@@ -22,7 +22,7 @@ final class TransformConfigViewModel: ObservableObject {
     }
 
     @MainActor
-    func show(_ transform: ActionLink.Transform?, variable: String) {
+    func show(_ transform: CustomFieldDefinition.Transform?, variable: String) {
         guard let transforms = transformConfig[variable]?.transforms else {
             log(log: "Variable `\(variable)` should exist.", type: .error)
             return
@@ -33,7 +33,7 @@ final class TransformConfigViewModel: ObservableObject {
         }
     }
 
-    func delete(_ transform: ActionLink.Transform, variable: String) {
+    func delete(_ transform: CustomFieldDefinition.Transform, variable: String) {
         guard var transforms = transformConfig[variable]?.transforms else {
             log(log: "Variable `\(variable)` should exist.", type: .error)
             return

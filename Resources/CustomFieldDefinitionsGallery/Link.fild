@@ -1,0 +1,29 @@
+{
+    "content": {
+        "name": "Link",
+        "transformConfig": {},
+        "regexes": [
+            "^(?<link>[a-zA-Z][a-zA-Z0-9+.-]*:\\\/\\\/(?:[a-zA-Z0-9\\-._~%]+@)?(?:\\[[0-9a-fA-F:.]+\\]|[a-zA-Z0-9\\-._~%]+)(?::\\d{1,5})?(?:\\\/[a-zA-Z0-9\\-._~%!$&'()*+,;=:@\/]*)?(?:\\?[a-zA-Z0-9\\-._~%!$&'()*+,;=:@\/?]*)?(?:#[a-zA-Z0-9\\-._~%!$&'()*+,;=:@\/?]*)?)$"
+        ],
+        "keyboards": {
+            "link": 3
+        },
+        "actions": [
+            {
+                "Open the link": "<link>"
+            }
+        ]
+    },
+    "authorSystemInfo": {
+        "deviceName": "iPhone",
+        "appVersion": "1.0.0 (80)",
+        "deviceOSVersion": "26.4.2",
+        "userLocale": "en_RU (fixed en_RU)",
+        "deviceOS": "iOS",
+        "deviceTime": "28-04-26 17:12:40 5250"
+    },
+    "version": {
+        "major": 0,
+        "minor": 0
+    }
+}

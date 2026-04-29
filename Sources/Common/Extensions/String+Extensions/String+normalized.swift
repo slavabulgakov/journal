@@ -7,8 +7,8 @@ extension String {
      Florian Kugler
      This material may be protected by copyright.
 
-     Добавил для нормализации атрибута ActionLink.name для связи между ActionLink и
-     Field.Kind.actionLink.
+     Добавил для нормализации атрибута CustomFieldDefinition.name для связи между CustomFieldDefinition и
+     Field.Kind.customFieldDefinition.
      */
     var normalized: String {
         let transformed = applyingTransform(StringTransform("Any-Latin; Latin-ASCII; Lower;"), reverse: false)

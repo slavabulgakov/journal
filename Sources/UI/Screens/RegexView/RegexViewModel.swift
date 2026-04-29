@@ -14,7 +14,7 @@ final class RegexViewModel: ObservableObject {
     @Published var isAlertShown = false
     var exampleMatches: String = ""
     var alertMessage: String {
-        "The regex `\(regex)` is already exist."
+        "The regex `\(regex)` already exists."
     }
     private let coordinator: RegexViewCoordinator
     private let originalRegex: String?

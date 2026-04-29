@@ -19,15 +19,15 @@ final class TransformViewModel: ObservableObject {
     var transformedExample: String = ""
     @Published var isAlertShown = false
     var alertMessage: String {
-        "The transform with regex `\(regex)` and pattern `\(pattern) is already exist."
+        "The transform with regex `\(regex)` and pattern `\(pattern)` already exists."
     }
-    private let transform: ActionLink.Transform?
-    private let transforms: [ActionLink.Transform]
+    private let transform: CustomFieldDefinition.Transform?
+    private let transforms: [CustomFieldDefinition.Transform]
     private let coordinator: TransformViewCoordinator
 
     init(
-        _ transform: ActionLink.Transform?,
-        transforms: [ActionLink.Transform],
+        _ transform: CustomFieldDefinition.Transform?,
+        transforms: [CustomFieldDefinition.Transform],
         coordinator: TransformViewCoordinator
     ) {
         self.regex = transform?.regex ?? ""
@@ -45,7 +45,7 @@ final class TransformViewModel: ObservableObject {
             index = i
             transforms.removeAll(where: { $0 == transform })
         }
-        let transform = ActionLink.Transform(regex: regex, pattern: pattern)
+        let transform = CustomFieldDefinition.Transform(regex: regex, pattern: pattern)
         if transforms.contains(transform) {
             isAlertShown = true
             return

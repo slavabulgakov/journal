@@ -13,7 +13,7 @@ struct Field: Codable {
 
         enum CodingKeys: CodingKey {
             case text
-            case actionLink
+            case customFieldDefinition
             case attachment
         }
 
@@ -21,7 +21,7 @@ struct Field: Codable {
             case text
         }
 
-        enum ActionLinkCodingKeys: CodingKey {
+        enum CustomFieldDefinitionCodingKeys: CodingKey {
             case name
             case variableValues
         }
@@ -31,7 +31,7 @@ struct Field: Codable {
         }
 
         case text(String)
-        case actionLink(name: String, variableValues: [String: String])
+        case customFieldDefinition(name: String, variableValues: [String: String])
         case attachment(Attachment?)
         case unsupported
 
@@ -39,7 +39,7 @@ struct Field: Codable {
             switch self {
             case .text(let string):
                 string
-            case .actionLink(_, let variableValues):
+            case .customFieldDefinition(_, let variableValues):
                 variableValues.map { variable, value in "\(variable): \(value)" }.joined(separator: ", ")
             case .attachment(let attachment):
                 attachment?.fileName ?? ""
@@ -64,11 +64,11 @@ struct Field: Codable {
             case .text:
                 let nestedContainer = try container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
                 self = .text(try nestedContainer.decode(String.self, forKey: .text))
-            case .actionLink:
-                let nestedContainer = try container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
+            case .customFieldDefinition:
+                let nestedContainer = try container.nestedContainer(keyedBy: CustomFieldDefinitionCodingKeys.self, forKey: .customFieldDefinition)
                 let name = try nestedContainer.decode(String.self, forKey: .name)
                 let variableValues = try nestedContainer.decode([String: String].self, forKey: .variableValues)
-                self = .actionLink(name: name, variableValues: variableValues)
+                self = .customFieldDefinition(name: name, variableValues: variableValues)
             case .attachment:
                 let nestedContainer = try container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)
                 self = .attachment(try nestedContainer.decodeIfPresent(Attachment.self, forKey: .attachment))
@@ -81,8 +81,8 @@ struct Field: Codable {
             case .text(let value):
                 var nestedContainer = container.nestedContainer(keyedBy: TextCodingKeys.self, forKey: .text)
                 try nestedContainer.encode(value, forKey: .text)
-            case .actionLink(let name, let variableValues):
-                var nestedContainer = container.nestedContainer(keyedBy: ActionLinkCodingKeys.self, forKey: .actionLink)
+            case .customFieldDefinition(let name, let variableValues):
+                var nestedContainer = container.nestedContainer(keyedBy: CustomFieldDefinitionCodingKeys.self, forKey: .customFieldDefinition)
                 try nestedContainer.encode(name, forKey: .name)
                 try nestedContainer.encode(variableValues, forKey: .variableValues)
             case .attachment(let attachment):

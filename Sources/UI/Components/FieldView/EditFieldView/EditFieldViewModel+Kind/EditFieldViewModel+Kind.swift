@@ -4,7 +4,7 @@ import SwiftUI
 extension EditFieldViewModel {
     enum Kind {
         case text(InputValueViewModel)
-        case actionLink(ActionLinkValue)
+        case customFieldDefinition(CustomFieldDefinitionValue)
         case attachment(AttachmentViewModel)
         case unsupported
     }

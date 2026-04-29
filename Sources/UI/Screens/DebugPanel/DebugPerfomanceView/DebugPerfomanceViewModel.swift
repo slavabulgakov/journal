@@ -63,18 +63,18 @@ final class DebugPerformanceViewModel: ObservableObject {
         }
     }
 
-    func generateActionLinks() {
+    func generateCustomFieldDefinitions() {
         let namePrefix = titlePrefix
         let notesCount = maxCount
         status = .inProgress
         perform {
-            self.generateActionLinks($0, count: notesCount, namePrefix: namePrefix)
+            self.generateCustomFieldDefinitions($0, count: notesCount, namePrefix: namePrefix)
         }
     }
 
-    nonisolated private func generateActionLinks(_ context: NSManagedObjectContext, count: Int, namePrefix: String) {
+    nonisolated private func generateCustomFieldDefinitions(_ context: NSManagedObjectContext, count: Int, namePrefix: String) {
         for index in 0 ..< count {
-            _ = ActionLink.insert(into: context, name: "\(namePrefix)name\(index)")
+            _ = CustomFieldDefinition.insert(into: context, name: "\(namePrefix)name\(index)")
         }
     }
 

@@ -4,7 +4,7 @@ import CoreData
 extension FieldViewModel {
     enum Kind {
         case text(String)
-        case actionLink(name: String, link: ValueFetcher<ActionLink?>, variableValues: [String: String])
+        case customFieldDefinition(name: String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>, variableValues: [String: String])
         case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
         case unsupported
 
@@ -12,11 +12,11 @@ extension FieldViewModel {
             switch kind {
             case .text(let string):
                 self = .text(string)
-            case .actionLink(let name, let variableValues):
-                let fetcher = ValueFetcher<ActionLink?>({ () throws(JournalError) in
-                    try Self.fetchActionLink(viewContext, name: name)
+            case .customFieldDefinition(let name, let variableValues):
+                let fetcher = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
+                    try Self.fetchCustomFieldDefinition(viewContext, name: name)
                 })
-                self = .actionLink(name: name, link: fetcher, variableValues: variableValues)
+                self = .customFieldDefinition(name: name, customFieldDefinition: fetcher, variableValues: variableValues)
             case .attachment(let a):
                 let attachment = ValueFetcher<Attachment?>({ () throws(JournalError) in
                     if let a {
@@ -31,9 +31,9 @@ extension FieldViewModel {
             }
         }
 
-        private static func fetchActionLink(_ context: NSManagedObjectContext, name: String) throws(JournalError) -> ActionLink? {
-            let predicate = NSPredicate(format: "%K == %@", #keyPath(ActionLink.normalizedName), name.normalized)
-            let fetchRequest = ActionLink.makeDefaultFetchRequest([predicate])
+        private static func fetchCustomFieldDefinition(_ context: NSManagedObjectContext, name: String) throws(JournalError) -> CustomFieldDefinition? {
+            let predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldDefinition.normalizedName), name.normalized)
+            let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest([predicate])
             return try context.journal.fetch(fetchRequest).first
         }
 

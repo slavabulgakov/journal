@@ -59,10 +59,10 @@ final class MainListViewModel: BaseViewModel {
         }
     }
 
-    func importFiles(_ result: Result<[URL], Error>, isActionLink: Bool) {
+    func importFiles(_ result: Result<[URL], Error>, isCustomFieldDefinition: Bool) {
         run { () throws(JournalError) in
-            if isActionLink {
-                try importActionLink(result)
+            if isCustomFieldDefinition {
+                try importCustomFieldDefinition(result)
             } else {
                 try importAnyFiles(result: result)
             }
@@ -75,7 +75,7 @@ final class MainListViewModel: BaseViewModel {
         coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
     }
 
-    private func importActionLink(_ result: Result<[URL], Error>) throws(JournalError) {
+    private func importCustomFieldDefinition(_ result: Result<[URL], Error>) throws(JournalError) {
         let urls = try JournalError.wrap(result.get())
         let url = try urls.first.unwrap()
         let uti = try url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType.unwrap()

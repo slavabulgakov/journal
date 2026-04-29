@@ -57,11 +57,11 @@ final class RootCoordinator {
         switch screen {
         case .foldersList:
             serviceLocator.make(factory: FoldersListScreen.init, parameters: self)
-        case .actionLinks:
-            let viewModel = serviceLocator.make(factory: ActionLinksListViewModel.init, parameters: self)
-            serviceLocator.make(factory: ActionLinksListView.init, parameters: viewModel)
-        case .actionLink(let entity):
-            serviceLocator.make(factory: ActionLinkView.init, parameters: .edit(entity), self)
+        case .customFieldDefinitions:
+            let viewModel = serviceLocator.make(factory: CustomFieldDefinitionsListViewModel.init, parameters: self)
+            serviceLocator.make(factory: CustomFieldDefinitionsListView.init, parameters: viewModel)
+        case .customFieldDefinition(let entity):
+            serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .edit(entity), self)
         case .trash:
             let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: self)
             serviceLocator.make(factory: TrashView.init, parameters: viewModel)
@@ -90,8 +90,8 @@ extension RootCoordinator: MainListViewCoordinator {
         router.push(.foldersList)
     }
     
-    func showActionLinks() {
-        router.push(.actionLinks)
+    func showCustomFieldDefinitions() {
+        router.push(.customFieldDefinitions)
     }
     
     func showTrash() {
@@ -173,14 +173,14 @@ extension RootCoordinator: NotesListScreenCoordinator {
 }
 
 extension RootCoordinator: NoteViewCoordinatorProtocol {}
-extension RootCoordinator: ActionLinksListViewCoordinator {
-    func show(_ actionLink: ActionLink) {
-        router.push(.actionLink(.init(actionLink)))
+extension RootCoordinator: CustomFieldDefinitionsListViewCoordinator {
+    func show(_ customFieldDefinition: CustomFieldDefinition) {
+        router.push(.customFieldDefinition(.init(customFieldDefinition)))
     }
 
-    func showActionLinksGallery() {
-        var coordinator: ActionLinksGalleryCoordinator!
-        coordinator = serviceLocator.make(factory: ActionLinksGalleryCoordinator.init, parameters: viewController, { [weak self] _ in
+    func showCustomFieldDefinitionsGallery() {
+        var coordinator: CustomFieldDefinitionsGalleryCoordinator!
+        coordinator = serviceLocator.make(factory: CustomFieldDefinitionsGalleryCoordinator.init, parameters: viewController, { [weak self] _ in
             self?.childCoordinators.removeAll(where: { $0 === coordinator })
             coordinator = nil
         })
@@ -188,5 +188,5 @@ extension RootCoordinator: ActionLinksListViewCoordinator {
         coordinator.start()
     }
 }
-extension RootCoordinator: ActionLinkViewCoordinatorProtocol {}
+extension RootCoordinator: CustomFieldDefinitionViewCoordinatorProtocol {}
 extension RootCoordinator: TrashViewCoordinator {}

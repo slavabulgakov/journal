@@ -1,0 +1,27 @@
+{
+    "content": {
+        "name": "Username",
+        "actions": [
+            {
+                "Open Telegram": "tg:\/\/resolve?domain=<username>"
+            }
+        ],
+        "regexes": [],
+        "keyboards": {
+            "username": 0
+        },
+        "transformConfig": {}
+    },
+    "version": {
+        "minor": 0,
+        "major": 0
+    },
+    "authorSystemInfo": {
+        "deviceOSVersion": "26.4.2",
+        "userLocale": "en_RU (fixed en_RU)",
+        "deviceOS": "iOS",
+        "deviceName": "iPhone",
+        "appVersion": "1.0.0 (80)",
+        "deviceTime": "28-04-26 17:13:05 3190"
+    }
+}

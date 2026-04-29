@@ -22,8 +22,8 @@ struct EditFieldView: View {
     @ViewBuilder
     private func makeValueView() -> some View {
         switch viewModel.kind {
-        case .actionLink(let link):
-            let values = link.values
+        case .customFieldDefinition(let customFieldDefinition):
+            let values = customFieldDefinition.values
             let firstValueVariable = values.first?.variable
             let lastValueVariable = values.last?.variable
             if values.count == 0 {
