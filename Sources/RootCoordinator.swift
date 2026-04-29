@@ -21,7 +21,7 @@ final class RootCoordinator {
 
     func start() {
         window.rootViewController = viewController
-        router.reset(to: [.foldersList])
+        router.reset(to: [.foldersList, .allNotes])
     }
 
     func navigate(to note: Note) {
