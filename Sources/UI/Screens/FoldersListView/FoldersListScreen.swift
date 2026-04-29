@@ -22,7 +22,7 @@ struct FoldersListScreen: View {
                 coordinator.showSettings(for: EntityID(folder), onFinish: { _ in })
             }),
             footers: [
-                .init(title: "Trash", systemImage: "trash", onTap: {
+                .init(id: "trash", title: "Trash", systemImage: "trash", onTap: {
                     coordinator.showTrash()
                 })
             ],

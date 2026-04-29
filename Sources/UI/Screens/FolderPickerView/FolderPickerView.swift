@@ -22,7 +22,7 @@ struct FolderPickerView: View {
 
     private func makeHeaders() -> [ListViewSupplementaryItem] {
         [
-            .init(title: "New Folder", systemImage: "folder.badge.plus") {
+            .init(id: "newFolder", title: "New Folder", systemImage: "folder.badge.plus") {
                 Task {
                     guard let folderName = await coordinator.askFolderName() else { return }
                     let viewContext = contextProvider.viewContext
@@ -31,7 +31,7 @@ struct FolderPickerView: View {
                     coordinator.dismissAndReturn(.folder(folder))
                 }
             },
-            .makeFolderHeader(title: "Notes") {
+            .makeFolderHeader(id: "notes", title: "Notes") {
                 coordinator.dismissAndReturn(.notesFolder)
             }
         ]

@@ -64,7 +64,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
     var body: some View {
         List {
             Section {
-                ForEach(headers, id: \.title) { header in
+                ForEach(headers, id: \.id) { header in
                     Button(action: { header.onTap() }, label: {
                         Label(header.title, systemImage: header.systemImage)
                     })
@@ -84,7 +84,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
                 } else {
-                    ForEach(footers, id: \.title) { item in
+                    ForEach(footers, id: \.id) { item in
                         Button(action: { item.onTap() }, label: {
                             Label(item.title, systemImage: item.systemImage)
                         })
