@@ -46,7 +46,7 @@ struct FoldersListView: View {
 extension FoldersListView {
     init(
         swipeAction: ListViewSwipeAction<Folder>,
-        footers: [ListViewSupplementaryItem],
+        footers: [ListViewSupplementaryItem] = [],
         onTap: @escaping (Folder) -> Void,
         onTapAllNotes: @escaping () -> Void,
         onTapNotes: @escaping () -> Void,
