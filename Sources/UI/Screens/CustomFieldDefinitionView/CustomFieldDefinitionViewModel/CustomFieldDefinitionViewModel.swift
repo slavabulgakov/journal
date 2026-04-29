@@ -113,7 +113,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
                 throw JournalError.unexpected(localizedDescription: "Name cannot be empty")
             }
             if try hasCustomFieldDefinition(withName: name) {
-                throw JournalError.expected(localizedDescription: "Action Link with this name already exists. Please choose another one.")
+                throw JournalError.expected(localizedDescription: "Custom field definition with this name already exists. Please choose another one.")
             }
             let entity = updateEntity(by: currentState)
             self.entity = entity

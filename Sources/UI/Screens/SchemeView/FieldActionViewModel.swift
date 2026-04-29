@@ -7,7 +7,7 @@ final class FieldActionViewModel: ObservableObject {
     @Published var urlTemplate: String
     @Published var isAlertShown = false
     var alertMessage: String {
-        "The field action with name `\(name)` is already exist."
+        "The field action with name `\(name)` already exists."
     }
     private let action: CustomFieldDefinition.Action?
     private let actions: [CustomFieldDefinition.Action]

@@ -51,7 +51,7 @@ struct CustomFieldDefinitionsListView: View {
             }
             Button("Cancel", role: .cancel, action: {})
         } message: { _ in
-            Text("Once deleted, this action link cannot be restored.")
+            Text("Once deleted, this custom field definition cannot be restored.")
         }
     }
 }

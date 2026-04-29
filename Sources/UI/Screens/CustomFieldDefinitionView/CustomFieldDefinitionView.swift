@@ -62,7 +62,7 @@ struct CustomFieldDefinitionView: View {
                 }
             }
         }
-        .navigationTitle("Action Link")
+        .navigationTitle("Field")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 if viewModel.exportEnabled {
