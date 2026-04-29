@@ -19,7 +19,7 @@ final class TransformViewModel: ObservableObject {
     var transformedExample: String = ""
     @Published var isAlertShown = false
     var alertMessage: String {
-        "The transform with regex `\(regex)` and pattern `\(pattern) is already exist."
+        "The transform with regex `\(regex)` and pattern `\(pattern) already exists."
     }
     private let transform: CustomFieldDefinition.Transform?
     private let transforms: [CustomFieldDefinition.Transform]
