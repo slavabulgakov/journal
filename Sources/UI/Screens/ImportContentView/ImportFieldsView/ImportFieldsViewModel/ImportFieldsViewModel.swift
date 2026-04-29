@@ -116,7 +116,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         return kinds
     }
 
-    private func makeCustomFieldDefinitionFieldKinds(for text: String) throws(JournalError) -> [Field.Kind] {
+    private func makeCustomFieldKinds(for text: String) throws(JournalError) -> [Field.Kind] {
         var kinds = [Field.Kind]()
         for customFieldDefinition in customFieldDefinitions {
             let matches = try matches(in: text, using: customFieldDefinition)
@@ -199,8 +199,8 @@ final class ImportFieldsViewModel: BaseViewModel {
         for substring in text.components(separatedBy: .newlines) where !substring.trimmingCharacters(in: .whitespaces).isEmpty {
             kinds.append((true, .text(substring)))
         }
-        try kinds.append(contentsOf: makeCustomFieldDefinitionFieldKinds(for: text).map({ (true, $0) }))
-        try kinds.append(contentsOf: makeCustomFieldDefinitionFieldKinds(for: resolvedLinks.reversed()).map({ (false, $0) }))
+        try kinds.append(contentsOf: makeCustomFieldKinds(for: text).map({ (true, $0) }))
+        try kinds.append(contentsOf: makeCustomFieldKinds(for: resolvedLinks.reversed()).map({ (false, $0) }))
         kinds.append(contentsOf: attachmentFieldKinds.map({ (true, $0) }))
 
         var updatedFieldViewModels = [ImportFieldViewModel]()
@@ -277,10 +277,10 @@ final class ImportFieldsViewModel: BaseViewModel {
         }
     }
 
-    private func makeCustomFieldDefinitionFieldKinds(for resolvedLinks: [URL]) throws(JournalError) -> [Field.Kind] {
+    private func makeCustomFieldKinds(for resolvedLinks: [URL]) throws(JournalError) -> [Field.Kind] {
         var kinds = [Field.Kind]()
         for resolvedLink in resolvedLinks {
-            let fields = try makeCustomFieldDefinitionFieldKinds(for: resolvedLink.absoluteString)
+            let fields = try makeCustomFieldKinds(for: resolvedLink.absoluteString)
             guard !fields.isEmpty else { continue }
             kinds.append(contentsOf: fields)
         }
