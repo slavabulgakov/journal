@@ -43,8 +43,8 @@ struct FoldersListScreen: View {
                     })
             }
         })
-        // If count exists, add 2 to account for the two default folders: "All notes", "Notes"
-        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 2 }))
+        // If count exists, add 3 to account for the three default folders: "All notes", "Notes", "Trash"
+        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 3 }))
         .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
             isSearchPresented = true
