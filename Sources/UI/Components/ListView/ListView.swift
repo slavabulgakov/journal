@@ -83,12 +83,11 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                         onLoadingCellAppear()
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
-                } else {
-                    ForEach(footers, id: \.id) { item in
-                        Button(action: { item.onTap() }, label: {
-                            Label(item.title, systemImage: item.systemImage)
-                        })
-                    }
+                }
+                ForEach(footers, id: \.id) { item in
+                    Button(action: { item.onTap() }, label: {
+                        Label(item.title, systemImage: item.systemImage)
+                    })
                 }
             } header: {
                 Color.clear.frame(height: 15).listRowInsets(.init())
