@@ -8,6 +8,7 @@ struct FolderPickerView: View {
         FoldersListView(
             swipeAction: .none,
             headers: makeHeaders(),
+            footers: [],
             onTap: { coordinator.dismissAndReturn(.folder($0)) },
             contextProvider: contextProvider
         )
@@ -19,9 +20,9 @@ struct FolderPickerView: View {
         .navigationTitle("Select a Folder")
     }
 
-    private func makeHeaders() -> [ListViewHeader] {
+    private func makeHeaders() -> [ListViewSupplementaryItem] {
         [
-            .init(title: "New Folder", systemImage: "folder.badge.plus") {
+            .init(id: "newFolder", title: "New Folder", systemImage: "folder.badge.plus") {
                 Task {
                     guard let folderName = await coordinator.askFolderName() else { return }
                     let viewContext = contextProvider.viewContext
@@ -30,7 +31,7 @@ struct FolderPickerView: View {
                     coordinator.dismissAndReturn(.folder(folder))
                 }
             },
-            .makeFolderHeader(title: "Notes") {
+            .makeFolderHeader(id: "notes", title: "Notes") {
                 coordinator.dismissAndReturn(.notesFolder)
             }
         ]

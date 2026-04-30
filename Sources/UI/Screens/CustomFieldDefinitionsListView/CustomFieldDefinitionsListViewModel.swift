@@ -3,7 +3,6 @@ import CoreData
 
 final class CustomFieldDefinitionsListViewModel: BaseViewModel {
     let viewContext: NSManagedObjectContext
-    let headers: [ListViewHeader] = []
     let swipeAction: ListViewSwipeAction<CustomFieldDefinition> = .onlyDelete
     private let coordinator: CustomFieldDefinitionsListViewCoordinator
 

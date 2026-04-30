@@ -27,7 +27,8 @@ struct CustomFieldDefinitionsListView: View {
     var body: some View {
         ListView<CustomFieldDefinitionListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
-            headers: viewModel.headers,
+            headers: [],
+            footers: [],
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
             onDelete: { customFieldDefinition in

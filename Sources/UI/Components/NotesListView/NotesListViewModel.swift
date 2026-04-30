@@ -15,7 +15,6 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         }
     }
     let viewContext: NSManagedObjectContext
-    let headers: [ListViewHeader] = []
     @Published var content: Content
     var title: String = ""
     var entity: Folder?

@@ -21,6 +21,11 @@ struct FoldersListScreen: View {
             swipeAction: .action(title: "Edit", systemImage: "pencil", action: { [coordinator] folder in
                 coordinator.showSettings(for: EntityID(folder), onFinish: { _ in })
             }),
+            footers: [
+                .init(id: "trash", title: "Trash", systemImage: "trash", onTap: {
+                    coordinator.showTrash()
+                })
+            ],
             onTap: coordinator.showNotes,
             onTapAllNotes: coordinator.showAllNotes,
             onTapNotes: coordinator.showNotesFolder,
@@ -38,8 +43,8 @@ struct FoldersListScreen: View {
                     })
             }
         })
-        // If count exists, add 2 to account for the two default folders: "All notes", "Notes"
-        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 2 }))
+        // If count exists, add 3 to account for the three default folders: "All notes", "Notes", "Trash"
+        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 3 }))
         .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
             isSearchPresented = true
