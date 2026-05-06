@@ -372,6 +372,8 @@
 		DEF4B5FC2AC416CC00A06A94 /* DebugPanelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */; };
 		DEF4B5FE2AC41BC000A06A94 /* UserDefaults+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5FD2AC41BC000A06A94 /* UserDefaults+Extensions.swift */; };
 		DEF4BDA92C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4BDA82C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift */; };
+		DEF54F1C2FAB6D3F00BC292B /* KeyboardInputModified.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF54F1B2FAB6D3F00BC292B /* KeyboardInputModified.swift */; };
+		DEF54F1D2FAB6D3F00BC292B /* KeyboardInputModified.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF54F1B2FAB6D3F00BC292B /* KeyboardInputModified.swift */; };
 		DEF777C12B8E590D00E0A61E /* Managed+Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF777C02B8E590D00E0A61E /* Managed+Duplicatable.swift */; };
 /* End PBXBuildFile section */
 
@@ -623,6 +625,7 @@
 		DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewModel.swift; sourceTree = "<group>"; };
 		DEF4B5FD2AC41BC000A06A94 /* UserDefaults+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UserDefaults+Extensions.swift"; sourceTree = "<group>"; };
 		DEF4BDA82C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EditFieldView+InputWrapperView.swift"; sourceTree = "<group>"; };
+		DEF54F1B2FAB6D3F00BC292B /* KeyboardInputModified.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardInputModified.swift; sourceTree = "<group>"; };
 		DEF777C02B8E590D00E0A61E /* Managed+Duplicatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Managed+Duplicatable.swift"; sourceTree = "<group>"; };
 		DEFACB502F0BE677006F1734 /* ci_post_xcodebuild.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = ci_post_xcodebuild.sh; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -1249,6 +1252,7 @@
 		DEBAE6962C14E642008D89F0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				DEF54F1B2FAB6D3F00BC292B /* KeyboardInputModified.swift */,
 				DECEF1F42F6823C900708A69 /* NoteRowView.swift */,
 				DED1FC3D2F57438B00004B5D /* TextEditorView.swift */,
 				DE027F862ECB274900FC4EC9 /* UnexpectedScreen.swift */,
@@ -1645,6 +1649,7 @@
 				DE2F4B262DC55451002235BD /* RegexViewCoordinator.swift in Sources */,
 				DE2243412C4065DA007AB5FC /* TransformView.swift in Sources */,
 				DE8034CF2B5D03B100B1085D /* KeyboardPickerViewModel.swift in Sources */,
+				DEF54F1D2FAB6D3F00BC292B /* KeyboardInputModified.swift in Sources */,
 				DE33180D2E25810200E57821 /* PickedNote.swift in Sources */,
 				DE86A7902BCE5B420052A160 /* TrashListItemView.swift in Sources */,
 				DECC4D212E1AF46C00378D01 /* ImportFieldsViewModel+matches.swift in Sources */,
@@ -1851,6 +1856,7 @@
 				DE79BCD42C4BDD870008B98B /* JournalFileManager.swift in Sources */,
 				DE02714B2F0D792F00EF35B2 /* SentrySDK+start.swift in Sources */,
 				DEF13F702C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */,
+				DEF54F1C2FAB6D3F00BC292B /* KeyboardInputModified.swift in Sources */,
 				DE64A9492C7790E000782906 /* DebugDuplicationListItemView.swift in Sources */,
 				DED3FC922D90748C0045E9CE /* TimestampManager.swift in Sources */,
 				DEA2B6F92F975CC100146086 /* UIView+makeSnapshot.swift in Sources */,

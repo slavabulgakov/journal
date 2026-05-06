@@ -75,5 +75,14 @@ extension NoteViewModel {
                 coordinator: coordinator
             ))
         }
+
+        func addTextField(_ text: String) throws(JournalError) {
+            guard case .view(let viewModel) = mode.value else {
+                throw JournalError.unexpected()
+            }
+            viewModel.addField(text: text)
+            try note.change(data: viewModel.output)
+            try viewContext.journal.save()
+        }
     }
 }

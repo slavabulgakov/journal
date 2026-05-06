@@ -3,6 +3,7 @@ import CoreData
 
 final class NoteViewModel: BaseViewModel {
     @Published var mode: Mode
+    @Published var text = ""
     var navigationBarBackButtonHidden: Bool { strategy.isCancelButtonShown }
     var isCancelButtonShown: Bool { strategy.isCancelButtonShown }
     var isEditMode: Bool { mode.isEditMode }
@@ -27,5 +28,14 @@ final class NoteViewModel: BaseViewModel {
     
     func cancel() {
         strategy.cancel()
+    }
+
+    func addTextField() {
+        run { () throws(JournalError) in
+            let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty else { return }
+            try strategy.addTextField(text)
+            self.text = ""
+        }
     }
 }

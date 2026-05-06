@@ -38,5 +38,8 @@ extension NoteViewModel {
         func cancel() {
             coordinator.dismiss()
         }
+
+        func addTextField(_ text: String) throws(JournalError) {
+        }
     }
 }

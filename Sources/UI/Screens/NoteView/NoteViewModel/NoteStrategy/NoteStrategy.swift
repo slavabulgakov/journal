@@ -8,4 +8,5 @@ protocol NoteStrategy: AnyObject {
     func edit()
     func save() throws(JournalError)
     func cancel()
+    func addTextField(_ text: String) throws(JournalError)
 }
