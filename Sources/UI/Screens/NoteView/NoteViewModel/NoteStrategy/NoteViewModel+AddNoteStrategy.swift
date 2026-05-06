@@ -40,6 +40,7 @@ extension NoteViewModel {
         }
 
         func addTextField(_ text: String) throws(JournalError) {
+            throw JournalError.unexpected()
         }
     }
 }
