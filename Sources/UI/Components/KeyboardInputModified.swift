@@ -90,7 +90,9 @@ private struct UnderlyingDynamicTextEditor: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: UITextView, context: Context) {
-        uiView.text = text
+        if uiView.text != text {
+            uiView.text = text
+        }
         uiView.enableScrollIfTextHeightExceeds(max: maxHeight)
         uiView.textHeight($dynamicHeight, max: maxHeight)
         context.coordinator.placeholderLabel?.isHidden = !text.isEmpty
