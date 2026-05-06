@@ -65,7 +65,6 @@ private struct DynamicTextEditor: View {
 private struct UnderlyingDynamicTextEditor: UIViewRepresentable {
     @Binding var text: String
     @Binding var dynamicHeight: CGFloat
-    @State private var isScrollEnabled: Bool = false
     var maxHeight: CGFloat
 
     func makeUIView(context: Context) -> UITextView {
