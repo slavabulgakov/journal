@@ -48,6 +48,7 @@ struct KeyboardInputModified: ViewModifier {
             .combined(with: .scale)
             .combined(with: .opacity)
         )
+        .accessibilityLabel("Adding a new text field")
     }
 }
 
