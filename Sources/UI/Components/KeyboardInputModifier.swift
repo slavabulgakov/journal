@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct KeyboardInputModified: ViewModifier {
+struct KeyboardInputModifier: ViewModifier {
     @Binding var text: String
     var addText: (() -> Void)
     var minInputHeight: CGFloat = 50
@@ -157,7 +157,7 @@ struct ContentView: View {
         List {
             ForEach(0..<30) { _ in Text("Hello") }
         }
-        .modifier(KeyboardInputModified(text: $text, addText: {}))
+        .modifier(KeyboardInputModifier(text: $text, addText: {}))
     }
 }
 
