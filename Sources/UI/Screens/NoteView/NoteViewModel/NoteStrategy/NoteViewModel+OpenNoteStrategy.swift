@@ -54,7 +54,8 @@ extension NoteViewModel {
             guard case .edit(let viewModel) = mode.value else {
                 throw JournalError.unexpected()
             }
-            try saveOrRollback(data: viewModel.output)
+            try note.change(data: viewModel.output)
+            try viewContext.journal.save()
             switchToView()
         }
 
