@@ -80,7 +80,7 @@ extension NoteViewModel {
             guard case .view(let viewModel) = mode.value else {
                 throw JournalError.unexpected()
             }
-            viewModel.addField(text: text)
+            viewModel.addTextField(text)
             try note.change(data: viewModel.output)
             try viewContext.journal.save()
         }
