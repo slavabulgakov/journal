@@ -8,7 +8,7 @@ extension NoteView {
             switch viewModel.mode {
             case .view(let viewNoteViewModel):
                 ViewNoteView(viewModel: viewNoteViewModel)
-                    .modifier(KeyboardInputModifier(text: $viewModel.text, addText: viewModel.addTextField))
+                    .modifier(KeyboardInputModifier(text: $viewModel.text, add: viewModel.addTextField))
             case .edit(let viewModel):
                 EditNoteView(viewModel: viewModel)
             }

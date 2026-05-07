@@ -2,7 +2,7 @@ import SwiftUI
 
 struct KeyboardInputModifier: ViewModifier {
     @Binding var text: String
-    var addText: (() -> Void)
+    var add: (() -> Void)
     var minInputHeight: CGFloat = 50
     var padding: CGFloat = 6
     @State private var showButton: Bool = false
@@ -39,12 +39,12 @@ struct KeyboardInputModifier: ViewModifier {
     }
 
     private func makeButton() -> some View {
-        Button(action: { addText() }, label: {
+        Button(action: { add() }, label: {
             Image(systemName: "plus")
                 .tint(.white)
         })
         .frame(width: minInputHeight, height: 38)
-        .background(.blue)
+        .background(.tint)
         .clipShape(RoundedRectangle(cornerRadius: 19))
         .padding([.top, .bottom], padding)
         .transition(
@@ -161,7 +161,7 @@ struct ContentView: View {
         List {
             ForEach(0..<30) { _ in Text("Hello") }
         }
-        .modifier(KeyboardInputModifier(text: $text, addText: {}))
+        .modifier(KeyboardInputModifier(text: $text, add: {}))
     }
 }
 
