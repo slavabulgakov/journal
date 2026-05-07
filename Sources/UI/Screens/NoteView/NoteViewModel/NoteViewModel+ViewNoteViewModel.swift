@@ -20,7 +20,7 @@ extension NoteViewModel {
             }
         }
         private var created: Date
-        private var edited: Date
+        @Published private var edited: Date
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
 
@@ -42,6 +42,7 @@ extension NoteViewModel {
             let field = Field(id: UUID(), title: "Text", kind: .text(text))
             fields.append(FieldViewModel(field, viewContext: viewContext, showFile: coordinator.showFile))
             scrollFieldID = field.id
+            edited = .now
         }
 
         private func makeField(_ field: FieldViewModel) throws(JournalError) -> Field {
