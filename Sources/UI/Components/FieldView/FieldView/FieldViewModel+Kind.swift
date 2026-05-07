@@ -3,9 +3,14 @@ import CoreData
 
 extension FieldViewModel {
     enum Kind {
+        struct AttachmentMetadata {
+            let id: UUID
+            let fileName: String
+        }
+
         case text(String)
         case customFieldDefinition(name: String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>, variableValues: [String: String])
-        case attachment(fileName: String?, attachment: ValueFetcher<Attachment?>)
+        case attachment(metadata: AttachmentMetadata?, attachment: ValueFetcher<Attachment?>)
         case unsupported
 
         init(_ kind: Field.Kind, viewContext: NSManagedObjectContext) {
@@ -25,7 +30,7 @@ extension FieldViewModel {
                         nil
                     }
                 })
-                self = .attachment(fileName: a?.fileName, attachment: attachment)
+                self = .attachment(metadata: a.map({ .init(id: $0.id, fileName: $0.fileName) }), attachment: attachment)
             case .unsupported:
                 self = .unsupported
             }

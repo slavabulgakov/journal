@@ -5,16 +5,29 @@ extension NoteView {
         @ObservedObject var viewModel: NoteViewModel.ViewNoteViewModel
 
         var body: some View {
-            List {
-                Section {
-                    ForEach(viewModel.fields, content: FieldView.init)
+            ScrollViewReader { proxy in
+                List {
+                    Section(
+                        content: {
+                            ForEach(viewModel.fields, content: FieldView.init)
+                        },
+                        footer: {
+                            Text(viewModel.datesText)
+                        }
+                    )
                 }
-                Section(footer: Text(viewModel.datesText)) {}
+                .onAppear {
+                    viewModel.loadFields()
+                }
+                .errorAlert(error: $viewModel.error)
+                .onChange(of: viewModel.scrollFieldID) { scrollFieldID in
+                    if let scrollFieldID {
+                        withAnimation {
+                            proxy.scrollTo(scrollFieldID, anchor: .bottom)
+                        }
+                    }
+                }
             }
-            .onAppear {
-                viewModel.loadFields()
-            }
-            .errorAlert(error: $viewModel.error)
         }
     }
 }

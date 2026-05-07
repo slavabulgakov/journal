@@ -56,17 +56,33 @@ extension NoteViewModel {
             }
             try note.change(data: viewModel.output)
             try viewContext.journal.save()
-
-            mode.value = .view(.init(
-                data: note.data,
-                created: note.created,
-                edited: note.edited,
-                viewContext: viewContext,
-                coordinator: coordinator
-            ))
+            switchToView()
         }
 
         func cancel() {
+            switchToView()
+        }
+
+        func addTextField(_ text: String) throws(JournalError) {
+            guard case .view(let viewModel) = mode.value else {
+                throw JournalError.unexpected()
+            }
+            viewModel.addTextField(text)
+            try saveOrRollback(data: viewModel.output)
+        }
+
+        private func saveOrRollback(data: Data) throws(JournalError) {
+            do {
+                try note.change(data: data)
+                try viewContext.journal.save()
+            } catch {
+                viewContext.rollback()
+                switchToView()
+                throw error
+            }
+        }
+
+        private func switchToView() {
             mode.value = .view(.init(
                 data: note.data,
                 created: note.created,
