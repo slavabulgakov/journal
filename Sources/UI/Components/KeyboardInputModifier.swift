@@ -75,6 +75,7 @@ private struct UnderlyingDynamicTextEditor: UIViewRepresentable {
         let textView = UITextView()
         textView.font = UIFont.preferredFont(forTextStyle: .subheadline)
         textView.delegate = context.coordinator
+        textView.accessibilityLabel = "Add text field"
 
         let placeholderLabel = makePlaceholderLabel(textView.font)
         textView.addSubview(placeholderLabel)
@@ -106,12 +107,13 @@ private struct UnderlyingDynamicTextEditor: UIViewRepresentable {
         Coordinator(text: $text, height: $dynamicHeight, maxHeight: maxHeight)
     }
 
-    func makePlaceholderLabel(_ font: UIFont?) -> UILabel {
+    private func makePlaceholderLabel(_ font: UIFont?) -> UILabel {
         let placeholder = UILabel()
         placeholder.text = "Add text field"
         placeholder.textColor = .placeholderText
         placeholder.font = font
         placeholder.translatesAutoresizingMaskIntoConstraints = false
+        placeholder.isAccessibilityElement = false
         return placeholder
     }
 
