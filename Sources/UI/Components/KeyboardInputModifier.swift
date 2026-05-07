@@ -24,17 +24,21 @@ struct KeyboardInputModifier: ViewModifier {
                 .shadow(color: Color(.systemGray4), radius: 5)
                 .padding()
             }
-            .onChange(of: text) { _ in
+            .onChange(of: text) { text in
                 withAnimation {
-                    showButton = !text.isEmpty
+                    updateButtonVisibility(text)
                 }
             }
             .onAppear {
-                showButton = !text.isEmpty
+                updateButtonVisibility(text)
             }
     }
 
-    func makeButton() -> some View {
+    private func updateButtonVisibility(_ text: String) {
+        showButton = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func makeButton() -> some View {
         Button(action: { addText() }, label: {
             Image(systemName: "plus")
                 .tint(.white)
