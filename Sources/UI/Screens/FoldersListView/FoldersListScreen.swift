@@ -6,7 +6,6 @@ struct FoldersListScreen: View {
     var contextProvider: ContextProvider
     @ObservedObject var syncMonitor: SyncMonitor
     @StateObject var entityCountMonitor: EntityCountMonitor<Folder>
-    @State private var isSearchPresented: Bool = false
 
     init(coordinator: FoldersListScreenCoordinator, contextProvider: ContextProvider, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
         self.coordinator = coordinator
@@ -45,9 +44,6 @@ struct FoldersListScreen: View {
         })
         // If count exists, add 3 to account for the three default folders: "All notes", "Notes", "Trash"
         .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 3 }))
-        .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
-        .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
-            isSearchPresented = true
-        })
+        .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, onNoteTap: coordinator.show)
     }
 }
