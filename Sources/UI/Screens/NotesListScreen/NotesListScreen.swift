@@ -3,6 +3,7 @@ import CoreData
 
 struct NotesListScreen<Config: SearchNotesConfig>: View {
     @State private var error: Error?
+    @State private var isSearchPresented: Bool = false
     var content: NotesListViewModel.Content
     var coordinator: NotesListScreenCoordinator
     var config: Config
@@ -36,7 +37,10 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             }
         })
         .errorAlert(error: $error)
-        .notesSearchable(config: config, contextProvider: contextProvider, onNoteTap: coordinator.show)
+        .notesSearchable(config: config, contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
+        .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
+            isSearchPresented = true
+        })
     }
 
     private func makeAddButton() -> some View {
