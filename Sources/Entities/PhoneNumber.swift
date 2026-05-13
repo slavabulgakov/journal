@@ -1,0 +1,46 @@
+import CoreData
+
+final class PhoneNumber: NSManagedObject, Managed {
+    struct Note {
+        var id: UUID
+        var title: String
+    }
+    static var defaultSortDescriptors: [NSSortDescriptor] {
+        [
+            NSSortDescriptor(key: #keyPath(number), ascending: true),
+        ]
+    }
+    @NSManaged fileprivate(set) var edited: Date
+    @NSManaged fileprivate(set) var notesRaw: [[UUID: String]]
+    @NSManaged fileprivate(set) var number: Int64
+    @NSManaged fileprivate(set) var title: String
+    @NSManaged fileprivate(set) var isRemoved: Bool
+
+    var notes: [Note] {
+        get {
+            let result = notesRaw.compactMap(\.first).map(Note.init)
+            assert2(notesRaw.count == result.count, "Some notes are missing")
+            return result
+        }
+        set {
+            notesRaw = newValue.map({ [$0.id: $0.title] })
+            let newTitle = newValue.last?.title ?? ""
+            if title != newTitle || isRemoved != newValue.isEmpty {
+                title = newTitle
+                isRemoved = newValue.isEmpty
+                edited = .now
+            }
+        }
+    }
+
+    static func insert(into context: NSManagedObjectContext, number: Int64) -> PhoneNumber {
+        let object = PhoneNumber(context: context)
+        let created = Date.now
+        object.edited = created
+        object.notesRaw = []
+        object.number = number
+        object.title = ""
+        object.isRemoved = false
+        return object
+    }
+}

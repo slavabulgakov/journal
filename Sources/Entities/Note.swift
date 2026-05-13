@@ -13,6 +13,12 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var folder: Folder?
     @NSManaged fileprivate(set) var content: String
 
+    var fields: [Field] {
+        get throws(JournalError) {
+            try JournalError.wrap(JSONDecoder().decode([Field].self, from: data))
+        }
+    }
+
     static func insert(into context: NSManagedObjectContext, folder: Folder?) -> Note {
         let object = Note(context: context)
         object.id = UUID()

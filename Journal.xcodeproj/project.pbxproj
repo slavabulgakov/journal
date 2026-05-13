@@ -130,6 +130,14 @@
 		DE2FF1072D6A38F500512805 /* SearchNotesConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF1062D6A38F500512805 /* SearchNotesConfig.swift */; };
 		DE2FF1082D6A38F500512805 /* SearchNotesConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF1062D6A38F500512805 /* SearchNotesConfig.swift */; };
 		DE32D4612DCD3C0C00BF63E8 /* ImportFieldsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE32D4602DCD3C0C00BF63E8 /* ImportFieldsViewModel.swift */; };
+		DE32E9572FB3505C002EF366 /* PhoneNumbersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE32E9562FB3505C002EF366 /* PhoneNumbersManager.swift */; };
+		DE32E9582FB3505C002EF366 /* PhoneNumbersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE32E9562FB3505C002EF366 /* PhoneNumbersManager.swift */; };
+		DE32E95A2FB4A0D3002EF366 /* SentrySDK+start.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE02714A2F0D792F00EF35B2 /* SentrySDK+start.swift */; };
+		DE32E95B2FB4A11C002EF366 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE51DB492ABEF08A009B9E4B /* Constants.swift */; };
+		DE32E95D2FB4A340002EF366 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = DE32E95C2FB4A340002EF366 /* Sentry */; };
+		DE32E95E2FB4A5AC002EF366 /* JournalError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0ADEDE2AA9D1DF009FB6B8 /* JournalError.swift */; };
+		DE32E95F2FB4A5DE002EF366 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76B614562A0FE0E1002DC470 /* Log.swift */; };
+		DE32E9602FB4A5E8002EF366 /* DateFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF095732D997A8C00B922AB /* DateFormatter.swift */; };
 		DE33180D2E25810200E57821 /* PickedNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE33180C2E25810200E57821 /* PickedNote.swift */; };
 		DE33180E2E25810200E57821 /* PickedNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE33180C2E25810200E57821 /* PickedNote.swift */; };
 		DE3478FB2F320EA000C48FA2 /* View+galleryAccessAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3478FA2F320EA000C48FA2 /* View+galleryAccessAlert.swift */; };
@@ -334,6 +342,8 @@
 		DEDE48772EA10CA3003EBC2E /* CustomFieldDefinitionsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDE48762EA10CA3003EBC2E /* CustomFieldDefinitionsListView.swift */; };
 		DEDE48792EA10D89003EBC2E /* TrashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDE48782EA10D89003EBC2E /* TrashView.swift */; };
 		DEDFB1BF2BDABBF900FD4B76 /* FoldersListScreenCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEDFB1BE2BDABBF900FD4B76 /* FoldersListScreenCoordinator.swift */; };
+		DEE4A04D2FB2225500DFCE72 /* PhoneNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE4A04C2FB2225500DFCE72 /* PhoneNumber.swift */; };
+		DEE4A04E2FB2225500DFCE72 /* PhoneNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE4A04C2FB2225500DFCE72 /* PhoneNumber.swift */; };
 		DEE6C09A2D842E2900F4E86C /* ContextProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C0992D842E2900F4E86C /* ContextProvider.swift */; };
 		DEE6C09B2D842E2900F4E86C /* ContextProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C0992D842E2900F4E86C /* ContextProvider.swift */; };
 		DEE6C6702B299A92008445A1 /* DebugDuplicationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */; };
@@ -501,6 +511,7 @@
 		DE2FBEA12C4C036100C14F90 /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
 		DE2FF1062D6A38F500512805 /* SearchNotesConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchNotesConfig.swift; sourceTree = "<group>"; };
 		DE32D4602DCD3C0C00BF63E8 /* ImportFieldsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFieldsViewModel.swift; sourceTree = "<group>"; };
+		DE32E9562FB3505C002EF366 /* PhoneNumbersManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneNumbersManager.swift; sourceTree = "<group>"; };
 		DE33180C2E25810200E57821 /* PickedNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickedNote.swift; sourceTree = "<group>"; };
 		DE3478FA2F320EA000C48FA2 /* View+galleryAccessAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+galleryAccessAlert.swift"; sourceTree = "<group>"; };
 		DE374E4D2EE6FCCE003C98FD /* String+normalized.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+normalized.swift"; sourceTree = "<group>"; };
@@ -611,6 +622,7 @@
 		DEDE48762EA10CA3003EBC2E /* CustomFieldDefinitionsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldDefinitionsListView.swift; sourceTree = "<group>"; };
 		DEDE48782EA10D89003EBC2E /* TrashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrashView.swift; sourceTree = "<group>"; };
 		DEDFB1BE2BDABBF900FD4B76 /* FoldersListScreenCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersListScreenCoordinator.swift; sourceTree = "<group>"; };
+		DEE4A04C2FB2225500DFCE72 /* PhoneNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneNumber.swift; sourceTree = "<group>"; };
 		DEE6C0992D842E2900F4E86C /* ContextProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextProvider.swift; sourceTree = "<group>"; };
 		DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDuplicationListItemView.swift; sourceTree = "<group>"; };
 		DEE9B34C2E2D53650021292F /* ImportContentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentViewController.swift; sourceTree = "<group>"; };
@@ -664,6 +676,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DE32E95D2FB4A340002EF366 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -673,6 +686,7 @@
 		764F8C842A24C4E20078F237 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				DE32E9562FB3505C002EF366 /* PhoneNumbersManager.swift */,
 				DEF06C6B2F211A94007BE085 /* EntityCountMonitor.swift */,
 				DE2EDD572EF3E71B00C1ADE2 /* SyncMonitor.swift */,
 				DEC929832ECCE0CD0067E1E2 /* TransformConfigHolder.swift */,
@@ -691,6 +705,7 @@
 		76619B8729F5A7D600C78B52 /* Entities */ = {
 			isa = PBXGroup;
 			children = (
+				DEE4A04C2FB2225500DFCE72 /* PhoneNumber.swift */,
 				76619B8529F5A7A100C78B52 /* Note.swift */,
 				76619B9529F6DC1900C78B52 /* CustomFieldDefinition.swift */,
 				DEF41A2E2A50BE1300589C6B /* Attachment.swift */,
@@ -1495,6 +1510,7 @@
 			);
 			name = CallDirectoryExtension;
 			packageProductDependencies = (
+				DE32E95C2FB4A340002EF366 /* Sentry */,
 			);
 			productName = CallDirectoryExtension;
 			productReference = DEF54F222FADE71300BC292B /* CallDirectoryExtension.appex */;
@@ -1715,8 +1731,10 @@
 				DE33180D2E25810200E57821 /* PickedNote.swift in Sources */,
 				DE86A7902BCE5B420052A160 /* TrashListItemView.swift in Sources */,
 				DECC4D212E1AF46C00378D01 /* ImportFieldsViewModel+matches.swift in Sources */,
+				DE32E9582FB3505C002EF366 /* PhoneNumbersManager.swift in Sources */,
 				DE231FED2C240F1400CCF303 /* EditFieldViewModel+Kind+CustomFieldDefinitionValue.swift in Sources */,
 				DEE6C6702B299A92008445A1 /* DebugDuplicationListItemView.swift in Sources */,
+				DEE4A04E2FB2225500DFCE72 /* PhoneNumber.swift in Sources */,
 				DED6EF382EBE5F930036BE60 /* SearchNotesModifierModel.swift in Sources */,
 				DECC4D1B2E1AD8D700378D01 /* ImportFieldViewModel.swift in Sources */,
 				DEE6C09A2D842E2900F4E86C /* ContextProvider.swift in Sources */,
@@ -1869,6 +1887,7 @@
 				DEF4430C2E9D616A003E95AA /* NotesListViewModel.swift in Sources */,
 				DE3D43E72E059EDF00A34A43 /* ImportContentContainerCoordinator.swift in Sources */,
 				DE2EDD582EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,
+				DEE4A04D2FB2225500DFCE72 /* PhoneNumber.swift in Sources */,
 				DEA2F7322DCE75D500D9C01F /* TextRequest.swift in Sources */,
 				DEEFC7C72D862324003F3BA6 /* ServiceManager.swift in Sources */,
 				DE8E402D2D7F4B0A00A37B7D /* TransactionAuthor.swift in Sources */,
@@ -1911,6 +1930,7 @@
 				DE46E1762F02D2DC005BA3BD /* Date.FormatStyle+full.swift in Sources */,
 				DECEF1F52F6823C900708A69 /* NoteRowView.swift in Sources */,
 				DE25B9A62D12B2FD004E244D /* FolderListItemView.swift in Sources */,
+				DE32E9572FB3505C002EF366 /* PhoneNumbersManager.swift in Sources */,
 				DE8DE56F2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */,
 				DE79BD302C4BFC1D0008B98B /* Sequence+Action.swift in Sources */,
 				DE817A4A2F8804EA00167A15 /* FeedbackPromptScreen.swift in Sources */,
@@ -1963,7 +1983,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DE32E9602FB4A5E8002EF366 /* DateFormatter.swift in Sources */,
+				DE32E95A2FB4A0D3002EF366 /* SentrySDK+start.swift in Sources */,
 				DE3CCCAA2FB1E92300A260EC /* CallDirectoryHandler.swift in Sources */,
+				DE32E95F2FB4A5DE002EF366 /* Log.swift in Sources */,
+				DE32E95E2FB4A5AC002EF366 /* JournalError.swift in Sources */,
+				DE32E95B2FB4A11C002EF366 /* Constants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2393,6 +2418,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		DE32E95C2FB4A340002EF366 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
 		DE38D72B2F1E6D8F002FE395 /* Sentry */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;

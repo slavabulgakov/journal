@@ -9,6 +9,7 @@ extension NoteViewModel {
         var entity: Note? { note }
         private let coordinator: NoteViewCoordinatorProtocol
         private let viewContext: NSManagedObjectContext
+        private let phoneNumbersManager: PhoneNumbersManager
         private var note: Note
         private var cancellable: AnyCancellable?
 
@@ -16,9 +17,11 @@ extension NoteViewModel {
             note: EntityID<Note>,
             coordinator: NoteViewCoordinatorProtocol,
             entityListenersManager: EntityListenersManager,
-            contextProvider: ContextProvider
+            contextProvider: ContextProvider,
+            phoneNumbersManager: PhoneNumbersManager
         ) {
             viewContext = contextProvider.viewContext
+            self.phoneNumbersManager = phoneNumbersManager
             let note = note.object(from: viewContext)
             self.note = note
             self.coordinator = coordinator
@@ -54,8 +57,10 @@ extension NoteViewModel {
             guard case .edit(let viewModel) = mode.value else {
                 throw JournalError.unexpected()
             }
+            let oldFields = try note.fields
             try note.change(data: viewModel.output)
             try viewContext.journal.save()
+            phoneNumbersManager.updatePhoneNumbers(from: note, oldFields: oldFields)
             switchToView()
         }
 
