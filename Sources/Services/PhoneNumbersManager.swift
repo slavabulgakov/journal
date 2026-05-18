@@ -1,4 +1,5 @@
 import Foundation
+import CallKit
 import CoreData
 
 final class PhoneNumbersManager {
@@ -21,17 +22,28 @@ final class PhoneNumbersManager {
         let backgroundContext = contextProvider.makeNewBackgroundContext()
         backgroundContext.perform {
             do throws(JournalError) {
-                try Self.delete(
-                    noteID: phoneNumberNote.id,
-                    in: deletedNumbers,
-                    backgroundContext: backgroundContext
-                )
-                try Self.update(
-                    note: phoneNumberNote,
-                    in: numbers,
-                    backgroundContext: backgroundContext
-                )
+                var hasPhoneNumbersChanged = false
+                if !deletedNumbers.isEmpty {
+                    let phoneNumbers = try Self.fetch(numbers: numbers, createMissing: false, in: backgroundContext)
+                    for phoneNumber in phoneNumbers {
+                        var notes = phoneNumber.notes
+                        notes.removeAll(where: { $0.id == phoneNumberNote.id })
+                        hasPhoneNumbersChanged = hasPhoneNumbersChanged || phoneNumber.updateNotes(notes)
+                    }
+                }
+                if !numbers.isEmpty {
+                    let phoneNumbers = try Self.fetch(numbers: numbers, createMissing: true, in: backgroundContext)
+                    for phoneNumber in phoneNumbers {
+                        var notes = phoneNumber.notes
+                        notes.removeAll(where: { $0.id == phoneNumberNote.id })
+                        notes.append(phoneNumberNote)
+                        hasPhoneNumbersChanged = hasPhoneNumbersChanged || phoneNumber.updateNotes(notes)
+                    }
+                }
                 try backgroundContext.journal.save()
+                if hasPhoneNumbersChanged {
+                    CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: "com.slavabulgakov.fild.CallDirectoryExtension")
+                }
             } catch {
                 backgroundContext.rollback()
                 log(error)
@@ -41,56 +53,27 @@ final class PhoneNumbersManager {
 
     private func phoneNumbers(for fields: [Field]) -> [Int64] {
         fields.map(\.kind).compactMap { kind in
-            if case .customFieldDefinition(let name, let variableValues) = kind, name == "phone number", let number = variableValues["phone"] {
+            if case .customFieldDefinition(let name, let variableValues) = kind, name == "Phone number", let number = variableValues["phone"] {
                 return Int64(number.filter(\.isNumber))
             }
             return nil
         }
     }
 
-    private static func delete(noteID: UUID, in numbers: Set<Int64>, backgroundContext: NSManagedObjectContext) throws(JournalError) {
-        let request = PhoneNumber.makeBaseFetchRequest(
-            format: "%K IN %@",
-            args: #keyPath(PhoneNumber.number), numbers
-        )
-        let phoneNumbers = try backgroundContext.journal.fetch(request)
-        for phoneNumber in phoneNumbers {
-            var notes = phoneNumber.notes
-            notes.removeAll(where: { $0.id == noteID })
-            phoneNumber.notes = notes
-        }
-    }
-
-    private static func update(note: PhoneNumber.Note, in numbers: Set<Int64>, backgroundContext: NSManagedObjectContext) throws(JournalError) {
+    private static func fetch(numbers: Set<Int64>, createMissing: Bool, in backgroundContext: NSManagedObjectContext) throws(JournalError) -> [PhoneNumber] {
         let request = PhoneNumber.makeBaseFetchRequest(
             format: "%K IN %@",
             args: #keyPath(PhoneNumber.number), numbers
         )
         var phoneNumbers = try backgroundContext.journal.fetch(request)
 
-        let newNumbers = numbers.subtracting(phoneNumbers.map(\.number))
-        for number in newNumbers {
-            let phoneNumber = PhoneNumber.insert(into: backgroundContext, number: number)
-            phoneNumbers.append(phoneNumber)
+        if createMissing {
+            let newNumbers = numbers.subtracting(phoneNumbers.map(\.number))
+            for number in newNumbers {
+                let phoneNumber = PhoneNumber.insert(into: backgroundContext, number: number)
+                phoneNumbers.append(phoneNumber)
+            }
         }
-
-        for phoneNumber in phoneNumbers {
-            var notes = phoneNumber.notes
-            notes.removeAll(where: { $0.id == note.id })
-            notes.append(note)
-            phoneNumber.notes = notes
-        }
-    }
-
-    func allPhoneNumbers() -> [(label: String, number: Int64)] {
-        fatalError()
-    }
-
-    func phoneNumbersToAdd() -> [(label: String, number: Int64)] {
-        fatalError()
-    }
-
-    func phoneNumbersToRemove() -> [(label: String, number: Int64)] {
-        fatalError()
+        return phoneNumbers
     }
 }

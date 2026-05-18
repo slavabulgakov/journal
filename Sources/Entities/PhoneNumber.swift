@@ -17,20 +17,21 @@ final class PhoneNumber: NSManagedObject, Managed {
     @NSManaged fileprivate(set) var isRemoved: Bool
 
     var notes: [Note] {
-        get {
-            let result = notesRaw.compactMap(\.first).map(Note.init)
-            assert2(notesRaw.count == result.count, "Some notes are missing")
-            return result
+        let result = notesRaw.compactMap(\.first).map(Note.init)
+        assert2(notesRaw.count == result.count, "Some notes are missing")
+        return result
+    }
+
+    func updateNotes(_ newValue: [PhoneNumber.Note]) -> Bool {
+        notesRaw = newValue.map({ [$0.id: $0.title] })
+        let newTitle = newValue.last?.title ?? ""
+        if title != newTitle || isRemoved != newValue.isEmpty {
+            title = newTitle
+            isRemoved = newValue.isEmpty
+            edited = .now
+            return true
         }
-        set {
-            notesRaw = newValue.map({ [$0.id: $0.title] })
-            let newTitle = newValue.last?.title ?? ""
-            if title != newTitle || isRemoved != newValue.isEmpty {
-                title = newTitle
-                isRemoved = newValue.isEmpty
-                edited = .now
-            }
-        }
+        return false
     }
 
     static func insert(into context: NSManagedObjectContext, number: Int64) -> PhoneNumber {

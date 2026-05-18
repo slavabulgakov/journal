@@ -56,6 +56,16 @@ extension Managed {
         return request
     }
 
+    static func makeDictionaryDistinctBaseFetchRequest(propertiesToFetch: [Any], predicates: [NSPredicate]) -> NSFetchRequest<NSDictionary> {
+        let request = NSFetchRequest<NSDictionary>(entityName: String(describing: self))
+        request.sortDescriptors = defaultSortDescriptors
+        request.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
+        request.returnsDistinctResults = true
+        request.propertiesToFetch = propertiesToFetch
+        request.resultType = .dictionaryResultType
+        return request
+    }
+
     static func findOrFetch(in context: NSManagedObjectContext, matching predicate: NSPredicate) throws(JournalError) -> Self? {
         if let object = materializedObject(in: context, matching: predicate) {
             return object
