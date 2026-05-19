@@ -30,19 +30,11 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
         persistentStoreRemoteChangeTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
                 guard let self else { continue }
-                self.debounce(delay: .milliseconds(500)) {
+                debounce(task: &self.debouncerTask, delay: .milliseconds(500)) { [weak self] in
+                    guard let self else { return }
                     await self.updateCount(forced: false)
                 }
             }
-        }
-    }
-
-    private func debounce(delay: Duration, action: @escaping () async -> Void) {
-        debouncerTask?.cancel()
-        debouncerTask = Task {
-            try? await Task.sleep(for: delay)
-            guard !Task.isCancelled else { return }
-            await action()
         }
     }
 

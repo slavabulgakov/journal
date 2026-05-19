@@ -134,6 +134,8 @@
 		DE32E9582FB3505C002EF366 /* PhoneNumbersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE32E9562FB3505C002EF366 /* PhoneNumbersManager.swift */; };
 		DE32EA112FB5A10002EF366 /* PhoneNumbersCallDirectoryReloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE32EA102FB5A10002EF366 /* PhoneNumbersCallDirectoryReloader.swift */; };
 		DE32EA122FB5A10002EF366 /* PhoneNumbersCallDirectoryReloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE32EA102FB5A10002EF366 /* PhoneNumbersCallDirectoryReloader.swift */; };
+		DE32EA142FB5B70002EF366 /* Debounce.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE32EA132FB5B70002EF366 /* Debounce.swift */; };
+		DE32EA152FB5B70002EF366 /* Debounce.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE32EA132FB5B70002EF366 /* Debounce.swift */; };
 		DE32E95A2FB4A0D3002EF366 /* SentrySDK+start.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE02714A2F0D792F00EF35B2 /* SentrySDK+start.swift */; };
 		DE32E95B2FB4A11C002EF366 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE51DB492ABEF08A009B9E4B /* Constants.swift */; };
 		DE32E95D2FB4A340002EF366 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = DE32E95C2FB4A340002EF366 /* Sentry */; };
@@ -525,6 +527,7 @@
 		DE32D4602DCD3C0C00BF63E8 /* ImportFieldsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFieldsViewModel.swift; sourceTree = "<group>"; };
 		DE32E9562FB3505C002EF366 /* PhoneNumbersManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneNumbersManager.swift; sourceTree = "<group>"; };
 		DE32EA102FB5A10002EF366 /* PhoneNumbersCallDirectoryReloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneNumbersCallDirectoryReloader.swift; sourceTree = "<group>"; };
+		DE32EA132FB5B70002EF366 /* Debounce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Debounce.swift; sourceTree = "<group>"; };
 		DE32E9782FB4E16C002EF366 /* CallDirectoryExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CallDirectoryExtension.entitlements; sourceTree = "<group>"; };
 		DE33180C2E25810200E57821 /* PickedNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickedNote.swift; sourceTree = "<group>"; };
 		DE3478FA2F320EA000C48FA2 /* View+galleryAccessAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+galleryAccessAlert.swift"; sourceTree = "<group>"; };
@@ -700,6 +703,7 @@
 		764F8C842A24C4E20078F237 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				DE32EA132FB5B70002EF366 /* Debounce.swift */,
 				DE32E9562FB3505C002EF366 /* PhoneNumbersManager.swift */,
 				DE32EA102FB5A10002EF366 /* PhoneNumbersCallDirectoryReloader.swift */,
 				DEF06C6B2F211A94007BE085 /* EntityCountMonitor.swift */,
@@ -1747,6 +1751,7 @@
 				DE33180D2E25810200E57821 /* PickedNote.swift in Sources */,
 				DE86A7902BCE5B420052A160 /* TrashListItemView.swift in Sources */,
 				DECC4D212E1AF46C00378D01 /* ImportFieldsViewModel+matches.swift in Sources */,
+				DE32EA152FB5B70002EF366 /* Debounce.swift in Sources */,
 				DE32EA122FB5A10002EF366 /* PhoneNumbersCallDirectoryReloader.swift in Sources */,
 				DE32E9582FB3505C002EF366 /* PhoneNumbersManager.swift in Sources */,
 				DE231FED2C240F1400CCF303 /* EditFieldViewModel+Kind+CustomFieldDefinitionValue.swift in Sources */,
@@ -1947,6 +1952,7 @@
 				DE46E1762F02D2DC005BA3BD /* Date.FormatStyle+full.swift in Sources */,
 				DECEF1F52F6823C900708A69 /* NoteRowView.swift in Sources */,
 				DE25B9A62D12B2FD004E244D /* FolderListItemView.swift in Sources */,
+				DE32EA142FB5B70002EF366 /* Debounce.swift in Sources */,
 				DE32EA112FB5A10002EF366 /* PhoneNumbersCallDirectoryReloader.swift in Sources */,
 				DE32E9572FB3505C002EF366 /* PhoneNumbersManager.swift in Sources */,
 				DE8DE56F2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */,
