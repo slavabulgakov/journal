@@ -93,7 +93,7 @@ final class PhoneNumbersCallDirectoryReloader {
                 guard let self, self.shouldReload(for: changes) else { continue }
                 self.debounce(delay: Self.reloadDebounceDelay) {
                     CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Self.extensionIdentifier) { error in
-                        Task { @MainActor in
+                        DispatchQueue.main.async {
                             if let error {
                                 log(JournalError.unexpected(originalError: error))
                             }
@@ -119,10 +119,9 @@ final class PhoneNumbersCallDirectoryReloader {
     }
 
     private func shouldReload(for changes: Changes) -> Bool {
-        changes.inserted.contains(where: isPhoneNumber)
-            || changes.updated.contains(where: isPhoneNumber)
-            || changes.refreshed.contains(where: isPhoneNumber)
-            || changes.deleted.contains(where: isPhoneNumber)
+        [changes.inserted, changes.updated, changes.refreshed, changes.deleted]
+            .lazy
+            .contains(where: { $0.contains(where: isPhoneNumber) })
     }
 
     private func isPhoneNumber(_ object: NSManagedObject) -> Bool {
