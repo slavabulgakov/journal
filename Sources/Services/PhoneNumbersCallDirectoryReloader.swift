@@ -46,7 +46,9 @@ final class PhoneNumbersCallDirectoryReloader {
                 let shouldReload = self.shouldReload(for: transactions)
                 return (transactions.last?.timestamp, shouldReload)
             }
-            timestampManager.updateLastTimestamp(for: Self.timestampKey, to: result.0)
+            if let lastTransactionTimestamp = result.0 {
+                timestampManager.updateLastTimestamp(for: Self.timestampKey, to: lastTransactionTimestamp)
+            }
             if result.1 {
                 await reloadExtension()
             }
@@ -63,7 +65,10 @@ final class PhoneNumbersCallDirectoryReloader {
 
     private nonisolated func makeFetchHistoryChangeRequest(after date: Date) throws(JournalError) -> NSPersistentHistoryChangeRequest {
         let historyChangeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: date)
-        historyChangeRequest.fetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
+        guard let fetchRequest = NSPersistentHistoryTransaction.fetchRequest else {
+            throw JournalError.unexpected(reason: "Failed to create NSPersistentHistoryTransaction fetch request")
+        }
+        historyChangeRequest.fetchRequest = fetchRequest
         return historyChangeRequest
     }
 
