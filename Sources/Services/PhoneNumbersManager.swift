@@ -89,7 +89,11 @@ final class PhoneNumbersCallDirectoryReloader {
                 .map(Changes.init) {
                 guard let self, self.shouldReload(for: changes) else { continue }
                 self.debounce(delay: .milliseconds(500)) {
-                    CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Self.extensionIdentifier)
+                    CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Self.extensionIdentifier) { error in
+                        if let error {
+                            log(JournalError.unexpected(originalError: error))
+                        }
+                    }
                 }
             }
         }
@@ -110,11 +114,10 @@ final class PhoneNumbersCallDirectoryReloader {
     }
 
     private func shouldReload(for changes: Changes) -> Bool {
-        let changedObjects = changes.inserted
-            .union(changes.updated)
-            .union(changes.refreshed)
-            .union(changes.deleted)
-        return changedObjects.contains(where: isPhoneNumber)
+        changes.inserted.contains(where: isPhoneNumber)
+            || changes.updated.contains(where: isPhoneNumber)
+            || changes.refreshed.contains(where: isPhoneNumber)
+            || changes.deleted.contains(where: isPhoneNumber)
     }
 
     private func isPhoneNumber(_ object: NSManagedObject) -> Bool {
