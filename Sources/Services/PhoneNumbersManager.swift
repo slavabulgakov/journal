@@ -79,6 +79,8 @@ final class PhoneNumbersCallDirectoryReloader {
     private let viewContext: NSManagedObjectContext
     private var managedObjectContextObjectsDidChangeTask: Task<Void, Never>?
     private var debouncerTask: Task<Void, Never>?
+    private static let reloadDebounceDelay: Duration = .milliseconds(500)
+    private static let extensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
 
     init(contextProvider: ContextProvider) {
         viewContext = contextProvider.viewContext
@@ -88,7 +90,7 @@ final class PhoneNumbersCallDirectoryReloader {
                 .notifications(named: .NSManagedObjectContextObjectsDidChange, object: viewContext)
                 .map(Changes.init) {
                 guard let self, self.shouldReload(for: changes) else { continue }
-                self.debounce(delay: .milliseconds(500)) {
+                self.debounce(delay: Self.reloadDebounceDelay) {
                     CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Self.extensionIdentifier) { error in
                         if let error {
                             log(JournalError.unexpected(originalError: error))
@@ -123,8 +125,6 @@ final class PhoneNumbersCallDirectoryReloader {
     private func isPhoneNumber(_ object: NSManagedObject) -> Bool {
         object.entity.name == PhoneNumber.entity().name
     }
-
-    private static let extensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
 
     private struct Changes {
         let inserted: Set<NSManagedObject>

@@ -26,6 +26,7 @@ struct MainModule: Module {
 
         sm.register { _ in TransformConfigHolder() }
         sm.register { _ in SyncMonitor() }
+        // Keep this observer alive for the whole app session so Core Data merges from iCloud can reload the call directory extension.
         let phoneNumbersCallDirectoryReloader = sm.make(factory: PhoneNumbersCallDirectoryReloader.init)
         sm.register(service: phoneNumbersCallDirectoryReloader)
         sm.register { locator in locator.make(factory: PhoneNumbersManager.init) }
