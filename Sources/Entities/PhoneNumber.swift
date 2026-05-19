@@ -22,16 +22,14 @@ final class PhoneNumber: NSManagedObject, Managed {
         return result
     }
 
-    func updateNotes(_ newValue: [PhoneNumber.Note]) -> Bool {
+    func updateNotes(_ newValue: [PhoneNumber.Note]) {
         notesRaw = newValue.map({ [$0.id: $0.title] })
         let newTitle = newValue.last?.title ?? ""
         if title != newTitle || isRemoved != newValue.isEmpty {
             title = newTitle
             isRemoved = newValue.isEmpty
             edited = .now
-            return true
         }
-        return false
     }
 
     static func insert(into context: NSManagedObjectContext, number: Int64) -> PhoneNumber {
