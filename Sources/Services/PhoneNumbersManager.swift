@@ -85,6 +85,7 @@ final class PhoneNumbersCallDirectoryReloader {
     init(contextProvider: ContextProvider) {
         viewContext = contextProvider.viewContext
         let viewContext = self.viewContext
+        // ServiceManager retains this service for the app lifetime; use a weak capture to avoid a task/self retain cycle.
         managedObjectContextObjectsDidChangeTask = Task { @MainActor [weak self] in
             for await changes in NotificationCenter.default
                 .notifications(named: .NSManagedObjectContextObjectsDidChange, object: viewContext)
@@ -92,8 +93,10 @@ final class PhoneNumbersCallDirectoryReloader {
                 guard let self, self.shouldReload(for: changes) else { continue }
                 self.debounce(delay: Self.reloadDebounceDelay) {
                     CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Self.extensionIdentifier) { error in
-                        if let error {
-                            log(JournalError.unexpected(originalError: error))
+                        Task { @MainActor in
+                            if let error {
+                                log(JournalError.unexpected(originalError: error))
+                            }
                         }
                     }
                 }
