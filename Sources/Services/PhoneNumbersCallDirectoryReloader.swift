@@ -4,29 +4,67 @@ import CoreData
 
 @MainActor
 final class PhoneNumbersCallDirectoryReloader {
-    private var managedObjectContextObjectsDidChangeTask: Task<Void, Never>?
+    private let contextProvider: ContextProvider
+    private let timestampManager: TimestampManager
+    private var persistentStoreRemoteChangeTask: Task<Void, Never>?
     private var debouncerTask: Task<Void, Never>?
     private static let reloadDebounceDelay: Duration = .milliseconds(500)
     private static let extensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
+    private static let timestampKey = "PhoneNumbersCallDirectoryReloader.lastHistoryTransactionTimestamp"
 
-    init(contextProvider: ContextProvider) {
-        let viewContext = contextProvider.viewContext
-        managedObjectContextObjectsDidChangeTask = Task { [weak self] in
-            for await changes in NotificationCenter.default
-                .notifications(named: .NSManagedObjectContextObjectsDidChange, object: viewContext)
-                .map(Changes.init) {
-                guard let self, self.shouldReload(for: changes) else { continue }
-                debounce(task: &self.debouncerTask, delay: Self.reloadDebounceDelay) { [weak self] in
-                    guard let self else { return }
-                    await self.reloadExtension()
-                }
+    init(contextProvider: ContextProvider, timestampManager: TimestampManager) {
+        self.contextProvider = contextProvider
+        self.timestampManager = timestampManager
+        timestampManager.registerKey(Self.timestampKey)
+        schedulePersistentHistoryProcessing()
+        persistentStoreRemoteChangeTask = Task { [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
+                guard let self else { continue }
+                self.schedulePersistentHistoryProcessing()
             }
         }
     }
 
     deinit {
-        managedObjectContextObjectsDidChangeTask?.cancel()
+        persistentStoreRemoteChangeTask?.cancel()
         debouncerTask?.cancel()
+    }
+
+    private func schedulePersistentHistoryProcessing() {
+        debounce(task: &debouncerTask, delay: Self.reloadDebounceDelay) { [weak self] in
+            guard let self else { return }
+            await self.processPersistentHistory()
+        }
+    }
+
+    private func processPersistentHistory() async {
+        do throws(JournalError) {
+            let lastTimestamp = timestampManager.lastTimestamp(for: Self.timestampKey) ?? Date.distantPast
+            let backgroundContext = makeNewBackgroundContext()
+            let result = try await backgroundContext.journal.perform {
+                let transactions = try self.fetchTransactions(from: backgroundContext, after: lastTimestamp)
+                let shouldReload = self.shouldReload(for: transactions)
+                return (transactions.last?.timestamp, shouldReload)
+            }
+            timestampManager.updateLastTimestamp(for: Self.timestampKey, to: result.0)
+            if result.1 {
+                await reloadExtension()
+            }
+        } catch {
+            log(error)
+        }
+    }
+
+    private nonisolated func fetchTransactions(from backgroundContext: NSManagedObjectContext, after date: Date) throws(JournalError) -> [NSPersistentHistoryTransaction] {
+        let historyChangeRequest = try makeFetchHistoryChangeRequest(after: date)
+        let historyResult = try JournalError.wrap(backgroundContext.execute(historyChangeRequest)) as? NSPersistentHistoryResult
+        return historyResult?.result as? [NSPersistentHistoryTransaction] ?? []
+    }
+
+    private nonisolated func makeFetchHistoryChangeRequest(after date: Date) throws(JournalError) -> NSPersistentHistoryChangeRequest {
+        let historyChangeRequest = NSPersistentHistoryChangeRequest.fetchHistory(after: date)
+        historyChangeRequest.fetchRequest = try NSPersistentHistoryTransaction.fetchRequest.unwrap()
+        return historyChangeRequest
     }
 
     private func reloadExtension() async {
@@ -39,29 +77,32 @@ final class PhoneNumbersCallDirectoryReloader {
         }
     }
 
-    private func shouldReload(for changes: Changes) -> Bool {
-        changes.inserted.contains(where: isPhoneNumber)
-            || changes.updated.contains(where: isRelevantPhoneNumberUpdate)
+    private nonisolated func shouldReload(for transactions: [NSPersistentHistoryTransaction]) -> Bool {
+        transactions.contains(where: shouldReload)
     }
 
-    private func isPhoneNumber(_ object: NSManagedObject) -> Bool {
-        object.entity.name == PhoneNumber.entity().name
+    private nonisolated func shouldReload(_ transaction: NSPersistentHistoryTransaction) -> Bool {
+        (transaction.changes ?? []).contains(where: shouldReload)
     }
 
-    private func isRelevantPhoneNumberUpdate(_ object: NSManagedObject) -> Bool {
-        guard isPhoneNumber(object) else { return false }
-        let changedKeys = object.changedValuesForCurrentEvent().keys
-        return changedKeys.contains(#keyPath(PhoneNumber.title))
-            || changedKeys.contains(#keyPath(PhoneNumber.isRemoved))
-    }
-
-    private struct Changes {
-        let inserted: Set<NSManagedObject>
-        let updated: Set<NSManagedObject>
-
-        init(_ notification: NotificationCenter.Notifications.Element) {
-            inserted = notification.userInfo?[NSInsertedObjectsKey] as? Set<NSManagedObject> ?? []
-            updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> ?? []
+    private nonisolated func shouldReload(_ change: NSPersistentHistoryChange) -> Bool {
+        guard change.changedObjectID.entity.name == PhoneNumber.entity().name else { return false }
+        switch change.changeType {
+        case .insert:
+            return true
+        case .update:
+            let updatedPropertyNames = (change.updatedProperties ?? []).lazy.map(\.name)
+            return updatedPropertyNames.contains(#keyPath(PhoneNumber.title))
+                || updatedPropertyNames.contains(#keyPath(PhoneNumber.isRemoved))
+        default:
+            return false
         }
+    }
+
+    private func makeNewBackgroundContext() -> NSManagedObjectContext {
+        let backgroundContext = contextProvider.makeNewBackgroundContext()
+        backgroundContext.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
+        backgroundContext.undoManager = nil
+        return backgroundContext
     }
 }
