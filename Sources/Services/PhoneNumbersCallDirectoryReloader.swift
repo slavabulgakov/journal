@@ -18,7 +18,7 @@ final class PhoneNumbersCallDirectoryReloader {
         timestampManager.registerKey(Self.timestampKey)
         schedulePersistentHistoryProcessing()
         persistentStoreRemoteChangeTask = Task { [weak self] in
-            for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange).map({ _ in () }) {
+            for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange) {
                 guard let self else { continue }
                 self.schedulePersistentHistoryProcessing()
             }
