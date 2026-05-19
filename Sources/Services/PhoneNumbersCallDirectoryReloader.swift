@@ -46,12 +46,9 @@ final class PhoneNumbersCallDirectoryReloader {
     }
 
     private func shouldReload(for changes: Changes) -> Bool {
-        for objects in [changes.inserted, changes.updated, changes.refreshed, changes.deleted] {
-            if objects.contains(where: isPhoneNumber) {
-                return true
-            }
-        }
-        return false
+        [changes.inserted, changes.updated, changes.refreshed, changes.deleted]
+            .lazy
+            .contains(where: { $0.contains(where: isPhoneNumber) })
     }
 
     private func isPhoneNumber(_ object: NSManagedObject) -> Bool {
