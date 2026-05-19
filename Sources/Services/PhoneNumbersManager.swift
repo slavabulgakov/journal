@@ -22,13 +22,12 @@ final class PhoneNumbersManager {
         let backgroundContext = contextProvider.makeNewBackgroundContext()
         backgroundContext.perform {
             do throws(JournalError) {
-                var hasPhoneNumbersChanged = false
                 if !deletedNumbers.isEmpty {
                     let phoneNumbers = try Self.fetch(numbers: numbers, createMissing: false, in: backgroundContext)
                     for phoneNumber in phoneNumbers {
                         var notes = phoneNumber.notes
                         notes.removeAll(where: { $0.id == phoneNumberNote.id })
-                        hasPhoneNumbersChanged = hasPhoneNumbersChanged || phoneNumber.updateNotes(notes)
+                        _ = phoneNumber.updateNotes(notes)
                     }
                 }
                 if !numbers.isEmpty {
@@ -37,13 +36,10 @@ final class PhoneNumbersManager {
                         var notes = phoneNumber.notes
                         notes.removeAll(where: { $0.id == phoneNumberNote.id })
                         notes.append(phoneNumberNote)
-                        hasPhoneNumbersChanged = hasPhoneNumbersChanged || phoneNumber.updateNotes(notes)
+                        _ = phoneNumber.updateNotes(notes)
                     }
                 }
                 try backgroundContext.journal.save()
-                if hasPhoneNumbersChanged {
-                    CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: "com.slavabulgakov.fild.CallDirectoryExtension")
-                }
             } catch {
                 backgroundContext.rollback()
                 log(error)
@@ -75,5 +71,69 @@ final class PhoneNumbersManager {
             }
         }
         return phoneNumbers
+    }
+}
+
+@MainActor
+final class PhoneNumbersCallDirectoryReloader {
+    private let viewContext: NSManagedObjectContext
+    private var managedObjectContextObjectsDidChangeTask: Task<Void, Never>?
+    private var debouncerTask: Task<Void, Never>?
+
+    init(contextProvider: ContextProvider) {
+        viewContext = contextProvider.viewContext
+        let viewContext = self.viewContext
+        managedObjectContextObjectsDidChangeTask = Task { @MainActor [weak self] in
+            for await changes in NotificationCenter.default
+                .notifications(named: .NSManagedObjectContextObjectsDidChange, object: viewContext)
+                .map(Changes.init) {
+                guard let self, self.shouldReload(for: changes) else { continue }
+                self.debounce(delay: .milliseconds(500)) {
+                    CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Self.extensionIdentifier)
+                }
+            }
+        }
+    }
+
+    deinit {
+        managedObjectContextObjectsDidChangeTask?.cancel()
+        debouncerTask?.cancel()
+    }
+
+    private func debounce(delay: Duration, action: @escaping @MainActor () -> Void) {
+        debouncerTask?.cancel()
+        debouncerTask = Task { @MainActor in
+            try? await Task.sleep(for: delay)
+            guard !Task.isCancelled else { return }
+            action()
+        }
+    }
+
+    private func shouldReload(for changes: Changes) -> Bool {
+        let changedObjects = changes.inserted
+            .union(changes.updated)
+            .union(changes.refreshed)
+            .union(changes.deleted)
+        return changedObjects.contains(where: isPhoneNumber)
+    }
+
+    private func isPhoneNumber(_ object: NSManagedObject) -> Bool {
+        object.entity.name == PhoneNumber.entity().name
+    }
+
+    private static let extensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
+
+    private struct Changes {
+        let inserted: Set<NSManagedObject>
+        let updated: Set<NSManagedObject>
+        let refreshed: Set<NSManagedObject>
+        let deleted: Set<NSManagedObject>
+
+        init(_ notification: NotificationCenter.Notifications.Element) {
+            inserted = notification.userInfo?[NSInsertedObjectsKey] as? Set<NSManagedObject> ?? []
+            updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> ?? []
+            refreshed = notification.userInfo?[NSRefreshedObjectsKey] as? Set<NSManagedObject> ?? []
+            deleted = notification.userInfo?[NSDeletedObjectsKey] as? Set<NSManagedObject> ?? []
+        }
     }
 }
