@@ -26,6 +26,8 @@ struct MainModule: Module {
 
         sm.register { _ in TransformConfigHolder() }
         sm.register { _ in SyncMonitor() }
-        sm.register { locator in locator.make(factory: PhoneNumbersManager.init) }
+
+        let phoneNumbersManager = sm.make(factory: PhoneNumbersManager.init)
+        sm.register(service: phoneNumbersManager)
     }
 }

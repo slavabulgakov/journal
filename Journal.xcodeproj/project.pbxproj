@@ -214,6 +214,8 @@
 		DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */; };
 		DE6A50442F6450A400ED44B2 /* Collection+safe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6A50432F6450A400ED44B2 /* Collection+safe.swift */; };
 		DE6A50452F6450A400ED44B2 /* Collection+safe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6A50432F6450A400ED44B2 /* Collection+safe.swift */; };
+		DE6D7E612FBDB3760075561A /* Debounce.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6D7E602FBDB3760075561A /* Debounce.swift */; };
+		DE6D7E622FBDB3760075561A /* Debounce.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6D7E602FBDB3760075561A /* Debounce.swift */; };
 		DE730A112B4D13E3009EA7B3 /* JournalFileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */; };
 		DE730A132B4D3245009EA7B3 /* PersistentContainerProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A122B4D3245009EA7B3 /* PersistentContainerProvider.swift */; };
 		DE730A152B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */; };
@@ -565,6 +567,7 @@
 		DE6534E92DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImportFieldsViewModel+EntityListener.swift"; sourceTree = "<group>"; };
 		DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ErrorAlert.swift"; sourceTree = "<group>"; };
 		DE6A50432F6450A400ED44B2 /* Collection+safe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collection+safe.swift"; sourceTree = "<group>"; };
+		DE6D7E602FBDB3760075561A /* Debounce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Debounce.swift; sourceTree = "<group>"; };
 		DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalFileManager.swift; sourceTree = "<group>"; };
 		DE730A122B4D3245009EA7B3 /* PersistentContainerProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentContainerProvider.swift; sourceTree = "<group>"; };
 		DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectModel+fetchDuplicatableEntities.swift"; sourceTree = "<group>"; };
@@ -783,6 +786,7 @@
 		76B614582A0FE102002DC470 /* Util */ = {
 			isa = PBXGroup;
 			children = (
+				DE6D7E602FBDB3760075561A /* Debounce.swift */,
 				DEA2B6F82F975CC100146086 /* UIView+makeSnapshot.swift */,
 				DEA01C912F73CC1D0015B7E5 /* EntityID.swift */,
 				DE6A50432F6450A400ED44B2 /* Collection+safe.swift */,
@@ -1674,6 +1678,7 @@
 				DE5AD4BF2BA5CD8F000CE14E /* NoteViewCoordinator.swift in Sources */,
 				DE2713C32BFB3C1900C378DD /* NoteViewModel+EditNoteViewModel.swift in Sources */,
 				DEA438212D0486AB00220030 /* ListViewSwipeAction.swift in Sources */,
+				DE6D7E622FBDB3760075561A /* Debounce.swift in Sources */,
 				DED1FC3E2F57438B00004B5D /* TextEditorView.swift in Sources */,
 				DE22433B2C4064C3007AB5FC /* String+RemoveFirstSubstring.swift in Sources */,
 				DED08EFC2A34A0E4004A4177 /* TextInput.swift in Sources */,
@@ -1898,6 +1903,7 @@
 				DE0434542E67564600073CCA /* String+matches.swift in Sources */,
 				DEF4430C2E9D616A003E95AA /* NotesListViewModel.swift in Sources */,
 				DE3D43E72E059EDF00A34A43 /* ImportContentContainerCoordinator.swift in Sources */,
+				DE6D7E612FBDB3760075561A /* Debounce.swift in Sources */,
 				DE2EDD582EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,
 				DEE4A04D2FB2225500DFCE72 /* PhoneNumber.swift in Sources */,
 				DEA2F7322DCE75D500D9C01F /* TextRequest.swift in Sources */,

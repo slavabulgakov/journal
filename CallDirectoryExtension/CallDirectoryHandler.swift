@@ -23,13 +23,13 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
         nonisolated(unsafe) let unsafeContext = context
         let managedObjectContext = makeBackgroundContext()
         managedObjectContext.perform {
-            let baseTimestampKey = "CallDirectoryHandler.lastHistoryToken"
             let timestampManager = TimestampManager()
-            timestampManager.registerKey(baseTimestampKey)
+            let timestampKey = Constants.lastHandledPhoneNumberTimestampKey
+            timestampManager.registerKey(timestampKey)
 
             do throws(JournalError) {
                 if unsafeContext.isIncremental {
-                    let lastTimestamp = timestampManager.lastTimestamp(for: baseTimestampKey) ?? .distantPast
+                    let lastTimestamp = timestampManager.lastTimestamp(for: timestampKey) ?? .distantPast
                     try Self.addIncrementalIdentificationPhoneNumbers(
                         to: unsafeContext,
                         managedObjectContext: managedObjectContext,
@@ -48,7 +48,7 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
                 }
 
                 // Record the most-recently loaded set of identification entries in data store for the next incremental load...
-                timestampManager.updateLastTimestamp(for: baseTimestampKey, to: .now)
+                timestampManager.updateLastTimestamp(for: timestampKey, to: .now)
             } catch {
                 log(error)
             }
