@@ -25,7 +25,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 var oldFields = [Field]()
                 do throws(JournalError) {
                     if let data = oldValues[#keyPath(Note.data)] as? Data {
-                        oldFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: data))
+                        oldFields = try JSONDecoder().journal.decode([Field].self, from: data)
                     }
                     self?.updatePhoneNumbers(from: note, oldFields: oldFields)
                 } catch {
@@ -43,7 +43,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
         let isDeleted = note.deletedByUser != nil
         let newFields: [Field]
         do throws(JournalError) {
-            newFields = try note.fields
+            newFields = try JSONDecoder().journal.decode([Field].self, from: note.data)
         } catch {
             log(error)
             return

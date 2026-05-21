@@ -27,7 +27,7 @@ extension NoteViewModel {
         var output: Data {
             get throws(JournalError) {
                 let fields = try fields.map(makeField)
-                return try JournalError.wrap(JSONEncoder().encode(fields))
+                return try JSONEncoder().journal.encode(fields)
             }
         }
 
@@ -53,7 +53,7 @@ extension NoteViewModel {
                     fields = []
                     return
                 }
-                let fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input))
+                let fields = try JSONDecoder().journal.decode([Field].self, from: input)
                 let keys = fetchKeys(for: fields)
                 let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
                 let customFieldDefinitions: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.customFieldDefinitionNames, keyPath: \CustomFieldDefinition.normalizedName)

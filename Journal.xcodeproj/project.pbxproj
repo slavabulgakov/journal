@@ -220,6 +220,10 @@
 		DE6D7E652FBF14540075561A /* AutoCancel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6D7E632FBF14540075561A /* AutoCancel.swift */; };
 		DE6D7E672FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6D7E662FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift */; };
 		DE6D7E682FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6D7E662FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift */; };
+		DE6D7E6A2FBF33100075561A /* JSONDecoder+journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6D7E692FBF33100075561A /* JSONDecoder+journal.swift */; };
+		DE6D7E6B2FBF33100075561A /* JSONDecoder+journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6D7E692FBF33100075561A /* JSONDecoder+journal.swift */; };
+		DE6D7E6D2FBF33B80075561A /* JSONEncoder+journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6D7E6C2FBF33B80075561A /* JSONEncoder+journal.swift */; };
+		DE6D7E6E2FBF33B80075561A /* JSONEncoder+journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6D7E6C2FBF33B80075561A /* JSONEncoder+journal.swift */; };
 		DE730A112B4D13E3009EA7B3 /* JournalFileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */; };
 		DE730A132B4D3245009EA7B3 /* PersistentContainerProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A122B4D3245009EA7B3 /* PersistentContainerProvider.swift */; };
 		DE730A152B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */; };
@@ -574,6 +578,8 @@
 		DE6D7E602FBDB3760075561A /* Debounce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Debounce.swift; sourceTree = "<group>"; };
 		DE6D7E632FBF14540075561A /* AutoCancel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoCancel.swift; sourceTree = "<group>"; };
 		DE6D7E662FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPhoneNumbersCallDirectoryReloader.swift; sourceTree = "<group>"; };
+		DE6D7E692FBF33100075561A /* JSONDecoder+journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JSONDecoder+journal.swift"; sourceTree = "<group>"; };
+		DE6D7E6C2FBF33B80075561A /* JSONEncoder+journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "JSONEncoder+journal.swift"; sourceTree = "<group>"; };
 		DE730A102B4D13E3009EA7B3 /* JournalFileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalFileManager.swift; sourceTree = "<group>"; };
 		DE730A122B4D3245009EA7B3 /* PersistentContainerProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentContainerProvider.swift; sourceTree = "<group>"; };
 		DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectModel+fetchDuplicatableEntities.swift"; sourceTree = "<group>"; };
@@ -1175,6 +1181,8 @@
 				DE79BD152C4BF6660008B98B /* NSNotification.Name+Extension.swift */,
 				DEC5C8662E71620100C655CB /* NSPersistentContainer+loadPersistentStores.swift */,
 				DE46E1742F02D2DC005BA3BD /* Date.FormatStyle+full.swift */,
+				DE6D7E692FBF33100075561A /* JSONDecoder+journal.swift */,
+				DE6D7E6C2FBF33B80075561A /* JSONEncoder+journal.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -1813,6 +1821,7 @@
 				76DE5C5B29C232A200923F0D /* FieldView.swift in Sources */,
 				DEA2FF562D70534500ED593A /* DataSyncer.swift in Sources */,
 				DE0F80F22EBA278F00B5A375 /* RootCoordinator.swift in Sources */,
+				DE6D7E6E2FBF33B80075561A /* JSONEncoder+journal.swift in Sources */,
 				DE2EDD592EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,
 				DE2713B92BF9F54400C378DD /* NoteStrategy.swift in Sources */,
 				DE2713CA2BFB3CBA00C378DD /* NoteView+ViewNoteView.swift in Sources */,
@@ -1837,6 +1846,7 @@
 				DE2713B72BF9D31B00C378DD /* NoteViewModel+OpenNoteStrategy.swift in Sources */,
 				DEA2B6F72F96863C00146086 /* FeedbackScreenConfig.swift in Sources */,
 				7697911329E2EB32004A9BEC /* CustomFieldDefinitionViewModel+ActionListItem.swift in Sources */,
+				DE6D7E6A2FBF33100075561A /* JSONDecoder+journal.swift in Sources */,
 				DE2F4B292DC55793002235BD /* TransformViewCoordinator.swift in Sources */,
 				DE2F4B1D2DC5048B002235BD /* BaseModalCoordinator.swift in Sources */,
 				DECC235E2EB3D04800DC4129 /* GoogleConsentWebScreen.swift in Sources */,
@@ -1928,6 +1938,7 @@
 				DE79BCD92C4BDDCA0008B98B /* Optional.swift in Sources */,
 				DEE9F8092E8E520D007137D4 /* PickedFolder.swift in Sources */,
 				DE33180E2E25810200E57821 /* PickedNote.swift in Sources */,
+				DE6D7E6D2FBF33B80075561A /* JSONEncoder+journal.swift in Sources */,
 				DE040C872DEDB12400BD99F3 /* CustomFieldDefinitionViewModel+ActionListItem.swift in Sources */,
 				DE6D7E642FBF14540075561A /* AutoCancel.swift in Sources */,
 				DECC4D242E1AF6B200378D01 /* FoldersListScreenCoordinator.swift in Sources */,
@@ -1979,6 +1990,7 @@
 				DE040C862DEDB11300BD99F3 /* KeyboardPickerViewModel.swift in Sources */,
 				DEB4A6B72CAEA99900B66184 /* DebugPerfomanceView.swift in Sources */,
 				DE79BCCF2C4BDD3F0008B98B /* DuplicatesEliminator.swift in Sources */,
+				DE6D7E6B2FBF33100075561A /* JSONDecoder+journal.swift in Sources */,
 				DE6D7E682FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift in Sources */,
 				DED6EF372EBE5F930036BE60 /* SearchNotesModifierModel.swift in Sources */,
 				DE6336BA2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */,

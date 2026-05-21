@@ -39,7 +39,7 @@ struct DebugDuplicationView: View {
         for index in 0 ..< notesMaxNumber {
             let title = makeTitle(index, max: notesMaxNumber)
             let note = Note.insert(into: viewContext, folder: nil)
-            let data = try! JournalError.wrap(JSONEncoder().encode([Field(id: UUID(), title: "Text", kind: .text(title))]))
+            let data = try! JSONEncoder().journal.encode([Field(id: UUID(), title: "Text", kind: .text(title))])
             try! note.change(data: data)
             notes.append(note)
         }

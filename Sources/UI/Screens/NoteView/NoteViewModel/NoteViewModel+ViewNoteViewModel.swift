@@ -16,7 +16,7 @@ extension NoteViewModel {
         var output: Data {
             get throws(JournalError) {
                 let fields = try fields.map(makeField)
-                return try JournalError.wrap(JSONEncoder().encode(fields))
+                return try JSONEncoder().journal.encode(fields)
             }
         }
         private var created: Date
@@ -34,7 +34,7 @@ extension NoteViewModel {
 
         func loadFields() {
             run { () throws(JournalError) in
-                fields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: input)).map({ FieldViewModel($0, viewContext: viewContext, showFile: coordinator.showFile) })
+                fields = try JSONDecoder().journal.decode([Field].self, from: input).map({ FieldViewModel($0, viewContext: viewContext, showFile: coordinator.showFile) })
             }
         }
 
