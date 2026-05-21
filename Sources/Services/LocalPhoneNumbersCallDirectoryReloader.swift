@@ -72,7 +72,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
         }
         let backgroundContext = contextProvider.makeNewBackgroundContext()
         do throws(JournalError) {
-            try await backgroundContext.journal.perform { () throws(JournalError) in
+            try backgroundContext.journal.performAndWait { () throws(JournalError) in
                 var hasPhoneNumbersChanged = false
                 if !deleteNoteNumbers.isEmpty {
                     let phoneNumbers = try Self.fetch(numbers: deleteNoteNumbers, createMissing: false, in: backgroundContext)
