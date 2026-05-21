@@ -7,12 +7,15 @@ actor PhoneNumbersManager {
     private static let callExtensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
     private var persistentStoreRemoteChangeTask: Task<Void, Never>?
     private var debouncerTask: Task<Void, Never>?
+    // periphery:ignore
+    private var managedObjectContextObjectsDidChangeCancellable: AutoCancel?
 
     init(contextProvider: ContextProvider, timestampManager: TimestampManager) {
         self.contextProvider = contextProvider
         self.timestampManager = timestampManager
         Task(priority: .background) {
-            await subscribe()
+            await subscribeOnCloudKitNotifications()
+            await subscribeOnLocalNotifications()
         }
     }
 
@@ -21,7 +24,7 @@ actor PhoneNumbersManager {
         debouncerTask?.cancel()
     }
 
-    private func subscribe() {
+    private func subscribeOnCloudKitNotifications() {
         persistentStoreRemoteChangeTask = Task(priority: .background) { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .NSPersistentStoreRemoteChange) {
                 guard let self else { continue }
@@ -71,8 +74,9 @@ actor PhoneNumbersManager {
         }
     }
 
-    nonisolated func updatePhoneNumbers(from note: Note, oldFields: [Field]) {
+    private nonisolated func updatePhoneNumbers(from note: Note, oldFields: [Field]) {
         let phoneNumberNote = PhoneNumber.Note(id: note.id, title: note.title)
+        let isDeleted = note.deletedByUser != nil
         let newFields: [Field]
         do throws(JournalError) {
             newFields = try note.fields
@@ -81,27 +85,41 @@ actor PhoneNumbersManager {
             return
         }
         Task(priority: .background) {
-            await self.updatePhoneNumbers(note: phoneNumberNote, newFields: newFields, oldFields: oldFields)
+            await self.updatePhoneNumbers(
+                from: phoneNumberNote,
+                newFields: newFields,
+                oldFields: oldFields,
+                isNoteDeleted: isDeleted
+            )
         }
     }
 
-    private func updatePhoneNumbers(note: PhoneNumber.Note, newFields: [Field], oldFields: [Field]) async {
-        let numbers = Set(phoneNumbers(for: newFields))
-        let deletedNumbers = Set(phoneNumbers(for: oldFields)).subtracting(numbers)
+    private func updatePhoneNumbers(from note: PhoneNumber.Note, newFields: [Field], oldFields: [Field], isNoteDeleted: Bool) async {
+        let newNumbers = Set(phoneNumbers(for: newFields))
+        let oldNumbers = Set(phoneNumbers(for: oldFields))
+        let updateNoteNumbers: Set<Int64>
+        let deleteNoteNumbers: Set<Int64>
+        if isNoteDeleted {
+            updateNoteNumbers = []
+            deleteNoteNumbers = newNumbers.union(oldNumbers)
+        } else {
+            updateNoteNumbers = newNumbers
+            deleteNoteNumbers = oldNumbers.subtracting(newNumbers)
+        }
         let backgroundContext = contextProvider.makeNewBackgroundContext()
         do throws(JournalError) {
             try await backgroundContext.journal.perform { () throws(JournalError) in
                 var hasPhoneNumbersChanged = false
-                if !deletedNumbers.isEmpty {
-                    let phoneNumbers = try Self.fetch(numbers: deletedNumbers, createMissing: false, in: backgroundContext)
+                if !deleteNoteNumbers.isEmpty {
+                    let phoneNumbers = try Self.fetch(numbers: deleteNoteNumbers, createMissing: false, in: backgroundContext)
                     for phoneNumber in phoneNumbers {
                         var notes = phoneNumber.notes
                         notes.removeAll(where: { $0.id == note.id })
                         hasPhoneNumbersChanged = phoneNumber.updateNotes(notes) || hasPhoneNumbersChanged
                     }
                 }
-                if !numbers.isEmpty {
-                    let phoneNumbers = try Self.fetch(numbers: numbers, createMissing: true, in: backgroundContext)
+                if !updateNoteNumbers.isEmpty {
+                    let phoneNumbers = try Self.fetch(numbers: updateNoteNumbers, createMissing: true, in: backgroundContext)
                     for phoneNumber in phoneNumbers {
                         var notes = phoneNumber.notes
                         notes.removeAll(where: { $0.id == note.id })
@@ -155,5 +173,30 @@ actor PhoneNumbersManager {
             }
         }
         return phoneNumbers
+    }
+
+    private func subscribeOnLocalNotifications() {
+        let viewContext = contextProvider.viewContext
+        let nc = NotificationCenter.default
+        let token = nc.addObserver(forName: .NSManagedObjectContextObjectsDidChange, object: viewContext, queue: .main) { [weak self] notification in
+            let inserted = notification.userInfo?[NSInsertedObjectsKey] as? Set<NSManagedObject> ?? []
+            let updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> ?? []
+            for object in inserted.union(updated) {
+                guard let note = object as? Note else { continue }
+                let oldValues = note.changedValuesForCurrentEvent()
+                var oldFields = [Field]()
+                do throws(JournalError) {
+                    if let data = oldValues[#keyPath(Note.data)] as? Data {
+                        oldFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: data))
+                    }
+                    self?.updatePhoneNumbers(from: note, oldFields: oldFields)
+                } catch {
+                    log(error)
+                }
+            }
+        }
+        managedObjectContextObjectsDidChangeCancellable = AutoCancel(onCancel: {
+            nc.removeObserver(token)
+        })
     }
 }
