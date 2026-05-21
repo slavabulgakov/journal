@@ -72,6 +72,7 @@ actor CloudKitPhoneNumbersCallDirectoryReloader {
 
     private static func reloadExtension() {
         CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier) { error in
+            guard let error else { return }
             log(JournalError.unexpected(originalError: error))
         }
     }
