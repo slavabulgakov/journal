@@ -8,7 +8,7 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
         var title: String
 
         init(_ dictionary: NSDictionary) throws(JournalError) {
-            guard let number = dictionary["number"] as? Int64, let title = dictionary["title"] as? String else {
+            guard let number = dictionary[#keyPath(PhoneNumber.number)] as? Int64, let title = dictionary[#keyPath(PhoneNumber.title)] as? String else {
                 throw JournalError.unexpected()
             }
             self.number = number
