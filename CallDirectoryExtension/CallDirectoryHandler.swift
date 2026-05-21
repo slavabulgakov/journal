@@ -23,6 +23,7 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
         nonisolated(unsafe) let unsafeContext = context
         let managedObjectContext = makeBackgroundContext()
         managedObjectContext.perform {
+            let requestStart = Date()
             let timestampManager = TimestampManager()
             let timestampKey = Constants.lastHandledPhoneNumberTimestampKey
             timestampManager.registerKey(timestampKey)
@@ -48,7 +49,7 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
                 }
 
                 // Record the most-recently loaded set of identification entries in data store for the next incremental load...
-                timestampManager.updateLastTimestamp(for: timestampKey, to: .now)
+                timestampManager.updateLastTimestamp(for: timestampKey, to: requestStart)
             } catch {
                 log(error)
             }
