@@ -74,8 +74,9 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
         // consider only loading a subset of numbers at a given time and using autorelease pool(s) to release objects allocated during each batch of numbers which are loaded.
         //
         // Numbers must be provided in numerically ascending order.
-        let request = PhoneNumber.makeDictionaryDistinctBaseFetchRequest(
+        let request = PhoneNumber.makeDictionaryDistinctFetchRequest(
             propertiesToFetch: [#keyPath(PhoneNumber.number), #keyPath(PhoneNumber.title)],
+            sortDescriptors: [.init(key: #keyPath(PhoneNumber.number), ascending: true)],
             predicates: [.init(format: "%K == false", #keyPath(PhoneNumber.isRemoved))])
         let phoneNumbers = try managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init)
         for phoneNumber in phoneNumbers {
@@ -90,12 +91,14 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
     ) throws(JournalError) {
         // Retrieve any changes to the set of phone numbers to identify (and their identification labels) from data store. For optimal performance and memory usage when there are many phone numbers,
         // consider only loading a subset of numbers at a given time and using autorelease pool(s) to release objects allocated during each batch of numbers which are loaded.
-        let request = PhoneNumber.makeDictionaryDistinctBaseFetchRequest(
+        let request = PhoneNumber.makeDictionaryDistinctFetchRequest(
             propertiesToFetch: [#keyPath(PhoneNumber.number), #keyPath(PhoneNumber.title)],
+            sortDescriptors: [.init(key: #keyPath(PhoneNumber.number), ascending: true)],
             predicates: [
                 .init(format: "%K > %@", #keyPath(PhoneNumber.edited), lastTimestamp as CVarArg),
                 .init(format: "%K == false", #keyPath(PhoneNumber.isRemoved))
-            ])
+            ]
+        )
 
         let phoneNumbers = try managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init)
         for phoneNumber in phoneNumbers {

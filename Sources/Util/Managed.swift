@@ -56,9 +56,9 @@ extension Managed {
         return request
     }
 
-    static func makeDictionaryDistinctBaseFetchRequest(propertiesToFetch: [Any], predicates: [NSPredicate]) -> NSFetchRequest<NSDictionary> {
+    static func makeDictionaryDistinctFetchRequest(propertiesToFetch: [Any], sortDescriptors: [NSSortDescriptor], predicates: [NSPredicate]) -> NSFetchRequest<NSDictionary> {
         let request = NSFetchRequest<NSDictionary>(entityName: String(describing: self))
-        request.sortDescriptors = defaultSortDescriptors
+        request.sortDescriptors = sortDescriptors
         request.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
         request.returnsDistinctResults = true
         request.propertiesToFetch = propertiesToFetch
