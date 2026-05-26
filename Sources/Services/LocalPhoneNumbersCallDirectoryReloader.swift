@@ -30,14 +30,13 @@ actor LocalPhoneNumbersCallDirectoryReloader {
             let notes = changes.allObjects.compactMap({ $0 as? Note })
             for note in notes {
                 let oldValues = note.changedValuesForCurrentEvent()
-                var oldFields = [Field]()
                 do throws(JournalError) {
-                    if let data = oldValues[#keyPath(Note.data)] as? Data {
-                        oldFields = try JSONDecoder().journal.decode([Field].self, from: data)
+                    guard let data = oldValues[#keyPath(Note.data)] as? Data else {
+                        throw JournalError.unexpected()
                     }
                     let noteID = note.id
                     Task(priority: .background) {
-                        await cacheOldFields(oldFields, noteID: noteID)
+                        try await cacheOldFields(data, noteID: noteID)
                     }
                 } catch {
                     log(error)
@@ -49,9 +48,9 @@ actor LocalPhoneNumbersCallDirectoryReloader {
         })
     }
 
-    private func cacheOldFields(_ oldFields: [Field], noteID: UUID) {
+    private func cacheOldFields(_ data: Data, noteID: UUID) throws(JournalError) {
         guard noteOldFields[noteID] == nil else { return }
-        noteOldFields[noteID] = oldFields
+        noteOldFields[noteID] = try JSONDecoder().journal.decode([Field].self, from: data)
     }
 
     private func subscribeOnManagedObjectContextDidSave() {
