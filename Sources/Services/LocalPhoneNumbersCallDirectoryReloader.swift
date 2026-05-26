@@ -73,28 +73,23 @@ actor LocalPhoneNumbersCallDirectoryReloader {
     }
 
     private nonisolated func updatePhoneNumbers(from note: Note) {
-        let noteID = note.id
+        let data = note.data
         let phoneNumberNote = PhoneNumber.Note(id: note.id, title: note.title)
         let isDeleted = note.deletedByUser != nil
+        Task(priority: .background) {
+            await self.updatePhoneNumbers(from: phoneNumberNote, data: data, isNoteDeleted: isDeleted)
+        }
+    }
+
+    private func updatePhoneNumbers(from note: PhoneNumber.Note, data: Data, isNoteDeleted: Bool) {
         let newFields: [Field]
         do throws(JournalError) {
-            newFields = try JSONDecoder().journal.decode([Field].self, from: note.data)
+            newFields = try JSONDecoder().journal.decode([Field].self, from: data)
         } catch {
             log(error)
             return
         }
-        Task(priority: .background) {
-            await self.updatePhoneNumbers(
-                from: phoneNumberNote,
-                newFields: newFields,
-                isNoteDeleted: isDeleted,
-                noteID: noteID
-            )
-        }
-    }
-
-    private func updatePhoneNumbers(from note: PhoneNumber.Note, newFields: [Field], isNoteDeleted: Bool, noteID: UUID) {
-        guard let oldFields = noteOldFields.removeValue(forKey: noteID) else { return }
+        guard let oldFields = noteOldFields.removeValue(forKey: note.id) else { return }
         let newNumbers = Set(phoneNumbers(for: newFields))
         let oldNumbers = Set(phoneNumbers(for: oldFields))
         let updateNoteNumbers: Set<Int64>
