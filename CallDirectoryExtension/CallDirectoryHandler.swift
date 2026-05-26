@@ -83,9 +83,11 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
         let request = PhoneNumber.makeBaseFetchRequest([
             .init(format: "%K == false", #keyPath(PhoneNumber.isRemoved))
         ])
-        let phoneNumbers = try Set(managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init))
-        for phoneNumber in phoneNumbers {
+        let phoneNumbers = try managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init)
+        var addedNumbers: Set<Int64> = []
+        for phoneNumber in phoneNumbers where !addedNumbers.contains(phoneNumber.number) {
             context.addIdentificationEntry(withNextSequentialPhoneNumber: phoneNumber.number, label: phoneNumber.title)
+            addedNumbers.insert(phoneNumber.number)
         }
     }
 
@@ -100,10 +102,12 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
             .init(format: "%K > %@", #keyPath(PhoneNumber.edited), lastTimestamp as CVarArg),
             .init(format: "%K == false", #keyPath(PhoneNumber.isRemoved))
         ])
-        let phoneNumbers = try Set(managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init))
-        for phoneNumber in phoneNumbers {
+        let phoneNumbers = try managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init)
+        var addedNumbers: Set<Int64> = []
+        for phoneNumber in phoneNumbers where !addedNumbers.contains(phoneNumber.number) {
             context.removeIdentificationEntry(withPhoneNumber: phoneNumber.number)
             context.addIdentificationEntry(withNextSequentialPhoneNumber: phoneNumber.number, label: phoneNumber.title)
+            addedNumbers.insert(phoneNumber.number)
         }
     }
 
