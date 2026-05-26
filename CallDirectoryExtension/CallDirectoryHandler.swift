@@ -3,16 +3,21 @@ import Sentry
 import CoreData
 
 class CallDirectoryHandler: CXCallDirectoryProvider {
-    struct PhoneNumberDTO {
+    struct PhoneNumberDTO: Hashable {
         var number: Int64
         var title: String
 
-        init(_ dictionary: NSDictionary) throws(JournalError) {
-            guard let number = dictionary[#keyPath(PhoneNumber.number)] as? Int64, let title = dictionary[#keyPath(PhoneNumber.title)] as? String else {
-                throw JournalError.unexpected()
-            }
-            self.number = number
-            self.title = title
+        init(_ phoneNumber: PhoneNumber) {
+            self.number = phoneNumber.number
+            self.title = phoneNumber.title
+        }
+
+        func hash(into hasher: inout Hasher) {
+            hasher.combine(number)
+        }
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.number == rhs.number
         }
     }
 
@@ -75,11 +80,10 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
         // consider only loading a subset of numbers at a given time and using autorelease pool(s) to release objects allocated during each batch of numbers which are loaded.
         //
         // Numbers must be provided in numerically ascending order.
-        let request = PhoneNumber.makeDictionaryDistinctFetchRequest(
-            propertiesToFetch: [#keyPath(PhoneNumber.number), #keyPath(PhoneNumber.title)],
-            sortDescriptors: [.init(key: #keyPath(PhoneNumber.number), ascending: true)],
-            predicates: [.init(format: "%K == false", #keyPath(PhoneNumber.isRemoved))])
-        let phoneNumbers = try managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init)
+        let request = PhoneNumber.makeBaseFetchRequest([
+            .init(format: "%K == false", #keyPath(PhoneNumber.isRemoved))
+        ])
+        let phoneNumbers = try Set(managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init))
         for phoneNumber in phoneNumbers {
             context.addIdentificationEntry(withNextSequentialPhoneNumber: phoneNumber.number, label: phoneNumber.title)
         }
@@ -92,16 +96,11 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
     ) throws(JournalError) {
         // Retrieve any changes to the set of phone numbers to identify (and their identification labels) from data store. For optimal performance and memory usage when there are many phone numbers,
         // consider only loading a subset of numbers at a given time and using autorelease pool(s) to release objects allocated during each batch of numbers which are loaded.
-        let request = PhoneNumber.makeDictionaryDistinctFetchRequest(
-            propertiesToFetch: [#keyPath(PhoneNumber.number), #keyPath(PhoneNumber.title)],
-            sortDescriptors: [.init(key: #keyPath(PhoneNumber.number), ascending: true)],
-            predicates: [
-                .init(format: "%K > %@", #keyPath(PhoneNumber.edited), lastTimestamp as CVarArg),
-                .init(format: "%K == false", #keyPath(PhoneNumber.isRemoved))
-            ]
-        )
-
-        let phoneNumbers = try managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init)
+        let request = PhoneNumber.makeBaseFetchRequest([
+            .init(format: "%K > %@", #keyPath(PhoneNumber.edited), lastTimestamp as CVarArg),
+            .init(format: "%K == false", #keyPath(PhoneNumber.isRemoved))
+        ])
+        let phoneNumbers = try Set(managedObjectContext.journal.fetch(request).map(PhoneNumberDTO.init))
         for phoneNumber in phoneNumbers {
             context.removeIdentificationEntry(withPhoneNumber: phoneNumber.number)
             context.addIdentificationEntry(withNextSequentialPhoneNumber: phoneNumber.number, label: phoneNumber.title)
