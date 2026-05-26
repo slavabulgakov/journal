@@ -11,19 +11,27 @@ final class PhoneNumber: NSManagedObject, Managed {
         ]
     }
     @NSManaged fileprivate(set) var edited: Date
-    @NSManaged fileprivate(set) var notesRaw: [[UUID: String]]
+    @NSManaged fileprivate(set) var notesRaw: [[String: String]]
     @NSManaged fileprivate(set) var number: Int64
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var isRemoved: Bool
 
     var notes: [Note] {
-        let result = notesRaw.compactMap(\.first).map(Note.init)
+        let result = notesRaw.compactMap { rawNote -> Note? in
+            guard
+                let (rawID, title) = rawNote.first,
+                let id = UUID(uuidString: rawID)
+            else {
+                return nil
+            }
+            return Note(id: id, title: title)
+        }
         assert2(notesRaw.count == result.count, "Some notes are missing")
         return result
     }
 
     func updateNotes(_ newValue: [PhoneNumber.Note]) -> Bool {
-        notesRaw = newValue.map({ [$0.id: $0.title] })
+        notesRaw = newValue.map({ [$0.id.uuidString: $0.title] })
         let newTitle = newValue.last?.title ?? ""
         if title != newTitle || isRemoved != newValue.isEmpty {
             title = newTitle
