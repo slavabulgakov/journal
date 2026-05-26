@@ -50,6 +50,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
     }
 
     private func cacheOldFields(_ oldFields: [Field], noteID: UUID) {
+        guard noteOldFields[noteID] == nil else { return }
         noteOldFields[noteID] = oldFields
     }
 
