@@ -101,8 +101,8 @@ actor LocalPhoneNumbersCallDirectoryReloader {
             updateNoteNumbers = newNumbers
             deleteNoteNumbers = oldNumbers.subtracting(newNumbers)
         }
-        do throws(JournalError) {
-            try backgroundContext.journal.performAndWait { () throws(JournalError) in
+        backgroundContext.performAndWait {
+            do throws(JournalError) {
                 var hasPhoneNumbersChanged = false
                 if !deleteNoteNumbers.isEmpty {
                     let phoneNumbers = try Self.fetch(numbers: deleteNoteNumbers, createMissing: false, in: backgroundContext)
@@ -125,10 +125,10 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 if hasPhoneNumbersChanged {
                     Self.reloadExtension()
                 }
+            } catch {
+                backgroundContext.rollback()
+                log(error)
             }
-        } catch {
-            backgroundContext.rollback()
-            log(error)
         }
     }
 
