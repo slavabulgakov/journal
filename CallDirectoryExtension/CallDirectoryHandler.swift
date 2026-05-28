@@ -26,7 +26,17 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
         context.delegate = self
 
         nonisolated(unsafe) let unsafeContext = context
-        let managedObjectContext = makeBackgroundContext()
+        let persistentContainer = NSPersistentContainer(name: Constants.dbName)
+        let description = NSPersistentStoreDescription(url: JournalFileManager().makeStoreURL())
+        description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
+        do throws(JournalError) {
+            try persistentContainer.loadPersistentStore(description)
+        } catch {
+            log(error)
+            unsafeContext.cancelRequest(withError: error)
+            return
+        }
+        let managedObjectContext = persistentContainer.newBackgroundContext()
         managedObjectContext.perform {
             let requestStart = Date()
             let timestampManager = TimestampManager()
@@ -60,16 +70,6 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
             }
             unsafeContext.completeRequest()
         }
-    }
-
-    private func makeBackgroundContext() -> NSManagedObjectContext {
-        let fileManager = JournalFileManager()
-        let persistentContainer = NSPersistentContainer(name: Constants.dbName)
-        let description = NSPersistentStoreDescription(url: fileManager.makeStoreURL())
-        description.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
-        persistentContainer.persistentStoreDescriptions = [description]
-        persistentContainer.loadPersistentStores()
-        return persistentContainer.newBackgroundContext()
     }
 
     private static func addAllIdentificationPhoneNumbers(
