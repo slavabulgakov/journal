@@ -20,4 +20,5 @@ periphery scan \
     --retain-swift-ui-previews \
     --project Journal.xcodeproj \
     --schemes Journal ShareExtension \
+    --schemes Journal CallDirectoryExtension \
     --format xcode | tee periphery_results.txt

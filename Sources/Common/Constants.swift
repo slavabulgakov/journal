@@ -19,6 +19,8 @@ enum Constants {
     static let cloudKitLastImportDateKey = "cloud_kit_last_import_date"
     static let lastRemoveDeduplicatedRecordsDateKey = "last_remove_deduplicated_records_date"
     static let isShakeToFeedbackEnabled = "is_shake_to_feedback_enabled"
+    static let lastHandledPhoneNumberTimestampKey = "CallDirectoryHandler.lastHandledPhoneNumberTimestamp"
+    static let callDirectoryExtensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
 }
 
 private func processEnvironmentVariable(for key: String) -> String? {

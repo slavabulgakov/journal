@@ -90,7 +90,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         run { () throws(JournalError) in
             let customFieldDefinition = try entity.unwrap()
             let transfer = TransferContainer(customFieldDefinition, systemInfo: SystemInfo())
-            let data = try JournalError.wrap(JSONEncoder().encode(transfer))
+            let data = try JSONEncoder().journal.encode(transfer)
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.name).fild")
             try JournalError.wrap(data.write(to: url))
             coordinator.shareFile(url)

@@ -24,8 +24,7 @@ final class PersistentContainerProvider {
     private func updateCreatedFields() throws(JournalError) {
         let container = NSPersistentContainer(name: Constants.dbName)
         let description = NSPersistentStoreDescription(url: fileManager.makeStoreURL())
-        container.persistentStoreDescriptions = [description]
-        container.loadPersistentStores()
+        try container.loadPersistentStore(description)
         let backgroundContext = container.newBackgroundContext(with: currentAuthor)
         try backgroundContext.journal.performAndWait { () throws(JournalError) in
             let duplicatableEntities = try container.managedObjectModel.fetchDuplicatableEntities(context: backgroundContext, predicate: nil)

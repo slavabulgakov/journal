@@ -26,5 +26,11 @@ struct MainModule: Module {
 
         sm.register { _ in TransformConfigHolder() }
         sm.register { _ in SyncMonitor() }
+
+        let cloudKitPhoneNumbersCallDirectoryReloader = sm.make(factory: CloudKitPhoneNumbersCallDirectoryReloader.init)
+        sm.register(service: cloudKitPhoneNumbersCallDirectoryReloader)
+
+        let localPhoneNumbersCallDirectoryReloader = sm.make(factory: LocalPhoneNumbersCallDirectoryReloader.init)
+        sm.register(service: localPhoneNumbersCallDirectoryReloader)
     }
 }

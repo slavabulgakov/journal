@@ -146,7 +146,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             switch pickedNote {
             case .note(let pickedNote):
                 note = pickedNote.object(from: viewContext)
-                existingFields = try JournalError.wrap(JSONDecoder().decode([Field].self, from: note.data))
+                existingFields = try JSONDecoder().journal.decode([Field].self, from: note.data)
             case .newNoteIn(let folder):
                 let folder = folder.object(from: viewContext)
                 note = Note.insert(into: viewContext, folder: folder)
@@ -157,7 +157,7 @@ final class ImportFieldsViewModel: BaseViewModel {
             }
             let selectedFields = fieldViewModels.filter(\.selected).map(\.field)
             let allFields = existingFields + selectedFields
-            let data = try JournalError.wrap(JSONEncoder().encode(allFields))
+            let data = try JSONEncoder().journal.encode(allFields)
             try note.change(data: data)
             try viewContext.journal.saveOrRollback()
             coordinator?.completeSharing()
