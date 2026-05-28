@@ -3,8 +3,8 @@ import CoreData
 
 actor LocalPhoneNumbersCallDirectoryReloader {
     enum NoteEvent {
-        case didChange(NSManagedObjectID, oldData: Data?)
-        case didSave(NSManagedObjectID)
+        case didChange(id: UUID, oldData: Data?)
+        case didSave(NoteDTO)
     }
     struct NoteDTO {
         var id: UUID
@@ -38,15 +38,18 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 let notes = Self.notes(from: notification)
                 for note in notes {
                     let oldValues = note.changedValuesForCurrentEvent()
-                    let oldData = oldValues[#keyPath(Note.data)] as? Data
-                    continuation.yield(.didChange(note.objectID, oldData: oldData))
+                    let oldValue = oldValues[#keyPath(Note.data)]
+                    assert2(oldValue != nil)
+                    let oldData = oldValue as? Data
+                    continuation.yield(.didChange(id: note.id, oldData: oldData))
                 }
             }
 
             managedObjectContextDidSaveToken = notificationCenter.addObserver(forName: .NSManagedObjectContextDidSave, object: viewContext, queue: .main) { notification in
                 let notes = Self.notes(from: notification)
                 for note in notes {
-                    continuation.yield(.didSave(note.objectID))
+                    let noteDTO = NoteDTO(id: note.id, title: note.title, data: note.data, isDeleted: note.deletedByUser != nil)
+                    continuation.yield(.didSave(noteDTO))
                 }
             }
 
@@ -65,10 +68,8 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 do throws(JournalError) {
                     switch event {
                     case .didChange(let noteID, let oldData):
-                        let noteID = try fetchNote(by: noteID).id
                         try cacheOldFields(oldData, noteID: noteID)
-                    case .didSave(let noteID):
-                        let note = try fetchNote(by: noteID)
+                    case .didSave(let note):
                         updatePhoneNumbers(from: note)
                     }
                 } catch {
@@ -91,14 +92,6 @@ actor LocalPhoneNumbersCallDirectoryReloader {
         }
         if let managedObjectContextDidSaveToken {
             notificationCenter.removeObserver(managedObjectContextDidSaveToken)
-        }
-    }
-
-    private func fetchNote(by noteID: NSManagedObjectID) throws(JournalError) -> NoteDTO {
-        try backgroundContext.journal.performAndWait { () throws(JournalError) in
-            let note = try JournalError.wrap(backgroundContext.existingObject(with: noteID)) as? Note
-            let notNilNote = try note.unwrap()
-            return NoteDTO(id: notNilNote.id, title: notNilNote.title, data: notNilNote.data, isDeleted: notNilNote.deletedByUser != nil)
         }
     }
 
