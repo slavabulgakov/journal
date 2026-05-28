@@ -68,7 +68,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 do throws(JournalError) {
                     switch event {
                     case .didChange(let noteID, let oldData):
-                        try cacheOldFields(oldData, noteID: noteID)
+                        try cacheOldData(oldData, noteID: noteID)
                     case .didSave(let note):
                         updatePhoneNumbers(from: note)
                     }
@@ -95,7 +95,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
         }
     }
 
-    private func cacheOldFields(_ data: Data, noteID: UUID) throws(JournalError) {
+    private func cacheOldData(_ data: Data, noteID: UUID) throws(JournalError) {
         guard noteOldData[noteID] == nil else { return }
         noteOldData[noteID] = data
     }
