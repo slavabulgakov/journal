@@ -2,44 +2,104 @@ import CallKit
 import CoreData
 
 actor LocalPhoneNumbersCallDirectoryReloader {
+    enum NoteEvent {
+        case didChange(NSManagedObjectID, oldData: Data?)
+        case didSave(NSManagedObjectID)
+    }
+    struct NoteDTO {
+        var id: UUID
+        var title: String
+        var data: Data
+        var isDeleted: Bool
+    }
     private let backgroundContext: NSManagedObjectContext
     private let viewContext: NSManagedObjectContext
-    // periphery:ignore
-    private var managedObjectContextObjectsDidChangeCancellable: AutoCancel?
-    private var managedObjectContextDidSaveTask: Task<Void, Never>?
+    private let notificationCenter = NotificationCenter.default
     private var noteOldFields: [UUID: [Field]] = [:]
+    private var managedObjectContextObjectsDidChangeToken: NSObjectProtocol?
+    private var managedObjectContextDidSaveToken: NSObjectProtocol?
+    private var noteEventsStreamTask: Task<Void, Never>?
 
     init(contextProvider: ContextProvider) {
         viewContext = contextProvider.viewContext
         backgroundContext = contextProvider.makeNewBackgroundContext()
         Task(priority: .background) {
-            await subscribeOnManagedObjectContextObjectsDidChange()
-            await subscribeOnManagedObjectContextDidSave()
+            await subscribeOnNoteEvents()
         }
     }
 
     deinit {
-        managedObjectContextDidSaveTask?.cancel()
+        noteEventsStreamTask?.cancel()
     }
 
-    private func subscribeOnManagedObjectContextObjectsDidChange() {
-        let nc = NotificationCenter.default
-        let token = nc.addObserver(forName: .NSManagedObjectContextObjectsDidChange, object: viewContext, queue: .main) { [weak self] notification in
-            guard let self else { return }
-            let changes = Changes(notification)
-            let notes = changes.allObjects.compactMap({ $0 as? Note })
-            for note in notes {
-                let oldValues = note.changedValuesForCurrentEvent()
-                let data = oldValues[#keyPath(Note.data)] as? Data
-                let noteID = note.id
-                Task(priority: .background) {
-                    try await cacheOldFields(data, noteID: noteID)
+    private func subscribeOnNoteEvents() {
+        let stream = AsyncStream<NoteEvent>(bufferingPolicy: .unbounded) { continuation in
+            managedObjectContextObjectsDidChangeToken = notificationCenter.addObserver(forName: .NSManagedObjectContextObjectsDidChange, object: viewContext, queue: .main) { notification in
+                let notes = Self.notes(from: notification)
+                for note in notes {
+                    let oldValues = note.changedValuesForCurrentEvent()
+                    let oldData = oldValues[#keyPath(Note.data)] as? Data
+                    continuation.yield(.didChange(note.objectID, oldData: oldData))
+                }
+            }
+
+            managedObjectContextDidSaveToken = notificationCenter.addObserver(forName: .NSManagedObjectContextDidSave, object: viewContext, queue: .main) { notification in
+                let notes = Self.notes(from: notification)
+                for note in notes {
+                    continuation.yield(.didSave(note.objectID))
+                }
+            }
+
+            continuation.onTermination = { [weak self] reason in
+                guard let self else { return }
+                if case .cancelled = reason {
+                    Task {
+                        await removeObservers()
+                    }
                 }
             }
         }
-        managedObjectContextObjectsDidChangeCancellable = AutoCancel(onCancel: {
-            nc.removeObserver(token)
-        })
+
+        noteEventsStreamTask = Task(priority: .background) {
+            for await event in stream {
+                do throws(JournalError) {
+                    switch event {
+                    case .didChange(let noteID, let oldData):
+                        let noteID = try fetchNote(by: noteID).id
+                        try cacheOldFields(oldData, noteID: noteID)
+                    case .didSave(let noteID):
+                        let note = try fetchNote(by: noteID)
+                        updatePhoneNumbers(from: note)
+                    }
+                } catch {
+                    log(error)
+                }
+            }
+        }
+    }
+
+    private nonisolated static func notes(from notification: Notification) -> [Note] {
+        let updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> ?? []
+        let refreshed = notification.userInfo?[NSRefreshedObjectsKey] as? Set<NSManagedObject> ?? []
+        let inserted = notification.userInfo?[NSInsertedObjectsKey] as? Set<NSManagedObject> ?? []
+        return updated.union(refreshed).union(inserted).compactMap({ $0 as? Note })
+    }
+
+    private func removeObservers() {
+        if let managedObjectContextObjectsDidChangeToken {
+            notificationCenter.removeObserver(managedObjectContextObjectsDidChangeToken)
+        }
+        if let managedObjectContextDidSaveToken {
+            notificationCenter.removeObserver(managedObjectContextDidSaveToken)
+        }
+    }
+
+    private func fetchNote(by noteID: NSManagedObjectID) throws(JournalError) -> NoteDTO {
+        try backgroundContext.journal.performAndWait { () throws(JournalError) in
+            let note = try JournalError.wrap(backgroundContext.existingObject(with: noteID)) as? Note
+            let notNilNote = try note.unwrap()
+            return NoteDTO(id: notNilNote.id, title: notNilNote.title, data: notNilNote.data, isDeleted: notNilNote.deletedByUser != nil)
+        }
     }
 
     private func cacheOldFields(_ data: Data?, noteID: UUID) throws(JournalError) {
@@ -56,35 +116,10 @@ actor LocalPhoneNumbersCallDirectoryReloader {
         noteOldFields[noteID] = oldFields
     }
 
-    private func subscribeOnManagedObjectContextDidSave() {
-        let viewContext = viewContext
-        managedObjectContextDidSaveTask = Task(priority: .background) { @MainActor [weak self] in
-            let notifications = NotificationCenter.default
-                .notifications(named: .NSManagedObjectContextDidSave, object: viewContext)
-                .map(Changes.init)
-            for await changes in notifications {
-                guard let self else { return }
-                let notes = changes.allObjects.compactMap({ $0 as? Note })
-                for note in notes {
-                    updatePhoneNumbers(from: note)
-                }
-            }
-        }
-    }
-
-    private nonisolated func updatePhoneNumbers(from note: Note) {
-        let data = note.data
-        let phoneNumberNote = PhoneNumber.Note(id: note.id, title: note.title)
-        let isDeleted = note.deletedByUser != nil
-        Task(priority: .background) {
-            await self.updatePhoneNumbers(from: phoneNumberNote, data: data, isNoteDeleted: isDeleted)
-        }
-    }
-
-    private func updatePhoneNumbers(from note: PhoneNumber.Note, data: Data, isNoteDeleted: Bool) {
+    private func updatePhoneNumbers(from note: NoteDTO) {
         let newFields: [Field]
         do throws(JournalError) {
-            newFields = try JSONDecoder().journal.decode([Field].self, from: data)
+            newFields = try JSONDecoder().journal.decode([Field].self, from: note.data)
         } catch {
             log(error)
             return
@@ -94,7 +129,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
         let oldNumbers = Set(phoneNumbers(for: oldFields))
         let updateNoteNumbers: Set<Int64>
         let deleteNoteNumbers: Set<Int64>
-        if isNoteDeleted {
+        if note.isDeleted {
             updateNoteNumbers = []
             deleteNoteNumbers = newNumbers.union(oldNumbers)
         } else {
@@ -117,7 +152,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                     for phoneNumber in phoneNumbers {
                         var notes = phoneNumber.notes
                         notes.removeAll(where: { $0.id == note.id })
-                        notes.append(note)
+                        notes.append(.init(id: note.id, title: note.title))
                         hasPhoneNumbersChanged = phoneNumber.updateNotes(notes) || hasPhoneNumbersChanged
                     }
                 }
@@ -167,20 +202,5 @@ actor LocalPhoneNumbersCallDirectoryReloader {
             }
         }
         return phoneNumbers
-    }
-
-    struct Changes {
-        let updated: Set<NSManagedObject>
-        let refreshed: Set<NSManagedObject>
-        let inserted: Set<NSManagedObject>
-        var allObjects: Set<NSManagedObject> {
-            updated.union(refreshed).union(inserted)
-        }
-
-        init(_ notification: NotificationCenter.Notifications.Element) {
-            updated = notification.userInfo?[NSUpdatedObjectsKey] as? Set<NSManagedObject> ?? []
-            refreshed = notification.userInfo?[NSRefreshedObjectsKey] as? Set<NSManagedObject> ?? []
-            inserted = notification.userInfo?[NSInsertedObjectsKey] as? Set<NSManagedObject> ?? []
-        }
     }
 }
