@@ -6,8 +6,8 @@ extension JSONEncoder {
     struct Journal {
         var context: JSONEncoder
 
-        func encode<T>(_ value: T) throws(JournalError) -> Data where T : Encodable {
-            try JournalError.wrap(context.encode(value))
+        func encode<T>(_ value: T, path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) -> Data where T : Encodable {
+            try JournalError.wrap(context.encode(value), path: path, line: line, function: function)
         }
     }
 }

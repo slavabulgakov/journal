@@ -3,7 +3,7 @@ import CoreData
 
 actor LocalPhoneNumbersCallDirectoryReloader {
     enum NoteEvent {
-        case didChange(id: UUID, oldData: Data?)
+        case didChange(id: UUID, oldData: Data)
         case didSave(NoteDTO)
     }
     struct NoteDTO {
@@ -15,7 +15,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
     private let backgroundContext: NSManagedObjectContext
     private let viewContext: NSManagedObjectContext
     private let notificationCenter = NotificationCenter.default
-    private var noteOldFields: [UUID: [Field]] = [:]
+    private var noteOldData: [UUID: Data] = [:]
     private var managedObjectContextObjectsDidChangeToken: NSObjectProtocol?
     private var managedObjectContextDidSaveToken: NSObjectProtocol?
     private var noteEventsStreamTask: Task<Void, Never>?
@@ -40,7 +40,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                     let oldValues = note.changedValuesForCurrentEvent()
                     let oldValue = oldValues[#keyPath(Note.data)]
                     assert2(oldValue != nil)
-                    let oldData = oldValue as? Data
+                    guard let oldData = oldValue as? Data else { continue }
                     continuation.yield(.didChange(id: note.id, oldData: oldData))
                 }
             }
@@ -95,29 +95,17 @@ actor LocalPhoneNumbersCallDirectoryReloader {
         }
     }
 
-    private func cacheOldFields(_ data: Data?, noteID: UUID) throws(JournalError) {
-        guard noteOldFields[noteID] == nil else { return }
-        var oldFields = [Field]()
-        do throws(JournalError) {
-            if let data {
-                oldFields = try JSONDecoder().journal.decode([Field].self, from: data)
-            }
-        } catch {
-            log(error)
-            return
-        }
-        noteOldFields[noteID] = oldFields
+    private func cacheOldFields(_ data: Data, noteID: UUID) throws(JournalError) {
+        guard noteOldData[noteID] == nil else { return }
+        noteOldData[noteID] = data
     }
 
     private func updatePhoneNumbers(from note: NoteDTO) {
-        let newFields: [Field]
-        do throws(JournalError) {
-            newFields = try JSONDecoder().journal.decode([Field].self, from: note.data)
-        } catch {
-            log(error)
-            return
+        let newFields = decodeFields(from: note.data)
+        var oldFields = [Field]()
+        if let oldData = noteOldData.removeValue(forKey: note.id) {
+            oldFields = decodeFields(from: oldData)
         }
-        guard let oldFields = noteOldFields.removeValue(forKey: note.id) else { return }
         let newNumbers = Set(phoneNumbers(for: newFields))
         let oldNumbers = Set(phoneNumbers(for: oldFields))
         let updateNoteNumbers: Set<Int64>
@@ -157,6 +145,15 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 backgroundContext.rollback()
                 log(error)
             }
+        }
+    }
+
+    private func decodeFields(from data: Data, path: String = #file, line: Int = #line, function: String = #function) -> [Field] {
+        do throws(JournalError) {
+            return try JSONDecoder().journal.decode([Field].self, from: data, path: path, line: line, function: function)
+        } catch {
+            log(error)
+            return []
         }
     }
 
