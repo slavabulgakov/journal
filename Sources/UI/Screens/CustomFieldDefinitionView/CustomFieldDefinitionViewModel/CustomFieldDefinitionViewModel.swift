@@ -38,13 +38,12 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         name.isEmpty ? "New field" : name
     }
     var entity: CustomFieldDefinition?
-    var transformConfigRowText: String {
-        "Transforms (\(currentState.transformConfig.values.map(\.transforms.count).reduce(0, +)))"
-    }
     var isEditable: Bool { mode.isEditable }
     var isModal: Bool { mode.isModal }
     var exportEnabled: Bool { mode.exportEnabled }
     var regexListItems: [String] { currentState.regexes }
+    var isNameEditable: Bool { currentState.isNameEditable }
+    var isDeleteEnabled: Bool { currentState.isDeleteEnabled }
     var datesText: LocalizedStringKey? {
         guard let entity else { return nil }
         let edited = entity.edited
@@ -136,7 +135,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         entity.actions = state.actions
         entity.keyboards = state.keyboards
         entity.setRegexes(state.regexes)
-        entity.transformConfig = state.transformConfig
+        entity.transformConfig = [:]
         return entity
     }
 
@@ -196,13 +195,6 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         currentState.regexes.removeAll(where: { $0 == regex })
     }
 
-    func showTransformConfigView() {
-        holder.transformConfig = currentState.transformConfig
-        holder.onTransformConfigChange = { [weak self] in
-            self?.currentState.transformConfig = $0
-        }
-        coordinator.showTransformConfigView()
-    }
 }
 
 private extension CustomFieldDefinitionViewModel.State {

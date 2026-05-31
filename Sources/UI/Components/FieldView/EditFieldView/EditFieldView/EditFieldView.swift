@@ -22,6 +22,13 @@ struct EditFieldView: View {
     @ViewBuilder
     private func makeValueView() -> some View {
         switch viewModel.kind {
+        case .phoneNumber(let value):
+            InputWrapperView(viewModel: value) { text in
+                TextInput("Phone number", text: text)
+                    .focused($focusedField, equals: viewModel.id)
+                    .keyboardType(value.keyboard)
+                    .textInputAutocapitalization(.never)
+            }
         case .customFieldDefinition(let customFieldDefinition):
             let values = customFieldDefinition.values
             let firstValueVariable = values.first?.variable

@@ -119,9 +119,14 @@ final class ImportFieldsViewModel: BaseViewModel {
     private func makeCustomFieldKinds(for text: String) throws(JournalError) -> [Field.Kind] {
         var kinds = [Field.Kind]()
         for customFieldDefinition in customFieldDefinitions {
-            let matches = try matches(in: text, using: customFieldDefinition)
-            for match in matches {
-                kinds.append(.customFieldDefinition(name: customFieldDefinition.name, variableValues: match))
+            if customFieldDefinition.isPhoneNumber {
+                let matches = try phoneNumberMatches(in: text, using: customFieldDefinition)
+                kinds.append(contentsOf: matches.map(Field.Kind.phoneNumber))
+            } else {
+                let matches = try matches(in: text, using: customFieldDefinition)
+                for match in matches {
+                    kinds.append(.customFieldDefinition(name: customFieldDefinition.name, variableValues: match))
+                }
             }
         }
         return kinds
@@ -313,6 +318,7 @@ private extension Field.Kind {
     var title: String {
         switch self {
         case .text: "Text"
+        case .phoneNumber: CustomFieldDefinition.phoneNumberName
         case .customFieldDefinition(let name, _): name
         case .attachment: "File"
         case .unsupported: "Unknown"

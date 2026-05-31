@@ -16,6 +16,8 @@ final class ImportFieldViewModel: ObservableObject {
         switch field.kind {
         case .text(let text):
             return text
+        case .phoneNumber(let phoneNumber):
+            return phoneNumber
         case .customFieldDefinition(_, let variableValues):
             let tuples: [(variable: String, value: String)] = variableValues
                 .map({ (variable: $0.key, value: $0.value) })
@@ -30,6 +32,7 @@ final class ImportFieldViewModel: ObservableObject {
     var isEmpty: Bool {
         switch field.kind {
         case .text(let text): text.isEmpty
+        case .phoneNumber(let phoneNumber): phoneNumber.isEmpty
         case .customFieldDefinition(_, let values): values.isEmpty
         case .attachment(let attachment): attachment == nil
         case .unsupported: false

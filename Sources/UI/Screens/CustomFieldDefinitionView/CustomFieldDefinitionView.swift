@@ -14,6 +14,7 @@ struct CustomFieldDefinitionView: View {
             List {
                 Section {
                     TextInput("Name", text: $viewModel.name)
+                        .disabled(!viewModel.isNameEditable)
                 }
 
                 Section(content: {
@@ -49,14 +50,6 @@ struct CustomFieldDefinitionView: View {
                 }
                 .disabled(!viewModel.isEditable)
 
-                Section {
-                    HStack {
-                        Button(viewModel.transformConfigRowText, role: nil, action: viewModel.showTransformConfigView)
-                        Spacer()
-                        Image(systemName: "chevron.right").foregroundColor(.gray)
-                    }
-                }
-                .disabled(!viewModel.isEditable)
                 if let datesText = viewModel.datesText {
                     Section(footer: Text(datesText)) {}
                 }
@@ -85,7 +78,7 @@ struct CustomFieldDefinitionView: View {
 
     private func makeRow(title: String, tap: @escaping () -> Void, delete: @escaping () -> Void) -> some View {
         Button(title, action: tap).swipeActions {
-            if viewModel.isEditable {
+            if viewModel.isEditable && viewModel.isDeleteEnabled {
                 Button("delete", action: {
                     withAnimation {
                         delete()

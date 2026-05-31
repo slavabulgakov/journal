@@ -2,6 +2,8 @@ import CoreData
 import UIKit
 
 final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
+    static let phoneNumberName = "Phone number"
+
     @NSManaged fileprivate var primitiveName: String
     @NSManaged fileprivate(set) var normalizedName: String
     @NSManaged fileprivate(set) var deduplicated: Date?
@@ -65,6 +67,10 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         }
     }
 
+    var isPhoneNumber: Bool {
+        name == Self.phoneNumberName
+    }
+
     var transformConfig: [String: VariableTransforms] {
         get { makeTransformConfig() }
         set {
@@ -112,7 +118,7 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         let object = CustomFieldDefinition.insert(into: context, name: transferCustomFieldDefinition.name)
         object.actionsRaw = transferCustomFieldDefinition.actions
         object.regexes = transferCustomFieldDefinition.regexes
-        object.transformConfigRaw = transferCustomFieldDefinition.transformConfig
+        object.transformConfigRaw = [:]
         object.keyboardsRaw = transferCustomFieldDefinition.keyboards
         return object
     }
@@ -130,6 +136,10 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
 
     func setRegexes(_ regexes: [String]) {
         self.regexes = regexes
+    }
+
+    func phoneNumberVariableValues(_ phoneNumber: String) -> [String: String] {
+        Dictionary(uniqueKeysWithValues: actions.variables.map { ($0, phoneNumber) })
     }
 
     struct VariableTransforms: Equatable {

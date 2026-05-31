@@ -69,6 +69,8 @@ extension NoteViewModel {
             var attachmentIds = Set<UUID>()
             for field in fields {
                 switch field.kind {
+                case .phoneNumber:
+                    customFieldDefinitionNames.insert(CustomFieldDefinition.phoneNumberName.normalized)
                 case .customFieldDefinition(let name, _):
                     customFieldDefinitionNames.insert(name.normalized)
                 case .attachment(let attachment?):
@@ -96,6 +98,8 @@ extension NoteViewModel {
         private func makeKind(_ kind: Field.Kind, customFieldDefinitions: [String: CustomFieldDefinition], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
+            case .phoneNumber(let phoneNumber):
+                editFieldKind = .phoneNumber(.init(value: phoneNumber, keyboard: .phonePad))
             case .customFieldDefinition(let name, let variableValues):
                 guard let customFieldDefinition = customFieldDefinitions[name.normalized] else {
                     editFieldKind = .unsupported
@@ -132,7 +136,19 @@ extension NoteViewModel {
             run { () throws(JournalError) in
                 let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
                 menuCommands += try viewContext.journal.fetch(fetchRequest).map({ customFieldDefinition in
-                    makeAddFieldCommand(id: "customFieldDefinition\(customFieldDefinition.id)", name: customFieldDefinition.name, makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) })
+                    if customFieldDefinition.isPhoneNumber {
+                        makeAddFieldCommand(
+                            id: "phoneNumber\(customFieldDefinition.id)",
+                            name: customFieldDefinition.name,
+                            makeKind: { _ in .phoneNumber(.init(value: "", keyboard: .phonePad)) }
+                        )
+                    } else {
+                        makeAddFieldCommand(
+                            id: "customFieldDefinition\(customFieldDefinition.id)",
+                            name: customFieldDefinition.name,
+                            makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) }
+                        )
+                    }
                 })
                 areMenuCommandsLoaded = true
             }
@@ -144,7 +160,7 @@ extension NoteViewModel {
                 let field = EditFieldViewModel(kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
                 fields.append(field)
                 switch field.kind {
-                case .text, .customFieldDefinition:
+                case .text, .phoneNumber, .customFieldDefinition:
                     focusedField = field.id
                 case .attachment, .unsupported:
                     break
@@ -156,6 +172,8 @@ extension NoteViewModel {
             let kind: Field.Kind
             switch field.kind {
             case .text(let value): kind = .text(value.value)
+            case .phoneNumber(let value):
+                kind = .phoneNumber(value.value.normalizedPhoneNumber ?? value.value)
             case .customFieldDefinition(let customFieldDefinition):
                 let variableValues = Dictionary(customFieldDefinition.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
                 kind = .customFieldDefinition(name: customFieldDefinition.customFieldDefinition.name, variableValues: variableValues)

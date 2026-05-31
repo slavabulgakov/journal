@@ -49,6 +49,7 @@ extension NoteViewModel {
             let kind: Field.Kind
             switch field.kind {
             case .text(let value): kind = .text(value)
+            case .phoneNumber(let value, _): kind = .phoneNumber(value)
             case .customFieldDefinition(let name, _, let variableValues):
                 kind = .customFieldDefinition(name: name, variableValues: variableValues)
             case .attachment(let metadata, _):

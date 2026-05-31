@@ -34,25 +34,6 @@
         ],
         "keyboards": {
             "phone": 5
-        },
-        "transformConfig": {
-            "phone": [
-                {
-                    "(?<block1>[8])\\((?<block2>[(0-9)]+)\\)(?<block3>[(0-9)]+)-(?<block4>[(0-9)]+)-(?<block5>[(0-9)]+)": "+7<block2><block3><block4><block5>"
-                },
-                {
-                    "\\+7 (?<block2>[(0-9)]+) (?<block3>[(0-9)]+)-(?<block4>[(0-9)]+)-(?<block5>[(0-9)]+)": "+7<block2><block3><block4><block5>"
-                },
-                {
-                    "\\+49 (?<block2>[(0-9)]{3}) (?<block3>[(0-9)]+)": "+49<block2><block3>"
-                },
-                {
-                    "01(?<block3>[(0-9)]{6,10})": "+491<block3>"
-                },
-                {
-                    "(?<block1>[8])\\((?<block2>[(0-9)]+)\\)(?<block3>[(0-9)]+)": "+7<block2><block3>"
-                }
-            ]
         }
     }
 }
