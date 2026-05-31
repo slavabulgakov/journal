@@ -173,7 +173,7 @@ extension NoteViewModel {
             switch field.kind {
             case .text(let value): kind = .text(value.value)
             case .phoneNumber(let value):
-                kind = .phoneNumber(value.value.normalizedPhoneNumber ?? value.value)
+                kind = .phoneNumber(value.value.normalizedPhoneNumber ?? "")
             case .customFieldDefinition(let customFieldDefinition):
                 let variableValues = Dictionary(customFieldDefinition.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
                 kind = .customFieldDefinition(name: customFieldDefinition.customFieldDefinition.name, variableValues: variableValues)

@@ -14,7 +14,7 @@ extension ImportFieldsViewModel {
         return Array(result)
     }
 
-    func phoneNumberMatches(in text: String, using customFieldDefinition: CustomFieldDefinition) throws(JournalError) -> [String] {
+    func extractPhoneNumbers(in text: String, using customFieldDefinition: CustomFieldDefinition) throws(JournalError) -> [String] {
         var result = Set<String>()
         for regex in customFieldDefinition.regexes {
             let regex = try JournalError.wrap(Regex(regex), localizedDescription: "Wrong regex `\(regex)`.")

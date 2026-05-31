@@ -120,7 +120,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         var kinds = [Field.Kind]()
         for customFieldDefinition in customFieldDefinitions {
             if customFieldDefinition.isPhoneNumber {
-                let matches = try phoneNumberMatches(in: text, using: customFieldDefinition)
+                let matches = try extractPhoneNumbers(in: text, using: customFieldDefinition)
                 kinds.append(contentsOf: matches.map(Field.Kind.phoneNumber))
             } else {
                 let matches = try matches(in: text, using: customFieldDefinition)
