@@ -123,8 +123,8 @@ final class ImportFieldsViewModel: BaseViewModel {
                 let phoneNumbers = try extractPhoneNumbers(in: text, using: customFieldDefinition)
                 kinds.append(contentsOf: phoneNumbers.map(Field.Kind.phoneNumber))
             } else {
-                let matches = try matches(in: text, using: customFieldDefinition)
-                for match in matches {
+                let variableValues = try extractVariableValues(in: text, using: customFieldDefinition)
+                for match in variableValues {
                     kinds.append(.customFieldDefinition(name: customFieldDefinition.name, variableValues: match))
                 }
             }
