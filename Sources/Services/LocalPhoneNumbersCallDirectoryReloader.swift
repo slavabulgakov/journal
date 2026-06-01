@@ -38,9 +38,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 let notes = Self.notes(from: notification)
                 for note in notes {
                     let oldValues = note.changedValuesForCurrentEvent()
-                    let oldValue = oldValues[#keyPath(Note.data)]
-                    assert2(oldValue != nil)
-                    guard let oldData = oldValue as? Data else { continue }
+                    guard let oldData = oldValues[#keyPath(Note.data)] as? Data else { continue }
                     continuation.yield(.didChange(id: note.id, oldData: oldData))
                 }
             }
@@ -101,21 +99,21 @@ actor LocalPhoneNumbersCallDirectoryReloader {
     }
 
     private func updatePhoneNumbers(from note: NoteDTO) {
-        let newFields = decodeFields(from: note.data)
+        let currentFields = decodeFields(from: note.data)
         var oldFields = [Field]()
         if let oldData = noteOldData.removeValue(forKey: note.id) {
             oldFields = decodeFields(from: oldData)
         }
-        let newNumbers = Set(phoneNumbers(for: newFields))
+        let currentNumbers = Set(phoneNumbers(for: currentFields))
         let oldNumbers = Set(phoneNumbers(for: oldFields))
         let updateNoteNumbers: Set<Int64>
         let deleteNoteNumbers: Set<Int64>
         if note.isDeleted {
             updateNoteNumbers = []
-            deleteNoteNumbers = newNumbers.union(oldNumbers)
+            deleteNoteNumbers = currentNumbers.union(oldNumbers)
         } else {
-            updateNoteNumbers = newNumbers
-            deleteNoteNumbers = oldNumbers.subtracting(newNumbers)
+            updateNoteNumbers = currentNumbers
+            deleteNoteNumbers = oldNumbers.subtracting(currentNumbers)
         }
         backgroundContext.performAndWait {
             do throws(JournalError) {
