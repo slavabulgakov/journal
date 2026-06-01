@@ -38,9 +38,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 let notes = Self.notes(from: notification)
                 for note in notes {
                     let oldValues = note.changedValuesForCurrentEvent()
-                    let oldValue = oldValues[#keyPath(Note.data)]
-                    assert2(oldValue != nil)
-                    guard let oldData = oldValue as? Data else { continue }
+                    guard let oldData = oldValues[#keyPath(Note.data)] as? Data else { continue }
                     continuation.yield(.didChange(id: note.id, oldData: oldData))
                 }
             }
