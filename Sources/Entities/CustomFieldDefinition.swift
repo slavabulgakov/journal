@@ -67,7 +67,7 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     }
 
     var isPhoneNumber: Bool {
-        name == Self.phoneNumberName
+        normalizedName == Self.phoneNumberName.normalized
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
