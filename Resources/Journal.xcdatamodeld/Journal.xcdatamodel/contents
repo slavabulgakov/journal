@@ -17,7 +17,6 @@
         <attribute name="name" optional="YES" attributeType="String"/>
         <attribute name="normalizedName" optional="YES" attributeType="String"/>
         <attribute name="regexes" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="NSArray&lt;NSString&gt;"/>
-        <attribute name="transformConfigRaw" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="NSDictionary"/>
         <fetchIndex name="byDeduplicatedEditedIndex">
             <fetchIndexElement property="deduplicated" type="Binary" order="ascending"/>
             <fetchIndexElement property="edited" type="Binary" order="descending"/>

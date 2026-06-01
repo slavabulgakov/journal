@@ -9,7 +9,6 @@ enum Screen: Hashable {
     case allNotes
     case notesFolder
     case note(EntityID<Note>)
-    case transformConfigView
     case debugPerformanceView
     case debugDuplicationView
 }

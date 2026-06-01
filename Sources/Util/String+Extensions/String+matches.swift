@@ -1,17 +1,6 @@
 import Foundation
 
 extension String {
-    func transform(regex: String, pattern: String) throws(JournalError) -> String? {
-        let variables = regex.namedCapturingGroup
-        let matches = try matches(for: variables, using: regex)
-        for match in matches {
-            if variables.count == match.count {
-                return pattern.replaceVariablesByValues(match)
-            }
-        }
-        return nil
-    }
-
     func matches(for variables: Set<String>, using regex: String) throws(JournalError) -> [[String: String]] {
         var result = [[String: String]]()
         let matches = matches(of: try JournalError.wrap(Regex(regex), localizedDescription: makeErrorDescription(regex: regex)))

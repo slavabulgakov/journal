@@ -58,9 +58,6 @@ final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionVie
     func editRegex(_ regex: String?, regexes: [String], onChanged: @escaping ([String]) -> Void) {
     }
 
-    func showTransformConfigView() {
-    }
-
     func dismiss() {
         container?.cancel()
     }
@@ -70,8 +67,5 @@ final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionVie
     }
 
     func shareFile(_ url: URL) {
-    }
-
-    func showTransformView(transform: CustomFieldDefinition.Transform?, transforms: [CustomFieldDefinition.Transform], onFinish: @escaping ([CustomFieldDefinition.Transform]) -> Void) {
     }
 }

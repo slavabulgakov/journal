@@ -14,7 +14,6 @@ struct CustomFieldDefinitionView: View {
             List {
                 Section {
                     TextInput("Name", text: $viewModel.name)
-                        .disabled(!viewModel.isNameEditable)
                 }
 
                 Section(content: {
@@ -46,6 +45,7 @@ struct CustomFieldDefinitionView: View {
                         Text("Fields were not found").foregroundStyle(.gray)
                     } else {
                         ForEach(viewModel.keyboardPickers, content: KeyboardPickerView.init)
+                            .disabled(viewModel.isKeyboardPickerDisabled)
                     }
                 }
                 .disabled(!viewModel.isEditable)
@@ -78,7 +78,7 @@ struct CustomFieldDefinitionView: View {
 
     private func makeRow(title: String, tap: @escaping () -> Void, delete: @escaping () -> Void) -> some View {
         Button(title, action: tap).swipeActions {
-            if viewModel.isEditable && viewModel.isDeleteEnabled {
+            if viewModel.isEditable {
                 Button("delete", action: {
                     withAnimation {
                         delete()

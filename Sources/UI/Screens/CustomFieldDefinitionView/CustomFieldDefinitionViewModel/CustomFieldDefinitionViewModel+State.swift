@@ -5,9 +5,8 @@ extension CustomFieldDefinitionViewModel {
         var name = ""
         var regexes = [String]()
         var keyboards = [String: UIKeyboardType]()
-        var isNameEditable = true
-        var isDeleteEnabled = true
         var actions = [CustomFieldDefinition.Action]()
+        var isKeyboardPickerDisabled = false
 
         init(_ customFieldDefinition: CustomFieldDefinition?) {
             guard let customFieldDefinition else { return }
@@ -15,8 +14,7 @@ extension CustomFieldDefinitionViewModel {
             actions = customFieldDefinition.actions
             regexes = customFieldDefinition.regexes
             keyboards = customFieldDefinition.keyboards
-            isNameEditable = !customFieldDefinition.isPhoneNumber
-            isDeleteEnabled = !customFieldDefinition.isPhoneNumber
+            isKeyboardPickerDisabled = customFieldDefinition.isPhoneNumber
         }
 
         mutating func remove(_ action: CustomFieldDefinition.Action) {

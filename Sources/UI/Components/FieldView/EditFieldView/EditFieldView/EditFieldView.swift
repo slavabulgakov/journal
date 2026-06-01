@@ -24,7 +24,7 @@ struct EditFieldView: View {
         switch viewModel.kind {
         case .phoneNumber(let value):
             InputWrapperView(viewModel: value) { text in
-                TextInput("Phone number", text: text)
+                TextInput(text: text)
                     .focused($focusedField, equals: viewModel.id)
                     .keyboardType(value.keyboard)
                     .textInputAutocapitalization(.never)

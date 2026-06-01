@@ -34,6 +34,11 @@ extension NoteViewModel {
         lazy var menuCommands: [MenuCommand] = {
             [
                 makeAddFieldCommand(id: "text", name: "Text", makeKind: { _ in .text(.init(value: "")) }),
+                makeAddFieldCommand(
+                    id: "phoneNumber",
+                    name: "Phone number",
+                    makeKind: { _ in .phoneNumber(.init(value: "", keyboard: .phonePad)) }
+                ),
                 makeAddFieldCommand(id: "attachment", name: "Attachment", makeKind: { .attachment(.init(context: $0, attachment: nil)) })
             ]
         }()
@@ -135,20 +140,13 @@ extension NoteViewModel {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
                 let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
-                menuCommands += try viewContext.journal.fetch(fetchRequest).map({ customFieldDefinition in
-                    if customFieldDefinition.isPhoneNumber {
-                        makeAddFieldCommand(
-                            id: "phoneNumber\(customFieldDefinition.id)",
-                            name: customFieldDefinition.name,
-                            makeKind: { _ in .phoneNumber(.init(value: "", keyboard: .phonePad)) }
-                        )
-                    } else {
-                        makeAddFieldCommand(
-                            id: "customFieldDefinition\(customFieldDefinition.id)",
-                            name: customFieldDefinition.name,
-                            makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) }
-                        )
-                    }
+                menuCommands += try viewContext.journal.fetch(fetchRequest).compactMap({ customFieldDefinition in
+                    guard !customFieldDefinition.isPhoneNumber else { return nil }
+                    return makeAddFieldCommand(
+                        id: "customFieldDefinition\(customFieldDefinition.id)",
+                        name: customFieldDefinition.name,
+                        makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) }
+                    )
                 })
                 areMenuCommandsLoaded = true
             }

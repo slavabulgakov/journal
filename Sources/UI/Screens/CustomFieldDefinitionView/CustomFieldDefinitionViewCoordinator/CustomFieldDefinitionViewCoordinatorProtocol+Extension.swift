@@ -27,28 +27,7 @@ extension CustomFieldDefinitionViewCoordinatorProtocol {
         coordinator.start()
     }
 
-    func showTransformConfigView() {
-        router.push(.transformConfigView)
-    }
-
     func dismissAndReturn(_ result: CustomFieldDefinition) {}
-
-    func showTransformView(
-        transform: CustomFieldDefinition.Transform?,
-        transforms: [CustomFieldDefinition.Transform],
-        onFinish: @escaping ([CustomFieldDefinition.Transform]) -> Void
-    ) {
-        var coordinator: TransformViewCoordinator!
-        coordinator = TransformViewCoordinator(viewController: viewController, transform: transform, transforms: transforms, onFinish: { [weak self] transforms in
-            if let transforms {
-                onFinish(transforms)
-            }
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-            coordinator = nil
-        })
-        childCoordinators.append(coordinator)
-        coordinator.start()
-    }
 
     func shareFile(_ url: URL) {
         let vc = UIActivityViewController(activityItems: [url], applicationActivities: nil)
