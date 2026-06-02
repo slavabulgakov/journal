@@ -1,6 +1,5 @@
 import SwiftUI
 import UniformTypeIdentifiers
-import UIKit
 
 struct MainListView: View {
     struct FilesPickerState {
@@ -33,7 +32,7 @@ struct MainListView: View {
             Section {
                 Button("Folders", action: coordinator.showFoldersList)
                 Button("Fields", action: coordinator.showCustomFieldDefinitions)
-                Button(action: viewModel.showCallerIDSettings) {
+                Button(action: coordinator.showCallerIDSettings) {
                     HStack {
                         Text("Caller ID")
                         Spacer()

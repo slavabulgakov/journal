@@ -27,10 +27,6 @@ final class MainListViewModel: BaseViewModel {
         NotificationCenter.default.addObserver(self, selector: #selector(importPhotoFromCamera), name: .importPhotoFromCameraActivated, object: nil)
     }
 
-    func showCallerIDSettings() {
-        coordinator.showCallerIDSettings()
-    }
-
     func importFromText() {
         coordinator.showImportContentView(EmptyExternalContent())
     }
@@ -116,14 +112,10 @@ final class MainListViewModel: BaseViewModel {
     func updateCallerIDStatus() async {
         do {
             let status = try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier)
-            await MainActor.run {
-                isCallerIDEnabled = status == .enabled
-            }
+            isCallerIDEnabled = status == .enabled
         } catch {
             log(JournalError.unexpected(originalError: error))
-            await MainActor.run {
-                isCallerIDEnabled = false
-            }
+            isCallerIDEnabled = false
         }
     }
 }
