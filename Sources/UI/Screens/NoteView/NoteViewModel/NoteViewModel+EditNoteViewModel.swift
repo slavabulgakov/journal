@@ -171,14 +171,10 @@ extension NoteViewModel {
             switch field.kind {
             case .text(let value): kind = .text(value.value)
             case .phoneNumber(let value):
-                let trimmed = value.value.trimmingCharacters(in: .whitespacesAndNewlines)
-                if trimmed.isEmpty {
-                    kind = .phoneNumber("")
-                } else if let normalized = trimmed.normalizedPhoneNumber {
-                    kind = .phoneNumber(normalized)
-                } else {
+                guard let normalized = value.value.normalizedPhoneNumber else {
                     throw JournalError.expected(localizedDescription: "Phone number must contain at least one digit.")
                 }
+                kind = .phoneNumber(normalized)
             case .customFieldDefinition(let customFieldDefinition):
                 let variableValues = Dictionary(customFieldDefinition.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
                 kind = .customFieldDefinition(name: customFieldDefinition.customFieldDefinition.name, variableValues: variableValues)
