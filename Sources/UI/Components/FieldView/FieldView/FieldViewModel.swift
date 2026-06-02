@@ -10,6 +10,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text(let text):
             return text
+        case .phoneNumber(let phoneNumber, _):
+            return phoneNumber
         case .customFieldDefinition(_, _, let variableValues):
             let tuples: [(variable: String, value: String)] = variableValues
                 .map({ (variable: $0.key, value: $0.value) })
@@ -22,7 +24,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     var isDisabled: Bool {
         switch kind {
-        case .text, .customFieldDefinition, .attachment: isEmpty
+        case .text, .phoneNumber, .customFieldDefinition, .attachment: isEmpty
         case .unsupported: true
         }
     }
@@ -36,6 +38,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private var isEmpty: Bool {
         switch kind {
         case .text(let text): text.isEmpty
+        case .phoneNumber(let phoneNumber, _): phoneNumber.isEmpty
         case .customFieldDefinition(_, _, let values): values.isEmpty
         case .attachment(let attachmentId, _): attachmentId == nil
         case .unsupported: false
@@ -54,6 +57,14 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text:
             actions.append(CopyAction(value: value))
+        case .phoneNumber(let phoneNumber, let customFieldDefinition):
+            let variableValues = try customFieldDefinition.value?.phoneNumberVariableValues(phoneNumber) ?? [:]
+            let customActions = try customFieldDefinition
+                .value?
+                .actions
+                .map({ action in CustomAction(action, variableValues: variableValues) }) ?? []
+            actions.append(contentsOf: customActions)
+            actions.append(CopyAction(value: phoneNumber))
         case .customFieldDefinition(_, let customFieldDefinition, let variableValues):
             let customActions = try customFieldDefinition
                 .value?

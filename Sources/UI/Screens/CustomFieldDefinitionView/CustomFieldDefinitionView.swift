@@ -45,18 +45,11 @@ struct CustomFieldDefinitionView: View {
                         Text("Fields were not found").foregroundStyle(.gray)
                     } else {
                         ForEach(viewModel.keyboardPickers, content: KeyboardPickerView.init)
+                            .disabled(viewModel.isKeyboardPickerDisabled)
                     }
                 }
                 .disabled(!viewModel.isEditable)
 
-                Section {
-                    HStack {
-                        Button(viewModel.transformConfigRowText, role: nil, action: viewModel.showTransformConfigView)
-                        Spacer()
-                        Image(systemName: "chevron.right").foregroundColor(.gray)
-                    }
-                }
-                .disabled(!viewModel.isEditable)
                 if let datesText = viewModel.datesText {
                     Section(footer: Text(datesText)) {}
                 }

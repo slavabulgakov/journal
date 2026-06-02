@@ -9,6 +9,7 @@ extension FieldViewModel {
         }
 
         case text(String)
+        case phoneNumber(String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>)
         case customFieldDefinition(name: String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>, variableValues: [String: String])
         case attachment(metadata: AttachmentMetadata?, attachment: ValueFetcher<Attachment?>)
         case unsupported
@@ -17,6 +18,11 @@ extension FieldViewModel {
             switch kind {
             case .text(let string):
                 self = .text(string)
+            case .phoneNumber(let phoneNumber):
+                let fetcher = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
+                    try Self.fetchCustomFieldDefinition(viewContext, name: CustomFieldDefinition.phoneNumberName)
+                })
+                self = .phoneNumber(phoneNumber, customFieldDefinition: fetcher)
             case .customFieldDefinition(let name, let variableValues):
                 let fetcher = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
                     try Self.fetchCustomFieldDefinition(viewContext, name: name)

@@ -157,8 +157,8 @@ actor LocalPhoneNumbersCallDirectoryReloader {
 
     private func phoneNumbers(for fields: [Field]) -> [Int64] {
         fields.map(\.kind).compactMap { kind in
-            if case .customFieldDefinition(let name, let variableValues) = kind, name == "Phone number", let number = variableValues["phone"] {
-                return Int64(number.filter(\.isNumber))
+            if case .phoneNumber(let phoneNumber) = kind {
+                return Int64(phoneNumber.filter(\.isNumber))
             }
             return nil
         }

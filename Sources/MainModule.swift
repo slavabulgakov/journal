@@ -24,7 +24,6 @@ struct MainModule: Module {
         let dataSyncer = sm.make(factory: DataSyncer.init, parameters: currentAuthor)
         sm.register(service: dataSyncer)
 
-        sm.register { _ in TransformConfigHolder() }
         sm.register { _ in SyncMonitor() }
 
         let cloudKitPhoneNumbersCallDirectoryReloader = sm.make(factory: CloudKitPhoneNumbersCallDirectoryReloader.init)

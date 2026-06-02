@@ -2,6 +2,8 @@ import CoreData
 import UIKit
 
 final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
+    static let phoneNumberName = "Phone number"
+
     @NSManaged fileprivate var primitiveName: String
     @NSManaged fileprivate(set) var normalizedName: String
     @NSManaged fileprivate(set) var deduplicated: Date?
@@ -10,7 +12,6 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var edited: Date
     @NSManaged fileprivate(set) var actionsRaw: [[String: String]]
     @NSManaged fileprivate(set) var regexes: [String]
-    @NSManaged fileprivate(set) var transformConfigRaw: [String: [[String: String]]]
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
 
     @objc var name: String {
@@ -65,31 +66,8 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         }
     }
 
-    var transformConfig: [String: VariableTransforms] {
-        get { makeTransformConfig() }
-        set {
-            transformConfigRaw = makeTransformConfigRaw(newValue)
-            edited = .now
-        }
-    }
-
-    private func makeTransformConfig() -> [String: VariableTransforms] {
-        var result = [String: VariableTransforms]()
-        for (variable, transformsRaw) in transformConfigRaw {
-            let transforms = transformsRaw.compactMap(\.first).map(Transform.init)
-            assert2(transforms.count == transformsRaw.count, "Some transforms are missing")
-            result[variable] = VariableTransforms(variable: variable, transforms: transforms)
-        }
-        return result
-    }
-
-    private func makeTransformConfigRaw(_ transformConfig: [String: VariableTransforms]) -> [String: [[String: String]]] {
-        var result = [String: [[String: String]]]()
-        for (_, variableTransforms) in transformConfig {
-            guard !variableTransforms.transforms.isEmpty else { continue }
-            result[variableTransforms.variable] = variableTransforms.transforms.map({ [$0.regex: $0.pattern] })
-        }
-        return result
+    var isPhoneNumber: Bool {
+        normalizedName == Self.phoneNumberName.normalized
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
@@ -112,7 +90,6 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         let object = CustomFieldDefinition.insert(into: context, name: transferCustomFieldDefinition.name)
         object.actionsRaw = transferCustomFieldDefinition.actions
         object.regexes = transferCustomFieldDefinition.regexes
-        object.transformConfigRaw = transferCustomFieldDefinition.transformConfig
         object.keyboardsRaw = transferCustomFieldDefinition.keyboards
         return object
     }
@@ -132,16 +109,10 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         self.regexes = regexes
     }
 
-    struct VariableTransforms: Equatable {
-        let variable: String
-        var transforms: [Transform]
+    func phoneNumberVariableValues(_ phoneNumber: String) -> [String: String] {
+        Dictionary(uniqueKeysWithValues: actions.variables.map { ($0, phoneNumber) })
     }
 
-    struct Transform: Hashable {
-        let regex: String
-        let pattern: String
-    }
-    
     struct Action: Equatable {
         let name: String
         let urlTemplate: String

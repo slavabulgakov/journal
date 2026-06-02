@@ -11,14 +11,6 @@ final class CustomFieldDefinitionViewCoordinator: BaseModalCoordinator<CustomFie
 
     func start() {
         let view = serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .add, self)
-        super.start(view: view) { [serviceLocator] screen in
-            switch screen {
-            case .transformConfigView:
-                let viewModel = serviceLocator.make(factory: TransformConfigViewModel.init, parameters: self)
-                TransformConfigView(viewModel: viewModel)
-            default:
-                UnexpectedScreen(screen)
-            }
-        }
+        super.start(view: view)
     }
 }

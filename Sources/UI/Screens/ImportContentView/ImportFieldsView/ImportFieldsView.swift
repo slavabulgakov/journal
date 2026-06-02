@@ -27,6 +27,19 @@ struct ImportFieldsView: View {
             } footer: {
                 Text(viewModel.notePickerButtonFooterText)
             }
+            Section(header: Text("Fields are extracted from this text")) {
+                TextEditorView(text: $viewModel.text)
+                    .focused($isTextEditorFocused)
+                    .toolbar {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button("Done") {
+                                isTextEditorFocused = false
+                            }
+                        }
+                    }
+                    .textInputAutocapitalization(.never)
+            }
             Section(content: {
                 if viewModel.fieldViewModels.isEmpty {
                     Text("No fields found.")
@@ -47,19 +60,6 @@ struct ImportFieldsView: View {
                     }
                 }
             })
-            Section(header: Text("Fields are extracted from this text:")) {
-                TextEditorView(text: $viewModel.text)
-                    .focused($isTextEditorFocused)
-                    .toolbar {
-                        ToolbarItemGroup(placement: .keyboard) {
-                            Spacer()
-                            Button("Done") {
-                                isTextEditorFocused = false
-                            }
-                        }
-                    }
-                    .textInputAutocapitalization(.never)
-            }
         }
         .scrollDismissesKeyboard(.immediately)
         .animation(.default, value: viewModel.needsCookieConsent)

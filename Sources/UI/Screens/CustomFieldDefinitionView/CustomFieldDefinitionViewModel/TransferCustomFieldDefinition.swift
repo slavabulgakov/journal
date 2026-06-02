@@ -8,7 +8,6 @@ struct TransferContainer: Codable {
             name: customFieldDefinition.name,
             actions: customFieldDefinition.actionsRaw,
             regexes: customFieldDefinition.regexes,
-            transformConfig: customFieldDefinition.transformConfigRaw,
             keyboards: customFieldDefinition.keyboardsRaw
         )
         authorSystemInfo = systemInfo
@@ -53,7 +52,6 @@ struct TransferContainer: Codable {
         */
         var actions: [[String: String]]
         var regexes: [String]
-        var transformConfig: [String: [[String: String]]]
         var keyboards: [String: Int8]
     }
 }

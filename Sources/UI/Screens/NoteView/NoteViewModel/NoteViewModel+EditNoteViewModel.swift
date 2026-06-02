@@ -34,6 +34,11 @@ extension NoteViewModel {
         lazy var menuCommands: [MenuCommand] = {
             [
                 makeAddFieldCommand(id: "text", name: "Text", makeKind: { _ in .text(.init(value: "")) }),
+                makeAddFieldCommand(
+                    id: "phoneNumber",
+                    name: "Phone number",
+                    makeKind: { _ in .phoneNumber(.init(value: "", keyboard: .phonePad)) }
+                ),
                 makeAddFieldCommand(id: "attachment", name: "Attachment", makeKind: { .attachment(.init(context: $0, attachment: nil)) })
             ]
         }()
@@ -69,6 +74,8 @@ extension NoteViewModel {
             var attachmentIds = Set<UUID>()
             for field in fields {
                 switch field.kind {
+                case .phoneNumber:
+                    customFieldDefinitionNames.insert(CustomFieldDefinition.phoneNumberName.normalized)
                 case .customFieldDefinition(let name, _):
                     customFieldDefinitionNames.insert(name.normalized)
                 case .attachment(let attachment?):
@@ -96,6 +103,8 @@ extension NoteViewModel {
         private func makeKind(_ kind: Field.Kind, customFieldDefinitions: [String: CustomFieldDefinition], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
+            case .phoneNumber(let phoneNumber):
+                editFieldKind = .phoneNumber(.init(value: phoneNumber, keyboard: .phonePad))
             case .customFieldDefinition(let name, let variableValues):
                 guard let customFieldDefinition = customFieldDefinitions[name.normalized] else {
                     editFieldKind = .unsupported
@@ -131,8 +140,13 @@ extension NoteViewModel {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
                 let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
-                menuCommands += try viewContext.journal.fetch(fetchRequest).map({ customFieldDefinition in
-                    makeAddFieldCommand(id: "customFieldDefinition\(customFieldDefinition.id)", name: customFieldDefinition.name, makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) })
+                menuCommands += try viewContext.journal.fetch(fetchRequest).compactMap({ customFieldDefinition in
+                    guard !customFieldDefinition.isPhoneNumber else { return nil }
+                    return makeAddFieldCommand(
+                        id: "customFieldDefinition\(customFieldDefinition.id)",
+                        name: customFieldDefinition.name,
+                        makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) }
+                    )
                 })
                 areMenuCommandsLoaded = true
             }
@@ -144,7 +158,7 @@ extension NoteViewModel {
                 let field = EditFieldViewModel(kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
                 fields.append(field)
                 switch field.kind {
-                case .text, .customFieldDefinition:
+                case .text, .phoneNumber, .customFieldDefinition:
                     focusedField = field.id
                 case .attachment, .unsupported:
                     break
@@ -156,6 +170,11 @@ extension NoteViewModel {
             let kind: Field.Kind
             switch field.kind {
             case .text(let value): kind = .text(value.value)
+            case .phoneNumber(let value):
+                guard let normalized = value.value.normalizedPhoneNumber else {
+                    throw JournalError.expected(localizedDescription: "Phone number must contain at least one digit.")
+                }
+                kind = .phoneNumber(normalized)
             case .customFieldDefinition(let customFieldDefinition):
                 let variableValues = Dictionary(customFieldDefinition.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
                 kind = .customFieldDefinition(name: customFieldDefinition.customFieldDefinition.name, variableValues: variableValues)
