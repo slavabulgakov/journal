@@ -86,6 +86,7 @@
 		DE143B722F5AEAF500C24E27 /* Backports+ContentMargins.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE143B702F5AEAF500C24E27 /* Backports+ContentMargins.swift */; };
 		DE1873932FCDBC52009830AB /* String+normalizedPhoneNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1873922FCDBC52009830AB /* String+normalizedPhoneNumber.swift */; };
 		DE1873942FCDBC52009830AB /* String+normalizedPhoneNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1873922FCDBC52009830AB /* String+normalizedPhoneNumber.swift */; };
+		DE1873992FCF0139009830AB /* CallerIDSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1873982FCF0139009830AB /* CallerIDSettingsView.swift */; };
 		DE1C94292B8487A9002B07B4 /* ValueFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */; };
 		DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20039F2B0ACA80002A6425 /* Duplicatable.swift */; };
 		DE20D3E72DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3E62DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift */; };
@@ -483,6 +484,7 @@
 		DE143B6D2F5AEAB700C24E27 /* Backports+Searchable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Backports+Searchable.swift"; sourceTree = "<group>"; };
 		DE143B702F5AEAF500C24E27 /* Backports+ContentMargins.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Backports+ContentMargins.swift"; sourceTree = "<group>"; };
 		DE1873922FCDBC52009830AB /* String+normalizedPhoneNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+normalizedPhoneNumber.swift"; sourceTree = "<group>"; };
+		DE1873982FCF0139009830AB /* CallerIDSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallerIDSettingsView.swift; sourceTree = "<group>"; };
 		DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueFetcher.swift; sourceTree = "<group>"; };
 		DE20039F2B0ACA80002A6425 /* Duplicatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Duplicatable.swift; sourceTree = "<group>"; };
 		DE20D3E62DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentNotePickerCoordinator.swift; sourceTree = "<group>"; };
@@ -1260,6 +1262,7 @@
 		DEBAE6942C14E52B008D89F0 /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				DE1873982FCF0139009830AB /* CallerIDSettingsView.swift */,
 				DE76159C2EDDB79D00C2EF5F /* CustomFieldDefinitionsGalleryScreen */,
 				DEE9F8012E8BAE85007137D4 /* FolderPickerView */,
 				DEE9B3522E2D53B10021292F /* ImportContentView */,
@@ -1683,6 +1686,7 @@
 				DED6EF352EBE5EE10036BE60 /* SearchNotesModifier.swift in Sources */,
 				DE374E4E2EE6FCCE003C98FD /* String+normalized.swift in Sources */,
 				DE9DB6B72DC2073B007692C7 /* NotesListScreenCoordinator.swift in Sources */,
+				DE1873992FCF0139009830AB /* CallerIDSettingsView.swift in Sources */,
 				76619B9629F6DC1900C78B52 /* CustomFieldDefinition.swift in Sources */,
 				DEA4381D2D04822B00220030 /* ListView.swift in Sources */,
 				DEF4BDA92C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift in Sources */,
