@@ -26,7 +26,7 @@ extension NoteViewModel {
             }
 
             let note = Note.insert(into: viewContext, folder: folder)
-            do {
+            do throws(JournalError) {
                 try note.change(data: viewModel.output)
                 try viewContext.journal.saveOrRollback()
             } catch {
