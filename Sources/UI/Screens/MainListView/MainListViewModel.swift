@@ -110,6 +110,6 @@ final class MainListViewModel: BaseViewModel {
     }
 
     func updateCallerIDStatus() async {
-        isCallerIDEnabled = await CXCallDirectoryManager.sharedInstance.journalIsExtensionEnabled(withIdentifier: Constants.callDirectoryExtensionIdentifier)
+        isCallerIDEnabled = await CXCallDirectoryManager.sharedInstance.journal.isExtensionEnabled()
     }
 }

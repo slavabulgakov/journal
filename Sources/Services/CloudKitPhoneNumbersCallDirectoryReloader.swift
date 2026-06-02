@@ -32,21 +32,8 @@ actor CloudKitPhoneNumbersCallDirectoryReloader {
     private func schedulePersistentHistoryProcessing() {
         debouncerTask = debounce(task: debouncerTask, delay: .seconds(1)) { [weak self] in
             guard let self else { return }
-            guard await isExtensionEnabled() else { return }
+            guard await CXCallDirectoryManager.sharedInstance.journal.isExtensionEnabled() else { return }
             await processPersistentHistory()
-        }
-    }
-
-    private func isExtensionEnabled() async -> Bool {
-        do {
-            let status = try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier)
-            guard case .enabled = status else {
-                return false
-            }
-            return true
-        } catch {
-            log(JournalError.unexpected(originalError: error))
-            return false
         }
     }
 
@@ -62,18 +49,11 @@ actor CloudKitPhoneNumbersCallDirectoryReloader {
                 ])
                 let count = try JournalError.wrap(backgroundContext.count(for: request))
                 if count > 0 {
-                    CloudKitPhoneNumbersCallDirectoryReloader.reloadExtension()
+                    CXCallDirectoryManager.sharedInstance.journal.reloadExtension()
                 }
             }
         } catch {
             log(error)
-        }
-    }
-
-    private static func reloadExtension() {
-        CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier) { error in
-            guard let error else { return }
-            log(JournalError.unexpected(originalError: error))
         }
     }
 }

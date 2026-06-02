@@ -27,7 +27,6 @@ struct CallerIDSettingsView: View {
     var body: some View {
         List {
             Section {
-
                 ForEach(instructions) { instruction in
                     HStack(alignment: .top, spacing: 16) {
                         Image(systemName: instruction.systemImage)
@@ -70,7 +69,7 @@ struct CallerIDSettingsView: View {
     }
 
     private func updateCallerIDStatus() async {
-        isCallerIDEnabled = await CXCallDirectoryManager.sharedInstance.journalIsExtensionEnabled(withIdentifier: Constants.callDirectoryExtensionIdentifier)
+        isCallerIDEnabled = await CXCallDirectoryManager.sharedInstance.journal.isExtensionEnabled()
     }
 }
 

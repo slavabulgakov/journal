@@ -137,7 +137,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 }
                 try backgroundContext.journal.save()
                 if hasPhoneNumbersChanged {
-                    Self.reloadExtension()
+                    CXCallDirectoryManager.sharedInstance.journal.reloadExtension()
                 }
             } catch {
                 backgroundContext.rollback()
@@ -161,17 +161,6 @@ actor LocalPhoneNumbersCallDirectoryReloader {
                 return Int64(phoneNumber.filter(\.isNumber))
             }
             return nil
-        }
-    }
-
-    private static func reloadExtension() {
-        CXCallDirectoryManager.sharedInstance.reloadExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier) { error in
-            guard let error else { return }
-            let nsError = error as NSError
-            if nsError.code == CXErrorCodeCallDirectoryManagerError.extensionDisabled.rawValue {
-                return
-            }
-            log(JournalError.unexpected(originalError: error))
         }
     }
 
