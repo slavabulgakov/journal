@@ -70,7 +70,7 @@ struct CallerIDSettingsView: View {
     }
 
     private func updateCallerIDStatus() async {
-        isCallerIDEnabled = await CallerIDStatus.isEnabled()
+        isCallerIDEnabled = await CXCallDirectoryManager.sharedInstance.journalIsExtensionEnabled(withIdentifier: Constants.callDirectoryExtensionIdentifier)
     }
 }
 
