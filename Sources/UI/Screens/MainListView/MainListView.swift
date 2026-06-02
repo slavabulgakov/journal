@@ -32,6 +32,14 @@ struct MainListView: View {
             Section {
                 Button("Folders", action: coordinator.showFoldersList)
                 Button("Fields", action: coordinator.showCustomFieldDefinitions)
+                Button(action: coordinator.showCallerIDSettings) {
+                    HStack {
+                        Text("Caller ID")
+                        Spacer()
+                        Text(viewModel.callerIDStatusTitle)
+                            .foregroundStyle(.secondary)
+                    }
+                }
             }
             Section {
                 Menu {
@@ -83,6 +91,9 @@ struct MainListView: View {
             viewModel.addAttachments(result.map({ [$0] }))
         })
         .navigationTitle("Menu")
+        .task {
+            await viewModel.updateCallerIDStatus()
+        }
         .errorAlert(error: $viewModel.error)
         .fileImporter(
             isPresented: $filesPickerState.isPresented,
