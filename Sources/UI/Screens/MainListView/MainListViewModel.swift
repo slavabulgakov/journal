@@ -1,3 +1,4 @@
+import CallKit
 import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
@@ -6,11 +7,13 @@ final class MainListViewModel: BaseViewModel {
     let appVersion: String
     @Published var hasPasteboardContent: Bool = false
     @Published var cameraIsShown = false
+    @Published var isCallerIDEnabled = false
     private let coordinator: MainListViewCoordinator
     private var supportedUTTypes: [UTType] {
         let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
         return requests.flatMap(\.types)
     }
+    var callerIDStatusTitle: String { isCallerIDEnabled ? "On" : "Off" }
 
     init(coordinator: MainListViewCoordinator) {
         self.coordinator = coordinator
@@ -19,8 +22,13 @@ final class MainListViewModel: BaseViewModel {
 
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIPasteboard.changedNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIScene.willEnterForegroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(refreshCallerIDStatus), name: UIScene.willEnterForegroundNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(importFromPasteboard), name: .importFromPasteboardActivated, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(importPhotoFromCamera), name: .importPhotoFromCameraActivated, object: nil)
+    }
+
+    func showCallerIDSettings() {
+        coordinator.showCallerIDSettings()
     }
 
     func importFromText() {
@@ -96,5 +104,26 @@ final class MainListViewModel: BaseViewModel {
     @objc
     func checkPasteboardContent() {
         hasPasteboardContent = UIPasteboard.general.contains(pasteboardTypes: supportedUTTypes.map(\.identifier))
+    }
+
+    @objc
+    func refreshCallerIDStatus() {
+        Task {
+            await updateCallerIDStatus()
+        }
+    }
+
+    func updateCallerIDStatus() async {
+        do {
+            let status = try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier)
+            await MainActor.run {
+                isCallerIDEnabled = status == .enabled
+            }
+        } catch {
+            log(JournalError.unexpected(originalError: error))
+            await MainActor.run {
+                isCallerIDEnabled = false
+            }
+        }
     }
 }

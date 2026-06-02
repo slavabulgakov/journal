@@ -60,6 +60,8 @@ final class RootCoordinator {
         case .customFieldDefinitions:
             let viewModel = serviceLocator.make(factory: CustomFieldDefinitionsListViewModel.init, parameters: self)
             serviceLocator.make(factory: CustomFieldDefinitionsListView.init, parameters: viewModel)
+        case .callerIDSettings:
+            CallerIDSettingsView()
         case .customFieldDefinition(let entity):
             serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .edit(entity), self)
         case .trash:
@@ -89,6 +91,10 @@ extension RootCoordinator: MainListViewCoordinator {
     
     func showCustomFieldDefinitions() {
         router.push(.customFieldDefinitions)
+    }
+
+    func showCallerIDSettings() {
+        router.push(.callerIDSettings)
     }
     
     func showImportContentView(_ externalContent: any ExternalContent) {
