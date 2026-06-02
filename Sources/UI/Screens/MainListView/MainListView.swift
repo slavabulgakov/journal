@@ -1,4 +1,5 @@
 import SwiftUI
+import CallKit
 import UniformTypeIdentifiers
 import UIKit
 
@@ -149,20 +150,12 @@ struct CallerIDSettingsView: View {
     }
 
     private func openCallBlockingSettings() {
-        open(urls: [
-            "App-prefs:Phone&path=CALL_BLOCKING_ID",
-            "App-Prefs:Phone&path=CALL_BLOCKING_ID",
-            "App-prefs:root=Phone&path=CALL_BLOCKING_ID",
-            "App-Prefs:root=Phone&path=CALL_BLOCKING_ID",
-            UIApplication.openSettingsURLString,
-        ])
-    }
-
-    private func open(urls: [String], index: Int = 0) {
-        guard index < urls.count, let url = URL(string: urls[index]) else { return }
-        UIApplication.shared.open(url, options: [:]) { success in
-            guard !success else { return }
-            open(urls: urls, index: index + 1)
+        Task {
+            do {
+                try await CXCallDirectoryManager.sharedInstance.openSettings()
+            } catch {
+                log(JournalError.unexpected(originalError: error))
+            }
         }
     }
 }
