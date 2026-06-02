@@ -3,12 +3,14 @@ import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
 
-func fetchCallerIDEnabledStatus() async -> Bool {
-    do {
-        return try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier) == .enabled
-    } catch {
-        log(JournalError.unexpected(originalError: error))
-        return false
+enum CallerIDStatus {
+    static func isEnabled() async -> Bool {
+        do {
+            return try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier) == .enabled
+        } catch {
+            log(JournalError.unexpected(originalError: error))
+            return false
+        }
     }
 }
 
@@ -119,6 +121,6 @@ final class MainListViewModel: BaseViewModel {
     }
 
     func updateCallerIDStatus() async {
-        isCallerIDEnabled = await fetchCallerIDEnabledStatus()
+        isCallerIDEnabled = await CallerIDStatus.isEnabled()
     }
 }

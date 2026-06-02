@@ -70,7 +70,7 @@ struct CallerIDSettingsView: View {
     }
 
     private func updateCallerIDStatus() async {
-        isCallerIDEnabled = await fetchCallerIDEnabledStatus()
+        isCallerIDEnabled = await CallerIDStatus.isEnabled()
     }
 }
 
