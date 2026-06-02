@@ -3,6 +3,15 @@ import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
 
+func fetchCallerIDEnabledStatus() async -> Bool {
+    do {
+        return try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier) == .enabled
+    } catch {
+        log(JournalError.unexpected(originalError: error))
+        return false
+    }
+}
+
 final class MainListViewModel: BaseViewModel {
     let appVersion: String
     @Published var hasPasteboardContent: Bool = false
@@ -110,11 +119,6 @@ final class MainListViewModel: BaseViewModel {
     }
 
     func updateCallerIDStatus() async {
-        do {
-            isCallerIDEnabled = try await CXCallDirectoryManager.sharedInstance.isExtensionEnabled(withIdentifier: Constants.callDirectoryExtensionIdentifier)
-        } catch {
-            log(JournalError.unexpected(originalError: error))
-            isCallerIDEnabled = false
-        }
+        isCallerIDEnabled = await fetchCallerIDEnabledStatus()
     }
 }
