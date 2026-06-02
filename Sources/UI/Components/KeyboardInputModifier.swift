@@ -25,7 +25,7 @@ struct KeyboardInputModifier: ViewModifier {
                 .padding()
             }
             .onChange(of: text) { text in
-                withAnimation {
+                withAnimation(.default.speed(3)) {
                     updateButtonVisibility(text)
                 }
             }
