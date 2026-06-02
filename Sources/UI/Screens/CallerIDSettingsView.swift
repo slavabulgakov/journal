@@ -1,7 +1,10 @@
 import SwiftUI
 import CallKit
+import UIKit
 
 struct CallerIDSettingsView: View {
+    @State private var isCallerIDEnabled = false
+
     private struct Instruction: Identifiable {
         let id: String
         let systemImage: String
@@ -14,6 +17,12 @@ struct CallerIDSettingsView: View {
         Instruction(id: "blocking", systemImage: "chevron.right", text: "Then tap \"Call Blocking & Identification\""),
         Instruction(id: "toggle", systemImage: "switch.2", text: "Switch the toggle next to the app icon"),
     ]
+
+    private var sectionHeaderTitle: String {
+        isCallerIDEnabled
+            ? "Caller ID is on, to turn it off go to iPhone Settings"
+            : "It is very easy to turn Caller ID on, just follow these steps:"
+    }
 
     var body: some View {
         List {
@@ -29,7 +38,7 @@ struct CallerIDSettingsView: View {
                     .padding(.vertical, 8)
                 }
             } header: {
-                Text("It is very easy to turn Caller ID on, just follow these steps:")
+                Text(sectionHeaderTitle)
             }
 
             Section {
@@ -40,6 +49,14 @@ struct CallerIDSettingsView: View {
             }
         }
         .navigationTitle("Caller ID")
+        .task {
+            await updateCallerIDStatus()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIScene.willEnterForegroundNotification), perform: { _ in
+            Task {
+                await updateCallerIDStatus()
+            }
+        })
     }
 
     private func openCallBlockingSettings() {
@@ -49,6 +66,16 @@ struct CallerIDSettingsView: View {
             } catch {
                 log(JournalError.unexpected(originalError: error))
             }
+        }
+    }
+
+    private func updateCallerIDStatus() async {
+        do {
+            let status = try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier)
+            isCallerIDEnabled = status == .enabled
+        } catch {
+            log(JournalError.unexpected(originalError: error))
+            isCallerIDEnabled = false
         }
     }
 }
