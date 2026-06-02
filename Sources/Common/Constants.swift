@@ -1,4 +1,5 @@
 import Foundation
+import CallKit
 
 enum Constants {
     static let appGroupIdentifier = "group.com.slavabulgakov.fild"
@@ -25,4 +26,10 @@ enum Constants {
 
 private func processEnvironmentVariable(for key: String) -> String? {
     ProcessInfo.processInfo.environment[key]
+}
+
+extension CXCallDirectoryManager {
+    func isExtensionEnabled(withIdentifier identifier: String) async throws -> Bool {
+        try await enabledStatusForExtension(withIdentifier: identifier) == .enabled
+    }
 }

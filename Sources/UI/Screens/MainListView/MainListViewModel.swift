@@ -111,8 +111,7 @@ final class MainListViewModel: BaseViewModel {
 
     func updateCallerIDStatus() async {
         do {
-            let status = try await CXCallDirectoryManager.sharedInstance.enabledStatusForExtension(withIdentifier: Constants.callDirectoryExtensionIdentifier)
-            isCallerIDEnabled = status == .enabled
+            isCallerIDEnabled = try await CXCallDirectoryManager.sharedInstance.isExtensionEnabled(withIdentifier: Constants.callDirectoryExtensionIdentifier)
         } catch {
             log(JournalError.unexpected(originalError: error))
             isCallerIDEnabled = false
