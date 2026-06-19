@@ -26,6 +26,7 @@ extension NoteViewModel {
                 data: note.data,
                 created: note.created,
                 edited: note.edited,
+                note: note,
                 viewContext: viewContext,
                 coordinator: coordinator
             )))
@@ -87,6 +88,7 @@ extension NoteViewModel {
                 data: note.data,
                 created: note.created,
                 edited: note.edited,
+                note: note,
                 viewContext: viewContext,
                 coordinator: coordinator
             ))

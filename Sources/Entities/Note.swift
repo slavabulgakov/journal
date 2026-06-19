@@ -100,3 +100,63 @@ private extension Note {
         .joined(separator: "\n")
     }
 }
+
+final class ActionEntry: NSManagedObject, Managed {
+    enum ActionType: String {
+        case url
+        case copy
+    }
+
+    @NSManaged fileprivate(set) var id: UUID
+    @NSManaged fileprivate(set) var created: Date
+    @NSManaged fileprivate(set) var title: String
+    @NSManaged fileprivate(set) var actionTypeRaw: String
+    @NSManaged fileprivate(set) var payload: String
+    @NSManaged fileprivate(set) var noteObjectURI: String
+    @NSManaged fileprivate(set) var noteTitle: String
+
+    var actionType: ActionType {
+        guard let actionType = ActionType(rawValue: actionTypeRaw) else {
+            preconditionFailure("Unsupported action type: \(actionTypeRaw)")
+        }
+        return actionType
+    }
+
+    static var defaultSortDescriptors: [NSSortDescriptor] {
+        [
+            NSSortDescriptor(key: #keyPath(created), ascending: false),
+        ]
+    }
+
+    static func insert(
+        into context: NSManagedObjectContext,
+        title: String,
+        actionType: ActionType,
+        payload: String,
+        note: Note
+    ) {
+        let object = ActionEntry(context: context)
+        object.id = UUID()
+        object.created = .now
+        object.title = title
+        object.actionTypeRaw = actionType.rawValue
+        object.payload = payload
+        object.noteObjectURI = note.objectID.uriRepresentation().absoluteString
+        object.noteTitle = note.title
+    }
+
+    static func makeRecentFetchRequest(limit: Int = 100) -> NSFetchRequest<ActionEntry> {
+        let request = makeBaseFetchRequest()
+        request.fetchLimit = limit
+        return request
+    }
+
+    static func pruneOlderThanLimit(_ limit: Int, in context: NSManagedObjectContext) throws(JournalError) {
+        let request = makeBaseFetchRequest()
+        request.fetchOffset = limit
+        let outdated = try context.journal.fetch(request)
+        for action in outdated {
+            context.delete(action)
+        }
+    }
+}

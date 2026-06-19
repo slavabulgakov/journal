@@ -60,6 +60,9 @@ final class RootCoordinator {
         case .customFieldDefinitions:
             let viewModel = serviceLocator.make(factory: CustomFieldDefinitionsListViewModel.init, parameters: self)
             serviceLocator.make(factory: CustomFieldDefinitionsListView.init, parameters: viewModel)
+        case .recentActions:
+            let viewModel = serviceLocator.make(factory: RecentActionsViewModel.init, parameters: self)
+            RecentActionsScreen(viewModel: viewModel)
         case .callerIDSettings:
             CallerIDSettingsView()
         case .customFieldDefinition(let entity):
@@ -91,6 +94,10 @@ extension RootCoordinator: MainListViewCoordinator {
     
     func showCustomFieldDefinitions() {
         router.push(.customFieldDefinitions)
+    }
+
+    func showRecentActions() {
+        router.push(.recentActions)
     }
 
     func showCallerIDSettings() {
@@ -176,6 +183,25 @@ extension RootCoordinator: NotesListScreenCoordinator {
 }
 
 extension RootCoordinator: NoteViewCoordinatorProtocol {}
+extension RootCoordinator: RecentActionsScreenCoordinator {
+    func openNote(for action: ActionEntry) throws(JournalError) {
+        let context = serviceLocator.get(ContextProvider.self).viewContext
+        guard let uri = URL(string: action.noteObjectURI) else {
+            throw JournalError.expected(localizedDescription: "Cannot open note.")
+        }
+        guard
+            let coordinator = context.persistentStoreCoordinator,
+            let objectID = coordinator.managedObjectID(forURIRepresentation: uri)
+        else {
+            throw JournalError.expected(localizedDescription: "Cannot open note.")
+        }
+        let note = try JournalError.wrap(context.existingObject(with: objectID)) as? Note
+        guard let note else {
+            throw JournalError.expected(localizedDescription: "Cannot open note.")
+        }
+        router.push(.note(.init(note)))
+    }
+}
 extension RootCoordinator: CustomFieldDefinitionsListViewCoordinator {
     func show(_ customFieldDefinition: CustomFieldDefinition) {
         router.push(.customFieldDefinition(.init(customFieldDefinition)))

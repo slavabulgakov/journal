@@ -21,26 +21,28 @@ extension NoteViewModel {
         }
         private var created: Date
         @Published private var edited: Date
+        private let note: Note
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
 
-        init(data: Data, created: Date, edited: Date, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
+        init(data: Data, created: Date, edited: Date, note: Note, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
             self.input = data
             self.created = created
             self.edited = edited
+            self.note = note
             self.viewContext = viewContext
             self.coordinator = coordinator
         }
 
         func loadFields() {
             run { () throws(JournalError) in
-                fields = try JSONDecoder().journal.decode([Field].self, from: input).map({ FieldViewModel($0, viewContext: viewContext, showFile: coordinator.showFile) })
+                fields = try JSONDecoder().journal.decode([Field].self, from: input).map({ FieldViewModel($0, note: note, viewContext: viewContext, showFile: coordinator.showFile) })
             }
         }
 
         func addTextField(_ text: String) {
             let field = Field(id: UUID(), title: "Text", kind: .text(text))
-            fields.append(FieldViewModel(field, viewContext: viewContext, showFile: coordinator.showFile))
+            fields.append(FieldViewModel(field, note: note, viewContext: viewContext, showFile: coordinator.showFile))
             scrollFieldID = field.id
             edited = .now
         }
