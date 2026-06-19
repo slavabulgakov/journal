@@ -35,6 +35,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         } ?? []
     }
     private let showFile: (URL) -> Void
+    private let note: Note?
     private var isEmpty: Bool {
         switch kind {
         case .text(let text): text.isEmpty
@@ -45,12 +46,16 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
-    init(_ field: Field, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
+    init(_ field: Field, note: Note?, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
         id = field.id
         title = field.title
         self.showFile = showFile
+        self.note = note
         kind = Kind(field.kind, viewContext: viewContext)
+        self.viewContext = viewContext
     }
+
+    private let viewContext: NSManagedObjectContext
 
     private func makeActions(for kind: Kind) throws(JournalError) -> [Action] {
         var actions = [Action]()
@@ -79,5 +84,43 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .unsupported: break
         }
         return actions
+    }
+
+    func execute(_ action: any Action) {
+        run { () throws(JournalError) in
+            try action.execute()
+            try saveRecentActionIfNeeded(action)
+        }
+    }
+
+    private func saveRecentActionIfNeeded(_ action: any Action) throws(JournalError) {
+        guard let note, let replayData = try makeReplayData(from: action) else { return }
+        ActionEntry.insert(
+            into: viewContext,
+            title: replayData.title,
+            actionType: replayData.actionType,
+            payload: replayData.payload,
+            note: note
+        )
+        try ActionEntry.pruneOlderThanLimit(100, in: viewContext)
+        try viewContext.journal.save()
+    }
+
+    private func makeReplayData(from action: any Action) throws(JournalError) -> (title: String, actionType: ActionEntry.ActionType, payload: String)? {
+        if let action = action as? CustomAction {
+            return (
+                title: action.title,
+                actionType: .url,
+                payload: try action.makeReplayPayload()
+            )
+        }
+        if let action = action as? CopyAction {
+            return (
+                title: action.title,
+                actionType: .copy,
+                payload: action.makeReplayPayload()
+            )
+        }
+        return nil
     }
 }

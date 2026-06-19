@@ -19,6 +19,10 @@ struct CopyAction: Action {
     func execute() throws(JournalError) {
         UIPasteboard.general.string = value
     }
+
+    func makeReplayPayload() -> String {
+        value
+    }
 }
 
 struct CustomAction: Action {
@@ -34,9 +38,17 @@ struct CustomAction: Action {
     }
 
     func execute() throws(JournalError) {
-        let result = action.urlTemplate.replaceVariablesByValues(variableValues)
-        let url = try URL(string: result).unwrap()
+        let url = try makeURL()
         UIApplication.shared.open(url)
+    }
+
+    func makeReplayPayload() throws(JournalError) -> String {
+        try makeURL().absoluteString
+    }
+
+    private func makeURL() throws(JournalError) -> URL {
+        let result = action.urlTemplate.replaceVariablesByValues(variableValues)
+        return try URL(string: result).unwrap()
     }
 }
 

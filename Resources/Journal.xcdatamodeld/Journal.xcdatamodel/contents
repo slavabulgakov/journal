@@ -65,4 +65,16 @@
         <attribute name="number" optional="YES" attributeType="Integer 64" usesScalarValueType="YES"/>
         <attribute name="title" optional="YES" attributeType="String"/>
     </entity>
+    <entity name="ActionEntry" representedClassName=".ActionEntry" syncable="YES">
+        <attribute name="actionTypeRaw" optional="YES" attributeType="String"/>
+        <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="noteObjectURI" optional="YES" attributeType="String"/>
+        <attribute name="noteTitle" optional="YES" attributeType="String"/>
+        <attribute name="payload" optional="YES" attributeType="String"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <fetchIndex name="byCreatedIndex">
+            <fetchIndexElement property="created" type="Binary" order="descending"/>
+        </fetchIndex>
+    </entity>
 </model>
