@@ -151,14 +151,9 @@ final class RecentActionsViewModel: BaseViewModel {
     }
 }
 
-struct RecentActionsScreen: View {
+struct RecentActionsList: View {
     @ObservedObject var viewModel: RecentActionsViewModel
     @FetchRequest var actions: FetchedResults<ActionEntry>
-
-    init(viewModel: RecentActionsViewModel) {
-        self.viewModel = viewModel
-        _actions = FetchRequest(fetchRequest: ActionEntry.makeRecentFetchRequest())
-    }
 
     var body: some View {
         List {
@@ -175,10 +170,21 @@ struct RecentActionsScreen: View {
                 Color.clear.frame(height: 15).listRowInsets(.init())
             }
         }
-        .environment(\.managedObjectContext, viewModel.viewContext)
         .environment(\.defaultMinListHeaderHeight, 0)
         .navigationTitle("Recent actions")
         .errorAlert(error: $viewModel.error)
+    }
+}
+
+struct RecentActionsScreen: View {
+    @ObservedObject var viewModel: RecentActionsViewModel
+
+    var body: some View {
+        RecentActionsList(
+            viewModel: viewModel,
+            actions: FetchRequest(fetchRequest: ActionEntry.makeRecentFetchRequest())
+        )
+        .environment(\.managedObjectContext, viewModel.viewContext)
     }
 }
 
