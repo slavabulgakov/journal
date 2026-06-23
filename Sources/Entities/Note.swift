@@ -145,9 +145,9 @@ final class ActionEntry: NSManagedObject, Managed {
         object.noteTitle = note.title
     }
 
-    static func makeRecentFetchRequest(limit: Int = 100) -> NSFetchRequest<ActionEntry> {
+    static func makeRecentFetchRequest() -> NSFetchRequest<ActionEntry> {
         let request = makeBaseFetchRequest()
-        request.fetchLimit = limit
+        request.fetchLimit = Constants.maxRecentActionsCount
         return request
     }
 

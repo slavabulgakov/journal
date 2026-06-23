@@ -21,6 +21,7 @@ enum Constants {
     static let isShakeToFeedbackEnabled = "is_shake_to_feedback_enabled"
     static let lastHandledPhoneNumberTimestampKey = "CallDirectoryHandler.lastHandledPhoneNumberTimestamp"
     static let callDirectoryExtensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
+    static let maxRecentActionsCount = 100
 }
 
 private func processEnvironmentVariable(for key: String) -> String? {

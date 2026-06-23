@@ -95,6 +95,10 @@ final class FieldViewModel: BaseViewModel, Identifiable {
 
     private func saveRecentActionIfNeeded(_ action: any Action) throws(JournalError) {
         guard let note, let replayData = try makeReplayData(from: action) else { return }
+
+        // Use `Constants.maxRecentActionsCount - 1` so that the total number of actions
+        // is `Constants.maxRecentActionsCount` after the new action is added below.
+        try ActionEntry.pruneOlderThanLimit(Constants.maxRecentActionsCount - 1, in: viewContext)
         ActionEntry.insert(
             into: viewContext,
             title: replayData.title,
@@ -102,7 +106,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             payload: replayData.payload,
             note: note
         )
-        try ActionEntry.pruneOlderThanLimit(100, in: viewContext)
         try viewContext.journal.save()
     }
 
