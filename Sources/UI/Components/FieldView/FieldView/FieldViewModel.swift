@@ -64,18 +64,10 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             actions.append(CopyAction(value: value))
         case .phoneNumber(let phoneNumber, let customFieldDefinition):
             let variableValues = try customFieldDefinition.value?.phoneNumberVariableValues(phoneNumber) ?? [:]
-            let customActions = try customFieldDefinition
-                .value?
-                .actions
-                .map({ action in CustomAction(action, variableValues: variableValues) }) ?? []
-            actions.append(contentsOf: customActions)
+            try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
             actions.append(CopyAction(value: phoneNumber))
         case .customFieldDefinition(_, let customFieldDefinition, let variableValues):
-            let customActions = try customFieldDefinition
-                .value?
-                .actions
-                .map({ action in CustomAction(action, variableValues: variableValues) }) ?? []
-            actions.append(contentsOf: customActions)
+            try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
             actions.append(CopyAction(value: value))
         case .attachment(_, let attachment):
             if let attachment = try attachment.value {
@@ -86,44 +78,38 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         return actions
     }
 
+    private func makeCustomActions(
+        for customFieldDefinition: ValueFetcher<CustomFieldDefinition?>,
+        variableValues: [String : String]
+    ) throws (JournalError) -> [CustomAction] {
+        try customFieldDefinition.value?.actions.map({ action in
+            CustomAction(action, variableValues: variableValues)
+        }) ?? []
+    }
+
     func execute(_ action: any Action) {
         run { () throws(JournalError) in
             try action.execute()
-            try saveRecentActionIfNeeded(action)
+            saveRecentAction(action)
         }
     }
 
-    private func saveRecentActionIfNeeded(_ action: any Action) throws(JournalError) {
-        guard let note, let replayData = try makeReplayData(from: action) else { return }
+    private func saveRecentAction(_ action: Action) {
+        guard let note, let customAction = action as? CustomAction else { return }
 
-        // Use `Constants.maxRecentActionsCount - 1` so that the total number of actions
-        // is `Constants.maxRecentActionsCount` after the new action is added below.
-        try ActionEntry.pruneOlderThanLimit(Constants.maxRecentActionsCount - 1, in: viewContext)
-        ActionEntry.insert(
-            into: viewContext,
-            title: replayData.title,
-            actionType: replayData.actionType,
-            payload: replayData.payload,
-            note: note
-        )
-        try viewContext.journal.save()
-    }
-
-    private func makeReplayData(from action: any Action) throws(JournalError) -> (title: String, actionType: ActionEntry.ActionType, payload: String)? {
-        if let action = action as? CustomAction {
-            return (
-                title: action.title,
-                actionType: .url,
-                payload: try action.makeReplayPayload()
+        do throws(JournalError) {
+            // Use `Constants.maxRecentActionsCount - 1` so that the total number of actions
+            // is `Constants.maxRecentActionsCount` after the new action is added below.
+            try ActionEntry.pruneOlderThanLimit(Constants.maxRecentActionsCount - 1, in: viewContext)
+            try ActionEntry.insert(
+                into: viewContext,
+                title: customAction.title,
+                payload: customAction.makeURL(),
+                note: note
             )
+            try viewContext.journal.save()
+        } catch {
+            log(error)
         }
-        if let action = action as? CopyAction {
-            return (
-                title: action.title,
-                actionType: .copy,
-                payload: action.makeReplayPayload()
-            )
-        }
-        return nil
     }
 }

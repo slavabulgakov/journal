@@ -126,14 +126,9 @@ final class RecentActionsViewModel: BaseViewModel {
     }
 
     func execute(_ action: ActionEntry) {
-        run { () throws(JournalError) in
-            switch action.actionType {
-            case .url:
-                let url = try URL(string: action.payload).unwrap()
-                UIApplication.shared.open(url)
-            case .copy:
-                UIPasteboard.general.string = action.payload
-            }
+        run {
+            let url = action.payload
+            UIApplication.shared.open(url)
         }
     }
 

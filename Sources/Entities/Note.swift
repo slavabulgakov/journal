@@ -102,25 +102,12 @@ private extension Note {
 }
 
 final class ActionEntry: NSManagedObject, Managed {
-    enum ActionType: String {
-        case url
-        case copy
-    }
-
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var title: String
-    @NSManaged fileprivate(set) var actionTypeRaw: String
-    @NSManaged fileprivate(set) var payload: String
+    @NSManaged fileprivate(set) var payload: URL
     @NSManaged fileprivate(set) var noteObjectURI: String
     @NSManaged fileprivate(set) var noteTitle: String
-
-    var actionType: ActionType {
-        guard let actionType = ActionType(rawValue: actionTypeRaw) else {
-            preconditionFailure("Unsupported action type: \(actionTypeRaw)")
-        }
-        return actionType
-    }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [
@@ -131,15 +118,13 @@ final class ActionEntry: NSManagedObject, Managed {
     static func insert(
         into context: NSManagedObjectContext,
         title: String,
-        actionType: ActionType,
-        payload: String,
+        payload: URL,
         note: Note
     ) {
         let object = ActionEntry(context: context)
         object.id = UUID()
         object.created = .now
         object.title = title
-        object.actionTypeRaw = actionType.rawValue
         object.payload = payload
         object.noteObjectURI = note.objectID.uriRepresentation().absoluteString
         object.noteTitle = note.title
