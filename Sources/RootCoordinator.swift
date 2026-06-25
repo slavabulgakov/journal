@@ -185,18 +185,7 @@ extension RootCoordinator: NotesListScreenCoordinator {
 extension RootCoordinator: NoteViewCoordinatorProtocol {}
 extension RootCoordinator: RecentActionsScreenCoordinator {
     func openNote(for action: ActionEntry) throws(JournalError) {
-        let context = serviceLocator.get(ContextProvider.self).viewContext
-        guard let uri = URL(string: action.noteObjectURI) else {
-            throw JournalError.expected(localizedDescription: "Cannot open note.")
-        }
-        guard
-            let coordinator = context.persistentStoreCoordinator,
-            let objectID = coordinator.managedObjectID(forURIRepresentation: uri)
-        else {
-            throw JournalError.expected(localizedDescription: "Cannot open note.")
-        }
-        let note = try JournalError.wrap(context.existingObject(with: objectID)) as? Note
-        guard let note else {
+        guard let note = action.note else {
             throw JournalError.expected(localizedDescription: "Cannot open note.")
         }
         router.push(.note(.init(note)))

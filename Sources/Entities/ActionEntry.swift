@@ -5,7 +5,7 @@ final class ActionEntry: NSManagedObject, Managed {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var payload: URL
-    @NSManaged fileprivate(set) var noteObjectURI: String
+    @NSManaged fileprivate(set) var note: Note?
     @NSManaged fileprivate(set) var noteTitle: String
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
@@ -25,7 +25,7 @@ final class ActionEntry: NSManagedObject, Managed {
         object.created = .now
         object.title = title
         object.payload = payload
-        object.noteObjectURI = note.objectID.uriRepresentation().absoluteString
+        object.note = note
         object.noteTitle = note.title
     }
 
