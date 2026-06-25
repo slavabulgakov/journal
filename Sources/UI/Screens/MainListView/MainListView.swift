@@ -1,7 +1,5 @@
 import SwiftUI
-import CoreData
 import UniformTypeIdentifiers
-import UIKit
 
 struct MainListView: View {
     struct FilesPickerState {

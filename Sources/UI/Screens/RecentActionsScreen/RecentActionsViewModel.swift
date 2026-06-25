@@ -13,10 +13,8 @@ final class RecentActionsViewModel: BaseViewModel {
     }
 
     func execute(_ action: ActionEntry) {
-        run {
-            let url = action.payload
-            UIApplication.shared.open(url)
-        }
+        let url = action.payload
+        UIApplication.shared.open(url)
     }
 
     func openNote(for action: ActionEntry) {

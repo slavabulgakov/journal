@@ -1,6 +1,7 @@
 import CoreData
 
 final class FieldViewModel: BaseViewModel, Identifiable {
+    static let maxRecentActionsCount = 100
     @Published var showingOptions = false
     let id: UUID
     var title: String
@@ -36,6 +37,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
     private let showFile: (URL) -> Void
     private let note: Note?
+    private let viewContext: NSManagedObjectContext
     private var isEmpty: Bool {
         switch kind {
         case .text(let text): text.isEmpty
@@ -45,7 +47,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .unsupported: false
         }
     }
-    static let maxRecentActionsCount = 100
 
     init(_ field: Field, note: Note?, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
         id = field.id
@@ -55,8 +56,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         kind = Kind(field.kind, viewContext: viewContext)
         self.viewContext = viewContext
     }
-
-    private let viewContext: NSManagedObjectContext
 
     private func makeActions(for kind: Kind) throws(JournalError) -> [Action] {
         var actions = [Action]()
