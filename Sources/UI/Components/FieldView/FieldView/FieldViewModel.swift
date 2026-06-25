@@ -101,7 +101,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         do throws(JournalError) {
             // Use `maxRecentActionsCount - 1` so that the total number of actions
             // is `maxRecentActionsCount` after the new action is added below.
-            try ActionEntry.pruneOlderThanLimit(Self.maxRecentActionsCount - 1, in: viewContext)
+            try ActionEntry.deleteExceedingLimit(Self.maxRecentActionsCount - 1, in: viewContext)
             try ActionEntry.insert(
                 into: viewContext,
                 title: customAction.title,
