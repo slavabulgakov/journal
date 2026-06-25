@@ -26,13 +26,4 @@ final class ActionEntry: NSManagedObject, Managed {
         object.note = note
         object.noteTitle = note.title
     }
-
-    static func deleteExceedingLimit(_ limit: Int, in context: NSManagedObjectContext) throws(JournalError) {
-        let request = makeBaseFetchRequest()
-        request.fetchOffset = limit
-        let outdated = try context.journal.fetch(request)
-        for action in outdated {
-            context.delete(action)
-        }
-    }
 }

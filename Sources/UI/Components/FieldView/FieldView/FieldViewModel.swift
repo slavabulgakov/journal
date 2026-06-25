@@ -101,7 +101,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         do throws(JournalError) {
             // Use `maxRecentActionsCount - 1` so that the total number of actions
             // is `maxRecentActionsCount` after the new action is added below.
-            try ActionEntry.deleteExceedingLimit(Self.maxRecentActionsCount - 1, in: viewContext)
+            try deleteExceedingLimit(Self.maxRecentActionsCount - 1, in: viewContext)
             try ActionEntry.insert(
                 into: viewContext,
                 title: customAction.title,
@@ -111,6 +111,15 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             try viewContext.journal.save()
         } catch {
             log(error)
+        }
+    }
+
+    private func deleteExceedingLimit(_ limit: Int, in context: NSManagedObjectContext) throws(JournalError) {
+        let request = ActionEntry.makeBaseFetchRequest()
+        request.fetchOffset = limit
+        let outdated = try context.journal.fetch(request)
+        for action in outdated {
+            context.delete(action)
         }
     }
 }
