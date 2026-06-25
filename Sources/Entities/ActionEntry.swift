@@ -1,7 +1,6 @@
 import CoreData
 
 final class ActionEntry: NSManagedObject, Managed {
-    @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var payload: URL
@@ -21,7 +20,6 @@ final class ActionEntry: NSManagedObject, Managed {
         note: Note
     ) {
         let object = ActionEntry(context: context)
-        object.id = UUID()
         object.created = .now
         object.title = title
         object.payload = payload
