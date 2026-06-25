@@ -25,10 +25,10 @@ extension NoteViewModel {
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
 
-        init(data: Data, created: Date, edited: Date, note: Note, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
-            self.input = data
-            self.created = created
-            self.edited = edited
+        init(note: Note, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
+            input = note.data
+            created = note.created
+            edited = note.edited
             self.note = note
             self.viewContext = viewContext
             self.coordinator = coordinator
@@ -36,7 +36,9 @@ extension NoteViewModel {
 
         func loadFields() {
             run { () throws(JournalError) in
-                fields = try JSONDecoder().journal.decode([Field].self, from: input).map({ FieldViewModel($0, note: note, viewContext: viewContext, showFile: coordinator.showFile) })
+                fields = try JSONDecoder().journal.decode([Field].self, from: input).map({
+                    FieldViewModel($0, note: note, viewContext: viewContext, showFile: coordinator.showFile)
+                })
             }
         }
 

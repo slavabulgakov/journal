@@ -36,7 +36,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         } ?? []
     }
     private let showFile: (URL) -> Void
-    private let note: Note?
+    private let note: Note
     private let viewContext: NSManagedObjectContext
     private var isEmpty: Bool {
         switch kind {
@@ -48,7 +48,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
-    init(_ field: Field, note: Note?, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
+    init(_ field: Field, note: Note, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
         id = field.id
         title = field.title
         self.showFile = showFile
@@ -95,7 +95,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
 
     private func saveRecentAction(_ action: Action) {
-        guard let note, let customAction = action as? CustomAction else { return }
+        guard let customAction = action as? CustomAction else { return }
 
         do throws(JournalError) {
             // Use `maxRecentActionsCount - 1` so that the total number of actions
