@@ -12,7 +12,6 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var templateForFolders: Set<Folder>
     @NSManaged fileprivate(set) var folder: Folder?
     @NSManaged fileprivate(set) var content: String
-    @NSManaged fileprivate(set) var actionEntries: Set<ActionEntry>
 
     static func insert(into context: NSManagedObjectContext, folder: Folder?) -> Note {
         let object = Note(context: context)
