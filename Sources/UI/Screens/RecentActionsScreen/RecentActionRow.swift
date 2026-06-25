@@ -21,7 +21,6 @@ struct RecentActionRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .buttonStyle(.plain)
             Button(action: onInfoTap) {
                 Image(systemName: "info.circle")
                     .font(.title3)

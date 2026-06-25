@@ -9,6 +9,8 @@ struct RecentActionsScreen: View {
             actions: FetchRequest(fetchRequest: ActionEntry.makeRecentFetchRequest())
         )
         .environment(\.managedObjectContext, viewModel.viewContext)
+        .navigationTitle("Recent actions")
+        .errorAlert(error: $viewModel.error)
     }
 }
 
@@ -27,12 +29,7 @@ struct RecentActionsList: View {
                             }
                         }
                 }
-            } header: {
-                Color.clear.frame(height: 15).listRowInsets(.init())
             }
         }
-        .environment(\.defaultMinListHeaderHeight, 0)
-        .navigationTitle("Recent actions")
-        .errorAlert(error: $viewModel.error)
     }
 }
