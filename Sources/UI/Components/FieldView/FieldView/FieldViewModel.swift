@@ -45,6 +45,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .unsupported: false
         }
     }
+    static let maxRecentActionsCount = 100
 
     init(_ field: Field, note: Note?, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
         id = field.id
@@ -98,9 +99,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         guard let note, let customAction = action as? CustomAction else { return }
 
         do throws(JournalError) {
-            // Use `Constants.maxRecentActionsCount - 1` so that the total number of actions
-            // is `Constants.maxRecentActionsCount` after the new action is added below.
-            try ActionEntry.pruneOlderThanLimit(Constants.maxRecentActionsCount - 1, in: viewContext)
+            // Use `maxRecentActionsCount - 1` so that the total number of actions
+            // is `maxRecentActionsCount` after the new action is added below.
+            try ActionEntry.pruneOlderThanLimit(Self.maxRecentActionsCount - 1, in: viewContext)
             try ActionEntry.insert(
                 into: viewContext,
                 title: customAction.title,

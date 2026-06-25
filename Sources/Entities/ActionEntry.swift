@@ -27,12 +27,6 @@ final class ActionEntry: NSManagedObject, Managed {
         object.noteTitle = note.title
     }
 
-    static func makeRecentFetchRequest() -> NSFetchRequest<ActionEntry> {
-        let request = makeBaseFetchRequest()
-        request.fetchLimit = Constants.maxRecentActionsCount
-        return request
-    }
-
     static func pruneOlderThanLimit(_ limit: Int, in context: NSManagedObjectContext) throws(JournalError) {
         let request = makeBaseFetchRequest()
         request.fetchOffset = limit
