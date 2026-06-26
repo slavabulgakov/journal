@@ -107,7 +107,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
                 payload: customAction.makeURL(),
                 note: note
             )
-            try viewContext.journal.save()
+            try viewContext.journal.saveOrRollback()
         } catch {
             log(error)
         }
