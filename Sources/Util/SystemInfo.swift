@@ -25,7 +25,7 @@ struct SystemInfo: Encodable {
         deviceOS = device.systemName
         deviceOSVersion = device.systemVersion
         userLocale = Locale.current.description
-        deviceTime = dateFormatter.string(from: .now)
+        deviceTime = DateFormatter.ddMMyyHHmmssSSSS.string(from: .now)
         appVersion = Self.appVersion
     }
 
