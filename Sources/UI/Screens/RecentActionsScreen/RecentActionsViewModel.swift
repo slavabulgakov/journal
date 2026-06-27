@@ -23,10 +23,10 @@ final class RecentActionsViewModel: BaseViewModel {
         }
     }
 
-    func delete(_ action: ActionEntry) {
+    func delete(_ actions: [ActionEntry]) {
         run { () throws(JournalError) in
-            viewContext.delete(action)
-            try viewContext.journal.save()
+            actions.forEach(viewContext.delete)
+            try viewContext.journal.saveOrRollback()
         }
     }
 }

@@ -284,6 +284,7 @@
 		DE9930042FED3E7500B892B9 /* RecentActionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9930032FED3E7500B892B9 /* RecentActionRow.swift */; };
 		DE9930062FED405700B892B9 /* ActionEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9930052FED405700B892B9 /* ActionEntry.swift */; };
 		DE9930072FED405700B892B9 /* ActionEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9930052FED405700B892B9 /* ActionEntry.swift */; };
+		DE99300C2FEED23200B892B9 /* RecentActionsListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE99300B2FEED23200B892B9 /* RecentActionsListItem.swift */; };
 		DE993FB92C6FF5CE00B28B80 /* InputWrapperViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE993FB82C6FF5CE00B28B80 /* InputWrapperViewModel.swift */; };
 		DE9DB6B72DC2073B007692C7 /* NotesListScreenCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9DB6B62DC2073B007692C7 /* NotesListScreenCoordinator.swift */; };
 		DEA01C922F73CC1D0015B7E5 /* EntityID.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA01C912F73CC1D0015B7E5 /* EntityID.swift */; };
@@ -603,6 +604,7 @@
 		DE9930012FED3D1200B892B9 /* RecentActionsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentActionsScreen.swift; sourceTree = "<group>"; };
 		DE9930032FED3E7500B892B9 /* RecentActionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentActionRow.swift; sourceTree = "<group>"; };
 		DE9930052FED405700B892B9 /* ActionEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionEntry.swift; sourceTree = "<group>"; };
+		DE99300B2FEED23200B892B9 /* RecentActionsListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentActionsListItem.swift; sourceTree = "<group>"; };
 		DE993FB82C6FF5CE00B28B80 /* InputWrapperViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputWrapperViewModel.swift; sourceTree = "<group>"; };
 		DE9DB6B62DC2073B007692C7 /* NotesListScreenCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesListScreenCoordinator.swift; sourceTree = "<group>"; };
 		DEA01C912F73CC1D0015B7E5 /* EntityID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityID.swift; sourceTree = "<group>"; };
@@ -1199,6 +1201,7 @@
 		DE992FFE2FED3CDE00B892B9 /* RecentActionsScreen */ = {
 			isa = PBXGroup;
 			children = (
+				DE99300B2FEED23200B892B9 /* RecentActionsListItem.swift */,
 				DE9930032FED3E7500B892B9 /* RecentActionRow.swift */,
 				DE9930012FED3D1200B892B9 /* RecentActionsScreen.swift */,
 				DE992FFC2FED3CDE00B892B9 /* RecentActionsScreenCoordinator.swift */,
@@ -1716,6 +1719,7 @@
 				DE374E4E2EE6FCCE003C98FD /* String+normalized.swift in Sources */,
 				DE9DB6B72DC2073B007692C7 /* NotesListScreenCoordinator.swift in Sources */,
 				DE1873992FCF0139009830AB /* CallerIDSettingsView.swift in Sources */,
+				DE99300C2FEED23200B892B9 /* RecentActionsListItem.swift in Sources */,
 				76619B9629F6DC1900C78B52 /* CustomFieldDefinition.swift in Sources */,
 				DEA4381D2D04822B00220030 /* ListView.swift in Sources */,
 				DEF4BDA92C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift in Sources */,

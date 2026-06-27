@@ -14,22 +14,22 @@ struct RecentActionsScreen: View {
     }
 }
 
-private struct RecentActionsList: View {
+struct RecentActionsList: View {
     var viewModel: RecentActionsViewModel
     @FetchRequest var actions: FetchedResults<ActionEntry>
 
     var body: some View {
         List {
             Section {
-                ForEach(actions, id: \.objectID) { action in
+                ForEach(RecentActionsListItem.makeItems(actions: actions)) { item in
                     RecentActionRow(
-                        action: action,
-                        onTap: { viewModel.execute(action) },
-                        onInfoTap: { viewModel.openNote(for: action) }
+                        item: item,
+                        onTap: { viewModel.execute(item.action) },
+                        onInfoTap: { viewModel.openNote(for: item.action) }
                     )
                     .swipeActions {
                         Button("Delete", role: .destructive) {
-                            viewModel.delete(action)
+                            viewModel.delete(item.actions)
                         }
                     }
                 }

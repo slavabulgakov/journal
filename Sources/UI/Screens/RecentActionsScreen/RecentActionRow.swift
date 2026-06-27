@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct RecentActionRow: View {
-    let action: ActionEntry
+    let item: RecentActionsListItem
     let onTap: () -> Void
     let onInfoTap: () -> Void
 
@@ -9,13 +9,13 @@ struct RecentActionRow: View {
         HStack(spacing: 12) {
             Button(action: onTap) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(action.title)
+                    Text(item.actionTitle)
                         .foregroundStyle(Color(.label))
                         .font(.headline)
-                    Text(action.noteTitle)
+                    Text(item.noteTitle)
                         .foregroundStyle(Color(.secondaryLabel))
                         .font(.subheadline)
-                    Text(action.created.formatted(.dateTime))
+                    Text(item.date)
                         .foregroundStyle(Color(.secondaryLabel))
                         .font(.caption)
                 }
