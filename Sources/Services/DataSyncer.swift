@@ -53,7 +53,7 @@ actor DataSyncer {
         }
         let changesCount = transactions.map { $0.changes?.count ?? 0 }.reduce(0, +)
         if changesCount > 0 {
-            log(log: "Fetched transactions: \(transactions.count), changes: \(changesCount), author: \(currentAuthor), last history transaction timestamp: \(dateFormatter.string(from: lastTimestamp))")
+            log(log: "Fetched transactions: \(transactions.count), changes: \(changesCount), author: \(currentAuthor), last history transaction timestamp: \(DateFormatter.ddMMyyHHmmssSSSS.string(from: lastTimestamp))")
         }
         return transactions
     }
@@ -79,7 +79,7 @@ actor DataSyncer {
         merge(transactions, into: persistentContainer.viewContext)
         timestampManager.updateLastTimestamp(for: currentTimestampKey, to: lastTimestamp)
         if !transactions.isEmpty {
-            log(log: "Merged transactions: \(transactions.count), updated last history transaction timestamp to: \(dateFormatter.string(from: lastTimestamp)), for author: \(currentAuthor)")
+            log(log: "Merged transactions: \(transactions.count), updated last history transaction timestamp to: \(DateFormatter.ddMMyyHHmmssSSSS.string(from: lastTimestamp)), for author: \(currentAuthor)")
         }
     }
 

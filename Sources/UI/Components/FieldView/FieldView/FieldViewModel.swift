@@ -35,6 +35,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         } ?? []
     }
     private let showFile: (URL) -> Void
+    private let note: Note
+    private let viewContext: NSManagedObjectContext
     private var isEmpty: Bool {
         switch kind {
         case .text(let text): text.isEmpty
@@ -45,11 +47,13 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
-    init(_ field: Field, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
+    init(_ field: Field, note: Note, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
         id = field.id
         title = field.title
         self.showFile = showFile
+        self.note = note
         kind = Kind(field.kind, viewContext: viewContext)
+        self.viewContext = viewContext
     }
 
     private func makeActions(for kind: Kind) throws(JournalError) -> [Action] {
@@ -59,18 +63,10 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             actions.append(CopyAction(value: value))
         case .phoneNumber(let phoneNumber, let customFieldDefinition):
             let variableValues = try customFieldDefinition.value?.phoneNumberVariableValues(phoneNumber) ?? [:]
-            let customActions = try customFieldDefinition
-                .value?
-                .actions
-                .map({ action in CustomAction(action, variableValues: variableValues) }) ?? []
-            actions.append(contentsOf: customActions)
+            try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
             actions.append(CopyAction(value: phoneNumber))
         case .customFieldDefinition(_, let customFieldDefinition, let variableValues):
-            let customActions = try customFieldDefinition
-                .value?
-                .actions
-                .map({ action in CustomAction(action, variableValues: variableValues) }) ?? []
-            actions.append(contentsOf: customActions)
+            try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
             actions.append(CopyAction(value: value))
         case .attachment(_, let attachment):
             if let attachment = try attachment.value {
@@ -79,5 +75,33 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .unsupported: break
         }
         return actions
+    }
+
+    private func makeCustomActions(
+        for customFieldDefinition: ValueFetcher<CustomFieldDefinition?>,
+        variableValues: [String : String]
+    ) throws (JournalError) -> [CustomAction] {
+        try customFieldDefinition.value?.actions.map({ action in
+            CustomAction(action, variableValues: variableValues)
+        }) ?? []
+    }
+
+    func execute(_ action: any Action) {
+        run { () throws(JournalError) in
+            try action.execute()
+            try saveRecentAction(action)
+        }
+    }
+
+    private func saveRecentAction(_ action: Action) throws(JournalError) {
+        guard let customAction = action as? CustomAction else { return }
+        let payload = try customAction.makeURL()
+        RecentAction.saveNew(
+            into: viewContext,
+            title: customAction.title,
+            payload: payload,
+            note: note,
+            noteTitle: note.title
+        )
     }
 }

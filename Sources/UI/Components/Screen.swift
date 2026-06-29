@@ -3,6 +3,7 @@ import CoreData
 enum Screen: Hashable {
     case foldersList
     case customFieldDefinitions
+    case recentActions
     case callerIDSettings
     case customFieldDefinition(EntityID<CustomFieldDefinition>)
     case trash

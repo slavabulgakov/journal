@@ -23,9 +23,7 @@ extension NoteViewModel {
             self.note = note
             self.coordinator = coordinator
             mode = CurrentValueSubject(.view(.init(
-                data: note.data,
-                created: note.created,
-                edited: note.edited,
+                note: note,
                 viewContext: viewContext,
                 coordinator: coordinator
             )))
@@ -84,9 +82,7 @@ extension NoteViewModel {
 
         private func switchToView() {
             mode.value = .view(.init(
-                data: note.data,
-                created: note.created,
-                edited: note.edited,
+                note: note,
                 viewContext: viewContext,
                 coordinator: coordinator
             ))

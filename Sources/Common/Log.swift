@@ -36,7 +36,7 @@ func log(log: String? = nil, path: String = #file, line: Int = #line, function: 
         let message: String?
     }
     let file = path.split(separator: "/").map(String.init).last ?? path
-    let log = Log(date: dateFormatter.string(from: .now), place: "\(function)@\(file):\(line)", message: log)
+    let log = Log(date: DateFormatter.ddMMyyHHmmssSSSS.string(from: .now), place: "\(function)@\(file):\(line)", message: log)
     let message = "BSM\(type.prefix) > \(log)"
     switch type {
     case .debug:
