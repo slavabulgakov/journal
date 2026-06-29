@@ -1,4 +1,4 @@
 @MainActor
 protocol RecentActionsScreenCoordinator {
-    func openNote(for action: ActionEntry) throws(JournalError)
+    func openNote(for action: RecentAction) throws(JournalError)
 }

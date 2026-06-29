@@ -96,7 +96,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private func saveRecentAction(_ action: Action) throws(JournalError) {
         guard let customAction = action as? CustomAction else { return }
         let payload = try customAction.makeURL()
-        ActionEntry.saveRecentAction(
+        RecentAction.saveNew(
             into: viewContext,
             title: customAction.title,
             payload: payload,

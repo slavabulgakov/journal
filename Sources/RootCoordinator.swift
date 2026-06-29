@@ -184,7 +184,7 @@ extension RootCoordinator: NotesListScreenCoordinator {
 
 extension RootCoordinator: NoteViewCoordinatorProtocol {}
 extension RootCoordinator: RecentActionsScreenCoordinator {
-    func openNote(for action: ActionEntry) throws(JournalError) {
+    func openNote(for action: RecentAction) throws(JournalError) {
         guard let note = action.note else {
             throw JournalError.expected(localizedDescription: "Cannot open note.")
         }

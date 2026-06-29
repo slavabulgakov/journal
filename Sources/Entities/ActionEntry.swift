@@ -1,6 +1,6 @@
 import CoreData
 
-final class ActionEntry: NSManagedObject, Managed {
+final class RecentAction: NSManagedObject, Managed {
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var title: String
     @NSManaged fileprivate(set) var payload: URL
@@ -14,7 +14,7 @@ final class ActionEntry: NSManagedObject, Managed {
         ]
     }
 
-    static func saveRecentAction(
+    static func saveNew(
         into context: NSManagedObjectContext,
         title: String,
         payload: URL,
@@ -37,7 +37,7 @@ final class ActionEntry: NSManagedObject, Managed {
         note: Note?,
         noteTitle: String
     ) {
-        let object = ActionEntry(context: context)
+        let object = RecentAction(context: context)
         object.created = .now
         object.title = title
         object.payload = payload
@@ -46,7 +46,7 @@ final class ActionEntry: NSManagedObject, Managed {
     }
 
     private static func deleteExceedingLimit(in context: NSManagedObjectContext) throws(JournalError) {
-        let request = ActionEntry.makeBaseFetchRequest()
+        let request = RecentAction.makeBaseFetchRequest()
         request.fetchOffset = maxRecentActionsCount
         let outdated = try context.journal.fetch(request)
         for action in outdated {
@@ -54,7 +54,7 @@ final class ActionEntry: NSManagedObject, Managed {
         }
     }
 
-    static func makeRecentFetchRequest() -> NSFetchRequest<ActionEntry> {
+    static func makeRecentFetchRequest() -> NSFetchRequest<RecentAction> {
         let request = makeBaseFetchRequest()
         request.fetchLimit = maxRecentActionsCount
         return request

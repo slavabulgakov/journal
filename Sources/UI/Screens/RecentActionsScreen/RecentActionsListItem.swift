@@ -3,9 +3,9 @@ import Foundation
 struct RecentActionsListItem: Identifiable {
     var id: GroupingKey { key }
     var key: GroupingKey
-    var actions: [ActionEntry]
+    var actions: [RecentAction]
     var noteTitle: String { action.noteTitle }
-    var action: ActionEntry
+    var action: RecentAction
 
     var actionTitle: String {
         var title = action.title
@@ -24,14 +24,14 @@ struct RecentActionsListItem: Identifiable {
         }
     }
 
-    init?(key: GroupingKey, actions: [ActionEntry]) {
+    init?(key: GroupingKey, actions: [RecentAction]) {
         guard let action = actions.first else { return nil }
         self.key = key
         self.action = action
         self.actions = actions
     }
 
-    static func makeItems<S: Sequence>(actions: S) -> [Self] where S.Element == ActionEntry {
+    static func makeItems<S: Sequence>(actions: S) -> [Self] where S.Element == RecentAction {
         Dictionary(grouping: actions, by: { GroupingKey(date: $0.created, payload: $0.payload) })
             .compactMap(RecentActionsListItem.init)
             .sorted { $0.key.date > $1.key.date }

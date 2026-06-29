@@ -12,10 +12,10 @@ final class RecentActionsViewModel: BaseViewModel {
         super.init()
     }
 
-    func execute(_ action: ActionEntry) {
+    func execute(_ action: RecentAction) {
         let url = action.payload
         UIApplication.shared.open(url)
-        ActionEntry.saveRecentAction(
+        RecentAction.saveNew(
             into: viewContext,
             title: action.title,
             payload: action.payload,
@@ -24,13 +24,13 @@ final class RecentActionsViewModel: BaseViewModel {
         )
     }
 
-    func openNote(for action: ActionEntry) {
+    func openNote(for action: RecentAction) {
         run { () throws(JournalError) in
             try coordinator.openNote(for: action)
         }
     }
 
-    func delete(_ actions: [ActionEntry]) {
+    func delete(_ actions: [RecentAction]) {
         run { () throws(JournalError) in
             actions.forEach(viewContext.delete)
             try viewContext.journal.saveOrRollback()
