@@ -5,7 +5,6 @@ final class RecentActionsViewModel: BaseViewModel {
     private let coordinator: RecentActionsScreenCoordinator
     private let contextProvider: ContextProvider
     var viewContext: NSManagedObjectContext { contextProvider.viewContext }
-    static let maxRecentActionsCount = 100
 
     init(coordinator: RecentActionsScreenCoordinator, contextProvider: ContextProvider) {
         self.coordinator = coordinator

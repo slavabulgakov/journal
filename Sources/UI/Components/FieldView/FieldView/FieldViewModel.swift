@@ -1,7 +1,6 @@
 import CoreData
 
 final class FieldViewModel: BaseViewModel, Identifiable {
-    static let maxRecentActionsCount = 100
     @Published var showingOptions = false
     let id: UUID
     var title: String
