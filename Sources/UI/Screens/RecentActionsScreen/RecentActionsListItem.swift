@@ -48,9 +48,7 @@ extension RecentActionsListItem {
         }
         var date: Date
         var payload: URL
-        fileprivate var dateType: DateType {
-            makeDateType(date)
-        }
+        fileprivate var dateType: DateType { makeDateType(date) }
 
         func hash(into hasher: inout Hasher) {
             hasher.combine(dateType)

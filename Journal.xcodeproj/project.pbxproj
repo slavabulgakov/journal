@@ -283,7 +283,6 @@
 		DE9930022FED3D1200B892B9 /* RecentActionsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9930012FED3D1200B892B9 /* RecentActionsScreen.swift */; };
 		DE9930042FED3E7500B892B9 /* RecentActionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9930032FED3E7500B892B9 /* RecentActionRow.swift */; };
 		DE9930062FED405700B892B9 /* ActionEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9930052FED405700B892B9 /* ActionEntry.swift */; };
-		DE9930072FED405700B892B9 /* ActionEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9930052FED405700B892B9 /* ActionEntry.swift */; };
 		DE99300C2FEED23200B892B9 /* RecentActionsListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE99300B2FEED23200B892B9 /* RecentActionsListItem.swift */; };
 		DE993FB92C6FF5CE00B28B80 /* InputWrapperViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE993FB82C6FF5CE00B28B80 /* InputWrapperViewModel.swift */; };
 		DE9DB6B72DC2073B007692C7 /* NotesListScreenCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE9DB6B62DC2073B007692C7 /* NotesListScreenCoordinator.swift */; };
@@ -1922,7 +1921,6 @@
 				DE6D7E612FBDB3760075561A /* Debounce.swift in Sources */,
 				DE2EDD582EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,
 				DEE4A04D2FB2225500DFCE72 /* PhoneNumber.swift in Sources */,
-				DE9930072FED405700B892B9 /* ActionEntry.swift in Sources */,
 				DEA2F7322DCE75D500D9C01F /* TextRequest.swift in Sources */,
 				DEEFC7C72D862324003F3BA6 /* ServiceManager.swift in Sources */,
 				DE8E402D2D7F4B0A00A37B7D /* TransactionAuthor.swift in Sources */,
