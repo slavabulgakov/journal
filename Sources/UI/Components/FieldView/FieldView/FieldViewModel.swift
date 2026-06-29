@@ -90,35 +90,19 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     func execute(_ action: any Action) {
         run { () throws(JournalError) in
             try action.execute()
-            saveRecentAction(action)
+            try saveRecentAction(action)
         }
     }
 
-    private func saveRecentAction(_ action: Action) {
+    private func saveRecentAction(_ action: Action) throws(JournalError) {
         guard let customAction = action as? CustomAction else { return }
-
-        do throws(JournalError) {
-            // Use `maxRecentActionsCount - 1` so that the total number of actions
-            // is `maxRecentActionsCount` after the new action is added below.
-            try deleteExceedingLimit(Self.maxRecentActionsCount - 1, in: viewContext)
-            try ActionEntry.insert(
-                into: viewContext,
-                title: customAction.title,
-                payload: customAction.makeURL(),
-                note: note
-            )
-            try viewContext.journal.saveOrRollback()
-        } catch {
-            log(error)
-        }
-    }
-
-    private func deleteExceedingLimit(_ limit: Int, in context: NSManagedObjectContext) throws(JournalError) {
-        let request = ActionEntry.makeBaseFetchRequest()
-        request.fetchOffset = limit
-        let outdated = try context.journal.fetch(request)
-        for action in outdated {
-            context.delete(action)
-        }
+        let payload = try customAction.makeURL()
+        ActionEntry.saveRecentAction(
+            into: viewContext,
+            title: customAction.title,
+            payload: payload,
+            note: note,
+            noteTitle: note.title
+        )
     }
 }

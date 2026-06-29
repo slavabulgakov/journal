@@ -6,7 +6,7 @@ struct RecentActionsScreen: View {
     var body: some View {
         RecentActionsList(
             viewModel: viewModel,
-            actions: FetchRequest(fetchRequest: ActionEntry.makeBaseFetchRequest())
+            actions: FetchRequest(fetchRequest: ActionEntry.makeRecentFetchRequest())
         )
         .environment(\.managedObjectContext, viewModel.viewContext)
         .navigationTitle("Recent actions")
