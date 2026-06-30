@@ -208,6 +208,7 @@
 		DE64A9492C7790E000782906 /* DebugDuplicationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */; };
 		DE6534E72DD11A6200DC0006 /* ImportFieldsViewModel+extract.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E62DD11A6200DC0006 /* ImportFieldsViewModel+extract.swift */; };
 		DE6534EA2DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E92DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift */; };
+		DE68214C2FF4170C00053854 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE68214B2FF4170C00053854 /* RootTabView.swift */; };
 		DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */; };
 		DE6A50442F6450A400ED44B2 /* Collection+safe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6A50432F6450A400ED44B2 /* Collection+safe.swift */; };
 		DE6A50452F6450A400ED44B2 /* Collection+safe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6A50432F6450A400ED44B2 /* Collection+safe.swift */; };
@@ -569,6 +570,7 @@
 		DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentContainer.swift; sourceTree = "<group>"; };
 		DE6534E62DD11A6200DC0006 /* ImportFieldsViewModel+extract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImportFieldsViewModel+extract.swift"; sourceTree = "<group>"; };
 		DE6534E92DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImportFieldsViewModel+EntityListener.swift"; sourceTree = "<group>"; };
+		DE68214B2FF4170C00053854 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
 		DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ErrorAlert.swift"; sourceTree = "<group>"; };
 		DE6A50432F6450A400ED44B2 /* Collection+safe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collection+safe.swift"; sourceTree = "<group>"; };
 		DE6D7E602FBDB3760075561A /* Debounce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Debounce.swift; sourceTree = "<group>"; };
@@ -745,6 +747,7 @@
 		7664818529C2110500F0FE1C /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				DE68214B2FF4170C00053854 /* RootTabView.swift */,
 				DE0F80F12EBA278F00B5A375 /* RootCoordinator.swift */,
 				DEBAE6952C14E605008D89F0 /* UI */,
 				DEF777BD2B8E583C00E0A61E /* Common */,
@@ -1853,6 +1856,7 @@
 				DEAE8F612EE847A0003BF2A4 /* With.swift in Sources */,
 				DE6D7E672FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift in Sources */,
 				DE46E1752F02D2DC005BA3BD /* Date.FormatStyle+full.swift in Sources */,
+				DE68214C2FF4170C00053854 /* RootTabView.swift in Sources */,
 				DECD51352EAD184100550F17 /* URLResolver.swift in Sources */,
 				DEC245462C3729E50039AB2C /* String+NonBreakingSpace.swift in Sources */,
 				DEF777C12B8E590D00E0A61E /* Managed+Duplicatable.swift in Sources */,

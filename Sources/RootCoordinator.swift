@@ -3,15 +3,18 @@ import SwiftUI
 @MainActor
 final class RootCoordinator {
     let router = Router()
+    let recentActionsRouter = Router()
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
     let window: UIWindow
     lazy var viewController: UIViewController = {
-        let mainListViewModel = MainListViewModel(coordinator: self)
-        let mainListView = MainListView(viewModel: mainListViewModel, coordinator: self)
-        return router.makeViewController(content: mainListView, destination: { [weak self] screen in
-            self?.destination(for: screen)
-        })
+        let rootView = RootTabView(
+            router: router,
+            recentActionsRouter: recentActionsRouter,
+            serviceLocator: serviceLocator,
+            coordinator: self
+        )
+        return UIHostingController(rootView: rootView)
     }()
 
     init(window: UIWindow, serviceLocator: ServiceLocator) {
@@ -50,40 +53,6 @@ final class RootCoordinator {
         let screenshot = viewController.view.window!.makeSnapshot()
         let feedbackScreen = FeedbackScreen(screenshot: screenshot, showShakeToFeedbackToggle: showShakeToFeedbackToggle)
         viewController.present(UIHostingController(rootView: feedbackScreen), animated: true)
-    }
-
-    @ViewBuilder
-    private func destination(for screen: Screen) -> some View {
-        switch screen {
-        case .foldersList:
-            serviceLocator.make(factory: FoldersListScreen.init, parameters: self)
-        case .customFieldDefinitions:
-            let viewModel = serviceLocator.make(factory: CustomFieldDefinitionsListViewModel.init, parameters: self)
-            serviceLocator.make(factory: CustomFieldDefinitionsListView.init, parameters: viewModel)
-        case .recentActions:
-            let viewModel = serviceLocator.make(factory: RecentActionsViewModel.init, parameters: self)
-            RecentActionsScreen(viewModel: viewModel)
-        case .callerIDSettings:
-            CallerIDSettingsView()
-        case .customFieldDefinition(let entity):
-            serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .edit(entity), self)
-        case .trash:
-            let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: self)
-            serviceLocator.make(factory: TrashView.init, parameters: viewModel)
-        case .notesList(let entity):
-            let config = serviceLocator.make(factory: SearchRegularFolderConfig.init, parameters: entity)
-            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(entity), self, config)
-        case .allNotes:
-            serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesConfig())
-        case .notesFolder:
-            serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, self, SearchNotesFolderConfig())
-        case .note(let entity):
-            let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: entity, self)
-            let noteViewModel = NoteViewModel(strategy)
-            NoteView(viewModel: noteViewModel)
-        default:
-            UnexpectedScreen(screen)
-        }
     }
 }
 
@@ -188,7 +157,7 @@ extension RootCoordinator: RecentActionsScreenCoordinator {
         guard let note = action.note else {
             throw JournalError.expected(localizedDescription: "Cannot open note.")
         }
-        router.push(.note(.init(note)))
+        recentActionsRouter.push(.note(.init(note)))
     }
 }
 extension RootCoordinator: CustomFieldDefinitionsListViewCoordinator {
