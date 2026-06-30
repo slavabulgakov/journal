@@ -91,7 +91,7 @@ extension RootCoordinator: MainListViewCoordinator {
     func showFoldersList() {
         router.push(.foldersList)
     }
-    
+
     func showCustomFieldDefinitions() {
         router.push(.customFieldDefinitions)
     }
@@ -103,7 +103,7 @@ extension RootCoordinator: MainListViewCoordinator {
     func showCallerIDSettings() {
         router.push(.callerIDSettings)
     }
-    
+
     func showImportContentView(_ externalContent: any ExternalContent) {
         var coordinator: ImportContentViewCoordinator!
         let onFinish: () -> Void = { [weak self] in
@@ -123,19 +123,19 @@ extension RootCoordinator: FoldersListScreenCoordinator {
     func showNotes(for folder: Folder) {
         router.push(.notesList(.init(folder)))
     }
-    
+
     func showAllNotes() {
         router.push(Screen.allNotes)
     }
-    
+
     func showTrash() {
         router.push(.trash)
     }
-    
+
     func showNotesFolder() {
         router.push(Screen.notesFolder)
     }
-    
+
     func showSettings(for folder: EntityID<Folder>?, onFinish: @escaping (Folder) -> Void) {
         var coordinator: FolderSettingsViewCoordinator!
         coordinator = FolderSettingsViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] folder in
@@ -154,7 +154,7 @@ extension RootCoordinator: NotesListScreenCoordinator {
     func show(_ note: Note) {
         router.push(.note(.init(note)))
     }
-    
+
     func addNewNote(to folder: EntityID<Folder>?, onFinish: @escaping (Note) -> Void) {
         var coordinator: NoteViewCoordinator!
         coordinator = NoteViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, folder: folder, onFinish: { [weak self] note in
@@ -167,7 +167,7 @@ extension RootCoordinator: NotesListScreenCoordinator {
         childCoordinators.append(coordinator)
         coordinator.start()
     }
-    
+
     func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {
         var coordinator: FolderPickerViewCoordinator!
         coordinator = FolderPickerViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, onFinish: { [weak self] folder in
