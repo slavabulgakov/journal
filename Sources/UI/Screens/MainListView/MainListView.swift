@@ -31,7 +31,6 @@ struct MainListView: View {
         List {
             Section {
                 Button("Fields", action: coordinator.showCustomFieldDefinitions)
-                Button("Recent actions", action: coordinator.showRecentActions)
                 Button(action: coordinator.showCallerIDSettings) {
                     HStack {
                         Text("Caller ID")

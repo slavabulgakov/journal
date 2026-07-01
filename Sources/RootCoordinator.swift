@@ -71,10 +71,6 @@ extension RootCoordinator: MainListViewCoordinator {
         settingsRouter.push(.customFieldDefinitions)
     }
 
-    func showRecentActions() {
-        router.push(.recentActions)
-    }
-
     func showCallerIDSettings() {
         settingsRouter.push(.callerIDSettings)
     }

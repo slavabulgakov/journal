@@ -35,9 +35,6 @@ struct RootTabView: View {
         case .customFieldDefinitions:
             let viewModel = serviceLocator.make(factory: CustomFieldDefinitionsListViewModel.init, parameters: coordinator)
             serviceLocator.make(factory: CustomFieldDefinitionsListView.init, parameters: viewModel)
-        case .recentActions:
-            let viewModel = serviceLocator.make(factory: RecentActionsViewModel.init, parameters: coordinator)
-            RecentActionsScreen(viewModel: viewModel)
         case .callerIDSettings:
             CallerIDSettingsView()
         case .customFieldDefinition(let entity):
