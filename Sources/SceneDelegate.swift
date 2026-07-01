@@ -205,7 +205,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 let uuid = try UUID(uuidString: id).unwrap()
                 let viewContext = serviceLocator.get(ContextProvider.self).viewContext
                 let note = try Note.findOrFetch(in: viewContext, id: uuid).unwrap()
-                coordinator.navigate(to: note)
+                coordinator.show(note)
                 return
             }
 

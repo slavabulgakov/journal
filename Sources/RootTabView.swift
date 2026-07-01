@@ -2,16 +2,14 @@ import SwiftUI
 
 struct RootTabView: View {
     @ObservedObject var router: Router
-    @ObservedObject var recentActionsRouter: Router
     var serviceLocator: ServiceLocator
     var coordinator: RootCoordinator
 
     var body: some View {
         TabView {
             let recentActionsViewModel = serviceLocator.make(factory: RecentActionsViewModel.init, parameters: coordinator)
-            NavigationStack(path: $recentActionsRouter.path) {
+            NavigationView {
                 RecentActionsScreen(viewModel: recentActionsViewModel)
-                    .navigationDestination(for: Screen.self, destination: destination)
             }
             .tabItem { Label("Recent actions", systemImage: "clock.fill") }
 
@@ -49,11 +47,6 @@ struct RootTabView: View {
             serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, coordinator, SearchAllNotesConfig())
         case .notesFolder:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, coordinator, SearchNotesFolderConfig())
-        case .note(let entity):
-            let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: entity, coordinator)
-            let noteViewModel = NoteViewModel(strategy)
-            NoteView(viewModel: noteViewModel)
-                .toolbar(.hidden, for: .tabBar)
         default:
             UnexpectedScreen(screen)
         }

@@ -1,20 +1,17 @@
 import SwiftUI
 
 @MainActor
-final class RootCoordinator {
+final class RootCoordinator: NSObject {
     let router = Router()
-    let recentActionsRouter = Router()
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
     let window: UIWindow
     lazy var viewController: UIViewController = {
-        let rootView = RootTabView(
-            router: router,
-            recentActionsRouter: recentActionsRouter,
-            serviceLocator: serviceLocator,
-            coordinator: self
-        )
-        return UIHostingController(rootView: rootView)
+        let view = RootTabView(router: router, serviceLocator: serviceLocator, coordinator: self)
+        let vc = UIHostingController(rootView: view)
+        let nc = UINavigationController(rootViewController: vc)
+        nc.delegate = self
+        return nc
     }()
 
     init(window: UIWindow, serviceLocator: ServiceLocator) {
@@ -25,10 +22,6 @@ final class RootCoordinator {
     func start() {
         window.rootViewController = viewController
         router.reset(to: [.foldersList, .allNotes])
-    }
-
-    func navigate(to note: Note) {
-        router.reset(to: [.foldersList, .note(.init(note))])
     }
 
     func navigateToMainListScreen() {
@@ -53,6 +46,17 @@ final class RootCoordinator {
         let screenshot = viewController.view.window!.makeSnapshot()
         let feedbackScreen = FeedbackScreen(screenshot: screenshot, showShakeToFeedbackToggle: showShakeToFeedbackToggle)
         viewController.present(UIHostingController(rootView: feedbackScreen), animated: true)
+    }
+}
+
+extension RootCoordinator: UINavigationControllerDelegate {
+    func navigationController(_ navigationController: UINavigationController,
+                               willShow viewController: UIViewController,
+                               animated: Bool) {
+        navigationController.setNavigationBarHidden(
+            viewController === navigationController.viewControllers.first,
+            animated: animated
+        )
     }
 }
 
@@ -121,7 +125,11 @@ extension RootCoordinator: FoldersListScreenCoordinator {
 
 extension RootCoordinator: NotesListScreenCoordinator {
     func show(_ note: Note) {
-        router.push(.note(.init(note)))
+        let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: EntityID(note), self)
+        let noteViewModel = NoteViewModel(strategy)
+        let view = NoteView(viewModel: noteViewModel)
+        let vc = UIHostingController(rootView: view)
+        viewController.show(vc, sender: nil)
     }
 
     func addNewNote(to folder: EntityID<Folder>?, onFinish: @escaping (Note) -> Void) {
@@ -157,7 +165,7 @@ extension RootCoordinator: RecentActionsScreenCoordinator {
         guard let note = action.note else {
             throw JournalError.expected(localizedDescription: "Cannot open note.")
         }
-        recentActionsRouter.push(.note(.init(note)))
+        show(note)
     }
 }
 extension RootCoordinator: CustomFieldDefinitionsListViewCoordinator {
