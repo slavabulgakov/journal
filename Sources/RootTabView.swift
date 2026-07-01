@@ -32,8 +32,6 @@ struct RootTabView: View {
     @ViewBuilder
     private func destination(for screen: Screen) -> some View {
         switch screen {
-        case .foldersList:
-            serviceLocator.make(factory: FoldersListScreen.init, parameters: coordinator)
         case .customFieldDefinitions:
             let viewModel = serviceLocator.make(factory: CustomFieldDefinitionsListViewModel.init, parameters: coordinator)
             serviceLocator.make(factory: CustomFieldDefinitionsListView.init, parameters: viewModel)

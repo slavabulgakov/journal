@@ -67,10 +67,6 @@ extension RootCoordinator: UINavigationControllerDelegate {
 }
 
 extension RootCoordinator: MainListViewCoordinator {
-    func showFoldersList() {
-        router.push(.foldersList)
-    }
-
     func showCustomFieldDefinitions() {
         settingsRouter.push(.customFieldDefinitions)
     }

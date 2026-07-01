@@ -30,7 +30,6 @@ struct MainListView: View {
     var body: some View {
         List {
             Section {
-                Button("Folders", action: coordinator.showFoldersList)
                 Button("Fields", action: coordinator.showCustomFieldDefinitions)
                 Button("Recent actions", action: coordinator.showRecentActions)
                 Button(action: coordinator.showCallerIDSettings) {
@@ -91,7 +90,7 @@ struct MainListView: View {
         .camera(isPresented: $viewModel.cameraIsShown, completion: { result in
             viewModel.addAttachments(result.map({ [$0] }))
         })
-        .navigationTitle("Menu")
+        .navigationTitle("Settings")
         .task {
             await viewModel.updateCallerIDStatus()
         }

@@ -1,6 +1,5 @@
 @MainActor
 protocol MainListViewCoordinator {
-    func showFoldersList()
     func showCustomFieldDefinitions()
     func showRecentActions()
     func showCallerIDSettings()
