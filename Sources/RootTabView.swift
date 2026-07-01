@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RootTabView: View {
     @ObservedObject var router: Router
+    @ObservedObject var settingsRouter: Router
     var serviceLocator: ServiceLocator
     var coordinator: RootCoordinator
 
@@ -13,12 +14,18 @@ struct RootTabView: View {
             }
             .tabItem { Label("Recent actions", systemImage: "clock.fill") }
 
-            let mainListViewModel = MainListViewModel(coordinator: coordinator)
             NavigationStack(path: $router.path) {
-                MainListView(viewModel: mainListViewModel, coordinator: coordinator)
+                serviceLocator.make(factory: FoldersListScreen.init, parameters: coordinator)
                     .navigationDestination(for: Screen.self, destination: destination)
             }
             .tabItem { Label("Notes", systemImage: "list.bullet") }
+
+            let mainListViewModel = MainListViewModel(coordinator: coordinator)
+            NavigationStack(path: $settingsRouter.path) {
+                MainListView(viewModel: mainListViewModel, coordinator: coordinator)
+                    .navigationDestination(for: Screen.self, destination: destination)
+            }
+            .tabItem { Label("Settings", systemImage: "gear") }
         }
     }
 

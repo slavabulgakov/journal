@@ -3,11 +3,17 @@ import SwiftUI
 @MainActor
 final class RootCoordinator: NSObject {
     let router = Router()
+    let settingsRouter = Router()
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
     let window: UIWindow
     lazy var viewController: UIViewController = {
-        let view = RootTabView(router: router, serviceLocator: serviceLocator, coordinator: self)
+        let view = RootTabView(
+            router: router,
+            settingsRouter: settingsRouter,
+            serviceLocator: serviceLocator,
+            coordinator: self
+        )
         let vc = UIHostingController(rootView: view)
         let nc = UINavigationController(rootViewController: vc)
         nc.delegate = self
@@ -21,7 +27,7 @@ final class RootCoordinator: NSObject {
 
     func start() {
         window.rootViewController = viewController
-        router.reset(to: [.foldersList, .allNotes])
+        router.reset(to: [.allNotes])
     }
 
     func navigateToMainListScreen() {
@@ -66,7 +72,7 @@ extension RootCoordinator: MainListViewCoordinator {
     }
 
     func showCustomFieldDefinitions() {
-        router.push(.customFieldDefinitions)
+        settingsRouter.push(.customFieldDefinitions)
     }
 
     func showRecentActions() {
@@ -74,7 +80,7 @@ extension RootCoordinator: MainListViewCoordinator {
     }
 
     func showCallerIDSettings() {
-        router.push(.callerIDSettings)
+        settingsRouter.push(.callerIDSettings)
     }
 
     func showImportContentView(_ externalContent: any ExternalContent) {
@@ -170,7 +176,7 @@ extension RootCoordinator: RecentActionsScreenCoordinator {
 }
 extension RootCoordinator: CustomFieldDefinitionsListViewCoordinator {
     func show(_ customFieldDefinition: CustomFieldDefinition) {
-        router.push(.customFieldDefinition(.init(customFieldDefinition)))
+        settingsRouter.push(.customFieldDefinition(.init(customFieldDefinition)))
     }
 
     func showCustomFieldDefinitionsGallery() {
