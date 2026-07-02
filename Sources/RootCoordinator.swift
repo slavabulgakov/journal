@@ -7,15 +7,17 @@ final class RootCoordinator: NSObject {
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
     let window: UIWindow
-    lazy var viewController: UIViewController = {
-        let view = RootTabView(
-            router: router,
-            settingsRouter: settingsRouter,
-            serviceLocator: serviceLocator,
-            coordinator: self
-        )
-        let vc = UIHostingController(rootView: view)
-        let nc = UINavigationController(rootViewController: vc)
+    private var notesTabVC: UIViewController?
+
+    lazy var viewController: UIViewController = { @MainActor in
+        let actions = RecentActionsNavigationView.makeVC(serviceLocator, coordinator: self)
+        let notes = NotesNavigationStack.makeVC(router, serviceLocator: serviceLocator, coordinator: self)
+        self.notesTabVC = notes
+        let settings = SettingsNavigationStack.makeVC(settingsRouter, serviceLocator: serviceLocator, coordinator: self)
+        let tabBarVC = UITabBarController()
+        tabBarVC.viewControllers = [actions, notes, settings]
+        tabBarVC.delegate = self
+        let nc = UINavigationController(rootViewController: tabBarVC)
         nc.delegate = self
         return nc
     }()
@@ -63,6 +65,21 @@ extension RootCoordinator: UINavigationControllerDelegate {
             viewController === navigationController.viewControllers.first,
             animated: animated
         )
+    }
+}
+
+extension RootCoordinator: UITabBarControllerDelegate {
+    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
+        guard
+            viewController === notesTabVC,
+            tabBarController.selectedViewController === viewController
+        else {
+            return true
+        }
+        if router.path.isEmpty {
+            router.reset(to: [.allNotes])
+        }
+        return false
     }
 }
 
