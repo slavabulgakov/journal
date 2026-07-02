@@ -9,7 +9,7 @@ struct RecentActionsScreen: View {
             actions: FetchRequest(fetchRequest: RecentAction.makeRecentFetchRequest())
         )
         .environment(\.managedObjectContext, viewModel.viewContext)
-        .navigationTitle("Recent actions")
+        .navigationTitle("Actions")
         .errorAlert(error: $viewModel.error)
     }
 }

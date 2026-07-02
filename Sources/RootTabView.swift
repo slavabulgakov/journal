@@ -12,7 +12,7 @@ struct RootTabView: View {
             NavigationView {
                 RecentActionsScreen(viewModel: recentActionsViewModel)
             }
-            .tabItem { Label("Recent actions", systemImage: "clock.fill") }
+            .tabItem { Label("Actions", systemImage: "clock.fill") }
 
             NavigationStack(path: $router.path) {
                 serviceLocator.make(factory: FoldersListScreen.init, parameters: coordinator)
