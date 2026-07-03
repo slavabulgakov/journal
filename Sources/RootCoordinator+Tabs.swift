@@ -19,32 +19,6 @@ extension RootCoordinator {
         }
     }
 
-    struct NotesNavigationStack: View {
-        @ObservedObject var router: Router
-        var coordinator: RootCoordinator
-        let serviceLocator: ServiceLocator
-
-        var body: some View {
-            NavigationStack(path: $router.path) {
-                serviceLocator.make(factory: FoldersListScreen.init, parameters: coordinator)
-                    .navigationDestination(for: Screen.self, destination: {
-                        RootCoordinator.destination(for: $0, serviceLocator: serviceLocator, coordinator: coordinator)
-                    })
-            }
-        }
-
-        static func makeVC(
-            _ router: Router,
-            serviceLocator: ServiceLocator,
-            coordinator: RootCoordinator,
-        ) -> UIViewController {
-            let notes = NotesNavigationStack(router: router, coordinator: coordinator, serviceLocator: serviceLocator)
-            let notesVC = UIHostingController(rootView: notes)
-            notesVC.tabBarItem = UITabBarItem(title: "All Notes", image: UIImage(systemName: "list.bullet"), tag: 1)
-            return notesVC
-        }
-    }
-
     struct SettingsNavigationStack: View {
         @ObservedObject var router: Router
         var coordinator: RootCoordinator
@@ -83,16 +57,6 @@ extension RootCoordinator {
             CallerIDSettingsView()
         case .customFieldDefinition(let entity):
             serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .edit(entity), coordinator)
-        case .trash:
-            let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
-            serviceLocator.make(factory: TrashView.init, parameters: viewModel)
-        case .notesList(let entity):
-            let config = serviceLocator.make(factory: SearchRegularFolderConfig.init, parameters: entity)
-            serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(entity), coordinator, config)
-        case .allNotes:
-            serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, coordinator, SearchAllNotesConfig())
-        case .notesFolder:
-            serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, coordinator, SearchNotesFolderConfig())
         default:
             UnexpectedScreen(screen)
         }

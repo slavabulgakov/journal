@@ -51,7 +51,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
         displayableEntityHasBeenDeletedTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in }) {
-                self?.coordinator.start()
+                self?.coordinator.navigateToAllNotesScreen()
             }
         }
         handleOpenURLContexts(connectionOptions.urlContexts)
@@ -114,7 +114,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             coordinator.navigateToMainListScreen()
             NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
         case .search:
-            coordinator.start()
+            coordinator.navigateToAllNotesScreen()
             Task {
                 await Task.yield()
                 NotificationCenter.default.post(name: .searchActivated, object: nil)
