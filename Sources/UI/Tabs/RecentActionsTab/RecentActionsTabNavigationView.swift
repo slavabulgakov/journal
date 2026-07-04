@@ -4,7 +4,7 @@ struct RecentActionsTabNavigationView: View {
     var viewModel: RecentActionsViewModel
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             RecentActionsScreen(viewModel: viewModel)
         }
     }
