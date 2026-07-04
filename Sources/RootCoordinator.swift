@@ -2,12 +2,12 @@ import SwiftUI
 
 @MainActor
 final class RootCoordinator: NSObject {
-    let settingsRouter = Router()
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
     let window: UIWindow
     private var tabBarController = UITabBarController()
     weak var allNotesTabCoordinator: AllNotesTabCoordinator?
+    weak var settingsTabCoordinator: SettingsTabCoordinator?
 
     lazy var navigationController: UINavigationController = {
         let nc = UINavigationController(rootViewController: tabBarController)
@@ -26,7 +26,6 @@ final class RootCoordinator: NSObject {
 
     func start() {
         let actions = RecentActionsNavigationView.makeVC(serviceLocator, coordinator: self)
-        let settings = SettingsNavigationStack.makeVC(settingsRouter, serviceLocator: serviceLocator, coordinator: self)
 
         let allNotesTabCoordinator = AllNotesTabCoordinator(serviceLocator, showNote: { [weak self] in
             self?.show($0)
@@ -35,7 +34,17 @@ final class RootCoordinator: NSObject {
         self.allNotesTabCoordinator = allNotesTabCoordinator
         allNotesTabCoordinator.start()
 
-        tabBarController.viewControllers = [actions, allNotesTabCoordinator.viewController, settings]
+        let settingsTabCoordinator = SettingsTabCoordinator(serviceLocator: serviceLocator)
+        settingsTabCoordinator.delegate = self
+        childCoordinators.append(settingsTabCoordinator)
+        self.settingsTabCoordinator = settingsTabCoordinator
+        settingsTabCoordinator.start()
+
+        tabBarController.viewControllers = [
+            actions,
+            allNotesTabCoordinator.viewController,
+            settingsTabCoordinator.viewController
+        ]
         tabBarController.delegate = allNotesTabCoordinator
 
         window.rootViewController = viewController
@@ -50,7 +59,7 @@ final class RootCoordinator: NSObject {
     func navigateToMainListScreen() {
         navigationController.popToRootViewController(animated: false)
         tabBarController.selectedIndex = 2
-        settingsRouter.reset(to: [])
+        settingsTabCoordinator?.navigateToStartScreen()
     }
 
     func showDebugPanel() {
@@ -80,27 +89,6 @@ final class RootCoordinator: NSObject {
         let vc = UIHostingController(rootView: view)
         viewController.show(vc, sender: nil)
     }
-}
-
-extension RootCoordinator: UINavigationControllerDelegate {
-    func navigationController(_ navigationController: UINavigationController,
-                               willShow viewController: UIViewController,
-                               animated: Bool) {
-        navigationController.setNavigationBarHidden(
-            viewController === navigationController.viewControllers.first,
-            animated: animated
-        )
-    }
-}
-
-extension RootCoordinator: MainListViewCoordinator {
-    func showCustomFieldDefinitions() {
-        settingsRouter.push(.customFieldDefinitions)
-    }
-
-    func showCallerIDSettings() {
-        settingsRouter.push(.callerIDSettings)
-    }
 
     func showImportContentView(_ externalContent: any ExternalContent) {
         var coordinator: ImportContentViewCoordinator!
@@ -117,7 +105,18 @@ extension RootCoordinator: MainListViewCoordinator {
     }
 }
 
-extension RootCoordinator: NoteViewCoordinatorProtocol {}
+extension RootCoordinator: UINavigationControllerDelegate {
+    func navigationController(_ navigationController: UINavigationController,
+                               willShow viewController: UIViewController,
+                               animated: Bool) {
+        navigationController.setNavigationBarHidden(
+            viewController === navigationController.viewControllers.first,
+            animated: animated
+        )
+    }
+}
+
+extension RootCoordinator: NoteViewCoordinatorProtocol, SettingsTabCoordinatorDelegate {}
 extension RootCoordinator: RecentActionsScreenCoordinator {
     func openNote(for action: RecentAction) throws(JournalError) {
         guard let note = action.note else {
@@ -126,19 +125,3 @@ extension RootCoordinator: RecentActionsScreenCoordinator {
         show(note)
     }
 }
-extension RootCoordinator: CustomFieldDefinitionsListViewCoordinator {
-    func show(_ customFieldDefinition: CustomFieldDefinition) {
-        settingsRouter.push(.customFieldDefinition(.init(customFieldDefinition)))
-    }
-
-    func showCustomFieldDefinitionsGallery() {
-        var coordinator: CustomFieldDefinitionsGalleryCoordinator!
-        coordinator = serviceLocator.make(factory: CustomFieldDefinitionsGalleryCoordinator.init, parameters: viewController, { [weak self] _ in
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-            coordinator = nil
-        })
-        childCoordinators.append(coordinator)
-        coordinator.start()
-    }
-}
-extension RootCoordinator: CustomFieldDefinitionViewCoordinatorProtocol {}
