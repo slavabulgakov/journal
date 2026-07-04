@@ -35,9 +35,7 @@ extension AllNotesTabCoordinator: UITabBarControllerDelegate {
         else {
             return true
         }
-        if router.path.isEmpty {
-            router.reset(to: [.allNotes])
-        }
+        navigateToStartScreen()
         return false
     }
 }
