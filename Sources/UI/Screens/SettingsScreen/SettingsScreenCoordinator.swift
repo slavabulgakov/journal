@@ -1,5 +1,5 @@
 @MainActor
-protocol MainListViewCoordinator {
+protocol SettingsScreenCoordinator {
     func showCustomFieldDefinitions()
     func showCallerIDSettings()
     func showImportContentView(_ externalContent: ExternalContent)

@@ -4,7 +4,7 @@ import SwiftUI
 @MainActor
 final class SettingsTabCoordinator {
     lazy var viewController: UIViewController = {
-        let viewModel = MainListViewModel(coordinator: self)
+        let viewModel = SettingsScreenViewModel(coordinator: self)
         let settings = SettingsTabNavigationStack(
             router: router,
             coordinator: self,
@@ -32,7 +32,7 @@ final class SettingsTabCoordinator {
     }
 }
 
-extension SettingsTabCoordinator: MainListViewCoordinator {
+extension SettingsTabCoordinator: SettingsScreenCoordinator {
     func showCustomFieldDefinitions() {
         router.push(.customFieldDefinitions)
     }

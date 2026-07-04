@@ -1,7 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-struct MainListView: View {
+struct SettingsScreen: View {
     struct FilesPickerState {
         var isPresented = false
         var isCustomFieldDefinition = false
@@ -16,13 +16,13 @@ struct MainListView: View {
             isPresented = true
         }
     }
-    @ObservedObject var viewModel: MainListViewModel
-    private var coordinator: MainListViewCoordinator
+    @ObservedObject var viewModel: SettingsScreenViewModel
+    private var coordinator: SettingsScreenCoordinator
     @State private var filesPickerState = FilesPickerState()
     @State private var photoPickerIsShown = false
     @State private var settingsAlertIsShown = false
 
-    init(viewModel: MainListViewModel, coordinator: MainListViewCoordinator) {
+    init(viewModel: SettingsScreenViewModel, coordinator: SettingsScreenCoordinator) {
         self.viewModel = viewModel
         self.coordinator = coordinator
     }

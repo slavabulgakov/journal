@@ -3,12 +3,12 @@ import SwiftUI
 struct SettingsTabNavigationStack: View {
     @ObservedObject var router: Router
     var coordinator: SettingsTabCoordinator
-    let viewModel: MainListViewModel
+    let viewModel: SettingsScreenViewModel
     let serviceLocator: ServiceLocator
 
     var body: some View {
         NavigationStack(path: $router.path) {
-            MainListView(viewModel: viewModel, coordinator: coordinator)
+            SettingsScreen(viewModel: viewModel, coordinator: coordinator)
                 .navigationDestination(for: Screen.self, destination: {
                     destination(for: $0, serviceLocator: serviceLocator, coordinator: coordinator)
                 })
