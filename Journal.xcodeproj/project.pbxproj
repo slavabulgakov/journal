@@ -1347,9 +1347,7 @@
 			children = (
 				DEBAE6942C14E52B008D89F0 /* Screens */,
 				DEBAE6962C14E642008D89F0 /* Components */,
-				DE8885A82FF7EA9A00825587 /* AllNotesTab */,
-				DE8885AD2FF80D6200825587 /* SettingsTab */,
-				DEE3766F2FF90DA700DA0AB2 /* RecentActionsTab */,
+				DEE376722FF9509A00DA0AB2 /* Tabs */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -1421,6 +1419,16 @@
 				DEE3766B2FF90CA400DA0AB2 /* RecentActionsTabCoordinator.swift */,
 			);
 			path = RecentActionsTab;
+			sourceTree = "<group>";
+		};
+		DEE376722FF9509A00DA0AB2 /* Tabs */ = {
+			isa = PBXGroup;
+			children = (
+				DE8885A82FF7EA9A00825587 /* AllNotesTab */,
+				DE8885AD2FF80D6200825587 /* SettingsTab */,
+				DEE3766F2FF90DA700DA0AB2 /* RecentActionsTab */,
+			);
+			path = Tabs;
 			sourceTree = "<group>";
 		};
 		DEE9B3522E2D53B10021292F /* ImportContentView */ = {
