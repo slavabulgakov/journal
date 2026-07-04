@@ -111,7 +111,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
             }
         case .camera:
-            coordinator.navigateToMainListScreen()
+            coordinator.navigateToSettingsScreen()
             NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
         case .search:
             coordinator.navigateToAllNotesScreen()

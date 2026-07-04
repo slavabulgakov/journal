@@ -60,7 +60,7 @@ final class RootCoordinator: NSObject {
         allNotesTabCoordinator?.navigateToStartScreen()
     }
 
-    func navigateToMainListScreen() {
+    func navigateToSettingsScreen() {
         navigationController.popToRootViewController(animated: false)
         tabBarController.selectedIndex = 2
         settingsTabCoordinator?.navigateToStartScreen()
