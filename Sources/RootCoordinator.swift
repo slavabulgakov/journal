@@ -25,7 +25,11 @@ final class RootCoordinator: NSObject {
     }
 
     func start() {
-        let actions = RecentActionsNavigationView.makeVC(serviceLocator, coordinator: self)
+        let recentActionsTabCoordinator = RecentActionsTabCoordinator(serviceLocator, showNote: { [weak self] in
+            self?.show($0)
+        })
+        childCoordinators.append(recentActionsTabCoordinator)
+        recentActionsTabCoordinator.start()
 
         let allNotesTabCoordinator = AllNotesTabCoordinator(serviceLocator, showNote: { [weak self] in
             self?.show($0)
@@ -41,7 +45,7 @@ final class RootCoordinator: NSObject {
         settingsTabCoordinator.start()
 
         tabBarController.viewControllers = [
-            actions,
+            recentActionsTabCoordinator.viewController,
             allNotesTabCoordinator.viewController,
             settingsTabCoordinator.viewController
         ]
