@@ -29,7 +29,6 @@ final class RootCoordinator: NSObject {
             self?.show($0)
         })
         childCoordinators.append(recentActionsTabCoordinator)
-        recentActionsTabCoordinator.start()
 
         let allNotesTabCoordinator = AllNotesTabCoordinator(serviceLocator, showNote: { [weak self] in
             self?.show($0)
@@ -42,7 +41,6 @@ final class RootCoordinator: NSObject {
         settingsTabCoordinator.delegate = self
         childCoordinators.append(settingsTabCoordinator)
         self.settingsTabCoordinator = settingsTabCoordinator
-        settingsTabCoordinator.start()
 
         tabBarController.viewControllers = [
             recentActionsTabCoordinator.viewController,

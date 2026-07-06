@@ -6,7 +6,9 @@ final class RecentActionsTabCoordinator: RecentActionsScreenCoordinator {
     lazy var viewController: UIViewController = { @MainActor in
         let viewModel = serviceLocator.make(factory: RecentActionsViewModel.init, parameters: self)
         let actions = RecentActionsTabNavigationView(viewModel: viewModel)
-        return UIHostingController(rootView: actions)
+        let vc = UIHostingController(rootView: actions)
+        vc.tabBarItem = UITabBarItem(title: "Actions", image: UIImage(systemName: "clock.fill"), tag: 0)
+        return vc
     }()
     
     let serviceLocator: ServiceLocator
@@ -15,10 +17,6 @@ final class RecentActionsTabCoordinator: RecentActionsScreenCoordinator {
     init(_ serviceLocator: ServiceLocator, showNote: @escaping (Note) -> Void) {
         self.serviceLocator = serviceLocator
         self.showNote = showNote
-    }
-
-    func start() {
-        viewController.tabBarItem = UITabBarItem(title: "Actions", image: UIImage(systemName: "clock.fill"), tag: 0)
     }
 
     func openNote(for action: RecentAction) throws(JournalError) {

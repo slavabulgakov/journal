@@ -11,7 +11,9 @@ final class SettingsTabCoordinator {
             viewModel: viewModel,
             serviceLocator: serviceLocator
         )
-        return UIHostingController(rootView: settings)
+        let vc = UIHostingController(rootView: settings)
+        vc.tabBarItem = UITabBarItem(title: "Settings", image: UIImage(systemName: "gear"), tag: 2)
+        return vc
     }()
     
     var childCoordinators = [AnyObject]()
@@ -21,10 +23,6 @@ final class SettingsTabCoordinator {
 
     init(serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
-    }
-
-    func start() {
-        viewController.tabBarItem = UITabBarItem(title: "Settings", image: UIImage(systemName: "gear"), tag: 2)
     }
 
     func navigateToStartScreen() {

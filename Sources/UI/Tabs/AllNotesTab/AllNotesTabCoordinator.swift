@@ -6,7 +6,9 @@ final class AllNotesTabCoordinator: NSObject {
     var childCoordinators = [AnyObject]()
     lazy var viewController: UIViewController = {
         let notes = AllNotesTabNavigationStack(router: router, coordinator: self, serviceLocator: serviceLocator)
-        return UIHostingController(rootView: notes)
+        let vc = UIHostingController(rootView: notes)
+        vc.tabBarItem = UITabBarItem(title: "All Notes", image: UIImage(systemName: "list.bullet"), tag: 1)
+        return vc
     }()
     let router = Router()
     let serviceLocator: ServiceLocator
@@ -18,7 +20,6 @@ final class AllNotesTabCoordinator: NSObject {
     }
 
     func start() {
-        viewController.tabBarItem = UITabBarItem(title: "All Notes", image: UIImage(systemName: "list.bullet"), tag: 1)
         navigateToStartScreen()
     }
 
