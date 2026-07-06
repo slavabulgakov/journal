@@ -11,7 +11,7 @@ final class RecentActionsTabCoordinator: RecentActionsScreenCoordinator {
         return vc
     }()
     
-    let serviceLocator: ServiceLocator
+    private let serviceLocator: ServiceLocator
     private let showNote: (Note) -> Void
 
     init(_ serviceLocator: ServiceLocator, showNote: @escaping (Note) -> Void) {

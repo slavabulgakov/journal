@@ -17,8 +17,8 @@ final class SettingsTabCoordinator {
     }()
     
     var childCoordinators = [AnyObject]()
-    let router = Router()
-    let serviceLocator: ServiceLocator
+    private let router = Router()
+    private let serviceLocator: ServiceLocator
     weak var delegate: SettingsTabCoordinatorDelegate?
 
     init(serviceLocator: ServiceLocator) {
