@@ -53,15 +53,25 @@ final class RootCoordinator: NSObject {
     }
 
     func navigateToAllNotesScreen() {
+        guard let index = tabIndex(of: allNotesTabCoordinator?.viewController) else { return }
         navigationController.popToRootViewController(animated: false)
-        tabBarController.selectedIndex = 1
+        tabBarController.selectedIndex = index
         allNotesTabCoordinator?.navigateToStartScreen()
     }
 
     func navigateToSettingsScreen() {
+        guard let index = tabIndex(of: settingsTabCoordinator?.viewController) else { return }
         navigationController.popToRootViewController(animated: false)
-        tabBarController.selectedIndex = 2
+        tabBarController.selectedIndex = index
         settingsTabCoordinator?.navigateToStartScreen()
+    }
+
+    private func tabIndex(of viewController: UIViewController?) -> Int? {
+        guard let index = tabBarController.viewControllers?.firstIndex(where: { $0 === viewController }) else {
+            log(.unexpected())
+            return nil
+        }
+        return index
     }
 
     func showDebugPanel() {
