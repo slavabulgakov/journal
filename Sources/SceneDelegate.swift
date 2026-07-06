@@ -112,11 +112,14 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         case .camera:
             coordinator.navigateToSettingsScreen()
-            NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
+            Task {
+                try await Task.sleep(nanoseconds: NSEC_PER_SEC)
+                NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
+            }
         case .search:
             coordinator.navigateToAllNotesScreen()
             Task {
-                await Task.yield()
+                try await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 NotificationCenter.default.post(name: .searchActivated, object: nil)
             }
         }
