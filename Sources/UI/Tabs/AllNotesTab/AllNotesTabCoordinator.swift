@@ -6,7 +6,7 @@ final class AllNotesTabCoordinator: NSObject {
     lazy var viewController: UIViewController = {
         let notes = AllNotesTabNavigationStack(router: router, coordinator: self, serviceLocator: serviceLocator)
         let vc = UIHostingController(rootView: notes)
-        vc.tabBarItem = UITabBarItem(title: "All Notes", image: UIImage(systemName: "list.bullet"), tag: 1)
+        vc.tabBarItem = UITabBarItem(title: "All notes", image: UIImage(systemName: "list.bullet"), tag: 1)
         return vc
     }()
     
