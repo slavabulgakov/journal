@@ -3,13 +3,14 @@ import SwiftUI
 
 @MainActor
 final class AllNotesTabCoordinator: NSObject {
-    private var childCoordinators = [AnyObject]()
     lazy var viewController: UIViewController = {
         let notes = AllNotesTabNavigationStack(router: router, coordinator: self, serviceLocator: serviceLocator)
         let vc = UIHostingController(rootView: notes)
         vc.tabBarItem = UITabBarItem(title: "All Notes", image: UIImage(systemName: "list.bullet"), tag: 1)
         return vc
     }()
+    
+    private var childCoordinators = [AnyObject]()
     private let router = Router()
     private let serviceLocator: ServiceLocator
     private let showNote: (Note) -> Void
