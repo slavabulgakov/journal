@@ -25,6 +25,7 @@ final class AllNotesTabCoordinator: NSObject {
     }
 
     func navigateToStartScreen() {
+        viewController.dismiss(animated: false)
         router.reset(to: [.allNotes])
     }
 }

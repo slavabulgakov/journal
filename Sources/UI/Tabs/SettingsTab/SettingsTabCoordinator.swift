@@ -26,6 +26,7 @@ final class SettingsTabCoordinator {
     }
 
     func navigateToStartScreen() {
+        viewController.dismiss(animated: false)
         router.reset(to: [])
     }
 }
