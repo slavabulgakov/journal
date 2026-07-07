@@ -114,7 +114,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             coordinator.navigateToSettingsScreen()
             Task {
                 do {
-                    try await Task.sleep(nanoseconds: NSEC_PER_SEC)
+                    try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
                 } catch {
                     return
                 }
@@ -124,7 +124,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             coordinator.navigateToAllNotesScreen()
             Task {
                 do {
-                    try await Task.sleep(nanoseconds: NSEC_PER_SEC)
+                    try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
                 } catch {
                     return
                 }
