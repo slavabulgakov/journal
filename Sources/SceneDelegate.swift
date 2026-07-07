@@ -51,7 +51,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
         displayableEntityHasBeenDeletedTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in }) {
-                self?.coordinator.start()
+                self?.coordinator.navigateToAllNotesScreen()
             }
         }
         handleOpenURLContexts(connectionOptions.urlContexts)
@@ -111,12 +111,23 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
             }
         case .camera:
-            coordinator.navigateToMainListScreen()
-            NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
-        case .search:
-            coordinator.start()
+            coordinator.navigateToSettingsScreen()
             Task {
-                await Task.yield()
+                do {
+                    try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
+                } catch {
+                    return
+                }
+                NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
+            }
+        case .search:
+            coordinator.navigateToAllNotesScreen()
+            Task {
+                do {
+                    try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
+                } catch {
+                    return
+                }
                 NotificationCenter.default.post(name: .searchActivated, object: nil)
             }
         }
@@ -205,7 +216,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 let uuid = try UUID(uuidString: id).unwrap()
                 let viewContext = serviceLocator.get(ContextProvider.self).viewContext
                 let note = try Note.findOrFetch(in: viewContext, id: uuid).unwrap()
-                coordinator.navigate(to: note)
+                coordinator.show(note)
                 return
             }
 

@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor
 final class Router: ObservableObject {
-    @Published private var path = NavigationPath()
+    @Published var path = NavigationPath()
 
     func makeViewController<Content: View, DestinationView: View>(
         content: Content,

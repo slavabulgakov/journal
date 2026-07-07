@@ -1,7 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-struct MainListView: View {
+struct SettingsScreen: View {
     struct FilesPickerState {
         var isPresented = false
         var isCustomFieldDefinition = false
@@ -16,13 +16,13 @@ struct MainListView: View {
             isPresented = true
         }
     }
-    @ObservedObject var viewModel: MainListViewModel
-    private var coordinator: MainListViewCoordinator
+    @ObservedObject var viewModel: SettingsScreenViewModel
+    private var coordinator: SettingsScreenCoordinator
     @State private var filesPickerState = FilesPickerState()
     @State private var photoPickerIsShown = false
     @State private var settingsAlertIsShown = false
 
-    init(viewModel: MainListViewModel, coordinator: MainListViewCoordinator) {
+    init(viewModel: SettingsScreenViewModel, coordinator: SettingsScreenCoordinator) {
         self.viewModel = viewModel
         self.coordinator = coordinator
     }
@@ -30,9 +30,7 @@ struct MainListView: View {
     var body: some View {
         List {
             Section {
-                Button("Folders", action: coordinator.showFoldersList)
                 Button("Fields", action: coordinator.showCustomFieldDefinitions)
-                Button("Recent actions", action: coordinator.showRecentActions)
                 Button(action: coordinator.showCallerIDSettings) {
                     HStack {
                         Text("Caller ID")
@@ -91,7 +89,7 @@ struct MainListView: View {
         .camera(isPresented: $viewModel.cameraIsShown, completion: { result in
             viewModel.addAttachments(result.map({ [$0] }))
         })
-        .navigationTitle("Menu")
+        .navigationTitle("Settings")
         .task {
             await viewModel.updateCallerIDStatus()
         }

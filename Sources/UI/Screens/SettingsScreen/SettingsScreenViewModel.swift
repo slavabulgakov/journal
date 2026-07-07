@@ -3,19 +3,19 @@ import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
 
-final class MainListViewModel: BaseViewModel {
+final class SettingsScreenViewModel: BaseViewModel {
     let appVersion: String
     @Published var hasPasteboardContent: Bool = false
     @Published var cameraIsShown = false
     @Published var isCallerIDEnabled = false
-    private let coordinator: MainListViewCoordinator
+    private let coordinator: SettingsScreenCoordinator
     private var supportedUTTypes: [UTType] {
         let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
         return requests.flatMap(\.types)
     }
     var callerIDStatusTitle: String { isCallerIDEnabled ? "On" : "Off" }
 
-    init(coordinator: MainListViewCoordinator) {
+    init(coordinator: SettingsScreenCoordinator) {
         self.coordinator = coordinator
         appVersion = SystemInfo().appVersion
         super.init()
