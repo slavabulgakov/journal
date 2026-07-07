@@ -1,4 +1,4 @@
-enum AllNotesTabScreen: Hashable {
+enum AllNotesTabRoute: Hashable {
     case notesList(EntityID<Folder>)
     case allNotes
     case trash

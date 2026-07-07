@@ -311,8 +311,8 @@
 		DEA907A02D82FC5F002F4B3E /* ServiceLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */; };
 		DEA907A12D82FC5F002F4B3E /* ServiceLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */; };
 		DEAA70042FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70032FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift */; };
-		DEAA70062FFD252400C977E0 /* AllNotesTabScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70052FFD252400C977E0 /* AllNotesTabScreen.swift */; };
-		DEAA70082FFD260F00C977E0 /* SettingsTabScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70072FFD260F00C977E0 /* SettingsTabScreen.swift */; };
+		DEAA70062FFD252400C977E0 /* AllNotesTabRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70052FFD252400C977E0 /* AllNotesTabRoute.swift */; };
+		DEAA70082FFD260F00C977E0 /* SettingsTabRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70072FFD260F00C977E0 /* SettingsTabRoute.swift */; };
 		DEAA700A2FFD2F6A00C977E0 /* BaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70092FFD2F6A00C977E0 /* BaseModalCoordinator.swift */; };
 		DEAA700B2FFD2F6A00C977E0 /* BaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70092FFD2F6A00C977E0 /* BaseModalCoordinator.swift */; };
 		DEAA700E2FFD326000C977E0 /* DebugPanelViewRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA700D2FFD326000C977E0 /* DebugPanelViewRoute.swift */; };
@@ -638,8 +638,8 @@
 		DEA4381F2D0486A000220030 /* ListViewSwipeAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewSwipeAction.swift; sourceTree = "<group>"; };
 		DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceLocator.swift; sourceTree = "<group>"; };
 		DEAA70032FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabCoordinatorDelegate.swift; sourceTree = "<group>"; };
-		DEAA70052FFD252400C977E0 /* AllNotesTabScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllNotesTabScreen.swift; sourceTree = "<group>"; };
-		DEAA70072FFD260F00C977E0 /* SettingsTabScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabScreen.swift; sourceTree = "<group>"; };
+		DEAA70052FFD252400C977E0 /* AllNotesTabRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllNotesTabRoute.swift; sourceTree = "<group>"; };
+		DEAA70072FFD260F00C977E0 /* SettingsTabRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabRoute.swift; sourceTree = "<group>"; };
 		DEAA70092FFD2F6A00C977E0 /* BaseModalCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseModalCoordinator.swift; sourceTree = "<group>"; };
 		DEAA700D2FFD326000C977E0 /* DebugPanelViewRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewRoute.swift; sourceTree = "<group>"; };
 		DEAA70102FFD329300C977E0 /* FolderTemplatePickerRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderTemplatePickerRoute.swift; sourceTree = "<group>"; };
@@ -1215,7 +1215,7 @@
 		DE8885A82FF7EA9A00825587 /* AllNotesTab */ = {
 			isa = PBXGroup;
 			children = (
-				DEAA70052FFD252400C977E0 /* AllNotesTabScreen.swift */,
+				DEAA70052FFD252400C977E0 /* AllNotesTabRoute.swift */,
 				DE8885A62FF7EA6E00825587 /* AllNotesTabNavigationStack.swift */,
 				DE8885A42FF6CBEF00825587 /* AllNotesTabCoordinator.swift */,
 			);
@@ -1225,7 +1225,7 @@
 		DE8885AD2FF80D6200825587 /* SettingsTab */ = {
 			isa = PBXGroup;
 			children = (
-				DEAA70072FFD260F00C977E0 /* SettingsTabScreen.swift */,
+				DEAA70072FFD260F00C977E0 /* SettingsTabRoute.swift */,
 				DEAA70032FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift */,
 				DE8885AB2FF80D4E00825587 /* SettingsTabNavigationStack.swift */,
 				DE8885A92FF80CAB00825587 /* SettingsTabCoordinator.swift */,
@@ -1723,7 +1723,7 @@
 			files = (
 				DE6336C22E1A8E8F000F16E7 /* ImportContentContainerCoordinator.swift in Sources */,
 				766481A929C2110500F0FE1C /* CustomFieldDefinitionsListViewModel.swift in Sources */,
-				DEAA70082FFD260F00C977E0 /* SettingsTabScreen.swift in Sources */,
+				DEAA70082FFD260F00C977E0 /* SettingsTabRoute.swift in Sources */,
 				DEEFC7C32D85CCD4003F3BA6 /* Module.swift in Sources */,
 				DECC4D1E2E1AF41900378D01 /* ImportFieldsViewModel+EntityListener.swift in Sources */,
 				76B614572A0FE0E1002DC470 /* Log.swift in Sources */,
@@ -1791,7 +1791,7 @@
 				DE6336C32E1A8E99000F16E7 /* ExternalContent.swift in Sources */,
 				DECD349B2F49FFA7007E20ED /* AttachmentsExternalContent.swift in Sources */,
 				DEA01C922F73CC1D0015B7E5 /* EntityID.swift in Sources */,
-				DEAA70062FFD252400C977E0 /* AllNotesTabScreen.swift in Sources */,
+				DEAA70062FFD252400C977E0 /* AllNotesTabRoute.swift in Sources */,
 				DE2F4B1F2DC525D9002235BD /* CustomFieldDefinitionViewCoordinatorProtocol.swift in Sources */,
 				DED6EF352EBE5EE10036BE60 /* SearchNotesModifier.swift in Sources */,
 				DE374E4E2EE6FCCE003C98FD /* String+normalized.swift in Sources */,

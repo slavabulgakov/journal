@@ -17,7 +17,7 @@ final class SettingsTabCoordinator {
     }()
     
     var childCoordinators = [AnyObject]()
-    private let navigationState = NavigationState<SettingsTabScreen>()
+    private let navigationState = NavigationState<SettingsTabRoute>()
     private let serviceLocator: ServiceLocator
     weak var delegate: SettingsTabCoordinatorDelegate?
 

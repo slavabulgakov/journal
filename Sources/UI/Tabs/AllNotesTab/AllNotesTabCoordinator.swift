@@ -11,7 +11,7 @@ final class AllNotesTabCoordinator: NSObject {
     }()
     
     private var childCoordinators = [AnyObject]()
-    private let navigationState = NavigationState<AllNotesTabScreen>()
+    private let navigationState = NavigationState<AllNotesTabRoute>()
     private let serviceLocator: ServiceLocator
     private let showNote: (Note) -> Void
 
