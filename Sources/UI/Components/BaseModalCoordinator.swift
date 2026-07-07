@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor
 class BaseModalCoordinator<T>: NSObject, UIAdaptivePresentationControllerDelegate {
-    let router = Router()
+    let navigationState = NavigationState()
     let onFinish: ((T?) -> Void)
     var viewController: UIViewController
 
@@ -13,7 +13,7 @@ class BaseModalCoordinator<T>: NSObject, UIAdaptivePresentationControllerDelegat
 
     func start(view: some View, @ViewBuilder destination: @escaping (Screen) -> some View) {
         let rootViewController = viewController
-        viewController = router.makeViewController(content: view, destination: destination)
+        viewController = navigationState.makeViewController(content: view, destination: destination)
         viewController.presentationController?.delegate = self
         rootViewController.present(viewController, animated: true)
     }

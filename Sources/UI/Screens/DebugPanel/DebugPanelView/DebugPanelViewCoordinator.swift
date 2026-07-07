@@ -19,11 +19,11 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelVie
 
     #if DEBUG
     func showDebugDuplicationView() {
-        router.push(.debugDuplicationView)
+        navigationState.push(.debugDuplicationView)
     }
 
     func showDebugPerformanceView() {
-        router.push(.debugPerformanceView)
+        navigationState.push(.debugPerformanceView)
     }
     #endif
 

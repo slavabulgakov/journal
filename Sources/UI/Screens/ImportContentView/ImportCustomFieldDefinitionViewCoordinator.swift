@@ -3,7 +3,7 @@ import CoreData
 
 final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionViewCoordinatorProtocol, ImportContentContainerCoordinator {
     let serviceLocator: ServiceLocator
-    let router = Router()
+    let navigationState = NavigationState()
     var viewController: UIViewController {
         guard let customFieldDefinitionViewController else {
             log(.unexpected(reason: "CustomFieldDefinitionViewController is not set"))
@@ -33,7 +33,7 @@ final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionVie
         let viewContext = contextProvider.viewContext
         let customFieldDefinition = CustomFieldDefinition.insert(transferContainer.content, into: viewContext)
         let view = serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .import(.init(customFieldDefinition)), self)
-        return router.makeViewController(content: view, destination: { _ in })
+        return navigationState.makeViewController(content: view, destination: { _ in })
     }
 
     func start() {

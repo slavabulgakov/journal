@@ -1,12 +1,12 @@
 import SwiftUI
 
 struct AllNotesTabNavigationStack: View {
-    @ObservedObject var router: Router
+    @ObservedObject var navigationState: NavigationState
     var coordinator: AllNotesTabCoordinator
     let serviceLocator: ServiceLocator
 
     var body: some View {
-        NavigationStack(path: $router.path) {
+        NavigationStack(path: $navigationState.path) {
             serviceLocator.make(factory: FoldersListScreen.init, parameters: coordinator)
                 .navigationDestination(for: Screen.self, destination: {
                     destination(for: $0, serviceLocator: serviceLocator, coordinator: coordinator)
