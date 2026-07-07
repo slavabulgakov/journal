@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsTabNavigationStack: View {
-    @ObservedObject var navigationState: NavigationState<Screen>
+    @ObservedObject var navigationState: NavigationState<SettingsTabScreen>
     var coordinator: SettingsTabCoordinator
     let viewModel: SettingsScreenViewModel
     let serviceLocator: ServiceLocator
@@ -9,14 +9,14 @@ struct SettingsTabNavigationStack: View {
     var body: some View {
         NavigationStack(path: $navigationState.path) {
             SettingsScreen(viewModel: viewModel, coordinator: coordinator)
-                .navigationDestination(for: Screen.self, destination: {
+                .navigationDestination(for: SettingsTabScreen.self, destination: {
                     destination(for: $0, serviceLocator: serviceLocator, coordinator: coordinator)
                 })
         }
     }
 
     @ViewBuilder
-    func destination(for screen: Screen, serviceLocator: ServiceLocator, coordinator: SettingsTabCoordinator) -> some View {
+    func destination(for screen: SettingsTabScreen, serviceLocator: ServiceLocator, coordinator: SettingsTabCoordinator) -> some View {
         switch screen {
         case .customFieldDefinitions:
             let viewModel = serviceLocator.make(factory: CustomFieldDefinitionsListViewModel.init, parameters: coordinator)
@@ -25,8 +25,6 @@ struct SettingsTabNavigationStack: View {
             CallerIDSettingsView()
         case .customFieldDefinition(let entity):
             serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .edit(entity), coordinator)
-        default:
-            UnexpectedScreen(screen)
         }
     }
 }

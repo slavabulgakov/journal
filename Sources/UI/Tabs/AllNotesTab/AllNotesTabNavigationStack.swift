@@ -27,8 +27,6 @@ struct AllNotesTabNavigationStack: View {
             serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, coordinator, SearchAllNotesConfig())
         case .notesFolder:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .notes, coordinator, SearchNotesFolderConfig())
-        default:
-            UnexpectedScreen(screen)
         }
     }
 }

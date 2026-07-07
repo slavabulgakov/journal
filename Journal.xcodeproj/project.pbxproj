@@ -316,6 +316,7 @@
 		DEA907A12D82FC5F002F4B3E /* ServiceLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */; };
 		DEAA70042FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70032FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift */; };
 		DEAA70062FFD252400C977E0 /* AllNotesTabScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70052FFD252400C977E0 /* AllNotesTabScreen.swift */; };
+		DEAA70082FFD260F00C977E0 /* SettingsTabScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70072FFD260F00C977E0 /* SettingsTabScreen.swift */; };
 		DEAE8F602EE847A0003BF2A4 /* With.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAE8F5F2EE847A0003BF2A4 /* With.swift */; };
 		DEAE8F612EE847A0003BF2A4 /* With.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAE8F5F2EE847A0003BF2A4 /* With.swift */; };
 		DEB3E6552F043AAD00FADEA8 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = DEB3E6542F043AAD00FADEA8 /* Sentry */; };
@@ -637,6 +638,7 @@
 		DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceLocator.swift; sourceTree = "<group>"; };
 		DEAA70032FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabCoordinatorDelegate.swift; sourceTree = "<group>"; };
 		DEAA70052FFD252400C977E0 /* AllNotesTabScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllNotesTabScreen.swift; sourceTree = "<group>"; };
+		DEAA70072FFD260F00C977E0 /* SettingsTabScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabScreen.swift; sourceTree = "<group>"; };
 		DEAE8F5F2EE847A0003BF2A4 /* With.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = With.swift; sourceTree = "<group>"; };
 		DEB38B6B2F0FC203000DDDE2 /* Cloud.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Cloud.xcconfig; sourceTree = "<group>"; };
 		DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPerfomanceView.swift; sourceTree = "<group>"; };
@@ -1217,6 +1219,7 @@
 		DE8885AD2FF80D6200825587 /* SettingsTab */ = {
 			isa = PBXGroup;
 			children = (
+				DEAA70072FFD260F00C977E0 /* SettingsTabScreen.swift */,
 				DEAA70032FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift */,
 				DE8885AB2FF80D4E00825587 /* SettingsTabNavigationStack.swift */,
 				DE8885A92FF80CAB00825587 /* SettingsTabCoordinator.swift */,
@@ -1705,6 +1708,7 @@
 			files = (
 				DE6336C22E1A8E8F000F16E7 /* ImportContentContainerCoordinator.swift in Sources */,
 				766481A929C2110500F0FE1C /* CustomFieldDefinitionsListViewModel.swift in Sources */,
+				DEAA70082FFD260F00C977E0 /* SettingsTabScreen.swift in Sources */,
 				DEEFC7C32D85CCD4003F3BA6 /* Module.swift in Sources */,
 				DECC4D1E2E1AF41900378D01 /* ImportFieldsViewModel+EntityListener.swift in Sources */,
 				76B614572A0FE0E1002DC470 /* Log.swift in Sources */,
