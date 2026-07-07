@@ -13,7 +13,7 @@ class RouteBaseModalCoordinator<T, D: Hashable>: NSObject, UIAdaptivePresentatio
 
     func start(view: some View, @ViewBuilder destination: @escaping (D) -> some View) {
         let rootViewController = viewController
-        viewController = navigationState.makeViewController(content: view, destination: destination)
+        viewController = NavigationStackView.makeViewController(navigationState, content: view, destination: destination)
         viewController.presentationController?.delegate = self
         rootViewController.present(viewController, animated: true)
     }

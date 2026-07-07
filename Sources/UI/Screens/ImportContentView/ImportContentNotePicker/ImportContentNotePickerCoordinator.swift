@@ -40,7 +40,7 @@ final class ImportContentNotePickerCoordinator {
 
     private func makeNotePickerViewController() -> UIViewController {
         let view = serviceLocator.make(factory: ImportContentNotePicker.FoldersListScreen.init, parameters: self)
-        return navigationState.makeViewController(content: view) { [weak self] route in
+        return NavigationStackView.makeViewController(navigationState, content: view) { [weak self] route in
             self?.destination(route)
         }
     }
