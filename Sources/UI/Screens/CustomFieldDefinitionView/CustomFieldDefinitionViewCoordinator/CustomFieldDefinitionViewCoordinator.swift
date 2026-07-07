@@ -1,6 +1,6 @@
 import SwiftUI
 
-final class CustomFieldDefinitionViewCoordinator: BaseModalCoordinator<CustomFieldDefinition>, CustomFieldDefinitionViewCoordinatorProtocol {
+final class CustomFieldDefinitionViewCoordinator: EmptyRouteModalCoordinator<CustomFieldDefinition>, CustomFieldDefinitionViewCoordinatorProtocol {
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
 

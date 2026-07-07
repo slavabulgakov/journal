@@ -1,6 +1,6 @@
 import SwiftUI
 
-final class FolderTemplatePickerCoordinator: RouteBaseModalCoordinator<Note, FolderTemplatePickerRoute> {
+final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note, FolderTemplatePickerRoute> {
     let serviceLocator: ServiceLocator
 
     init(viewController: UIViewController, onFinish: @escaping (Note?) -> Void, serviceLocator: ServiceLocator) {

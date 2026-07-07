@@ -9,7 +9,7 @@ protocol DebugPanelViewCoordinatorProtocol: AnyObject {
     func dismiss()
 }
 
-final class DebugPanelViewCoordinator: RouteBaseModalCoordinator<Void, DebugPanelViewRoute>, DebugPanelViewCoordinatorProtocol {
+final class DebugPanelViewCoordinator: BaseModalCoordinator<Void, DebugPanelViewRoute>, DebugPanelViewCoordinatorProtocol {
     let serviceLocator: ServiceLocator
 
     init(serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping (Void?) -> Void) {

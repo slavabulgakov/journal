@@ -1,7 +1,7 @@
 import UIKit
 import SwiftUI
 
-final class FolderSettingsViewCoordinator: BaseModalCoordinator<Folder> {
+final class FolderSettingsViewCoordinator: EmptyRouteModalCoordinator<Folder> {
     var coordinator: FolderTemplatePickerCoordinator?
     let serviceLocator: ServiceLocator
     let folder: EntityID<Folder>?

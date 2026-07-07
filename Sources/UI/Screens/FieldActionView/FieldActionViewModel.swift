@@ -13,9 +13,9 @@ final class FieldActionViewModel: ObservableObject {
     }
     private let action: CustomFieldDefinition.Action?
     private let actions: [CustomFieldDefinition.Action]
-    private var coordinator: BaseModalCoordinator<[CustomFieldDefinition.Action]>
+    private var coordinator: EmptyRouteModalCoordinator<[CustomFieldDefinition.Action]>
 
-    init(_ action: CustomFieldDefinition.Action?, actions: [CustomFieldDefinition.Action], coordinator: BaseModalCoordinator<[CustomFieldDefinition.Action]>) {
+    init(_ action: CustomFieldDefinition.Action?, actions: [CustomFieldDefinition.Action], coordinator: EmptyRouteModalCoordinator<[CustomFieldDefinition.Action]>) {
         name = action?.name ?? ""
         urlTemplate = action?.urlTemplate ?? ""
         self.action = action
