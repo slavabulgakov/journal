@@ -1,9 +1,9 @@
 import SwiftUI
 
-struct UnexpectedScreen: View {
+struct UnexpectedScreen<D: Hashable>: View {
     var error: JournalError
 
-    init(_ screen: Screen, path: String = #file, line: Int = #line, function: String = #function) {
+    init(_ screen: D, path: String = #file, line: Int = #line, function: String = #function) {
         let message = "Unexpected destination screen: \(screen)"
         error = .unexpected(reason: message, path: path, line: line, function: function, originalError: nil)
         log(error)
