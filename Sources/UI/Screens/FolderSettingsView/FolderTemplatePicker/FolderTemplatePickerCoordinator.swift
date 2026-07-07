@@ -1,6 +1,6 @@
 import SwiftUI
 
-final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
+final class FolderTemplatePickerCoordinator: RouteBaseModalCoordinator<Note, FolderTemplatePickerRoute> {
     let serviceLocator: ServiceLocator
 
     init(viewController: UIViewController, onFinish: @escaping (Note?) -> Void, serviceLocator: ServiceLocator) {
@@ -10,8 +10,8 @@ final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
 
     func start() {
         let view = serviceLocator.make(factory: FolderTemplatePicker.FoldersListScreen.init, parameters: self)
-        super.start(view: view) { [serviceLocator] screen in
-            switch screen {
+        super.start(view: view) { [serviceLocator] route in
+            switch route {
             case .notesList(let id):
                 let config = serviceLocator.make(factory: SearchRegularFolderConfig.init, parameters: id)
                 serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .folder(id), self, config)
@@ -20,8 +20,6 @@ final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note> {
                 serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .allNotes, self, SearchAllNotesConfig())
             case .notesFolder:
                 serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .notes, self, SearchNotesFolderConfig())
-            default:
-                UnexpectedScreen(screen)
             }
         }
     }

@@ -1,9 +1,9 @@
 import UIKit
 import CoreData
+import SwiftUI
 
 final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionViewCoordinatorProtocol, ImportContentContainerCoordinator {
     let serviceLocator: ServiceLocator
-    let navigationState = NavigationState<Screen>()
     var viewController: UIViewController {
         guard let customFieldDefinitionViewController else {
             log(.unexpected(reason: "CustomFieldDefinitionViewController is not set"))
@@ -33,7 +33,7 @@ final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionVie
         let viewContext = contextProvider.viewContext
         let customFieldDefinition = CustomFieldDefinition.insert(transferContainer.content, into: viewContext)
         let view = serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .import(.init(customFieldDefinition)), self)
-        return navigationState.makeViewController(content: view, destination: { _ in })
+        return UIHostingController(rootView: NavigationStack { view })
     }
 
     func start() {

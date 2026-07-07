@@ -52,10 +52,6 @@
 		76DE5C6529C2350700923F0D /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DE5C6429C2350700923F0D /* Action.swift */; };
 		DE02714B2F0D792F00EF35B2 /* SentrySDK+start.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE02714A2F0D792F00EF35B2 /* SentrySDK+start.swift */; };
 		DE02714C2F0D792F00EF35B2 /* SentrySDK+start.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE02714A2F0D792F00EF35B2 /* SentrySDK+start.swift */; };
-		DE027F842ECB273600FC4EC9 /* Screen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE027F832ECB273600FC4EC9 /* Screen.swift */; };
-		DE027F852ECB273600FC4EC9 /* Screen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE027F832ECB273600FC4EC9 /* Screen.swift */; };
-		DE027F872ECB274900FC4EC9 /* UnexpectedScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE027F862ECB274900FC4EC9 /* UnexpectedScreen.swift */; };
-		DE027F882ECB274900FC4EC9 /* UnexpectedScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE027F862ECB274900FC4EC9 /* UnexpectedScreen.swift */; };
 		DE040C7E2DECA52500BD99F3 /* TransferCustomFieldDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2C96D02DE902E300EA4DF0 /* TransferCustomFieldDefinition.swift */; };
 		DE040C7F2DED885000BD99F3 /* CustomFieldDefinitionViewCoordinatorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1E2DC525D9002235BD /* CustomFieldDefinitionViewCoordinatorProtocol.swift */; };
 		DE040C832DEDAF5000BD99F3 /* CustomFieldDefinitionViewCoordinatorProtocol+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE040C812DEDAF5000BD99F3 /* CustomFieldDefinitionViewCoordinatorProtocol+Extension.swift */; };
@@ -120,8 +116,8 @@
 		DE2E51262BDA38E80042F4D9 /* Folder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2E51252BDA38E80042F4D9 /* Folder.swift */; };
 		DE2EDD582EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2EDD572EF3E71B00C1ADE2 /* SyncMonitor.swift */; };
 		DE2EDD592EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2EDD572EF3E71B00C1ADE2 /* SyncMonitor.swift */; };
-		DE2F4B1C2DC5048B002235BD /* BaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1B2DC5048B002235BD /* BaseModalCoordinator.swift */; };
-		DE2F4B1D2DC5048B002235BD /* BaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1B2DC5048B002235BD /* BaseModalCoordinator.swift */; };
+		DE2F4B1C2DC5048B002235BD /* RouteBaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1B2DC5048B002235BD /* RouteBaseModalCoordinator.swift */; };
+		DE2F4B1D2DC5048B002235BD /* RouteBaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1B2DC5048B002235BD /* RouteBaseModalCoordinator.swift */; };
 		DE2F4B1F2DC525D9002235BD /* CustomFieldDefinitionViewCoordinatorProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B1E2DC525D9002235BD /* CustomFieldDefinitionViewCoordinatorProtocol.swift */; };
 		DE2F4B242DC54204002235BD /* FieldActionViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B222DC54204002235BD /* FieldActionViewCoordinator.swift */; };
 		DE2F4B262DC55451002235BD /* RegexViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B252DC55451002235BD /* RegexViewCoordinator.swift */; };
@@ -317,6 +313,11 @@
 		DEAA70042FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70032FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift */; };
 		DEAA70062FFD252400C977E0 /* AllNotesTabScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70052FFD252400C977E0 /* AllNotesTabScreen.swift */; };
 		DEAA70082FFD260F00C977E0 /* SettingsTabScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70072FFD260F00C977E0 /* SettingsTabScreen.swift */; };
+		DEAA700A2FFD2F6A00C977E0 /* BaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70092FFD2F6A00C977E0 /* BaseModalCoordinator.swift */; };
+		DEAA700B2FFD2F6A00C977E0 /* BaseModalCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70092FFD2F6A00C977E0 /* BaseModalCoordinator.swift */; };
+		DEAA700E2FFD326000C977E0 /* DebugPanelViewRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA700D2FFD326000C977E0 /* DebugPanelViewRoute.swift */; };
+		DEAA700F2FFD326000C977E0 /* DebugPanelViewRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA700D2FFD326000C977E0 /* DebugPanelViewRoute.swift */; };
+		DEAA70112FFD329300C977E0 /* FolderTemplatePickerRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70102FFD329300C977E0 /* FolderTemplatePickerRoute.swift */; };
 		DEAE8F602EE847A0003BF2A4 /* With.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAE8F5F2EE847A0003BF2A4 /* With.swift */; };
 		DEAE8F612EE847A0003BF2A4 /* With.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAE8F5F2EE847A0003BF2A4 /* With.swift */; };
 		DEB3E6552F043AAD00FADEA8 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = DEB3E6542F043AAD00FADEA8 /* Sentry */; };
@@ -483,8 +484,6 @@
 		76DE5C6229C234B500923F0D /* Field.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Field.swift; sourceTree = "<group>"; };
 		76DE5C6429C2350700923F0D /* Action.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Action.swift; sourceTree = "<group>"; };
 		DE02714A2F0D792F00EF35B2 /* SentrySDK+start.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SentrySDK+start.swift"; sourceTree = "<group>"; };
-		DE027F832ECB273600FC4EC9 /* Screen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screen.swift; sourceTree = "<group>"; };
-		DE027F862ECB274900FC4EC9 /* UnexpectedScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnexpectedScreen.swift; sourceTree = "<group>"; };
 		DE040C812DEDAF5000BD99F3 /* CustomFieldDefinitionViewCoordinatorProtocol+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomFieldDefinitionViewCoordinatorProtocol+Extension.swift"; sourceTree = "<group>"; };
 		DE040C8A2DEDB7AC00BD99F3 /* ImportCustomFieldDefinitionViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportCustomFieldDefinitionViewCoordinator.swift; sourceTree = "<group>"; };
 		DE040C8D2DEDFF8400BD99F3 /* LoadingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingViewController.swift; sourceTree = "<group>"; };
@@ -531,7 +530,7 @@
 		DE2C96D02DE902E300EA4DF0 /* TransferCustomFieldDefinition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferCustomFieldDefinition.swift; sourceTree = "<group>"; };
 		DE2E51252BDA38E80042F4D9 /* Folder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Folder.swift; sourceTree = "<group>"; };
 		DE2EDD572EF3E71B00C1ADE2 /* SyncMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMonitor.swift; sourceTree = "<group>"; };
-		DE2F4B1B2DC5048B002235BD /* BaseModalCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseModalCoordinator.swift; sourceTree = "<group>"; };
+		DE2F4B1B2DC5048B002235BD /* RouteBaseModalCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteBaseModalCoordinator.swift; sourceTree = "<group>"; };
 		DE2F4B1E2DC525D9002235BD /* CustomFieldDefinitionViewCoordinatorProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldDefinitionViewCoordinatorProtocol.swift; sourceTree = "<group>"; };
 		DE2F4B222DC54204002235BD /* FieldActionViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldActionViewCoordinator.swift; sourceTree = "<group>"; };
 		DE2F4B252DC55451002235BD /* RegexViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegexViewCoordinator.swift; sourceTree = "<group>"; };
@@ -639,6 +638,9 @@
 		DEAA70032FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabCoordinatorDelegate.swift; sourceTree = "<group>"; };
 		DEAA70052FFD252400C977E0 /* AllNotesTabScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllNotesTabScreen.swift; sourceTree = "<group>"; };
 		DEAA70072FFD260F00C977E0 /* SettingsTabScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabScreen.swift; sourceTree = "<group>"; };
+		DEAA70092FFD2F6A00C977E0 /* BaseModalCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseModalCoordinator.swift; sourceTree = "<group>"; };
+		DEAA700D2FFD326000C977E0 /* DebugPanelViewRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewRoute.swift; sourceTree = "<group>"; };
+		DEAA70102FFD329300C977E0 /* FolderTemplatePickerRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderTemplatePickerRoute.swift; sourceTree = "<group>"; };
 		DEAE8F5F2EE847A0003BF2A4 /* With.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = With.swift; sourceTree = "<group>"; };
 		DEB38B6B2F0FC203000DDDE2 /* Cloud.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Cloud.xcconfig; sourceTree = "<group>"; };
 		DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPerfomanceView.swift; sourceTree = "<group>"; };
@@ -1117,6 +1119,7 @@
 		DE4753922B2062260011B319 /* DebugPanelView */ = {
 			isa = PBXGroup;
 			children = (
+				DEAA700D2FFD326000C977E0 /* DebugPanelViewRoute.swift */,
 				DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */,
 				DEF4B5FB2AC416CC00A06A94 /* DebugPanelViewModel.swift */,
 				DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */,
@@ -1299,6 +1302,15 @@
 			path = ListView;
 			sourceTree = "<group>";
 		};
+		DEAA700C2FFD2F7F00C977E0 /* BaseModalCoordinator */ = {
+			isa = PBXGroup;
+			children = (
+				DEAA70092FFD2F6A00C977E0 /* BaseModalCoordinator.swift */,
+				DE2F4B1B2DC5048B002235BD /* RouteBaseModalCoordinator.swift */,
+			);
+			path = BaseModalCoordinator;
+			sourceTree = "<group>";
+		};
 		DEB38B6C2F0FF965000DDDE2 /* Config */ = {
 			isa = PBXGroup;
 			children = (
@@ -1364,11 +1376,10 @@
 		DEBAE6962C14E642008D89F0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				DEAA700C2FFD2F7F00C977E0 /* BaseModalCoordinator */,
 				DEF54F1B2FAB6D3F00BC292B /* KeyboardInputModifier.swift */,
 				DECEF1F42F6823C900708A69 /* NoteRowView.swift */,
 				DED1FC3D2F57438B00004B5D /* TextEditorView.swift */,
-				DE027F862ECB274900FC4EC9 /* UnexpectedScreen.swift */,
-				DE027F832ECB273600FC4EC9 /* Screen.swift */,
 				DED6EF392EBE5F9C0036BE60 /* SearchNotesModifier */,
 				DE0F47F62EBD0EE500E6717E /* NavigationState.swift */,
 				DE9CED652E9E8D1C006D8A34 /* FoldersListView */,
@@ -1376,7 +1387,6 @@
 				DEA438222D0486D600220030 /* ListView */,
 				76DE5C6129C2345900923F0D /* FieldView */,
 				7623AA8F29C884DF0023B133 /* BaseViewModel.swift */,
-				DE2F4B1B2DC5048B002235BD /* BaseModalCoordinator.swift */,
 				DED08EFB2A34A0E4004A4177 /* TextInput.swift */,
 				DE8BA0CB2A764A1E003E9467 /* QuickLookPreviewController.swift */,
 			);
@@ -1478,6 +1488,7 @@
 		DEF443092E9CF689003E95AA /* FolderTemplatePicker */ = {
 			isa = PBXGroup;
 			children = (
+				DEAA70102FFD329300C977E0 /* FolderTemplatePickerRoute.swift */,
 				DEF443072E9CF3C2003E95AA /* FolderTemplatePickerViews.swift */,
 				DE5AD4B82BA59B7D000CE14E /* FolderTemplatePickerCoordinator.swift */,
 			);
@@ -1731,10 +1742,12 @@
 				DE4770412A291CE1008B4602 /* JournalWindow.swift in Sources */,
 				DE8FB27D2B4A9C6B001E0318 /* DuplicatesEliminator.swift in Sources */,
 				DE993FB92C6FF5CE00B28B80 /* InputWrapperViewModel.swift in Sources */,
+				DEAA700F2FFD326000C977E0 /* DebugPanelViewRoute.swift in Sources */,
 				DE231FE82C240E9100CCF303 /* EditFieldViewModel+Kind+InputValueViewModel.swift in Sources */,
 				76DE5C6329C234B500923F0D /* Field.swift in Sources */,
 				DEB4A6B92CAEE23900B66184 /* DebugPerfomanceViewModel.swift in Sources */,
 				DE3D43EF2E06D45700A34A43 /* SystemInfo.swift in Sources */,
+				DEAA70112FFD329300C977E0 /* FolderTemplatePickerRoute.swift in Sources */,
 				DECC4D1F2E1AF42900378D01 /* TextRequest.swift in Sources */,
 				DE143B6E2F5AEAB700C24E27 /* Backports+Searchable.swift in Sources */,
 				DE2713C52BFB3C7A00C378DD /* NoteView+EditNoteView.swift in Sources */,
@@ -1763,7 +1776,6 @@
 				DEF443102E9E3054003E95AA /* FoldersListView.swift in Sources */,
 				DE6336BB2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */,
 				DEDE48792EA10D89003EBC2E /* TrashView.swift in Sources */,
-				DE027F852ECB273600FC4EC9 /* Screen.swift in Sources */,
 				DE040C832DEDAF5000BD99F3 /* CustomFieldDefinitionViewCoordinatorProtocol+Extension.swift in Sources */,
 				DE7A4FCA2E7A8DB800E5AAFF /* SecurityScopedURL.swift in Sources */,
 				DECC4D1C2E1AD8DC00378D01 /* ImportFieldView.swift in Sources */,
@@ -1823,6 +1835,7 @@
 				DE33180D2E25810200E57821 /* PickedNote.swift in Sources */,
 				DE86A7902BCE5B420052A160 /* TrashListItemView.swift in Sources */,
 				DECC4D212E1AF46C00378D01 /* ImportFieldsViewModel+extract.swift in Sources */,
+				DEAA700A2FFD2F6A00C977E0 /* BaseModalCoordinator.swift in Sources */,
 				DE32E9582FB3505C002EF366 /* CloudKitPhoneNumbersCallDirectoryReloader.swift in Sources */,
 				DE231FED2C240F1400CCF303 /* EditFieldViewModel+Kind+CustomFieldDefinitionValue.swift in Sources */,
 				DEE6C6702B299A92008445A1 /* DebugDuplicationListItemView.swift in Sources */,
@@ -1848,7 +1861,6 @@
 				7664819F29C2110500F0FE1C /* CustomFieldDefinitionViewModel.swift in Sources */,
 				DE2713BB2BF9F58200C378DD /* NoteViewModel+AddNoteStrategy.swift in Sources */,
 				DE4E187B2B1A46A70095A389 /* DebugDuplicationView.swift in Sources */,
-				DE027F882ECB274900FC4EC9 /* UnexpectedScreen.swift in Sources */,
 				DEEFC7C62D862324003F3BA6 /* ServiceManager.swift in Sources */,
 				DEE9F8072E8D0450007137D4 /* PickedFolder.swift in Sources */,
 				DEF442FF2E9815D7003E95AA /* NotesListView.swift in Sources */,
@@ -1907,7 +1919,7 @@
 				DEA2B6F72F96863C00146086 /* FeedbackScreenConfig.swift in Sources */,
 				7697911329E2EB32004A9BEC /* CustomFieldDefinitionViewModel+ActionListItem.swift in Sources */,
 				DE6D7E6A2FBF33100075561A /* JSONDecoder+journal.swift in Sources */,
-				DE2F4B1D2DC5048B002235BD /* BaseModalCoordinator.swift in Sources */,
+				DE2F4B1D2DC5048B002235BD /* RouteBaseModalCoordinator.swift in Sources */,
 				DECC235E2EB3D04800DC4129 /* GoogleConsentWebScreen.swift in Sources */,
 				DE992FFF2FED3CDE00B892B9 /* RecentActionsViewModel.swift in Sources */,
 				DEE3766E2FF90D9200DA0AB2 /* RecentActionsTabNavigationView.swift in Sources */,
@@ -1958,6 +1970,7 @@
 				DE39BCAF2E0C826F00BF37D9 /* CustomFieldDefinitionViewModel+State.swift in Sources */,
 				DE2FF1082D6A38F500512805 /* SearchNotesConfig.swift in Sources */,
 				DEA438202D0486AB00220030 /* ListViewSwipeAction.swift in Sources */,
+				DEAA700B2FFD2F6A00C977E0 /* BaseModalCoordinator.swift in Sources */,
 				DE7D55462D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */,
 				DEBD74822E1165190064A2E0 /* CustomFieldDefinitionViewModel+Mode.swift in Sources */,
 				DE76A8ED2DC7A5F4003DE894 /* ImportFieldsView.swift in Sources */,
@@ -1978,7 +1991,7 @@
 				DE42CE182D84249D00596DC9 /* Module.swift in Sources */,
 				DE79BD3B2C4BFCC70008B98B /* NSManagedObjectModel+fetchDuplicatableEntities.swift in Sources */,
 				DE79BCE72C4BDE6B0008B98B /* SearchTextSource.swift in Sources */,
-				DE2F4B1C2DC5048B002235BD /* BaseModalCoordinator.swift in Sources */,
+				DE2F4B1C2DC5048B002235BD /* RouteBaseModalCoordinator.swift in Sources */,
 				DE79BD462C4BFD630008B98B /* RefBox.swift in Sources */,
 				DE10B4012C69463300B2BE20 /* Managed+Duplicatable.swift in Sources */,
 				DE0F47F82EBD0EE500E6717E /* NavigationState.swift in Sources */,
@@ -2012,15 +2025,14 @@
 				DEA2FF572D70534500ED593A /* DataSyncer.swift in Sources */,
 				DE20D3E72DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift in Sources */,
 				DEA01C932F73CC1D0015B7E5 /* EntityID.swift in Sources */,
+				DEAA700E2FFD326000C977E0 /* DebugPanelViewRoute.swift in Sources */,
 				DE79BD0C2C4BF5C70008B98B /* Duplicatable.swift in Sources */,
 				DEE6C09B2D842E2900F4E86C /* ContextProvider.swift in Sources */,
 				DE87E6272F8CEFD600F2FAC8 /* FeedbackScreen.swift in Sources */,
 				DE79BD182C4BF68B0008B98B /* View+ErrorAlert.swift in Sources */,
-				DE027F842ECB273600FC4EC9 /* Screen.swift in Sources */,
 				DE79BD0B2C4BF5B80008B98B /* TextInput.swift in Sources */,
 				DEF095742D997A8C00B922AB /* DateFormatter.swift in Sources */,
 				DE79BCD02C4BDD5E0008B98B /* EntityListenersManager.swift in Sources */,
-				DE027F872ECB274900FC4EC9 /* UnexpectedScreen.swift in Sources */,
 				DE143B682F5ACCB600C24E27 /* Backports.swift in Sources */,
 				DEF4430F2E9E3054003E95AA /* FoldersListView.swift in Sources */,
 				DE040C8B2DEDB7AC00BD99F3 /* ImportCustomFieldDefinitionViewCoordinator.swift in Sources */,
