@@ -3,7 +3,7 @@ import CoreData
 
 final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionViewCoordinatorProtocol, ImportContentContainerCoordinator {
     let serviceLocator: ServiceLocator
-    let navigationState = NavigationState()
+    let navigationState = NavigationState<Screen>()
     var viewController: UIViewController {
         guard let customFieldDefinitionViewController else {
             log(.unexpected(reason: "CustomFieldDefinitionViewController is not set"))

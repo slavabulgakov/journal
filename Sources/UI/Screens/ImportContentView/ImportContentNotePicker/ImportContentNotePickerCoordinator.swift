@@ -3,7 +3,7 @@ import SwiftUI
 @MainActor
 final class ImportContentNotePickerCoordinator {
     let serviceLocator: ServiceLocator
-    let navigationState = NavigationState()
+    let navigationState = NavigationState<Screen>()
     private let onFinish: (PickedNote?) -> Void
     private weak var container: ImportContentContainer?
     private weak var notePickerViewController: UIViewController?

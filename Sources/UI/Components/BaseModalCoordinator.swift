@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor
 class BaseModalCoordinator<T>: NSObject, UIAdaptivePresentationControllerDelegate {
-    let navigationState = NavigationState()
+    let navigationState = NavigationState<Screen>()
     let onFinish: ((T?) -> Void)
     var viewController: UIViewController
 

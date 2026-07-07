@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsTabNavigationStack: View {
-    @ObservedObject var navigationState: NavigationState
+    @ObservedObject var navigationState: NavigationState<Screen>
     var coordinator: SettingsTabCoordinator
     let viewModel: SettingsScreenViewModel
     let serviceLocator: ServiceLocator

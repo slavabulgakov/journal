@@ -1,12 +1,12 @@
 import SwiftUI
 
 @MainActor
-final class NavigationState: ObservableObject {
+final class NavigationState<D: Hashable>: ObservableObject {
     @Published var path = NavigationPath()
 
     func makeViewController<Content: View, DestinationView: View>(
         content: Content,
-        @ViewBuilder destination: @escaping (Screen) -> DestinationView
+        @ViewBuilder destination: @escaping (D) -> DestinationView
     ) -> UIViewController {
         let navigationStackView = NavigationStackView(self, content: content, destination: destination)
         return UIHostingController(rootView: navigationStackView)
@@ -15,9 +15,9 @@ final class NavigationState: ObservableObject {
     private struct NavigationStackView<Content: View, DestinationView: View>: View {
         @ObservedObject var navigationState: NavigationState
         var content: Content
-        var destination: (Screen) -> DestinationView
+        var destination: (D) -> DestinationView
 
-        init(_ navigationState: NavigationState, content: Content, @ViewBuilder destination: @escaping (Screen) -> DestinationView) {
+        init(_ navigationState: NavigationState, content: Content, @ViewBuilder destination: @escaping (D) -> DestinationView) {
             self.navigationState = navigationState
             self.content = content
             self.destination = destination
@@ -26,18 +26,18 @@ final class NavigationState: ObservableObject {
         var body: some View {
             NavigationStack(path: $navigationState.path) {
                 content
-                    .navigationDestination(for: Screen.self) { screen in
+                    .navigationDestination(for: D.self) { screen in
                         destination(screen)
                     }
             }
         }
     }
 
-    func push(_ screen: Screen) {
+    func push(_ screen: D) {
         path.append(screen)
     }
 
-    func reset(to screens: [Screen]) {
+    func reset(to screens: [D]) {
         path = .init(screens)
     }
 }
