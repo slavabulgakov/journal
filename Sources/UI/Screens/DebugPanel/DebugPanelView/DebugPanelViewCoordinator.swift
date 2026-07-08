@@ -35,14 +35,14 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void, DebugPanelView
 
     @ViewBuilder
     private func destination(_ route: DebugPanelViewRoute) -> some View {
-        switch route {
 #if DEBUG
+        switch route {
         case .debugPerformanceView:
             let viewModel = serviceLocator.make(factory: DebugPerformanceViewModel.init)
             DebugPerformanceView(viewModel: viewModel)
         case .debugDuplicationView:
             serviceLocator.make(factory: DebugDuplicationView.init)
-#endif
         }
+#endif
     }
 }
