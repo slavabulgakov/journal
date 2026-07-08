@@ -9,6 +9,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     @Published var currentState: State {
         didSet {
             guard currentState != oldValue else { return }
+            name = currentState.name
             updateKeyboardPickers()
             updateSavedState()
         }
@@ -49,6 +50,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         let created = entity.created
         return "Last edited: \(edited, format: .full)\nCreated: \(created, format: .full)"
     }
+    var isCancelButtonShown: Bool { isModal || !isSaved }
     private let mode: Mode
     private let coordinator: CustomFieldDefinitionViewCoordinatorProtocol
     private let viewContext: NSManagedObjectContext
@@ -97,7 +99,13 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         var keyboardPickers = [KeyboardPickerViewModel]()
         for variable in currentState.actions.variables {
             let keyboard = currentState.keyboards[variable]
-            let picker = self.keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: keyboard ?? .default)
+            let picker: KeyboardPickerViewModel
+            if let p = self.keyboardPickers.first(where: { $0.variable == variable }) {
+                p.keyboard = keyboard ?? .default
+                picker = p
+            } else {
+                picker = KeyboardPickerViewModel(variable: variable, keyboard: keyboard ?? .default)
+            }
             keyboardPickers.append(picker)
         }
         keyboardPickers.sort(by: { $0.variable.compare($1.variable) == .orderedAscending })
@@ -148,8 +156,12 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     func cancel() {
-        entityListenerCancellable?.cancel()
-        coordinator.dismiss()
+        if isModal {
+            entityListenerCancellable?.cancel()
+            coordinator.dismiss()
+        } else {
+            currentState = originalState
+        }
     }
 
     func addAction() {

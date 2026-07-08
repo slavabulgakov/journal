@@ -56,6 +56,7 @@ struct CustomFieldDefinitionView: View {
             }
         }
         .navigationTitle(viewModel.navigationTitle)
+        .navigationBarBackButtonHidden(viewModel.isCancelButtonShown)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 if viewModel.exportEnabled {
@@ -68,7 +69,7 @@ struct CustomFieldDefinitionView: View {
                 Button("Save", action: { viewModel.saveButtonTap() }).disabled(viewModel.isSaved)
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                if viewModel.isModal {
+                if viewModel.isCancelButtonShown {
                     Button("Cancel", action: { viewModel.cancel() })
                 }
             }
