@@ -32,6 +32,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
     var name: String {
         didSet {
+            guard currentState.name != name else { return }
             currentState.name = name
         }
     }
