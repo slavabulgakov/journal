@@ -20,7 +20,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
                 id: action.name,
                 title: action.name,
                 tap: {
-                    self.coordinator.show(action, actions: self.currentState.actions) {
+                    self.coordinator?.show(action, actions: self.currentState.actions) {
                         self.currentState.actions = $0
                     }
                 },
@@ -52,7 +52,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
     var isCancelButtonShown: Bool { isModal || !isSaved }
     private let mode: Mode
-    private let coordinator: CustomFieldDefinitionViewCoordinatorProtocol
+    private weak var coordinator: CustomFieldDefinitionViewCoordinatorProtocol?
     private let viewContext: NSManagedObjectContext
     private var cancellables = [AnyCancellable]()
     private var entityListenerCancellable: AnyCancellable?
@@ -91,7 +91,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             let data = try JSONEncoder().journal.encode(transfer)
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.name).fild")
             try JournalError.wrap(data.write(to: url))
-            coordinator.shareFile(url)
+            coordinator?.shareFile(url)
         }
     }
 
@@ -127,7 +127,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             originalState = currentState
             try viewContext.journal.save()
             updateSavedState()
-            coordinator.dismissAndReturn(entity)
+            coordinator?.dismissAndReturn(entity)
         }
     }
 
@@ -158,14 +158,14 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     func cancel() {
         if isModal {
             entityListenerCancellable?.cancel()
-            coordinator.dismiss()
+            coordinator?.dismiss()
         } else {
             currentState = originalState
         }
     }
 
     func addAction() {
-        coordinator.show(nil, actions: currentState.actions) {
+        coordinator?.show(nil, actions: currentState.actions) {
             self.currentState.actions = $0
         }
     }
@@ -186,14 +186,14 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     func addRegex() {
-        coordinator.editRegex(nil, regexes: regexListItems) { [weak self] regexes in
+        coordinator?.editRegex(nil, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
             currentState.regexes = regexes
         }
     }
 
     func editRegex(_ regex: String) {
-        coordinator.editRegex(regex, regexes: regexListItems) { [weak self] regexes in
+        coordinator?.editRegex(regex, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
             currentState.regexes = regexes
         }
