@@ -4,14 +4,14 @@ import SwiftUI
 @MainActor
 final class AllNotesTabCoordinator: NSObject {
     lazy var viewController: UIViewController = {
-        let notes = AllNotesTabNavigationStack(router: router, coordinator: self, serviceLocator: serviceLocator)
+        let notes = AllNotesTabNavigationStack(navigationState: navigationState, coordinator: self, serviceLocator: serviceLocator)
         let vc = UIHostingController(rootView: notes)
         vc.tabBarItem = UITabBarItem(title: "All notes", image: UIImage(systemName: "list.bullet"), tag: 1)
         return vc
     }()
     
     private var childCoordinators = [AnyObject]()
-    private let router = Router()
+    private let navigationState = NavigationState<AllNotesTabRoute>()
     private let serviceLocator: ServiceLocator
     private let showNote: (Note) -> Void
 
@@ -26,7 +26,7 @@ final class AllNotesTabCoordinator: NSObject {
 
     func navigateToStartScreen() {
         viewController.dismiss(animated: false)
-        router.reset(to: [.allNotes])
+        navigationState.reset(to: [.allNotes])
     }
 }
 
@@ -45,19 +45,19 @@ extension AllNotesTabCoordinator: UITabBarControllerDelegate {
 
 extension AllNotesTabCoordinator: FoldersListScreenCoordinator {
     func showNotes(for folder: Folder) {
-        router.push(.notesList(.init(folder)))
+        navigationState.push(.notesList(.init(folder)))
     }
 
     func showAllNotes() {
-        router.push(.allNotes)
+        navigationState.push(.allNotes)
     }
 
     func showTrash() {
-        router.push(.trash)
+        navigationState.push(.trash)
     }
 
     func showNotesFolder() {
-        router.push(.notesFolder)
+        navigationState.push(.notesFolder)
     }
 }
 

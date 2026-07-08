@@ -15,6 +15,7 @@ struct RecentActionRow: View {
                     Text(item.noteTitle)
                         .foregroundStyle(Color(.secondaryLabel))
                         .font(.subheadline)
+                        .lineLimit(1)
                     Text(item.date)
                         .foregroundStyle(Color(.secondaryLabel))
                         .font(.caption)

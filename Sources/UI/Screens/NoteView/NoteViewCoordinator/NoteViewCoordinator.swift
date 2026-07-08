@@ -1,6 +1,6 @@
 import UIKit
 
-final class NoteViewCoordinator: BaseModalCoordinator<Note>, NoteViewCoordinatorProtocol {
+final class NoteViewCoordinator: EmptyRouteModalCoordinator<Note>, NoteViewCoordinatorProtocol {
     let serviceLocator: ServiceLocator
     var childCoordinators = [AnyObject]()
     private let folder: EntityID<Folder>?

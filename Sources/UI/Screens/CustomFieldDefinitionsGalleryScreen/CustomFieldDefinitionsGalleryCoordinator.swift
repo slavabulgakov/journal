@@ -1,6 +1,6 @@
 import UIKit
 
-final class CustomFieldDefinitionsGalleryCoordinator: BaseModalCoordinator<Void> {
+final class CustomFieldDefinitionsGalleryCoordinator: EmptyRouteModalCoordinator<Void> {
     var childCoordinators = [AnyObject]()
     let serviceLocator: ServiceLocator
 

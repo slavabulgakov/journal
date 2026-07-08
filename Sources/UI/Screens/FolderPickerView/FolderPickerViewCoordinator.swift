@@ -1,6 +1,6 @@
 import UIKit
 
-final class FolderPickerViewCoordinator: BaseModalCoordinator<PickedFolder> {
+final class FolderPickerViewCoordinator: EmptyRouteModalCoordinator<PickedFolder> {
     let serviceLocator: ServiceLocator
 
     init(viewController: UIViewController, serviceLocator: ServiceLocator, onFinish: @escaping (PickedFolder?) -> Void) {

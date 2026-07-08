@@ -1,6 +1,6 @@
 import UIKit
 
-final class RegexViewCoordinator: BaseModalCoordinator<[String]> {
+final class RegexViewCoordinator: EmptyRouteModalCoordinator<[String]> {
     let regex: String?
     let regexes: [String]
 

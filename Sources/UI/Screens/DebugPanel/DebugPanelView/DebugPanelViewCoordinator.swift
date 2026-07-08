@@ -9,7 +9,7 @@ protocol DebugPanelViewCoordinatorProtocol: AnyObject {
     func dismiss()
 }
 
-final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelViewCoordinatorProtocol {
+final class DebugPanelViewCoordinator: BaseModalCoordinator<Void, DebugPanelViewRoute>, DebugPanelViewCoordinatorProtocol {
     let serviceLocator: ServiceLocator
 
     init(serviceLocator: ServiceLocator, viewController: UIViewController, onFinish: @escaping (Void?) -> Void) {
@@ -19,11 +19,11 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelVie
 
     #if DEBUG
     func showDebugDuplicationView() {
-        router.push(.debugDuplicationView)
+        navigationState.push(.debugDuplicationView)
     }
 
     func showDebugPerformanceView() {
-        router.push(.debugPerformanceView)
+        navigationState.push(.debugPerformanceView)
     }
     #endif
 
@@ -34,17 +34,15 @@ final class DebugPanelViewCoordinator: BaseModalCoordinator<Void>, DebugPanelVie
     }
 
     @ViewBuilder
-    private func destination(_ screen: Screen) -> some View {
-        switch screen {
+    private func destination(_ route: DebugPanelViewRoute) -> some View {
 #if DEBUG
+        switch route {
         case .debugPerformanceView:
             let viewModel = serviceLocator.make(factory: DebugPerformanceViewModel.init)
             DebugPerformanceView(viewModel: viewModel)
         case .debugDuplicationView:
             serviceLocator.make(factory: DebugDuplicationView.init)
-#endif
-        default:
-            UnexpectedScreen(screen)
         }
+#endif
     }
 }

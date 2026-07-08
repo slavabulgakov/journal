@@ -6,7 +6,7 @@ final class SettingsTabCoordinator {
     lazy var viewController: UIViewController = {
         let viewModel = SettingsScreenViewModel(coordinator: self)
         let settings = SettingsTabNavigationStack(
-            router: router,
+            navigationState: navigationState,
             coordinator: self,
             viewModel: viewModel,
             serviceLocator: serviceLocator
@@ -17,7 +17,7 @@ final class SettingsTabCoordinator {
     }()
     
     var childCoordinators = [AnyObject]()
-    private let router = Router()
+    private let navigationState = NavigationState<SettingsTabRoute>()
     private let serviceLocator: ServiceLocator
     weak var delegate: SettingsTabCoordinatorDelegate?
 
@@ -27,17 +27,17 @@ final class SettingsTabCoordinator {
 
     func navigateToStartScreen() {
         viewController.dismiss(animated: false)
-        router.reset(to: [])
+        navigationState.reset(to: [])
     }
 }
 
 extension SettingsTabCoordinator: SettingsScreenCoordinator {
     func showCustomFieldDefinitions() {
-        router.push(.customFieldDefinitions)
+        navigationState.push(.customFieldDefinitions)
     }
 
     func showCallerIDSettings() {
-        router.push(.callerIDSettings)
+        navigationState.push(.callerIDSettings)
     }
 
     func showImportContentView(_ externalContent: any ExternalContent) {
@@ -51,7 +51,7 @@ extension SettingsTabCoordinator: CustomFieldDefinitionsListViewCoordinator {
     }
     
     func show(_ customFieldDefinition: CustomFieldDefinition) {
-        router.push(.customFieldDefinition(.init(customFieldDefinition)))
+        navigationState.push(.customFieldDefinition(.init(customFieldDefinition)))
     }
 
     func showCustomFieldDefinitionsGallery() {

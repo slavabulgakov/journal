@@ -2,8 +2,13 @@ import SwiftUI
 
 @MainActor
 final class ImportContentNotePickerCoordinator {
+    enum Route: Hashable {
+        case notesList(EntityID<Folder>)
+        case allNotes
+        case notesFolder
+    }
     let serviceLocator: ServiceLocator
-    let router = Router()
+    let navigationState = NavigationState<Route>()
     private let onFinish: (PickedNote?) -> Void
     private weak var container: ImportContentContainer?
     private weak var notePickerViewController: UIViewController?
@@ -15,16 +20,14 @@ final class ImportContentNotePickerCoordinator {
     }
 
     @ViewBuilder
-    private func destination(screen: Screen) -> some View {
-        switch screen {
+    private func destination(_ route: Route) -> some View {
+        switch route {
         case .notesList(let entity):
             serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .folder(entity), self)
         case .allNotes:
             serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .allNotes, self)
         case .notesFolder:
             serviceLocator.make(factory: ImportContentNotePicker.NotesListScreen.init, parameters: .notes, self)
-        default:
-            UnexpectedScreen(screen)
         }
     }
 
@@ -37,8 +40,8 @@ final class ImportContentNotePickerCoordinator {
 
     private func makeNotePickerViewController() -> UIViewController {
         let view = serviceLocator.make(factory: ImportContentNotePicker.FoldersListScreen.init, parameters: self)
-        return router.makeViewController(content: view) { [weak self] screen in
-            self?.destination(screen: screen)
+        return NavigationStackView.makeViewController(navigationState, content: view) { [weak self] route in
+            self?.destination(route)
         }
     }
 
@@ -52,15 +55,15 @@ final class ImportContentNotePickerCoordinator {
 
 extension ImportContentNotePickerCoordinator {
     func showNotes(for folder: Folder) {
-        router.push(.notesList(.init(folder)))
+        navigationState.push(.notesList(.init(folder)))
     }
 
     func showAllNotes() {
-        router.push(.allNotes)
+        navigationState.push(.allNotes)
     }
 
     func showNotesFolder() {
-        router.push(.notesFolder)
+        navigationState.push(.notesFolder)
     }
 
     func select(_ note: EntityID<Note>) {

@@ -1,6 +1,6 @@
 import UIKit
 
-final class FieldActionViewCoordinator: BaseModalCoordinator<[CustomFieldDefinition.Action]> {
+final class FieldActionViewCoordinator: EmptyRouteModalCoordinator<[CustomFieldDefinition.Action]> {
     let action: CustomFieldDefinition.Action?
     let actions: [CustomFieldDefinition.Action]
 
