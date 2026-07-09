@@ -13,7 +13,7 @@ final class FieldActionViewModel: ObservableObject {
         }
     }
     @Published var isAlertShown = false
-    var isDoneButtonDisabled = true
+    var isDoneDisabled = true
     var navigationTitle: String {
         name.isEmpty ? "New Field Action" : name
     }
@@ -39,7 +39,10 @@ final class FieldActionViewModel: ObservableObject {
             index = i
             actions.removeAll(where: { $0.name == action.name })
         }
-        let action = CustomFieldDefinition.Action(name: name.trimmingCharacters(in: .whitespaces), urlTemplate: urlTemplate)
+        let action = CustomFieldDefinition.Action(
+            name: name.trimmingCharacters(in: .whitespaces),
+            urlTemplate: urlTemplate.trimmingCharacters(in: .whitespaces)
+        )
         if actions.contains(where: { $0.name == action.name }) {
             isAlertShown = true
             return
@@ -53,6 +56,7 @@ final class FieldActionViewModel: ObservableObject {
     }
 
     private func updateDoneButtonState() {
-        isDoneButtonDisabled = name.isEmpty || urlTemplate.isEmpty
+        isDoneDisabled = name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+        urlTemplate.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 }
