@@ -30,10 +30,12 @@ struct SettingsScreen: View {
     var body: some View {
         List {
             Section {
-                HStack {
-                    Button("Fields", action: coordinator.showCustomFieldDefinitions)
-                    Spacer()
-                    RowChevronRight()
+                Button(action: coordinator.showCustomFieldDefinitions) {
+                    HStack {
+                        Text("Fields")
+                        Spacer()
+                        RowChevronRight()
+                    }
                 }
                 Button(action: coordinator.showCallerIDSettings) {
                     HStack {
