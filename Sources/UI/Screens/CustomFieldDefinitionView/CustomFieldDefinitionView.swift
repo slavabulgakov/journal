@@ -16,18 +16,22 @@ struct CustomFieldDefinitionView: View {
                     TextInput("Name", text: $viewModel.name)
                 }
 
-                Section(content: {
+                Section(
+                    header: Text("Field actions"),
+                    footer: Text("The field actions list is displayed when the user taps a field in the note.")
+                ) {
                     ForEach(viewModel.actionListItems) { item in
                         makeRow(title: item.title, tap: item.tap, delete: item.delete)
                     }
                     if viewModel.isEditable {
                         Button("Add field action", systemImage: "plus", role: nil, action: viewModel.addAction)
                     }
-                }, header: {
-                    Text("Field actions")
-                })
+                }
 
-                Section("Regexes") {
+                Section(
+                    header: Text("Regular expressions"),
+                    footer: Text("Regular expression helps to identify the field in the text.")
+                ) {
                     ForEach(viewModel.regexListItems, id: \.self) { regex in
                         makeRow(title: regex, tap: {
                             viewModel.editRegex(regex)
@@ -36,11 +40,14 @@ struct CustomFieldDefinitionView: View {
                         })
                     }
                     if viewModel.isEditable {
-                        Button("Add regex", systemImage: "plus", role: nil, action: { viewModel.addRegex() })
+                        Button("Add regular expression", systemImage: "plus", role: nil, action: { viewModel.addRegex() })
                     }
                 }
 
-                Section("Select Keyboard Type for Each Field") {
+                Section(
+                    header: Text("Keyboard Type"),
+                    footer: Text("Each field attribute can have a different keyboard type.")
+                ) {
                     if viewModel.keyboardPickers.isEmpty {
                         Text("Fields were not found").foregroundStyle(.gray)
                     } else {
@@ -78,15 +85,18 @@ struct CustomFieldDefinitionView: View {
     }
 
     private func makeRow(title: String, tap: @escaping () -> Void, delete: @escaping () -> Void) -> some View {
-        Button(title, action: tap).swipeActions {
-            if viewModel.isEditable {
-                Button("delete", action: {
-                    withAnimation {
-                        delete()
-                    }
-                }).tint(.red)
+        Button(title, action: tap)
+            .swipeActions {
+                if viewModel.isEditable {
+                    Button("delete", action: {
+                        withAnimation {
+                            delete()
+                        }
+                    }).tint(.red)
+                }
             }
-        }
-        .disabled(!viewModel.isEditable)
+            .disabled(!viewModel.isEditable)
+            .lineLimit(2)
+            .foregroundStyle(Color(.label))
     }
 }
