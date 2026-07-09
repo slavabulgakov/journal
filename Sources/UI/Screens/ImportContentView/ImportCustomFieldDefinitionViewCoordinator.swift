@@ -18,20 +18,18 @@ final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionVie
     }()
     private weak var customFieldDefinitionViewController: UIViewController?
     private let externalContent: ExternalContent
-    private let contextProvider: ContextProvider
     private weak var container: ImportContentContainer?
 
-    init(_ container: ImportContentContainer, serviceLocator: ServiceLocator, externalContent: ExternalContent, contextProvider: ContextProvider) {
+    init(_ container: ImportContentContainer, serviceLocator: ServiceLocator, externalContent: ExternalContent) {
         self.container = container
         self.serviceLocator = serviceLocator
         self.externalContent = externalContent
-        self.contextProvider = contextProvider
     }
 
     private func makeCustomFieldDefinitionViewController() async throws(JournalError) -> UIViewController {
         let transferContainer = try await externalContent.load(FildRequest())
-        let viewContext = contextProvider.viewContext
-        let customFieldDefinition = CustomFieldDefinition.insert(transferContainer.content, into: viewContext)
+        let context = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+        let customFieldDefinition = CustomFieldDefinition.insert(transferContainer.content, into: context)
         let view = serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .import(.init(customFieldDefinition)), self)
         return UIHostingController(rootView: NavigationStack { view })
     }

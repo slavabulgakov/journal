@@ -61,12 +61,20 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
 
     init(mode: Mode, coordinator: CustomFieldDefinitionViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
         viewContext = contextProvider.viewContext
-        let customFieldDefinition = mode.customFieldDefinition?.object(from: viewContext)
-        let state = State(customFieldDefinition)
+        let state: State
+        switch mode {
+        case .add:
+            state = State(nil)
+        case .edit(let entityID):
+            let entity = entityID.object(from: viewContext)
+            state = State(entity)
+            self.entity = entity
+        case .import(let s):
+            state = s
+        }
         originalState = state
         currentState = originalState
         name = state.name
-        entity = customFieldDefinition
         self.coordinator = coordinator
         self.mode = mode
         super.init()
