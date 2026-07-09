@@ -33,8 +33,7 @@ struct SettingsScreen: View {
                 HStack {
                     Button("Fields", action: coordinator.showCustomFieldDefinitions)
                     Spacer()
-                    Image(systemName: "chevron.right")
-                        .foregroundStyle(Color(.secondaryLabel))
+                    RowChevronRight()
                 }
                 Button(action: coordinator.showCallerIDSettings) {
                     HStack {
@@ -42,8 +41,7 @@ struct SettingsScreen: View {
                         Spacer()
                         Text(viewModel.callerIDStatusTitle)
                             .foregroundStyle(.secondary)
-                        Image(systemName: "chevron.right")
-                            .foregroundStyle(Color(.secondaryLabel))
+                        RowChevronRight()
                     }
                 }
             }

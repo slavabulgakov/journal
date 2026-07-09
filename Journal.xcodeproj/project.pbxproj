@@ -69,6 +69,8 @@
 		DE0B81472B8A085E009D0030 /* Sequence+Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0B81462B8A085E009D0030 /* Sequence+Action.swift */; };
 		DE0EBC0C2FFFE11100768B01 /* ThreeLinesRowBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0EBC0B2FFFE11100768B01 /* ThreeLinesRowBlock.swift */; };
 		DE0EBC0D2FFFE11100768B01 /* ThreeLinesRowBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0EBC0B2FFFE11100768B01 /* ThreeLinesRowBlock.swift */; };
+		DE0EBC0F2FFFE48E00768B01 /* RowChevronRight.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0EBC0E2FFFE48E00768B01 /* RowChevronRight.swift */; };
+		DE0EBC102FFFE48E00768B01 /* RowChevronRight.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0EBC0E2FFFE48E00768B01 /* RowChevronRight.swift */; };
 		DE0F47F72EBD0EE500E6717E /* NavigationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0F47F62EBD0EE500E6717E /* NavigationState.swift */; };
 		DE0F47F82EBD0EE500E6717E /* NavigationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0F47F62EBD0EE500E6717E /* NavigationState.swift */; };
 		DE0F80F22EBA278F00B5A375 /* RootCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0F80F12EBA278F00B5A375 /* RootCoordinator.swift */; };
@@ -497,6 +499,7 @@
 		DE0B81442B8A07E6009D0030 /* KeyboardPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardPickerView.swift; sourceTree = "<group>"; };
 		DE0B81462B8A085E009D0030 /* Sequence+Action.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sequence+Action.swift"; sourceTree = "<group>"; };
 		DE0EBC0B2FFFE11100768B01 /* ThreeLinesRowBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreeLinesRowBlock.swift; sourceTree = "<group>"; };
+		DE0EBC0E2FFFE48E00768B01 /* RowChevronRight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RowChevronRight.swift; sourceTree = "<group>"; };
 		DE0F47F62EBD0EE500E6717E /* NavigationState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationState.swift; sourceTree = "<group>"; };
 		DE0F80F12EBA278F00B5A375 /* RootCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootCoordinator.swift; sourceTree = "<group>"; };
 		DE126DD72BE0D2D200EFE479 /* FolderSettingsViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSettingsViewCoordinator.swift; sourceTree = "<group>"; };
@@ -1382,6 +1385,7 @@
 		DEBAE6962C14E642008D89F0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				DE0EBC0E2FFFE48E00768B01 /* RowChevronRight.swift */,
 				DE0EBC0B2FFFE11100768B01 /* ThreeLinesRowBlock.swift */,
 				DEAA70122FFD45CB00C977E0 /* NavigationStackView.swift */,
 				DEAA700C2FFD2F7F00C977E0 /* BaseModalCoordinator */,
@@ -1912,6 +1916,7 @@
 				DE87E6262F8CEFD600F2FAC8 /* FeedbackScreen.swift in Sources */,
 				DE256EA02B4DBC31001344CD /* EntityListenersManager.swift in Sources */,
 				DE9930062FED405700B892B9 /* RecentAction.swift in Sources */,
+				DE0EBC102FFFE48E00768B01 /* RowChevronRight.swift in Sources */,
 				DE231FF42C24B81800CCF303 /* RegexViewModel.swift in Sources */,
 				DEA1B0023090AAA100000001 /* CXCallDirectoryManager+journal.swift in Sources */,
 				DEBD74812E1165190064A2E0 /* CustomFieldDefinitionViewModel+Mode.swift in Sources */,
@@ -2068,6 +2073,7 @@
 				DEF54F1C2FAB6D3F00BC292B /* KeyboardInputModifier.swift in Sources */,
 				DE64A9492C7790E000782906 /* DebugDuplicationListItemView.swift in Sources */,
 				DED3FC922D90748C0045E9CE /* TimestampManager.swift in Sources */,
+				DE0EBC0F2FFFE48E00768B01 /* RowChevronRight.swift in Sources */,
 				DEA2B6F92F975CC100146086 /* UIView+makeSnapshot.swift in Sources */,
 				DE79BD252C4BF8140008B98B /* JournalError.swift in Sources */,
 				DE25B9AA2D12B3A6004E244D /* NotesListItemView.swift in Sources */,

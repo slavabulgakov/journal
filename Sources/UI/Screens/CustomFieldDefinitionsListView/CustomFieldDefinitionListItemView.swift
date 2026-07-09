@@ -19,8 +19,7 @@ struct CustomFieldDefinitionListItemView: ListItemView {
                 detail: edited
             )
             Spacer()
-            Image(systemName: "chevron.right")
-                .foregroundStyle(Color(.secondaryLabel))
+            RowChevronRight()
         }
     }
 }
