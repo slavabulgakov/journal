@@ -4,7 +4,7 @@ import UIKit
 import Combine
 
 final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
-    @Published var isSaved = true
+    @Published var isSaveDisabled = true
     @Published var keyboardPickers = [KeyboardPickerViewModel]()
     @Published var currentState: State {
         didSet {
@@ -51,7 +51,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         let created = entity.created
         return "Last edited: \(edited, format: .full)\nCreated: \(created, format: .full)"
     }
-    var isCancelButtonShown: Bool { isModal || !isSaved }
+    var isCancelButtonShown: Bool { isModal || (mode.isEditable && currentState != originalState) }
     private let mode: Mode
     private weak var coordinator: CustomFieldDefinitionViewCoordinatorProtocol?
     private let viewContext: NSManagedObjectContext
@@ -180,7 +180,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     private func updateSavedState() {
-        isSaved = (currentState == originalState && mode.isEditable) || name.isEmpty
+        isSaveDisabled = (currentState == originalState && mode.isEditable) || name.isEmpty
     }
 
     func updated(_ entity: CustomFieldDefinition) {
