@@ -2,9 +2,18 @@ import Combine
 
 @MainActor
 final class FieldActionViewModel: ObservableObject {
-    @Published var name: String
-    @Published var urlTemplate: String
+    @Published var name: String {
+        didSet {
+            updateDoneButtonState()
+        }
+    }
+    @Published var urlTemplate: String {
+        didSet {
+            updateDoneButtonState()
+        }
+    }
     @Published var isAlertShown = false
+    var isDoneButtonDisabled = true
     var navigationTitle: String {
         name.isEmpty ? "New Field Action" : name
     }
@@ -41,5 +50,9 @@ final class FieldActionViewModel: ObservableObject {
 
     func cancel() {
         coordinator.dismiss()
+    }
+
+    private func updateDoneButtonState() {
+        isDoneButtonDisabled = name.isEmpty || urlTemplate.isEmpty
     }
 }
