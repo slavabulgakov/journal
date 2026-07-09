@@ -174,8 +174,8 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     func addAction() {
-        coordinator?.show(nil, actions: currentState.actions) {
-            self.currentState.actions = $0
+        coordinator?.show(nil, actions: currentState.actions) { [weak self] in
+            self?.currentState.actions = $0
         }
     }
 
