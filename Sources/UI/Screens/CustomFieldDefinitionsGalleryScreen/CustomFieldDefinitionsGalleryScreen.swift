@@ -13,6 +13,7 @@ struct CustomFieldDefinitionsGalleryScreen: View {
                     coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(link)]))
                 })
             }
+            .foregroundStyle(Color(.label))
             .toolbar(content: {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel", action: { dismiss() })

@@ -30,8 +30,9 @@ final class ImportCustomFieldDefinitionViewCoordinator: CustomFieldDefinitionVie
 
     private func makeCustomFieldDefinitionViewController() async throws(JournalError) -> UIViewController {
         let transferContainer = try await externalContent.load(FildRequest())
-        let viewContext = contextProvider.viewContext
-        let customFieldDefinition = CustomFieldDefinition.insert(transferContainer.content, into: viewContext)
+        let context = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+        context.parent = contextProvider.viewContext
+        let customFieldDefinition = CustomFieldDefinition.insert(transferContainer.content, into: context)
         let view = serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .import(.init(customFieldDefinition)), self)
         return UIHostingController(rootView: NavigationStack { view })
     }

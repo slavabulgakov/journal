@@ -30,16 +30,24 @@ struct SettingsScreen: View {
     var body: some View {
         List {
             Section {
-                Button("Fields", action: coordinator.showCustomFieldDefinitions)
+                Button(action: coordinator.showCustomFieldDefinitions) {
+                    HStack {
+                        Text("Fields")
+                        Spacer()
+                        RowChevronRight()
+                    }
+                }
                 Button(action: coordinator.showCallerIDSettings) {
                     HStack {
                         Text("Caller ID")
                         Spacer()
                         Text(viewModel.callerIDStatusTitle)
                             .foregroundStyle(.secondary)
+                        RowChevronRight()
                     }
                 }
             }
+            .foregroundStyle(Color(.label))
             Section {
                 Menu {
                     Section {

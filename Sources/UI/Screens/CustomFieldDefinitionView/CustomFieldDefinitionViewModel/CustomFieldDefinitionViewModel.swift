@@ -4,11 +4,12 @@ import UIKit
 import Combine
 
 final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
-    @Published var isSaved = true
+    @Published var isSaveDisabled = true
     @Published var keyboardPickers = [KeyboardPickerViewModel]()
     @Published var currentState: State {
         didSet {
             guard currentState != oldValue else { return }
+            name = currentState.name
             updateKeyboardPickers()
             updateSavedState()
         }
@@ -19,7 +20,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
                 id: action.name,
                 title: action.name,
                 tap: {
-                    self.coordinator.show(action, actions: self.currentState.actions) {
+                    self.coordinator?.show(action, actions: self.currentState.actions) {
                         self.currentState.actions = $0
                     }
                 },
@@ -31,11 +32,12 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
     var name: String {
         didSet {
-            currentState.name = name
+            guard currentState.name != trimmedName else { return }
+            currentState.name = trimmedName
         }
     }
     var navigationTitle: String {
-        name.isEmpty ? "New field" : name
+        trimmedName.isEmpty ? "New field" : trimmedName
     }
     var entity: CustomFieldDefinition?
     var isEditable: Bool { mode.isEditable }
@@ -49,21 +51,31 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         let created = entity.created
         return "Last edited: \(edited, format: .full)\nCreated: \(created, format: .full)"
     }
+    var isCancelButtonShown: Bool { isModal || (mode.isEditable && currentState != originalState) }
     private let mode: Mode
-    private let coordinator: CustomFieldDefinitionViewCoordinatorProtocol
+    private weak var coordinator: CustomFieldDefinitionViewCoordinatorProtocol?
     private let viewContext: NSManagedObjectContext
     private var cancellables = [AnyCancellable]()
     private var entityListenerCancellable: AnyCancellable?
     private var originalState: State
+    private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     init(mode: Mode, coordinator: CustomFieldDefinitionViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
         viewContext = contextProvider.viewContext
-        let customFieldDefinition = mode.customFieldDefinition?.object(from: viewContext)
-        let state = State(customFieldDefinition)
+        let state: State
+        switch mode {
+        case .add:
+            state = State(nil)
+        case .edit(let entityID):
+            let entity = entityID.object(from: viewContext)
+            state = State(entity)
+            self.entity = entity
+        case .import(let s):
+            state = s
+        }
         originalState = state
         currentState = originalState
         name = state.name
-        entity = customFieldDefinition
         self.coordinator = coordinator
         self.mode = mode
         super.init()
@@ -89,7 +101,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             let data = try JSONEncoder().journal.encode(transfer)
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.name).fild")
             try JournalError.wrap(data.write(to: url))
-            coordinator.shareFile(url)
+            coordinator?.shareFile(url)
         }
     }
 
@@ -97,7 +109,13 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         var keyboardPickers = [KeyboardPickerViewModel]()
         for variable in currentState.actions.variables {
             let keyboard = currentState.keyboards[variable]
-            let picker = self.keyboardPickers.first(where: { $0.variable == variable }) ?? KeyboardPickerViewModel(variable: variable, keyboard: keyboard ?? .default)
+            let picker: KeyboardPickerViewModel
+            if let p = self.keyboardPickers.first(where: { $0.variable == variable }) {
+                p.keyboard = keyboard ?? .default
+                picker = p
+            } else {
+                picker = KeyboardPickerViewModel(variable: variable, keyboard: keyboard ?? .default)
+            }
             keyboardPickers.append(picker)
         }
         keyboardPickers.sort(by: { $0.variable.compare($1.variable) == .orderedAscending })
@@ -108,10 +126,10 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
 
     func saveButtonTap() {
         run { () throws(JournalError) in
-            if name.isEmpty {
+            if trimmedName.isEmpty {
                 throw JournalError.unexpected(localizedDescription: "Name cannot be empty")
             }
-            if try hasCustomFieldDefinition(withName: name) {
+            if try hasCustomFieldDefinition(withName: trimmedName) {
                 throw JournalError.expected(localizedDescription: "Custom field definition with this name already exists. Please choose another one.")
             }
             let entity = updateEntity(by: currentState)
@@ -119,7 +137,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             originalState = currentState
             try viewContext.journal.save()
             updateSavedState()
-            coordinator.dismissAndReturn(entity)
+            coordinator?.dismissAndReturn(entity)
         }
     }
 
@@ -148,18 +166,22 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     func cancel() {
-        entityListenerCancellable?.cancel()
-        coordinator.dismiss()
+        if isModal {
+            entityListenerCancellable?.cancel()
+            coordinator?.dismiss()
+        } else {
+            currentState = originalState
+        }
     }
 
     func addAction() {
-        coordinator.show(nil, actions: currentState.actions) {
-            self.currentState.actions = $0
+        coordinator?.show(nil, actions: currentState.actions) { [weak self] in
+            self?.currentState.actions = $0
         }
     }
 
     private func updateSavedState() {
-        isSaved = (currentState == originalState && mode.isEditable) || name.isEmpty
+        isSaveDisabled = (currentState == originalState && mode.isEditable) || trimmedName.isEmpty
     }
 
     func updated(_ entity: CustomFieldDefinition) {
@@ -174,14 +196,14 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     func addRegex() {
-        coordinator.editRegex(nil, regexes: regexListItems) { [weak self] regexes in
+        coordinator?.editRegex(nil, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
             currentState.regexes = regexes
         }
     }
 
     func editRegex(_ regex: String) {
-        coordinator.editRegex(regex, regexes: regexListItems) { [weak self] regexes in
+        coordinator?.editRegex(regex, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
             currentState.regexes = regexes
         }

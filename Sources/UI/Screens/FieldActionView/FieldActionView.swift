@@ -18,6 +18,7 @@ struct FieldActionView: View {
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done", action: { viewModel.done() })
+                    .disabled(viewModel.isDoneDisabled)
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 Button("Cancel", action: { viewModel.cancel() })

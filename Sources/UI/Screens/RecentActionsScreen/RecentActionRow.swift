@@ -8,19 +8,11 @@ struct RecentActionRow: View {
     var body: some View {
         HStack(spacing: 12) {
             Button(action: onTap) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(item.actionTitle)
-                        .foregroundStyle(Color(.label))
-                        .font(.headline)
-                    Text(item.noteTitle)
-                        .foregroundStyle(Color(.secondaryLabel))
-                        .font(.subheadline)
-                        .lineLimit(1)
-                    Text(item.date)
-                        .foregroundStyle(Color(.secondaryLabel))
-                        .font(.caption)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                ThreeLinesRowBlock(
+                    title: item.actionTitle,
+                    subtitle: item.noteTitle,
+                    detail: item.date
+                )
             }
             Button(action: onInfoTap) {
                 Image(systemName: "info.circle")
