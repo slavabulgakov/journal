@@ -4,7 +4,6 @@ final class RegexViewModel: ObservableObject {
     @Published var regex: String {
         didSet {
             findMatches()
-            isDoneDisabled = regex.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
     }
     @Published var example: String = "" {
@@ -13,14 +12,15 @@ final class RegexViewModel: ObservableObject {
         }
     }
     @Published var isAlertShown = false
-    var isDoneDisabled = true
+    var isDoneDisabled: Bool { trimmedRegex.isEmpty }
     var exampleMatches: String = ""
     var alertMessage: String {
-        "The regex `\(regex)` already exists."
+        "The regex `\(trimmedRegex)` already exists."
     }
     private let coordinator: RegexViewCoordinator
     private let originalRegex: String?
     private let regexes: [String]
+    private var trimmedRegex: String { regex.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     init(regex: String?, regexes: [String], coordinator: RegexViewCoordinator) {
         self.regex = regex ?? ""
@@ -35,11 +35,11 @@ final class RegexViewModel: ObservableObject {
         if let originalRegex {
             regexes.removeAll(where: { $0 == originalRegex })
         }
-        guard !regexes.contains(where: { $0 == regex }) else {
+        guard !regexes.contains(where: { $0 == trimmedRegex }) else {
             isAlertShown = true
             return
         }
-        regexes.append(regex.trimmingCharacters(in: .whitespacesAndNewlines))
+        regexes.append(trimmedRegex)
         coordinator.dismissAndReturn(regexes)
     }
 
