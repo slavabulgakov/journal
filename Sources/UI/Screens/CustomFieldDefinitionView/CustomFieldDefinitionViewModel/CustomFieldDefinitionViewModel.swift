@@ -32,12 +32,12 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
     var name: String {
         didSet {
-            guard currentState.name != name else { return }
-            currentState.name = name
+            guard currentState.name != trimmedName else { return }
+            currentState.name = trimmedName
         }
     }
     var navigationTitle: String {
-        name.isEmpty ? "New field" : name
+        trimmedName.isEmpty ? "New field" : trimmedName
     }
     var entity: CustomFieldDefinition?
     var isEditable: Bool { mode.isEditable }
@@ -58,6 +58,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     private var cancellables = [AnyCancellable]()
     private var entityListenerCancellable: AnyCancellable?
     private var originalState: State
+    private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     init(mode: Mode, coordinator: CustomFieldDefinitionViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
         viewContext = contextProvider.viewContext
@@ -125,10 +126,10 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
 
     func saveButtonTap() {
         run { () throws(JournalError) in
-            if name.isEmpty {
+            if trimmedName.isEmpty {
                 throw JournalError.unexpected(localizedDescription: "Name cannot be empty")
             }
-            if try hasCustomFieldDefinition(withName: name) {
+            if try hasCustomFieldDefinition(withName: trimmedName) {
                 throw JournalError.expected(localizedDescription: "Custom field definition with this name already exists. Please choose another one.")
             }
             let entity = updateEntity(by: currentState)
@@ -180,7 +181,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     private func updateSavedState() {
-        isSaveDisabled = (currentState == originalState && mode.isEditable) || name.isEmpty
+        isSaveDisabled = (currentState == originalState && mode.isEditable) || trimmedName.isEmpty
     }
 
     func updated(_ entity: CustomFieldDefinition) {
