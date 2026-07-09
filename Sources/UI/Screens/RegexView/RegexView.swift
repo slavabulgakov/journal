@@ -15,6 +15,7 @@ struct RegexView: View {
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Done", action: { viewModel.done() })
+                    .disabled(viewModel.regex.isEmpty)
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 Button("Cancel", action: { viewModel.cancel() })
