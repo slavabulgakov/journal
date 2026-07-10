@@ -52,7 +52,8 @@ extension NoteViewModel {
             guard case .edit(let viewModel) = mode.value else {
                 throw JournalError.unexpected()
             }
-            try note.change(data: viewModel.output)
+            let fields = try Note.Fields(from: viewModel.output)
+            note.change(fields)
             try viewContext.journal.save()
             switchToView()
         }
@@ -66,12 +67,12 @@ extension NoteViewModel {
                 throw JournalError.unexpected()
             }
             viewModel.addTextField(text)
-            try saveOrRollback(data: viewModel.output)
+            try saveOrRollback(fields: viewModel.output)
         }
 
-        private func saveOrRollback(data: Data) throws(JournalError) {
+        private func saveOrRollback(fields: [Field]) throws(JournalError) {
             do {
-                try note.change(data: data)
+                try note.change(Note.Fields(from: fields))
                 try viewContext.journal.save()
             } catch {
                 viewContext.rollback()

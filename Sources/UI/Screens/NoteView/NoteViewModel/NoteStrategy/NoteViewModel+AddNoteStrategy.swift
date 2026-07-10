@@ -25,9 +25,10 @@ extension NoteViewModel {
                 throw JournalError.unexpected()
             }
 
+            let fields = try Note.Fields(from: viewModel.output)
             let note = Note.insert(into: viewContext, folder: folder)
             do throws(JournalError) {
-                try note.change(data: viewModel.output)
+                note.change(fields)
                 try viewContext.journal.saveOrRollback()
             } catch {
                 throw error

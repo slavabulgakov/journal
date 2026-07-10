@@ -24,10 +24,9 @@ extension NoteViewModel {
                 loadFields()
             }
         }
-        var output: Data {
+        var output: [Field] {
             get throws(JournalError) {
-                let fields = try fields.map(makeField)
-                return try JSONEncoder().journal.encode(fields)
+                try fields.map(makeField)
             }
         }
 
