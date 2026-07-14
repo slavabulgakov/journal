@@ -69,8 +69,7 @@ extension NoteViewModel {
         }
 
         private func makeNewNoteFields() throws(JournalError) -> [EditFieldViewModel] {
-            let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
-            let customFieldDefinitionFields = try viewContext.journal.fetch(fetchRequest)
+            let customFieldDefinitionFields = try fetchCustomFieldDefinitionsExcludingPhoneNumber()
                 .map { customFieldDefinition in
                     EditFieldViewModel(
                         kind: .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])),
@@ -79,7 +78,7 @@ extension NoteViewModel {
                         delegate: self
                     )
                 }
-            let fields = [
+            let staticFields = [
                 EditFieldViewModel(
                     kind: .text(.init(value: "")),
                     title: "Text",
@@ -98,7 +97,7 @@ extension NoteViewModel {
                     viewContext: viewContext,
                     delegate: self),
             ]
-            return fields + customFieldDefinitionFields
+            return staticFields + customFieldDefinitionFields
         }
 
         private func fetchKeys(for fields: [Field]) -> (customFieldDefinitionNames: Set<String>, attachments: Set<UUID>) {
@@ -171,10 +170,8 @@ extension NoteViewModel {
         func loadCustomFieldMenuCommands() {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
-                let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
-                menuCommands += try viewContext.journal.fetch(fetchRequest).compactMap({ customFieldDefinition in
-                    guard !customFieldDefinition.isPhoneNumber else { return nil }
-                    return makeAddFieldCommand(
+                menuCommands += try fetchCustomFieldDefinitionsExcludingPhoneNumber().map({ customFieldDefinition in
+                    makeAddFieldCommand(
                         id: "customFieldDefinition\(customFieldDefinition.id)",
                         name: customFieldDefinition.name,
                         makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) }
@@ -182,6 +179,15 @@ extension NoteViewModel {
                 })
                 areMenuCommandsLoaded = true
             }
+        }
+
+        private func fetchCustomFieldDefinitionsExcludingPhoneNumber() throws(JournalError) -> [CustomFieldDefinition] {
+            try viewContext
+                .journal
+                .fetch(CustomFieldDefinition.makeDefaultFetchRequest())
+                .compactMap {
+                    $0.isPhoneNumber ? nil : $0
+                }
         }
 
         private func makeAddFieldCommand(id: String, name: String, makeKind: @escaping (NSManagedObjectContext) -> EditFieldViewModel.Kind) -> MenuCommand {
