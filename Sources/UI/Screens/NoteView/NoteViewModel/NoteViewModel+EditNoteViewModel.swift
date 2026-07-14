@@ -36,7 +36,7 @@ extension NoteViewModel {
                 makeAddFieldCommand(
                     id: "phoneNumber",
                     name: "Phone number",
-                    makeKind: { _ in .phoneNumber(.init(value: "", keyboard: .phonePad)) }
+                    makeKind: { _ in .makePhoneNumberWithPhonePadKeyboard("") }
                 ),
                 makeAddFieldCommand(id: "attachment", name: "Attachment", makeKind: { .attachment(.init(context: $0, attachment: nil)) })
             ]
@@ -86,7 +86,7 @@ extension NoteViewModel {
                     delegate: self
                 ),
                 EditFieldViewModel(
-                    kind: .phoneNumber(.init(value: "")),
+                    kind: .makePhoneNumberWithPhonePadKeyboard(""),
                     title: "Phone number",
                     viewContext: viewContext,
                     delegate: self
@@ -135,7 +135,7 @@ extension NoteViewModel {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
             case .phoneNumber(let phoneNumber):
-                editFieldKind = .phoneNumber(.init(value: phoneNumber, keyboard: .phonePad))
+                editFieldKind = .makePhoneNumberWithPhonePadKeyboard(phoneNumber)
             case .customFieldDefinition(let name, let variableValues):
                 guard let customFieldDefinition = customFieldDefinitions[name.normalized] else {
                     editFieldKind = .unsupported
@@ -228,5 +228,11 @@ extension NoteViewModel {
 extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
     func delete(_ viewModel: EditFieldViewModel) {
         fields.removeAll(where: { $0.id == viewModel.id })
+    }
+}
+
+private extension EditFieldViewModel.Kind {
+    static func makePhoneNumberWithPhonePadKeyboard(_ phoneNumber: String) -> EditFieldViewModel.Kind {
+        .phoneNumber(.init(value: phoneNumber, keyboard: .phonePad))
     }
 }
