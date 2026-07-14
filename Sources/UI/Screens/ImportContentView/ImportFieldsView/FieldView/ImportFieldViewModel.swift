@@ -12,7 +12,7 @@ final class ImportFieldViewModel: ObservableObject {
     }
 
     var value: String {
-        guard !isEmpty else { return "Empty" }
+        guard !field.kind.isEmpty else { return "Empty" }
         switch field.kind {
         case .text(let text):
             return text
@@ -26,16 +26,6 @@ final class ImportFieldViewModel: ObservableObject {
         case .attachment(let attachment):
             return attachment?.fileName ?? ""
         case .unsupported: return "Unsupported"
-        }
-    }
-
-    var isEmpty: Bool {
-        switch field.kind {
-        case .text(let text): text.isEmpty
-        case .phoneNumber(let phoneNumber): phoneNumber.isEmpty
-        case .customFieldDefinition(_, let values): values.isEmpty
-        case .attachment(let attachment): attachment == nil
-        case .unsupported: false
         }
     }
 }

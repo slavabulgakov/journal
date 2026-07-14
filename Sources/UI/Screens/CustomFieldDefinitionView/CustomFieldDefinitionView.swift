@@ -30,7 +30,7 @@ struct CustomFieldDefinitionView: View {
 
                 Section(
                     header: Text("Regular expressions"),
-                    footer: Text("Regular expression helps to identify the field in the text.")
+                    footer: Text("The regular expression helps identify fields in imported text.")
                 ) {
                     ForEach(viewModel.regexListItems, id: \.self) { regex in
                         makeRow(title: regex, tap: {

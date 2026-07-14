@@ -28,7 +28,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         title = fields.first.kind.description
         content = makeContent(fields: fields.fullArray)
         edited = .now
-        let date = "\(edited.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year()))"
+        let date = edited.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year())
         if let secondField = fields.fullArray[safe: 1] {
             subtitle = "\(date) \(secondField.kind)"
         } else {
@@ -92,12 +92,13 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         var data: Data
 
         init(from fields: [Field]) throws(JournalError) {
-            guard let first = fields.first else {
-                throw .expected(localizedDescription: "There should be at least one field.")
+            let filledFields = fields.filter { !$0.kind.isEmpty }
+            guard let first = filledFields.first else {
+                throw .expected(localizedDescription: "There should be at least one field with a value.")
             }
             self.first = first
-            fullArray = fields
-            data = try JSONEncoder().journal.encode(fields)
+            fullArray = filledFields
+            data = try JSONEncoder().journal.encode(filledFields)
         }
     }
 }

@@ -39,11 +39,14 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private let viewContext: NSManagedObjectContext
     private var isEmpty: Bool {
         switch kind {
-        case .text(let text): text.isEmpty
-        case .phoneNumber(let phoneNumber, _): phoneNumber.isEmpty
-        case .customFieldDefinition(_, _, let values): values.isEmpty
-        case .attachment(let attachmentId, _): attachmentId == nil
-        case .unsupported: false
+        case .text(let text), .phoneNumber(let text, _):
+            text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .customFieldDefinition(_, _, let values):
+            values.values.filter({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }).isEmpty
+        case .attachment(let attachmentId, _):
+            attachmentId == nil
+        case .unsupported:
+            false
         }
     }
 
