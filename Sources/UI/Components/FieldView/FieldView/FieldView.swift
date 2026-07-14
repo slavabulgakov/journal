@@ -38,10 +38,11 @@ struct FieldView: View {
                             viewModel.execute(action)
                         }
                     }
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                        .frame(width: 40, height: 40, alignment: .center)
-                }
+} label: {
+    Image(systemName: "ellipsis.circle")
+        .frame(width: 40, height: 40, alignment: .center)
+        .accessibilityLabel("More actions")
+}
             }
         }
     }
