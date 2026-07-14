@@ -72,7 +72,8 @@ extension NoteViewModel {
 
         private func saveOrRollback(fields: [Field]) throws(JournalError) {
             do {
-                try note.change(Note.Fields(from: fields))
+                let fields = try Note.Fields(from: fields)
+                note.change(fields)
                 try viewContext.journal.save()
             } catch {
                 viewContext.rollback()
