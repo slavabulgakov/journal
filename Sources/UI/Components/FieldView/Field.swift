@@ -61,7 +61,7 @@ struct Field: Codable {
             case .text(let text), .phoneNumber(let text):
                 text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             case .customFieldDefinition(_, let values):
-                values.values.filter({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }).isEmpty
+                values.values.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
             case .attachment(let attachment):
                 attachment == nil
             case .unsupported:
