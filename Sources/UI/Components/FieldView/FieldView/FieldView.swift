@@ -17,8 +17,8 @@ struct FieldView: View {
     }
 
     struct RowContentView: View {
-        var viewModel: FieldViewModel
-        
+        @ObservedObject var viewModel: FieldViewModel
+
         var body: some View {
             HStack {
                 Button(action: viewModel.executeDefaultAction) {
@@ -32,17 +32,23 @@ struct FieldView: View {
                     }
                 }
                 Spacer()
-                Menu {
+                Button(action: {
+                    viewModel.showingOptions = true
+                }) {
+                    Image(systemName: "ellipsis.circle")
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("More actions")
+                .buttonStyle(.plain)
+                .confirmationDialog(viewModel.value, isPresented: $viewModel.showingOptions) {
                     ForEach(viewModel.actions, id: \.id) { action in
                         Button(action.title) {
                             viewModel.execute(action)
                         }
                     }
-} label: {
-    Image(systemName: "ellipsis.circle")
-        .frame(width: 40, height: 40, alignment: .center)
-        .accessibilityLabel("More actions")
-}
+                }
             }
         }
     }

@@ -1,6 +1,7 @@
 import CoreData
 
 final class FieldViewModel: BaseViewModel, Identifiable {
+    @Published var showingOptions = false
     @Published var isRunningDefaultAction: Bool = false
     var runningDefaultActionTitle: String = ""
     let id: UUID
@@ -30,7 +31,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
     var actions: [Action] {
-        run { () throws(JournalError) in
+        guard showingOptions else { return [] }
+        return run { () throws(JournalError) in
             try makeActions()
         } ?? []
     }
