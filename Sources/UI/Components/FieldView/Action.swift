@@ -70,3 +70,15 @@ struct AttachmentShowAction: Action {
         showFile(url)
     }
 }
+
+struct DecoratorAction: Action {
+    var action: Action
+    var id: String { action.id }
+    var title: String { action.title }
+    var handler: () -> Void
+
+    func execute() throws(JournalError) {
+        handler()
+        try action.execute()
+    }
+}

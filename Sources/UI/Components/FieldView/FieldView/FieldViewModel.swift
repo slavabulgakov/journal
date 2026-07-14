@@ -1,7 +1,8 @@
 import CoreData
 
 final class FieldViewModel: BaseViewModel, Identifiable {
-    @Published var showingOptions = false
+    @Published var isRunningDefaultAction: Bool = false
+    var runningDefaultActionTitle: String = ""
     let id: UUID
     var title: String
     var kind: Kind
@@ -29,9 +30,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
     var actions: [Action] {
-        guard showingOptions else { return [] }
-        return run { () throws(JournalError) in
-            try makeActions(for: kind)
+        run { () throws(JournalError) in
+            try makeActions()
         } ?? []
     }
     private let showFile: (URL) -> Void
@@ -59,23 +59,19 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.viewContext = viewContext
     }
 
-    private func makeActions(for kind: Kind) throws(JournalError) -> [Action] {
+    private func makeActions() throws(JournalError) -> [Action] {
         var actions = [Action]()
         switch kind {
-        case .text:
-            actions.append(CopyAction(value: value))
+        case .text, .attachment, .unsupported:
+            break
         case .phoneNumber(let phoneNumber, let customFieldDefinition):
             let variableValues = try customFieldDefinition.value?.phoneNumberVariableValues(phoneNumber) ?? [:]
             try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
-            actions.append(CopyAction(value: phoneNumber))
         case .customFieldDefinition(_, let customFieldDefinition, let variableValues):
             try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
-            actions.append(CopyAction(value: value))
-        case .attachment(_, let attachment):
-            if let attachment = try attachment.value {
-                actions.append(AttachmentShowAction(attachment, showFile: showFile))
-            }
-        case .unsupported: break
+        }
+        if let action = try makeDefaultAction() {
+            actions.append(action)
         }
         return actions
     }
@@ -94,6 +90,41 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             try action.execute()
             try saveRecentAction(action)
         }
+    }
+
+    func executeDefaultAction() {
+        run { () throws(JournalError) in
+            try makeDefaultAction()?.execute()
+        }
+    }
+
+    private func makeDefaultAction() throws(JournalError) -> Action? {
+        var action: Action?
+        switch kind {
+        case .text, .phoneNumber, .customFieldDefinition:
+            runningDefaultActionTitle = "Copied"
+            action = CopyAction(value: value)
+        case .attachment(_, let attachment):
+            if let attachment = try attachment.value {
+                runningDefaultActionTitle = "Showing..."
+                action = AttachmentShowAction(attachment, showFile: showFile)
+            }
+        case .unsupported:
+            break
+        }
+        if let action {
+            return DecoratorAction(action: action) { [weak self] in
+                guard let self else { return }
+                self.isRunningDefaultAction = true
+                Task {
+                    do {
+                        try await Task.sleep(nanoseconds: NSEC_PER_SEC)
+                    } catch {}
+                    self.isRunningDefaultAction = false
+                }
+            }
+        }
+        return nil
     }
 
     private func saveRecentAction(_ action: Action) throws(JournalError) {
