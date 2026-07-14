@@ -54,7 +54,7 @@ extension NoteViewModel {
         func loadFields() {
             run { () throws(JournalError) in
                 guard let input else {
-                    fields = []
+                    fields = try makeNewNoteFields()
                     return
                 }
                 let fields = try JSONDecoder().journal.decode([Field].self, from: input)
@@ -66,6 +66,39 @@ extension NoteViewModel {
                     return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
                 }
             }
+        }
+
+        private func makeNewNoteFields() throws(JournalError) -> [EditFieldViewModel] {
+            let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
+            let customFieldDefinitionFields = try viewContext.journal.fetch(fetchRequest)
+                .map { customFieldDefinition in
+                    EditFieldViewModel(
+                        kind: .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])),
+                        title: customFieldDefinition.name,
+                        viewContext: viewContext,
+                        delegate: self
+                    )
+                }
+            let fields = [
+                EditFieldViewModel(
+                    kind: .text(.init(value: "")),
+                    title: "Text",
+                    viewContext: viewContext,
+                    delegate: self
+                ),
+                EditFieldViewModel(
+                    kind: .phoneNumber(.init(value: "")),
+                    title: "Phone number",
+                    viewContext: viewContext,
+                    delegate: self
+                ),
+                EditFieldViewModel(
+                    kind: .attachment(.init(context: viewContext, attachment: nil)),
+                    title: "Attachment",
+                    viewContext: viewContext,
+                    delegate: self),
+            ]
+            return fields + customFieldDefinitionFields
         }
 
         private func fetchKeys(for fields: [Field]) -> (customFieldDefinitionNames: Set<String>, attachments: Set<UUID>) {
