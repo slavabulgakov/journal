@@ -42,7 +42,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .text(let text), .phoneNumber(let text, _):
             text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .customFieldDefinition(_, _, let values):
-            values.values.filter({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }).isEmpty
+            values.values.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         case .attachment(let attachmentId, _):
             attachmentId == nil
         case .unsupported:
