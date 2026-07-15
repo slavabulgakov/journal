@@ -51,15 +51,16 @@ struct AttachmentShowAction: Action {
     let id = "show"
     let title: String = "Show"
     var executingTitle = "Showing..."
-    private let attachment: Attachment
+    private let attachmentValueFetcher: ValueFetcher<Attachment?>
     private let showFile: (URL) -> Void
 
-    init(_ attachment: Attachment, showFile: @escaping (URL) -> Void) {
-        self.attachment = attachment
+    init(_ attachmentValueFetcher: ValueFetcher<Attachment?>, showFile: @escaping (URL) -> Void) {
+        self.attachmentValueFetcher = attachmentValueFetcher
         self.showFile = showFile
     }
     
     func execute() throws(JournalError) {
+        let attachment = try attachmentValueFetcher.value.unwrap()
         let directoryPath = NSTemporaryDirectory() + "\(attachment.id)/"
         let filePath = directoryPath + attachment.fileName
         let url = URL(fileURLWithPath: filePath)
@@ -79,11 +80,11 @@ struct DecoratorAction: Action {
     var action: Action
     var id: String { action.id }
     var title: String { action.title }
-    var handler: () -> Void
+    var preExecutionHandler: () -> Void
     var executingTitle: String { action.executingTitle }
 
     func execute() throws(JournalError) {
-        handler()
+        preExecutionHandler()
         try action.execute()
     }
 }

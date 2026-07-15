@@ -83,7 +83,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .customFieldDefinition(_, let customFieldDefinition, let variableValues):
             try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
         }
-        if let action = try makeDefaultAction() {
+        if let action = makeDefaultAction() {
             actions.append(action)
         }
         return actions
@@ -100,43 +100,42 @@ final class FieldViewModel: BaseViewModel, Identifiable {
 
     func execute(_ action: any Action) {
         run { () throws(JournalError) in
-            executingActionTitle = action.executingTitle
             try action.execute()
             try saveRecentAction(action)
         }
     }
 
     func executeDefaultAction() {
-        if let action = try? makeDefaultAction() {
+        if let action = makeDefaultAction() {
             execute(action)
         }
     }
 
-    private func makeDefaultAction() throws(JournalError) -> Action? {
-        var action: Action?
+    private func makeDefaultAction() -> Action? {
+        let action: Action
         switch kind {
         case .text, .phoneNumber, .customFieldDefinition:
             action = CopyAction(value: value)
         case .attachment(_, let attachment):
-            if let attachment = try attachment.value {
-                action = AttachmentShowAction(attachment, showFile: showFile)
-            }
+            action = AttachmentShowAction(attachment, showFile: showFile)
         case .unsupported:
-            break
+            return nil
         }
-        if let action {
-            return DecoratorAction(action: action) { [weak self] in
-                guard let self else { return }
-                self.isExecutingDefaultAction = true
-                Task {
-                    do {
-                        try await Task.sleep(nanoseconds: NSEC_PER_SEC)
-                    } catch {}
-                    self.isExecutingDefaultAction = false
-                }
-            }
+        return DecoratorAction(action: action) { [weak self] in
+            self?.prepareForDefaultActionExecution(for: action)
         }
-        return nil
+    }
+
+    private func prepareForDefaultActionExecution(for action: Action) {
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        executingActionTitle = action.executingTitle
+        isExecutingDefaultAction = true
+        Task {
+            do {
+                try await Task.sleep(nanoseconds: NSEC_PER_SEC)
+            } catch {}
+            isExecutingDefaultAction = false
+        }
     }
 
     private func saveRecentAction(_ action: Action) throws(JournalError) {
