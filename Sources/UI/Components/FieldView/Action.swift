@@ -3,6 +3,7 @@ import UIKit
 protocol Action {
     var id: String { get }
     var title: String { get }
+    var executingTitle: String { get }
     @MainActor
     func execute() throws(JournalError)
 }
@@ -10,6 +11,7 @@ protocol Action {
 struct CopyAction: Action {
     let id = "copy"
     let title: String = "Copy"
+    var executingTitle = "Copied"
     private let value: String
     
     init(value: String) {
@@ -24,6 +26,7 @@ struct CopyAction: Action {
 struct CustomAction: Action {
     var id: String { "custom-action-\(action.name)" }
     let title: String
+    var executingTitle = ""
     private let action: CustomFieldDefinition.Action
     private let variableValues: [String: String]
 
@@ -47,6 +50,7 @@ struct CustomAction: Action {
 struct AttachmentShowAction: Action {
     let id = "show"
     let title: String = "Show"
+    var executingTitle = "Showing..."
     private let attachment: Attachment
     private let showFile: (URL) -> Void
 
@@ -76,6 +80,7 @@ struct DecoratorAction: Action {
     var id: String { action.id }
     var title: String { action.title }
     var handler: () -> Void
+    var executingTitle: String { action.executingTitle }
 
     func execute() throws(JournalError) {
         handler()

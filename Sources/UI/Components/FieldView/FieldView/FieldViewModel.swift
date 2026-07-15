@@ -1,12 +1,19 @@
 import CoreData
+import SwiftUI
 
 final class FieldViewModel: BaseViewModel, Identifiable {
     @Published var showingOptions = false
-    @Published var isRunningDefaultAction: Bool = false
-    var runningDefaultActionTitle: String = ""
+    @Published var isExecutingDefaultAction: Bool = false
     let id: UUID
     var title: String
     var kind: Kind
+    var headline: String { isExecutingDefaultAction ? executingActionTitle : value }
+    var headlineColor: Color { isExecutingDefaultAction ? .white : Color(.label) }
+    var backgroundColor: Color? { isExecutingDefaultAction ? .indigo : nil }
+    var titleColor: Color { isExecutingDefaultAction ? .white : .secondary }
+    var actionsButtonColor: Color { isExecutingDefaultAction ? .white : .secondary }
+    private var executingActionTitle = ""
+
     var value: String {
         guard !isEmpty else { return "Empty" }
         switch kind {
@@ -24,21 +31,25 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .unsupported: return "Unsupported"
         }
     }
+
     var isDisabled: Bool {
         switch kind {
         case .text, .phoneNumber, .customFieldDefinition, .attachment: isEmpty
         case .unsupported: true
         }
     }
+
     var actions: [Action] {
         guard showingOptions else { return [] }
         return run { () throws(JournalError) in
             try makeActions()
         } ?? []
     }
+
     private let showFile: (URL) -> Void
     private let note: Note
     private let viewContext: NSManagedObjectContext
+
     private var isEmpty: Bool {
         switch kind {
         case .text(let text), .phoneNumber(let text, _):
@@ -89,14 +100,15 @@ final class FieldViewModel: BaseViewModel, Identifiable {
 
     func execute(_ action: any Action) {
         run { () throws(JournalError) in
+            executingActionTitle = action.executingTitle
             try action.execute()
             try saveRecentAction(action)
         }
     }
 
     func executeDefaultAction() {
-        run { () throws(JournalError) in
-            try makeDefaultAction()?.execute()
+        if let action = try? makeDefaultAction() {
+            execute(action)
         }
     }
 
@@ -104,11 +116,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         var action: Action?
         switch kind {
         case .text, .phoneNumber, .customFieldDefinition:
-            runningDefaultActionTitle = "Copied"
             action = CopyAction(value: value)
         case .attachment(_, let attachment):
             if let attachment = try attachment.value {
-                runningDefaultActionTitle = "Showing..."
                 action = AttachmentShowAction(attachment, showFile: showFile)
             }
         case .unsupported:
@@ -117,12 +127,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         if let action {
             return DecoratorAction(action: action) { [weak self] in
                 guard let self else { return }
-                self.isRunningDefaultAction = true
+                self.isExecutingDefaultAction = true
                 Task {
                     do {
                         try await Task.sleep(nanoseconds: NSEC_PER_SEC)
                     } catch {}
-                    self.isRunningDefaultAction = false
+                    self.isExecutingDefaultAction = false
                 }
             }
         }

@@ -5,30 +5,16 @@ struct FieldView: View {
 
     var body: some View {
         Group {
-            if viewModel.isRunningDefaultAction {
-                RunningRowContentView(viewModel: viewModel)
-            } else {
-                RowContentView(viewModel: viewModel)
-            }
-        }
-        .disabled(viewModel.isDisabled)
-        .listRowBackground(viewModel.isRunningDefaultAction ? Color.indigo : nil)
-        .errorAlert(error: $viewModel.error)
-    }
-
-    struct RowContentView: View {
-        @ObservedObject var viewModel: FieldViewModel
-
-        var body: some View {
             HStack {
                 Button(action: viewModel.executeDefaultAction) {
                     VStack(alignment: .leading) {
-                        Text(viewModel.value)
-                            .foregroundStyle(Color(.label))
-                            .font(.headline)
                         Text(viewModel.title)
-                            .foregroundStyle(Color(.secondaryLabel))
+                            .foregroundStyle(viewModel.titleColor)
                             .font(.subheadline)
+                        Text(viewModel.headline)
+                            .foregroundStyle(viewModel.headlineColor)
+                            .font(.headline)
+                            .lineLimit(1)
                     }
                 }
                 Spacer()
@@ -37,7 +23,7 @@ struct FieldView: View {
                 }) {
                     Image(systemName: "ellipsis.circle")
                         .font(.title3)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(viewModel.actionsButtonColor)
                         .frame(width: 44, height: 44)
                 }
                 .accessibilityLabel("More actions")
@@ -51,20 +37,8 @@ struct FieldView: View {
                 }
             }
         }
-    }
-
-    struct RunningRowContentView: View {
-        var viewModel: FieldViewModel
-
-        var body: some View {
-            VStack(alignment: .leading) {
-                Text(viewModel.value)
-                    .foregroundStyle(Color(.white))
-                    .font(.headline)
-                Text(viewModel.runningDefaultActionTitle)
-                    .foregroundStyle(Color(.white))
-                    .font(.subheadline)
-            }
-        }
+        .disabled(viewModel.isDisabled)
+        .listRowBackground(viewModel.backgroundColor)
+        .errorAlert(error: $viewModel.error)
     }
 }
