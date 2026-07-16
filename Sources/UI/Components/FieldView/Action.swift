@@ -3,6 +3,7 @@ import UIKit
 protocol Action {
     var id: String { get }
     var title: String { get }
+    var executingTitle: String { get }
     @MainActor
     func execute() throws(JournalError)
 }
@@ -10,6 +11,7 @@ protocol Action {
 struct CopyAction: Action {
     let id = "copy"
     let title: String = "Copy"
+    var executingTitle = "Copied"
     private let value: String
     
     init(value: String) {
@@ -24,6 +26,7 @@ struct CopyAction: Action {
 struct CustomAction: Action {
     var id: String { "custom-action-\(action.name)" }
     let title: String
+    var executingTitle = ""
     private let action: CustomFieldDefinition.Action
     private let variableValues: [String: String]
 
@@ -47,15 +50,17 @@ struct CustomAction: Action {
 struct AttachmentShowAction: Action {
     let id = "show"
     let title: String = "Show"
-    private let attachment: Attachment
+    var executingTitle = "Showing..."
+    private let attachmentValueFetcher: ValueFetcher<Attachment?>
     private let showFile: (URL) -> Void
 
-    init(_ attachment: Attachment, showFile: @escaping (URL) -> Void) {
-        self.attachment = attachment
+    init(_ attachmentValueFetcher: ValueFetcher<Attachment?>, showFile: @escaping (URL) -> Void) {
+        self.attachmentValueFetcher = attachmentValueFetcher
         self.showFile = showFile
     }
     
     func execute() throws(JournalError) {
+        let attachment = try attachmentValueFetcher.value.unwrap()
         let directoryPath = NSTemporaryDirectory() + "\(attachment.id)/"
         let filePath = directoryPath + attachment.fileName
         let url = URL(fileURLWithPath: filePath)
@@ -68,5 +73,18 @@ struct AttachmentShowAction: Action {
             }
         }
         showFile(url)
+    }
+}
+
+struct DecoratorAction: Action {
+    var action: Action
+    var id: String { action.id }
+    var title: String { action.title }
+    var preExecutionHandler: () -> Void
+    var executingTitle: String { action.executingTitle }
+
+    func execute() throws(JournalError) {
+        preExecutionHandler()
+        try action.execute()
     }
 }

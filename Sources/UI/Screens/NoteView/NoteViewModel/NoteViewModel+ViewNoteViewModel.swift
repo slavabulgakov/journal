@@ -13,10 +13,9 @@ extension NoteViewModel {
         var datesText: LocalizedStringKey {
             "Last edited: \(edited, format: .full)\nCreated: \(created, format: .full)"
         }
-        var output: Data {
+        var output: [Field] {
             get throws(JournalError) {
-                let fields = try fields.map(makeField)
-                return try JSONEncoder().journal.encode(fields)
+                try fields.map(makeField)
             }
         }
         private var created: Date

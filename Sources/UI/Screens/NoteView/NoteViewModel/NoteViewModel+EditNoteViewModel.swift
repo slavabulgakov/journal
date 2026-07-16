@@ -24,10 +24,9 @@ extension NoteViewModel {
                 loadFields()
             }
         }
-        var output: Data {
+        var output: [Field] {
             get throws(JournalError) {
-                let fields = try fields.map(makeField)
-                return try JSONEncoder().journal.encode(fields)
+                try fields.filter({ !$0.isEmpty }).map(makeField)
             }
         }
 
@@ -37,7 +36,7 @@ extension NoteViewModel {
                 makeAddFieldCommand(
                     id: "phoneNumber",
                     name: "Phone number",
-                    makeKind: { _ in .phoneNumber(.init(value: "", keyboard: .phonePad)) }
+                    makeKind: { _ in .makePhoneNumberWithPhonePadKeyboard("") }
                 ),
                 makeAddFieldCommand(id: "attachment", name: "Attachment", makeKind: { .attachment(.init(context: $0, attachment: nil)) })
             ]
@@ -55,7 +54,7 @@ extension NoteViewModel {
         func loadFields() {
             run { () throws(JournalError) in
                 guard let input else {
-                    fields = []
+                    fields = try makeNewNoteFields()
                     return
                 }
                 let fields = try JSONDecoder().journal.decode([Field].self, from: input)
@@ -67,6 +66,38 @@ extension NoteViewModel {
                     return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
                 }
             }
+        }
+
+        private func makeNewNoteFields() throws(JournalError) -> [EditFieldViewModel] {
+            let customFieldDefinitionFields = try fetchCustomFieldDefinitionsExcludingPhoneNumber()
+                .map { customFieldDefinition in
+                    EditFieldViewModel(
+                        kind: .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])),
+                        title: customFieldDefinition.name,
+                        viewContext: viewContext,
+                        delegate: self
+                    )
+                }
+            let staticFields = [
+                EditFieldViewModel(
+                    kind: .text(.init(value: "")),
+                    title: "Text",
+                    viewContext: viewContext,
+                    delegate: self
+                ),
+                EditFieldViewModel(
+                    kind: .makePhoneNumberWithPhonePadKeyboard(""),
+                    title: "Phone number",
+                    viewContext: viewContext,
+                    delegate: self
+                ),
+                EditFieldViewModel(
+                    kind: .attachment(.init(context: viewContext, attachment: nil)),
+                    title: "Attachment",
+                    viewContext: viewContext,
+                    delegate: self),
+            ]
+            return staticFields + customFieldDefinitionFields
         }
 
         private func fetchKeys(for fields: [Field]) -> (customFieldDefinitionNames: Set<String>, attachments: Set<UUID>) {
@@ -104,7 +135,7 @@ extension NoteViewModel {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
             case .phoneNumber(let phoneNumber):
-                editFieldKind = .phoneNumber(.init(value: phoneNumber, keyboard: .phonePad))
+                editFieldKind = .makePhoneNumberWithPhonePadKeyboard(phoneNumber)
             case .customFieldDefinition(let name, let variableValues):
                 guard let customFieldDefinition = customFieldDefinitions[name.normalized] else {
                     editFieldKind = .unsupported
@@ -139,10 +170,8 @@ extension NoteViewModel {
         func loadCustomFieldMenuCommands() {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
-                let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest()
-                menuCommands += try viewContext.journal.fetch(fetchRequest).compactMap({ customFieldDefinition in
-                    guard !customFieldDefinition.isPhoneNumber else { return nil }
-                    return makeAddFieldCommand(
+                menuCommands += try fetchCustomFieldDefinitionsExcludingPhoneNumber().map({ customFieldDefinition in
+                    makeAddFieldCommand(
                         id: "customFieldDefinition\(customFieldDefinition.id)",
                         name: customFieldDefinition.name,
                         makeKind: { _ in .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])) }
@@ -150,6 +179,15 @@ extension NoteViewModel {
                 })
                 areMenuCommandsLoaded = true
             }
+        }
+
+        private func fetchCustomFieldDefinitionsExcludingPhoneNumber() throws(JournalError) -> [CustomFieldDefinition] {
+            try viewContext
+                .journal
+                .fetch(CustomFieldDefinition.makeDefaultFetchRequest())
+                .compactMap {
+                    $0.isPhoneNumber ? nil : $0
+                }
         }
 
         private func makeAddFieldCommand(id: String, name: String, makeKind: @escaping (NSManagedObjectContext) -> EditFieldViewModel.Kind) -> MenuCommand {
@@ -190,5 +228,11 @@ extension NoteViewModel {
 extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
     func delete(_ viewModel: EditFieldViewModel) {
         fields.removeAll(where: { $0.id == viewModel.id })
+    }
+}
+
+private extension EditFieldViewModel.Kind {
+    static func makePhoneNumberWithPhonePadKeyboard(_ phoneNumber: String) -> EditFieldViewModel.Kind {
+        .phoneNumber(.init(value: phoneNumber, keyboard: .phonePad))
     }
 }

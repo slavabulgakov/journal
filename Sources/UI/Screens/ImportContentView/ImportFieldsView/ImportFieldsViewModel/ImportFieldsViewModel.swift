@@ -146,24 +146,29 @@ final class ImportFieldsViewModel: BaseViewModel {
     func save() {
         resolveLinksTask?.cancel()
         run { () throws(JournalError) in
-            let note: Note
             let existingFields: [Field]
             switch pickedNote {
             case .note(let pickedNote):
-                note = pickedNote.object(from: viewContext)
+                let note = pickedNote.object(from: viewContext)
                 existingFields = try JSONDecoder().journal.decode([Field].self, from: note.data)
-            case .newNoteIn(let folder):
-                let folder = folder.object(from: viewContext)
-                note = Note.insert(into: viewContext, folder: folder)
-                existingFields = []
-            case nil:
-                note = Note.insert(into: viewContext, folder: nil)
+            case .newNoteIn, nil:
                 existingFields = []
             }
             let selectedFields = fieldViewModels.filter(\.selected).map(\.field)
-            let allFields = existingFields + selectedFields
-            let data = try JSONEncoder().journal.encode(allFields)
-            try note.change(data: data)
+            let allFields = try Note.Fields(from: existingFields + selectedFields)
+
+            let note: Note
+            switch pickedNote {
+            case .note(let pickedNote):
+                note = pickedNote.object(from: viewContext)
+            case .newNoteIn(let folder):
+                let folder = folder.object(from: viewContext)
+                note = Note.insert(into: viewContext, folder: folder)
+            case nil:
+                note = Note.insert(into: viewContext, folder: nil)
+            }
+
+            note.change(allFields)
             try viewContext.journal.saveOrRollback()
             coordinator?.completeSharing()
             if openInApp {

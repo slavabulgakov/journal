@@ -25,13 +25,15 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             persistentContainer: persistentContainer
         )
         .toolbar(content: {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                if let folder = content.folder {
-                    Menu("More", systemImage: "ellipsis") {
-                        makeAddButton()
-                        makeEditButton(folder)
-                    }
-                } else {
+            if let folder = content.folder {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    makeEditButton(folder)
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    makeAddButton()
+                }
+            } else {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     makeAddButton()
                 }
             }

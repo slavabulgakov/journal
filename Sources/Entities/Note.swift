@@ -23,17 +23,13 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
-    func change(data: Data) throws(JournalError) {
-        self.data = data
-        let fields = try JSONDecoder().journal.decode([Field].self, from: data)
-        guard let firstField = fields.first else {
-            throw .expected(localizedDescription: "There should be at least one field.")
-        }
-        title = firstField.kind.description
-        content = makeContent(fields: fields)
+    func change(_ fields: Fields) {
+        data = fields.data
+        title = fields.first.kind.description
+        content = makeContent(fields: fields.fullArray)
         edited = .now
-        let date = "\(edited.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year()))"
-        if let secondField = fields[safe: 1] {
+        let date = edited.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year())
+        if let secondField = fields.fullArray[safe: 1] {
             subtitle = "\(date) \(secondField.kind)"
         } else {
             subtitle = "\(date) No additional fields"
@@ -88,6 +84,22 @@ final class Note: NSManagedObject, Managed, Duplicatable {
 
     func changeFolder(to folder: Folder?) {
         self.folder = folder
+    }
+
+    struct Fields {
+        let first: Field
+        let fullArray: [Field]
+        let data: Data
+
+        init(from fields: [Field]) throws(JournalError) {
+            let filledFields = fields.filter { !$0.kind.isEmpty }
+            guard let first = filledFields.first else {
+                throw .expected(localizedDescription: "Cannot save an empty note. Please fill at least one field.")
+            }
+            self.first = first
+            fullArray = filledFields
+            data = try JSONEncoder().journal.encode(filledFields)
+        }
     }
 }
 
