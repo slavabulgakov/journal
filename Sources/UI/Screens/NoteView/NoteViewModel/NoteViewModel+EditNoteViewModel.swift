@@ -26,7 +26,7 @@ extension NoteViewModel {
         }
         var output: [Field] {
             get throws(JournalError) {
-                try fields.map(makeField)
+                try fields.filter({ !$0.isEmpty }).map(makeField)
             }
         }
 

@@ -43,4 +43,17 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         }
         delegate?.delete(self)
     }
+
+    var isEmpty: Bool {
+        switch kind {
+        case .text(let viewModel), .phoneNumber(let viewModel):
+            viewModel.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        case .customFieldDefinition(let customFieldDefinitionValue):
+            customFieldDefinitionValue.values.allSatisfy { $0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        case .attachment(let attachment):
+            attachment.value == nil
+        case .unsupported:
+            false
+        }
+    }
 }
