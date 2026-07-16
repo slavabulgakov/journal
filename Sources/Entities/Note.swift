@@ -87,9 +87,9 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     }
 
     struct Fields {
-        var first: Field
-        var fullArray: [Field]
-        var data: Data
+        let first: Field
+        let fullArray: [Field]
+        let data: Data
 
         init(from fields: [Field]) throws(JournalError) {
             let filledFields = fields.filter { !$0.kind.isEmpty }
