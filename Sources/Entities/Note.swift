@@ -94,7 +94,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         init(from fields: [Field]) throws(JournalError) {
             let filledFields = fields.filter { !$0.kind.isEmpty }
             guard let first = filledFields.first else {
-                throw .expected(localizedDescription: "There should be at least one field with a value.")
+                throw .expected(localizedDescription: "Cannot save an empty note. Please fill at least one field.")
             }
             self.first = first
             fullArray = filledFields
