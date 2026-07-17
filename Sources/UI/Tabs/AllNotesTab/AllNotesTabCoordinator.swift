@@ -32,14 +32,27 @@ final class AllNotesTabCoordinator: NSObject {
 
 extension AllNotesTabCoordinator: UITabBarControllerDelegate {
     func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
-        guard
-            viewController === self.viewController,
-            tabBarController.selectedViewController === viewController
-        else {
-            return true
+        guard tabBarController.selectedViewController === viewController else { return true }
+        if viewController === self.viewController, navigationState.path.count == 0 {
+            navigateToStartScreen()
+        } else {
+            findCollectionView(in: viewController.view)?
+                .scrollToItem(at: .init(item: 0, section: 0), at: .bottom, animated: true)
         }
-        navigateToStartScreen()
         return false
+    }
+
+    private func findCollectionView(in view: UIView) -> UICollectionView? {
+        if let collectionView = view as? UICollectionView {
+            return collectionView
+        } else {
+            for subview in view.subviews {
+                if let collectionView = findCollectionView(in: subview) {
+                    return collectionView
+                }
+            }
+            return nil
+        }
     }
 }
 
