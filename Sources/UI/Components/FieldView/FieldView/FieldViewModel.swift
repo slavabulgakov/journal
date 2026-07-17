@@ -65,6 +65,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.viewContext = viewContext
     }
 
+    func loadActions() {
+        run { () throws(JournalError) in
+            actions = try makeActions()
+        }
+    }
+
     private func makeActions() throws(JournalError) -> [Action] {
         var actions = [Action]()
         switch kind {
@@ -141,11 +147,5 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             note: note,
             noteTitle: note.title
         )
-    }
-
-    func loadActions() {
-        run { () throws(JournalError) in
-            actions = try makeActions()
-        }
     }
 }

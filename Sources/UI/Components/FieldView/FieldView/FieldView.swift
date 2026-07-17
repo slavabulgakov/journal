@@ -23,6 +23,9 @@ struct FieldView: View {
                         .onAppear(perform: viewModel.loadActions)
                 } else {
                     ForEach(viewModel.actions, id: \.id) { action in
+                        if viewModel.actions.last?.id == action.id {
+                            Divider()
+                        }
                         Button(action.title) {
                             viewModel.execute(action)
                         }
