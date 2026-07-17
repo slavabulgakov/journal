@@ -17,23 +17,27 @@ struct FieldView: View {
                 }
             }
             Spacer()
-            Button(action: {
-                viewModel.showingOptions = true
-            }) {
+            Menu {
+                if viewModel.actions.isEmpty {
+                    Text("Loading...")
+                        .onAppear(perform: viewModel.loadActions)
+                } else {
+                    ForEach(viewModel.actions, id: \.id) { action in
+                        if viewModel.actions.count > 1, viewModel.actions.last?.id == action.id {
+                            Divider()
+                        }
+                        Button(action.title) {
+                            viewModel.execute(action)
+                        }
+                    }
+                }
+            } label: {
                 Image(systemName: "ellipsis.circle")
                     .font(.title3)
                     .foregroundStyle(viewModel.actionsButtonColor)
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel("More actions")
-            .buttonStyle(.plain)
-            .confirmationDialog(viewModel.value, isPresented: $viewModel.showingOptions) {
-                ForEach(viewModel.actions, id: \.id) { action in
-                    Button(action.title) {
-                        viewModel.execute(action)
-                    }
-                }
-            }
         }
         .disabled(viewModel.isDisabled)
         .listRowBackground(viewModel.backgroundColor)

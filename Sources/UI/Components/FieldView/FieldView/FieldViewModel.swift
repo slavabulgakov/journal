@@ -2,7 +2,7 @@ import CoreData
 import SwiftUI
 
 final class FieldViewModel: BaseViewModel, Identifiable {
-    @Published var showingOptions = false
+    @Published var actions = [Action]()
     @Published var isExecutingDefaultAction: Bool = false
     let id: UUID
     var title: String
@@ -39,13 +39,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
-    var actions: [Action] {
-        guard showingOptions else { return [] }
-        return run { () throws(JournalError) in
-            try makeActions()
-        } ?? []
-    }
-
     private let showFile: (URL) -> Void
     private let note: Note
     private let viewContext: NSManagedObjectContext
@@ -70,6 +63,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         self.note = note
         kind = Kind(field.kind, viewContext: viewContext)
         self.viewContext = viewContext
+    }
+
+    func loadActions() {
+        run { () throws(JournalError) in
+            actions = try makeActions()
+        }
     }
 
     private func makeActions() throws(JournalError) -> [Action] {

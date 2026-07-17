@@ -54,7 +54,7 @@ extension NoteViewModel {
         func loadFields() {
             run { () throws(JournalError) in
                 guard let input else {
-                    fields = try makeNewNoteFields()
+                    fields = makeNewNoteFields()
                     return
                 }
                 let fields = try JSONDecoder().journal.decode([Field].self, from: input)
@@ -68,36 +68,15 @@ extension NoteViewModel {
             }
         }
 
-        private func makeNewNoteFields() throws(JournalError) -> [EditFieldViewModel] {
-            let customFieldDefinitionFields = try fetchCustomFieldDefinitionsExcludingPhoneNumber()
-                .map { customFieldDefinition in
-                    EditFieldViewModel(
-                        kind: .customFieldDefinition(.init(customFieldDefinition: customFieldDefinition, values: [])),
-                        title: customFieldDefinition.name,
-                        viewContext: viewContext,
-                        delegate: self
-                    )
-                }
-            let staticFields = [
+        private func makeNewNoteFields() -> [EditFieldViewModel] {
+            [
                 EditFieldViewModel(
                     kind: .text(.init(value: "")),
                     title: "Text",
                     viewContext: viewContext,
                     delegate: self
-                ),
-                EditFieldViewModel(
-                    kind: .makePhoneNumberWithPhonePadKeyboard(""),
-                    title: "Phone number",
-                    viewContext: viewContext,
-                    delegate: self
-                ),
-                EditFieldViewModel(
-                    kind: .attachment(.init(context: viewContext, attachment: nil)),
-                    title: "Attachment",
-                    viewContext: viewContext,
-                    delegate: self),
+                )
             ]
-            return staticFields + customFieldDefinitionFields
         }
 
         private func fetchKeys(for fields: [Field]) -> (customFieldDefinitionNames: Set<String>, attachments: Set<UUID>) {

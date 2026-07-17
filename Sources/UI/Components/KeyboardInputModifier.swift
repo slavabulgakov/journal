@@ -76,6 +76,7 @@ private struct UnderlyingDynamicTextEditor: UIViewRepresentable {
         textView.font = UIFont.preferredFont(forTextStyle: .subheadline)
         textView.delegate = context.coordinator
         textView.accessibilityLabel = "Add text field"
+        textView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
         let placeholderLabel = makePlaceholderLabel(textView.font)
         textView.addSubview(placeholderLabel)
