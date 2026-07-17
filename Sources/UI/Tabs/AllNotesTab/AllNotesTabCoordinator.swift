@@ -35,9 +35,8 @@ extension AllNotesTabCoordinator: UITabBarControllerDelegate {
         guard tabBarController.selectedViewController === viewController else { return true }
         if viewController === self.viewController, navigationState.path.count == 0 {
             navigateToStartScreen()
-        } else {
-            findCollectionView(in: viewController.view)?
-                .scrollToItem(at: .init(item: 0, section: 0), at: .bottom, animated: true)
+        } else if let collectionView = findCollectionView(in: viewController.view) {
+            collectionView.scrollRectToVisible(CGRect(x: 0, y: 0, width: 1, height: 1), animated: true)
         }
         return false
     }
@@ -45,14 +44,13 @@ extension AllNotesTabCoordinator: UITabBarControllerDelegate {
     private func findCollectionView(in view: UIView) -> UICollectionView? {
         if let collectionView = view as? UICollectionView {
             return collectionView
-        } else {
-            for subview in view.subviews {
-                if let collectionView = findCollectionView(in: subview) {
-                    return collectionView
-                }
-            }
-            return nil
         }
+        for subview in view.subviews {
+            if let collectionView = findCollectionView(in: subview) {
+                return collectionView
+            }
+        }
+        return nil
     }
 }
 
