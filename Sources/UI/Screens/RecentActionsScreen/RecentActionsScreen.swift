@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RecentActionsScreen: View {
     @ObservedObject var viewModel: RecentActionsViewModel
+    @ObservedObject var syncMonitor: SyncMonitor
 
     var body: some View {
         RecentActionsList(
@@ -9,7 +10,7 @@ struct RecentActionsScreen: View {
             actions: FetchRequest(fetchRequest: RecentAction.makeRecentFetchRequest())
         )
         .environment(\.managedObjectContext, viewModel.viewContext)
-        .navigationTitle("Actions")
+        .navigationTitle("Actions", isSyncing: syncMonitor.isInProgress)
         .errorAlert(error: $viewModel.error)
     }
 }
