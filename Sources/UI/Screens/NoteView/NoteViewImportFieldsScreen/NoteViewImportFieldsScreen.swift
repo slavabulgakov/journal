@@ -9,6 +9,7 @@ struct NoteViewImportFieldsScreen: View {
             .toolbar(content: {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done", action: {
+                        viewModel.cancel()
                         coordinator?.dismissAndReturn(viewModel.selectedFields)
                     })
                 }
