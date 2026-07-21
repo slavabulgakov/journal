@@ -7,6 +7,7 @@ protocol NoteViewCoordinatorProtocol: AnyObject {
     var childCoordinators: [AnyObject] { get set }
 
     func addCustomFieldDefinition(onFinish: @escaping (CustomFieldDefinition) -> Void)
+    func showImportFieldsScreen(onFinish: @escaping ([Field]) -> Void)
     func showFile(_ url: URL)
 }
 
@@ -26,5 +27,16 @@ extension NoteViewCoordinatorProtocol {
 
     func showFile(_ url: URL) {
         viewController.present(QuickLookPreviewController(url: url), animated: true)
+    }
+
+    func showImportFieldsScreen(onFinish: @escaping ([Field]) -> Void) {
+        var coordinator: NoteViewImportFieldsScreenCoordinator!
+        coordinator = serviceLocator.make(factory: NoteViewImportFieldsScreenCoordinator.init, parameters: viewController) { [weak self] fields in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+            onFinish(fields ?? [])
+        }
+        childCoordinators.append(coordinator)
+        coordinator.start()
     }
 }

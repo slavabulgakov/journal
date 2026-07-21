@@ -1,4 +1,4 @@
-extension ImportFieldsViewModel {
+extension ExtractFieldsViewModel {
     func extractVariableValues(in text: String, using customFieldDefinition: CustomFieldDefinition) throws(JournalError) -> [[String: String]] {
         var result = Set<[String: String]>()
         let variables = Set(customFieldDefinition.regexes.flatMap(\.namedCapturingGroup)).intersection(customFieldDefinition.actions.variables)

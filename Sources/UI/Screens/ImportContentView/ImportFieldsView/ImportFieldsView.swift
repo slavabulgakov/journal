@@ -2,19 +2,10 @@ import SwiftUI
 
 struct ImportFieldsView: View {
     @ObservedObject var viewModel: ImportFieldsViewModel
-    @State private var showGoogleConsentScreen = false
-    @FocusState private var isTextEditorFocused: Bool
+    var extractFieldsViewModel: ExtractFieldsViewModel
 
     var body: some View {
-        List {
-            if viewModel.needsCookieConsent {
-                Section(
-                    header: Text("⚠️ Please accept Google cookies."),
-                    footer: Text("Before providing the expanded link Google asks you to accept or decline cookies. Please tap to the button above to show the consent dialog. Then scroll to the bottom of the page and accept or decline cookies there.")
-                ) {
-                    Button("Show consent dialog", action: { showGoogleConsentScreen = true })
-                }
-            }
+        ExtractFieldsView(viewModel: extractFieldsViewModel) {
             Section(footer: Text("The app will open with this note after saving, if the toggle is on.")) {
                 Toggle("Open the note in app", isOn: $viewModel.openInApp)
             }
@@ -27,57 +18,19 @@ struct ImportFieldsView: View {
             } footer: {
                 Text(viewModel.notePickerButtonFooterText)
             }
-            Section(header: Text("Fields are extracted from this text")) {
-                TextEditorView(text: $viewModel.text)
-                    .focused($isTextEditorFocused)
-                    .toolbar {
-                        ToolbarItemGroup(placement: .keyboard) {
-                            Spacer()
-                            Button("Done") {
-                                isTextEditorFocused = false
-                            }
-                        }
-                    }
-                    .textInputAutocapitalization(.never)
-            }
-            Section(content: {
-                if viewModel.fieldViewModels.isEmpty {
-                    Text("No fields found.")
-                } else {
-                    ForEach(viewModel.fieldViewModels, id: \.id) { field in
-                        ImportFieldView(field: field)
-                    }
-                }
-            }, header: {
-                HStack {
-                    Text("Extracted fields")
-                    if viewModel.isLinkResolving {
-                        ProgressView()
-                    }
-                    Spacer()
-                    if viewModel.isSelectFieldsButtonShown {
-                        Button(viewModel.selectButtonTitle, action: viewModel.onSelectButtonTapped)
-                    }
-                }
-            })
         }
-        .scrollDismissesKeyboard(.immediately)
-        .animation(.default, value: viewModel.needsCookieConsent)
         .toolbar(content: {
             ToolbarItem(placement: .confirmationAction) {
-                Button(viewModel.saveButtonTitle, action: viewModel.save)
+                Button(viewModel.saveButtonTitle, action: {
+                    viewModel.save(selectedFields: extractFieldsViewModel.selectedFields)
+                })
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: viewModel.cancel)
+                Button("Cancel", action: {
+                    extractFieldsViewModel.cancel()
+                    viewModel.cancel()
+                })
             }
         })
-        .onAppear(perform: viewModel.loadSharedContent)
-        .errorAlert(error: $viewModel.error)
-        .sheet(isPresented: $showGoogleConsentScreen, onDismiss: viewModel.resolveLinks, content: {
-            GoogleConsentWebScreen(onDone: { showGoogleConsentScreen = false })
-        })
-        .onChange(of: isTextEditorFocused) { value in
-            viewModel.isTextEditorFocused = value
-        }
     }
 }

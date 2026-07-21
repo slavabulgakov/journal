@@ -6,9 +6,10 @@ final class ImportFieldsViewCoordinator: ImportContentContainerCoordinator {
     var serviceLocator: ServiceLocator
     var viewController: UIViewController { contentViewController }
     private weak var container: ImportContentContainer?
-    private lazy var contentViewController: UIViewController = {
-        let viewModel = MainActor.assumeIsolated { serviceLocator.make(factory: ImportFieldsViewModel.init, parameters: self) }
-        let view = ImportFieldsView(viewModel: viewModel)
+    private lazy var contentViewController: UIViewController = { @MainActor in
+        let extractFieldsViewModel = serviceLocator.make(factory: ExtractFieldsViewModel.init)
+        let viewModel = serviceLocator.make(factory: ImportFieldsViewModel.init, parameters: self)
+        let view = ImportFieldsView(viewModel: viewModel, extractFieldsViewModel: extractFieldsViewModel)
         return UIHostingController(rootView: NavigationStack { view })
     }()
 

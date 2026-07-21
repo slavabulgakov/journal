@@ -21,6 +21,7 @@ extension NoteView {
                             }
                             Divider()
                         }
+                        Button("Import fields...", action: viewModel.importFields)
                         Button("Add new field...", action: viewModel.addNewCustomFieldDefinition)
                             .onAppear(perform: viewModel.loadCustomFieldMenuCommands)
                     } header: {
