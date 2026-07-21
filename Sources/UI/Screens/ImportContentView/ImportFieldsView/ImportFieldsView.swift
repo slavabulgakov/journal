@@ -22,6 +22,7 @@ struct ImportFieldsView: View {
         .toolbar(content: {
             ToolbarItem(placement: .confirmationAction) {
                 Button(viewModel.saveButtonTitle, action: {
+                    extractFieldsViewModel.cancel()
                     viewModel.save(selectedFields: extractFieldsViewModel.selectedFields)
                 })
             }

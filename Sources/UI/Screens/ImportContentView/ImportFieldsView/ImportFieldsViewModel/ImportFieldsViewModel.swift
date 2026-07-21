@@ -36,7 +36,6 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
     private var cancellable: AnyCancellable?
-    private var resolveLinksTask: Task<Void, Error>?
 
     init(
         coordinator: ImportFieldsViewCoordinatorProtocol,
@@ -60,7 +59,6 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     func save(selectedFields: [Field]) {
-        resolveLinksTask?.cancel()
         run { () throws(JournalError) in
             let existingFields: [Field]
             switch pickedNote {
