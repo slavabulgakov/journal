@@ -19,6 +19,7 @@ struct ImportFieldsView: View {
                 Text(viewModel.notePickerButtonFooterText)
             }
         }
+        .errorAlert(error: $viewModel.error)
         .toolbar(content: {
             ToolbarItem(placement: .confirmationAction) {
                 Button(viewModel.saveButtonTitle, action: {
