@@ -58,13 +58,7 @@ extension NoteViewModel {
                     return
                 }
                 let fields = try JSONDecoder().journal.decode([Field].self, from: input)
-                let keys = fetchKeys(for: fields)
-                let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
-                let customFieldDefinitions: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.customFieldDefinitionNames, keyPath: \CustomFieldDefinition.normalizedName)
-                self.fields = try fields.map { field throws(JournalError) in
-                    let kind = try makeKind(field.kind, customFieldDefinitions: customFieldDefinitions, attachments: attachments)
-                    return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
-                }
+                self.fields = try makeFields(fields)
             }
         }
 
@@ -200,6 +194,29 @@ extension NoteViewModel {
             }
 
             return Field(id: field.id, title: field.title, kind: kind)
+        }
+
+        func importFields() {
+            coordinator.showImportFieldsScreen { [weak self] fields in
+                self?.importFields(fields)
+            }
+        }
+
+        private func importFields(_ fields: [Field]) {
+            run { () throws(JournalError) in
+                let editFieldViewModels = try makeFields(fields)
+                self.fields.append(contentsOf: editFieldViewModels)
+            }
+        }
+
+        private func makeFields(_ fields: [Field]) throws(JournalError) -> [EditFieldViewModel] {
+            let keys = fetchKeys(for: fields)
+            let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
+            let customFieldDefinitions: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.customFieldDefinitionNames, keyPath: \CustomFieldDefinition.normalizedName)
+            return try fields.map { field throws(JournalError) in
+                let kind = try makeKind(field.kind, customFieldDefinitions: customFieldDefinitions, attachments: attachments)
+                return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
+            }
         }
     }
 }

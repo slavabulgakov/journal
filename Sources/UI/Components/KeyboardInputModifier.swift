@@ -77,6 +77,11 @@ private struct UnderlyingDynamicTextEditor: UIViewRepresentable {
         textView.delegate = context.coordinator
         textView.accessibilityLabel = "Add text field"
         textView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        context.coordinator.frameObservation = textView.observe(\.frame, options: .new) { _, _ in
+            MainActor.assumeIsolated {
+                textView.textHeight($dynamicHeight, max: maxHeight)
+            }
+        }
 
         let placeholderLabel = makePlaceholderLabel(textView.font)
         textView.addSubview(placeholderLabel)
@@ -123,6 +128,7 @@ private struct UnderlyingDynamicTextEditor: UIViewRepresentable {
         var height: Binding<CGFloat>
         var maxHeight: CGFloat
         weak var placeholderLabel: UILabel?
+        var frameObservation: NSKeyValueObservation?
 
         init(text: Binding<String>, height: Binding<CGFloat>, maxHeight: CGFloat) {
             self.text = text
