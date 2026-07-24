@@ -33,7 +33,6 @@ struct ExtractFieldsView<Content: View>: View {
                             }
                         }
                     }
-                    .textInputAutocapitalization(.never)
             }
             Section(content: {
                 if viewModel.fieldViewModels.isEmpty {

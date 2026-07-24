@@ -5,6 +5,17 @@ struct TrashView: View {
     @ObservedObject var viewModel: TrashViewModel
     @ObservedObject var syncMonitor: SyncMonitor
     @StateObject var entityCountMonitor: EntityCountMonitor<Note>
+    @State private var noteToDelete: Note?
+    private var showDeleteAlert: Binding<Bool> {
+        Binding(
+            get: { noteToDelete != nil },
+            set: { value in
+                if !value {
+                    noteToDelete = nil
+                }
+            }
+        )
+    }
 
     init(viewModel: TrashViewModel, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
         self.viewModel = viewModel
@@ -20,11 +31,21 @@ struct TrashView: View {
             footers: [],
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
-            onDelete: viewModel.delete,
+            onDelete: { note in
+                noteToDelete = note
+            },
             viewContext: viewModel.viewContext
         )
         .errorAlert(error: $viewModel.error)
         .navigationTitle("Trash", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .notesSearchable(config: SearchTrashNotesConfig(), contextProvider: viewModel.contextProvider, onNoteTap: viewModel.tap)
+        .alert("Remove \"\(noteToDelete?.title, default: "")\"?", isPresented: showDeleteAlert, presenting: noteToDelete) { note in
+            Button("Delete", role: .destructive) {
+                viewModel.delete(note)
+            }
+            Button("Cancel", role: .cancel, action: {})
+        } message: { _ in
+            Text("Once deleted, this note cannot be restored.")
+        }
     }
 }

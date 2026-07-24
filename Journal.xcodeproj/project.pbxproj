@@ -318,6 +318,7 @@
 		DEA561D4300F8856006707B8 /* ExtractFieldsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA561D2300F8856006707B8 /* ExtractFieldsViewModel.swift */; };
 		DEA561D7300FA36D006707B8 /* NoteViewImportFieldsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA561D6300FA36D006707B8 /* NoteViewImportFieldsScreen.swift */; };
 		DEA561D9300FA37E006707B8 /* NoteViewImportFieldsScreenCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA561D8300FA37E006707B8 /* NoteViewImportFieldsScreenCoordinator.swift */; };
+		DEA561DE30138A73006707B8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7664819829C2110500F0FE1C /* Assets.xcassets */; };
 		DEA907A02D82FC5F002F4B3E /* ServiceLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */; };
 		DEA907A12D82FC5F002F4B3E /* ServiceLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA9079F2D82FC5C002F4B3E /* ServiceLocator.swift */; };
 		DEAA70042FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAA70032FFBFC7300C977E0 /* SettingsTabCoordinatorDelegate.swift */; };
@@ -1710,6 +1711,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DEA561DE30138A73006707B8 /* Assets.xcassets in Resources */,
 				DE3D43F02E074A6C00A34A43 /* DefaultDataSet in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

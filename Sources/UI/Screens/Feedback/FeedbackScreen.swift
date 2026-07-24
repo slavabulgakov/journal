@@ -127,7 +127,7 @@ private extension View {
     func roundedGrayBackground() -> some View {
         background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color(.systemGray6))
+                .fill(Color.inputBackground)
         )
     }
 }
