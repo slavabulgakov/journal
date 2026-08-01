@@ -197,7 +197,9 @@ extension NoteViewModel {
         }
 
         func importFields() {
-            coordinator.showImportFieldsScreen { [weak self] fields in
+            let text = UIPasteboard.general.string ?? ""
+            let externalContent = PrefilledExternalContent([.text: .text(text)])
+            coordinator.showImportFieldsScreen(from: externalContent) { [weak self] fields in
                 self?.importFields(fields)
             }
         }
