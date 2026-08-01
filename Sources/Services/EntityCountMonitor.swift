@@ -70,10 +70,8 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
         let transactions = try fetchTransactions(from: backgroundContext, after: date)
         for transaction in transactions {
             let changes = transaction.changes ?? []
-            for change in changes {
-                if (change.changeType == .insert || change.changeType == .delete) && change.changedObjectID.entity.name == entityName {
-                    return true
-                }
+            for change in changes where change.changedObjectID.entity.name == entityName {
+                return true
             }
         }
         return false
