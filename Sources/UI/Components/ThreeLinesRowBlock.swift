@@ -4,6 +4,7 @@ struct ThreeLinesRowBlock: View {
     var title: String
     var subtitle: String
     var detail: String
+    var subtitleColor: Color = .secondary
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -11,7 +12,7 @@ struct ThreeLinesRowBlock: View {
                 .foregroundStyle(Color(.label))
                 .font(.headline)
             Text(subtitle)
-                .foregroundStyle(Color(.secondaryLabel))
+                .foregroundStyle(subtitleColor)
                 .font(.subheadline)
                 .lineLimit(1)
             Text(detail)
