@@ -98,9 +98,11 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
 
     func execute(_ action: any Action) {
-        run { () throws(JournalError) in
-            try action.execute()
-            try saveRecentAction(action)
+        Task {
+            await run { () throws(JournalError) in
+                try await action.execute()
+                try saveRecentAction(action)
+            }
         }
     }
 

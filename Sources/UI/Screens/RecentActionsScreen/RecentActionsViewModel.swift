@@ -13,15 +13,19 @@ final class RecentActionsViewModel: BaseViewModel {
     }
 
     func execute(_ action: RecentAction) {
-        let url = action.payload
-        UIApplication.shared.open(url)
-        RecentAction.saveNew(
-            into: viewContext,
-            title: action.title,
-            payload: action.payload,
-            note: action.note,
-            noteTitle: action.noteTitle
-        )
+        Task {
+            await run { () throws(JournalError) in
+                let url = action.payload
+                try await UIApplication.shared.journal.open(url)
+                RecentAction.saveNew(
+                    into: viewContext,
+                    title: action.title,
+                    payload: action.payload,
+                    note: action.note,
+                    noteTitle: action.noteTitle
+                )
+            }
+        }
     }
 
     func openNote(for action: RecentAction) {
