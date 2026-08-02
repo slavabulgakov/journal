@@ -29,14 +29,7 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         }
     }
 
-    fileprivate(set) var keyboards: [String: UIKeyboardType] {
-        get { makeKeyboards() }
-        set {
-            keyboardsRaw = makeKeyboardsRaw(newKeyboards: newValue)
-        }
-    }
-
-    private func makeKeyboards() -> [String: UIKeyboardType] {
+    var keyboards: [String: UIKeyboardType] {
         keyboardsRaw.mapValues({
             if let keyboard = UIKeyboardType(rawValue: Int($0)) { return keyboard }
             log(log: "Unsupported keyboard type: \($0)", type: .error)
@@ -52,15 +45,10 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         return result
     }
     
-    fileprivate(set) var actions: [Action] {
-        get {
-            let result = actionsRaw.compactMap(\.first).map(Action.init)
-            assert2(actionsRaw.count == result.count, "Some actions are missing")
-            return result
-        }
-        set {
-            actionsRaw = newValue.map({ [$0.name: $0.urlTemplate] })
-        }
+    var actions: [Action] {
+        let result = actionsRaw.compactMap(\.first).map(Action.init)
+        assert2(actionsRaw.count == result.count, "Some actions are missing")
+        return result
     }
 
     var isPhoneNumber: Bool {
@@ -69,8 +57,8 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
 
     func change(name: String, keyboards: [String: UIKeyboardType], actions: [Action], regexes: [String]) {
         self.name = name
-        self.keyboards = keyboards
-        self.actions = actions
+        actionsRaw = actions.map({ [$0.name: $0.urlTemplate] })
+        keyboardsRaw = makeKeyboardsRaw(newKeyboards: keyboards)
         self.regexes = regexes
         edited = .now
     }
