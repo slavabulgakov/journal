@@ -14,12 +14,11 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var regexes: [String]
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
 
-    @objc var name: String {
+    @objc fileprivate(set) var name: String {
         set {
             willChangeValue(forKey: #keyPath(CustomFieldDefinition.name))
             primitiveName = newValue
             normalizedName = newValue.normalized
-            edited = .now
             didChangeValue(forKey: #keyPath(CustomFieldDefinition.name))
         }
         get {
@@ -31,14 +30,6 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     }
 
     var keyboards: [String: UIKeyboardType] {
-        get { makeKeyboards() }
-        set {
-            keyboardsRaw = makeKeyboardsRaw(newKeyboards: newValue)
-            edited = .now
-        }
-    }
-
-    private func makeKeyboards() -> [String: UIKeyboardType] {
         keyboardsRaw.mapValues({
             if let keyboard = UIKeyboardType(rawValue: Int($0)) { return keyboard }
             log(log: "Unsupported keyboard type: \($0)", type: .error)
@@ -55,19 +46,21 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     }
     
     var actions: [Action] {
-        get {
-            let result = actionsRaw.compactMap(\.first).map(Action.init)
-            assert2(actionsRaw.count == result.count, "Some actions are missing")
-            return result
-        }
-        set {
-            actionsRaw = newValue.map({ [$0.name: $0.urlTemplate] })
-            edited = .now
-        }
+        let result = actionsRaw.compactMap(\.first).map(Action.init)
+        assert2(actionsRaw.count == result.count, "Some actions are missing")
+        return result
     }
 
     var isPhoneNumber: Bool {
         normalizedName == Self.phoneNumberName.normalized
+    }
+
+    func change(name: String, keyboards: [String: UIKeyboardType], actions: [Action], regexes: [String]) {
+        self.name = name
+        actionsRaw = actions.map({ [$0.name: $0.urlTemplate] })
+        keyboardsRaw = makeKeyboardsRaw(newKeyboards: keyboards)
+        self.regexes = regexes
+        edited = .now
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
@@ -103,10 +96,6 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     
     func markAsDeduplicated() {
         deduplicated = .now
-    }
-
-    func setRegexes(_ regexes: [String]) {
-        self.regexes = regexes
     }
 
     func phoneNumberVariableValues(_ phoneNumber: String) -> [String: String] {

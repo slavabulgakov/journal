@@ -5,7 +5,7 @@ protocol Action {
     var title: String { get }
     var executingTitle: String { get }
     @MainActor
-    func execute() throws(JournalError)
+    func execute() async throws(JournalError)
 }
 
 struct CopyAction: Action {
@@ -18,7 +18,7 @@ struct CopyAction: Action {
         self.value = value
     }
 
-    func execute() throws(JournalError) {
+    func execute() async throws(JournalError) {
         UIPasteboard.general.string = value
     }
 }
@@ -36,9 +36,9 @@ struct CustomAction: Action {
         self.variableValues = variableValues
     }
 
-    func execute() throws(JournalError) {
+    func execute() async throws(JournalError) {
         let url = try makeURL()
-        UIApplication.shared.open(url)
+        try await UIApplication.shared.journal.open(url)
     }
 
     func makeURL() throws(JournalError) -> URL {
@@ -59,7 +59,7 @@ struct AttachmentShowAction: Action {
         self.showFile = showFile
     }
     
-    func execute() throws(JournalError) {
+    func execute() async throws(JournalError) {
         let attachment = try attachmentValueFetcher.value.unwrap()
         let directoryPath = NSTemporaryDirectory() + "\(attachment.id)/"
         let filePath = directoryPath + attachment.fileName
@@ -83,8 +83,8 @@ struct DecoratorAction: Action {
     var preExecutionHandler: () -> Void
     var executingTitle: String { action.executingTitle }
 
-    func execute() throws(JournalError) {
+    func execute() async throws(JournalError) {
         preExecutionHandler()
-        try action.execute()
+        try await action.execute()
     }
 }

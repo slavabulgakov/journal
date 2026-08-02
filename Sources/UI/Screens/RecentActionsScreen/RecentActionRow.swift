@@ -11,7 +11,8 @@ struct RecentActionRow: View {
                 ThreeLinesRowBlock(
                     title: item.actionTitle,
                     subtitle: item.noteTitle,
-                    detail: item.date
+                    detail: item.date,
+                    subtitleColor: .primary
                 )
             }
             Button(action: onInfoTap) {
