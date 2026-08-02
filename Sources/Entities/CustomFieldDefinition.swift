@@ -14,12 +14,11 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var regexes: [String]
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
 
-    @objc var name: String {
+    @objc fileprivate(set) var name: String {
         set {
             willChangeValue(forKey: #keyPath(CustomFieldDefinition.name))
             primitiveName = newValue
             normalizedName = newValue.normalized
-            edited = .now
             didChangeValue(forKey: #keyPath(CustomFieldDefinition.name))
         }
         get {
@@ -30,11 +29,10 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         }
     }
 
-    var keyboards: [String: UIKeyboardType] {
+    fileprivate(set) var keyboards: [String: UIKeyboardType] {
         get { makeKeyboards() }
         set {
             keyboardsRaw = makeKeyboardsRaw(newKeyboards: newValue)
-            edited = .now
         }
     }
 
@@ -54,7 +52,7 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         return result
     }
     
-    var actions: [Action] {
+    fileprivate(set) var actions: [Action] {
         get {
             let result = actionsRaw.compactMap(\.first).map(Action.init)
             assert2(actionsRaw.count == result.count, "Some actions are missing")
@@ -62,12 +60,19 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         }
         set {
             actionsRaw = newValue.map({ [$0.name: $0.urlTemplate] })
-            edited = .now
         }
     }
 
     var isPhoneNumber: Bool {
         normalizedName == Self.phoneNumberName.normalized
+    }
+
+    func change(name: String, keyboards: [String: UIKeyboardType], actions: [Action], regexes: [String]) {
+        self.name = name
+        self.keyboards = keyboards
+        self.actions = actions
+        self.regexes = regexes
+        edited = .now
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
@@ -103,10 +108,6 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     
     func markAsDeduplicated() {
         deduplicated = .now
-    }
-
-    func setRegexes(_ regexes: [String]) {
-        self.regexes = regexes
     }
 
     func phoneNumberVariableValues(_ phoneNumber: String) -> [String: String] {

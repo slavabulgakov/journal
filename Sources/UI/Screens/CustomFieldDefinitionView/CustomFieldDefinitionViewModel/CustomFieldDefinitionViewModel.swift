@@ -142,14 +142,8 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     private func updateEntity(by state: State) -> CustomFieldDefinition {
-        let entity = if let entity {
-            with(entity, configure: { $0.name = state.name })
-        } else {
-            CustomFieldDefinition.insert(into: viewContext, name: state.name)
-        }
-        entity.actions = state.actions
-        entity.keyboards = state.keyboards
-        entity.setRegexes(state.regexes)
+        let entity = entity ?? CustomFieldDefinition.insert(into: viewContext, name: state.name)
+        entity.change(name: state.name, keyboards: state.keyboards, actions: state.actions, regexes: state.regexes)
         return entity
     }
 
