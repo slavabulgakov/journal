@@ -9,6 +9,7 @@ on:
             - dev
             - feature/*
             - bugfix/*
+            - task/*
 jobs:
     backup:
         name: Backup to bitbucket
@@ -37,4 +38,4 @@ jobs:
                 done
                 git fetch --all
                 git pull --all
-                git push --mirror git@bitbucket.org:velaskes/journal.git
+                git push --mirror "${{ secrets.BACKUP_REMOTE_URL }}"
