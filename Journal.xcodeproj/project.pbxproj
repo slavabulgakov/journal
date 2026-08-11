@@ -88,6 +88,7 @@
 		DE1873942FCDBC52009830AB /* String+normalizedPhoneNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1873922FCDBC52009830AB /* String+normalizedPhoneNumber.swift */; };
 		DE1873992FCF0139009830AB /* CallerIDSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1873982FCF0139009830AB /* CallerIDSettingsView.swift */; };
 		DE18739A2FCF0E7D009830AB /* CXCallDirectoryManager+journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA1B0013090AAA100000001 /* CXCallDirectoryManager+journal.swift */; };
+		DE1B6EC8302B5400004DB73C /* AmplitudeSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DE1B6EC7302B5400004DB73C /* AmplitudeSwift */; };
 		DE1C94292B8487A9002B07B4 /* ValueFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */; };
 		DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20039F2B0ACA80002A6425 /* Duplicatable.swift */; };
 		DE20D3E72DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3E62DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift */; };
@@ -739,6 +740,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DE1B6EC8302B5400004DB73C /* AmplitudeSwift in Frameworks */,
 				DE38D72C2F1E6D8F002FE395 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2605,6 +2607,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		DE1B6EC7302B5400004DB73C /* AmplitudeSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE64F83D302B3C0D00902B17 /* XCRemoteSwiftPackageReference "Amplitude-Swift" */;
+			productName = AmplitudeSwift;
+		};
 		DE32E95C2FB4A340002EF366 /* Sentry */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
