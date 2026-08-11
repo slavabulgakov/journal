@@ -3,6 +3,7 @@ import UniformTypeIdentifiers
 import CoreData
 import SwiftUI
 import CloudKit
+import AmplitudeSwift
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
@@ -12,6 +13,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private var detectedMotionShakeTask: Task<Void, Never>?
     private var debugPanelHasActivatedTask: Task<Void, Never>?
     private var feedbackHasActivatedTask: Task<Void, Never>?
+    private var amplitude: Amplitude?
 
     deinit {
         displayableEntityHasBeenDeletedTask?.cancel()
@@ -58,6 +60,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let shortcutItem = connectionOptions.shortcutItem {
             _ = handleShortcut(shortcutItem)
         }
+
+        let configuration = Configuration(apiKey: "***", logLevel: .debug, serverZone: .EU)
+
+        let amplitude = Amplitude(configuration: configuration)
+        amplitude.track(
+            eventType: "TestButton Clicked",
+            eventProperties: ["my event prop key": "my event prop value"]
+        )
+        self.amplitude = amplitude
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {

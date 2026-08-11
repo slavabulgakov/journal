@@ -206,6 +206,7 @@
 		DE64A9452C7790C000782906 /* DebugPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF4B5F82AC40AA000A06A94 /* DebugPanelView.swift */; };
 		DE64A9472C7790CF00782906 /* DebugDuplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4E187A2B1A46A70095A389 /* DebugDuplicationView.swift */; };
 		DE64A9492C7790E000782906 /* DebugDuplicationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */; };
+		DE64F83F302B3C0D00902B17 /* AmplitudeSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DE64F83E302B3C0D00902B17 /* AmplitudeSwift */; };
 		DE6534E72DD11A6200DC0006 /* ExtractFieldsViewModel+extract.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E62DD11A6200DC0006 /* ExtractFieldsViewModel+extract.swift */; };
 		DE6534EA2DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E92DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift */; };
 		DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */; };
@@ -729,6 +730,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DE64F83F302B3C0D00902B17 /* AmplitudeSwift in Frameworks */,
 				DEB3E6552F043AAD00FADEA8 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1685,6 +1687,7 @@
 			mainGroup = 7692D2F5293D33D6003FCC13;
 			packageReferences = (
 				DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+				DE64F83D302B3C0D00902B17 /* XCRemoteSwiftPackageReference "Amplitude-Swift" */,
 			);
 			productRefGroup = 7692D2FF293D33D6003FCC13 /* Products */;
 			projectDirPath = "";
@@ -2583,6 +2586,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		DE64F83D302B3C0D00902B17 /* XCRemoteSwiftPackageReference "Amplitude-Swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/amplitude/Amplitude-Swift";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 		DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/getsentry/sentry-cocoa.git";
@@ -2603,6 +2614,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
 			productName = Sentry;
+		};
+		DE64F83E302B3C0D00902B17 /* AmplitudeSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE64F83D302B3C0D00902B17 /* XCRemoteSwiftPackageReference "Amplitude-Swift" */;
+			productName = AmplitudeSwift;
 		};
 		DEB3E6542F043AAD00FADEA8 /* Sentry */ = {
 			isa = XCSwiftPackageProductDependency;
