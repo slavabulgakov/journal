@@ -44,7 +44,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
             isSearchPresented = true
         })
-        .onAppear { analytics.track(.screenOpened(.notesList)) }
+        .onAppear { analytics.track(JournalAnalyticsEvent.screenOpened(.notesList)) }
     }
 
     private func makeAddButton() -> some View {
@@ -68,7 +68,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 nil
             }
             note.changeFolder(to: folder)
-            analytics.track(.noteMoved)
+            analytics.track(JournalAnalyticsEvent.noteMoved)
             save()
         }
     }

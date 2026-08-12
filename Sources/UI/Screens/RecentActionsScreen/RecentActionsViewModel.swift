@@ -12,7 +12,7 @@ final class RecentActionsViewModel: BaseViewModel {
         self.contextProvider = contextProvider
         self.analytics = analytics
         super.init()
-        analytics.track(.screenOpened(.recentActions))
+        analytics.track(JournalAnalyticsEvent.screenOpened(.recentActions))
     }
 
     func execute(_ action: RecentAction) {
@@ -27,7 +27,7 @@ final class RecentActionsViewModel: BaseViewModel {
                     note: action.note,
                     noteTitle: action.noteTitle
                 )
-                analytics.track(.recentActionExecuted)
+                analytics.track(JournalAnalyticsEvent.recentActionExecuted)
             }
         }
     }
@@ -35,7 +35,7 @@ final class RecentActionsViewModel: BaseViewModel {
     func openNote(for action: RecentAction) {
         run { () throws(JournalError) in
             try coordinator.openNote(for: action)
-            analytics.track(.recentActionNoteOpened)
+            analytics.track(JournalAnalyticsEvent.recentActionNoteOpened)
         }
     }
 
@@ -43,7 +43,7 @@ final class RecentActionsViewModel: BaseViewModel {
         run { () throws(JournalError) in
             actions.forEach(viewContext.delete)
             try viewContext.journal.saveOrRollback()
-            analytics.track(.recentActionsDeleted(count: actions.count))
+            analytics.track(JournalAnalyticsEvent.recentActionsDeleted(count: actions.count))
         }
     }
 }

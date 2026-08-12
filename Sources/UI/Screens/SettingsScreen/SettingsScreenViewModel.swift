@@ -21,7 +21,7 @@ final class SettingsScreenViewModel: BaseViewModel {
         self.analytics = analytics
         appVersion = SystemInfo().appVersion
         super.init()
-        analytics.track(.screenOpened(.settings))
+        analytics.track(JournalAnalyticsEvent.screenOpened(.settings))
 
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIPasteboard.changedNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIScene.willEnterForegroundNotification, object: nil)
@@ -31,12 +31,12 @@ final class SettingsScreenViewModel: BaseViewModel {
     }
 
     func importFromText() {
-        analytics.track(.importFromTextStarted)
+        analytics.track(JournalAnalyticsEvent.importFromTextStarted)
         coordinator.showImportContentView(EmptyExternalContent())
     }
 
     @objc func importPhotoFromCamera() {
-        analytics.track(.importFromCameraStarted)
+        analytics.track(JournalAnalyticsEvent.importFromCameraStarted)
         cameraIsShown = true
     }
 
@@ -64,13 +64,13 @@ final class SettingsScreenViewModel: BaseViewModel {
             }
         }
         if !externalContentItems.isEmpty {
-            analytics.track(.importFromPasteboardStarted)
+            analytics.track(JournalAnalyticsEvent.importFromPasteboardStarted)
             coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
     }
 
     func importFiles(_ result: Result<[URL], Error>, isCustomFieldDefinition: Bool) {
-        analytics.track(.importFromFilesStarted)
+        analytics.track(JournalAnalyticsEvent.importFromFilesStarted)
         run { () throws(JournalError) in
             if isCustomFieldDefinition {
                 try importCustomFieldDefinition(result)

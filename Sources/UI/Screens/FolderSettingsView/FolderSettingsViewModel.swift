@@ -18,7 +18,7 @@ final class FolderSettingsViewModel: BaseViewModel {
         self.folder = folder
         folderName = folder?.title ?? "New folder"
         template = folder?.template
-        analytics.track(.screenOpened(.folderSettings))
+        analytics.track(JournalAnalyticsEvent.screenOpened(.folderSettings))
     }
 
     func save() {
@@ -27,7 +27,8 @@ final class FolderSettingsViewModel: BaseViewModel {
             let entity = self.folder ?? Folder.insert(into: viewContext)
             entity.change(title: folderName, template: template)
             try viewContext.journal.save()
-            analytics.track(isNew ? .folderCreated : .folderUpdated)
+            let event: JournalAnalyticsEvent = isNew ? .folderCreated : .folderUpdated
+            analytics.track(event)
             coordinator.dismissAndReturn(entity)
         }
     }
@@ -39,12 +40,12 @@ final class FolderSettingsViewModel: BaseViewModel {
     func showTemplatePicker() {
         coordinator.showTemplatePicker() { [weak self] template in
             self?.template = template
-            self?.analytics.track(.folderTemplateSet)
+            self?.analytics.track(JournalAnalyticsEvent.folderTemplateSet)
         }
     }
 
     func removeTemplate() {
         template = nil
-        analytics.track(.folderTemplateRemoved)
+        analytics.track(JournalAnalyticsEvent.folderTemplateRemoved)
     }
 }

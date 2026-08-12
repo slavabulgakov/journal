@@ -98,7 +98,7 @@ struct FeedbackScreen: View {
             }
         }
         .onAppear {
-            analytics?.track(.screenOpened(.feedback))
+            analytics?.track(JournalAnalyticsEvent.screenOpened(.feedback))
         }
     }
 
@@ -123,7 +123,7 @@ struct FeedbackScreen: View {
             email: email,
             attachments: attachments)
         SentrySDK.capture(feedback: feedback)
-        analytics?.track(.feedbackSent)
+        analytics?.track(JournalAnalyticsEvent.feedbackSent)
         dismiss()
     }
 }
