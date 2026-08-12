@@ -31,5 +31,7 @@ struct MainModule: Module {
 
         let localPhoneNumbersCallDirectoryReloader = sm.make(factory: LocalPhoneNumbersCallDirectoryReloader.init)
         sm.register(service: localPhoneNumbersCallDirectoryReloader)
+
+        sm.register(AnalyticsModule())
     }
 }

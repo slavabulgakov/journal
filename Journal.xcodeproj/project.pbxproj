@@ -161,6 +161,12 @@
 		DE3D43EE2E05F29C00A34A43 /* SystemInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3D43EB2E05F27E00A34A43 /* SystemInfo.swift */; };
 		DE3D43EF2E06D45700A34A43 /* SystemInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3D43EB2E05F27E00A34A43 /* SystemInfo.swift */; };
 		DE3D43F02E074A6C00A34A43 /* DefaultDataSet in Resources */ = {isa = PBXBuildFile; fileRef = DEF4879A2B55671E00559456 /* DefaultDataSet */; };
+		DE3E3C57302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3E3C56302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift */; };
+		DE3E3C58302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3E3C56302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift */; };
+		DE3E3C5B302C5F9F001F13C1 /* AnalyticsModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3E3C5A302C5F9F001F13C1 /* AnalyticsModule.swift */; };
+		DE3E3C5C302C5F9F001F13C1 /* AnalyticsModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3E3C5A302C5F9F001F13C1 /* AnalyticsModule.swift */; };
+		DE3E3C5E302C5FB6001F13C1 /* DebugAnalyticsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3E3C5D302C5FB6001F13C1 /* DebugAnalyticsProvider.swift */; };
+		DE3E3C5F302C5FB6001F13C1 /* DebugAnalyticsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3E3C5D302C5FB6001F13C1 /* DebugAnalyticsProvider.swift */; };
 		DE42CE152D8344B600596DC9 /* MainModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE42CE142D8344B200596DC9 /* MainModule.swift */; };
 		DE42CE162D8344B600596DC9 /* MainModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE42CE142D8344B200596DC9 /* MainModule.swift */; };
 		DE42CE182D84249D00596DC9 /* Module.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE42CE172D84249D00596DC9 /* Module.swift */; };
@@ -208,6 +214,8 @@
 		DE64A9472C7790CF00782906 /* DebugDuplicationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4E187A2B1A46A70095A389 /* DebugDuplicationView.swift */; };
 		DE64A9492C7790E000782906 /* DebugDuplicationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE6C66F2B299A92008445A1 /* DebugDuplicationListItemView.swift */; };
 		DE64F83F302B3C0D00902B17 /* AmplitudeSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DE64F83E302B3C0D00902B17 /* AmplitudeSwift */; };
+		DE64F841302B44B800902B17 /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE64F840302B44B800902B17 /* AnalyticsManager.swift */; };
+		DE64F842302B44B800902B17 /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE64F840302B44B800902B17 /* AnalyticsManager.swift */; };
 		DE6534E72DD11A6200DC0006 /* ExtractFieldsViewModel+extract.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E62DD11A6200DC0006 /* ExtractFieldsViewModel+extract.swift */; };
 		DE6534EA2DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E92DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift */; };
 		DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */; };
@@ -566,6 +574,9 @@
 		DE3D43E62E059EDF00A34A43 /* ImportContentContainerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentContainerCoordinator.swift; sourceTree = "<group>"; };
 		DE3D43E92E05BE2A00A34A43 /* FildRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FildRequest.swift; sourceTree = "<group>"; };
 		DE3D43EB2E05F27E00A34A43 /* SystemInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemInfo.swift; sourceTree = "<group>"; };
+		DE3E3C56302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmplitudeAnalyticsProvider.swift; sourceTree = "<group>"; };
+		DE3E3C5A302C5F9F001F13C1 /* AnalyticsModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsModule.swift; sourceTree = "<group>"; };
+		DE3E3C5D302C5FB6001F13C1 /* DebugAnalyticsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugAnalyticsProvider.swift; sourceTree = "<group>"; };
 		DE42CE142D8344B200596DC9 /* MainModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainModule.swift; sourceTree = "<group>"; };
 		DE42CE172D84249D00596DC9 /* Module.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Module.swift; sourceTree = "<group>"; };
 		DE42CE1B2D84252700596DC9 /* ServiceLocator+Autowire.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ServiceLocator+Autowire.swift"; sourceTree = "<group>"; };
@@ -593,6 +604,7 @@
 		DE623A462BB5511D002B9F1B /* SettingsScreenCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreenCoordinator.swift; sourceTree = "<group>"; };
 		DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewCoordinator.swift; sourceTree = "<group>"; };
 		DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentContainer.swift; sourceTree = "<group>"; };
+		DE64F840302B44B800902B17 /* AnalyticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsManager.swift; sourceTree = "<group>"; };
 		DE6534E62DD11A6200DC0006 /* ExtractFieldsViewModel+extract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExtractFieldsViewModel+extract.swift"; sourceTree = "<group>"; };
 		DE6534E92DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImportFieldsViewModel+EntityListener.swift"; sourceTree = "<group>"; };
 		DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ErrorAlert.swift"; sourceTree = "<group>"; };
@@ -759,6 +771,7 @@
 		764F8C842A24C4E20078F237 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				DE3E3C59302C5F92001F13C1 /* Analytics */,
 				DE6D7E662FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift */,
 				DE32E9562FB3505C002EF366 /* CloudKitPhoneNumbersCallDirectoryReloader.swift */,
 				DEF06C6B2F211A94007BE085 /* EntityCountMonitor.swift */,
@@ -1129,6 +1142,17 @@
 				DE3CCCA82FB1E92300A260EC /* Info.plist */,
 			);
 			path = CallDirectoryExtension;
+			sourceTree = "<group>";
+		};
+		DE3E3C59302C5F92001F13C1 /* Analytics */ = {
+			isa = PBXGroup;
+			children = (
+				DE3E3C5D302C5FB6001F13C1 /* DebugAnalyticsProvider.swift */,
+				DE3E3C5A302C5F9F001F13C1 /* AnalyticsModule.swift */,
+				DE3E3C56302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift */,
+				DE64F840302B44B800902B17 /* AnalyticsManager.swift */,
+			);
+			path = Analytics;
 			sourceTree = "<group>";
 		};
 		DE42CE1A2D8424A700596DC9 /* ServiceLocator */ = {
@@ -1914,6 +1938,7 @@
 				DEF4430B2E9D616A003E95AA /* NotesListViewModel.swift in Sources */,
 				DE42CE152D8344B600596DC9 /* MainModule.swift in Sources */,
 				DE2882572BE0D0DD003D27CD /* FolderSettingsViewModel.swift in Sources */,
+				DE3E3C5E302C5FB6001F13C1 /* DebugAnalyticsProvider.swift in Sources */,
 				76619B8629F5A7A100C78B52 /* Note.swift in Sources */,
 				DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */,
 				DE39BCAE2E0C826F00BF37D9 /* CustomFieldDefinitionViewModel+State.swift in Sources */,
@@ -1943,6 +1968,7 @@
 				DE0F80F22EBA278F00B5A375 /* RootCoordinator.swift in Sources */,
 				DE6D7E6E2FBF33B80075561A /* JSONEncoder+journal.swift in Sources */,
 				DEE3766C2FF90CA400DA0AB2 /* RecentActionsTabCoordinator.swift in Sources */,
+				DE3E3C58302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift in Sources */,
 				DEA561D1300F8828006707B8 /* ExtractFieldsView.swift in Sources */,
 				DE2EDD592EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,
 				DE2713B92BF9F54400C378DD /* NoteStrategy.swift in Sources */,
@@ -1982,6 +2008,7 @@
 				DE0434522E67541800073CCA /* String+matches.swift in Sources */,
 				76DE5C6029C2338900923F0D /* EditFieldViewModel.swift in Sources */,
 				DE8885A72FF7EA6E00825587 /* AllNotesTabNavigationStack.swift in Sources */,
+				DE3E3C5B302C5F9F001F13C1 /* AnalyticsModule.swift in Sources */,
 				DEAE8F612EE847A0003BF2A4 /* With.swift in Sources */,
 				DE6D7E672FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift in Sources */,
 				DE46E1752F02D2DC005BA3BD /* Date.FormatStyle+full.swift in Sources */,
@@ -1993,6 +2020,7 @@
 				DE7615992EDB490800C2EF5F /* CustomFieldDefinitionsGalleryScreen.swift in Sources */,
 				DEE9B34D2E2D53650021292F /* ImportContentViewController.swift in Sources */,
 				DE2E51262BDA38E80042F4D9 /* Folder.swift in Sources */,
+				DE64F842302B44B800902B17 /* AnalyticsManager.swift in Sources */,
 				DEA2B6FA2F975CC100146086 /* UIView+makeSnapshot.swift in Sources */,
 				DECC4D1A2E1AD7FC00378D01 /* ImportFieldsView.swift in Sources */,
 				DE1873942FCDBC52009830AB /* String+normalizedPhoneNumber.swift in Sources */,
@@ -2005,6 +2033,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DE3E3C5C302C5F9F001F13C1 /* AnalyticsModule.swift in Sources */,
 				DE040C8E2DEDFF8400BD99F3 /* LoadingViewController.swift in Sources */,
 				DECC235D2EB3D04800DC4129 /* GoogleConsentWebScreen.swift in Sources */,
 				DEDE48752EA102E7003EBC2E /* ListViewSupplementaryItem.swift in Sources */,
@@ -2025,6 +2054,7 @@
 				DEA438202D0486AB00220030 /* ListViewSwipeAction.swift in Sources */,
 				DEAA700B2FFD2F6A00C977E0 /* EmptyRouteModalCoordinator.swift in Sources */,
 				DE7D55462D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */,
+				DE3E3C57302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift in Sources */,
 				DEBD74822E1165190064A2E0 /* CustomFieldDefinitionViewModel+Mode.swift in Sources */,
 				DE76A8ED2DC7A5F4003DE894 /* ImportFieldsView.swift in Sources */,
 				DE79BD082C4BF5A10008B98B /* BaseViewModel.swift in Sources */,
@@ -2052,6 +2082,7 @@
 				DECD51362EAD184100550F17 /* URLResolver.swift in Sources */,
 				DE0434542E67564600073CCA /* String+matches.swift in Sources */,
 				DEF4430C2E9D616A003E95AA /* NotesListViewModel.swift in Sources */,
+				DE64F841302B44B800902B17 /* AnalyticsManager.swift in Sources */,
 				DE3D43E72E059EDF00A34A43 /* ImportContentContainerCoordinator.swift in Sources */,
 				DE6D7E612FBDB3760075561A /* Debounce.swift in Sources */,
 				DE2EDD582EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,
@@ -2123,6 +2154,7 @@
 				DEB4A6B72CAEA99900B66184 /* DebugPerfomanceView.swift in Sources */,
 				DE79BCCF2C4BDD3F0008B98B /* DuplicatesEliminator.swift in Sources */,
 				DE6D7E6B2FBF33100075561A /* JSONDecoder+journal.swift in Sources */,
+				DE3E3C5F302C5FB6001F13C1 /* DebugAnalyticsProvider.swift in Sources */,
 				DE6D7E682FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift in Sources */,
 				DED6EF372EBE5F930036BE60 /* SearchNotesModifierModel.swift in Sources */,
 				DE6336BA2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */,

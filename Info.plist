@@ -4,6 +4,10 @@
 <dict>
 	<key>SentryDSN</key>
 	<string>$(SENTRY_DSN)</string>
+	<key>AmplitudeAppStoreAPIKey</key>
+	<string>$(AMPLITUDE_APPSTORE_API_KEY)</string>
+	<key>AmplitudeTestFlightAPIKey</key>
+	<string>$(AMPLITUDE_TESTFLIGHT_API_KEY)</string>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>CFBundleDocumentTypes</key>
