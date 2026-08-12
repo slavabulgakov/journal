@@ -11,6 +11,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     var contextProvider: ContextProvider
     var syncMonitor: SyncMonitor
     var persistentContainer: NSPersistentContainer
+    var analytics: AnalyticsManagerProtocol
 
     var body: some View {
         NotesListView(
@@ -43,6 +44,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
             isSearchPresented = true
         })
+        .onAppear { analytics.track(.screenOpened(.notesList)) }
     }
 
     private func makeAddButton() -> some View {
@@ -66,6 +68,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 nil
             }
             note.changeFolder(to: folder)
+            analytics.track(.noteMoved)
             save()
         }
     }

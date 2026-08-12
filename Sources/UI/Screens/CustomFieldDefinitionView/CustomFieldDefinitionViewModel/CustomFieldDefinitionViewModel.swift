@@ -59,8 +59,9 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     private var entityListenerCancellable: AnyCancellable?
     private var originalState: State
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private let analytics: AnalyticsManagerProtocol
 
-    init(mode: Mode, coordinator: CustomFieldDefinitionViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager) {
+    init(mode: Mode, coordinator: CustomFieldDefinitionViewCoordinatorProtocol, contextProvider: ContextProvider, entityListenersManager: EntityListenersManager, analytics: AnalyticsManagerProtocol) {
         viewContext = contextProvider.viewContext
         let state: State
         switch mode {
@@ -78,7 +79,9 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         name = state.name
         self.coordinator = coordinator
         self.mode = mode
+        self.analytics = analytics
         super.init()
+        analytics.track(.screenOpened(.customFieldDefinition))
         entityListenerCancellable = entityListenersManager.add(listener: self)
         $keyboardPickers.map({ keyboards in
             Publishers
@@ -101,6 +104,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             let data = try JSONEncoder().journal.encode(transfer)
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.name).fild")
             try JournalError.wrap(data.write(to: url))
+            analytics.track(.customFieldDefinitionExported)
             coordinator?.shareFile(url)
         }
     }
@@ -132,11 +136,13 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             if try hasCustomFieldDefinition(withName: trimmedName) {
                 throw JournalError.expected(localizedDescription: "Custom field definition with this name already exists. Please choose another one.")
             }
+            let isNew = entity == nil
             let entity = updateEntity(by: currentState)
             self.entity = entity
             originalState = currentState
             try viewContext.journal.save()
             updateSavedState()
+            analytics.track(isNew ? .customFieldDefinitionCreated : .customFieldDefinitionUpdated)
             coordinator?.dismissAndReturn(entity)
         }
     }
@@ -170,6 +176,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
 
     func addAction() {
         coordinator?.show(nil, actions: currentState.actions) { [weak self] in
+            self?.analytics.track(.customFieldActionSaved)
             self?.currentState.actions = $0
         }
     }
@@ -192,6 +199,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     func addRegex() {
         coordinator?.editRegex(nil, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
+            analytics.track(.customFieldRegexAdded)
             currentState.regexes = regexes
         }
     }
@@ -199,11 +207,13 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     func editRegex(_ regex: String) {
         coordinator?.editRegex(regex, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
+            analytics.track(.customFieldRegexEdited)
             currentState.regexes = regexes
         }
     }
 
     func deleteRegex(_ regex: String) {
+        analytics.track(.customFieldRegexDeleted)
         currentState.regexes.removeAll(where: { $0 == regex })
     }
 

@@ -4,12 +4,15 @@ import UIKit
 final class RecentActionsViewModel: BaseViewModel {
     private let coordinator: RecentActionsScreenCoordinator
     private let contextProvider: ContextProvider
+    private let analytics: AnalyticsManagerProtocol
     var viewContext: NSManagedObjectContext { contextProvider.viewContext }
 
-    init(coordinator: RecentActionsScreenCoordinator, contextProvider: ContextProvider) {
+    init(coordinator: RecentActionsScreenCoordinator, contextProvider: ContextProvider, analytics: AnalyticsManagerProtocol) {
         self.coordinator = coordinator
         self.contextProvider = contextProvider
+        self.analytics = analytics
         super.init()
+        analytics.track(.screenOpened(.recentActions))
     }
 
     func execute(_ action: RecentAction) {
@@ -24,6 +27,7 @@ final class RecentActionsViewModel: BaseViewModel {
                     note: action.note,
                     noteTitle: action.noteTitle
                 )
+                analytics.track(.recentActionExecuted)
             }
         }
     }
@@ -31,6 +35,7 @@ final class RecentActionsViewModel: BaseViewModel {
     func openNote(for action: RecentAction) {
         run { () throws(JournalError) in
             try coordinator.openNote(for: action)
+            analytics.track(.recentActionNoteOpened)
         }
     }
 
@@ -38,6 +43,7 @@ final class RecentActionsViewModel: BaseViewModel {
         run { () throws(JournalError) in
             actions.forEach(viewContext.delete)
             try viewContext.journal.saveOrRollback()
+            analytics.track(.recentActionsDeleted(count: actions.count))
         }
     }
 }

@@ -216,6 +216,8 @@
 		DE64F83F302B3C0D00902B17 /* AmplitudeSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DE64F83E302B3C0D00902B17 /* AmplitudeSwift */; };
 		DE64F841302B44B800902B17 /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE64F840302B44B800902B17 /* AnalyticsManager.swift */; };
 		DE64F842302B44B800902B17 /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE64F840302B44B800902B17 /* AnalyticsManager.swift */; };
+		DE60AA010000000200AABBCC /* JournalAnalyticsEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE60AA010000000100AABBCC /* JournalAnalyticsEvent.swift */; };
+		DE60AA010000000300AABBCC /* JournalAnalyticsEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE60AA010000000100AABBCC /* JournalAnalyticsEvent.swift */; };
 		DE6534E72DD11A6200DC0006 /* ExtractFieldsViewModel+extract.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E62DD11A6200DC0006 /* ExtractFieldsViewModel+extract.swift */; };
 		DE6534EA2DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6534E92DD11C5B00DC0006 /* ImportFieldsViewModel+EntityListener.swift */; };
 		DE695A632A2BD41C00DA9CD7 /* View+ErrorAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE695A622A2BD41C00DA9CD7 /* View+ErrorAlert.swift */; };
@@ -575,6 +577,7 @@
 		DE3D43E92E05BE2A00A34A43 /* FildRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FildRequest.swift; sourceTree = "<group>"; };
 		DE3D43EB2E05F27E00A34A43 /* SystemInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemInfo.swift; sourceTree = "<group>"; };
 		DE3E3C56302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmplitudeAnalyticsProvider.swift; sourceTree = "<group>"; };
+		DE60AA010000000100AABBCC /* JournalAnalyticsEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalAnalyticsEvent.swift; sourceTree = "<group>"; };
 		DE3E3C5A302C5F9F001F13C1 /* AnalyticsModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsModule.swift; sourceTree = "<group>"; };
 		DE3E3C5D302C5FB6001F13C1 /* DebugAnalyticsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugAnalyticsProvider.swift; sourceTree = "<group>"; };
 		DE42CE142D8344B200596DC9 /* MainModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainModule.swift; sourceTree = "<group>"; };
@@ -1150,6 +1153,7 @@
 				DE3E3C5D302C5FB6001F13C1 /* DebugAnalyticsProvider.swift */,
 				DE3E3C5A302C5F9F001F13C1 /* AnalyticsModule.swift */,
 				DE3E3C56302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift */,
+				DE60AA010000000100AABBCC /* JournalAnalyticsEvent.swift */,
 				DE64F840302B44B800902B17 /* AnalyticsManager.swift */,
 			);
 			path = Analytics;
@@ -1939,6 +1943,7 @@
 				DE42CE152D8344B600596DC9 /* MainModule.swift in Sources */,
 				DE2882572BE0D0DD003D27CD /* FolderSettingsViewModel.swift in Sources */,
 				DE3E3C5E302C5FB6001F13C1 /* DebugAnalyticsProvider.swift in Sources */,
+				DE60AA010000000200AABBCC /* JournalAnalyticsEvent.swift in Sources */,
 				76619B8629F5A7A100C78B52 /* Note.swift in Sources */,
 				DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */,
 				DE39BCAE2E0C826F00BF37D9 /* CustomFieldDefinitionViewModel+State.swift in Sources */,
@@ -2155,6 +2160,7 @@
 				DE79BCCF2C4BDD3F0008B98B /* DuplicatesEliminator.swift in Sources */,
 				DE6D7E6B2FBF33100075561A /* JSONDecoder+journal.swift in Sources */,
 				DE3E3C5F302C5FB6001F13C1 /* DebugAnalyticsProvider.swift in Sources */,
+				DE60AA010000000300AABBCC /* JournalAnalyticsEvent.swift in Sources */,
 				DE6D7E682FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift in Sources */,
 				DED6EF372EBE5F930036BE60 /* SearchNotesModifierModel.swift in Sources */,
 				DE6336BA2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */,

@@ -22,5 +22,7 @@ final class AmplitudeAnalyticsProvider: AnalyticsProviderProtocol {
     }
 
     func performTracking(with event: any TrackingEvent) {
+        guard let event = event as? JournalAnalyticsEvent else { return }
+        amplitude.track(eventType: event.name, eventProperties: event.properties)
     }
 }

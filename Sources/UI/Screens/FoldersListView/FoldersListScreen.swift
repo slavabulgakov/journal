@@ -6,11 +6,13 @@ struct FoldersListScreen: View {
     var contextProvider: ContextProvider
     @ObservedObject var syncMonitor: SyncMonitor
     @StateObject var entityCountMonitor: EntityCountMonitor<Folder>
+    var analytics: AnalyticsManagerProtocol
 
-    init(coordinator: FoldersListScreenCoordinator, contextProvider: ContextProvider, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer) {
+    init(coordinator: FoldersListScreenCoordinator, contextProvider: ContextProvider, syncMonitor: SyncMonitor, persistentContainer: NSPersistentContainer, analytics: AnalyticsManagerProtocol) {
         self.coordinator = coordinator
         self.contextProvider = contextProvider
         self.syncMonitor = syncMonitor
+        self.analytics = analytics
         let monitor = EntityCountMonitor<Folder>(makeFetchRequest: FoldersListView.makeFetchRequestFactory(), persistentContainer: persistentContainer)
         _entityCountMonitor = StateObject(wrappedValue: monitor)
     }
@@ -45,5 +47,6 @@ struct FoldersListScreen: View {
         // If count exists, add 3 to account for the three default folders: "All notes", "Notes", "Trash"
         .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 3 }))
         .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, onNoteTap: coordinator.show)
+        .onAppear { analytics.track(.screenOpened(.foldersList)) }
     }
 }

@@ -9,16 +9,19 @@ final class SettingsScreenViewModel: BaseViewModel {
     @Published var cameraIsShown = false
     @Published var isCallerIDEnabled = false
     private let coordinator: SettingsScreenCoordinator
+    private let analytics: AnalyticsManagerProtocol
     private var supportedUTTypes: [UTType] {
         let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
         return requests.flatMap(\.types)
     }
     var callerIDStatusTitle: String { isCallerIDEnabled ? "On" : "Off" }
 
-    init(coordinator: SettingsScreenCoordinator) {
+    init(coordinator: SettingsScreenCoordinator, analytics: AnalyticsManagerProtocol) {
         self.coordinator = coordinator
+        self.analytics = analytics
         appVersion = SystemInfo().appVersion
         super.init()
+        analytics.track(.screenOpened(.settings))
 
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIPasteboard.changedNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIScene.willEnterForegroundNotification, object: nil)
@@ -28,10 +31,12 @@ final class SettingsScreenViewModel: BaseViewModel {
     }
 
     func importFromText() {
+        analytics.track(.importFromTextStarted)
         coordinator.showImportContentView(EmptyExternalContent())
     }
 
     @objc func importPhotoFromCamera() {
+        analytics.track(.importFromCameraStarted)
         cameraIsShown = true
     }
 
@@ -59,11 +64,13 @@ final class SettingsScreenViewModel: BaseViewModel {
             }
         }
         if !externalContentItems.isEmpty {
+            analytics.track(.importFromPasteboardStarted)
             coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
     }
 
     func importFiles(_ result: Result<[URL], Error>, isCustomFieldDefinition: Bool) {
+        analytics.track(.importFromFilesStarted)
         run { () throws(JournalError) in
             if isCustomFieldDefinition {
                 try importCustomFieldDefinition(result)

@@ -7,11 +7,14 @@ final class TrashViewModel: BaseViewModel {
     }
     private let coordinator: TrashViewCoordinator
     let contextProvider: ContextProvider
+    private let analytics: AnalyticsManagerProtocol
 
-    init(coordinator: TrashViewCoordinator, contextProvider: ContextProvider) {
+    init(coordinator: TrashViewCoordinator, contextProvider: ContextProvider, analytics: AnalyticsManagerProtocol) {
         self.contextProvider = contextProvider
         self.coordinator = coordinator
+        self.analytics = analytics
         super.init()
+        analytics.track(.screenOpened(.trash))
     }
 
     func tap(_ note: Note) {
@@ -22,6 +25,7 @@ final class TrashViewModel: BaseViewModel {
         run { () throws(JournalError) in
             note.recoverUserDeletion()
             try viewContext.journal.save()
+            analytics.track(.noteRecoveredFromTrash)
         }
     }
 
@@ -29,6 +33,7 @@ final class TrashViewModel: BaseViewModel {
         run { () throws(JournalError) in
             viewContext.delete(note)
             try viewContext.journal.save()
+            analytics.track(.notePermanentlyDeleted)
         }
     }
 

@@ -8,21 +8,26 @@ final class FolderSettingsViewModel: BaseViewModel {
     private let viewContext: NSManagedObjectContext
     private var folder: Folder?
     @Published var template: Note?
+    private let analytics: AnalyticsManagerProtocol
 
-    init(coordinator: FolderSettingsViewCoordinator, folder: EntityID<Folder>?, contextProvider: ContextProvider) {
+    init(coordinator: FolderSettingsViewCoordinator, folder: EntityID<Folder>?, contextProvider: ContextProvider, analytics: AnalyticsManagerProtocol) {
         viewContext = contextProvider.viewContext
         self.coordinator = coordinator
+        self.analytics = analytics
         let folder = folder?.object(from: viewContext)
         self.folder = folder
         folderName = folder?.title ?? "New folder"
         template = folder?.template
+        analytics.track(.screenOpened(.folderSettings))
     }
 
     func save() {
         run { () throws(JournalError) in
+            let isNew = self.folder == nil
             let entity = self.folder ?? Folder.insert(into: viewContext)
             entity.change(title: folderName, template: template)
             try viewContext.journal.save()
+            analytics.track(isNew ? .folderCreated : .folderUpdated)
             coordinator.dismissAndReturn(entity)
         }
     }
@@ -34,10 +39,12 @@ final class FolderSettingsViewModel: BaseViewModel {
     func showTemplatePicker() {
         coordinator.showTemplatePicker() { [weak self] template in
             self?.template = template
+            self?.analytics.track(.folderTemplateSet)
         }
     }
 
     func removeTemplate() {
         template = nil
+        analytics.track(.folderTemplateRemoved)
     }
 }

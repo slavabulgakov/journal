@@ -28,7 +28,8 @@ extension ImportContentContainerCoordinator {
 
     func showFeedback() {
         let screenshot = viewController.view.window!.makeSnapshot()
-        let feedbackScreen = FeedbackScreen(screenshot: screenshot, showShakeToFeedbackToggle: false)
+        let analytics: AnalyticsManagerProtocol = serviceLocator.get()
+        let feedbackScreen = FeedbackScreen(screenshot: screenshot, showShakeToFeedbackToggle: false, analytics: analytics)
         viewController.present(UIHostingController(rootView: feedbackScreen), animated: true)
     }
 }

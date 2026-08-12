@@ -11,23 +11,27 @@ extension NoteViewModel {
         private let viewContext: NSManagedObjectContext
         private var note: Note
         private var cancellable: AnyCancellable?
+        private let analytics: AnalyticsManagerProtocol
 
         init(
             note: EntityID<Note>,
             coordinator: NoteViewCoordinatorProtocol,
             entityListenersManager: EntityListenersManager,
-            contextProvider: ContextProvider
+            contextProvider: ContextProvider,
+            analytics: AnalyticsManagerProtocol
         ) {
             viewContext = contextProvider.viewContext
             let note = note.object(from: viewContext)
             self.note = note
             self.coordinator = coordinator
+            self.analytics = analytics
             mode = CurrentValueSubject(.view(.init(
                 note: note,
                 viewContext: viewContext,
                 coordinator: coordinator
             )))
             cancellable = entityListenersManager.add(listener: self)
+            analytics.track(.screenOpened(.note))
         }
 
         func updated(_ entity: Note) {
@@ -45,6 +49,7 @@ extension NoteViewModel {
         }
 
         func edit() {
+            analytics.track(.noteEditingStarted)
             mode.value = .edit(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
 
@@ -55,10 +60,12 @@ extension NoteViewModel {
             let fields = try Note.Fields(from: viewModel.output)
             note.change(fields)
             try viewContext.journal.save()
+            analytics.track(.noteSaved)
             switchToView()
         }
 
         func cancel() {
+            analytics.track(.noteEditingCancelled)
             switchToView()
         }
 
@@ -68,6 +75,7 @@ extension NoteViewModel {
             }
             viewModel.addTextField(text)
             try saveOrRollback(fields: viewModel.output)
+            analytics.track(.noteFieldAdded)
         }
 
         private func saveOrRollback(fields: [Field]) throws(JournalError) {
