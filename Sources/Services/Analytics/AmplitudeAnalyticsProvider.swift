@@ -10,7 +10,12 @@ final class AmplitudeAnalyticsProvider: AnalyticsProviderProtocol {
         let appStoreAPIKey = Self.apiKey(forInfoDictionaryKey: "AmplitudeAppStoreAPIKey")
         let isTestFlight = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
         let apiKey = isTestFlight ? testFlightAPIKey : appStoreAPIKey
-        amplitude = Amplitude(configuration: Configuration(apiKey: apiKey, serverZone: .EU))
+        let configuration = Configuration(
+            apiKey: apiKey,
+            serverZone: .EU,
+            autocapture: [.sessions, .appLifecycles, .screenViews, .elementInteractions, .frustrationInteractions]
+        )
+        amplitude = Amplitude(configuration: configuration)
     }
 
     static func apiKey(forInfoDictionaryKey key: String) -> String {
