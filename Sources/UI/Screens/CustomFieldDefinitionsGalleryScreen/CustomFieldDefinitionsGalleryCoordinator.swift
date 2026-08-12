@@ -11,8 +11,7 @@ final class CustomFieldDefinitionsGalleryCoordinator: EmptyRouteModalCoordinator
 
     func start() {
         let analytics: AnalyticsManagerProtocol = serviceLocator.get()
-        analytics.track(.screenOpened(.customFieldDefinitionsGallery))
-        super.start(view: CustomFieldDefinitionsGalleryScreen(coordinator: self))
+        super.start(view: CustomFieldDefinitionsGalleryScreen(coordinator: self, analytics: analytics))
     }
 
     func showImportContentView(_ externalContent: any ExternalContent) {
