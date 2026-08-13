@@ -2242,6 +2242,7 @@
 /* Begin XCBuildConfiguration section */
 		7692D313293D33D7003FCC13 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DEB38B6B2F0FC203000DDDE2 /* Cloud.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
