@@ -81,7 +81,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         self.mode = mode
         self.analytics = analytics
         super.init()
-        analytics.track(JournalAnalyticsEvent.screenOpened(.customFieldDefinition))
+        analytics.track(CustomFieldDefinitionTracking.screen)
         entityListenerCancellable = entityListenersManager.add(listener: self)
         $keyboardPickers.map({ keyboards in
             Publishers
@@ -104,7 +104,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             let data = try JSONEncoder().journal.encode(transfer)
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(transfer.content.name).fild")
             try JournalError.wrap(data.write(to: url))
-            analytics.track(JournalAnalyticsEvent.customFieldDefinitionExported)
+            analytics.track(CustomFieldDefinitionTracking.Event.exported)
             coordinator?.shareFile(url)
         }
     }
@@ -142,7 +142,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             originalState = currentState
             try viewContext.journal.save()
             updateSavedState()
-            let event: JournalAnalyticsEvent = isNew ? .customFieldDefinitionCreated : .customFieldDefinitionUpdated
+            let event: some TrackingEvent = isNew ? CustomFieldDefinitionTracking.Event.created : CustomFieldDefinitionTracking.Event.updated
             analytics.track(event)
             coordinator?.dismissAndReturn(entity)
         }
@@ -177,7 +177,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
 
     func addAction() {
         coordinator?.show(nil, actions: currentState.actions) { [weak self] in
-            self?.analytics.track(JournalAnalyticsEvent.customFieldActionSaved)
+            self?.analytics.track(CustomFieldDefinitionTracking.Event.actionSaved)
             self?.currentState.actions = $0
         }
     }
@@ -200,7 +200,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     func addRegex() {
         coordinator?.editRegex(nil, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
-            analytics.track(JournalAnalyticsEvent.customFieldRegexAdded)
+            analytics.track(CustomFieldDefinitionTracking.Event.regexAdded)
             currentState.regexes = regexes
         }
     }
@@ -208,13 +208,13 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     func editRegex(_ regex: String) {
         coordinator?.editRegex(regex, regexes: regexListItems) { [weak self] regexes in
             guard let self else { return }
-            analytics.track(JournalAnalyticsEvent.customFieldRegexEdited)
+            analytics.track(CustomFieldDefinitionTracking.Event.regexEdited)
             currentState.regexes = regexes
         }
     }
 
     func deleteRegex(_ regex: String) {
-        analytics.track(JournalAnalyticsEvent.customFieldRegexDeleted)
+        analytics.track(CustomFieldDefinitionTracking.Event.regexDeleted)
         currentState.regexes.removeAll(where: { $0 == regex })
     }
 

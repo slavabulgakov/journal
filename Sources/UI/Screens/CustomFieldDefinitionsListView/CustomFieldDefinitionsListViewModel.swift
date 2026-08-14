@@ -12,7 +12,7 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
         self.coordinator = coordinator
         self.analytics = analytics
         super.init()
-        analytics.track(JournalAnalyticsEvent.screenOpened(.customFieldDefinitionsList))
+        analytics.track(CustomFieldDefinitionTracking.listScreen)
     }
 
     func add() {
@@ -25,7 +25,7 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
         run { () throws(JournalError) in
             viewContext.delete(customFieldDefinition)
             try viewContext.journal.save()
-            analytics.track(JournalAnalyticsEvent.customFieldDefinitionDeleted)
+            analytics.track(CustomFieldDefinitionTracking.Event.deleted)
         }
     }
 

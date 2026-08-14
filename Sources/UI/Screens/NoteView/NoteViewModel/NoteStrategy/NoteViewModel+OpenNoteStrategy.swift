@@ -31,7 +31,7 @@ extension NoteViewModel {
                 coordinator: coordinator
             )))
             cancellable = entityListenersManager.add(listener: self)
-            analytics.track(JournalAnalyticsEvent.screenOpened(.note))
+            analytics.track(NoteTracking.screen)
         }
 
         func updated(_ entity: Note) {
@@ -49,7 +49,7 @@ extension NoteViewModel {
         }
 
         func edit() {
-            analytics.track(JournalAnalyticsEvent.noteEditingStarted)
+            analytics.track(NoteTracking.Event.editingStarted)
             mode.value = .edit(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
         }
 
@@ -60,12 +60,12 @@ extension NoteViewModel {
             let fields = try Note.Fields(from: viewModel.output)
             note.change(fields)
             try viewContext.journal.save()
-            analytics.track(JournalAnalyticsEvent.noteSaved)
+            analytics.track(NoteTracking.Event.saved)
             switchToView()
         }
 
         func cancel() {
-            analytics.track(JournalAnalyticsEvent.noteEditingCancelled)
+            analytics.track(NoteTracking.Event.editingCancelled)
             switchToView()
         }
 
@@ -75,7 +75,7 @@ extension NoteViewModel {
             }
             viewModel.addTextField(text)
             try saveOrRollback(fields: viewModel.output)
-            analytics.track(JournalAnalyticsEvent.noteFieldAdded)
+            analytics.track(NoteTracking.Event.fieldAdded)
         }
 
         private func saveOrRollback(fields: [Field]) throws(JournalError) {

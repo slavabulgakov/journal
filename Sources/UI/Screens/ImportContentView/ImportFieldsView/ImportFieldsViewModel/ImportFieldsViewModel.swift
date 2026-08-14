@@ -49,7 +49,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         self.analytics = analytics
         super.init()
         cancellable = entityListenersManager.add(listener: self)
-        analytics.track(JournalAnalyticsEvent.screenOpened(.importContent))
+        analytics.track(ImportTracking.screen)
     }
 
     func showNotePicker() {
@@ -59,7 +59,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     func cancel() {
-        analytics.track(JournalAnalyticsEvent.importCancelled)
+        analytics.track(ImportTracking.Event.cancelled)
         coordinator?.cancelSharing()
     }
 
@@ -88,7 +88,7 @@ final class ImportFieldsViewModel: BaseViewModel {
 
             note.change(allFields)
             try viewContext.journal.saveOrRollback()
-            analytics.track(JournalAnalyticsEvent.importSaved)
+            analytics.track(ImportTracking.Event.saved)
             coordinator?.completeSharing()
             if openInApp {
                 try coordinator?.openNoteInApp(noteId: note.id.uuidString)

@@ -47,6 +47,6 @@ struct FoldersListScreen: View {
         // If count exists, add 3 to account for the three default folders: "All notes", "Notes", "Trash"
         .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 3 }))
         .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, onNoteTap: coordinator.show)
-        .onAppear { analytics.track(JournalAnalyticsEvent.screenOpened(.foldersList)) }
+        .onAppear { analytics.track(FolderTracking.foldersListScreen) }
     }
 }
