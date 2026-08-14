@@ -26,8 +26,11 @@ final class AmplitudeAnalyticsProvider: AnalyticsProviderProtocol {
         return apiKey
     }
 
-    func performTracking(with event: any TrackingEvent) {
-        guard let event = event as? JournalAnalyticsEvent else { return }
-        amplitude.track(eventType: event.name, eventProperties: event.properties)
+    func trackScreen(name: String) {
+        amplitude.track(event: ScreenViewedEvent(screenName: name))
+    }
+
+    func trackEvent(name: String, properties: [String : Any]?) {
+        amplitude.track(eventType: name, eventProperties: properties)
     }
 }

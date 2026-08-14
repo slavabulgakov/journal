@@ -29,4 +29,18 @@ protocol TrackingEvent: Sendable {}
 protocol AnalyticsProviderProtocol: Sendable {
     @MainActor
     func performTracking(with event: TrackingEvent)
+
+    @MainActor
+    func trackEvent(name: String, properties: [String: Any]?)
+
+    @MainActor
+    func trackScreen(name: String)
+}
+
+extension AnalyticsProviderProtocol {
+    @MainActor
+    func performTracking(with event: any TrackingEvent) {
+        guard let event = event as? GeneralTrackingEvent else { return }
+        event.track(self)
+    }
 }
