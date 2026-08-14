@@ -8,11 +8,11 @@ struct RecentActionsTracking {
         }
 
         static var openNote: some TrackingEvent {
-            ActionEvent(name: "recent_action_open_note_clicked", properties: nil)
+            ActionEvent(name: "recent_action_note_opened", properties: nil)
         }
 
         static func delete(count: Int) -> some TrackingEvent {
-            ActionEvent(name: "recent_action_deleted", properties: ["count": count])
+            ActionEvent(name: "recent_actions_deleted", properties: ["count": count])
         }
     }
 }
