@@ -49,6 +49,9 @@ final class ImportFieldsViewModel: BaseViewModel {
         self.analytics = analytics
         super.init()
         cancellable = entityListenersManager.add(listener: self)
+    }
+
+    func trackSeenEvent() {
         analytics.track(ImportTracking.screen)
     }
 

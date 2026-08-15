@@ -92,6 +92,7 @@ struct SettingsScreen: View {
                 Text("App version: \(viewModel.appVersion)")
             }
         }
+        .onAppear(perform: viewModel.trackSeenEvent)
         .photosPicker(isPresented: $photoPickerIsShown, onCompletion: viewModel.addAttachments)
         .galleryAccessAlert(isPresented: $settingsAlertIsShown)
         .camera(isPresented: $viewModel.cameraIsShown, completion: { result in

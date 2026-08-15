@@ -18,6 +18,9 @@ final class FolderSettingsViewModel: BaseViewModel {
         self.folder = folder
         folderName = folder?.title ?? "New folder"
         template = folder?.template
+    }
+
+    func trackSeenEvent() {
         analytics.track(FolderTracking.screen)
     }
 

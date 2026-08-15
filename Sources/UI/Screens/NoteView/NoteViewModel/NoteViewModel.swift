@@ -38,4 +38,8 @@ final class NoteViewModel: BaseViewModel {
             self.text = ""
         }
     }
+
+    func trackSeenEvent() {
+        strategy.trackSeenEvent()
+    }
 }

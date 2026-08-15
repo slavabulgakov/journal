@@ -27,6 +27,7 @@ struct FolderSettingsView: View {
         })
         .onAppear(perform: {
             focused = true
+            viewModel.trackSeenEvent()
         })
     }
 }

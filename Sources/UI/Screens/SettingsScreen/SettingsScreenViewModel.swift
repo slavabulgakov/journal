@@ -21,13 +21,16 @@ final class SettingsScreenViewModel: BaseViewModel {
         self.analytics = analytics
         appVersion = SystemInfo().appVersion
         super.init()
-        analytics.track(ImportTracking.settingsScreen)
 
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIPasteboard.changedNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(checkPasteboardContent), name: UIScene.willEnterForegroundNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(refreshCallerIDStatus), name: UIScene.willEnterForegroundNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(importFromPasteboard), name: .importFromPasteboardActivated, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(importPhotoFromCamera), name: .importPhotoFromCameraActivated, object: nil)
+    }
+
+    func trackSeenEvent() {
+        analytics.track(ImportTracking.settingsScreen)
     }
 
     func importFromText() {

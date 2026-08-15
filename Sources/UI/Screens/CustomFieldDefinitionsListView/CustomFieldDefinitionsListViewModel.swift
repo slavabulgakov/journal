@@ -12,6 +12,9 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
         self.coordinator = coordinator
         self.analytics = analytics
         super.init()
+    }
+
+    func trackSeenEvent() {
         analytics.track(CustomFieldDefinitionTracking.listScreen)
     }
 

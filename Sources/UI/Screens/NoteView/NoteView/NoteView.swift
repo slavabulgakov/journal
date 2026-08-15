@@ -6,6 +6,7 @@ struct NoteView: View {
 
     var body: some View {
         Content(viewModel: viewModel)
+            .onAppear(perform: viewModel.trackSeenEvent)
             .navigationBarBackButtonHidden(viewModel.navigationBarBackButtonHidden)
             .toolbar(content: {
                 ToolbarItem(placement: .navigationBarTrailing) {

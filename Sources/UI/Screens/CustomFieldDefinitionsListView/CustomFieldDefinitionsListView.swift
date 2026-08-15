@@ -36,6 +36,7 @@ struct CustomFieldDefinitionsListView: View {
             },
             viewContext: viewModel.viewContext
         )
+        .onAppear(perform: viewModel.trackSeenEvent)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Menu("More", systemImage: "ellipsis") {

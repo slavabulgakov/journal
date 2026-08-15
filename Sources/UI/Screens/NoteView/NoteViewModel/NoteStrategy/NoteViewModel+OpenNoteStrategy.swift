@@ -31,7 +31,6 @@ extension NoteViewModel {
                 coordinator: coordinator
             )))
             cancellable = entityListenersManager.add(listener: self)
-            analytics.track(NoteTracking.screen)
         }
 
         func updated(_ entity: Note) {
@@ -96,6 +95,10 @@ extension NoteViewModel {
                 viewContext: viewContext,
                 coordinator: coordinator
             ))
+        }
+
+        func trackSeenEvent() {
+            analytics.track(NoteTracking.screen)
         }
     }
 }

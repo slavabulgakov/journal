@@ -18,7 +18,6 @@ extension NoteViewModel {
             self.analytics = analytics
             let template = folder?.template
             mode = CurrentValueSubject(.edit(.init(data: template?.data, viewContext: viewContext, coordinator: coordinator)))
-            analytics.track(NoteTracking.addNoteScreen)
         }
 
         func edit() {}
@@ -47,6 +46,10 @@ extension NoteViewModel {
 
         func addTextField(_ text: String) throws(JournalError) {
             throw JournalError.unexpected()
+        }
+
+        func trackSeenEvent() {
+            analytics.track(NoteTracking.addNoteScreen)
         }
     }
 }

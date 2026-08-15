@@ -81,7 +81,6 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         self.mode = mode
         self.analytics = analytics
         super.init()
-        analytics.track(CustomFieldDefinitionTracking.screen)
         entityListenerCancellable = entityListenersManager.add(listener: self)
         $keyboardPickers.map({ keyboards in
             Publishers
@@ -95,6 +94,10 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         }).store(in: &cancellables)
         updateKeyboardPickers()
         updateSavedState()
+    }
+
+    func trackSeenEvent() {
+        analytics.track(CustomFieldDefinitionTracking.screen)
     }
 
     func export() {

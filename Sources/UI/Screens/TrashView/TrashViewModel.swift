@@ -14,6 +14,9 @@ final class TrashViewModel: BaseViewModel {
         self.coordinator = coordinator
         self.analytics = analytics
         super.init()
+    }
+
+    func trackSeenEvent() {
         analytics.track(TrashTracking.screen)
     }
 
