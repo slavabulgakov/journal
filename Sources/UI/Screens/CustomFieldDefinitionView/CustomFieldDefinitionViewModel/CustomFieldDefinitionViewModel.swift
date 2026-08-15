@@ -142,8 +142,12 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             originalState = currentState
             try viewContext.journal.save()
             updateSavedState()
-            let event: some TrackingEvent = isNew ? CustomFieldDefinitionTracking.Event.created : CustomFieldDefinitionTracking.Event.updated
-            analytics.track(event)
+            if isNew {
+                analytics.track(CustomFieldDefinitionTracking.Event.created)
+            } else {
+                analytics.track(CustomFieldDefinitionTracking.Event.updated)
+            }
+
             coordinator?.dismissAndReturn(entity)
         }
     }

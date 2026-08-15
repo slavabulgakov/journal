@@ -27,8 +27,11 @@ final class FolderSettingsViewModel: BaseViewModel {
             let entity = self.folder ?? Folder.insert(into: viewContext)
             entity.change(title: folderName, template: template)
             try viewContext.journal.save()
-            let event: some TrackingEvent = isNew ? FolderTracking.Event.created : FolderTracking.Event.updated
-            analytics.track(event)
+            if isNew {
+                analytics.track(FolderTracking.Event.created)
+            } else {
+                analytics.track(FolderTracking.Event.updated)
+            }
             coordinator.dismissAndReturn(entity)
         }
     }
