@@ -24,7 +24,7 @@ struct CustomFieldDefinitionsGalleryScreen: View {
         }
         .errorAlert(error: $error)
         .onAppear(perform: loadCustomFieldDefinitions)
-        .onAppear { analytics.track(CustomFieldDefinitionTracking.galleryScreen) }
+        .onAppear { analytics.track(CustomFieldDefinitionTracking.Screen.gallery) }
     }
 
     private func loadCustomFieldDefinitions() {

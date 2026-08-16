@@ -1,7 +1,9 @@
 struct NoteTracking {
-    static var notesListScreen: some TrackingEvent { ScreenEvent(name: "notes_list") }
-    static var screen: some TrackingEvent { ScreenEvent(name: "note") }
-    static var addNoteScreen: some TrackingEvent { ScreenEvent(name: "add_note") }
+    enum Screen {
+        static var notesList: some TrackingEvent { ScreenEvent(name: "notes_list") }
+        static var note: some TrackingEvent { ScreenEvent(name: "note") }
+        static var addNote: some TrackingEvent { ScreenEvent(name: "add_note") }
+    }
 
     enum Event {
         static var created: some TrackingEvent { ActionEvent(name: "note_created", properties: nil) }

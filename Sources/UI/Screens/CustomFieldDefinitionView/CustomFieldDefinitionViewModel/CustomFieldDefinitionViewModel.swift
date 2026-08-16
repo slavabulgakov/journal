@@ -97,7 +97,15 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     func trackSeenEvent() {
-        analytics.track(CustomFieldDefinitionTracking.screen)
+        switch mode {
+        case .add:
+            analytics.track(CustomFieldDefinitionTracking.Screen.add)
+        case .edit:
+            analytics.track(CustomFieldDefinitionTracking.Screen.edit)
+        case .import:
+            analytics.track(CustomFieldDefinitionTracking.Screen.import)
+        }
+
     }
 
     func export() {

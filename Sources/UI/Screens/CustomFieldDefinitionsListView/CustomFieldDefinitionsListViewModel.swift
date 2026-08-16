@@ -15,10 +15,11 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
     }
 
     func trackSeenEvent() {
-        analytics.track(CustomFieldDefinitionTracking.listScreen)
+        analytics.track(CustomFieldDefinitionTracking.Screen.list)
     }
 
     func add() {
+        analytics.track(CustomFieldDefinitionTracking.Event.add)
         coordinator.addCustomFieldDefinition { [weak coordinator] entity in
             coordinator?.show(entity)
         }
@@ -33,6 +34,7 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
     }
 
     func tap(_ customFieldDefinition: CustomFieldDefinition) {
+        analytics.track(CustomFieldDefinitionTracking.Event.openField)
         coordinator.show(customFieldDefinition)
     }
 

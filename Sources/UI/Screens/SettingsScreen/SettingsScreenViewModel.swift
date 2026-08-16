@@ -30,7 +30,7 @@ final class SettingsScreenViewModel: BaseViewModel {
     }
 
     func trackSeenEvent() {
-        analytics.track(ImportTracking.settingsScreen)
+        analytics.track(ImportTracking.Screen.settings)
     }
 
     func importFromText() {

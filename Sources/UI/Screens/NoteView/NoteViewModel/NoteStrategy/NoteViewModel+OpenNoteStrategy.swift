@@ -98,7 +98,7 @@ extension NoteViewModel {
         }
 
         func trackSeenEvent() {
-            analytics.track(NoteTracking.screen)
+            analytics.track(NoteTracking.Screen.note)
         }
     }
 }

@@ -52,7 +52,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     func trackSeenEvent() {
-        analytics.track(ImportTracking.screen)
+        analytics.track(ImportTracking.Screen.importFields)
     }
 
     func showNotePicker() {

@@ -1,6 +1,8 @@
 struct ImportTracking {
-    static var settingsScreen: some TrackingEvent { ScreenEvent(name: "settings") }
-    static var screen: some TrackingEvent { ScreenEvent(name: "import_content") }
+    enum Screen {
+        static var settings: some TrackingEvent { ScreenEvent(name: "settings") }
+        static var importFields: some TrackingEvent { ScreenEvent(name: "import_fields") }
+    }
 
     enum Event {
         static var fromTextStarted: some TrackingEvent { ActionEvent(name: "import_from_text_started", properties: nil) }

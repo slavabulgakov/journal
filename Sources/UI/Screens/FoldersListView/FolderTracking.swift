@@ -1,6 +1,8 @@
 struct FolderTracking {
-    static var foldersListScreen: some TrackingEvent { ScreenEvent(name: "folders_list") }
-    static var screen: some TrackingEvent { ScreenEvent(name: "folder_settings") }
+    enum Screen {
+        static var foldersList: some TrackingEvent { ScreenEvent(name: "folders_list") }
+        static var folderSettings: some TrackingEvent { ScreenEvent(name: "folder_settings") }
+    }
 
     enum Event {
         static var created: some TrackingEvent { ActionEvent(name: "folder_created", properties: nil) }

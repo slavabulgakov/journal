@@ -49,7 +49,7 @@ extension NoteViewModel {
         }
 
         func trackSeenEvent() {
-            analytics.track(NoteTracking.addNoteScreen)
+            analytics.track(NoteTracking.Screen.addNote)
         }
     }
 }

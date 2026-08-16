@@ -21,7 +21,7 @@ final class FolderSettingsViewModel: BaseViewModel {
     }
 
     func trackSeenEvent() {
-        analytics.track(FolderTracking.screen)
+        analytics.track(FolderTracking.Screen.folderSettings)
     }
 
     func save() {
