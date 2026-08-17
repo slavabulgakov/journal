@@ -4,6 +4,16 @@ import Foundation
 @MainActor
 final class AmplitudeAnalyticsProvider: AnalyticsProviderProtocol {
     private let amplitude: Amplitude?
+    private static let defaults = UserDefaults.appGroup
+    private static let disabledUserDefaultsKey = "Amplitude.disabled"
+    static var isDisabled: Bool {
+        get {
+            defaults.bool(forKey: Self.disabledUserDefaultsKey)
+        }
+        set {
+            defaults.set(newValue, forKey: Self.disabledUserDefaultsKey)
+        }
+    }
 
     init() {
         let isTestFlight = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
@@ -25,6 +35,7 @@ final class AmplitudeAnalyticsProvider: AnalyticsProviderProtocol {
 
         let configuration = Configuration(
             apiKey: apiKey,
+            optOut: Self.isDisabled,
             logLevel: logLevel,
             serverZone: .EU,
             autocapture: [.sessions, .appLifecycles, .screenViews, .elementInteractions, .frustrationInteractions],

@@ -16,6 +16,10 @@ final class ServiceManager {
         factories[ObjectIdentifier(T.self)] = factory
     }
 
+    func register<T>(autowire factory: @escaping () -> T) {
+        register { _ in factory() }
+    }
+
     func register<T>(service: T) {
         services[ObjectIdentifier(T.self)] = service
     }

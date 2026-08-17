@@ -4,6 +4,11 @@ final class DebugPanelViewModel: BaseViewModel {
     @Published var allowCloudKitSync: Bool
     @Published var shouldRemoveCurrentDB = false
     @Published var isLogAlertShown = false
+    @Published var isAmplitudeDisabled: Bool {
+        didSet {
+            AmplitudeAnalyticsProvider.isDisabled = isAmplitudeDisabled
+        }
+    }
     var logAlertMessage = ""
     var isCloudKitSyncDisabledByProcessArgument: Bool
     private let fileManager: JournalFileManager
@@ -12,6 +17,7 @@ final class DebugPanelViewModel: BaseViewModel {
     init(coordinator: DebugPanelViewCoordinatorProtocol, fileManager: JournalFileManager) {
         self.fileManager = fileManager
         self.coordinator = coordinator
+        isAmplitudeDisabled = AmplitudeAnalyticsProvider.isDisabled
         allowCloudKitSync = !fileManager.isCloudKitSyncDisabled
         isCloudKitSyncDisabledByProcessArgument = Constants.isCloudKitSyncDisabledByProcessArgument
     }
@@ -57,7 +63,7 @@ final class DebugPanelViewModel: BaseViewModel {
         isLogAlertShown = true
     }
 
-    func cancel() {
+    func close() {
         coordinator.dismiss()
     }
 }

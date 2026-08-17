@@ -1,15 +1,16 @@
 struct AnalyticsModule: Module {
     func registerDependencies(in serviceManager: ServiceManager) {
+        serviceManager.register(autowire: AmplitudeAnalyticsProvider.init)
         serviceManager.register { locator in
-            let provider = AmplitudeAnalyticsProvider()
-            return provider as AnalyticsProviderProtocol
+            locator.get(AmplitudeAnalyticsProvider.self) as AnalyticsProviderProtocol
         }
+        serviceManager.register(autowire: DebugAnalyticsProvider.init)
         serviceManager.register { locator in
             let analyticsManager = AnalyticsManager()
             #if DEBUG
-            analyticsManager.register(DebugAnalyticsProvider())
+            analyticsManager.register(locator.get(DebugAnalyticsProvider.self))
             #else
-            analyticsManager.register(AmplitudeAnalyticsProvider())
+            analyticsManager.register(locator.get(AmplitudeAnalyticsProvider.self))
             #endif
             return analyticsManager as AnalyticsManagerProtocol
         }

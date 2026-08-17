@@ -13,6 +13,12 @@ struct DebugPanelView: View {
 #endif
             Button("Test error log", action: viewModel.sendTestErrorLog)
             Button("Test debug log", action: viewModel.sendTestDebugLog)
+            VStack(alignment: .leading) {
+                Toggle("Amplitude is disabled", isOn: $viewModel.isAmplitudeDisabled)
+                Text("Restart the app to apply the change")
+                    .foregroundStyle(Color.secondary)
+                    .font(.caption)
+            }
         }.toolbar(content: {
 #if DEBUG
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -20,7 +26,7 @@ struct DebugPanelView: View {
             }
 #endif
             ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: { viewModel.cancel() })
+                Button("Close", systemImage: "xmark", action: { viewModel.close() })
             }
         })
         .errorAlert(error: $viewModel.error)
