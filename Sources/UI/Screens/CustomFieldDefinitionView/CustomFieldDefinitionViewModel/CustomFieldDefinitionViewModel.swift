@@ -105,7 +105,6 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         case .import:
             analytics.track(CustomFieldDefinitionTracking.Screen.import)
         }
-
     }
 
     func export() {
