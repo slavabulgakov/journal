@@ -4,7 +4,9 @@ struct AnalyticsModule: Module {
         serviceManager.register { locator in
             locator.get(AmplitudeAnalyticsProvider.self) as AnalyticsProviderProtocol
         }
+        #if DEBUG
         serviceManager.register(autowire: DebugAnalyticsProvider.init)
+        #endif
         serviceManager.register { locator in
             let analyticsManager = AnalyticsManager()
             #if DEBUG
