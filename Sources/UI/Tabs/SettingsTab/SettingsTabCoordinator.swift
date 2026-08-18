@@ -3,8 +3,8 @@ import SwiftUI
 
 @MainActor
 final class SettingsTabCoordinator {
-    lazy var viewController: UIViewController = {
-        let viewModel = SettingsScreenViewModel(coordinator: self)
+    lazy var viewController: UIViewController = { @MainActor in
+        let viewModel = serviceLocator.make(factory: SettingsScreenViewModel.init, parameters: self)
         let settings = SettingsTabNavigationStack(
             navigationState: navigationState,
             coordinator: self,

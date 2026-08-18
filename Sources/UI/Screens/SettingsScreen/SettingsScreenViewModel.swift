@@ -9,14 +9,16 @@ final class SettingsScreenViewModel: BaseViewModel {
     @Published var cameraIsShown = false
     @Published var isCallerIDEnabled = false
     private let coordinator: SettingsScreenCoordinator
+    private let analytics: AnalyticsManagerProtocol
     private var supportedUTTypes: [UTType] {
         let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
         return requests.flatMap(\.types)
     }
     var callerIDStatusTitle: String { isCallerIDEnabled ? "On" : "Off" }
 
-    init(coordinator: SettingsScreenCoordinator) {
+    init(coordinator: SettingsScreenCoordinator, analytics: AnalyticsManagerProtocol) {
         self.coordinator = coordinator
+        self.analytics = analytics
         appVersion = SystemInfo().appVersion
         super.init()
 
@@ -27,11 +29,17 @@ final class SettingsScreenViewModel: BaseViewModel {
         NotificationCenter.default.addObserver(self, selector: #selector(importPhotoFromCamera), name: .importPhotoFromCameraActivated, object: nil)
     }
 
+    func trackSeenEvent() {
+        analytics.track(ImportTracking.Screen.settings)
+    }
+
     func importFromText() {
+        analytics.track(ImportTracking.Event.fromTextStarted)
         coordinator.showImportContentView(EmptyExternalContent())
     }
 
     @objc func importPhotoFromCamera() {
+        analytics.track(ImportTracking.Event.fromCameraStarted)
         cameraIsShown = true
     }
 
@@ -59,11 +67,13 @@ final class SettingsScreenViewModel: BaseViewModel {
             }
         }
         if !externalContentItems.isEmpty {
+            analytics.track(ImportTracking.Event.fromPasteboardStarted)
             coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
         }
     }
 
     func importFiles(_ result: Result<[URL], Error>, isCustomFieldDefinition: Bool) {
+        analytics.track(ImportTracking.Event.fromFilesStarted)
         run { () throws(JournalError) in
             if isCustomFieldDefinition {
                 try importCustomFieldDefinition(result)

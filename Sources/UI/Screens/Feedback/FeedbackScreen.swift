@@ -19,6 +19,7 @@ struct FeedbackScreen: View {
     var maxReportLength = 2000
     var screenshot: UIImage
     var showShakeToFeedbackToggle: Bool
+    var analytics: AnalyticsManagerProtocol?
 
     var body: some View {
         NavigationStack {
@@ -96,6 +97,9 @@ struct FeedbackScreen: View {
                 }
             }
         }
+        .onAppear {
+            analytics?.track(FeedbackTracking.screen)
+        }
     }
 
     private func makeFieldHeader(_ text: LocalizedStringKey) -> some View {
@@ -119,6 +123,7 @@ struct FeedbackScreen: View {
             email: email,
             attachments: attachments)
         SentrySDK.capture(feedback: feedback)
+        analytics?.track(FeedbackTracking.Event.sent)
         dismiss()
     }
 }

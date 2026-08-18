@@ -82,6 +82,7 @@ struct CustomFieldDefinitionView: View {
             }
         })
         .errorAlert(error: $viewModel.error)
+        .onAppear(perform: viewModel.trackSeenEvent)
     }
 
     private func makeRow(title: String, tap: @escaping () -> Void, delete: @escaping () -> Void) -> some View {

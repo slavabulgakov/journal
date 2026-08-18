@@ -10,7 +10,8 @@ final class CustomFieldDefinitionsGalleryCoordinator: EmptyRouteModalCoordinator
     }
 
     func start() {
-        super.start(view: CustomFieldDefinitionsGalleryScreen(coordinator: self))
+        let screen = serviceLocator.make(factory: CustomFieldDefinitionsGalleryScreen.init, parameters: self)
+        super.start(view: screen)
     }
 
     func showImportContentView(_ externalContent: any ExternalContent) {

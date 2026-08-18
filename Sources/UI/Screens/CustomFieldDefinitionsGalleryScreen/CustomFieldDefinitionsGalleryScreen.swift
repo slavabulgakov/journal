@@ -5,6 +5,7 @@ struct CustomFieldDefinitionsGalleryScreen: View {
     @State private var fileLinks = [URL]()
     @Environment(\.dismiss) private var dismiss
     var coordinator: CustomFieldDefinitionsGalleryCoordinator
+    var analytics: AnalyticsManagerProtocol
 
     var body: some View {
         NavigationStack {
@@ -23,6 +24,7 @@ struct CustomFieldDefinitionsGalleryScreen: View {
         }
         .errorAlert(error: $error)
         .onAppear(perform: loadCustomFieldDefinitions)
+        .onAppear { analytics.track(CustomFieldDefinitionTracking.Screen.gallery) }
     }
 
     private func loadCustomFieldDefinitions() {

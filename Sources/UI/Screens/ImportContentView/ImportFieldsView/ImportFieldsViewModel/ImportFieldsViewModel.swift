@@ -36,16 +36,23 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
     private var cancellable: AnyCancellable?
+    private let analytics: AnalyticsManagerProtocol
 
     init(
         coordinator: ImportFieldsViewCoordinatorProtocol,
         entityListenersManager: EntityListenersManager,
-        contextProvider: ContextProvider
+        contextProvider: ContextProvider,
+        analytics: AnalyticsManagerProtocol
     ) {
         self.coordinator = coordinator
         viewContext = contextProvider.viewContext
+        self.analytics = analytics
         super.init()
         cancellable = entityListenersManager.add(listener: self)
+    }
+
+    func trackSeenEvent() {
+        analytics.track(ImportTracking.Screen.importFields)
     }
 
     func showNotePicker() {
@@ -55,6 +62,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     }
 
     func cancel() {
+        analytics.track(ImportTracking.Event.cancelled)
         coordinator?.cancelSharing()
     }
 
@@ -83,6 +91,7 @@ final class ImportFieldsViewModel: BaseViewModel {
 
             note.change(allFields)
             try viewContext.journal.saveOrRollback()
+            analytics.track(ImportTracking.Event.saved)
             coordinator?.completeSharing()
             if openInApp {
                 try coordinator?.openNoteInApp(noteId: note.id.uuidString)

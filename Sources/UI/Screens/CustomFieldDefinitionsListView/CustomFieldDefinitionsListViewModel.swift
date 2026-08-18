@@ -5,14 +5,21 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
     let viewContext: NSManagedObjectContext
     let swipeAction: ListViewSwipeAction<CustomFieldDefinition> = .onlyDelete
     private let coordinator: CustomFieldDefinitionsListViewCoordinator
+    private let analytics: AnalyticsManagerProtocol
 
-    init(coordinator: CustomFieldDefinitionsListViewCoordinator, contextProvider: ContextProvider) {
+    init(coordinator: CustomFieldDefinitionsListViewCoordinator, contextProvider: ContextProvider, analytics: AnalyticsManagerProtocol) {
         viewContext = contextProvider.viewContext
         self.coordinator = coordinator
+        self.analytics = analytics
         super.init()
     }
 
+    func trackSeenEvent() {
+        analytics.track(CustomFieldDefinitionTracking.Screen.list)
+    }
+
     func add() {
+        analytics.track(CustomFieldDefinitionTracking.Event.add)
         coordinator.addCustomFieldDefinition { [weak coordinator] entity in
             coordinator?.show(entity)
         }
@@ -22,10 +29,12 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
         run { () throws(JournalError) in
             viewContext.delete(customFieldDefinition)
             try viewContext.journal.save()
+            analytics.track(CustomFieldDefinitionTracking.Event.deleted)
         }
     }
 
     func tap(_ customFieldDefinition: CustomFieldDefinition) {
+        analytics.track(CustomFieldDefinitionTracking.Event.openField)
         coordinator.show(customFieldDefinition)
     }
 

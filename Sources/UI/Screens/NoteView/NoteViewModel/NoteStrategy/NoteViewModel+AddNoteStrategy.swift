@@ -8,12 +8,14 @@ extension NoteViewModel {
         let isCancelButtonShown = true
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
+        private let analytics: AnalyticsManagerProtocol
 
-        init(folder: EntityID<Folder>?, coordinator: NoteViewCoordinator, contextProvider: ContextProvider) {
+        init(folder: EntityID<Folder>?, coordinator: NoteViewCoordinator, contextProvider: ContextProvider, analytics: AnalyticsManagerProtocol) {
             viewContext = contextProvider.viewContext
             let folder = folder?.object(from: viewContext)
             self.folder = folder
             self.coordinator = coordinator
+            self.analytics = analytics
             let template = folder?.template
             mode = CurrentValueSubject(.edit(.init(data: template?.data, viewContext: viewContext, coordinator: coordinator)))
         }
@@ -33,15 +35,21 @@ extension NoteViewModel {
             } catch {
                 throw error
             }
+            analytics.track(NoteTracking.Event.created)
             coordinator.dismissAndReturn(note)
         }
 
         func cancel() {
+            analytics.track(NoteTracking.Event.creationCancelled)
             coordinator.dismiss()
         }
 
         func addTextField(_ text: String) throws(JournalError) {
             throw JournalError.unexpected()
+        }
+
+        func trackSeenEvent() {
+            analytics.track(NoteTracking.Screen.addNote)
         }
     }
 }

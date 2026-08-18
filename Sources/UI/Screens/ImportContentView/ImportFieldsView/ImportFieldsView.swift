@@ -34,5 +34,6 @@ struct ImportFieldsView: View {
                 })
             }
         })
+        .onAppear(perform: viewModel.trackSeenEvent)
     }
 }

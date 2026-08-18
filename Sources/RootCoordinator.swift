@@ -90,7 +90,8 @@ final class RootCoordinator: NSObject {
 
     func showFeedback(showShakeToFeedbackToggle: Bool) {
         let screenshot = viewController.view.window!.makeSnapshot()
-        let feedbackScreen = FeedbackScreen(screenshot: screenshot, showShakeToFeedbackToggle: showShakeToFeedbackToggle)
+        let analytics: AnalyticsManagerProtocol = serviceLocator.get()
+        let feedbackScreen = FeedbackScreen(screenshot: screenshot, showShakeToFeedbackToggle: showShakeToFeedbackToggle, analytics: analytics)
         viewController.present(UIHostingController(rootView: feedbackScreen), animated: true)
     }
 

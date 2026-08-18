@@ -39,6 +39,7 @@ struct TrashView: View {
         .errorAlert(error: $viewModel.error)
         .navigationTitle("Trash", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .notesSearchable(config: SearchTrashNotesConfig(), contextProvider: viewModel.contextProvider, onNoteTap: viewModel.tap)
+        .onAppear(perform: viewModel.trackSeenEvent)
         .alert("Remove \"\(noteToDelete?.title, default: "")\"?", isPresented: showDeleteAlert, presenting: noteToDelete) { note in
             Button("Delete", role: .destructive) {
                 viewModel.delete(note)
