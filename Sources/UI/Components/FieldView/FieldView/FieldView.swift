@@ -10,10 +10,19 @@ struct FieldView: View {
                     Text(viewModel.title)
                         .foregroundStyle(viewModel.titleColor)
                         .font(.subheadline)
-                    Text(viewModel.headline)
-                        .foregroundStyle(viewModel.headlineColor)
-                        .font(.headline)
-                        .lineLimit(1)
+                    Text(viewModel.value)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .foregroundStyle(Color(.label))
+                        .font(.subheadline)
+                        .overlay {
+                            if viewModel.isExecutingDefaultAction {
+                                Text(viewModel.executingActionTitle)
+                                    .font(.headline)
+                                    .foregroundStyle(.white)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                                    .background(.indigo)
+                            }
+                        }
                 }
             }
             Spacer()

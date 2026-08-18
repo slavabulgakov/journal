@@ -7,12 +7,10 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     let id: UUID
     var title: String
     var kind: Kind
-    var headline: String { isExecutingDefaultAction ? executingActionTitle : value }
-    var headlineColor: Color { isExecutingDefaultAction ? .white : Color(.label) }
     var backgroundColor: Color? { isExecutingDefaultAction ? .indigo : nil }
     var titleColor: Color { isExecutingDefaultAction ? .white : .secondary }
     var actionsButtonColor: Color { isExecutingDefaultAction ? .white : .secondary }
-    private var executingActionTitle = ""
+    var executingActionTitle = ""
 
     var value: String {
         guard !isEmpty else { return "Empty" }
