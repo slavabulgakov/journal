@@ -6,7 +6,7 @@ final class DebugPanelViewModel: BaseViewModel {
     @Published var isLogAlertShown = false
     @Published var isAmplitudeDisabled: Bool {
         didSet {
-            AmplitudeAnalyticsProvider.isDisabled = isAmplitudeDisabled
+            AnalyticsModule.isDisabled = isAmplitudeDisabled
         }
     }
     var logAlertMessage = ""
@@ -17,7 +17,7 @@ final class DebugPanelViewModel: BaseViewModel {
     init(coordinator: DebugPanelViewCoordinatorProtocol, fileManager: JournalFileManager) {
         self.fileManager = fileManager
         self.coordinator = coordinator
-        isAmplitudeDisabled = AmplitudeAnalyticsProvider.isDisabled
+        isAmplitudeDisabled = AnalyticsModule.isDisabled
         allowCloudKitSync = !fileManager.isCloudKitSyncDisabled
         isCloudKitSyncDisabledByProcessArgument = Constants.isCloudKitSyncDisabledByProcessArgument
     }
