@@ -46,7 +46,7 @@ struct FeedbackScreen: View {
                         .focused($focusedField, equals: .email)
                         .submitLabel(.next)
                         .onSubmit { focusedField = .report }
-                    makeFieldHeader("What happened? (Required)")
+                    makeFieldHeader("What would you like to share? (Required)")
                     VStack(alignment: .trailing) {
                         TextEditor(text: $report)
                             .focused($focusedField, equals: .report)
@@ -55,7 +55,7 @@ struct FeedbackScreen: View {
                             .frame(minHeight: 100)
                             .overlay(alignment: .topLeading) {
                                 if report.isEmpty {
-                                    Text("Tell us about the issue you encountered")
+                                    Text("Ask a question, report an issue, or share an idea or suggestion")
                                         .offset(x: 7, y: 7)
                                         .foregroundColor(Color(.systemGray2))
                                         .allowsHitTesting(false)
@@ -67,7 +67,7 @@ struct FeedbackScreen: View {
                     .padding(8)
                     .roundedGrayBackground()
                     Divider()
-                    Toggle("Include screenshot in report", isOn: $takeScreenshot)
+                    Toggle("Include screenshot in feedback", isOn: $takeScreenshot)
                     if takeScreenshot {
                         Image(uiImage: screenshot)
                             .resizable()
@@ -85,7 +85,7 @@ struct FeedbackScreen: View {
                 }
                 .padding()
             }
-            .navigationTitle("Report bug")
+            .navigationTitle("Share your feedback")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel", systemImage: "xmark", action: { dismiss() })

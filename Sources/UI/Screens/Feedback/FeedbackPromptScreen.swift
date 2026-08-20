@@ -20,20 +20,20 @@ struct FeedbackPromptScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 30) {
-            Text("Report a bug?")
+            Text("Share your feedback")
                 .font(.title)
                 .padding(.top, 30)
                 .onTapGesture(count: count) {
                     nextScreen = .debugPanel
                     dismiss()
                 }
-            Text("If something isn't working correctly, you can report it to help improve Fild for everyone.")
+            Text("Have a question, found a bug, or have an idea or suggestion? Let us know and help improve Fild for everyone.")
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: {
                 nextScreen = .feedback
                 dismiss()
             }) {
-                Text("Report bug")
+                Text("Share feedback")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 25)
                     .padding(.vertical, 8)
@@ -41,7 +41,7 @@ struct FeedbackPromptScreen: View {
             .buttonStyle(.borderedProminent)
             Divider()
             Toggle(isOn: $isShakeToFeedbackEnabled) {
-                Text("Shake iPhone to report a bug")
+                Text("Shake iPhone to send feedback")
                 Text("Toggle off to disable")
             }
         }

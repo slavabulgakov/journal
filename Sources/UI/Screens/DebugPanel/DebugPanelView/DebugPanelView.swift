@@ -14,10 +14,10 @@ struct DebugPanelView: View {
             Button("Test error log", action: viewModel.sendTestErrorLog)
             Button("Test debug log", action: viewModel.sendTestDebugLog)
             VStack(alignment: .leading) {
-                Toggle("Amplitude is disabled", isOn: $viewModel.isAmplitudeDisabled)
-                Text("Restart the app to apply the change")
-                    .foregroundStyle(Color.secondary)
-                    .font(.caption)
+                Toggle(isOn: $viewModel.isAmplitudeDisabled) {
+                    Text("Amplitude is disabled")
+                    Text("Restart the app to apply the change")
+                }
             }
         }.toolbar(content: {
 #if DEBUG
