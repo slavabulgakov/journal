@@ -60,7 +60,7 @@ final class FeedbackWindowManager {
         let feedbackViewController = FeedbackPromptScreen.makeViewController { [weak self] in
             self?.destroyFeedbackWindow()
         }
-        rootViewController().present(feedbackViewController, animated: true)
+        present(feedbackViewController)
     }
 
     private func showFeedback(showShakeToFeedbackToggle: Bool) {
@@ -70,7 +70,13 @@ final class FeedbackWindowManager {
             .onDisappear { [weak self] in
                 self?.destroyFeedbackWindow()
             }
-        rootViewController().present(UIHostingController(rootView: feedbackScreen), animated: true)
+        present(UIHostingController(rootView: feedbackScreen))
+    }
+
+    private func present(_ viewController: UIViewController) {
+        let vc = rootViewController()
+        guard vc.presentedViewController == nil else { return }
+        vc.present(viewController, animated: true)
     }
 
     private func rootViewController() -> UIViewController {
