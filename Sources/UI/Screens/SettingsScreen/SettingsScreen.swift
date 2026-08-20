@@ -82,7 +82,7 @@ struct SettingsScreen: View {
                 }
             }
             Section("About") {
-                Button("Report bug") {
+                Button("Share your feedback") {
                     NotificationCenter.default.post(
                         name: .feedbackHasActivated,
                         object: nil,

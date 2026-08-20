@@ -78,7 +78,7 @@ struct FeedbackScreen: View {
                     if showShakeToFeedbackToggle {
                         Divider()
                         Toggle(isOn: $isShakeToFeedbackEnabled) {
-                            Text("Shake iPhone to report a bug")
+                            Text("Shake iPhone to send feedback")
                             Text("Toggle off to disable")
                         }
                     }
