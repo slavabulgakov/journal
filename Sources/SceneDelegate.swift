@@ -9,19 +9,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private var serviceLocator: ServiceLocator!
     private var coordinator: RootCoordinator!
     private var displayableEntityHasBeenDeletedTask: Task<Void, Never>?
-    private var detectedMotionShakeTask: Task<Void, Never>?
-    private var debugPanelHasActivatedTask: Task<Void, Never>?
-    private var feedbackHasActivatedTask: Task<Void, Never>?
 
     deinit {
         displayableEntityHasBeenDeletedTask?.cancel()
         displayableEntityHasBeenDeletedTask = nil
-        detectedMotionShakeTask?.cancel()
-        detectedMotionShakeTask = nil
-        debugPanelHasActivatedTask?.cancel()
-        debugPanelHasActivatedTask = nil
-        feedbackHasActivatedTask?.cancel()
-        feedbackHasActivatedTask = nil
     }
 
     func scene(
