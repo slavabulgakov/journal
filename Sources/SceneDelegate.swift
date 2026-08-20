@@ -9,19 +9,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     private var serviceLocator: ServiceLocator!
     private var coordinator: RootCoordinator!
     private var displayableEntityHasBeenDeletedTask: Task<Void, Never>?
-    private var detectedMotionShakeTask: Task<Void, Never>?
-    private var debugPanelHasActivatedTask: Task<Void, Never>?
-    private var feedbackHasActivatedTask: Task<Void, Never>?
 
     deinit {
         displayableEntityHasBeenDeletedTask?.cancel()
         displayableEntityHasBeenDeletedTask = nil
-        detectedMotionShakeTask?.cancel()
-        detectedMotionShakeTask = nil
-        debugPanelHasActivatedTask?.cancel()
-        debugPanelHasActivatedTask = nil
-        feedbackHasActivatedTask?.cancel()
-        feedbackHasActivatedTask = nil
     }
 
     func scene(
@@ -41,10 +32,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return
         }
         #endif
-        subscribeOnNotificationCenter()
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         let window = JournalWindow(windowScene: windowScene)
+        serviceManager.register(service: serviceManager.make(factory: FeedbackWindowManager.init, parameters: windowScene, window))
         coordinator = serviceManager.make(factory: RootCoordinator.init, parameters: window)
         coordinator.start()
         window.makeKeyAndVisible()
@@ -132,26 +123,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
         return true
-    }
-
-    private func subscribeOnNotificationCenter() {
-        detectedMotionShakeTask = Task { [weak self] in
-            for await _ in NotificationCenter.default.notifications(named: .detectedMotionShake).map({ _ in }) {
-                if UserDefaults.appGroup.bool(forKey: Constants.isShakeToFeedbackEnabled) {
-                    self?.coordinator.showFeedbackPrompt()
-                }
-            }
-        }
-        debugPanelHasActivatedTask = Task { [weak self] in
-            for await _ in NotificationCenter.default.notifications(named: .debugPanelHasActivated).map({ _ in }) {
-                self?.coordinator.showDebugPanel()
-            }
-        }
-        feedbackHasActivatedTask = Task { [weak self] in
-            for await config in NotificationCenter.default.notifications(named: .feedbackHasActivated).map(FeedbackScreenConfig.init) {
-                self?.coordinator.showFeedback(showShakeToFeedbackToggle: config.showShakeToFeedbackToggle)
-            }
-        }
     }
 
 #if DEBUG

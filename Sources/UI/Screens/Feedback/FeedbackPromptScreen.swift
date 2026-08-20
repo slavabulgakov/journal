@@ -8,6 +8,7 @@ struct FeedbackPromptScreen: View {
     }
     @AppStorage(Constants.isShakeToFeedbackEnabled, store: .appGroup)
     private var isShakeToFeedbackEnabled = true
+
     @Environment(\.dismiss) private var dismiss
     @State private var nextScreen: Screen?
 #if DEBUG
@@ -15,23 +16,24 @@ struct FeedbackPromptScreen: View {
 #else
     private var count = 20
 #endif
+    var onDismiss: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 30) {
-            Text("Report a bug?")
+            Text("Share your feedback")
                 .font(.title)
                 .padding(.top, 30)
                 .onTapGesture(count: count) {
                     nextScreen = .debugPanel
                     dismiss()
                 }
-            Text("If something isn't working correctly, you can report it to help improve Fild for everyone.")
+            Text("Have a question, found a bug, or have an idea or suggestion? Let us know and help improve Fild for everyone.")
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: {
                 nextScreen = .feedback
                 dismiss()
             }) {
-                Text("Report bug")
+                Text("Share feedback")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 25)
                     .padding(.vertical, 8)
@@ -39,12 +41,13 @@ struct FeedbackPromptScreen: View {
             .buttonStyle(.borderedProminent)
             Divider()
             Toggle(isOn: $isShakeToFeedbackEnabled) {
-                Text("Shake iPhone to report a bug")
+                Text("Shake iPhone to send feedback")
                 Text("Toggle off to disable")
             }
         }
         .padding(30)
         .onDisappear {
+            onDismiss?()
             switch nextScreen {
             case .feedback:
                 NotificationCenter.default.post(
@@ -59,8 +62,8 @@ struct FeedbackPromptScreen: View {
         }
     }
 
-    static func makeViewController() -> UIViewController {
-        let vc = UIHostingController(rootView: FeedbackPromptScreen())
+    static func makeViewController(onDismiss: (() -> Void)? = nil) -> UIViewController {
+        let vc = UIHostingController(rootView: FeedbackPromptScreen(onDismiss: onDismiss))
         vc.modalPresentationStyle = .pageSheet
         vc.sizingOptions = [.preferredContentSize]
         if let sheet = vc.sheetPresentationController {
