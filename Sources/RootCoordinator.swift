@@ -74,27 +74,6 @@ final class RootCoordinator: NSObject {
         return index
     }
 
-    func showDebugPanel() {
-        var coordinator: DebugPanelViewCoordinator!
-        coordinator = DebugPanelViewCoordinator(serviceLocator: serviceLocator, viewController: viewController, onFinish: { [weak self] _ in
-            self?.childCoordinators.removeAll(where: { $0 === coordinator })
-            coordinator = nil
-        })
-        childCoordinators.append(coordinator)
-        coordinator.start()
-    }
-
-    func showFeedbackPrompt() {
-        viewController.present(FeedbackPromptScreen.makeViewController(), animated: true)
-    }
-
-    func showFeedback(showShakeToFeedbackToggle: Bool) {
-        let screenshot = viewController.view.window!.makeSnapshot()
-        let analytics: AnalyticsManagerProtocol = serviceLocator.get()
-        let feedbackScreen = FeedbackScreen(screenshot: screenshot, showShakeToFeedbackToggle: showShakeToFeedbackToggle, analytics: analytics)
-        viewController.present(UIHostingController(rootView: feedbackScreen), animated: true)
-    }
-
     func show(_ note: Note) {
         let strategy = serviceLocator.make(factory: NoteViewModel.OpenNoteStrategy.init, parameters: EntityID(note), self)
         let noteViewModel = NoteViewModel(strategy)

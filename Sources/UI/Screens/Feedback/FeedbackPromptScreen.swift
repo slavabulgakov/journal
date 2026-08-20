@@ -8,6 +8,7 @@ struct FeedbackPromptScreen: View {
     }
     @AppStorage(Constants.isShakeToFeedbackEnabled, store: .appGroup)
     private var isShakeToFeedbackEnabled = true
+
     @Environment(\.dismiss) private var dismiss
     @State private var nextScreen: Screen?
 #if DEBUG
@@ -15,6 +16,7 @@ struct FeedbackPromptScreen: View {
 #else
     private var count = 20
 #endif
+    var onDismiss: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 30) {
@@ -45,6 +47,7 @@ struct FeedbackPromptScreen: View {
         }
         .padding(30)
         .onDisappear {
+            onDismiss?()
             switch nextScreen {
             case .feedback:
                 NotificationCenter.default.post(
@@ -59,8 +62,8 @@ struct FeedbackPromptScreen: View {
         }
     }
 
-    static func makeViewController() -> UIViewController {
-        let vc = UIHostingController(rootView: FeedbackPromptScreen())
+    static func makeViewController(onDismiss: (() -> Void)? = nil) -> UIViewController {
+        let vc = UIHostingController(rootView: FeedbackPromptScreen(onDismiss: onDismiss))
         vc.modalPresentationStyle = .pageSheet
         vc.sizingOptions = [.preferredContentSize]
         if let sheet = vc.sheetPresentationController {
