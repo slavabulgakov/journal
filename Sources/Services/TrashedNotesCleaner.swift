@@ -40,7 +40,10 @@ final class TrashedNotesCleaner {
         let backgroundContext = contextProvider.makeNewBackgroundContext()
         do {
             try await backgroundContext.journal.perform { () throws(JournalError) in
-                let request = Note.makeBaseFetchRequest(format: "\(#keyPath(Note.deletedByUser)) <= %@", args: deleteDate as CVarArg)
+                let request = Note.makeBaseFetchRequest([
+                    NSPredicate(format: "\(#keyPath(Note.deletedByUser)) <= %@", deleteDate as CVarArg),
+                    NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
+                ])
                 let notes = try backgroundContext.journal.fetch(request)
                 for note in notes {
                     note.delete(in: backgroundContext)
