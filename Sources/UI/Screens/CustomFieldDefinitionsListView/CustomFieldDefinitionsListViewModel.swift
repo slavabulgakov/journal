@@ -27,7 +27,7 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
 
     func delete(_ customFieldDefinition: CustomFieldDefinition) {
         run { () throws(JournalError) in
-            viewContext.delete(customFieldDefinition)
+            customFieldDefinition.delete(in: viewContext)
             try viewContext.journal.save()
             analytics.track(CustomFieldDefinitionTracking.Event.deleted)
         }

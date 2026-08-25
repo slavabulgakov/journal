@@ -43,7 +43,7 @@ extension EditFieldViewModel.Kind {
                     fileName = f
                 }
                 if let attachment = value {
-                    context.delete(attachment)
+                    attachment.delete(in: context)
                 }
                 value = Attachment.insert(context: context, data: data, fileName: fileName)
             }

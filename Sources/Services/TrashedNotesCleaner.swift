@@ -43,7 +43,7 @@ final class TrashedNotesCleaner {
                 let request = Note.makeBaseFetchRequest(format: "\(#keyPath(Note.deletedByUser)) <= %@", args: deleteDate as CVarArg)
                 let notes = try backgroundContext.journal.fetch(request)
                 for note in notes {
-                    backgroundContext.delete(note)
+                    note.delete(in: backgroundContext)
                 }
                 try backgroundContext.journal.save()
                 if notes.count > 0 {

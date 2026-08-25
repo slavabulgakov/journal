@@ -34,7 +34,7 @@ struct FoldersListView: View {
 
     private func delete(_ folder: Folder) {
         let viewContext = contextProvider.viewContext
-        viewContext.delete(folder)
+        folder.delete(in: viewContext)
         do throws(JournalError) {
             try viewContext.journal.saveOrRollback()
         } catch {

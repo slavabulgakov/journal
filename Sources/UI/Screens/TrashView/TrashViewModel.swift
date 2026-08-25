@@ -34,14 +34,18 @@ final class TrashViewModel: BaseViewModel {
 
     func delete(_ note: Note) {
         run { () throws(JournalError) in
-            viewContext.delete(note)
+            note.delete(in: viewContext)
             try viewContext.journal.save()
             analytics.track(TrashTracking.Event.notePermanentlyDeleted)
         }
     }
 
     nonisolated func makeFetchRequest() -> NSFetchRequest<Note> {
-        Note.makeBaseFetchRequest(format: "\(Constants.DuplicatableFieldNames.deduplicated) == nil AND \(#keyPath(Note.deletedByUser)) != nil")
+        Note.makeBaseFetchRequest([
+            NSPredicate(format: "\(#keyPath(Note.deduplicated)) == nil"),
+            NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
+            NSPredicate(format: "\(#keyPath(Note.deletedByUser)) != nil"),
+        ])
     }
 
     func makeFetchRequestFactory() -> (@Sendable (NSManagedObjectContext) -> NSFetchRequest<Note>) {

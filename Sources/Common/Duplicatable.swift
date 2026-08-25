@@ -4,9 +4,12 @@ protocol Duplicatable: NSManagedObject {
     var id: UUID { get }
     var created: Date { get }
     var deduplicated: Date? { get }
+    var permanentlyDeleted: Date? { get }
+    var isSystemPrefilled: Bool { get }
     func reconnectRelationships(to winner: Self)
     func updateCreated(_ date: Date)
     func markAsDeduplicated()
+    func markAsPermanentlyDeleted()
 }
 
 extension Duplicatable {
@@ -25,11 +28,20 @@ extension Duplicatable {
             duplicate.markAsDeduplicated()
         }
     }
+
+    func delete(in context: NSManagedObjectContext) {
+        if isSystemPrefilled {
+            markAsPermanentlyDeleted()
+        } else {
+            context.delete(self)
+        }
+    }
 }
 
 extension Constants {
     enum DuplicatableFieldNames {
         static let deduplicated = "deduplicated"
+        static let permanentlyDeleted = "permanentlyDeleted"
         static let id = "id"
     }
 }
