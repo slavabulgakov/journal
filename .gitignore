@@ -9,3 +9,5 @@ xcuserdata/
 *.perspective
 *.xcscmblueprint
 Config/Local.xcconfig
+*.sqlite-shm
+*.sqlite-wal

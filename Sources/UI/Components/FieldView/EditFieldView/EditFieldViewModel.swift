@@ -39,7 +39,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
 
     func delete() {
         if case .attachment(let value) = kind, let attachment = value.value {
-            viewContext.delete(attachment)
+            attachment.delete(in: viewContext)
         }
         delegate?.delete(self)
     }

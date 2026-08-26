@@ -31,6 +31,7 @@ final class PersistentContainerProvider {
             let now = Date.now
             for entity in duplicatableEntities {
                 entity.updateCreated(now)
+                entity.markAsSystemPrefilled()
             }
             try backgroundContext.journal.save()
         }

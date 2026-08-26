@@ -7,6 +7,8 @@ final class Folder: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var template: Note?
     @NSManaged fileprivate(set) var notes: Set<Note>
+    @NSManaged fileprivate(set) var permanentlyDeleted: Date?
+    @NSManaged fileprivate(set) var isSystemPrefilled: Bool
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
         [
@@ -57,9 +59,11 @@ final class Folder: NSManagedObject, Managed, Duplicatable {
         self.template = template
     }
 
-    override func prepareForDeletion() {
-        for note in notes {
-            note.markAsDeletedByUser()
-        }
+    func markAsPermanentlyDeleted() {
+        permanentlyDeleted = .now
+    }
+
+    func markAsSystemPrefilled() {
+        isSystemPrefilled = true
     }
 }

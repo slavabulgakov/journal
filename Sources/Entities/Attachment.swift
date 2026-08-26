@@ -7,7 +7,9 @@ final class Attachment: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var fileName: String
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var deduplicated: Date?
-    
+    @NSManaged fileprivate(set) var permanentlyDeleted: Date?
+    @NSManaged fileprivate(set) var isSystemPrefilled: Bool
+
     static func insert(context: NSManagedObjectContext, data: Data, fileName: String) -> Attachment {
         let object = Attachment(context: context)
         object.id = UUID()
@@ -26,5 +28,13 @@ final class Attachment: NSManagedObject, Managed, Duplicatable {
     
     func markAsDeduplicated() {
         deduplicated = .now
+    }
+
+    func markAsPermanentlyDeleted() {
+        permanentlyDeleted = .now
+    }
+
+    func markAsSystemPrefilled() {
+        isSystemPrefilled = true
     }
 }

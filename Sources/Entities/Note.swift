@@ -2,7 +2,7 @@ import CoreData
 
 final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deduplicated: Date?
-    @NSManaged fileprivate(set) var deletedByUser: Date?
+    @NSManaged fileprivate(set) var deletedByUser: Date? // The date when the note was moved to the Trash folder
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var edited: Date
     @NSManaged fileprivate(set) var data: Data
@@ -12,6 +12,8 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var templateForFolders: Set<Folder>
     @NSManaged fileprivate(set) var folder: Folder?
     @NSManaged fileprivate(set) var content: String
+    @NSManaged fileprivate(set) var isSystemPrefilled: Bool
+    @NSManaged fileprivate(set) var permanentlyDeleted: Date?
 
     static func insert(into context: NSManagedObjectContext, folder: Folder?) -> Note {
         let object = Note(context: context)
@@ -37,7 +39,11 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     }
 
     static var defaultPredicate: NSPredicate? {
-        .init(format: "\(Constants.DuplicatableFieldNames.deduplicated) == nil AND \(#keyPath(Note.deletedByUser)) == nil")
+        NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSPredicate(format: "\(#keyPath(Note.deduplicated)) == nil"),
+            NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
+            NSPredicate(format: "\(#keyPath(Note.deletedByUser)) == nil"),
+        ])
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {
@@ -68,6 +74,14 @@ final class Note: NSManagedObject, Managed, Duplicatable {
 
     func markAsDeletedByUser() {
         deletedByUser = .now
+    }
+
+    func markAsPermanentlyDeleted() {
+        permanentlyDeleted = .now
+    }
+
+    func markAsSystemPrefilled() {
+        isSystemPrefilled = true
     }
 
     func recoverUserDeletion() {

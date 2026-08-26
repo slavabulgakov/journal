@@ -13,6 +13,8 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var actionsRaw: [[String: String]]
     @NSManaged fileprivate(set) var regexes: [String]
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
+    @NSManaged fileprivate(set) var permanentlyDeleted: Date?
+    @NSManaged fileprivate(set) var isSystemPrefilled: Bool
 
     @objc fileprivate(set) var name: String {
         set {
@@ -100,6 +102,14 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
 
     func phoneNumberVariableValues(_ phoneNumber: String) -> [String: String] {
         Dictionary(uniqueKeysWithValues: actions.variables.map { ($0, phoneNumber) })
+    }
+
+    func markAsPermanentlyDeleted() {
+        permanentlyDeleted = .now
+    }
+
+    func markAsSystemPrefilled() {
+        isSystemPrefilled = true
     }
 
     struct Action: Equatable {

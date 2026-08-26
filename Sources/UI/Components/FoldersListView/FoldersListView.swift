@@ -34,7 +34,11 @@ struct FoldersListView: View {
 
     private func delete(_ folder: Folder) {
         let viewContext = contextProvider.viewContext
-        viewContext.delete(folder)
+        for note in folder.notes {
+            note.markAsDeletedByUser()
+            note.changeFolder(to: nil)
+        }
+        folder.delete(in: viewContext)
         do throws(JournalError) {
             try viewContext.journal.saveOrRollback()
         } catch {
