@@ -59,12 +59,6 @@ final class Folder: NSManagedObject, Managed, Duplicatable {
         self.template = template
     }
 
-    override func prepareForDeletion() {
-        for note in notes {
-            note.markAsDeletedByUser()
-        }
-    }
-
     func markAsPermanentlyDeleted() {
         permanentlyDeleted = .now
     }
