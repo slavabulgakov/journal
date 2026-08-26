@@ -36,6 +36,7 @@ struct FoldersListView: View {
         let viewContext = contextProvider.viewContext
         for note in folder.notes {
             note.markAsDeletedByUser()
+            note.changeFolder(to: nil)
         }
         folder.delete(in: viewContext)
         do throws(JournalError) {
