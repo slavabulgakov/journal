@@ -62,4 +62,8 @@ final class Folder: NSManagedObject, Managed, Duplicatable {
     func markAsPermanentlyDeleted() {
         permanentlyDeleted = .now
     }
+
+    func markAsSystemPrefilled() {
+        isSystemPrefilled = true
+    }
 }

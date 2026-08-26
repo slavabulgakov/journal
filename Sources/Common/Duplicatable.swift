@@ -10,6 +10,7 @@ protocol Duplicatable: NSManagedObject {
     func updateCreated(_ date: Date)
     func markAsDeduplicated()
     func markAsPermanentlyDeleted()
+    func markAsSystemPrefilled()
 }
 
 extension Duplicatable {

@@ -33,4 +33,8 @@ final class Attachment: NSManagedObject, Managed, Duplicatable {
     func markAsPermanentlyDeleted() {
         permanentlyDeleted = .now
     }
+
+    func markAsSystemPrefilled() {
+        isSystemPrefilled = true
+    }
 }

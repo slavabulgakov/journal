@@ -80,6 +80,10 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         permanentlyDeleted = .now
     }
 
+    func markAsSystemPrefilled() {
+        isSystemPrefilled = true
+    }
+
     func recoverUserDeletion() {
         deletedByUser = nil
     }

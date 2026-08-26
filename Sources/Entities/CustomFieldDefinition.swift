@@ -108,6 +108,10 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         permanentlyDeleted = .now
     }
 
+    func markAsSystemPrefilled() {
+        isSystemPrefilled = true
+    }
+
     struct Action: Equatable {
         let name: String
         let urlTemplate: String
