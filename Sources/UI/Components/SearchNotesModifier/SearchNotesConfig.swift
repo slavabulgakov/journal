@@ -55,6 +55,7 @@ struct SearchTrashNotesConfig: SearchNotesConfig {
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
         let predicates = [
             NSPredicate(format: "%K == nil", #keyPath(Note.deduplicated)),
+            NSPredicate(format: "%K == nil", #keyPath(Note.permanentlyDeleted)),
             NSPredicate(format: "%K != nil", #keyPath(Note.deletedByUser)),
             NSPredicate(format: "%K CONTAINS[cd] %@", #keyPath(Note.content), text.localizedLowercase),
         ]
