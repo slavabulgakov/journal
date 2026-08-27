@@ -1,8 +1,11 @@
 import SwiftUI
+import RevenueCatUI
 
 struct RecentActionsScreen: View {
     @ObservedObject var viewModel: RecentActionsViewModel
     @ObservedObject var syncMonitor: SyncMonitor
+    @ObservedObject var subscriptionManager: SubscriptionManager
+    @State private var displayPaywall = false
 
     var body: some View {
         RecentActionsList(
@@ -13,6 +16,18 @@ struct RecentActionsScreen: View {
         .navigationTitle("Actions", isSyncing: syncMonitor.isInProgress)
         .errorAlert(error: $viewModel.error)
         .onAppear(perform: viewModel.trackSeenEvent)
+        .toolbar(content: {
+            if !subscriptionManager.hasPremiumSubscription {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Pro", action: {
+                        displayPaywall.toggle()
+                    })
+                    .sheet(isPresented: $displayPaywall) {
+                        PaywallView()
+                    }
+                }
+            }
+        })
     }
 }
 

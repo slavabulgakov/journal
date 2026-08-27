@@ -192,6 +192,12 @@
 		DE46E1762F02D2DC005BA3BD /* Date.FormatStyle+full.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE46E1742F02D2DC005BA3BD /* Date.FormatStyle+full.swift */; };
 		DE4770412A291CE1008B4602 /* JournalWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4770402A291CE1008B4602 /* JournalWindow.swift */; };
 		DE4A85D62C652CE000939D48 /* NoteView+Content.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4A85D52C652CE000939D48 /* NoteView+Content.swift */; };
+		DE4AE332303F27F500F3CED6 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = DE4AE331303F27F500F3CED6 /* RevenueCat */; };
+		DE4AE334303F27F500F3CED6 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = DE4AE333303F27F500F3CED6 /* RevenueCatUI */; };
+		DE4AE336303F2F3000F3CED6 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE4AE335303F2F3000F3CED6 /* StoreKit.framework */; };
+		DE4AE33C304091E000F3CED6 /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4AE33A304091E000F3CED6 /* SubscriptionManager.swift */; };
+		DE4AE33D3040971A00F3CED6 /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4AE33A304091E000F3CED6 /* SubscriptionManager.swift */; };
+		DE4AE33F3040975000F3CED6 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = DE4AE33E3040975000F3CED6 /* RevenueCat */; };
 		DE4C65FA2F4EEF41005B58D9 /* View+focused.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4C65F92F4EEF41005B58D9 /* View+focused.swift */; };
 		DE4DDF9C2F3B4F530044D55A /* View+navigationTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4DDF982F3B4F530044D55A /* View+navigationTitle.swift */; };
 		DE4DDFA02F3B4F530044D55A /* View+navigationTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4DDF982F3B4F530044D55A /* View+navigationTitle.swift */; };
@@ -609,6 +615,8 @@
 		DE46E1742F02D2DC005BA3BD /* Date.FormatStyle+full.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date.FormatStyle+full.swift"; sourceTree = "<group>"; };
 		DE4770402A291CE1008B4602 /* JournalWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalWindow.swift; sourceTree = "<group>"; };
 		DE4A85D52C652CE000939D48 /* NoteView+Content.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NoteView+Content.swift"; sourceTree = "<group>"; };
+		DE4AE335303F2F3000F3CED6 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		DE4AE33A304091E000F3CED6 /* SubscriptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionManager.swift; sourceTree = "<group>"; };
 		DE4C65F92F4EEF41005B58D9 /* View+focused.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+focused.swift"; sourceTree = "<group>"; };
 		DE4DDF982F3B4F530044D55A /* View+navigationTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+navigationTitle.swift"; sourceTree = "<group>"; };
 		DE4DDF992F3B4F530044D55A /* View+photosPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+photosPicker.swift"; sourceTree = "<group>"; };
@@ -769,8 +777,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DE4AE334303F27F500F3CED6 /* RevenueCatUI in Frameworks */,
 				DE64F83F302B3C0D00902B17 /* AmplitudeSwift in Frameworks */,
+				DE4AE336303F2F3000F3CED6 /* StoreKit.framework in Frameworks */,
 				DEB3E6552F043AAD00FADEA8 /* Sentry in Frameworks */,
+				DE4AE332303F27F500F3CED6 /* RevenueCat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -780,6 +791,7 @@
 			files = (
 				DE1B6EC8302B5400004DB73C /* AmplitudeSwift in Frameworks */,
 				DE38D72C2F1E6D8F002FE395 /* Sentry in Frameworks */,
+				DE4AE33F3040975000F3CED6 /* RevenueCat in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -797,6 +809,7 @@
 		764F8C842A24C4E20078F237 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				DE4AE33A304091E000F3CED6 /* SubscriptionManager.swift */,
 				DE3E3C59302C5F92001F13C1 /* Analytics */,
 				DE6D7E662FBF1A890075561A /* LocalPhoneNumbersCallDirectoryReloader.swift */,
 				DE32E9562FB3505C002EF366 /* CloudKitPhoneNumbersCallDirectoryReloader.swift */,
@@ -1160,6 +1173,7 @@
 		DE38D72A2F1E6D8F002FE395 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				DE4AE335303F2F3000F3CED6 /* StoreKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1758,6 +1772,7 @@
 			packageReferences = (
 				DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 				DE64F83D302B3C0D00902B17 /* XCRemoteSwiftPackageReference "Amplitude-Swift" */,
+				DE4AE330303F27F500F3CED6 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 			);
 			productRefGroup = 7692D2FF293D33D6003FCC13 /* Products */;
 			projectDirPath = "";
@@ -1862,6 +1877,7 @@
 				DEB4A6B92CAEE23900B66184 /* DebugPerfomanceViewModel.swift in Sources */,
 				DE3D43EF2E06D45700A34A43 /* SystemInfo.swift in Sources */,
 				DEAA70112FFD329300C977E0 /* FolderTemplatePickerRoute.swift in Sources */,
+				DE4AE33C304091E000F3CED6 /* SubscriptionManager.swift in Sources */,
 				DECC4D1F2E1AF42900378D01 /* TextRequest.swift in Sources */,
 				DE143B6E2F5AEAB700C24E27 /* Backports+Searchable.swift in Sources */,
 				DE2713C52BFB3C7A00C378DD /* NoteView+EditNoteView.swift in Sources */,
@@ -2158,6 +2174,7 @@
 				DEE9F8092E8E520D007137D4 /* PickedFolder.swift in Sources */,
 				DE33180E2E25810200E57821 /* PickedNote.swift in Sources */,
 				DE6D7E6D2FBF33B80075561A /* JSONEncoder+journal.swift in Sources */,
+				DE4AE33D3040971A00F3CED6 /* SubscriptionManager.swift in Sources */,
 				DE040C872DEDB12400BD99F3 /* CustomFieldDefinitionViewModel+ActionListItem.swift in Sources */,
 				DECC4D242E1AF6B200378D01 /* FoldersListScreenCoordinator.swift in Sources */,
 				DE79BCD62C4BDDAA0008B98B /* Log.swift in Sources */,
@@ -2681,6 +2698,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		DE4AE330303F27F500F3CED6 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.86.0;
+			};
+		};
 		DE64F83D302B3C0D00902B17 /* XCRemoteSwiftPackageReference "Amplitude-Swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/amplitude/Amplitude-Swift";
@@ -2714,6 +2739,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DEB3E6532F043AAD00FADEA8 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
 			productName = Sentry;
+		};
+		DE4AE331303F27F500F3CED6 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE4AE330303F27F500F3CED6 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+		DE4AE333303F27F500F3CED6 /* RevenueCatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE4AE330303F27F500F3CED6 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCatUI;
+		};
+		DE4AE33E3040975000F3CED6 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE4AE330303F27F500F3CED6 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
 		};
 		DE64F83E302B3C0D00902B17 /* AmplitudeSwift */ = {
 			isa = XCSwiftPackageProductDependency;
