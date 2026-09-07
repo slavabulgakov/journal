@@ -34,6 +34,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         #endif
         serviceManager.register(MainModule(currentAuthor: .mainApp))
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
+        serviceManager.register { locator in
+            PremiumLimitWarningCoordinatorFactory { vc in
+                locator.make(factory: PremiumLimitWarningCoordinator.init, parameters: vc)
+            }
+        }
         let window = JournalWindow(windowScene: windowScene)
         serviceManager.register(service: serviceManager.make(factory: FeedbackWindowManager.init, parameters: windowScene, window))
         coordinator = serviceManager.make(factory: RootCoordinator.init, parameters: window)

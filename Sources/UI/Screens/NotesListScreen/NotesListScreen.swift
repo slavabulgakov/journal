@@ -12,6 +12,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     var syncMonitor: SyncMonitor
     var persistentContainer: NSPersistentContainer
     var analytics: AnalyticsManagerProtocol
+    @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
 
     var body: some View {
         NotesListView(
@@ -49,8 +50,38 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
 
     private func makeAddButton() -> some View {
         Button("Add", systemImage: "plus", action: {
-            coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
+            let activeNotesCount: Int
+            do throws(JournalError) {
+                activeNotesCount = try self.activeNotesCount
+            } catch {
+                self.error = error
+                log(error)
+                return
+            }
+            guard !premiumSubscriptionManager.hasPremiumSubscription && activeNotesCount >= Constants.maxFreeNotesCount else {
+                coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
+                return
+            }
+            coordinator.showPremiumLimitWarning(
+                maxNotesCount: Constants.maxFreeNotesCount,
+                activeNotesCount: activeNotesCount,
+                onFinish: { success in
+                    if success {
+                        coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
+                    }
+                }
+            )
         })
+    }
+
+    private var activeNotesCount: Int {
+        get throws(JournalError) {
+            let request = Note.makeBaseFetchRequest([
+                NSPredicate(format: "\(#keyPath(Note.deduplicated)) == nil"),
+                NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
+            ])
+            return try contextProvider.viewContext.journal.count(for: request)
+        }
     }
 
     private func makeEditButton(_ folder: EntityID<Folder>) -> some View {

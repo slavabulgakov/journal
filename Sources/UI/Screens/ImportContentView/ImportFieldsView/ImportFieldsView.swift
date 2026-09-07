@@ -24,7 +24,7 @@ struct ImportFieldsView: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button(viewModel.saveButtonTitle, action: {
                     extractFieldsViewModel.cancel()
-                    viewModel.save(selectedFields: extractFieldsViewModel.selectedFields)
+                    viewModel.checkPremiumAndSave(selectedFields: extractFieldsViewModel.selectedFields)
                 })
             }
             ToolbarItem(placement: .navigationBarLeading) {

@@ -177,7 +177,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         }
         let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
         let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest([predicate])
-        return try JournalError.wrap(viewContext.count(for: fetchRequest)) > 0
+        return try viewContext.journal.count(for: fetchRequest) > 0
     }
 
     func cancel() {

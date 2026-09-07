@@ -10,8 +10,10 @@ enum Constants {
     static let hideLogPlace = processEnvironmentVariable(for: "hideLogPlace") == "1"
     static let initializeCloudKitSchema = processEnvironmentVariable(for: "initializeCloudKitSchema") == "1"
 #if DEBUG
+    static let maxFreeNotesCount = 2
     static let removeDeduplicatedRecordsInterval = TimeInterval(60)
 #else
+    static let maxFreeNotesCount = 100
     static let removeDeduplicatedRecordsInterval = TimeInterval(2 * 30 * 24 * 60 * 60) // 2 months
     static let sentryDSN = Bundle.main.object(forInfoDictionaryKey: "SentryDSN") as? String
 #endif

@@ -25,7 +25,7 @@ struct MainModule: Module {
         sm.register(service: dataSyncer)
 
         sm.register { _ in SyncMonitor() }
-        sm.register(service: SubscriptionManager())
+        sm.register(service: PremiumSubscriptionManager())
 
         let cloudKitPhoneNumbersCallDirectoryReloader = sm.make(factory: CloudKitPhoneNumbersCallDirectoryReloader.init)
         sm.register(service: cloudKitPhoneNumbersCallDirectoryReloader)

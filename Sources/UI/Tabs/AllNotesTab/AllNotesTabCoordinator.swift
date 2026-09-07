@@ -95,6 +95,17 @@ extension AllNotesTabCoordinator: TrashViewCoordinator, NotesListScreenCoordinat
         coordinator.start()
     }
 
+    func showPremiumLimitWarning(maxNotesCount: Int, activeNotesCount: Int, onFinish: @escaping (Bool) -> Void) {
+        var coordinator: PremiumLimitWarningCoordinator!
+        coordinator = serviceLocator.make(factory: PremiumLimitWarningCoordinator.init, parameters: viewController)
+        childCoordinators.append(coordinator)
+        coordinator.start(maxNotesCount: maxNotesCount, activeNotesCount: activeNotesCount, onFinish: { [weak self] success in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+            onFinish(success)
+        })
+    }
+
     func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {
         var coordinator: FolderPickerViewCoordinator!
         coordinator = FolderPickerViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, onFinish: { [weak self] folder in

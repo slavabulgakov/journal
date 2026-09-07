@@ -4,7 +4,7 @@ import RevenueCatUI
 struct RecentActionsScreen: View {
     @ObservedObject var viewModel: RecentActionsViewModel
     @ObservedObject var syncMonitor: SyncMonitor
-    @ObservedObject var subscriptionManager: SubscriptionManager
+    @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
     @State private var displayPaywall = false
 
     var body: some View {
@@ -17,7 +17,7 @@ struct RecentActionsScreen: View {
         .errorAlert(error: $viewModel.error)
         .onAppear(perform: viewModel.trackSeenEvent)
         .toolbar(content: {
-            if !subscriptionManager.hasPremiumSubscription {
+            if !premiumSubscriptionManager.hasPremiumSubscription {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Pro", action: {
                         displayPaywall.toggle()
