@@ -35,7 +35,7 @@ struct FieldView: View {
                         if viewModel.actions.count > 1, viewModel.actions.last?.id == action.id {
                             Divider()
                         }
-                        Button(action.title) {
+                        Button(action.title, systemImage: action.icon) {
                             viewModel.execute(action)
                         }
                     }

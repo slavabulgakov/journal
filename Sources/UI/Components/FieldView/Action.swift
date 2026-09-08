@@ -4,6 +4,7 @@ protocol Action {
     var id: String { get }
     var title: String { get }
     var executingTitle: String { get }
+    var icon: String { get }
     @MainActor
     func execute() async throws(JournalError)
 }
@@ -12,6 +13,7 @@ struct CopyAction: Action {
     let id = "copy"
     let title: String = "Copy"
     var executingTitle = "Copied"
+    let icon = "document.on.document"
     private let value: String
     
     init(value: String) {
@@ -27,6 +29,7 @@ struct CustomAction: Action {
     var id: String { "custom-action-\(action.name)" }
     let title: String
     var executingTitle = ""
+    let icon = "arrow.up.right"
     private let action: CustomFieldDefinition.Action
     private let variableValues: [String: String]
 
@@ -51,6 +54,7 @@ struct AttachmentShowAction: Action {
     let id = "show"
     let title: String = "Show"
     var executingTitle = "Showing..."
+    let icon = "eye"
     private let attachmentValueFetcher: ValueFetcher<Attachment?>
     private let showFile: (URL) -> Void
 
@@ -80,6 +84,7 @@ struct DecoratorAction: Action {
     var action: Action
     var id: String { action.id }
     var title: String { action.title }
+    var icon: String { action.icon }
     var preExecutionHandler: () -> Void
     var executingTitle: String { action.executingTitle }
 
