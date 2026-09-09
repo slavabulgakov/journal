@@ -37,14 +37,14 @@ final class ImportFieldsViewModel: BaseViewModel {
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
     private var cancellable: AnyCancellable?
     private let analytics: AnalyticsManagerProtocol
-    private let premiumSubscriptionManager: PremiumSubscriptionManager
+    private let premiumSubscriptionManager: PremiumSubscriptionManagerProtocol
 
     init(
         coordinator: ImportFieldsViewCoordinatorProtocol,
         entityListenersManager: EntityListenersManager,
         contextProvider: ContextProvider,
         analytics: AnalyticsManagerProtocol,
-        premiumSubscriptionManager: PremiumSubscriptionManager
+        premiumSubscriptionManager: PremiumSubscriptionManagerProtocol
     ) {
         self.coordinator = coordinator
         viewContext = contextProvider.viewContext

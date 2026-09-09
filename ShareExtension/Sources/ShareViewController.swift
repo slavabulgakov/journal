@@ -21,6 +21,9 @@ final class ShareViewController: UIViewController, ImportContentContainer, Impor
         serviceManager.register(MainModule(currentAuthor: .shareExtension))
         serviceManager.register(service: externalContent as ExternalContent)
         serviceManager.register { _ in
+            BypassPremiumSubscriptionManager() as PremiumSubscriptionManagerProtocol
+        }
+        serviceManager.register { _ in
             PremiumLimitWarningCoordinatorFactory { vc in
                 BypassPremiumLimitWarningCoordinator()
             }

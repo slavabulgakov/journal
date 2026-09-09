@@ -1,7 +1,7 @@
 import RevenueCat
 import Foundation
 
-final class PremiumSubscriptionManager: NSObject, ObservableObject, PurchasesDelegate {
+final class PremiumSubscriptionManager: NSObject, ObservableObject, PurchasesDelegate, PremiumSubscriptionManagerProtocol {
     @Published var hasPremiumSubscription: Bool = false
 
     override init() {

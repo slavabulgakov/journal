@@ -33,6 +33,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         #endif
         serviceManager.register(MainModule(currentAuthor: .mainApp))
+        serviceManager.register(service: PremiumSubscriptionManager())
+        serviceManager.register { locator in
+            locator.get(PremiumSubscriptionManager.self) as PremiumSubscriptionManagerProtocol
+        }
         serviceManager.register(service: serviceManager.make(factory: TrashedNotesCleaner.init))
         serviceManager.register { locator in
             PremiumLimitWarningCoordinatorFactory { vc in
