@@ -37,7 +37,7 @@ struct PremiumLimitWarning: View {
     }
 
     private var text: String {
-        "Sorry, you can't add more that \(maxFreeItemsCount) \(itemType). You already have \(currentItemsCount) \(itemType)."
+        "Sorry, you can't add more than \(maxFreeItemsCount) \(itemType). You already have \(currentItemsCount) \(itemType)."
     }
 }
 
