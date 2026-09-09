@@ -7,7 +7,7 @@ final class PremiumSubscriptionManager: NSObject, ObservableObject, PurchasesDel
     override init() {
         super.init()
         guard let apiKey = Bundle.main.object(forInfoDictionaryKey: "RevenueCatAPIKey") as? String, !apiKey.isEmpty else {
-            log(.unexpected(reason: "Missing RevenueCat API key with key"))
+            log(.unexpected(reason: "Missing RevenueCat API key"))
             return
         }
         Purchases.configure(withAPIKey: apiKey)
