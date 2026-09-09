@@ -2,8 +2,9 @@ import SwiftUI
 
 struct PremiumLimitWarning: View {
     @Environment(\.dismiss) private var dismiss
-    var maxFreeNotesCount: Int
-    var activeNotesCount: Int
+    var maxFreeItemsCount: Int
+    var currentItemsCount: Int
+    var itemType: PremiumLimitWarningItemType
     var onUnlockButtonTap: () -> Void
 
     var body: some View {
@@ -13,7 +14,7 @@ struct PremiumLimitWarning: View {
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(maxWidth: .infinity)
-                Text("Sorry, you can't add more that \(maxFreeNotesCount) notes. You already have \(activeNotesCount) notes. You can unlock this limit by subscribing to Fild+.")
+                Text("\(text) You can unlock this limit by subscribing to Fild+.")
                     .font(.body)
                 Spacer()
                 Button(action: onUnlockButtonTap) {
@@ -34,10 +35,14 @@ struct PremiumLimitWarning: View {
             }
         }
     }
+
+    private var text: String {
+        "Sorry, you can't add more that \(maxFreeItemsCount) \(itemType). You already have \(currentItemsCount) \(itemType)."
+    }
 }
 
 #if DEBUG
 #Preview {
-    PremiumLimitWarning(maxFreeNotesCount: 100, activeNotesCount: 100, onUnlockButtonTap: {})
+    PremiumLimitWarning(maxFreeItemsCount: 100, currentItemsCount: 100, itemType: .notes, onUnlockButtonTap: {})
 }
 #endif

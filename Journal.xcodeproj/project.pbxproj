@@ -132,6 +132,8 @@
 		DE2F4B262DC55451002235BD /* RegexViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F4B252DC55451002235BD /* RegexViewCoordinator.swift */; };
 		DE2F98C1304F0239003BCA82 /* MainModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE42CE142D8344B200596DC9 /* MainModule.swift */; };
 		DE2F98C2304F0242003BCA82 /* PremiumSubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4AE33A304091E000F3CED6 /* PremiumSubscriptionManager.swift */; };
+		DE2F98C43051A68A003BCA82 /* PremiumLimitWarningItemType.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F98C33051A68A003BCA82 /* PremiumLimitWarningItemType.swift */; };
+		DE2F98C53051A68A003BCA82 /* PremiumLimitWarningItemType.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F98C33051A68A003BCA82 /* PremiumLimitWarningItemType.swift */; };
 		DE2FBEA22C4C03F500C14F90 /* Journal.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 7664819629C2110500F0FE1C /* Journal.xcdatamodeld */; };
 		DE2FF1072D6A38F500512805 /* SearchNotesConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF1062D6A38F500512805 /* SearchNotesConfig.swift */; };
 		DE2FF1082D6A38F500512805 /* SearchNotesConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF1062D6A38F500512805 /* SearchNotesConfig.swift */; };
@@ -596,6 +598,7 @@
 		DE2F4B1E2DC525D9002235BD /* CustomFieldDefinitionViewCoordinatorProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldDefinitionViewCoordinatorProtocol.swift; sourceTree = "<group>"; };
 		DE2F4B222DC54204002235BD /* FieldActionViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldActionViewCoordinator.swift; sourceTree = "<group>"; };
 		DE2F4B252DC55451002235BD /* RegexViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegexViewCoordinator.swift; sourceTree = "<group>"; };
+		DE2F98C33051A68A003BCA82 /* PremiumLimitWarningItemType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumLimitWarningItemType.swift; sourceTree = "<group>"; };
 		DE2FBEA12C4C036100C14F90 /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
 		DE2FF1062D6A38F500512805 /* SearchNotesConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchNotesConfig.swift; sourceTree = "<group>"; };
 		DE32D4602DCD3C0C00BF63E8 /* ImportFieldsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFieldsViewModel.swift; sourceTree = "<group>"; };
@@ -826,6 +829,7 @@
 		0259E3F1DE616F2DBAA85CEA /* PremiumLimitWarning */ = {
 			isa = PBXGroup;
 			children = (
+				DE2F98C33051A68A003BCA82 /* PremiumLimitWarningItemType.swift */,
 				DE4AE34C30472EEB00F3CED6 /* PremiumLimitWarningCoordinatorFactory.swift */,
 				DE4AE342304582F600F3CED6 /* PremiumLimitWarningCoordinator.swift */,
 				DE4AE343304582F600F3CED6 /* PremiumLimitWarningCoordinatorProtocol.swift */,
@@ -2077,6 +2081,7 @@
 				DE2713CA2BFB3CBA00C378DD /* NoteView+ViewNoteView.swift in Sources */,
 				DEE9B3502E2D53810021292F /* ImportContentViewCoordinator.swift in Sources */,
 				76619B8929F5A7F000C78B52 /* Managed.swift in Sources */,
+				DE2F98C53051A68A003BCA82 /* PremiumLimitWarningItemType.swift in Sources */,
 				DEEF5D8A2C30B15D001D1871 /* EditFieldViewModelDelegate.swift in Sources */,
 				DE3E3C943030DB3E001F13C1 /* CustomFieldDefinitionTracking.swift in Sources */,
 				DE87E6262F8CEFD600F2FAC8 /* FeedbackScreen.swift in Sources */,
@@ -2199,6 +2204,7 @@
 				DE2EDD582EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,
 				DEE4A04D2FB2225500DFCE72 /* PhoneNumber.swift in Sources */,
 				DEA2F7322DCE75D500D9C01F /* TextRequest.swift in Sources */,
+				DE2F98C43051A68A003BCA82 /* PremiumLimitWarningItemType.swift in Sources */,
 				DEEFC7C72D862324003F3BA6 /* ServiceManager.swift in Sources */,
 				DE8E402D2D7F4B0A00A37B7D /* TransactionAuthor.swift in Sources */,
 				DE18739A2FCF0E7D009830AB /* CXCallDirectoryManager+journal.swift in Sources */,

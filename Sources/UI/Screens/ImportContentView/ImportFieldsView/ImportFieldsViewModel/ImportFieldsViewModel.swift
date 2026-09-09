@@ -84,7 +84,7 @@ final class ImportFieldsViewModel: BaseViewModel {
         }
 
         coordinator?.showPremiumLimitWarning(
-            maxNotesCount: Constants.maxFreeNotesCount,
+            maxFreeNotesCount: Constants.maxFreeNotesCount,
             activeNotesCount: activeNotesCount,
             onFinish: { [weak self] success in
                 if success {

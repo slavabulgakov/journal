@@ -1,5 +1,10 @@
 final class BypassPremiumLimitWarningCoordinator: PremiumLimitWarningCoordinatorProtocol {
-    func start(maxNotesCount: Int, activeNotesCount: Int, onFinish: @escaping (Bool) -> Void) {
+    func start(
+        maxFreeItemsCount: Int,
+        currentItemsCount: Int,
+        itemType: PremiumLimitWarningItemType,
+        onFinish: @escaping (Bool) -> Void
+    ) {
         onFinish(true)
     }
 }

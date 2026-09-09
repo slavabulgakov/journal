@@ -16,11 +16,12 @@ final class PremiumLimitWarningCoordinator: NSObject {
 }
 
 extension PremiumLimitWarningCoordinator: PremiumLimitWarningCoordinatorProtocol {
-    func start(maxNotesCount: Int, activeNotesCount: Int, onFinish: @escaping (Bool) -> Void) {
+    func start(maxFreeItemsCount: Int, currentItemsCount: Int, itemType: PremiumLimitWarningItemType, onFinish: @escaping (Bool) -> Void) {
         self.onFinish = onFinish
         let warningView = PremiumLimitWarning(
-            maxFreeNotesCount: maxNotesCount,
-            activeNotesCount: activeNotesCount,
+            maxFreeItemsCount: maxFreeItemsCount,
+            currentItemsCount: currentItemsCount,
+            itemType: itemType,
             onUnlockButtonTap: { [weak self] in
                 self?.warningController?.dismiss(animated: true) {
                     self?.showPaywall()
