@@ -25,6 +25,14 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
+    static func activeNotesCount(in context: NSManagedObjectContext) throws(JournalError) -> Int {
+        let request = makeBaseFetchRequest([
+            NSPredicate(format: "\(#keyPath(deduplicated)) == nil"),
+            NSPredicate(format: "\(#keyPath(permanentlyDeleted)) == nil"),
+        ])
+        return try context.journal.count(for: request)
+    }
+
     func change(_ fields: Fields) {
         data = fields.data
         title = fields.first.kind.description

@@ -52,7 +52,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         Button("Add", systemImage: "plus", action: {
             let activeNotesCount: Int
             do throws(JournalError) {
-                activeNotesCount = try self.activeNotesCount
+                activeNotesCount = try Note.activeNotesCount(in: contextProvider.viewContext)
             } catch {
                 self.error = error
                 log(error)
@@ -72,16 +72,6 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 }
             )
         })
-    }
-
-    private var activeNotesCount: Int {
-        get throws(JournalError) {
-            let request = Note.makeBaseFetchRequest([
-                NSPredicate(format: "\(#keyPath(Note.deduplicated)) == nil"),
-                NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
-            ])
-            return try contextProvider.viewContext.journal.count(for: request)
-        }
     }
 
     private func makeEditButton(_ folder: EntityID<Folder>) -> some View {

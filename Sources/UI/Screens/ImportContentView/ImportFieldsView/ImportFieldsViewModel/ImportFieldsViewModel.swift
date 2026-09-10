@@ -72,7 +72,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     func checkPremiumAndSave(selectedFields: [Field]) {
         let activeNotesCount: Int
         do {
-            activeNotesCount = try self.activeNotesCount
+            activeNotesCount = try Note.activeNotesCount(in: viewContext)
         } catch {
             self.error = error
             log(error)
@@ -132,16 +132,6 @@ final class ImportFieldsViewModel: BaseViewModel {
             if openInApp {
                 try coordinator?.openNoteInApp(noteId: note.id.uuidString)
             }
-        }
-    }
-
-    private var activeNotesCount: Int {
-        get throws(JournalError) {
-            let request = Note.makeBaseFetchRequest([
-                NSPredicate(format: "\(#keyPath(Note.deduplicated)) == nil"),
-                NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
-            ])
-            return try viewContext.journal.count(for: request)
         }
     }
 }
