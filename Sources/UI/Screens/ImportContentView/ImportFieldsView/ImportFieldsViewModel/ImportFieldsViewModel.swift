@@ -72,7 +72,7 @@ final class ImportFieldsViewModel: BaseViewModel {
     func checkPremiumAndSave(selectedFields: [Field]) {
         let activeNotesCount: Int
         do {
-            activeNotesCount = try Note.activeNotesCount(in: viewContext)
+            activeNotesCount = try viewContext.journal.count(for: Note.makeDefaultFetchRequest())
         } catch {
             self.error = error
             log(error)

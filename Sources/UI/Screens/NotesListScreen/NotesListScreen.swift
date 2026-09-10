@@ -52,7 +52,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         Button("Add", systemImage: "plus", action: {
             let activeNotesCount: Int
             do throws(JournalError) {
-                activeNotesCount = try Note.activeNotesCount(in: contextProvider.viewContext)
+                activeNotesCount = try contextProvider.viewContext.journal.count(for: Note.makeDefaultFetchRequest())
             } catch {
                 self.error = error
                 log(error)

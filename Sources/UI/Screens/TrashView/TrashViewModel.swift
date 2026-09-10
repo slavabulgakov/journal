@@ -41,9 +41,7 @@ final class TrashViewModel: BaseViewModel {
     }
 
     nonisolated func makeFetchRequest() -> NSFetchRequest<Note> {
-        Note.makeBaseFetchRequest([
-            NSPredicate(format: "\(#keyPath(Note.deduplicated)) == nil"),
-            NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
+        Note.makeDefaultFetchRequest([
             NSPredicate(format: "\(#keyPath(Note.deletedByUser)) != nil"),
         ])
     }
