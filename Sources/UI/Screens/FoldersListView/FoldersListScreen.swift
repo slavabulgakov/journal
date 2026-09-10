@@ -8,7 +8,6 @@ struct FoldersListScreen: View {
     private let maxFreeFoldersCount = 5
     #endif
 
-    @State private var error: Error?
     var coordinator: FoldersListScreenCoordinator
     var contextProvider: ContextProvider
     @ObservedObject var syncMonitor: SyncMonitor
@@ -48,7 +47,6 @@ struct FoldersListScreen: View {
             onTapNotes: coordinator.showNotesFolder,
             contextProvider: contextProvider
         )
-        .errorAlert(error: $error)
         .toolbar(content: {
             ToolbarItem(placement: .automatic) {
                 makeAddButton()
@@ -66,9 +64,8 @@ struct FoldersListScreen: View {
             do throws(JournalError) {
                 foldersCount = try entityCountMonitor.count.unwrap()
             } catch {
-                self.error = error
                 log(error)
-                return
+                foldersCount = 0
             }
             guard !premiumSubscriptionManager.hasPremiumSubscription && foldersCount >= maxFreeFoldersCount else {
                 addNewFolder()
