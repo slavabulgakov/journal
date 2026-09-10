@@ -8,9 +8,6 @@ struct FoldersListScreen: View {
     private let maxFreeFoldersCount = 5
     #endif
 
-    // Default folders: "All notes", "Notes", "Trash"
-    private let defaultFoldersCount = 3
-
     @State private var error: Error?
     var coordinator: FoldersListScreenCoordinator
     var contextProvider: ContextProvider
@@ -18,9 +15,6 @@ struct FoldersListScreen: View {
     @StateObject var entityCountMonitor: EntityCountMonitor<Folder>
     var analytics: AnalyticsManagerProtocol
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
-    private var foldersCount: Int? {
-        entityCountMonitor.count.map({ $0 + defaultFoldersCount })
-    }
 
     init(
         coordinator: FoldersListScreenCoordinator,
@@ -60,7 +54,8 @@ struct FoldersListScreen: View {
                 makeAddButton()
             }
         })
-        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: foldersCount)
+        // If count exists, add 3 to account for the three default folders: "All notes", "Notes", "Trash"
+        .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 3 }))
         .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, onNoteTap: coordinator.show)
         .onAppear { analytics.track(FolderTracking.Screen.foldersList) }
     }
@@ -68,19 +63,18 @@ struct FoldersListScreen: View {
     private func makeAddButton() -> some View {
         Button("Add", systemImage: "plus", action: {
             let foldersCount: Int
-            let maxAllFreeFoldersCount = maxFreeFoldersCount + defaultFoldersCount
             do throws(JournalError) {
-                foldersCount = try self.foldersCount.unwrap()
+                foldersCount = try entityCountMonitor.count.unwrap()
             } catch {
                 self.error = error
                 log(error)
                 return
             }
-            guard !premiumSubscriptionManager.hasPremiumSubscription && foldersCount >= maxAllFreeFoldersCount else {
+            guard !premiumSubscriptionManager.hasPremiumSubscription && foldersCount >= maxFreeFoldersCount else {
                 addNewFolder()
                 return
             }
-            coordinator.showPremiumLimitWarning(maxFoldersCount: maxAllFreeFoldersCount, currentFoldersCount: foldersCount) { success in
+            coordinator.showPremiumLimitWarning(maxFoldersCount: maxFreeFoldersCount, currentFoldersCount: foldersCount) { success in
                 if success {
                     addNewFolder()
                 }

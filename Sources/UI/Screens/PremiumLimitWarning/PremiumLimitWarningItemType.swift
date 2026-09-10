@@ -1,4 +1,8 @@
-enum PremiumLimitWarningItemType: String {
+enum PremiumLimitWarningItemType: String, CustomStringConvertible {
+    var description: String {
+        rawValue
+    }
+
     case notes
-    case folders
+    case folders = "custom folders"
 }

@@ -8,6 +8,6 @@ struct FolderListItemView: ListItemView {
     }
 
     var body: some View {
-        Label(title, systemImage: "folder")
+        Label(title, systemImage: "folder.badge.person.crop")
     }
 }
