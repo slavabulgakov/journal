@@ -13,7 +13,7 @@ final class FolderTemplatePickerCoordinator: BaseModalCoordinator<Note, FolderTe
         super.start(view: view) { [serviceLocator] route in
             switch route {
             case .notesList(let id):
-                let config = serviceLocator.make(factory: SearchRegularFolderConfig.init, parameters: id)
+                let config = serviceLocator.make(factory: SearchCustomFolderConfig.init, parameters: id)
                 serviceLocator.make(factory: FolderTemplatePicker.NotesListScreen.init, parameters: .folder(id), self, config)
 
             case .allNotes:
