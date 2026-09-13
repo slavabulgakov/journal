@@ -7,48 +7,161 @@
       "layers" : [
         {
           "glass" : false,
-          "image-name" : "Row.svg",
-          "name" : "row1",
+          "image-name" : "line.svg",
+          "name" : "line",
           "position" : {
             "scale" : 1,
             "translation-in-points" : [
-              0,
-              5
+              37,
+              -276
             ]
           }
         },
         {
           "glass" : false,
           "hidden" : false,
-          "image-name" : "SelectedRow.svg",
-          "name" : "row2"
-        },
-        {
-          "glass" : false,
-          "image-name" : "Row.svg",
-          "name" : "row3",
+          "image-name" : "circle.svg",
+          "name" : "circle",
           "position" : {
             "scale" : 1,
             "translation-in-points" : [
-              0,
-              431.03125
-            ]
-          }
-        },
-        {
-          "glass" : false,
-          "image-name" : "Row.svg",
-          "name" : "row4",
-          "position" : {
-            "scale" : 1,
-            "translation-in-points" : [
-              0,
-              645.03125
+              -5.14285714285711,
+              3.3888888888888005
             ]
           }
         }
       ],
-      "name" : "Group3",
+      "name" : "row1",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    },
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "arrow.svg",
+          "name" : "arrow",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              8,
+              19.784999999999968
+            ]
+          }
+        },
+        {
+          "glass" : false,
+          "image-name" : "wave.svg",
+          "name" : "wave",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              37,
+              -50
+            ]
+          }
+        },
+        {
+          "glass" : false,
+          "image-name" : "select.svg",
+          "name" : "select",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              -21
+            ]
+          }
+        }
+      ],
+      "name" : "row2",
+      "position" : {
+        "scale" : 1,
+        "translation-in-points" : [
+          0,
+          -10
+        ]
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    },
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "line.svg",
+          "name" : "line",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              37,
+              175.71875
+            ]
+          }
+        },
+        {
+          "glass" : false,
+          "image-name" : "circle.svg",
+          "name" : "circle",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -5.230217040960952,
+              454.37724789966444
+            ]
+          }
+        }
+      ],
+      "name" : "row3",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    },
+    {
+      "layers" : [
+        {
+          "glass" : false,
+          "image-name" : "circle.svg",
+          "name" : "circle",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -4.711272282897653,
+              646.6068109414748
+            ]
+          }
+        },
+        {
+          "glass" : false,
+          "image-name" : "line.svg",
+          "name" : "line",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              37,
+              376.59375
+            ]
+          }
+        }
+      ],
+      "name" : "row4",
       "shadow" : {
         "kind" : "neutral",
         "opacity" : 0.5
