@@ -6,6 +6,9 @@
     {
       "layers" : [
         {
+          "fill" : {
+            "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+          },
           "glass" : false,
           "image-name" : "line.svg",
           "name" : "line",
@@ -18,6 +21,19 @@
           }
         },
         {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+              }
+            }
+          ],
           "glass" : false,
           "hidden" : false,
           "image-name" : "circle.svg",
@@ -100,6 +116,9 @@
     {
       "layers" : [
         {
+          "fill" : {
+            "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+          },
           "glass" : false,
           "image-name" : "line.svg",
           "name" : "line",
@@ -112,6 +131,19 @@
           }
         },
         {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+              }
+            }
+          ],
           "glass" : false,
           "image-name" : "circle.svg",
           "name" : "circle",
@@ -137,6 +169,19 @@
     {
       "layers" : [
         {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+              }
+            }
+          ],
           "glass" : false,
           "image-name" : "circle.svg",
           "name" : "circle",
@@ -149,6 +194,9 @@
           }
         },
         {
+          "fill" : {
+            "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+          },
           "glass" : false,
           "image-name" : "line.svg",
           "name" : "line",

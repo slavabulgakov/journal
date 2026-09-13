@@ -2,7 +2,9 @@
 	<style>
 		.s0 { fill: none;stroke: #ffffff;stroke-linecap: round;stroke-linejoin: round;stroke-width: 20 } 
 	</style>
-	<path id="Фигура 4" fill-rule="evenodd" class="s0" d="m791.19 461.01l107.13-106.9z"/>
-	<path id="Фигура 5" fill-rule="evenodd" class="s0" d="m898.18 353.42h-81.7z"/>
-	<path id="Фигура 5 copy" fill-rule="evenodd" class="s0" d="m899 355v81.7z"/>
+	<g id="arrow">
+		<path id="Фигура 4" fill-rule="evenodd" class="s0" d="m791.19 461.01l107.13-106.9z"/>
+		<path id="Фигура 5" fill-rule="evenodd" class="s0" d="m898.18 353.42h-81.7z"/>
+		<path id="Фигура 5 copy" fill-rule="evenodd" class="s0" d="m900 355v81.7z"/>
+	</g>
 </svg>
