@@ -7,7 +7,7 @@
       "layers" : [
         {
           "fill" : {
-            "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+            "solid" : "display-p3:0.65040,0.65040,0.65040,1.00000"
           },
           "glass" : false,
           "image-name" : "line.svg",
@@ -24,7 +24,7 @@
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+                "solid" : "display-p3:0.65040,0.65040,0.65040,1.00000"
               }
             },
             {
@@ -117,7 +117,7 @@
       "layers" : [
         {
           "fill" : {
-            "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+            "solid" : "display-p3:0.65040,0.65040,0.65040,1.00000"
           },
           "glass" : false,
           "image-name" : "line.svg",
@@ -134,7 +134,7 @@
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+                "solid" : "display-p3:0.65040,0.65040,0.65040,1.00000"
               }
             },
             {
@@ -172,7 +172,7 @@
           "fill-specializations" : [
             {
               "value" : {
-                "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+                "solid" : "display-p3:0.65040,0.65040,0.65040,1.00000"
               }
             },
             {
@@ -195,7 +195,7 @@
         },
         {
           "fill" : {
-            "solid" : "srgb:0.73725,0.73725,0.73725,1.00000"
+            "solid" : "display-p3:0.65040,0.65040,0.65040,1.00000"
           },
           "glass" : false,
           "image-name" : "line.svg",
