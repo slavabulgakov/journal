@@ -27,6 +27,11 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             persistentContainer: persistentContainer
         )
         .toolbar(content: {
+            if !premiumSubscriptionManager.hasPremiumSubscription {
+                ToolbarItem(placement: .topBarTrailing) {
+                    PremiumSubscriptionToolbarButton()
+                }
+            }
             if let folder = content.folder {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     makeEditButton(folder)

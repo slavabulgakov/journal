@@ -48,7 +48,12 @@ struct FoldersListScreen: View {
             contextProvider: contextProvider
         )
         .toolbar(content: {
-            ToolbarItem(placement: .automatic) {
+            if !premiumSubscriptionManager.hasPremiumSubscription {
+                ToolbarItem(placement: .topBarTrailing) {
+                    PremiumSubscriptionToolbarButton()
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 makeAddButton()
             }
         })

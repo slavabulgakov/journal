@@ -1,11 +1,11 @@
 import SwiftUI
 import RevenueCatUI
+import CoreData
 
 struct RecentActionsScreen: View {
     @ObservedObject var viewModel: RecentActionsViewModel
     @ObservedObject var syncMonitor: SyncMonitor
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
-    @State private var displayPaywall = false
 
     var body: some View {
         RecentActionsList(
@@ -18,13 +18,8 @@ struct RecentActionsScreen: View {
         .onAppear(perform: viewModel.trackSeenEvent)
         .toolbar(content: {
             if !premiumSubscriptionManager.hasPremiumSubscription {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Pro", action: {
-                        displayPaywall.toggle()
-                    })
-                    .sheet(isPresented: $displayPaywall) {
-                        PaywallView()
-                    }
+                ToolbarItem(placement: .topBarTrailing) {
+                    PremiumSubscriptionToolbarButton()
                 }
             }
         })

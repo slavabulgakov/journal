@@ -22,6 +22,6 @@ final class PremiumSubscriptionManager: NSObject, ObservableObject, PurchasesDel
     }
 
     private func updateStatus(from customerInfo: CustomerInfo?) {
-        hasPremiumSubscription = customerInfo?.entitlements["fild_pro"]?.isActive == true
+        hasPremiumSubscription = customerInfo?.entitlements["fild_plus"]?.isActive == true
     }
 }
