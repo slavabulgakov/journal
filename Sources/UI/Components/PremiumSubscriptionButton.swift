@@ -41,6 +41,7 @@ private struct PremiumSubscriptionIcon: View {
                 .foregroundStyle(.white)
                 .frame(width: 30, height: 30)
         }
+        .frame(width: 35, height: 35)
     }
 }
 
