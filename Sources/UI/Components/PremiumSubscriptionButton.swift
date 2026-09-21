@@ -22,6 +22,8 @@ struct PremiumSubscriptionButton: View {
 }
 
 struct PremiumSubscriptionToolbarButton: View {
+    static let toolbarItemID = "PremiumSubscriptionToolbarButton"
+    
     var body: some View {
         PremiumSubscriptionButton(fontSize: 20)
             .buttonStyle(.plain)

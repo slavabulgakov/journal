@@ -28,7 +28,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         )
         .toolbar(content: {
             if !premiumSubscriptionManager.hasPremiumSubscription {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(id: PremiumSubscriptionToolbarButton.toolbarItemID, placement: .topBarTrailing) {
                     PremiumSubscriptionToolbarButton()
                 }
             }
