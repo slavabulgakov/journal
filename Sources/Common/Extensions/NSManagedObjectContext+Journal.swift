@@ -44,5 +44,9 @@ extension NSManagedObjectContext {
             })
             return try result.get()
         }
+
+        func count<T>(for request: NSFetchRequest<T>, path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) -> Int where T : NSFetchRequestResult {
+            try JournalError.wrap(context.count(for: request), path: path, line: line, function: function)
+        }
     }
 }

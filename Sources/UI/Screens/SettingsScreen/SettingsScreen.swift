@@ -49,6 +49,7 @@ struct SettingsScreen: View {
             }
             .foregroundStyle(Color(.label))
             Section {
+                PremiumSubscriptionButton()
                 Menu {
                     Section {
                         Button("Files", action: { filesPickerState.presentFilesPicker() })

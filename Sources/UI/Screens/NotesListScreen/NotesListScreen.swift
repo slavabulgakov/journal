@@ -12,6 +12,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     var syncMonitor: SyncMonitor
     var persistentContainer: NSPersistentContainer
     var analytics: AnalyticsManagerProtocol
+    @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
 
     var body: some View {
         NotesListView(
@@ -26,6 +27,11 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             persistentContainer: persistentContainer
         )
         .toolbar(content: {
+            if !premiumSubscriptionManager.hasPremiumSubscription {
+                ToolbarItem(id: PremiumSubscriptionToolbarButton.toolbarItemID, placement: .topBarTrailing) {
+                    PremiumSubscriptionToolbarButton()
+                }
+            }
             if let folder = content.folder {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     makeEditButton(folder)
@@ -49,7 +55,27 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
 
     private func makeAddButton() -> some View {
         Button("Add", systemImage: "plus", action: {
-            coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
+            let activeNotesCount: Int
+            do throws(JournalError) {
+                activeNotesCount = try contextProvider.viewContext.journal.count(for: Note.makeDefaultFetchRequest())
+            } catch {
+                self.error = error
+                log(error)
+                return
+            }
+            guard !premiumSubscriptionManager.hasPremiumSubscription && activeNotesCount >= Constants.maxFreeNotesCount else {
+                coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
+                return
+            }
+            coordinator.showPremiumLimitWarning(
+                maxNotesCount: Constants.maxFreeNotesCount,
+                activeNotesCount: activeNotesCount,
+                onFinish: { success in
+                    if success {
+                        coordinator.addNewNote(to: content.folder, onFinish: coordinator.show)
+                    }
+                }
+            )
         })
     }
 

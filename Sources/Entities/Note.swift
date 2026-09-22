@@ -25,6 +25,10 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         return object
     }
 
+    static func makeNonTrashFetchRequest(_ predicates: [NSPredicate] = []) -> NSFetchRequest<Note> {
+        makeDefaultFetchRequest(predicates + [NSPredicate(format: "\(#keyPath(Note.deletedByUser)) == nil")])
+    }
+
     func change(_ fields: Fields) {
         data = fields.data
         title = fields.first.kind.description
@@ -36,14 +40,6 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         } else {
             subtitle = "\(date) No additional fields"
         }
-    }
-
-    static var defaultPredicate: NSPredicate? {
-        NSCompoundPredicate(andPredicateWithSubpredicates: [
-            NSPredicate(format: "\(#keyPath(Note.deduplicated)) == nil"),
-            NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
-            NSPredicate(format: "\(#keyPath(Note.deletedByUser)) == nil"),
-        ])
     }
 
     static var defaultSortDescriptors: [NSSortDescriptor] {

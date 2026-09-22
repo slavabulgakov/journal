@@ -8,6 +8,8 @@
 	<string>$(AMPLITUDE_APPSTORE_API_KEY)</string>
 	<key>AmplitudeTestFlightAPIKey</key>
 	<string>$(AMPLITUDE_TESTFLIGHT_API_KEY)</string>
+	<key>RevenueCatAPIKey</key>
+	<string>$(REVENUECAT_API_KEY)</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>

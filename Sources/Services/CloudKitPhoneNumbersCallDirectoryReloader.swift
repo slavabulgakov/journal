@@ -47,7 +47,7 @@ actor CloudKitPhoneNumbersCallDirectoryReloader {
                 let request = PhoneNumber.makeBaseFetchRequest([
                     .init(format: "%K > %@", #keyPath(PhoneNumber.edited), lastTimestamp as CVarArg),
                 ])
-                let count = try JournalError.wrap(backgroundContext.count(for: request))
+                let count = try backgroundContext.journal.count(for: request)
                 if count > 0 {
                     CXCallDirectoryManager.sharedInstance.journal.reloadExtension()
                 }

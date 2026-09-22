@@ -75,6 +75,21 @@ extension AllNotesTabCoordinator: FoldersListScreenCoordinator {
     func showNotesFolder() {
         navigationState.push(.notesFolder)
     }
+
+    func showPremiumLimitWarning(maxFoldersCount: Int, currentFoldersCount: Int, onFinish: @escaping (Bool) -> Void) {
+        var coordinator: PremiumLimitWarningCoordinator!
+        coordinator = serviceLocator.make(factory: PremiumLimitWarningCoordinator.init, parameters: viewController)
+        childCoordinators.append(coordinator)
+        coordinator.start(
+            maxFreeItemsCount: maxFoldersCount,
+            currentItemsCount: currentFoldersCount,
+            itemType: .folders,
+            onFinish: { [weak self] success in
+                self?.childCoordinators.removeAll(where: { $0 === coordinator })
+                coordinator = nil
+                onFinish(success)
+            })
+    }
 }
 
 extension AllNotesTabCoordinator: TrashViewCoordinator, NotesListScreenCoordinator {
@@ -93,6 +108,21 @@ extension AllNotesTabCoordinator: TrashViewCoordinator, NotesListScreenCoordinat
         })
         childCoordinators.append(coordinator)
         coordinator.start()
+    }
+
+    func showPremiumLimitWarning(maxNotesCount: Int, activeNotesCount: Int, onFinish: @escaping (Bool) -> Void) {
+        var coordinator: PremiumLimitWarningCoordinator!
+        coordinator = serviceLocator.make(factory: PremiumLimitWarningCoordinator.init, parameters: viewController)
+        childCoordinators.append(coordinator)
+        coordinator.start(
+            maxFreeItemsCount: maxNotesCount,
+            currentItemsCount: activeNotesCount,
+            itemType: .notes,
+            onFinish: { [weak self] success in
+                self?.childCoordinators.removeAll(where: { $0 === coordinator })
+                coordinator = nil
+                onFinish(success)
+            })
     }
 
     func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {

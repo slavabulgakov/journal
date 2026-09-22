@@ -37,16 +37,19 @@ final class ImportFieldsViewModel: BaseViewModel {
     private weak var coordinator: ImportFieldsViewCoordinatorProtocol?
     private var cancellable: AnyCancellable?
     private let analytics: AnalyticsManagerProtocol
+    private let premiumSubscriptionManager: PremiumSubscriptionManagerProtocol
 
     init(
         coordinator: ImportFieldsViewCoordinatorProtocol,
         entityListenersManager: EntityListenersManager,
         contextProvider: ContextProvider,
-        analytics: AnalyticsManagerProtocol
+        analytics: AnalyticsManagerProtocol,
+        premiumSubscriptionManager: PremiumSubscriptionManagerProtocol
     ) {
         self.coordinator = coordinator
         viewContext = contextProvider.viewContext
         self.analytics = analytics
+        self.premiumSubscriptionManager = premiumSubscriptionManager
         super.init()
         cancellable = entityListenersManager.add(listener: self)
     }
@@ -66,7 +69,40 @@ final class ImportFieldsViewModel: BaseViewModel {
         coordinator?.cancelSharing()
     }
 
-    func save(selectedFields: [Field]) {
+    func checkPremiumAndSave(selectedFields: [Field]) {
+        let activeNotesCount: Int
+        do {
+            activeNotesCount = try viewContext.journal.count(for: Note.makeDefaultFetchRequest())
+        } catch {
+            self.error = error
+            log(error)
+            return
+        }
+        guard !premiumSubscriptionManager.hasPremiumSubscription && shouldAddNewNote && activeNotesCount >= Constants.maxFreeNotesCount else {
+            save(selectedFields: selectedFields)
+            return
+        }
+
+        coordinator?.showPremiumLimitWarning(
+            maxFreeNotesCount: Constants.maxFreeNotesCount,
+            activeNotesCount: activeNotesCount,
+            onFinish: { [weak self] success in
+                if success {
+                    self?.save(selectedFields: selectedFields)
+                }
+            }
+        )
+    }
+
+    private var shouldAddNewNote: Bool {
+        if case .note = pickedNote {
+            false
+        } else {
+            true
+        }
+    }
+
+    private func save(selectedFields: [Field]) {
         run { () throws(JournalError) in
             let existingFields: [Field]
             switch pickedNote {

@@ -20,6 +20,7 @@ struct FoldersListView: View {
             viewContext: contextProvider.viewContext
         )
         .errorAlert(error: $error)
+        .foregroundStyle(Color(.label))
     }
 
     nonisolated static func makeFetchRequest() -> NSFetchRequest<Folder> {

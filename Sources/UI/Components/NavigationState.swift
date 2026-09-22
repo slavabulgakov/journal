@@ -1,6 +1,5 @@
 import SwiftUI
 
-@MainActor
 final class NavigationState<D: Hashable>: ObservableObject {
     @Published var path = NavigationPath()
 

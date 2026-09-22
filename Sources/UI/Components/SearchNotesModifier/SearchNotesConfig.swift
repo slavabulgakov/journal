@@ -11,11 +11,11 @@ struct SearchAllNotesConfig: SearchNotesConfig {
     var isAllNotesFolder = true
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
-        Note.makeDefaultFetchRequest(format: "%K CONTAINS[cd] %@", args: #keyPath(Note.content), text.localizedLowercase)
+        Note.makeNonTrashFetchRequest([NSPredicate(format: "%K CONTAINS[cd] %@", #keyPath(Note.content), text.localizedLowercase)])
     }
 }
 
-struct SearchRegularFolderConfig: SearchNotesConfig {
+struct SearchCustomFolderConfig: SearchNotesConfig {
     let folderTitle: String
     let folder: EntityID<Folder>
     var header: String { "Notes for \"\(folderTitle)\" folder" }
@@ -31,7 +31,7 @@ struct SearchRegularFolderConfig: SearchNotesConfig {
             NSPredicate(format: "%K == %@", #keyPath(Note.folder), folder.id),
             NSPredicate(format: "%K CONTAINS[cd] %@", #keyPath(Note.content), text.localizedLowercase),
         ]
-        return Note.makeDefaultFetchRequest(predicates)
+        return Note.makeNonTrashFetchRequest(predicates)
     }
 }
 
@@ -44,7 +44,7 @@ struct SearchNotesFolderConfig: SearchNotesConfig {
             NSPredicate(format: "%K == nil", #keyPath(Note.folder)),
             NSPredicate(format: "%K CONTAINS[cd] %@", #keyPath(Note.content), text.localizedLowercase),
         ]
-        return Note.makeDefaultFetchRequest(predicates)
+        return Note.makeNonTrashFetchRequest(predicates)
     }
 }
 
@@ -54,11 +54,9 @@ struct SearchTrashNotesConfig: SearchNotesConfig {
 
     func makeFetchRequest(text: String) -> NSFetchRequest<Note> {
         let predicates = [
-            NSPredicate(format: "%K == nil", #keyPath(Note.deduplicated)),
-            NSPredicate(format: "%K == nil", #keyPath(Note.permanentlyDeleted)),
             NSPredicate(format: "%K != nil", #keyPath(Note.deletedByUser)),
             NSPredicate(format: "%K CONTAINS[cd] %@", #keyPath(Note.content), text.localizedLowercase),
         ]
-        return Note.makeBaseFetchRequest(predicates)
+        return Note.makeDefaultFetchRequest(predicates)
     }
 }

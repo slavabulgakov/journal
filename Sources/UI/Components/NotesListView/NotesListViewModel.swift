@@ -88,11 +88,11 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         { [content] _ in
             switch content {
             case .allNotes:
-                Note.makeDefaultFetchRequest()
+                Note.makeNonTrashFetchRequest()
             case .notes:
-                Note.makeDefaultFetchRequest(format: "%K == nil", args: #keyPath(Note.folder))
+                Note.makeNonTrashFetchRequest([NSPredicate(format: "%K == nil", #keyPath(Note.folder))])
             case .folder(let folder):
-                Note.makeDefaultFetchRequest(format: "%K == %@", args: #keyPath(Note.folder), folder.id)
+                Note.makeNonTrashFetchRequest([NSPredicate(format: "%K == %@", #keyPath(Note.folder), folder.id)])
             }
         }
     }

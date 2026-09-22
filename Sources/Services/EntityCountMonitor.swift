@@ -63,7 +63,7 @@ final class EntityCountMonitor<Entity: NSManagedObject>: ObservableObject {
     }
 
     private nonisolated func fetchCount(from backgroundContext: NSManagedObjectContext, for fetchRequest: NSFetchRequest<Entity>) throws(JournalError) -> Int {
-        try JournalError.wrap(backgroundContext.count(for: fetchRequest))
+        try backgroundContext.journal.count(for: fetchRequest)
     }
 
     private nonisolated func shouldFetchCount(backgroundContext: NSManagedObjectContext, after date: Date) throws(JournalError) -> Bool {

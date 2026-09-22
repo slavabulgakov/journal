@@ -1,8 +1,11 @@
 import SwiftUI
+import RevenueCatUI
+import CoreData
 
 struct RecentActionsScreen: View {
     @ObservedObject var viewModel: RecentActionsViewModel
     @ObservedObject var syncMonitor: SyncMonitor
+    @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
 
     var body: some View {
         RecentActionsList(
@@ -13,6 +16,13 @@ struct RecentActionsScreen: View {
         .navigationTitle("Actions", isSyncing: syncMonitor.isInProgress)
         .errorAlert(error: $viewModel.error)
         .onAppear(perform: viewModel.trackSeenEvent)
+        .toolbar(content: {
+            if !premiumSubscriptionManager.hasPremiumSubscription {
+                ToolbarItem(placement: .topBarTrailing) {
+                    PremiumSubscriptionToolbarButton()
+                }
+            }
+        })
     }
 }
 

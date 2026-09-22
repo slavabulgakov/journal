@@ -38,6 +38,23 @@ extension ImportFieldsViewCoordinator: ImportFieldsViewCoordinatorProtocol {
         coordinator.start()
     }
 
+    func showPremiumLimitWarning(maxFreeNotesCount: Int, activeNotesCount: Int, onFinish: @escaping (Bool) -> Void) {
+        let coordinatorFactory: PremiumLimitWarningCoordinatorFactory = serviceLocator.get()
+        var coordinator: PremiumLimitWarningCoordinatorProtocol!
+        coordinator = coordinatorFactory(vc: viewController)
+        childCoordinators.append(coordinator)
+        coordinator.start(
+            maxFreeItemsCount: maxFreeNotesCount,
+            currentItemsCount: activeNotesCount,
+            itemType: .notes,
+            onFinish: { [weak self] success in
+                self?.childCoordinators.removeAll(where: { $0 === coordinator })
+                coordinator = nil
+                onFinish(success)
+            }
+        )
+    }
+
     func cancelSharing() {
         container?.cancel()
     }

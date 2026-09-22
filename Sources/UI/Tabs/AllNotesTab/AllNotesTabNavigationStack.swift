@@ -21,7 +21,7 @@ struct AllNotesTabNavigationStack: View {
             let viewModel = serviceLocator.make(factory: TrashViewModel.init, parameters: coordinator)
             serviceLocator.make(factory: TrashView.init, parameters: viewModel)
         case .notesList(let entity):
-            let config = serviceLocator.make(factory: SearchRegularFolderConfig.init, parameters: entity)
+            let config = serviceLocator.make(factory: SearchCustomFolderConfig.init, parameters: entity)
             serviceLocator.make(factory: NotesListScreen.init, parameters: .folder(entity), coordinator, config)
         case .allNotes:
             serviceLocator.make(factory: NotesListScreen.init, parameters: .allNotes, coordinator, SearchAllNotesConfig())
