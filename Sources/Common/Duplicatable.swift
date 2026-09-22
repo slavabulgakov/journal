@@ -4,6 +4,7 @@ protocol Duplicatable: NSManagedObject {
     var id: UUID { get }
     var created: Date { get }
     var deduplicated: Date? { get }
+    // periphery:ignore
     var permanentlyDeleted: Date? { get }
     var isSystemPrefilled: Bool { get }
     func reconnectRelationships(to winner: Self)

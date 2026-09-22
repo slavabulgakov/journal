@@ -164,6 +164,7 @@ private extension UITextView {
 
 #if DEBUG
 struct ContentView: View {
+    // periphery:ignore
     @State private var text = ""
 
     var body: some View {
