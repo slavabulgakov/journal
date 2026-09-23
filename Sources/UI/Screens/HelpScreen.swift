@@ -48,8 +48,12 @@ struct HelpScreen: View {
             let (data, _) = try await URLSession.shared.data(from: manifestURL)
             let decoded = try JSONDecoder().decode([HelpTopic].self, from: data)
             topics = decoded
+        } catch is URLError {
+            loadError = "Could not connect to the server. Please check your internet connection and try again."
+        } catch is DecodingError {
+            loadError = "Help content is currently unavailable. Please try again later."
         } catch {
-            loadError = error.localizedDescription
+            loadError = "An unexpected error occurred. Please try again later."
         }
         isLoading = false
     }
