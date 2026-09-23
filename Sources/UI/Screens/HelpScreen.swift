@@ -1,9 +1,5 @@
+import AVKit
 import SwiftUI
-
-private struct HelpRoot: Decodable {
-    let version: Int
-    let topics: [HelpTopic]
-}
 
 private struct HelpTopic: Identifiable, Decodable {
     let id: String
@@ -29,16 +25,13 @@ struct HelpScreen: View {
                 ContentUnavailableView("No Topics", systemImage: "questionmark.circle")
             } else {
                 List(topics) { topic in
-                    Button {
-                        UIApplication.shared.open(topic.videoURL)
-                    } label: {
-                        HStack {
-                            Text(topic.title)
-                            Spacer()
-                            RowChevronRight()
-                        }
+                    NavigationLink(value: topic.videoURL) {
+                        Text(topic.title)
                     }
-                    .foregroundStyle(Color(.label))
+                }
+                .navigationDestination(for: URL.self) { url in
+                    VideoPlayer(player: AVPlayer(url: url))
+                        .ignoresSafeArea()
                 }
             }
         }
@@ -51,8 +44,8 @@ struct HelpScreen: View {
     private func loadManifest() async {
         do {
             let (data, _) = try await URLSession.shared.data(from: manifestURL)
-            let decoded = try JSONDecoder().decode(HelpRoot.self, from: data)
-            topics = decoded.topics
+            let decoded = try JSONDecoder().decode([HelpTopic].self, from: data)
+            topics = decoded
         } catch is URLError {
             loadError = "Could not connect to the server. Please check your internet connection and try again."
         } catch is DecodingError {
@@ -63,3 +56,4 @@ struct HelpScreen: View {
         isLoading = false
     }
 }
+
