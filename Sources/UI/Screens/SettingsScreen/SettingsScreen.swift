@@ -46,6 +46,13 @@ struct SettingsScreen: View {
                         RowChevronRight()
                     }
                 }
+                Button(action: coordinator.showHelp) {
+                    HStack {
+                        Text("Help")
+                        Spacer()
+                        RowChevronRight()
+                    }
+                }
             }
             .foregroundStyle(Color(.label))
             Section {

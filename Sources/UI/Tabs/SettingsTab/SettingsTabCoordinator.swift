@@ -40,6 +40,10 @@ extension SettingsTabCoordinator: SettingsScreenCoordinator {
         navigationState.push(.callerIDSettings)
     }
 
+    func showHelp() {
+        navigationState.push(.help)
+    }
+
     func showImportContentView(_ externalContent: any ExternalContent) {
         delegate?.showImportContentView(externalContent)
     }

@@ -91,6 +91,7 @@
 		DE1873932FCDBC52009830AB /* String+normalizedPhoneNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1873922FCDBC52009830AB /* String+normalizedPhoneNumber.swift */; };
 		DE1873942FCDBC52009830AB /* String+normalizedPhoneNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1873922FCDBC52009830AB /* String+normalizedPhoneNumber.swift */; };
 		DE1873992FCF0139009830AB /* CallerIDSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1873982FCF0139009830AB /* CallerIDSettingsView.swift */; };
+		AABB11012FF00000AAAA1234 /* HelpScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB11002FF00000AAAA1234 /* HelpScreen.swift */; };
 		DE18739A2FCF0E7D009830AB /* CXCallDirectoryManager+journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEA1B0013090AAA100000001 /* CXCallDirectoryManager+journal.swift */; };
 		DE1B6EC8302B5400004DB73C /* AmplitudeSwift in Frameworks */ = {isa = PBXBuildFile; productRef = DE1B6EC7302B5400004DB73C /* AmplitudeSwift */; };
 		DE1C94292B8487A9002B07B4 /* ValueFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */; };
@@ -568,6 +569,7 @@
 		DE143B702F5AEAF500C24E27 /* Backports+ContentMargins.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Backports+ContentMargins.swift"; sourceTree = "<group>"; };
 		DE1873922FCDBC52009830AB /* String+normalizedPhoneNumber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+normalizedPhoneNumber.swift"; sourceTree = "<group>"; };
 		DE1873982FCF0139009830AB /* CallerIDSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallerIDSettingsView.swift; sourceTree = "<group>"; };
+		AABB11002FF00000AAAA1234 /* HelpScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpScreen.swift; sourceTree = "<group>"; };
 		DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueFetcher.swift; sourceTree = "<group>"; };
 		DE20039F2B0ACA80002A6425 /* Duplicatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Duplicatable.swift; sourceTree = "<group>"; };
 		DE20D3E62DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentNotePickerCoordinator.swift; sourceTree = "<group>"; };
@@ -1512,6 +1514,7 @@
 			children = (
 				DE992FFE2FED3CDE00B892B9 /* RecentActionsScreen */,
 				DE1873982FCF0139009830AB /* CallerIDSettingsView.swift */,
+				AABB11002FF00000AAAA1234 /* HelpScreen.swift */,
 				DE76159C2EDDB79D00C2EF5F /* CustomFieldDefinitionsGalleryScreen */,
 				DEE9F8012E8BAE85007137D4 /* FolderPickerView */,
 				DEE9B3522E2D53B10021292F /* ImportContentView */,
@@ -1982,6 +1985,7 @@
 				DE374E4E2EE6FCCE003C98FD /* String+normalized.swift in Sources */,
 				DE9DB6B72DC2073B007692C7 /* NotesListScreenCoordinator.swift in Sources */,
 				DE1873992FCF0139009830AB /* CallerIDSettingsView.swift in Sources */,
+				AABB11012FF00000AAAA1234 /* HelpScreen.swift in Sources */,
 				DE99300C2FEED23200B892B9 /* RecentActionsListItem.swift in Sources */,
 				76619B9629F6DC1900C78B52 /* CustomFieldDefinition.swift in Sources */,
 				DEA4381D2D04822B00220030 /* ListView.swift in Sources */,

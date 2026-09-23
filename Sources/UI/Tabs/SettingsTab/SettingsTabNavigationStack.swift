@@ -23,6 +23,8 @@ struct SettingsTabNavigationStack: View {
             serviceLocator.make(factory: CustomFieldDefinitionsListView.init, parameters: viewModel)
         case .callerIDSettings:
             CallerIDSettingsView()
+        case .help:
+            HelpScreen()
         case .customFieldDefinition(let entity):
             serviceLocator.make(factory: CustomFieldDefinitionView.init, parameters: .edit(entity), coordinator)
         }
