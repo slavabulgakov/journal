@@ -39,10 +39,10 @@ struct CustomFieldDefinitionsListView: View {
         .onAppear(perform: viewModel.trackSeenEvent)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Menu("More", systemImage: "ellipsis") {
-                    Button("Add", systemImage: "plus", action: viewModel.add)
-                    Button("Import", systemImage: "square.and.arrow.down", action: viewModel.showGallery)
-                }
+                Button("Add", systemImage: "plus", action: viewModel.add)
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Import", systemImage: "square.and.arrow.down", action: viewModel.showGallery)
             }
         })
         .navigationTitle("Fields", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)

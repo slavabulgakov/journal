@@ -53,6 +53,9 @@ struct FoldersListScreen: View {
                     PremiumSubscriptionToolbarButton()
                 }
             }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                HelpButton(tag: .folders)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 makeAddButton()
             }

@@ -34,12 +34,18 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             }
             if let folder = content.folder {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    makeEditButton(folder)
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
                     makeAddButton()
                 }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Menu("More", systemImage: "ellipsis") {
+                        makeEditButton(folder)
+                        HelpButton(tag: .notes)
+                    }
+                }
             } else {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    HelpButton(tag: .notes)
+                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     makeAddButton()
                 }

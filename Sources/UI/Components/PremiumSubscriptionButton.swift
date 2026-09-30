@@ -47,6 +47,7 @@ private struct PremiumSubscriptionIcon: View {
     }
 }
 
+#if DEBUG
 #Preview {
     NavigationStack {
         List {
@@ -61,3 +62,4 @@ private struct PremiumSubscriptionIcon: View {
         })
     }
 }
+#endif

@@ -46,13 +46,6 @@ struct SettingsScreen: View {
                         RowChevronRight()
                     }
                 }
-                Button(action: coordinator.showHelp) {
-                    HStack {
-                        Text("Help")
-                        Spacer()
-                        RowChevronRight()
-                    }
-                }
             }
             .foregroundStyle(Color(.label))
             Section {
@@ -89,14 +82,21 @@ struct SettingsScreen: View {
                     }
                 }
             }
-            Section("About") {
-                Button("Share your feedback") {
-                    NotificationCenter.default.post(
-                        name: .feedbackHasActivated,
-                        object: nil,
-                        userInfo: FeedbackScreenConfig(showShakeToFeedbackToggle: true).makeDictionary()
-                    )
+            Section {
+                Group {
+                    HelpButton()
+                    Button("Share your feedback", systemImage: "person.bubble") {
+                        NotificationCenter.default.post(
+                            name: .feedbackHasActivated,
+                            object: nil,
+                            userInfo: FeedbackScreenConfig(showShakeToFeedbackToggle: true).makeDictionary()
+                        )
+                    }
                 }
+                .foregroundStyle(Color(.label))
+            } header: {
+                Text("About")
+            } footer: {
                 Text("App version: \(viewModel.appVersion)")
             }
         }
