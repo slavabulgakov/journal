@@ -14,20 +14,32 @@ struct HelpScreen: View {
         NavigationStack {
             LoadableContent(
                 isEmpty: \.isEmpty,
-                load: loadTopics
-            ) { topics in
-                List(topics) { topic in
-                    NavigationLink(value: topic.id) {
-                        if let icon = topic.icon {
-                            Label(topic.title, systemImage: icon)
-                        } else {
-                            Text(topic.title)
+                load: loadSections
+            ) { sections in
+                List(sections) { section in
+                    Section {
+                        ForEach(section.topics) { topic in
+                            NavigationLink(value: topic.id) {
+                                if let icon = topic.icon {
+                                    Label(topic.title, systemImage: icon)
+                                } else {
+                                    Text(topic.title)
+                                }
+                            }
+                        }
+                    } header: {
+                        if !section.header.isEmpty {
+                            Text(section.header)
+                        }
+                    } footer: {
+                        if !section.footer.isEmpty {
+                            Text(section.footer)
                         }
                     }
                 }
                 .foregroundStyle(Color(.label))
                 .navigationDestination(for: String.self) { id in
-                    if let topic = topics.first(where: { $0.id == id }) {
+                    if let topic = sections.lazy.flatMap(\.topics).first(where: { $0.id == id }) {
                         destination(for: topic)
                     }
                 }
@@ -44,11 +56,22 @@ struct HelpScreen: View {
         }
     }
 
-    private func loadTopics() async throws -> [Help.Topic] {
+    private func loadSections() async throws -> [Help.Section] {
         let url = baseURL.appendingPathComponent("help/v1/texts/\(languageCode)/menu.json")
         let data = try await fetch(url)
         let help = try JSONDecoder().journal.decode(Help.self, from: data)
-        return help.topics.filter { $0.tags.isEmpty || tag.map($0.tags.contains) ?? true }
+        return help.sections.compactMap { section in
+            let topics = section.topics.filter {
+                $0.tags.isEmpty || tag.map($0.tags.contains) ?? true
+            }
+            guard !topics.isEmpty else { return nil }
+            return Help.Section(
+                id: section.id,
+                header: section.header,
+                footer: section.footer,
+                topics: topics
+            )
+        }
     }
 
     @ViewBuilder
@@ -68,17 +91,24 @@ struct HelpScreen: View {
     HelpScreen(analytics: MockAnalyticsManager(), tag: nil, fetch: { _ in
         """
         {
-          "topics": [
-            { 
-              "id": "add-note",
-              "tags": ["notes"],
-              "title": "How to add a note",
-              "icon": "document.badge.plus",
-              "kind": {
-                "video": {
-                  "path": "help/v1/videos/add-note.mov"
+          "sections": [
+            {
+              "id": "main",
+              "header": "",
+              "footer": "",
+              "topics": [
+                {
+                  "id": "add-note",
+                  "tags": ["notes"],
+                  "title": "How to add a note",
+                  "icon": "document.badge.plus",
+                  "kind": {
+                    "video": {
+                      "path": "help/v1/videos/add-note.mov"
+                    }
+                  }
                 }
-              }
+              ]
             }
           ]
         }
@@ -98,17 +128,24 @@ struct HelpScreen: View {
         try await Task.sleep(for: .seconds(20))
         return """
         {
-          "topics": [
-            { 
-              "id": "add-note",
-              "tags": ["notes"],
-              "title": "How to add a note",
-              "icon": "document.badge.plus",
-              "kind": {
-                "video": {
-                  "path": "help/v1/videos/add-note.mov"
+          "sections": [
+            {
+              "id": "main",
+              "header": "",
+              "footer": "",
+              "topics": [
+                {
+                  "id": "add-note",
+                  "tags": ["notes"],
+                  "title": "How to add a note",
+                  "icon": "document.badge.plus",
+                  "kind": {
+                    "video": {
+                      "path": "help/v1/videos/add-note.mov"
+                    }
+                  }
                 }
-              }
+              ]
             }
           ]
         }
