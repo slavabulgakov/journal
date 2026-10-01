@@ -3,13 +3,11 @@ import AVKit
 
 struct HelpVideoView: View {
     let topic: Help.Topic
-    let videoURL: URL
     var analytics: AnalyticsManagerProtocol
     @State private var player: AVPlayer
 
     init(topic: Help.Topic, videoURL: URL, analytics: AnalyticsManagerProtocol) {
         self.topic = topic
-        self.videoURL = videoURL
         self.analytics = analytics
         _player = State(wrappedValue: AVPlayer(url: videoURL))
     }
