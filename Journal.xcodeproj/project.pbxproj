@@ -97,6 +97,8 @@
 		DE1C303B306BFB55008C9547 /* Help.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C303A306BFB55008C9547 /* Help.swift */; };
 		DE1C303F306C18FF008C9547 /* LoadableContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C303E306C18FF008C9547 /* LoadableContent.swift */; };
 		DE1C3041306D02A8008C9547 /* URLSession+data.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C3040306D02A8008C9547 /* URLSession+data.swift */; };
+		DE1C3045306D575F008C9547 /* HelpTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C3043306D575F008C9547 /* HelpTracking.swift */; };
+		DE1C3049306E3D8F008C9547 /* MockAnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C3047306E3D8F008C9547 /* MockAnalyticsManager.swift */; };
 		DE1C94292B8487A9002B07B4 /* ValueFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */; };
 		DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20039F2B0ACA80002A6425 /* Duplicatable.swift */; };
 		DE20D3E72DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3E62DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift */; };
@@ -580,6 +582,8 @@
 		DE1C303A306BFB55008C9547 /* Help.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Help.swift; sourceTree = "<group>"; };
 		DE1C303E306C18FF008C9547 /* LoadableContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadableContent.swift; sourceTree = "<group>"; };
 		DE1C3040306D02A8008C9547 /* URLSession+data.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URLSession+data.swift"; sourceTree = "<group>"; };
+		DE1C3043306D575F008C9547 /* HelpTracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpTracking.swift; sourceTree = "<group>"; };
+		DE1C3047306E3D8F008C9547 /* MockAnalyticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAnalyticsManager.swift; sourceTree = "<group>"; };
 		DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValueFetcher.swift; sourceTree = "<group>"; };
 		DE20039F2B0ACA80002A6425 /* Duplicatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Duplicatable.swift; sourceTree = "<group>"; };
 		DE20D3E62DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentNotePickerCoordinator.swift; sourceTree = "<group>"; };
@@ -1257,6 +1261,7 @@
 		DE3E3C59302C5F92001F13C1 /* Analytics */ = {
 			isa = PBXGroup;
 			children = (
+				DE1C3047306E3D8F008C9547 /* MockAnalyticsManager.swift */,
 				DE3E3C92302E265A001F13C1 /* GeneralTrackingEvent */,
 				DE3E3C5D302C5FB6001F13C1 /* DebugAnalyticsProvider.swift */,
 				DE3E3C5A302C5F9F001F13C1 /* AnalyticsModule.swift */,
@@ -1608,6 +1613,7 @@
 		DECBE5E6306924F9003FB877 /* HelpScreen */ = {
 			isa = PBXGroup;
 			children = (
+				DE1C3043306D575F008C9547 /* HelpTracking.swift */,
 				DE1C303E306C18FF008C9547 /* LoadableContent.swift */,
 				DE1C303A306BFB55008C9547 /* Help.swift */,
 				DECBE5EB3069683A003FB877 /* HelpButton.swift */,
@@ -2030,6 +2036,7 @@
 				DE4DDFA12F3B4F530044D55A /* View+photosPicker.swift in Sources */,
 				DE4DDFA22F3B4F530044D55A /* View+requestGalleryAuthorizationIfNeeded.swift in Sources */,
 				DEE9F7FA2E8BAD58007137D4 /* FolderPickerView.swift in Sources */,
+				DE1C3045306D575F008C9547 /* HelpTracking.swift in Sources */,
 				DEEF5D8C2C3182A9001D1871 /* String+Variables.swift in Sources */,
 				DE730A112B4D13E3009EA7B3 /* JournalFileManager.swift in Sources */,
 				DE143B6A2F5ACCD500C24E27 /* View+Backports.swift in Sources */,
@@ -2087,6 +2094,7 @@
 				DE4A85D62C652CE000939D48 /* NoteView+Content.swift in Sources */,
 				DE5715D12D40121F003E2911 /* Words.swift in Sources */,
 				DE79BD162C4BF6660008B98B /* NSNotification.Name+Extension.swift in Sources */,
+				DE1C3049306E3D8F008C9547 /* MockAnalyticsManager.swift in Sources */,
 				DE7D55452D638EC4004EE698 /* NSManagedObjectContext+Journal.swift in Sources */,
 				DE143B672F5ACCB600C24E27 /* Backports.swift in Sources */,
 				7664819F29C2110500F0FE1C /* CustomFieldDefinitionViewModel.swift in Sources */,

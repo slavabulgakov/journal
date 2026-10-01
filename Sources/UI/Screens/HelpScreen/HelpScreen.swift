@@ -6,6 +6,7 @@ struct HelpScreen: View {
     private let baseURL = URL(string: "https://journal.slavabulgakov.workers.dev")!
     private var languageCode: String { locale.language.languageCode?.identifier ?? "en" }
 
+    var analytics: AnalyticsManagerProtocol
     var tag: Help.Tag?
     var fetch: (URL) async throws -> Data = URLSession.data
 
@@ -37,6 +38,9 @@ struct HelpScreen: View {
                 }
             }
             .navigationTitle("Help")
+            .onAppear {
+                analytics.track(HelpTracking.screen)
+            }
         }
     }
 
@@ -51,17 +55,17 @@ struct HelpScreen: View {
     private func destination(for topic: Help.Topic) -> some View {
         switch topic.kind {
         case .video(let path):
-            HelpVideoView(title: topic.title, videoURL: baseURL.appending(path: path))
+            HelpVideoView(topic: topic, videoURL: baseURL.appending(path: path), analytics: analytics)
                 .ignoresSafeArea(edges: .bottom)
         case .text(let path):
-            HelpTextView(url: baseURL.appending(path: path), title: topic.title)
+            HelpTextView(url: baseURL.appending(path: path), topic: topic, analytics: analytics)
         }
     }
 }
 
 #if DEBUG
 #Preview("Success") {
-    HelpScreen { _ in
+    HelpScreen(analytics: MockAnalyticsManager(), tag: nil, fetch: { _ in
         """
         {
           "topics": [
@@ -80,17 +84,17 @@ struct HelpScreen: View {
         }
         """
             .data(using: .utf8)!
-    }
+    })
 }
 
 #Preview("Network error") {
-    HelpScreen { _ in
+    HelpScreen(analytics: MockAnalyticsManager(), tag: nil, fetch: { _ in
         throw JournalError.expected(localizedDescription: "")
-    }
+    })
 }
 
 #Preview("Slow load") {
-    HelpScreen { _ in
+    HelpScreen(analytics: MockAnalyticsManager(), tag: nil, fetch: { _ in
         try await Task.sleep(for: .seconds(20))
         return """
         {
@@ -110,6 +114,6 @@ struct HelpScreen: View {
         }
         """
             .data(using: .utf8)!
-    }
+    })
 }
 #endif

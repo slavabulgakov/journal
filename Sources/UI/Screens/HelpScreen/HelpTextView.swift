@@ -2,7 +2,8 @@ import SwiftUI
 
 struct HelpTextView: View {
     let url: URL
-    let title: String
+    let topic: Help.Topic
+    var analytics: AnalyticsManagerProtocol
     var fetch: (URL) async throws -> Data = URLSession.data
 
     var body: some View {
@@ -12,7 +13,10 @@ struct HelpTextView: View {
         ) { text in
             ScrollView { Text(text).padding() }
         }
-        .navigationTitle(title)
+        .navigationTitle(topic.title)
+        .onAppear {
+            analytics.track(HelpTracking.Event.contentViewed(topicID: topic.id))
+        }
     }
 
     private func load() async throws -> AttributedString {
@@ -29,7 +33,8 @@ struct HelpTextView: View {
 #Preview("Success") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        title: "",
+        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")),
+        analytics: MockAnalyticsManager(),
         fetch: { _ in
             """
             # Journal
@@ -45,15 +50,17 @@ struct HelpTextView: View {
 #Preview("Network error") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        title: "",
-        fetch: { _ in throw URLError(.notConnectedToInternet) }
+        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")),
+        analytics: MockAnalyticsManager(),
+        fetch: { _ in throw JournalError.expected(localizedDescription: "") }
     )
 }
 
 #Preview("Slow load") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        title: "",
+        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")),
+        analytics: MockAnalyticsManager(),
         fetch: { _ in
             try await Task.sleep(for: .seconds(20))
             return "Loaded after a delay.".data(using: .utf8)!

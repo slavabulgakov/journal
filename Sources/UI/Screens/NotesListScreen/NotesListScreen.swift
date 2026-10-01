@@ -39,12 +39,12 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu("More", systemImage: "ellipsis") {
                         makeEditButton(folder)
-                        HelpButton(tag: .notes)
+                        HelpButton(tag: .notes, analytics: analytics)
                     }
                 }
             } else {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    HelpButton(tag: .notes)
+                    HelpButton(tag: .notes, analytics: analytics)
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     makeAddButton()

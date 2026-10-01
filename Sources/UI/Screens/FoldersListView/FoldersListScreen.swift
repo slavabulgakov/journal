@@ -54,7 +54,7 @@ struct FoldersListScreen: View {
                 }
             }
             ToolbarItem(placement: .navigationBarTrailing) {
-                HelpButton(tag: .folders)
+                HelpButton(tag: .folders, analytics: analytics)
             }
             ToolbarItem(placement: .topBarTrailing) {
                 makeAddButton()

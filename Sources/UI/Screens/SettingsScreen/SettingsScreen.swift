@@ -84,7 +84,7 @@ struct SettingsScreen: View {
             }
             Section {
                 Group {
-                    HelpButton()
+                    HelpButton(analytics: viewModel.analytics)
                     Button("Share your feedback", systemImage: "person.bubble") {
                         NotificationCenter.default.post(
                             name: .feedbackHasActivated,
