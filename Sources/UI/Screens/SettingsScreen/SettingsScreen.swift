@@ -82,6 +82,7 @@ struct SettingsScreen: View {
                     }
                 }
             }
+            .foregroundStyle(Color(.label))
             Section {
                 Group {
                     HelpButton(analytics: viewModel.analytics)
