@@ -42,6 +42,7 @@ struct LoadableContent<Value, Content: View>: View {
             let value = try await load()
             state = .loaded(value)
         } catch is CancellationError {
+        } catch let urlError as URLError where urlError.code == .cancelled {
         } catch let error as JournalError {
             log(error)
             state = .failed(error)
