@@ -92,12 +92,7 @@ extension EnvironmentValues {
 }
 
 #if DEBUG
-private final class MockAnalyticsManager: AnalyticsManagerProtocol {
-    func track(_ tracker: any TrackingEvent...) {}
-}
-
-#Preview("Success") {
-    HelpScreen(fetch: { _ in
+private let json =
         """
         {
           "sections": [
@@ -122,9 +117,15 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
           ]
         }
         """
-            .data(using: .utf8)!
-    })
-    .environment(\.analytics, MockAnalyticsManager())
+    .data(using: .utf8)!
+
+private final class MockAnalyticsManager: AnalyticsManagerProtocol {
+    func track(_ tracker: any TrackingEvent...) {}
+}
+
+#Preview("Success") {
+    HelpScreen(fetch: { _ in json })
+        .environment(\.analytics, MockAnalyticsManager())
 }
 
 #Preview("Network error") {
@@ -137,31 +138,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Slow load") {
     HelpScreen(fetch: { _ in
         try await Task.sleep(for: .seconds(20))
-        return """
-        {
-          "sections": [
-            {
-              "id": "main",
-              "header": "",
-              "footer": "",
-              "topics": [
-                {
-                  "id": "add-note",
-                  "tags": ["notes"],
-                  "title": "How to add a note",
-                  "icon": "document.badge.plus",
-                  "kind": {
-                    "video": {
-                      "path": "help/v1/videos/add-note.mov"
-                    }
-                  }
-                }
-              ]
-            }
-          ]
-        }
-        """
-            .data(using: .utf8)!
+        return json
     })
     .environment(\.analytics, MockAnalyticsManager())
 }
