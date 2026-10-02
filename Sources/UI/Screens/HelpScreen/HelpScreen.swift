@@ -62,7 +62,7 @@ struct HelpScreen: View {
         let help = try JSONDecoder().journal.decode(Help.self, from: data)
         return help.sections.compactMap { section in
             let topics = section.topics.filter {
-                ($0.tags.isEmpty || tag.map($0.tags.contains) ?? true) && $0.kind.isSupported
+                $0.tags.isEmpty || tag.map($0.tags.contains) ?? true
             }
             guard !topics.isEmpty else { return nil }
             return Help.Section(
@@ -82,8 +82,6 @@ struct HelpScreen: View {
                 .ignoresSafeArea(edges: .bottom)
         case .text(let path):
             HelpTextView(url: baseURL.appending(path: path), topic: topic)
-        case .unknown:
-            EmptyView()
         }
     }
 }
