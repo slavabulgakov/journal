@@ -1,4 +1,5 @@
 import os
+import SwiftUI
 
 protocol AnalyticsManagerProtocol: AnyObject, Sendable {
     @MainActor
@@ -42,5 +43,16 @@ extension AnalyticsProviderProtocol {
     func performTracking(with event: any TrackingEvent) {
         guard let event = event as? GeneralTrackingEvent else { return }
         event.track(self)
+    }
+}
+
+extension EnvironmentValues {
+    @Entry
+    var analytics: AnalyticsManagerProtocol = NullAnalyticsManager()
+
+    private final class NullAnalyticsManager: AnalyticsManagerProtocol {
+        func track(_ tracker: TrackingEvent...) {
+            log(.unexpected(reason: "AnalyticsManager is not set in the app environment"))
+        }
     }
 }

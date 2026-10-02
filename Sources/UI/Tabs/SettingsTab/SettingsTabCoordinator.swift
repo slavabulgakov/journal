@@ -5,12 +5,7 @@ import SwiftUI
 final class SettingsTabCoordinator {
     lazy var viewController: UIViewController = { @MainActor in
         let viewModel = serviceLocator.make(factory: SettingsScreenViewModel.init, parameters: self)
-        let settings = SettingsTabNavigationStack(
-            navigationState: navigationState,
-            coordinator: self,
-            viewModel: viewModel,
-            serviceLocator: serviceLocator
-        )
+        let settings = serviceLocator.make(factory: SettingsTabNavigationStack.init, parameters: navigationState, self, viewModel)
         let vc = UIHostingController(rootView: settings)
         vc.tabBarItem = UITabBarItem(title: "Settings", image: UIImage(systemName: "gear"), tag: 2)
         return vc

@@ -24,7 +24,7 @@ enum JournalError: Error, LocalizedError, CustomStringConvertible {
 
     private func makeMessage(reason: String, path: String, line: Int, function: String, originalError: Error?) -> String {
         let file = path.split(separator: "/").map(String.init).last ?? path
-        var text = "\(reason) in `\(function)@\(file):\(line)`"
+        var text = "`\(reason)` in `\(function)@\(file):\(line)`"
         if let originalError {
             text += ", original error: `\(originalError)`"
         }

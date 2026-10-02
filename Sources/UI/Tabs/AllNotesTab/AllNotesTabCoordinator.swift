@@ -3,8 +3,8 @@ import SwiftUI
 
 @MainActor
 final class AllNotesTabCoordinator: NSObject {
-    lazy var viewController: UIViewController = {
-        let notes = AllNotesTabNavigationStack(navigationState: navigationState, coordinator: self, serviceLocator: serviceLocator)
+    lazy var viewController: UIViewController = { @MainActor in
+        let notes = serviceLocator.make(factory: AllNotesTabNavigationStack.init, parameters: navigationState, self)
         let vc = UIHostingController(rootView: notes)
         vc.tabBarItem = UITabBarItem(title: "All notes", image: UIImage(systemName: "list.bullet"), tag: 1)
         return vc

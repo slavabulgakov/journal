@@ -1,17 +1,14 @@
 import SwiftUI
 
 struct HelpButton: View {
-    @State var displayHelp = false
-    var tag: Help.Tag?
-    var analytics: AnalyticsManagerProtocol
+    @Binding var displayHelp: Bool
+    @Environment(\.analytics) private var analytics
+    @Environment(\.helpTag) private var helpTag
 
     var body: some View {
         Button("Help", systemImage: "questionmark.circle") {
-            analytics.track(HelpTracking.Event.buttonClicked(tag: tag))
             displayHelp = true
-        }
-        .sheet(isPresented: $displayHelp) {
-            HelpScreen(analytics: analytics, tag: tag)
+            analytics.track(HelpTracking.Event.buttonClicked(tag: helpTag))
         }
     }
 }

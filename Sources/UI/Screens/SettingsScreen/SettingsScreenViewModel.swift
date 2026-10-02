@@ -9,7 +9,7 @@ final class SettingsScreenViewModel: BaseViewModel {
     @Published var cameraIsShown = false
     @Published var isCallerIDEnabled = false
     private let coordinator: SettingsScreenCoordinator
-    let analytics: AnalyticsManagerProtocol
+    private let analytics: AnalyticsManagerProtocol
     private var supportedUTTypes: [UTType] {
         let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
         return requests.flatMap(\.types)

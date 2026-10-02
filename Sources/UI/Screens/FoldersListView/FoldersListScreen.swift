@@ -14,6 +14,7 @@ struct FoldersListScreen: View {
     @StateObject var entityCountMonitor: EntityCountMonitor<Folder>
     var analytics: AnalyticsManagerProtocol
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
+    @State private var displayHelp = false
 
     init(
         coordinator: FoldersListScreenCoordinator,
@@ -54,7 +55,7 @@ struct FoldersListScreen: View {
                 }
             }
             ToolbarItem(placement: .navigationBarTrailing) {
-                HelpButton(tag: .folders, analytics: analytics)
+                HelpButton(displayHelp: $displayHelp)
             }
             ToolbarItem(placement: .topBarTrailing) {
                 makeAddButton()
@@ -64,6 +65,10 @@ struct FoldersListScreen: View {
         .navigationTitle("Folders", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count.map({ $0 + 3 }))
         .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, onNoteTap: coordinator.show)
         .onAppear { analytics.track(FolderTracking.Screen.foldersList) }
+        .sheet(isPresented: $displayHelp) {
+            HelpScreen()
+        }
+        .environment(\.helpTag, .folders)
     }
 
     private func makeAddButton() -> some View {

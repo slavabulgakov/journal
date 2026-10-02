@@ -5,6 +5,7 @@ struct SettingsTabNavigationStack: View {
     var coordinator: SettingsTabCoordinator
     let viewModel: SettingsScreenViewModel
     let serviceLocator: ServiceLocator
+    let analytics: AnalyticsManagerProtocol
 
     var body: some View {
         NavigationStack(path: $navigationState.path) {
@@ -13,6 +14,7 @@ struct SettingsTabNavigationStack: View {
                     destination(for: $0, serviceLocator: serviceLocator, coordinator: coordinator)
                 })
         }
+        .environment(\.analytics, analytics)
     }
 
     @ViewBuilder

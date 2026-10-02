@@ -3,11 +3,11 @@ import SwiftUI
 struct HelpScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.analytics) private var analytics
+    @Environment(\.helpTag) private var tag
     private let baseURL = URL(string: "https://journal.slavabulgakov.workers.dev")!
     private var languageCode: String { locale.language.languageCode?.identifier ?? "en" }
 
-    var analytics: AnalyticsManagerProtocol
-    var tag: Help.Tag?
     var fetch: (URL) async throws -> Data = URLSession.data
 
     var body: some View {
@@ -78,17 +78,26 @@ struct HelpScreen: View {
     private func destination(for topic: Help.Topic) -> some View {
         switch topic.kind {
         case .video(let path):
-            HelpVideoView(topic: topic, videoURL: baseURL.appending(path: path), analytics: analytics)
+            HelpVideoView(topic: topic, videoURL: baseURL.appending(path: path))
                 .ignoresSafeArea(edges: .bottom)
         case .text(let path):
-            HelpTextView(url: baseURL.appending(path: path), topic: topic, analytics: analytics)
+            HelpTextView(url: baseURL.appending(path: path), topic: topic)
         }
     }
 }
 
+extension EnvironmentValues {
+    @Entry
+    var helpTag: Help.Tag?
+}
+
 #if DEBUG
+private final class MockAnalyticsManager: AnalyticsManagerProtocol {
+    func track(_ tracker: any TrackingEvent...) {}
+}
+
 #Preview("Success") {
-    HelpScreen(analytics: MockAnalyticsManager(), tag: nil, fetch: { _ in
+    HelpScreen(fetch: { _ in
         """
         {
           "sections": [
@@ -115,16 +124,18 @@ struct HelpScreen: View {
         """
             .data(using: .utf8)!
     })
+    .environment(\.analytics, MockAnalyticsManager())
 }
 
 #Preview("Network error") {
-    HelpScreen(analytics: MockAnalyticsManager(), tag: nil, fetch: { _ in
+    HelpScreen(fetch: { _ in
         throw JournalError.expected(localizedDescription: "")
     })
+    .environment(\.analytics, MockAnalyticsManager())
 }
 
 #Preview("Slow load") {
-    HelpScreen(analytics: MockAnalyticsManager(), tag: nil, fetch: { _ in
+    HelpScreen(fetch: { _ in
         try await Task.sleep(for: .seconds(20))
         return """
         {
@@ -152,5 +163,6 @@ struct HelpScreen: View {
         """
             .data(using: .utf8)!
     })
+    .environment(\.analytics, MockAnalyticsManager())
 }
 #endif

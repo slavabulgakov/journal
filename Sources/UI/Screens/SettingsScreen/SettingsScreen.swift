@@ -21,6 +21,7 @@ struct SettingsScreen: View {
     @State private var filesPickerState = FilesPickerState()
     @State private var photoPickerIsShown = false
     @State private var settingsAlertIsShown = false
+    @State private var displayHelp = false
 
     init(viewModel: SettingsScreenViewModel, coordinator: SettingsScreenCoordinator) {
         self.viewModel = viewModel
@@ -85,7 +86,7 @@ struct SettingsScreen: View {
             .foregroundStyle(Color(.label))
             Section {
                 Group {
-                    HelpButton(analytics: viewModel.analytics)
+                    HelpButton(displayHelp: $displayHelp)
                     Button("Share your feedback", systemImage: "person.bubble") {
                         NotificationCenter.default.post(
                             name: .feedbackHasActivated,
@@ -120,5 +121,8 @@ struct SettingsScreen: View {
                 viewModel.importFiles(result, isCustomFieldDefinition: filesPickerState.isCustomFieldDefinition)
             }
         )
+        .sheet(isPresented: $displayHelp) {
+            HelpScreen()
+        }
     }
 }
