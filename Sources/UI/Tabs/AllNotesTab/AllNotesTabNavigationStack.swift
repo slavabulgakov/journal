@@ -4,6 +4,7 @@ struct AllNotesTabNavigationStack: View {
     @ObservedObject var navigationState: NavigationState<AllNotesTabRoute>
     var coordinator: AllNotesTabCoordinator
     let serviceLocator: ServiceLocator
+    let analytics: AnalyticsManagerProtocol
 
     var body: some View {
         NavigationStack(path: $navigationState.path) {
@@ -12,6 +13,7 @@ struct AllNotesTabNavigationStack: View {
                     destination(for: $0, serviceLocator: serviceLocator, coordinator: coordinator)
                 })
         }
+        .environment(\.analytics, analytics)
     }
 
     @ViewBuilder

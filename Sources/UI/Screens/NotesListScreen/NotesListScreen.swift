@@ -13,6 +13,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     var persistentContainer: NSPersistentContainer
     var analytics: AnalyticsManagerProtocol
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
+    @State private var displayHelp = false
 
     var body: some View {
         NotesListView(
@@ -34,12 +35,18 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             }
             if let folder = content.folder {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    makeEditButton(folder)
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
                     makeAddButton()
                 }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Menu("More", systemImage: "ellipsis") {
+                        makeEditButton(folder)
+                        HelpButton(displayHelp: $displayHelp)
+                    }
+                }
             } else {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    HelpButton(displayHelp: $displayHelp)
+                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     makeAddButton()
                 }
@@ -51,6 +58,10 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             isSearchPresented = true
         })
         .onAppear { analytics.track(NoteTracking.Screen.notesList) }
+        .sheet(isPresented: $displayHelp) {
+            HelpScreen()
+        }
+        .environment(\.helpTag, .notes)
     }
 
     private func makeAddButton() -> some View {
