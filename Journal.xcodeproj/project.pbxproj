@@ -277,7 +277,6 @@
 		DE730A152B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */; };
 		DE74C3B13035F3030029FDF9 /* FeedbackWindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE74C3B03035F3030029FDF9 /* FeedbackWindowManager.swift */; };
 		DE754970305AAEB400B872F0 /* PremiumSubscriptionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE75496E305AAEB400B872F0 /* PremiumSubscriptionButton.swift */; };
-		DE7615972EDB414600C2EF5F /* CustomFieldDefinitionsGallery in Resources */ = {isa = PBXBuildFile; fileRef = DE7615962EDB413300C2EF5F /* CustomFieldDefinitionsGallery */; };
 		DE7615992EDB490800C2EF5F /* CustomFieldDefinitionsGalleryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7615982EDB490800C2EF5F /* CustomFieldDefinitionsGalleryScreen.swift */; };
 		DE76159E2EDED8B600C2EF5F /* CustomFieldDefinitionsGalleryCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE76159D2EDED8B600C2EF5F /* CustomFieldDefinitionsGalleryCoordinator.swift */; };
 		DE76A8ED2DC7A5F4003DE894 /* ImportFieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE76A8EC2DC7A5F4003DE894 /* ImportFieldsView.swift */; };
@@ -690,7 +689,6 @@
 		DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectModel+fetchDuplicatableEntities.swift"; sourceTree = "<group>"; };
 		DE74C3B03035F3030029FDF9 /* FeedbackWindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackWindowManager.swift; sourceTree = "<group>"; };
 		DE75496E305AAEB400B872F0 /* PremiumSubscriptionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumSubscriptionButton.swift; sourceTree = "<group>"; };
-		DE7615962EDB413300C2EF5F /* CustomFieldDefinitionsGallery */ = {isa = PBXFileReference; lastKnownFileType = folder; path = CustomFieldDefinitionsGallery; sourceTree = "<group>"; };
 		DE7615982EDB490800C2EF5F /* CustomFieldDefinitionsGalleryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldDefinitionsGalleryScreen.swift; sourceTree = "<group>"; };
 		DE76159D2EDED8B600C2EF5F /* CustomFieldDefinitionsGalleryCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldDefinitionsGalleryCoordinator.swift; sourceTree = "<group>"; };
 		DE76A8EC2DC7A5F4003DE894 /* ImportFieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFieldsView.swift; sourceTree = "<group>"; };
@@ -916,7 +914,6 @@
 		7664819529C2110500F0FE1C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				DE7615962EDB413300C2EF5F /* CustomFieldDefinitionsGallery */,
 				DEF4879A2B55671E00559456 /* DefaultDataSet */,
 				7664819629C2110500F0FE1C /* Journal.xcdatamodeld */,
 				7664819829C2110500F0FE1C /* Assets.xcassets */,
@@ -1881,7 +1878,6 @@
 				DE4AE3533049709500F3CED6 /* Journal.icon in Resources */,
 				766481AB29C2110500F0FE1C /* Assets.xcassets in Resources */,
 				DEF4879B2B55671E00559456 /* DefaultDataSet in Resources */,
-				DE7615972EDB414600C2EF5F /* CustomFieldDefinitionsGallery in Resources */,
 				766481AC29C2110500F0FE1C /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -5,7 +5,7 @@ struct HelpScreen: View {
     @Environment(\.locale) private var locale
     @Environment(\.analytics) private var analytics
     @Environment(\.helpTag) private var tag
-    private let baseURL = URL(string: "https://journal.slavabulgakov.workers.dev")!
+    private let cloudflareR2 = Constants.cloudflareR2
     private var languageCode: String { locale.language.languageCode?.identifier ?? "en" }
 
     var fetch: (URL) async throws -> Data = URLSession.data
@@ -57,7 +57,7 @@ struct HelpScreen: View {
     }
 
     private func loadSections() async throws -> [Help.Section] {
-        let url = baseURL.appendingPathComponent("help/v1/texts/\(languageCode)/menu.json")
+        let url = cloudflareR2.appendingPathComponent("help/v1/texts/\(languageCode)/menu.json")
         let data = try await fetch(url)
         let help = try JSONDecoder().journal.decode(Help.self, from: data)
         return help.sections.compactMap { section in
@@ -78,10 +78,10 @@ struct HelpScreen: View {
     private func destination(for topic: Help.Topic) -> some View {
         switch topic.kind {
         case .video(let path):
-            HelpVideoView(topic: topic, videoURL: baseURL.appending(path: path))
+            HelpVideoView(topic: topic, videoURL: cloudflareR2.appending(path: path))
                 .ignoresSafeArea(edges: .bottom)
         case .text(let path):
-            HelpTextView(url: baseURL.appending(path: path), topic: topic)
+            HelpTextView(url: cloudflareR2.appending(path: path), topic: topic)
         }
     }
 }
