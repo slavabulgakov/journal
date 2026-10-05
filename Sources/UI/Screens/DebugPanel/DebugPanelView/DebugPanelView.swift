@@ -13,6 +13,9 @@ struct DebugPanelView: View {
 #endif
             Button("Test error log", action: viewModel.sendTestErrorLog)
             Button("Test debug log", action: viewModel.sendTestDebugLog)
+            ShareLink(item: viewModel.makeDBDirectoryURL()) {
+                Text("Share database folder")
+            }
             VStack(alignment: .leading) {
                 Toggle(isOn: $viewModel.isAmplitudeDisabled) {
                     Text("Amplitude is disabled")
