@@ -2,19 +2,20 @@ import SwiftUI
 
 struct TrashListItemView: ListItemView {
     let title: String
-    let subtitle: String?
+    let subtitle: String
+    var folder: String?
 
     init(_ note: Note) {
         title = note.title
-        subtitle = note.folder?.title
+        subtitle = note.subtitle
+        folder = note.folder?.title
     }
 
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(title)
-            if let subtitle {
-                Label(subtitle, systemImage: "folder")
-            }
-        }
+        NoteRowView(
+            title: title,
+            subtitle: subtitle,
+            folder: "\(folder, default: "Notes")"
+        )
     }
 }
