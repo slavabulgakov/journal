@@ -2,7 +2,6 @@ import SwiftUI
 import CoreData
 
 struct FoldersListView: View {
-    @State private var error: Error?
     var swipeAction: ListViewSwipeAction<Folder>
     var headers: [ListViewSupplementaryItem]
     var footers: [ListViewSupplementaryItem]
@@ -20,7 +19,6 @@ struct FoldersListView: View {
             onDelete: onDelete,
             viewContext: contextProvider.viewContext
         )
-        .errorAlert(error: $error)
         .foregroundStyle(Color(.label))
     }
 
