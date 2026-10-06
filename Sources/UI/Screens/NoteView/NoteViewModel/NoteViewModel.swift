@@ -29,12 +29,19 @@ final class NoteViewModel: BaseViewModel {
 
     func delete() {
         run { () throws(JournalError) in
-            if showDeleteAlert || !strategy.isTrashed {
-                try strategy.delete()
-                shouldDismiss = true
-            } else {
+            if strategy.isTrashed {
                 showDeleteAlert = true
+            } else {
+                try strategy.moveToTrash()
+                shouldDismiss = true
             }
+        }
+    }
+
+    func deleteConfirmed() {
+        run { () throws(JournalError) in
+            try strategy.delete()
+            shouldDismiss = true
         }
     }
 

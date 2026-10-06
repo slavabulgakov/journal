@@ -105,13 +105,14 @@ extension NoteViewModel {
         }
 
         func delete() throws(JournalError) {
-            if note.deletedByUser == nil {
-                note.markAsDeletedByUser()
-                analytics.track(NoteTracking.Event.movedToTrash)
-            } else {
-                note.delete(in: viewContext)
-                analytics.track(TrashTracking.Event.notePermanentlyDeleted)
-            }
+            note.delete(in: viewContext)
+            analytics.track(TrashTracking.Event.notePermanentlyDeleted)
+            try viewContext.journal.save()
+        }
+
+        func moveToTrash() throws(JournalError) {
+            note.markAsDeletedByUser()
+            analytics.track(NoteTracking.Event.movedToTrash)
             try viewContext.journal.save()
         }
 

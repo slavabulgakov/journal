@@ -14,6 +14,7 @@ protocol NoteStrategy: AnyObject {
     func addTextField(_ text: String) throws(JournalError)
     func trackSeenEvent()
     func delete() throws(JournalError)
+    func moveToTrash() throws(JournalError)
     func recover() throws(JournalError)
     func move()
 }

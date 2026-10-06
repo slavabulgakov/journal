@@ -60,5 +60,7 @@ extension NoteViewModel {
         func recover() throws(JournalError) {}
         
         func move() {}
+        
+        func moveToTrash() throws(JournalError) {}
     }
 }
