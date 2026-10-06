@@ -27,15 +27,18 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
     }
     private let onTap: (Note) -> Void
     private var cancellable: AnyCancellable?
+    private let analytics: AnalyticsManagerProtocol
 
     init(
         content: Content,
         swipeAction: ListViewSwipeAction<Note>,
         onTap: @escaping (Note) -> Void,
         entityListenersManager: EntityListenersManager,
-        contextProvider: ContextProvider
+        contextProvider: ContextProvider,
+        analytics: AnalyticsManagerProtocol
     ) {
         viewContext = contextProvider.viewContext
+        self.analytics = analytics
         self.content = content
         self.swipeAction = swipeAction
         self.onTap = onTap
@@ -72,6 +75,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
         run { () throws(JournalError) in
             note.markAsDeletedByUser()
             try viewContext.journal.save()
+            analytics.track(NoteTracking.Event.movedToTrash)
         }
     }
 

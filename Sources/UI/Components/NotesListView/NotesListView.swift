@@ -13,14 +13,16 @@ struct NotesListView: View {
         entityListenersManager: EntityListenersManager,
         contextProvider: ContextProvider,
         syncMonitor: SyncMonitor,
-        persistentContainer: NSPersistentContainer
+        persistentContainer: NSPersistentContainer,
+        analytics: AnalyticsManagerProtocol
     ) {
         let vm = NotesListViewModel(
             content: content,
             swipeAction: swipeAction,
             onTap: onTap,
             entityListenersManager: entityListenersManager,
-            contextProvider: contextProvider
+            contextProvider: contextProvider,
+            analytics: analytics
         )
         _viewModel = StateObject(wrappedValue: vm)
         let monitor = EntityCountMonitor<Note>(makeFetchRequest: vm.makeFetchRequestFactory(), persistentContainer: persistentContainer)

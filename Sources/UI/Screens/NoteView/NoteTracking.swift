@@ -13,5 +13,6 @@ struct NoteTracking {
         static var editingCancelled: some TrackingEvent { ActionEvent(name: "note_editing_cancelled", properties: nil) }
         static var fieldAdded: some TrackingEvent { ActionEvent(name: "note_field_added", properties: nil) }
         static var moved: some TrackingEvent { ActionEvent(name: "note_moved", properties: nil) }
+        static var movedToTrash: some TrackingEvent { ActionEvent(name: "note_moved_to_trash", properties: nil) }
     }
 }

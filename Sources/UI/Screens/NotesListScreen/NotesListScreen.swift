@@ -25,7 +25,8 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             entityListenersManager: entityListenersManager,
             contextProvider: contextProvider,
             syncMonitor: syncMonitor,
-            persistentContainer: persistentContainer
+            persistentContainer: persistentContainer,
+            analytics: analytics
         )
         .toolbar(content: {
             if !premiumSubscriptionManager.hasPremiumSubscription {

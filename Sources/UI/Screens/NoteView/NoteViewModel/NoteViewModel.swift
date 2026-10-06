@@ -4,8 +4,12 @@ import CoreData
 final class NoteViewModel: BaseViewModel {
     @Published var mode: Mode
     @Published var text = ""
+    @Published var showDeleteAlert = false
+    @Published var shouldDismiss: Bool = false
     var navigationBarBackButtonHidden: Bool { strategy.isCancelButtonShown }
     var isCancelButtonShown: Bool { strategy.isCancelButtonShown }
+    var isDeleteButtonShown: Bool { strategy.isDeleteButtonShown }
+    var isRecoverButtonShown: Bool { strategy.isTrashed }
     var isEditMode: Bool { mode.isEditMode }
     private let strategy: NoteStrategy
 
@@ -19,6 +23,24 @@ final class NoteViewModel: BaseViewModel {
     func save() {
         run { () throws(JournalError) in
             try strategy.save()
+        }
+    }
+
+    func delete() {
+        run { () throws(JournalError) in
+            if showDeleteAlert || !strategy.isTrashed {
+                try strategy.delete()
+                shouldDismiss = true
+            } else {
+                showDeleteAlert = true
+            }
+        }
+    }
+
+    func recover() {
+        run { () throws(JournalError) in
+            try strategy.recover()
+            shouldDismiss = true
         }
     }
 

@@ -31,6 +31,7 @@ enum FolderTemplatePicker {
         var contextProvider: ContextProvider
         var syncMonitor: SyncMonitor
         var persistentContainer: NSPersistentContainer
+        var analytics: AnalyticsManagerProtocol
 
         var body: some View {
             NotesListView(
@@ -40,7 +41,8 @@ enum FolderTemplatePicker {
                 entityListenersManager: entityListenersManager,
                 contextProvider: contextProvider,
                 syncMonitor: syncMonitor,
-                persistentContainer: persistentContainer
+                persistentContainer: persistentContainer,
+                analytics: analytics
             )
             .toolbar(content: {
                 ToolbarItem(placement: .navigationBarTrailing) {
