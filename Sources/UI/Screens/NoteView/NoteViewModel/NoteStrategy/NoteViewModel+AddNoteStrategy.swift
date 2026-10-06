@@ -7,6 +7,7 @@ extension NoteViewModel {
         let folder: Folder?
         let isCancelButtonShown = true
         let isDeleteButtonShown = false
+        var isMoveButtonShown = false
         let isTrashed = false
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
@@ -57,5 +58,7 @@ extension NoteViewModel {
         func delete() throws(JournalError) {}
 
         func recover() throws(JournalError) {}
+        
+        func move() {}
     }
 }

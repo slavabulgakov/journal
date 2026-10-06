@@ -10,6 +10,7 @@ final class NoteViewModel: BaseViewModel {
     var isCancelButtonShown: Bool { strategy.isCancelButtonShown }
     var isDeleteButtonShown: Bool { strategy.isDeleteButtonShown }
     var isRecoverButtonShown: Bool { strategy.isTrashed }
+    var isMoveButtonShown: Bool { strategy.isMoveButtonShown }
     var isEditMode: Bool { mode.isEditMode }
     private let strategy: NoteStrategy
 
@@ -42,6 +43,10 @@ final class NoteViewModel: BaseViewModel {
             try strategy.recover()
             shouldDismiss = true
         }
+    }
+
+    func move() {
+        strategy.move()
     }
 
     func edit() {

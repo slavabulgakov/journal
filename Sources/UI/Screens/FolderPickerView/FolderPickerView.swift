@@ -14,7 +14,7 @@ struct FolderPickerView: View {
         )
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: coordinator.dismiss)
+                Button("Close", systemImage: "xmark", action: coordinator.dismiss)
             }
         })
         .navigationTitle("Select a Folder")

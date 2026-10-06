@@ -6,6 +6,7 @@ extension NoteViewModel {
     final class OpenNoteStrategy: NoteStrategy, EntityListener {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
         var isCancelButtonShown: Bool { mode.value.isEditMode }
+        var isMoveButtonShown: Bool { note.deletedByUser == nil }
         var isDeleteButtonShown = true
         var isTrashed: Bool { note.deletedByUser != nil }
         var entity: Note? { note }
@@ -118,6 +119,28 @@ extension NoteViewModel {
             note.recoverUserDeletion()
             try viewContext.journal.save()
             analytics.track(TrashTracking.Event.noteRecovered)
+        }
+
+        func move() {
+            coordinator.showFolderPicker { [weak self] pickedFolder in
+                guard let self else { return }
+
+                let folder: Folder? = switch pickedFolder {
+                case .folder(let folder):
+                    folder
+                case .notesFolder:
+                    nil
+                }
+
+                note.changeFolder(to: folder)
+                analytics.track(NoteTracking.Event.moved)
+
+                do throws(JournalError) {
+                    try viewContext.journal.saveOrRollback()
+                } catch {
+                    log(error)
+                }
+            }
         }
     }
 }

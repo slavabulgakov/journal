@@ -6,6 +6,7 @@ protocol NoteStrategy: AnyObject {
     var mode: CurrentValueSubject<NoteViewModel.Mode, Never> { get }
     var isCancelButtonShown: Bool { get }
     var isDeleteButtonShown: Bool { get }
+    var isMoveButtonShown: Bool { get }
     var isTrashed: Bool { get }
     func edit()
     func save() throws(JournalError)
@@ -14,4 +15,5 @@ protocol NoteStrategy: AnyObject {
     func trackSeenEvent()
     func delete() throws(JournalError)
     func recover() throws(JournalError)
+    func move()
 }

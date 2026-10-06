@@ -17,6 +17,13 @@ struct NoteView: View {
                         })
                     }
                 }
+                if viewModel.isMoveButtonShown {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Move", systemImage: "folder", action: {
+                            viewModel.move()
+                        })
+                    }
+                }
                 if viewModel.isDeleteButtonShown {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("Delete", systemImage: "trash", action: {

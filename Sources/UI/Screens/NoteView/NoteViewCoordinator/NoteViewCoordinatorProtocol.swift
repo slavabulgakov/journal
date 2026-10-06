@@ -9,6 +9,7 @@ protocol NoteViewCoordinatorProtocol: AnyObject {
     func addCustomFieldDefinition(onFinish: @escaping (CustomFieldDefinition) -> Void)
     func showImportFieldsScreen(from externalContent: any ExternalContent, onFinish: @escaping ([Field]) -> Void)
     func showFile(_ url: URL)
+    func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void)
 }
 
 extension NoteViewCoordinatorProtocol {
@@ -36,6 +37,19 @@ extension NoteViewCoordinatorProtocol {
             coordinator = nil
             onFinish(fields ?? [])
         }
+        childCoordinators.append(coordinator)
+        coordinator.start()
+    }
+
+    func showFolderPicker(onFinish: @escaping (PickedFolder) -> Void) {
+        var coordinator: FolderPickerViewCoordinator!
+        coordinator = FolderPickerViewCoordinator(viewController: viewController, serviceLocator: serviceLocator, onFinish: { [weak self] folder in
+            if let folder {
+                onFinish(folder)
+            }
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        })
         childCoordinators.append(coordinator)
         coordinator.start()
     }
