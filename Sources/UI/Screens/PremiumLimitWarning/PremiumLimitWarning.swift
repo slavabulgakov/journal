@@ -44,7 +44,7 @@ struct PremiumLimitWarning: View {
             .navigationTitle("Limit Reached")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .automatic) {
+                ToolbarItem(placement: .cancellationAction) {
                     Button("Close", systemImage: "xmark", action: { dismiss() })
                 }
             }

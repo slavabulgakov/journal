@@ -13,7 +13,7 @@ struct FolderPickerView: View {
             contextProvider: contextProvider
         )
         .toolbar(content: {
-            ToolbarItem(placement: .navigationBarLeading) {
+            ToolbarItem(placement: .cancellationAction) {
                 Button("Close", systemImage: "xmark", action: coordinator.dismiss)
             }
         })

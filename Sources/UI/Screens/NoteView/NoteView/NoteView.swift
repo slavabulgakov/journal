@@ -39,7 +39,7 @@ struct NoteView: View {
                         Button("Edit", systemImage: "pencil", action: { viewModel.edit() })
                     }
                 }
-                ToolbarItem(placement: .navigationBarLeading) {
+                ToolbarItem(placement: .cancellationAction) {
                     if viewModel.isCancelButtonShown {
                         Button("Cancel", systemImage: "xmark", action: { viewModel.cancel() })
                     }
