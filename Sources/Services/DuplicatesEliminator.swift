@@ -123,7 +123,9 @@ actor DuplicatesEliminator {
     private nonisolated func removeDeduplicatedRecords(before date: Date, context: NSManagedObjectContext) throws(JournalError) {
         let predicate = NSPredicate(format: "\(Constants.DuplicatableFieldNames.deduplicated) != nil AND \(Constants.DuplicatableFieldNames.deduplicated) < %@", date as CVarArg)
         let duplicatableEntities = try persistentContainer.managedObjectModel.fetchDuplicatableEntities(context: context, predicate: predicate)
-        duplicatableEntities.forEach(context.delete)
+        for entity in duplicatableEntities {
+            entity.delete(in: context)
+        }
         try context.journal.save()
         if duplicatableEntities.count > 0 {
             log(log: "Removed duplicates: \(duplicatableEntities.count)")
