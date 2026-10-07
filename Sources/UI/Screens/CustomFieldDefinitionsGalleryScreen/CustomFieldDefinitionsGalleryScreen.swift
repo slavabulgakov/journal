@@ -74,7 +74,9 @@ struct CustomFieldDefinitionsGalleryScreen: View {
             } catch {
                 self.error = JournalError.unexpected(originalError: error)
             }
-            loadingField = nil
+            if loadingField?.field.id == field.id {
+                loadingField = nil
+            }
         }
         loadingField = (field, task)
     }
