@@ -49,7 +49,7 @@ struct NoteView: View {
             .errorAlert(error: $viewModel.error)
             .alert("This note will be deleted. This action cannot be undone.", isPresented: $viewModel.showDeleteAlert) {
                 Button("Delete", role: .destructive) {
-                    viewModel.delete()
+                    viewModel.deleteConfirmed()
                 }
                 Button("Cancel", role: .cancel, action: {})
             }
