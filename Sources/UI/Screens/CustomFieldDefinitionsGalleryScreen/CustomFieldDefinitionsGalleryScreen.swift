@@ -13,9 +13,9 @@ struct CustomFieldDefinitionsGalleryScreen: View {
             LoadableContent(
                 isEmpty: \.isEmpty,
                 load: loadFields
-            ) { topics in
-                List(topics, id: \.id) { topic in
-                    makeButton(for: topic)
+            ) { fields in
+                List(fields, id: \.id) { field in
+                    makeButton(for: field)
                 }
                 .foregroundStyle(Color(.label))
             }
