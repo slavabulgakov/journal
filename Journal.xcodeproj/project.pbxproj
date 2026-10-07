@@ -98,6 +98,7 @@
 		DE1C303F306C18FF008C9547 /* LoadableContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C303E306C18FF008C9547 /* LoadableContent.swift */; };
 		DE1C3041306D02A8008C9547 /* URLSession+data.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C3040306D02A8008C9547 /* URLSession+data.swift */; };
 		DE1C3045306D575F008C9547 /* HelpTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C3043306D575F008C9547 /* HelpTracking.swift */; };
+		DE1C304C307411BF008C9547 /* NoteTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3E3C993030DC4F001F13C1 /* NoteTracking.swift */; };
 		DE1C94292B8487A9002B07B4 /* ValueFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1C94282B8487A9002B07B4 /* ValueFetcher.swift */; };
 		DE2003A02B0ACA80002A6425 /* Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20039F2B0ACA80002A6425 /* Duplicatable.swift */; };
 		DE20D3E72DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE20D3E62DB90AA60060A01C /* ImportContentNotePickerCoordinator.swift */; };
@@ -277,7 +278,6 @@
 		DE730A152B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */; };
 		DE74C3B13035F3030029FDF9 /* FeedbackWindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE74C3B03035F3030029FDF9 /* FeedbackWindowManager.swift */; };
 		DE754970305AAEB400B872F0 /* PremiumSubscriptionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE75496E305AAEB400B872F0 /* PremiumSubscriptionButton.swift */; };
-		DE7615972EDB414600C2EF5F /* CustomFieldDefinitionsGallery in Resources */ = {isa = PBXBuildFile; fileRef = DE7615962EDB413300C2EF5F /* CustomFieldDefinitionsGallery */; };
 		DE7615992EDB490800C2EF5F /* CustomFieldDefinitionsGalleryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7615982EDB490800C2EF5F /* CustomFieldDefinitionsGalleryScreen.swift */; };
 		DE76159E2EDED8B600C2EF5F /* CustomFieldDefinitionsGalleryCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE76159D2EDED8B600C2EF5F /* CustomFieldDefinitionsGalleryCoordinator.swift */; };
 		DE76A8ED2DC7A5F4003DE894 /* ImportFieldsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE76A8EC2DC7A5F4003DE894 /* ImportFieldsView.swift */; };
@@ -690,7 +690,6 @@
 		DE730A142B4D458C009EA7B3 /* NSManagedObjectModel+fetchDuplicatableEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectModel+fetchDuplicatableEntities.swift"; sourceTree = "<group>"; };
 		DE74C3B03035F3030029FDF9 /* FeedbackWindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackWindowManager.swift; sourceTree = "<group>"; };
 		DE75496E305AAEB400B872F0 /* PremiumSubscriptionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumSubscriptionButton.swift; sourceTree = "<group>"; };
-		DE7615962EDB413300C2EF5F /* CustomFieldDefinitionsGallery */ = {isa = PBXFileReference; lastKnownFileType = folder; path = CustomFieldDefinitionsGallery; sourceTree = "<group>"; };
 		DE7615982EDB490800C2EF5F /* CustomFieldDefinitionsGalleryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldDefinitionsGalleryScreen.swift; sourceTree = "<group>"; };
 		DE76159D2EDED8B600C2EF5F /* CustomFieldDefinitionsGalleryCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldDefinitionsGalleryCoordinator.swift; sourceTree = "<group>"; };
 		DE76A8EC2DC7A5F4003DE894 /* ImportFieldsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFieldsView.swift; sourceTree = "<group>"; };
@@ -916,7 +915,6 @@
 		7664819529C2110500F0FE1C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				DE7615962EDB413300C2EF5F /* CustomFieldDefinitionsGallery */,
 				DEF4879A2B55671E00559456 /* DefaultDataSet */,
 				7664819629C2110500F0FE1C /* Journal.xcdatamodeld */,
 				7664819829C2110500F0FE1C /* Assets.xcassets */,
@@ -1881,7 +1879,6 @@
 				DE4AE3533049709500F3CED6 /* Journal.icon in Resources */,
 				766481AB29C2110500F0FE1C /* Assets.xcassets in Resources */,
 				DEF4879B2B55671E00559456 /* DefaultDataSet in Resources */,
-				DE7615972EDB414600C2EF5F /* CustomFieldDefinitionsGallery in Resources */,
 				766481AC29C2110500F0FE1C /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2241,6 +2238,7 @@
 				DE79BD3D2C4BFCDF0008B98B /* Field.swift in Sources */,
 				DE143B712F5AEAF500C24E27 /* Backports+ContentMargins.swift in Sources */,
 				DEA4381E2D04822B00220030 /* ListView.swift in Sources */,
+				DE1C304C307411BF008C9547 /* NoteTracking.swift in Sources */,
 				DE79BD172C4BF67E0008B98B /* NSNotification.Name+Extension.swift in Sources */,
 				DE79BCD52C4BDD8F0008B98B /* UserDefaults+Extensions.swift in Sources */,
 				DE040C7F2DED885000BD99F3 /* CustomFieldDefinitionViewCoordinatorProtocol.swift in Sources */,

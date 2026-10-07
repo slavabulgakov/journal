@@ -66,4 +66,8 @@ final class DebugPanelViewModel: BaseViewModel {
     func close() {
         coordinator.dismiss()
     }
+
+    func makeDBDirectoryURL() -> URL {
+        fileManager.makeDBDirectoryURL()
+    }
 }

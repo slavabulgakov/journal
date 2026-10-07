@@ -2,11 +2,11 @@ import SwiftUI
 import CoreData
 
 struct FoldersListView: View {
-    @State private var error: Error?
     var swipeAction: ListViewSwipeAction<Folder>
     var headers: [ListViewSupplementaryItem]
     var footers: [ListViewSupplementaryItem]
     var onTap: (Folder) -> Void
+    var onDelete: (Folder) -> Void = { _ in }
     var contextProvider: ContextProvider
 
     var body: some View {
@@ -16,10 +16,9 @@ struct FoldersListView: View {
             footers: footers,
             swipeAction: swipeAction,
             onTap: onTap,
-            onDelete: delete,
+            onDelete: onDelete,
             viewContext: contextProvider.viewContext
         )
-        .errorAlert(error: $error)
         .foregroundStyle(Color(.label))
     }
 
@@ -32,20 +31,6 @@ struct FoldersListView: View {
             Self.makeFetchRequest()
         }
     }
-
-    private func delete(_ folder: Folder) {
-        let viewContext = contextProvider.viewContext
-        for note in folder.notes {
-            note.markAsDeletedByUser()
-            note.changeFolder(to: nil)
-        }
-        folder.delete(in: viewContext)
-        do throws(JournalError) {
-            try viewContext.journal.saveOrRollback()
-        } catch {
-            self.error = error
-        }
-    }
 }
 
 extension FoldersListView {
@@ -53,6 +38,7 @@ extension FoldersListView {
         swipeAction: ListViewSwipeAction<Folder>,
         footers: [ListViewSupplementaryItem] = [],
         onTap: @escaping (Folder) -> Void,
+        onDelete: @escaping (Folder) -> Void = { _ in },
         onTapAllNotes: @escaping () -> Void,
         onTapNotes: @escaping () -> Void,
         contextProvider: ContextProvider
@@ -65,6 +51,13 @@ extension FoldersListView {
                 onTapNotes()
             },
         ]
-        self.init(swipeAction: swipeAction, headers: headers, footers: footers, onTap: onTap, contextProvider: contextProvider)
+        self.init(
+            swipeAction: swipeAction,
+            headers: headers,
+            footers: footers,
+            onTap: onTap,
+            onDelete: onDelete,
+            contextProvider: contextProvider
+        )
     }
 }

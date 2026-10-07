@@ -48,6 +48,7 @@ final class RootCoordinator: NSObject {
             settingsTabCoordinator.viewController
         ]
         tabBarController.delegate = allNotesTabCoordinator
+        selectLaunchTab()
 
         window.rootViewController = viewController
     }
@@ -72,6 +73,24 @@ final class RootCoordinator: NSObject {
             return nil
         }
         return index
+    }
+
+    private func selectLaunchTab() {
+        guard !hasRecentActions(),
+              let index = tabIndex(of: allNotesTabCoordinator?.viewController) else { return }
+        tabBarController.selectedIndex = index
+    }
+
+    private func hasRecentActions() -> Bool {
+        let request = RecentAction.makeRecentFetchRequest()
+        request.fetchLimit = 1
+        do throws(JournalError) {
+            let context = serviceLocator.get(ContextProvider.self).viewContext
+            return try context.journal.count(for: request) > 0
+        } catch {
+            log(error)
+            return true
+        }
     }
 
     func show(_ note: Note) {

@@ -18,14 +18,15 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     var body: some View {
         NotesListView(
             content: content,
-            swipeAction: .action(title: "move", systemImage: "folder") { note in
+            swipeAction: .action(title: "move", tintColor: .indigo, systemImage: "folder") { note in
                 move(note)
             },
             onTap: coordinator.show,
             entityListenersManager: entityListenersManager,
             contextProvider: contextProvider,
             syncMonitor: syncMonitor,
-            persistentContainer: persistentContainer
+            persistentContainer: persistentContainer,
+            analytics: analytics
         )
         .toolbar(content: {
             if !premiumSubscriptionManager.hasPremiumSubscription {

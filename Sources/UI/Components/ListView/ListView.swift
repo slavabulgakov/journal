@@ -106,13 +106,14 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
             EmptyView()
         case .onlyDelete:
             makeDeleteActionButton(item: item)
-        case .action(let title, let systemImage, let action):
+        case .action(let title, let tintColor, let systemImage, let action):
             makeDeleteActionButton(item: item)
             Button(action: {
                 action(item)
             }, label: {
                 Label(title, systemImage: systemImage)
             })
+            .tint(tintColor)
         }
     }
 

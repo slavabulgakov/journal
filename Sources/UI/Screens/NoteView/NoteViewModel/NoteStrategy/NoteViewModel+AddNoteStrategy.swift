@@ -6,6 +6,9 @@ extension NoteViewModel {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
         let folder: Folder?
         let isCancelButtonShown = true
+        let isDeleteButtonShown = false
+        var isMoveButtonShown = false
+        let isTrashed = false
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinator
         private let analytics: AnalyticsManagerProtocol
@@ -51,5 +54,13 @@ extension NoteViewModel {
         func trackSeenEvent() {
             analytics.track(NoteTracking.Screen.addNote)
         }
+
+        func delete() throws(JournalError) {}
+
+        func recover() throws(JournalError) {}
+        
+        func move() {}
+        
+        func moveToTrash() throws(JournalError) {}
     }
 }

@@ -15,6 +15,18 @@ struct FoldersListScreen: View {
     var analytics: AnalyticsManagerProtocol
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
     @State private var displayHelp = false
+    @State private var error: Error?
+    private var showDeleteAlert: Binding<Bool> {
+        Binding(
+            get: { folderToDelete != nil },
+            set: { value in
+                if !value {
+                    folderToDelete = nil
+                }
+            }
+        )
+    }
+    @State private var folderToDelete: Folder?
 
     init(
         coordinator: FoldersListScreenCoordinator,
@@ -35,7 +47,7 @@ struct FoldersListScreen: View {
 
     var body: some View {
         FoldersListView(
-            swipeAction: .action(title: "Edit", systemImage: "pencil", action: { [coordinator] folder in
+            swipeAction: .action(title: "Edit", tintColor: .blue, systemImage: "pencil", action: { [coordinator] folder in
                 coordinator.showSettings(for: EntityID(folder), onFinish: { _ in })
             }),
             footers: [
@@ -44,6 +56,7 @@ struct FoldersListScreen: View {
                 })
             ],
             onTap: coordinator.showNotes,
+            onDelete: { folderToDelete = $0 },
             onTapAllNotes: coordinator.showAllNotes,
             onTapNotes: coordinator.showNotesFolder,
             contextProvider: contextProvider
@@ -69,6 +82,29 @@ struct FoldersListScreen: View {
             HelpScreen()
         }
         .environment(\.helpTag, .folders)
+        .alert("Remove \"\(folderToDelete?.title, default: "")\"?", isPresented: showDeleteAlert, presenting: folderToDelete) { folderToDelete in
+            Button("Delete", role: .destructive) {
+                delete(folderToDelete)
+            }
+            Button("Cancel", role: .cancel, action: {})
+        } message: { _ in
+            Text("Once deleted, this folder cannot be restored and all of its notes will be moved to the Trash.")
+        }
+        .errorAlert(error: $error)
+    }
+
+    private func delete(_ folder: Folder) {
+        let viewContext = contextProvider.viewContext
+        for note in folder.notes {
+            note.markAsDeletedByUser()
+            note.changeFolder(to: nil)
+        }
+        folder.delete(in: viewContext)
+        do throws(JournalError) {
+            try viewContext.journal.saveOrRollback()
+        } catch {
+            self.error = error
+        }
     }
 
     private func makeAddButton() -> some View {
