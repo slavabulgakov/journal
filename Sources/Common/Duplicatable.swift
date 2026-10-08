@@ -18,11 +18,14 @@ extension Duplicatable {
     func deduplicate(_ backgroundContext: NSManagedObjectContext) throws(JournalError) {
         let entityName = try entity.name.unwrap()
         let fetchRequest = NSFetchRequest<Self>(entityName: entityName)
-        fetchRequest.predicate = NSPredicate(format: "%K == %@", Constants.DuplicatableFieldNames.id, id as CVarArg)
+        fetchRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSPredicate(format: "%K == %@", Constants.DuplicatableFieldNames.id, id as CVarArg),
+            NSPredicate(format: "%K == nil", Constants.DuplicatableFieldNames.deduplicated),
+        ])
         fetchRequest.sortDescriptors = [NSSortDescriptor(key: "created", ascending: true)]
         var duplicates = try backgroundContext.journal.fetch(fetchRequest)
-        guard duplicates.count > 1, let index = duplicates.firstIndex(where: { $0.deduplicated == nil }) else { return }
-        let winner = duplicates.remove(at: index)
+        guard duplicates.count > 1 else { return }
+        let winner = duplicates.removeFirst()
         log(log: "Winner `\(entityName)` with date: \(winner.created)")
         for duplicate in duplicates {
             duplicate.reconnectRelationships(to: winner)
