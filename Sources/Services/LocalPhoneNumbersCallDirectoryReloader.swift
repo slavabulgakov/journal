@@ -46,7 +46,7 @@ actor LocalPhoneNumbersCallDirectoryReloader {
             managedObjectContextDidSaveToken = notificationCenter.addObserver(forName: .NSManagedObjectContextDidSave, object: viewContext, queue: .main) { notification in
                 let notes = Self.notes(from: notification)
                 for note in notes {
-                    let noteDTO = NoteDTO(id: note.id, title: note.title, data: note.data, isDeleted: note.deletedByUser != nil)
+                    let noteDTO = NoteDTO(id: note.id, title: note.title, data: note.data, isDeleted: note.movedToTrash != nil || note.permanentlyDeleted != nil)
                     continuation.yield(.didSave(noteDTO))
                 }
             }

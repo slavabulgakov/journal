@@ -96,7 +96,7 @@ struct FoldersListScreen: View {
     private func delete(_ folder: Folder) {
         let viewContext = contextProvider.viewContext
         for note in folder.notes {
-            note.markAsDeletedByUser()
+            note.markAsMovedToTrash()
             note.changeFolder(to: nil)
         }
         folder.delete(in: viewContext)
