@@ -2,7 +2,7 @@ import CoreData
 
 final class Note: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var deduplicated: Date?
-    @NSManaged fileprivate(set) var deletedByUser: Date? // The date when the note was moved to the Trash folder
+    @NSManaged fileprivate(set) var movedToTrash: Date?
     @NSManaged fileprivate(set) var created: Date
     @NSManaged fileprivate(set) var edited: Date
     @NSManaged fileprivate(set) var data: Data
@@ -26,7 +26,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     }
 
     static func makeNonTrashFetchRequest(_ predicates: [NSPredicate] = []) -> NSFetchRequest<Note> {
-        makeDefaultFetchRequest(predicates + [NSPredicate(format: "\(#keyPath(Note.deletedByUser)) == nil")])
+        makeDefaultFetchRequest(predicates + [NSPredicate(format: "\(#keyPath(Note.movedToTrash)) == nil")])
     }
 
     func change(_ fields: Fields) {
@@ -68,8 +68,8 @@ final class Note: NSManagedObject, Managed, Duplicatable {
         deduplicated = .now
     }
 
-    func markAsDeletedByUser() {
-        deletedByUser = .now
+    func markAsMovedToTrash() {
+        movedToTrash = .now
     }
 
     func markAsPermanentlyDeleted() {
@@ -81,7 +81,7 @@ final class Note: NSManagedObject, Managed, Duplicatable {
     }
 
     func recoverUserDeletion() {
-        deletedByUser = nil
+        movedToTrash = nil
     }
 
     func remove(_ folder: Folder) {

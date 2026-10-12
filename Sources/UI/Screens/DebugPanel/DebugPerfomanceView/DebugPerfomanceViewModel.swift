@@ -86,7 +86,7 @@ final class DebugPerformanceViewModel: ObservableObject {
             let fields = try! Note.Fields(from: [field])
             let note = Note.insert(into: context, folder: folder)
             if isDeleted {
-                note.markAsDeletedByUser()
+                note.markAsMovedToTrash()
             }
             note.change(fields)
         }

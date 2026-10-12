@@ -6,9 +6,9 @@ extension NoteViewModel {
     final class OpenNoteStrategy: NoteStrategy, EntityListener {
         let mode: CurrentValueSubject<NoteViewModel.Mode, Never>
         var isCancelButtonShown: Bool { mode.value.isEditMode }
-        var isMoveButtonShown: Bool { note.deletedByUser == nil }
+        var isMoveButtonShown: Bool { note.movedToTrash == nil }
         var isDeleteButtonShown = true
-        var isTrashed: Bool { note.deletedByUser != nil }
+        var isTrashed: Bool { note.movedToTrash != nil }
         var entity: Note? { note }
         private let coordinator: NoteViewCoordinatorProtocol
         private let viewContext: NSManagedObjectContext
@@ -111,7 +111,7 @@ extension NoteViewModel {
         }
 
         func moveToTrash() throws(JournalError) {
-            note.markAsDeletedByUser()
+            note.markAsMovedToTrash()
             analytics.track(NoteTracking.Event.movedToTrash)
             try viewContext.journal.save()
         }
