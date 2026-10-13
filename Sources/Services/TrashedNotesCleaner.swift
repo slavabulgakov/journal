@@ -63,10 +63,15 @@ final class TrashedNotesCleaner {
     static func deleteAttachments(of notes: [Note], contextProvider: ContextProvider) {
         let data = notes.map(\.data)
         Task.detached {
-            do {
-                let fields = try data.flatMap {
-                    try JSONDecoder().journal.decode([Field].self, from: $0)
+            let fields = data.flatMap {
+                do throws(JournalError) {
+                    return try JSONDecoder().journal.decode([Field].self, from: $0)
+                } catch {
+                    log(error)
+                    return []
                 }
+            }
+            do {
                 var ids = [UUID]()
                 for field in fields {
                     if case .attachment(let attachment) = field.kind, let attachment {
@@ -80,8 +85,6 @@ final class TrashedNotesCleaner {
                     let batchDeleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
                     try backgroundContext.execute(batchDeleteRequest)
                 }
-            } catch let error as JournalError {
-                log(error)
             } catch {
                 log(.unexpected(originalError: error))
             }
