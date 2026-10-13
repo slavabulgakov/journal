@@ -89,9 +89,12 @@ final class TrashedNotesCleaner {
             }
 
             let predicate = NSPredicate(format: "%K IN %@", #keyPath(Attachment.id), ids)
-            let fetchRequest = Attachment.makeBaseFetchRequest([predicate]) as! NSFetchRequest<NSFetchRequestResult>
-            let batchDeleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
-            try backgroundContext.execute(batchDeleteRequest)
+            let request = Attachment.makeBaseFetchRequest([predicate])
+            let attachments = try backgroundContext.journal.fetch(request)
+            for attachment in attachments {
+                attachment.delete(in: backgroundContext)
+            }
+            try backgroundContext.journal.save()
         } catch {
             log(.unexpected(originalError: error))
         }
