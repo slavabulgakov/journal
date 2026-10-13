@@ -1,4 +1,5 @@
 import UIKit
+import CoreData
 
 final class TrashedNotesCleaner {
     private let contextProvider: ContextProvider
@@ -38,13 +39,15 @@ final class TrashedNotesCleaner {
         let interval: TimeInterval = -30 * 24 * 60 * 60
         let deleteDate = Date(timeIntervalSinceNow: interval)
         let backgroundContext = contextProvider.makeNewBackgroundContext()
-        do {
+        do throws(JournalError) {
             try await backgroundContext.journal.perform { () throws(JournalError) in
                 let request = Note.makeBaseFetchRequest([
                     NSPredicate(format: "\(#keyPath(Note.movedToTrash)) <= %@", deleteDate as CVarArg),
                     NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
                 ])
                 let notes = try backgroundContext.journal.fetch(request)
+                let data = notes.map(\.data)
+                Self.deleteAttachments(of: data, backgroundContext: backgroundContext)
                 for note in notes {
                     note.delete(in: backgroundContext)
                 }
@@ -53,6 +56,45 @@ final class TrashedNotesCleaner {
                     log(log: "\(notes.count) trashed notes were removed")
                 }
             }
+        } catch {
+            log(error)
+        }
+    }
+
+    static func deleteAttachments(of note: Note, contextProvider: ContextProvider) {
+        let data = note.data
+        Task.detached {
+            let backgroundContext = contextProvider.makeNewBackgroundContext()
+            backgroundContext.performAndWait {
+                deleteAttachments(of: [data], backgroundContext: backgroundContext)
+            }
+        }
+    }
+
+    private static func deleteAttachments(of data: [Data], backgroundContext: NSManagedObjectContext) {
+        let fields = data.flatMap {
+            do throws(JournalError) {
+                return try JSONDecoder().journal.decode([Field].self, from: $0)
+            } catch {
+                log(error)
+                return []
+            }
+        }
+        do throws(JournalError) {
+            var ids = [UUID]()
+            for field in fields {
+                if case .attachment(let attachment) = field.kind, let attachment {
+                    ids.append(attachment.id)
+                }
+            }
+
+            let predicate = NSPredicate(format: "%K IN %@", #keyPath(Attachment.id), ids)
+            let request = Attachment.makeBaseFetchRequest([predicate])
+            let attachments = try backgroundContext.journal.fetch(request)
+            for attachment in attachments {
+                attachment.delete(in: backgroundContext)
+            }
+            try backgroundContext.journal.save()
         } catch {
             log(error)
         }
