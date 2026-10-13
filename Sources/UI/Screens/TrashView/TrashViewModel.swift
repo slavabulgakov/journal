@@ -34,7 +34,7 @@ final class TrashViewModel: BaseViewModel {
 
     func delete(_ note: Note) {
         run { () throws(JournalError) in
-            TrashedNotesCleaner.deleteAttachments(of: [note], contextProvider: contextProvider)
+            TrashedNotesCleaner.deleteAttachments(of: note, contextProvider: contextProvider)
             note.delete(in: viewContext)
             try viewContext.journal.save()
             analytics.track(TrashTracking.Event.notePermanentlyDeleted)

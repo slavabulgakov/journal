@@ -107,7 +107,7 @@ extension NoteViewModel {
         }
 
         func delete() throws(JournalError) {
-            TrashedNotesCleaner.deleteAttachments(of: [note], contextProvider: contextProvider)
+            TrashedNotesCleaner.deleteAttachments(of: note, contextProvider: contextProvider)
             note.delete(in: viewContext)
             analytics.track(TrashTracking.Event.notePermanentlyDeleted)
             try viewContext.journal.save()
