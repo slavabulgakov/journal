@@ -39,7 +39,7 @@ final class TrashedNotesCleaner {
         let interval: TimeInterval = -30 * 24 * 60 * 60
         let deleteDate = Date(timeIntervalSinceNow: interval)
         let backgroundContext = contextProvider.makeNewBackgroundContext()
-        do {
+        do throws(JournalError) {
             try await backgroundContext.journal.perform { () throws(JournalError) in
                 let request = Note.makeBaseFetchRequest([
                     NSPredicate(format: "\(#keyPath(Note.movedToTrash)) <= %@", deleteDate as CVarArg),
@@ -80,7 +80,7 @@ final class TrashedNotesCleaner {
                 return []
             }
         }
-        do {
+        do throws(JournalError) {
             var ids = [UUID]()
             for field in fields {
                 if case .attachment(let attachment) = field.kind, let attachment {
@@ -96,7 +96,7 @@ final class TrashedNotesCleaner {
             }
             try backgroundContext.journal.save()
         } catch {
-            log(.unexpected(originalError: error))
+            log(error)
         }
     }
 }
