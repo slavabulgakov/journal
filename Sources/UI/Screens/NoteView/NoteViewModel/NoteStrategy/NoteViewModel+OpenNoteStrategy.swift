@@ -15,6 +15,7 @@ extension NoteViewModel {
         private var note: Note
         private var cancellable: AnyCancellable?
         private let analytics: AnalyticsManagerProtocol
+        private let contextProvider: ContextProvider
 
         init(
             note: EntityID<Note>,
@@ -23,6 +24,7 @@ extension NoteViewModel {
             contextProvider: ContextProvider,
             analytics: AnalyticsManagerProtocol
         ) {
+            self.contextProvider = contextProvider
             viewContext = contextProvider.viewContext
             let note = note.object(from: viewContext)
             self.note = note
@@ -105,6 +107,7 @@ extension NoteViewModel {
         }
 
         func delete() throws(JournalError) {
+            TrashedNotesCleaner.deleteAttachments(of: [note], contextProvider: contextProvider)
             note.delete(in: viewContext)
             analytics.track(TrashTracking.Event.notePermanentlyDeleted)
             try viewContext.journal.save()

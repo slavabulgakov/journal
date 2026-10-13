@@ -1,4 +1,5 @@
 import UIKit
+import CoreData
 
 final class TrashedNotesCleaner {
     private let contextProvider: ContextProvider
@@ -45,6 +46,7 @@ final class TrashedNotesCleaner {
                     NSPredicate(format: "\(#keyPath(Note.permanentlyDeleted)) == nil"),
                 ])
                 let notes = try backgroundContext.journal.fetch(request)
+                Self.deleteAttachments(of: notes, contextProvider: contextProvider)
                 for note in notes {
                     note.delete(in: backgroundContext)
                 }
@@ -55,6 +57,34 @@ final class TrashedNotesCleaner {
             }
         } catch {
             log(error)
+        }
+    }
+
+    static func deleteAttachments(of notes: [Note], contextProvider: ContextProvider) {
+        let data = notes.map(\.data)
+        Task.detached {
+            do {
+                let fields = try data.flatMap {
+                    try JSONDecoder().journal.decode([Field].self, from: $0)
+                }
+                var ids = [UUID]()
+                for field in fields {
+                    if case .attachment(let attachment) = field.kind, let attachment {
+                        ids.append(attachment.id)
+                    }
+                }
+                let backgroundContext = contextProvider.makeNewBackgroundContext()
+                try await backgroundContext.perform { [ids] in
+                    let predicate = NSPredicate(format: "%K IN %@", #keyPath(Attachment.id), ids)
+                    let fetchRequest = Attachment.makeBaseFetchRequest([predicate]) as! NSFetchRequest<NSFetchRequestResult>
+                    let batchDeleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
+                    try backgroundContext.execute(batchDeleteRequest)
+                }
+            } catch let error as JournalError {
+                log(error)
+            } catch {
+                log(.unexpected(originalError: error))
+            }
         }
     }
 }
