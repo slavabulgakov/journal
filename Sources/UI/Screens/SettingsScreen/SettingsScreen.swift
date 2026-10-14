@@ -51,37 +51,6 @@ struct SettingsScreen: View {
             .foregroundStyle(Color(.label))
             Section {
                 PremiumSubscriptionButton()
-                Menu {
-                    Section {
-                        Button("Files", action: { filesPickerState.presentFilesPicker() })
-                        Button("Field", action: { filesPickerState.presentCustomFieldDefinitionPicker() })
-                        Button("Photos", action: {
-                            Task {
-                                if await requestGalleryAuthorizationIfNeeded() {
-                                    photoPickerIsShown.toggle()
-                                } else {
-                                    settingsAlertIsShown.toggle()
-                                }
-                            }
-                        })
-                        if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                            Button("From camera") { viewModel.importPhotoFromCamera() }
-                        }
-                        Button("From text", action: viewModel.importFromText)
-                            .onAppear(perform: viewModel.checkPasteboardContent)
-                        if viewModel.hasPasteboardContent {
-                            Button("From pasteboard", action: viewModel.importFromPasteboard)
-                        }
-                    } header: {
-                        Text("Import...")
-                    }
-                } label: {
-                    HStack {
-                        Label("Import...", systemImage: "square.and.arrow.down")
-                        Spacer()
-                        Image(systemName: "chevron.down")
-                    }
-                }
             }
             .foregroundStyle(Color(.label))
             Section {

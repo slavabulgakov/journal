@@ -1,9 +1,31 @@
-import SwiftUI
 import CoreData
+import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
 
 struct NotesListScreen<Config: SearchNotesConfig>: View {
+    struct FilesPickerState {
+        var isPresented = false
+        var isCustomFieldDefinition = false
+
+        mutating func presentFilesPicker() {
+            isCustomFieldDefinition = false
+            isPresented = true
+        }
+
+        mutating func presentCustomFieldDefinitionPicker() {
+            isCustomFieldDefinition = true
+            isPresented = true
+        }
+    }
+
     @State private var error: Error?
     @State private var isSearchPresented: Bool = false
+    @State private var filesPickerState = FilesPickerState()
+    @State private var photoPickerIsShown = false
+    @State private var settingsAlertIsShown = false
+    @State private var cameraIsShown = false
+    @State private var hasPasteboardContent = false
     var content: NotesListViewModel.Content
     var coordinator: NotesListScreenCoordinator
     var config: Config
@@ -14,6 +36,11 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     var analytics: AnalyticsManagerProtocol
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
     @State private var displayHelp = false
+
+    private var supportedUTTypes: [UTType] {
+        let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
+        return requests.flatMap(\.types)
+    }
 
     var body: some View {
         NotesListView(
@@ -56,6 +83,50 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 }
             }
         })
+        .photosPicker(isPresented: $photoPickerIsShown, onCompletion: { result in
+            switch result {
+            case .success(let attachments):
+                coordinator.showImportContentView(AttachmentsExternalContent(attachments), in: content.folder)
+            case .failure(let failure):
+                error = failure
+            }
+        })
+        .galleryAccessAlert(isPresented: $settingsAlertIsShown)
+        .camera(isPresented: $cameraIsShown, completion: { result in
+            switch result {
+            case .success(let attachment):
+                coordinator.showImportContentView(AttachmentsExternalContent([attachment]), in: content.folder)
+            case .failure(let failure):
+                error = failure
+            }
+        })
+        .fileImporter(
+            isPresented: $filesPickerState.isPresented,
+            allowedContentTypes: filesPickerState.isCustomFieldDefinition ? [.fild] : [.item],
+            allowsMultipleSelection: !filesPickerState.isCustomFieldDefinition,
+            onCompletion: { result in
+                switch result {
+                case .success(let urls):
+                    if filesPickerState.isCustomFieldDefinition {
+                        let url = urls.first
+                        if let url,
+                           let uti = try? url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType,
+                           uti.conforms(to: .fild) {
+                            coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]), in: content.folder)
+                        } else {
+                            error = JournalError.unexpected()
+                        }
+                    } else {
+                        coordinator.showImportContentView(PrefilledExternalContent([.fileURL: urls.map(ExternalContentItem.fileURL)]), in: content.folder)
+                    }
+                case .failure(let failure):
+                    error = failure
+                }
+            }
+        )
+        .onAppear {
+            hasPasteboardContent = UIPasteboard.general.contains(pasteboardTypes: supportedUTTypes.map(\.identifier))
+        }
         .errorAlert(error: $error)
         .notesSearchable(config: config, contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
@@ -97,10 +168,54 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     private func makeImportMenu() -> some View {
         Menu {
             Section {
-                Button("Files", action: { coordinator.showImportContentView(PrefilledExternalContent([.fileURL: []]), in: content.folder) })
-                Button("Field", action: { coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(URL(fileURLWithPath: ""))]), in: content.folder) })
-                Button("Photos", action: { /* no-op, kept in settings for now */ })
-                Button("From text", action: { coordinator.showImportContentView(EmptyExternalContent(), in: content.folder) })
+                Button("Files", action: { filesPickerState.presentFilesPicker() })
+                Button("Field", action: { filesPickerState.presentCustomFieldDefinitionPicker() })
+                Button("Photos", action: {
+                    Task {
+                        if await requestGalleryAuthorizationIfNeeded() {
+                            photoPickerIsShown.toggle()
+                        } else {
+                            settingsAlertIsShown.toggle()
+                        }
+                    }
+                })
+                if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                    Button("From camera") {
+                        cameraIsShown = true
+                    }
+                }
+                Button("From text", action: {
+                    coordinator.showImportContentView(EmptyExternalContent(), in: content.folder)
+                })
+                if hasPasteboardContent {
+                    Button("From pasteboard", action: {
+                        var externalContentItems = [UTType: ExternalContentItem]()
+                        let pasteboard = UIPasteboard.general
+                        loop: for type in supportedUTTypes {
+                            switch type {
+                            case .text:
+                                if let string = pasteboard.string {
+                                    externalContentItems[type] = .text(string)
+                                }
+                            case .image:
+                                if let image = pasteboard.image {
+                                    let fileName = pasteboard.itemProviders.first?.suggestedName
+                                    externalContentItems[type] = .image(image: image, fileName: fileName)
+                                    break loop
+                                }
+                            case .fild:
+                                if let data = pasteboard.data(forPasteboardType: type.identifier), let fileName = pasteboard.itemProviders.first?.suggestedName {
+                                    externalContentItems[type] = .fild(data, fileName: fileName)
+                                    break loop
+                                }
+                            default: break
+                            }
+                        }
+                        if !externalContentItems.isEmpty {
+                            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems), in: content.folder)
+                        }
+                    })
+                }
             } header: {
                 Text("Import...")
             }
