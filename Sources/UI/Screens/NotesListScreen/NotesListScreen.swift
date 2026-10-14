@@ -181,6 +181,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 })
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button("From camera") {
+                        analytics.track(ImportTracking.Event.fromCameraStarted)
                         cameraIsShown = true
                     }
                 }
