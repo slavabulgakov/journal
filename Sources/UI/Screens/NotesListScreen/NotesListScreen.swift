@@ -23,7 +23,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     @State private var displayHelp = false
 
     private var supportedUTTypes: [UTType] {
-        let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest(), FildRequest()]
+        let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest()]
         return requests.flatMap(\.types)
     }
 
@@ -118,6 +118,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         .errorAlert(error: $error)
         .notesSearchable(config: config, contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
+            analytics.track(ImportTracking.Event.fromSearchStarted)
             isSearchPresented = true
         })
         .onAppear { analytics.track(NoteTracking.Screen.notesList) }
@@ -125,6 +126,18 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             HelpScreen()
         }
         .environment(\.helpTag, .notes)
+        .onReceive(
+            NotificationCenter.default.publisher(for: .importPhotoFromCameraActivated)
+        ) { _ in
+            analytics.track(ImportTracking.Event.fromCameraStarted)
+            cameraIsShown = true
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: .importFromPasteboardActivated)
+        ) { _ in
+            analytics.track(ImportTracking.Event.fromPasteboardStarted)
+            importFromPasteboard()
+        }
     }
 
     private func makeAddButton() -> some View {
@@ -176,37 +189,34 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                     coordinator.showImportContentView(EmptyExternalContent(), in: content.folder)
                 })
                 if hasPasteboardContent {
-                    Button("From pasteboard", action: {
-                        var externalContentItems = [UTType: ExternalContentItem]()
-                        let pasteboard = UIPasteboard.general
-                        loop: for type in supportedUTTypes {
-                            switch type {
-                            case .text:
-                                if let string = pasteboard.string {
-                                    externalContentItems[type] = .text(string)
-                                }
-                            case .image:
-                                if let image = pasteboard.image {
-                                    let fileName = pasteboard.itemProviders.first?.suggestedName
-                                    externalContentItems[type] = .image(image: image, fileName: fileName)
-                                    break loop
-                                }
-                            case .fild:
-                                if let data = pasteboard.data(forPasteboardType: type.identifier), let fileName = pasteboard.itemProviders.first?.suggestedName {
-                                    externalContentItems[type] = .fild(data, fileName: fileName)
-                                    break loop
-                                }
-                            default: break
-                            }
-                        }
-                        if !externalContentItems.isEmpty {
-                            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems), in: content.folder)
-                        }
-                    })
+                    Button("From pasteboard", action: importFromPasteboard)
                 }
             }
         } label: {
             Label("Import", systemImage: "square.and.arrow.down")
+        }
+    }
+
+    private func importFromPasteboard() {
+        var externalContentItems = [UTType: ExternalContentItem]()
+        let pasteboard = UIPasteboard.general
+        for type in supportedUTTypes {
+            switch type {
+            case .text:
+                if let string = pasteboard.string {
+                    externalContentItems[type] = .text(string)
+                }
+            case .image:
+                if let image = pasteboard.image {
+                    let fileName = pasteboard.itemProviders.first?.suggestedName
+                    externalContentItems[type] = .image(image: image, fileName: fileName)
+                }
+            default: break
+            }
+        }
+        if !externalContentItems.isEmpty {
+            analytics.track(ImportTracking.Event.fromPasteboardStarted)
+            coordinator.showImportContentView(PrefilledExternalContent(externalContentItems), in: content.folder)
         }
     }
 

@@ -55,9 +55,6 @@ struct SettingsScreen: View {
             }
         }
         .onAppear(perform: viewModel.trackSeenEvent)
-        .camera(isPresented: $viewModel.cameraIsShown, completion: { result in
-            viewModel.addAttachments(result.map({ [$0] }))
-        })
         .navigationTitle("Settings")
         .task {
             await viewModel.updateCallerIDStatus()

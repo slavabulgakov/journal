@@ -7,7 +7,6 @@ final class RootCoordinator: NSObject {
     let window: UIWindow
     private var tabBarController = UITabBarController()
     weak var allNotesTabCoordinator: AllNotesTabCoordinator?
-    weak var settingsTabCoordinator: SettingsTabCoordinator?
 
     lazy var navigationController: UINavigationController = {
         let nc = UINavigationController(rootViewController: tabBarController)
@@ -40,7 +39,6 @@ final class RootCoordinator: NSObject {
         let settingsTabCoordinator = SettingsTabCoordinator(serviceLocator: serviceLocator)
         settingsTabCoordinator.delegate = self
         childCoordinators.append(settingsTabCoordinator)
-        self.settingsTabCoordinator = settingsTabCoordinator
 
         tabBarController.viewControllers = [
             recentActionsTabCoordinator.viewController,
@@ -58,13 +56,6 @@ final class RootCoordinator: NSObject {
         navigationController.popToRootViewController(animated: false)
         tabBarController.selectedIndex = index
         allNotesTabCoordinator?.navigateToStartScreen()
-    }
-
-    func navigateToSettingsScreen() {
-        guard let index = tabIndex(of: settingsTabCoordinator?.viewController) else { return }
-        navigationController.popToRootViewController(animated: false)
-        tabBarController.selectedIndex = index
-        settingsTabCoordinator?.navigateToStartScreen()
     }
 
     private func tabIndex(of viewController: UIViewController?) -> Int? {
