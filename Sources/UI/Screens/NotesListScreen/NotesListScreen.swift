@@ -4,24 +4,9 @@ import UIKit
 import UniformTypeIdentifiers
 
 struct NotesListScreen<Config: SearchNotesConfig>: View {
-    struct FilesPickerState {
-        var isPresented = false
-        var isCustomFieldDefinition = false
-
-        mutating func presentFilesPicker() {
-            isCustomFieldDefinition = false
-            isPresented = true
-        }
-
-        mutating func presentCustomFieldDefinitionPicker() {
-            isCustomFieldDefinition = true
-            isPresented = true
-        }
-    }
-
     @State private var error: Error?
     @State private var isSearchPresented: Bool = false
-    @State private var filesPickerState = FilesPickerState()
+    @State private var filesPickerIsShown = false
     @State private var photoPickerIsShown = false
     @State private var settingsAlertIsShown = false
     @State private var cameraIsShown = false
@@ -114,24 +99,14 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             }
         })
         .fileImporter(
-            isPresented: $filesPickerState.isPresented,
-            allowedContentTypes: filesPickerState.isCustomFieldDefinition ? [.fild] : [.item],
-            allowsMultipleSelection: !filesPickerState.isCustomFieldDefinition,
+            isPresented: $filesPickerIsShown,
+            allowedContentTypes: [.item],
+            allowsMultipleSelection: true,
             onCompletion: { result in
+                analytics.track(ImportTracking.Event.fromFilesStarted)
                 switch result {
                 case .success(let urls):
-                    if filesPickerState.isCustomFieldDefinition {
-                        let url = urls.first
-                        if let url,
-                           let uti = try? url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType,
-                           uti.conforms(to: .fild) {
-                            coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]), in: content.folder)
-                        } else {
-                            error = JournalError.unexpected()
-                        }
-                    } else {
-                        coordinator.showImportContentView(PrefilledExternalContent([.fileURL: urls.map(ExternalContentItem.fileURL)]), in: content.folder)
-                    }
+                    coordinator.showImportContentView(PrefilledExternalContent([.fileURL: urls.map(ExternalContentItem.fileURL)]), in: content.folder)
                 case .failure(let failure):
                     error = failure
                 }
@@ -181,8 +156,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     private func makeImportMenu() -> some View {
         Menu {
             Section {
-                Button("Files", action: { filesPickerState.presentFilesPicker() })
-                Button("Field", action: { filesPickerState.presentCustomFieldDefinitionPicker() })
+                Button("Files", action: { filesPickerIsShown = true })
                 Button("Photos", action: {
                     Task {
                         if await requestGalleryAuthorizationIfNeeded() {
@@ -198,6 +172,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                     }
                 }
                 Button("From text", action: {
+                    analytics.track(ImportTracking.Event.fromTextStarted)
                     coordinator.showImportContentView(EmptyExternalContent(), in: content.folder)
                 })
                 if hasPasteboardContent {

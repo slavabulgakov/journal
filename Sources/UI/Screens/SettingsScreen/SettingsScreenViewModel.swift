@@ -33,11 +33,6 @@ final class SettingsScreenViewModel: BaseViewModel {
         analytics.track(ImportTracking.Screen.settings)
     }
 
-    func importFromText() {
-        analytics.track(ImportTracking.Event.fromTextStarted)
-        coordinator.showImportContentView(EmptyExternalContent())
-    }
-
     @objc func importPhotoFromCamera() {
         analytics.track(ImportTracking.Event.fromCameraStarted)
         cameraIsShown = true
@@ -69,34 +64,6 @@ final class SettingsScreenViewModel: BaseViewModel {
         if !externalContentItems.isEmpty {
             analytics.track(ImportTracking.Event.fromPasteboardStarted)
             coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
-        }
-    }
-
-    func importFiles(_ result: Result<[URL], Error>, isCustomFieldDefinition: Bool) {
-        analytics.track(ImportTracking.Event.fromFilesStarted)
-        run { () throws(JournalError) in
-            if isCustomFieldDefinition {
-                try importCustomFieldDefinition(result)
-            } else {
-                try importAnyFiles(result: result)
-            }
-        }
-    }
-
-    private func importAnyFiles(result: Result<[URL], Error>) throws(JournalError) {
-        let urls = try JournalError.wrap(result.get())
-        let externalContentItems: [UTType: [ExternalContentItem]] = [.fileURL: urls.map(ExternalContentItem.fileURL)]
-        coordinator.showImportContentView(PrefilledExternalContent(externalContentItems))
-    }
-
-    private func importCustomFieldDefinition(_ result: Result<[URL], Error>) throws(JournalError) {
-        let urls = try JournalError.wrap(result.get())
-        let url = try urls.first.unwrap()
-        let uti = try url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType.unwrap()
-        if uti.conforms(to: .fild) {
-            coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
-        } else {
-            throw JournalError.unexpected()
         }
     }
 
