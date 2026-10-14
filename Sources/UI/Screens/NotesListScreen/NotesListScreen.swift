@@ -61,25 +61,38 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                     PremiumSubscriptionToolbarButton()
                 }
             }
-            ToolbarItem(placement: .navigationBarTrailing) {
-                makeImportMenu()
-            }
             if let folder = content.folder {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    makeAddButton()
-                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu("More", systemImage: "ellipsis") {
                         makeEditButton(folder)
+                        makeImportMenu()
                         HelpButton(displayHelp: $displayHelp)
                     }
                 }
-            } else {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    HelpButton(displayHelp: $displayHelp)
-                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     makeAddButton()
+                }
+            } else {
+                if premiumSubscriptionManager.hasPremiumSubscription {
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        makeImportMenu()
+                    }
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        HelpButton(displayHelp: $displayHelp)
+                    }
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        makeAddButton()
+                    }
+                } else {
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        Menu("More", systemImage: "ellipsis") {
+                            makeImportMenu()
+                            HelpButton(displayHelp: $displayHelp)
+                        }
+                    }
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        makeAddButton()
+                    }
                 }
             }
         })
@@ -216,8 +229,6 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                         }
                     })
                 }
-            } header: {
-                Text("Import...")
             }
         } label: {
             Label("Import", systemImage: "square.and.arrow.down")

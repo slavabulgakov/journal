@@ -113,8 +113,8 @@ extension AllNotesTabCoordinator: TrashViewCoordinator, NotesListScreenCoordinat
     func showImportContentView(_ externalContent: any ExternalContent, in folder: EntityID<Folder>?) {
         let serviceLocator = serviceLocator.newScope { sm in
             sm.register(service: externalContent as ExternalContent)
-            sm.register { (sl: ServiceLocator) -> EntityID<Folder>? in
-                folder
+            if let folder {
+                sm.register(service: folder)
             }
         }
         var coordinator: ImportContentViewCoordinator!
