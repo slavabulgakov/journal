@@ -34,6 +34,9 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                     PremiumSubscriptionToolbarButton()
                 }
             }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                makeImportMenu()
+            }
             if let folder = content.folder {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     makeAddButton()
@@ -89,6 +92,21 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 }
             )
         })
+    }
+
+    private func makeImportMenu() -> some View {
+        Menu {
+            Section {
+                Button("Files", action: { coordinator.showImportContentView(PrefilledExternalContent([.fileURL: []]), in: content.folder) })
+                Button("Field", action: { coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(URL(fileURLWithPath: ""))]), in: content.folder) })
+                Button("Photos", action: { /* no-op, kept in settings for now */ })
+                Button("From text", action: { coordinator.showImportContentView(EmptyExternalContent(), in: content.folder) })
+            } header: {
+                Text("Import...")
+            }
+        } label: {
+            Label("Import", systemImage: "square.and.arrow.down")
+        }
     }
 
     private func makeEditButton(_ folder: EntityID<Folder>) -> some View {
