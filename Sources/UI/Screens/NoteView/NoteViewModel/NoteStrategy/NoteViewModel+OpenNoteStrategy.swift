@@ -16,6 +16,7 @@ extension NoteViewModel {
         private var cancellable: AnyCancellable?
         private let analytics: AnalyticsManagerProtocol
         private let contextProvider: ContextProvider
+        private var shouldIgnoreNextDeleteNotification = false
 
         init(
             note: EntityID<Note>,
@@ -49,6 +50,10 @@ extension NoteViewModel {
         }
 
         func deleted() {
+            guard !shouldIgnoreNextDeleteNotification else {
+                shouldIgnoreNextDeleteNotification = false
+                return
+            }
             NotificationCenter.default.post(name: .displayableEntityHasBeenDeleted, object: nil)
         }
 
@@ -107,6 +112,8 @@ extension NoteViewModel {
         }
 
         func delete() throws(JournalError) {
+            shouldIgnoreNextDeleteNotification = true
+
             TrashedNotesCleaner.deleteAttachments(of: note, contextProvider: contextProvider)
             note.delete(in: viewContext)
             analytics.track(TrashTracking.Event.notePermanentlyDeleted)
