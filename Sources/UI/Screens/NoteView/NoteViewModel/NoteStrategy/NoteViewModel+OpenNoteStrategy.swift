@@ -112,12 +112,11 @@ extension NoteViewModel {
         }
 
         func delete() throws(JournalError) {
-            shouldIgnoreNextDeleteNotification = true
-
             TrashedNotesCleaner.deleteAttachments(of: note, contextProvider: contextProvider)
             note.delete(in: viewContext)
             analytics.track(TrashTracking.Event.notePermanentlyDeleted)
             try viewContext.journal.save()
+            shouldIgnoreNextDeleteNotification = true
         }
 
         func moveToTrash() throws(JournalError) {
