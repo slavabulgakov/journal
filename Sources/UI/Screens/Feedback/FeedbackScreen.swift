@@ -25,8 +25,8 @@ struct FeedbackScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading) {
-                    makeFieldHeader("Name")
-                    TextField("Your name", text: $name)
+                    makeFieldHeader("feedback_name_field")
+                    TextField(String(localized: "feedback_name_placeholder"), text: $name)
                         .textInputAutocapitalization(.words)
                         .disableAutocorrection(true)
                         .padding()
@@ -35,8 +35,8 @@ struct FeedbackScreen: View {
                         .focused($focusedField, equals: .name)
                         .submitLabel(.next)
                         .onSubmit { focusedField = .email }
-                    makeFieldHeader("Email")
-                    TextField("", text: $email, prompt: Text(verbatim: "your.email@example.org"))
+                    makeFieldHeader("feedback_email_field")
+                    TextField("", text: $email, prompt: Text(verbatim: String(localized: "feedback_email_placeholder")))
                         .disableAutocorrection(true)
                         .textInputAutocapitalization(.never)
                         .keyboardType(.emailAddress)
@@ -46,7 +46,7 @@ struct FeedbackScreen: View {
                         .focused($focusedField, equals: .email)
                         .submitLabel(.next)
                         .onSubmit { focusedField = .report }
-                    makeFieldHeader("What would you like to share? (Required)")
+                    makeFieldHeader("feedback_report_field")
                     VStack(alignment: .trailing) {
                         TextEditor(text: $report)
                             .focused($focusedField, equals: .report)
@@ -55,7 +55,7 @@ struct FeedbackScreen: View {
                             .frame(minHeight: 100)
                             .overlay(alignment: .topLeading) {
                                 if report.isEmpty {
-                                    Text("Ask a question, report an issue, or share an idea or suggestion")
+                                    Text("feedback_report_placeholder")
                                         .offset(x: 7, y: 7)
                                         .foregroundColor(Color(.systemGray2))
                                         .allowsHitTesting(false)
@@ -67,7 +67,7 @@ struct FeedbackScreen: View {
                     .padding(8)
                     .roundedGrayBackground()
                     Divider()
-                    Toggle("Include screenshot in feedback", isOn: $takeScreenshot)
+                    Toggle(String(localized: "feedback_include_screenshot_toggle"), isOn: $takeScreenshot)
                     if takeScreenshot {
                         Image(uiImage: screenshot)
                             .resizable()
@@ -78,20 +78,20 @@ struct FeedbackScreen: View {
                     if showShakeToFeedbackToggle {
                         Divider()
                         Toggle(isOn: $isShakeToFeedbackEnabled) {
-                            Text("Shake iPhone to send feedback")
-                            Text("Toggle off to disable")
+                            Text("shake_feedback_toggle_title")
+                            Text("shake_feedback_toggle_hint")
                         }
                     }
                 }
                 .padding()
             }
-            .navigationTitle("Share your feedback")
+            .navigationTitle("feedback_screen_title")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel", systemImage: "xmark", action: { dismiss() })
+                    Button("cancel_button", systemImage: "xmark", action: { dismiss() })
                 }
                 ToolbarItem(placement: .automatic) {
-                    Button("Send", action: { send() })
+                    Button("send_button", action: { send() })
                         .buttonStyle(.borderedProminent)
                         .disabled(report.isEmpty)
                 }

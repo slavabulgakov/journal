@@ -1,0 +1,194 @@
+{
+  "app_version_format" : {
+    "comment" : "App version footer",
+    "de" : "App-Version: %@",
+    "en" : "App version: %@",
+    "ru" : "Версия приложения: %@"
+  },
+  "about_section_title" : {
+    "comment" : "Settings about section header",
+    "de" : "Über uns",
+    "en" : "About",
+    "ru" : "О приложении"
+  },
+  "settings_navigation_title" : {
+    "comment" : "Settings tab and navigation title",
+    "de" : "Einstellungen",
+    "en" : "Settings",
+    "ru" : "Настройки"
+  },
+  "fields_title" : {
+    "comment" : "Fields row in settings",
+    "de" : "Felder",
+    "en" : "Fields",
+    "ru" : "Поля"
+  },
+  "caller_id_title" : {
+    "comment" : "Caller ID screen title",
+    "de" : "Anrufer-ID",
+    "en" : "Caller ID",
+    "ru" : "Caller ID"
+  },
+  "caller_id_row_title" : {
+    "comment" : "Caller ID row in settings",
+    "de" : "Anrufer-ID",
+    "en" : "Caller ID",
+    "ru" : "Caller ID"
+  },
+  "share_feedback_button" : {
+    "comment" : "Feedback button in settings",
+    "de" : "Feedback senden",
+    "en" : "Share your feedback",
+    "ru" : "Поделиться отзывом"
+  },
+  "feedback_prompt_title" : {
+    "comment" : "Feedback prompt title",
+    "de" : "Feedback senden",
+    "en" : "Share your feedback",
+    "ru" : "Поделиться отзывом"
+  },
+  "feedback_prompt_message" : {
+    "comment" : "Feedback prompt description",
+    "de" : "Haben Sie eine Frage, einen Fehler gefunden oder eine Idee oder einen Vorschlag? Lassen Sie es uns wissen und helfen Sie, Fild für alle zu verbessern.",
+    "en" : "Have a question, found a bug, or have an idea or suggestion? Let us know and help improve Fild for everyone.",
+    "ru" : "Есть вопрос, вы нашли ошибку или у вас есть идея или предложение? Дайте нам знать и помогите улучшить Fild для всех."
+  },
+  "feedback_prompt_action" : {
+    "comment" : "Primary CTA in feedback prompt",
+    "de" : "Feedback senden",
+    "en" : "Share feedback",
+    "ru" : "Отправить отзыв"
+  },
+  "shake_feedback_toggle_title" : {
+    "comment" : "Feedback shake toggle label",
+    "de" : "iPhone schütteln, um Feedback zu senden",
+    "en" : "Shake iPhone to send feedback",
+    "ru" : "Встряхните iPhone, чтобы отправить отзыв"
+  },
+  "shake_feedback_toggle_hint" : {
+    "comment" : "Feedback shake toggle hint",
+    "de" : "Ausschalten, um das Senden von Feedback zu deaktivieren",
+    "en" : "Toggle off to disable",
+    "ru" : "Выключите, чтобы отключить"
+  },
+  "feedback_screen_title" : {
+    "comment" : "Feedback form screen title",
+    "de" : "Feedback senden",
+    "en" : "Share your feedback",
+    "ru" : "Поделиться отзывом"
+  },
+  "cancel_button" : {
+    "comment" : "Generic cancel button",
+    "de" : "Abbrechen",
+    "en" : "Cancel",
+    "ru" : "Отмена"
+  },
+  "send_button" : {
+    "comment" : "Generic send button",
+    "de" : "Senden",
+    "en" : "Send",
+    "ru" : "Отправить"
+  },
+  "feedback_name_field" : {
+    "comment" : "Feedback form label",
+    "de" : "Name",
+    "en" : "Name",
+    "ru" : "Имя"
+  },
+  "feedback_name_placeholder" : {
+    "comment" : "Name placeholder",
+    "de" : "Ihr Name",
+    "en" : "Your name",
+    "ru" : "Ваше имя"
+  },
+  "feedback_email_field" : {
+    "comment" : "Feedback form label",
+    "de" : "E-Mail",
+    "en" : "Email",
+    "ru" : "Электронная почта"
+  },
+  "feedback_email_placeholder" : {
+    "comment" : "Email placeholder",
+    "de" : "ihre.email@example.org",
+    "en" : "your.email@example.org",
+    "ru" : "your.email@example.org"
+  },
+  "feedback_report_field" : {
+    "comment" : "Feedback form label",
+    "de" : "Was möchten Sie teilen? (erforderlich)",
+    "en" : "What would you like to share? (Required)",
+    "ru" : "Что бы вы хотели поделиться? (обязательно)"
+  },
+  "feedback_report_placeholder" : {
+    "comment" : "Report textarea placeholder",
+    "de" : "Stellen Sie eine Frage, melden Sie ein Problem oder teilen Sie eine Idee oder einen Vorschlag",
+    "en" : "Ask a question, report an issue, or share an idea or suggestion",
+    "ru" : "Задайте вопрос, сообщите о проблеме или поделитесь идеей или предложением"
+  },
+  "feedback_include_screenshot_toggle" : {
+    "comment" : "Feedback screenshot toggle",
+    "de" : "Screenshot an Feedback anhängen",
+    "en" : "Include screenshot in feedback",
+    "ru" : "Включить скриншот в отзыв"
+  },
+  "caller_id_instruction_settings" : {
+    "comment" : "Caller ID instruction item",
+    "de" : "Öffnen Sie die iPhone-Einstellungen",
+    "en" : "Go to iPhone Settings",
+    "ru" : "Перейдите в Настройки iPhone"
+  },
+  "caller_id_instruction_phone" : {
+    "comment" : "Caller ID instruction item",
+    "de" : "Wählen Sie \"Telefon\"",
+    "en" : "Select \"Phone\"",
+    "ru" : "Выберите \"Телефон\""
+  },
+  "caller_id_instruction_blocking" : {
+    "comment" : "Caller ID instruction item",
+    "de" : "Tippen Sie dann auf \"Anrufblockierung & Kennung\"",
+    "en" : "Then tap \"Call Blocking & Identification\"",
+    "ru" : "Затем нажмите \"Блокировка вызовов и идентификация\""
+  },
+  "caller_id_instruction_toggle" : {
+    "comment" : "Caller ID instruction item",
+    "de" : "Schalten Sie den Schalter neben dem App-Symbol um",
+    "en" : "Switch the toggle next to the app icon",
+    "ru" : "Переключите переключатель рядом с иконкой приложения"
+  },
+  "caller_id_status_on" : {
+    "comment" : "Caller ID status header",
+    "de" : "Die Anrufer-ID ist aktiviert. Um sie auszuschalten, gehen Sie zu den iPhone-Einstellungen",
+    "en" : "Caller ID is on, to turn it off go to iPhone Settings",
+    "ru" : "Caller ID включён. Чтобы отключить его, откройте Настройки iPhone"
+  },
+  "caller_id_status_off" : {
+    "comment" : "Caller ID status header",
+    "de" : "Es ist ganz einfach, die Anrufer-ID zu aktivieren – folgen Sie einfach diesen Schritten:",
+    "en" : "It is very easy to turn Caller ID on, just follow these steps:",
+    "ru" : "Включить Caller ID очень просто — просто выполните следующие шаги:"
+  },
+  "caller_id_open_settings_button" : {
+    "comment" : "Caller ID CTA button",
+    "de" : "Zu den iPhone-Einstellungen",
+    "en" : "Go to iPhone settings",
+    "ru" : "Перейти к настройкам iPhone"
+  },
+  "caller_id_footer_text" : {
+    "comment" : "Caller ID footer description",
+    "de" : "Schalten Sie die Anrufer-ID in den iPhone-Einstellungen ein, damit die App Anruferkennungen anzeigen kann. Die App hat keinen Zugriff auf Informationen über eingehende Anrufe auf Ihrem Gerät.",
+    "en" : "Turn on Caller ID in iPhone Settings to show caller identification from the app. The app has no access to information about incoming calls on your device.",
+    "ru" : "Включите Caller ID в Настройках iPhone, чтобы приложение могло показывать идентификацию вызывающего абонента. Приложение не имеет доступа к информации о входящих вызовах на вашем устройстве."
+  },
+  "settings_caller_id_on" : {
+    "comment" : "Caller ID enabled state in settings",
+    "de" : "Ein",
+    "en" : "On",
+    "ru" : "Вкл"
+  },
+  "settings_caller_id_off" : {
+    "comment" : "Caller ID disabled state in settings",
+    "de" : "Aus",
+    "en" : "Off",
+    "ru" : "Выкл"
+  }
+}

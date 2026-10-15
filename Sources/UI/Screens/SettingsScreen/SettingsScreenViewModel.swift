@@ -7,7 +7,7 @@ final class SettingsScreenViewModel: BaseViewModel {
     let appVersion: String
     @Published var isCallerIDEnabled = false
     private let analytics: AnalyticsManagerProtocol
-    var callerIDStatusTitle: String { isCallerIDEnabled ? "On" : "Off" }
+    var callerIDStatusTitle: String { isCallerIDEnabled ? String(localized: "settings_caller_id_on") : String(localized: "settings_caller_id_off") }
 
     init(analytics: AnalyticsManagerProtocol) {
         self.analytics = analytics

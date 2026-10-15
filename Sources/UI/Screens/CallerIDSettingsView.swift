@@ -12,16 +12,16 @@ struct CallerIDSettingsView: View {
     }
 
     private let instructions = [
-        Instruction(id: "settings", systemImage: "gearshape.fill", text: "Go to iPhone Settings"),
-        Instruction(id: "phone", systemImage: "phone.fill", text: "Select \"Phone\""),
-        Instruction(id: "blocking", systemImage: "chevron.right", text: "Then tap \"Call Blocking & Identification\""),
-        Instruction(id: "toggle", systemImage: "switch.2", text: "Switch the toggle next to the app icon"),
+        Instruction(id: "settings", systemImage: "gearshape.fill", text: String(localized: "caller_id_instruction_settings")),
+        Instruction(id: "phone", systemImage: "phone.fill", text: String(localized: "caller_id_instruction_phone")),
+        Instruction(id: "blocking", systemImage: "chevron.right", text: String(localized: "caller_id_instruction_blocking")),
+        Instruction(id: "toggle", systemImage: "switch.2", text: String(localized: "caller_id_instruction_toggle")),
     ]
 
     private var sectionHeaderTitle: String {
         isCallerIDEnabled
-            ? "Caller ID is on, to turn it off go to iPhone Settings"
-            : "It is very easy to turn Caller ID on, just follow these steps:"
+            ? String(localized: "caller_id_status_on")
+            : String(localized: "caller_id_status_off")
     }
 
     var body: some View {
@@ -41,13 +41,13 @@ struct CallerIDSettingsView: View {
             }
 
             Section {
-                Button("Go to iPhone settings", action: openCallBlockingSettings)
+                Button(String(localized: "caller_id_open_settings_button"), action: openCallBlockingSettings)
                     .frame(maxWidth: .infinity, alignment: .center)
             } footer: {
-                Text("Turn on Caller ID in iPhone Settings to show caller identification from the app. The app has no access to information about incoming calls on your device.")
+                Text(String(localized: "caller_id_footer_text"))
             }
         }
-        .navigationTitle("Caller ID")
+        .navigationTitle(String(localized: "caller_id_title"))
         .task {
             await updateCallerIDStatus()
         }
