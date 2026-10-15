@@ -111,16 +111,16 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 }
             }
         )
-        .onAppear {
-            hasPasteboardContent = UIPasteboard.general.contains(pasteboardTypes: supportedUTTypes.map(\.identifier))
-        }
         .errorAlert(error: $error)
         .notesSearchable(config: config, contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
             analytics.track(ImportTracking.Event.startByImportFromSearch)
             isSearchPresented = true
         })
-        .onAppear { analytics.track(NoteTracking.Screen.notesList) }
+        .onAppear {
+            analytics.track(NoteTracking.Screen.notesList)
+            checkPasteboardContent()
+        }
         .sheet(isPresented: $displayHelp) {
             HelpScreen()
         }
@@ -137,6 +137,20 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             analytics.track(ImportTracking.Event.startByImportFromPasteboard)
             importFromPasteboard()
         }
+        .onReceive(
+            NotificationCenter.default.publisher(for: UIPasteboard.changedNotification)
+        ) { _ in
+            checkPasteboardContent()
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: UIScene.willEnterForegroundNotification)
+        ) { _ in
+            checkPasteboardContent()
+        }
+    }
+
+    private func checkPasteboardContent() {
+        hasPasteboardContent = UIPasteboard.general.contains(pasteboardTypes: supportedUTTypes.map(\.identifier))
     }
 
     private func makeAddButton() -> some View {
