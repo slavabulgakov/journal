@@ -16,14 +16,14 @@ struct SettingsScreen: View {
             Section {
                 Button(action: coordinator.showCustomFieldDefinitions) {
                     HStack {
-                        Text("fields_title")
+                        Text(String(localized: "fields_title"))
                         Spacer()
                         RowChevronRight()
                     }
                 }
                 Button(action: coordinator.showCallerIDSettings) {
                     HStack {
-                        Text("caller_id_row_title")
+                        Text(String(localized: "caller_id_row_title"))
                         Spacer()
                         Text(viewModel.callerIDStatusTitle)
                             .foregroundStyle(.secondary)
@@ -39,7 +39,7 @@ struct SettingsScreen: View {
             Section {
                 Group {
                     HelpButton(displayHelp: $displayHelp)
-                    Button("share_feedback_button", systemImage: "person.bubble") {
+                    Button(String(localized: "share_feedback_button"), systemImage: "person.bubble") {
                         NotificationCenter.default.post(
                             name: .feedbackHasActivated,
                             object: nil,
@@ -49,13 +49,13 @@ struct SettingsScreen: View {
                 }
                 .foregroundStyle(Color(.label))
             } header: {
-                Text("about_section_title")
+                Text(String(localized: "about_section_title"))
             } footer: {
                 Text(String(format: String(localized: "app_version_format"), viewModel.appVersion))
             }
         }
         .onAppear(perform: viewModel.trackSeenEvent)
-        .navigationTitle("settings_navigation_title")
+        .navigationTitle(String(localized: "settings_navigation_title"))
         .task {
             await viewModel.updateCallerIDStatus()
         }

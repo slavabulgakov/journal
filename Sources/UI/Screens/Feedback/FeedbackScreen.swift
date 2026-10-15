@@ -55,7 +55,7 @@ struct FeedbackScreen: View {
                             .frame(minHeight: 100)
                             .overlay(alignment: .topLeading) {
                                 if report.isEmpty {
-                                    Text("feedback_report_placeholder")
+                                    Text(String(localized: "feedback_report_placeholder"))
                                         .offset(x: 7, y: 7)
                                         .foregroundColor(Color(.systemGray2))
                                         .allowsHitTesting(false)
@@ -78,20 +78,20 @@ struct FeedbackScreen: View {
                     if showShakeToFeedbackToggle {
                         Divider()
                         Toggle(isOn: $isShakeToFeedbackEnabled) {
-                            Text("shake_feedback_toggle_title")
-                            Text("shake_feedback_toggle_hint")
+                            Text(String(localized: "shake_feedback_toggle_title"))
+                            Text(String(localized: "shake_feedback_toggle_hint"))
                         }
                     }
                 }
                 .padding()
             }
-            .navigationTitle("feedback_screen_title")
+            .navigationTitle(String(localized: "feedback_screen_title"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("cancel_button", systemImage: "xmark", action: { dismiss() })
+                    Button(String(localized: "cancel_button"), systemImage: "xmark", action: { dismiss() })
                 }
                 ToolbarItem(placement: .automatic) {
-                    Button("send_button", action: { send() })
+                    Button(String(localized: "send_button"), action: { send() })
                         .buttonStyle(.borderedProminent)
                         .disabled(report.isEmpty)
                 }
