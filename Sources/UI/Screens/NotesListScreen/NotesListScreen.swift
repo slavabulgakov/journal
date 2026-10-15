@@ -103,7 +103,6 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             allowedContentTypes: [.item],
             allowsMultipleSelection: true,
             onCompletion: { result in
-                analytics.track(ImportTracking.Event.fromFilesStarted)
                 switch result {
                 case .success(let urls):
                     coordinator.showImportContentView(PrefilledExternalContent([.fileURL: urls.map(ExternalContentItem.fileURL)]), in: content.folder)
@@ -118,7 +117,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         .errorAlert(error: $error)
         .notesSearchable(config: config, contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
-            analytics.track(ImportTracking.Event.fromSearchStarted)
+            analytics.track(ImportTracking.Event.startByImportFromSearch)
             isSearchPresented = true
         })
         .onAppear { analytics.track(NoteTracking.Screen.notesList) }
@@ -129,13 +128,13 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         .onReceive(
             NotificationCenter.default.publisher(for: .importPhotoFromCameraActivated)
         ) { _ in
-            analytics.track(ImportTracking.Event.fromCameraStarted)
+            analytics.track(ImportTracking.Event.startByImportFromCamera)
             cameraIsShown = true
         }
         .onReceive(
             NotificationCenter.default.publisher(for: .importFromPasteboardActivated)
         ) { _ in
-            analytics.track(ImportTracking.Event.fromPasteboardStarted)
+            analytics.track(ImportTracking.Event.startByImportFromPasteboard)
             importFromPasteboard()
         }
     }
@@ -169,8 +168,12 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     private func makeImportMenu() -> some View {
         Menu {
             Section {
-                Button("Files", action: { filesPickerIsShown = true })
+                Button("Files", action: {
+                    analytics.track(ImportTracking.Event.fromFiles)
+                    filesPickerIsShown = true
+                })
                 Button("Photos", action: {
+                    analytics.track(ImportTracking.Event.fromPhotos)
                     Task {
                         if await requestGalleryAuthorizationIfNeeded() {
                             photoPickerIsShown.toggle()
@@ -181,16 +184,19 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 })
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button("From camera") {
-                        analytics.track(ImportTracking.Event.fromCameraStarted)
+                        analytics.track(ImportTracking.Event.fromCamera)
                         cameraIsShown = true
                     }
                 }
                 Button("From text", action: {
-                    analytics.track(ImportTracking.Event.fromTextStarted)
+                    analytics.track(ImportTracking.Event.fromText)
                     coordinator.showImportContentView(EmptyExternalContent(), in: content.folder)
                 })
                 if hasPasteboardContent {
-                    Button("From pasteboard", action: importFromPasteboard)
+                    Button("From pasteboard", action: {
+                        analytics.track(ImportTracking.Event.fromPasteboard)
+                        importFromPasteboard()
+                    })
                 }
             }
         } label: {
@@ -216,7 +222,6 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             }
         }
         if !externalContentItems.isEmpty {
-            analytics.track(ImportTracking.Event.fromPasteboardStarted)
             coordinator.showImportContentView(PrefilledExternalContent(externalContentItems), in: content.folder)
         }
     }

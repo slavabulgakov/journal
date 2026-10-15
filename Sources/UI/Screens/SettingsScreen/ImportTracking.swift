@@ -5,12 +5,15 @@ struct ImportTracking {
     }
 
     enum Event {
-        static var fromTextStarted: some TrackingEvent { ActionEvent(name: "import_from_text_started", properties: nil) }
-        static var fromPasteboardStarted: some TrackingEvent { ActionEvent(name: "import_from_pasteboard_started", properties: nil) }
-        static var fromSearchStarted: some TrackingEvent { ActionEvent(name: "import_from_search_started", properties: nil) }
-        static var fromCameraStarted: some TrackingEvent { ActionEvent(name: "import_from_camera_started", properties: nil) }
-        static var fromFilesStarted: some TrackingEvent { ActionEvent(name: "import_from_files_started", properties: nil) }
-        static var fildStarted: some TrackingEvent { ActionEvent(name: "import_fild_started", properties: nil) }
+        static var fromText: some TrackingEvent { ActionEvent(name: "import_from_text", properties: nil) }
+        static var startByImportFromPasteboard: some TrackingEvent { ActionEvent(name: "start_app_by_import_from_pasteboard", properties: nil) }
+        static var fromPasteboard: some TrackingEvent { ActionEvent(name: "import_from_pasteboard", properties: nil) }
+        static var startByImportFromSearch: some TrackingEvent { ActionEvent(name: "start_app_by_import_from_search", properties: nil) }
+        static var startByImportFromCamera: some TrackingEvent { ActionEvent(name: "start_app_by_import_from_camera", properties: nil) }
+        static var fromCamera: some TrackingEvent { ActionEvent(name: "import_from_camera", properties: nil) }
+        static var fromFiles: some TrackingEvent { ActionEvent(name: "import_from_files", properties: nil) }
+        static var fromPhotos: some TrackingEvent { ActionEvent(name: "import_from_photos", properties: nil) }
+        static var fromFild: some TrackingEvent { ActionEvent(name: "import_fild", properties: nil) }
         static var saved: some TrackingEvent { ActionEvent(name: "import_saved", properties: nil) }
         static var cancelled: some TrackingEvent { ActionEvent(name: "import_cancelled", properties: nil) }
     }

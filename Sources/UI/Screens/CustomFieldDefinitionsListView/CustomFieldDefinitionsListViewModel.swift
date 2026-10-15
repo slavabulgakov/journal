@@ -53,7 +53,7 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
     }
 
     func showImportFildView(_ result: Result<[URL], any Error>) {
-        analytics.track(ImportTracking.Event.fildStarted)
+        analytics.track(ImportTracking.Event.fromFild)
         switch result {
         case .success(let urls):
             let url = urls.first
