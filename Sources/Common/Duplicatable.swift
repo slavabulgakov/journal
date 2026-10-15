@@ -3,6 +3,7 @@ import CoreData
 protocol Duplicatable: NSManagedObject {
     var id: UUID { get }
     var created: Date { get }
+    // periphery:ignore
     var deduplicated: Date? { get }
     // periphery:ignore
     var permanentlyDeleted: Date? { get }

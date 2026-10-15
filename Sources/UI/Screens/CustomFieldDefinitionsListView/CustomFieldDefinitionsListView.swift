@@ -5,6 +5,8 @@ struct CustomFieldDefinitionsListView: View {
     @ObservedObject var viewModel: CustomFieldDefinitionsListViewModel
     @ObservedObject var syncMonitor: SyncMonitor
     @StateObject var entityCountMonitor: EntityCountMonitor<CustomFieldDefinition>
+    @State private var filesPickerIsShown = false
+
     private var showDeleteAlert: Binding<Bool> {
         Binding(
             get: { customFieldDefinitionToDelete != nil },
@@ -42,7 +44,10 @@ struct CustomFieldDefinitionsListView: View {
                 Button("Add", systemImage: "plus", action: viewModel.add)
             }
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Import", systemImage: "square.and.arrow.down", action: viewModel.showGallery)
+                Button("Import", systemImage: "square.and.arrow.down", action: { filesPickerIsShown = true })
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Gallery", systemImage: "square.grid.2x2", action: viewModel.showGallery)
             }
         })
         .navigationTitle("Fields", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
@@ -55,5 +60,12 @@ struct CustomFieldDefinitionsListView: View {
         } message: { _ in
             Text("Once deleted, this custom field definition cannot be restored.")
         }
+        .fileImporter(
+            isPresented: $filesPickerIsShown,
+            allowedContentTypes: [.fild],
+            allowsMultipleSelection: false,
+            onCompletion: { result in
+                viewModel.showImportFildView(result)
+            })
     }
 }

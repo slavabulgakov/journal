@@ -51,4 +51,21 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
     func showGallery() {
         coordinator.showCustomFieldDefinitionsGallery()
     }
+
+    func showImportFildView(_ result: Result<[URL], any Error>) {
+        analytics.track(ImportTracking.Event.fromFild)
+        switch result {
+        case .success(let urls):
+            let url = urls.first
+            if let url,
+               let uti = try? url.secure.resourceValues(forKeys: [.contentTypeKey]).contentType,
+               uti.conforms(to: .fild) {
+                coordinator.showImportContentView(PrefilledExternalContent([.fild: .fileURL(url)]))
+            } else {
+                error = JournalError.unexpected()
+            }
+        case .failure(let failure):
+            error = failure
+        }
+    }
 }

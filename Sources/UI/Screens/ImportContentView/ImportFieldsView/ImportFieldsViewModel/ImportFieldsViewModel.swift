@@ -41,6 +41,7 @@ final class ImportFieldsViewModel: BaseViewModel {
 
     init(
         coordinator: ImportFieldsViewCoordinatorProtocol,
+        folder: EntityID<Folder>? = nil,
         entityListenersManager: EntityListenersManager,
         contextProvider: ContextProvider,
         analytics: AnalyticsManagerProtocol,
@@ -51,6 +52,9 @@ final class ImportFieldsViewModel: BaseViewModel {
         self.analytics = analytics
         self.premiumSubscriptionManager = premiumSubscriptionManager
         super.init()
+        if let folder {
+            pickedNote = .newNoteIn(folder)
+        }
         cancellable = entityListenersManager.add(listener: self)
     }
 

@@ -104,34 +104,27 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             log(.unexpected())
             return false
         }
+        coordinator.navigateToAllNotesScreen()
         switch item {
         case .pasteboard:
-            Task {
-                await Task.yield()
-                NotificationCenter.default.post(name: .importFromPasteboardActivated, object: nil)
-            }
+            postNotificationAfterDelay(with: .importFromPasteboardActivated)
         case .camera:
-            coordinator.navigateToSettingsScreen()
-            Task {
-                do {
-                    try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
-                } catch {
-                    return
-                }
-                NotificationCenter.default.post(name: .importPhotoFromCameraActivated, object: nil)
-            }
+            postNotificationAfterDelay(with: .importPhotoFromCameraActivated)
         case .search:
-            coordinator.navigateToAllNotesScreen()
-            Task {
-                do {
-                    try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
-                } catch {
-                    return
-                }
-                NotificationCenter.default.post(name: .searchActivated, object: nil)
-            }
+            postNotificationAfterDelay(with: .searchActivated)
         }
         return true
+    }
+
+    private func postNotificationAfterDelay(with notificationName: NSNotification.Name) {
+        Task {
+            do {
+                try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
+            } catch {
+                return
+            }
+            NotificationCenter.default.post(name: notificationName, object: nil)
+        }
     }
 
 #if DEBUG

@@ -4,7 +4,7 @@ import SwiftUI
 @MainActor
 final class SettingsTabCoordinator {
     lazy var viewController: UIViewController = { @MainActor in
-        let viewModel = serviceLocator.make(factory: SettingsScreenViewModel.init, parameters: self)
+        let viewModel = serviceLocator.make(factory: SettingsScreenViewModel.init)
         let settings = serviceLocator.make(factory: SettingsTabNavigationStack.init, parameters: navigationState, self, viewModel)
         let vc = UIHostingController(rootView: settings)
         vc.tabBarItem = UITabBarItem(title: "Settings", image: UIImage(systemName: "gear"), tag: 2)
@@ -18,11 +18,6 @@ final class SettingsTabCoordinator {
 
     init(serviceLocator: ServiceLocator) {
         self.serviceLocator = serviceLocator
-    }
-
-    func navigateToStartScreen() {
-        viewController.dismiss(animated: false)
-        navigationState.reset(to: [])
     }
 }
 

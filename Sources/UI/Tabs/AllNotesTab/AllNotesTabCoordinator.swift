@@ -110,6 +110,23 @@ extension AllNotesTabCoordinator: TrashViewCoordinator, NotesListScreenCoordinat
         coordinator.start()
     }
 
+    func showImportContentView(_ externalContent: any ExternalContent, in folder: EntityID<Folder>?) {
+        let serviceLocator = serviceLocator.newScope { sm in
+            sm.register(service: externalContent as ExternalContent)
+            if let folder {
+                sm.register(service: folder)
+            }
+        }
+        var coordinator: ImportContentViewCoordinator!
+        let onFinish: () -> Void = { [weak self] in
+            self?.childCoordinators.removeAll(where: { $0 === coordinator })
+            coordinator = nil
+        }
+        coordinator = serviceLocator.make(factory: ImportContentViewCoordinator.init, parameters: viewController, onFinish)
+        childCoordinators.append(coordinator)
+        coordinator.start()
+    }
+
     func showPremiumLimitWarning(maxNotesCount: Int, activeNotesCount: Int, onFinish: @escaping (Bool) -> Void) {
         var coordinator: PremiumLimitWarningCoordinator!
         coordinator = serviceLocator.make(factory: PremiumLimitWarningCoordinator.init, parameters: viewController)
