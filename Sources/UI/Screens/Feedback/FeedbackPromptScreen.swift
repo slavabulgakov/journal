@@ -20,7 +20,7 @@ struct FeedbackPromptScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 30) {
-            Text(String(localized: "feedback_prompt_title"))
+            Text(String(localized: .feedbackPromptTitle))
                 .font(.title)
                 .padding(.top, 30)
                 .onTapGesture(count: count) {
