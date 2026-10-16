@@ -1857,6 +1857,7 @@
 				en,
 				Base,
 				ru,
+				de,
 			);
 			mainGroup = 7692D2F5293D33D6003FCC13;
 			packageReferences = (
