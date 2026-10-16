@@ -25,8 +25,8 @@ struct FeedbackScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading) {
-                    makeFieldHeader("feedback_name_field")
-                    TextField(String(localized: "feedback_name_placeholder"), text: $name)
+                    makeFieldHeader(.feedbackNameField)
+                    TextField(String(localized: .feedbackNamePlaceholder), text: $name)
                         .textInputAutocapitalization(.words)
                         .disableAutocorrection(true)
                         .padding()
@@ -35,8 +35,8 @@ struct FeedbackScreen: View {
                         .focused($focusedField, equals: .name)
                         .submitLabel(.next)
                         .onSubmit { focusedField = .email }
-                    makeFieldHeader("feedback_email_field")
-                    TextField("", text: $email, prompt: Text(verbatim: String(localized: "feedback_email_placeholder")))
+                    makeFieldHeader(.feedbackEmailField)
+                    TextField("", text: $email, prompt: Text(verbatim: String(localized: .feedbackEmailPlaceholder)))
                         .disableAutocorrection(true)
                         .textInputAutocapitalization(.never)
                         .keyboardType(.emailAddress)
@@ -46,7 +46,7 @@ struct FeedbackScreen: View {
                         .focused($focusedField, equals: .email)
                         .submitLabel(.next)
                         .onSubmit { focusedField = .report }
-                    makeFieldHeader("feedback_report_field")
+                    makeFieldHeader(.feedbackReportField)
                     VStack(alignment: .trailing) {
                         TextEditor(text: $report)
                             .focused($focusedField, equals: .report)
@@ -55,7 +55,7 @@ struct FeedbackScreen: View {
                             .frame(minHeight: 100)
                             .overlay(alignment: .topLeading) {
                                 if report.isEmpty {
-                                    Text(String(localized: "feedback_report_placeholder"))
+                                    Text(String(localized: .feedbackReportPlaceholder))
                                         .offset(x: 7, y: 7)
                                         .foregroundColor(Color(.systemGray2))
                                         .allowsHitTesting(false)
@@ -67,7 +67,7 @@ struct FeedbackScreen: View {
                     .padding(8)
                     .roundedGrayBackground()
                     Divider()
-                    Toggle(String(localized: "feedback_include_screenshot_toggle"), isOn: $takeScreenshot)
+                    Toggle(String(localized: .feedbackIncludeScreenshotToggle), isOn: $takeScreenshot)
                     if takeScreenshot {
                         Image(uiImage: screenshot)
                             .resizable()
@@ -78,20 +78,20 @@ struct FeedbackScreen: View {
                     if showShakeToFeedbackToggle {
                         Divider()
                         Toggle(isOn: $isShakeToFeedbackEnabled) {
-                            Text(String(localized: "shake_feedback_toggle_title"))
-                            Text(String(localized: "shake_feedback_toggle_hint"))
+                            Text(String(localized: .shakeFeedbackToggleTitle))
+                            Text(String(localized: .shakeFeedbackToggleHint))
                         }
                     }
                 }
                 .padding()
             }
-            .navigationTitle(String(localized: "feedback_screen_title"))
+            .navigationTitle(String(localized: .feedbackScreenTitle))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "cancel_button"), systemImage: "xmark", action: { dismiss() })
+                    Button(String(localized: .cancelButton), systemImage: "xmark", action: { dismiss() })
                 }
                 ToolbarItem(placement: .automatic) {
-                    Button(String(localized: "send_button"), action: { send() })
+                    Button(String(localized: .sendButton), action: { send() })
                         .buttonStyle(.borderedProminent)
                         .disabled(report.isEmpty)
                 }
@@ -102,8 +102,8 @@ struct FeedbackScreen: View {
         }
     }
 
-    private func makeFieldHeader(_ text: LocalizedStringKey) -> some View {
-        Text(text).font(.headline)
+    private func makeFieldHeader(_ text: LocalizedStringResource) -> some View {
+        Text(String(localized: text)).font(.headline)
     }
 
     private func limitText(_ upper: Int) {

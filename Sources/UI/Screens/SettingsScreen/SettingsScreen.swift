@@ -16,14 +16,14 @@ struct SettingsScreen: View {
             Section {
                 Button(action: coordinator.showCustomFieldDefinitions) {
                     HStack {
-                        Text(String(localized: "fields_title"))
+                        Text(String(localized: .fieldsTitle))
                         Spacer()
                         RowChevronRight()
                     }
                 }
                 Button(action: coordinator.showCallerIDSettings) {
                     HStack {
-                        Text(String(localized: "caller_id_row_title"))
+                        Text(String(localized: .callerIdRowTitle))
                         Spacer()
                         Text(viewModel.callerIDStatusTitle)
                             .foregroundStyle(.secondary)
@@ -39,7 +39,7 @@ struct SettingsScreen: View {
             Section {
                 Group {
                     HelpButton(displayHelp: $displayHelp)
-                    Button(String(localized: "share_feedback_button"), systemImage: "person.bubble") {
+                    Button(String(localized: .shareFeedbackButton), systemImage: "person.bubble") {
                         NotificationCenter.default.post(
                             name: .feedbackHasActivated,
                             object: nil,
@@ -49,13 +49,13 @@ struct SettingsScreen: View {
                 }
                 .foregroundStyle(Color(.label))
             } header: {
-                Text(String(localized: "about_section_title"))
+                Text(String(localized: .aboutSectionTitle))
             } footer: {
-                Text(String(format: String(localized: "app_version_format"), viewModel.appVersion))
+                Text(String(format: String(localized: .appVersionFormat), viewModel.appVersion))
             }
         }
         .onAppear(perform: viewModel.trackSeenEvent)
-        .navigationTitle(String(localized: "settings_navigation_title"))
+        .navigationTitle(String(localized: .settingsNavigationTitle))
         .task {
             await viewModel.updateCallerIDStatus()
         }

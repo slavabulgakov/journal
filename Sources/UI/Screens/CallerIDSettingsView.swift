@@ -12,16 +12,16 @@ struct CallerIDSettingsView: View {
     }
 
     private let instructions = [
-        Instruction(id: "settings", systemImage: "gearshape.fill", text: String(localized: "caller_id_instruction_settings")),
-        Instruction(id: "phone", systemImage: "phone.fill", text: String(localized: "caller_id_instruction_phone")),
-        Instruction(id: "blocking", systemImage: "chevron.right", text: String(localized: "caller_id_instruction_blocking")),
-        Instruction(id: "toggle", systemImage: "switch.2", text: String(localized: "caller_id_instruction_toggle")),
+        Instruction(id: "settings", systemImage: "gearshape.fill", text: String(localized: .callerIdInstructionSettings)),
+        Instruction(id: "phone", systemImage: "phone.fill", text: String(localized: .callerIdInstructionPhone)),
+        Instruction(id: "blocking", systemImage: "chevron.right", text: String(localized: .callerIdInstructionBlocking)),
+        Instruction(id: "toggle", systemImage: "switch.2", text: String(localized: .callerIdInstructionToggle)),
     ]
 
     private var sectionHeaderTitle: String {
         isCallerIDEnabled
-            ? String(localized: "caller_id_status_on")
-            : String(localized: "caller_id_status_off")
+            ? String(localized: .callerIdStatusOn)
+            : String(localized: .callerIdStatusOff)
     }
 
     var body: some View {
@@ -41,13 +41,13 @@ struct CallerIDSettingsView: View {
             }
 
             Section {
-                Button(String(localized: "caller_id_open_settings_button"), action: openCallBlockingSettings)
+                Button(String(localized: .callerIdOpenSettingsButton), action: openCallBlockingSettings)
                     .frame(maxWidth: .infinity, alignment: .center)
             } footer: {
-                Text(String(localized: "caller_id_footer_text"))
+                Text(String(localized: .callerIdFooterText))
             }
         }
-        .navigationTitle(String(localized: "caller_id_title"))
+        .navigationTitle(String(localized: .callerIdTitle))
         .task {
             await updateCallerIDStatus()
         }

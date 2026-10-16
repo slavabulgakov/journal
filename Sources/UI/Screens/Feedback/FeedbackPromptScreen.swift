@@ -27,13 +27,13 @@ struct FeedbackPromptScreen: View {
                     nextScreen = .debugPanel
                     dismiss()
                 }
-            Text(String(localized: "feedback_prompt_message"))
+            Text(String(localized: .feedbackPromptMessage))
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: {
                 nextScreen = .feedback
                 dismiss()
             }) {
-                Text(String(localized: "feedback_prompt_action"))
+                Text(String(localized: .feedbackPromptAction))
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 25)
                     .padding(.vertical, 8)
@@ -41,8 +41,8 @@ struct FeedbackPromptScreen: View {
             .buttonStyle(.borderedProminent)
             Divider()
             Toggle(isOn: $isShakeToFeedbackEnabled) {
-                Text(String(localized: "shake_feedback_toggle_title"))
-                Text(String(localized: "shake_feedback_toggle_hint"))
+                Text(String(localized: .shakeFeedbackToggleTitle))
+                Text(String(localized: .shakeFeedbackToggleHint))
             }
         }
         .padding(30)
