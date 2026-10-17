@@ -31,7 +31,7 @@ struct FolderPickerView: View {
                     coordinator.dismissAndReturn(.folder(folder))
                 }
             },
-            .makeFolderHeader(id: "notes", title: "Notes") {
+            .makeFolderHeader(id: "notes", title: String(localized: .notes)) {
                 coordinator.dismissAndReturn(.notesFolder)
             }
         ]

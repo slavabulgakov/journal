@@ -70,7 +70,7 @@ final class SearchNotesModifierModel<Config: SearchNotesConfig>: ObservableObjec
 
     func folderTitle(for note: Note) -> String? {
         guard isAllNotesFolder else { return nil }
-        return note.folder?.title ?? "Notes"
+        return note.folder?.title ?? String(localized: .notes) 
     }
 
     deinit {

@@ -15,7 +15,7 @@ struct TrashListItemView: ListItemView {
         NoteRowView(
             title: title,
             subtitle: subtitle,
-            folder: "\(folder, default: "Notes")"
+            folder: "\(folder, default: String(localized: .notes))"
         )
     }
 }
