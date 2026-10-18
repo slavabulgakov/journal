@@ -7,7 +7,7 @@ final class RecentActionsTabCoordinator: RecentActionsScreenCoordinator {
         let viewModel = serviceLocator.make(factory: RecentActionsViewModel.init, parameters: self)
         let actions = RecentActionsTabNavigationView(viewModel: viewModel, serviceLocator: serviceLocator)
         let vc = UIHostingController(rootView: actions)
-        vc.tabBarItem = UITabBarItem(title: "Actions", image: UIImage(systemName: "clock.fill"), tag: 0)
+        vc.tabBarItem = UITabBarItem(title: String(localized: "Actions"), image: UIImage(systemName: "clock.fill"), tag: 0)
         return vc
     }()
     

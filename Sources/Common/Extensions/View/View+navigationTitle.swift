@@ -2,18 +2,23 @@ import SwiftUI
 
 extension View {
     @ViewBuilder
-    func navigationTitle(_ title: String, isSyncing: Bool, count: Int?) -> some View {
-        modifier(NavigationTitleSyncCountState(title: title, isSyncing: isSyncing, count: count))
+    func navigationTitle(verbatim title: String, isSyncing: Bool, count: Int?) -> some View {
+        modifier(NavigationTitleSyncCountState(title: Text(verbatim: title), isSyncing: isSyncing, count: count))
     }
 
     @ViewBuilder
-    func navigationTitle(_ title: String, isSyncing: Bool) -> some View {
-        modifier(NavigationTitleAndSyncState(title: title, isSyncing: isSyncing))
+    func navigationTitle(_ title: LocalizedStringKey, isSyncing: Bool, count: Int?) -> some View {
+        modifier(NavigationTitleSyncCountState(title: Text(title), isSyncing: isSyncing, count: count))
+    }
+
+    @ViewBuilder
+    func navigationTitle(_ titleKey: LocalizedStringKey, isSyncing: Bool) -> some View {
+        modifier(NavigationTitleAndSyncState(title: Text(titleKey), isSyncing: isSyncing))
     }
 }
 
 private struct NavigationTitleSyncCountState: ViewModifier {
-    var title: String
+    var title: Text
     var isSyncing: Bool
     var count: Int?
     var stateString: String {
@@ -32,7 +37,7 @@ private struct NavigationTitleSyncCountState: ViewModifier {
 }
 
 private struct NavigationTitleAndSyncState: ViewModifier {
-    var title: String
+    var title: Text
     var isSyncing: Bool
 
     func body(content: Content) -> some View {
