@@ -16,7 +16,7 @@ struct FolderSettingsView: View {
                 }
             }
         }
-        .navigationTitle("FolderView")
+        .navigationTitle("New Folder")
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Save", action: { viewModel.save() })
