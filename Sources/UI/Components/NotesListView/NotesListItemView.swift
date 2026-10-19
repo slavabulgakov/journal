@@ -16,7 +16,7 @@ struct NotesListItemView: ListItemView {
         NoteRowView(
             title: title,
             subtitle: subtitle,
-            folder: isAllNotesFolder ? "\(folder, default: String(localized: .notes))" : nil
+            folder: isAllNotesFolder ? "\(folder, default: String(localized: "Notes"))" : nil
         )
     }
 }

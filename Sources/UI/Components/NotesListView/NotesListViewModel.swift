@@ -57,7 +57,7 @@ final class NotesListViewModel: BaseViewModel, EntityListener {
             title = String(localized: .allNotes)
             entity = nil
         case .notes:
-            title = String(localized: .notes)
+            title = String(localized: "Notes")
             entity = nil
         }
     }
