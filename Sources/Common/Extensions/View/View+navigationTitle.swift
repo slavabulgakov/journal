@@ -21,15 +21,20 @@ private struct NavigationTitleSyncCountState: ViewModifier {
     var title: Text
     var isSyncing: Bool
     var count: Int?
-    var stateString: String {
-        isSyncing ? " (Syncing...)" : ""
+    private var subtitle: LocalizedStringKey {
+        switch (count, isSyncing) {
+        case let (count?, false): "\(count) notes"
+        case let (count?, true):  "\(count) notes (Syncing...)"
+        case (nil, false): "— notes"
+        case (nil, true): "— notes (Syncing...)"
+        }
     }
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
                 .navigationTitle(title)
-                .navigationSubtitle("\(count, default: "—") items\(stateString)")
+                .navigationSubtitle(subtitle)
         } else {
             content.navigationTitle(title)
         }
