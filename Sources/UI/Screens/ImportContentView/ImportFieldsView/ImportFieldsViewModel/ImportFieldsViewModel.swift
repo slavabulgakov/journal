@@ -8,9 +8,9 @@ final class ImportFieldsViewModel: BaseViewModel {
     @Published var openInApp = false
 
     let viewContext: NSManagedObjectContext
-    var saveButtonTitle: String { openInApp ? "Open in App" : "Save" }
-    var notePickerButtonFooterText: String {
-        let text = "The selected fields will be saved"
+    var saveButtonTitle: LocalizedStringResource { openInApp ? "Open in App" : "Save" }
+    var notePickerButtonFooterText: LocalizedStringResource {
+        let text: LocalizedStringResource = "The selected fields will be saved"
         switch pickedNote {
         case .note(let note):
             let note = note.object(from: viewContext)

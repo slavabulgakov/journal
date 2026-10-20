@@ -28,7 +28,7 @@ struct ImportFieldsView: View {
                 })
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: {
+                Button("Cancel", systemImage: "xmark", action: {
                     extractFieldsViewModel.cancel()
                     viewModel.cancel()
                 })

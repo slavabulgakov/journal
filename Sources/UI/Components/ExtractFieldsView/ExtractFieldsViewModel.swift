@@ -10,7 +10,7 @@ final class ExtractFieldsViewModel: BaseViewModel {
     @Published var needsCookieConsent: Bool = false
     @Published var isLinkResolving: Bool = false
     @Published var isSelectFieldsButtonShown: Bool = false
-    @Published var selectButtonTitle: String = ""
+    @Published var selectButtonTitle: LocalizedStringResource = ""
     @Published var text: String = "" {
         didSet {
             guard oldValue != text else { return }
