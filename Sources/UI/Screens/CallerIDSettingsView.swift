@@ -8,7 +8,7 @@ struct CallerIDSettingsView: View {
     private struct Instruction: Identifiable {
         let id: String
         let systemImage: String
-        let text: String
+        let text: LocalizedStringKey
     }
 
     private let instructions = [
@@ -18,7 +18,7 @@ struct CallerIDSettingsView: View {
         Instruction(id: "toggle", systemImage: "switch.2", text: "Switch the toggle next to the app icon"),
     ]
 
-    private var sectionHeaderTitle: String {
+    private var sectionHeaderTitle: LocalizedStringKey {
         isCallerIDEnabled
             ? "Caller ID is on, to turn it off go to iPhone Settings"
             : "It is very easy to turn Caller ID on, just follow these steps:"
@@ -41,7 +41,7 @@ struct CallerIDSettingsView: View {
             }
 
             Section {
-                Button("Go to iPhone settings", action: openCallBlockingSettings)
+                Button("Go to iPhone Settings", action: openCallBlockingSettings)
                     .frame(maxWidth: .infinity, alignment: .center)
             } footer: {
                 Text("Turn on Caller ID in iPhone Settings to show caller identification from the app. The app has no access to information about incoming calls on your device.")
