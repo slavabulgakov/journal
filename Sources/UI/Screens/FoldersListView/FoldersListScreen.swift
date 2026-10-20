@@ -62,13 +62,13 @@ struct FoldersListScreen: View {
             contextProvider: contextProvider
         )
         .toolbar(content: {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                HelpButton(displayHelp: $displayHelp)
+            }
             if !premiumSubscriptionManager.hasPremiumSubscription {
                 ToolbarItem(id: PremiumSubscriptionToolbarButton.toolbarItemID, placement: .topBarTrailing) {
                     PremiumSubscriptionToolbarButton()
                 }
-            }
-            ToolbarItem(placement: .navigationBarTrailing) {
-                HelpButton(displayHelp: $displayHelp)
             }
             ToolbarItem(placement: .topBarTrailing) {
                 makeAddButton()

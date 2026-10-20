@@ -41,17 +41,17 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             analytics: analytics
         )
         .toolbar(content: {
-            if !premiumSubscriptionManager.hasPremiumSubscription {
-                ToolbarItem(id: PremiumSubscriptionToolbarButton.toolbarItemID, placement: .topBarTrailing) {
-                    PremiumSubscriptionToolbarButton()
-                }
+            ToolbarItem(placement: .topBarTrailing) {
+                HelpButton(displayHelp: $displayHelp)
             }
             if let folder = content.folder {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu("More", systemImage: "ellipsis") {
                         makeEditButton(folder)
                         makeImportMenu()
-                        HelpButton(displayHelp: $displayHelp)
+                        if !premiumSubscriptionManager.hasPremiumSubscription {
+                            PremiumSubscriptionMenuButton()
+                        }
                     }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -63,16 +63,13 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                         makeImportMenu()
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
-                        HelpButton(displayHelp: $displayHelp)
-                    }
-                    ToolbarItem(placement: .navigationBarTrailing) {
                         makeAddButton()
                     }
                 } else {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Menu("More", systemImage: "ellipsis") {
                             makeImportMenu()
-                            HelpButton(displayHelp: $displayHelp)
+                            PremiumSubscriptionMenuButton()
                         }
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
