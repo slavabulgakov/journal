@@ -2,7 +2,10 @@ import CoreData
 
 final class FolderSettingsViewModel: BaseViewModel {
     @Published var folderName: String
-    var templateName: String { template?.title ?? "No template" }
+    var templateTitle: String {
+        let templateTitle = (template?.title).map { String(localized: "Template: \($0)") }
+        return "\(templateTitle, default: String(localized: "Set template…"))"
+    }
     var isRemoveTemplateButtonShown: Bool { template != nil }
     private let coordinator: FolderSettingsViewCoordinator
     private let viewContext: NSManagedObjectContext

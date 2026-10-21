@@ -393,6 +393,8 @@
 		DEB4A6B72CAEA99900B66184 /* DebugPerfomanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */; };
 		DEB4A6B92CAEE23900B66184 /* DebugPerfomanceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4A6B82CAEE23900B66184 /* DebugPerfomanceViewModel.swift */; };
 		DEB4A6BB2CAEE34400B66184 /* DebugPerfomanceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB4A6B82CAEE23900B66184 /* DebugPerfomanceViewModel.swift */; };
+		DEB995613088D8C100449629 /* ClearButtonModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB995603088D8C100449629 /* ClearButtonModifier.swift */; };
+		DEB995623088D8C100449629 /* ClearButtonModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB995603088D8C100449629 /* ClearButtonModifier.swift */; };
 		DEBAE6922C14E00A008D89F0 /* FieldViewModel+Kind.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBAE6912C14E00A008D89F0 /* FieldViewModel+Kind.swift */; };
 		DEBD74812E1165190064A2E0 /* CustomFieldDefinitionViewModel+Mode.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBD74802E1165190064A2E0 /* CustomFieldDefinitionViewModel+Mode.swift */; };
 		DEBD74822E1165190064A2E0 /* CustomFieldDefinitionViewModel+Mode.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBD74802E1165190064A2E0 /* CustomFieldDefinitionViewModel+Mode.swift */; };
@@ -756,6 +758,7 @@
 		DEB38B6B2F0FC203000DDDE2 /* Cloud.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Cloud.xcconfig; sourceTree = "<group>"; };
 		DEB4A6B52CAEA91F00B66184 /* DebugPerfomanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPerfomanceView.swift; sourceTree = "<group>"; };
 		DEB4A6B82CAEE23900B66184 /* DebugPerfomanceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPerfomanceViewModel.swift; sourceTree = "<group>"; };
+		DEB995603088D8C100449629 /* ClearButtonModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearButtonModifier.swift; sourceTree = "<group>"; };
 		DEBAE6912C14E00A008D89F0 /* FieldViewModel+Kind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FieldViewModel+Kind.swift"; sourceTree = "<group>"; };
 		DEBD74802E1165190064A2E0 /* CustomFieldDefinitionViewModel+Mode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomFieldDefinitionViewModel+Mode.swift"; sourceTree = "<group>"; };
 		DEBFAD3B2D817EA30006C863 /* NSPersistentContainer+newBackgroundContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSPersistentContainer+newBackgroundContext.swift"; sourceTree = "<group>"; };
@@ -1568,6 +1571,7 @@
 		DEBAE6962C14E642008D89F0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				DEB995603088D8C100449629 /* ClearButtonModifier.swift */,
 				DEA561D5300F88D7006707B8 /* ExtractFieldsView */,
 				DE0EBC0E2FFFE48E00768B01 /* RowChevronRight.swift */,
 				DE0EBC0B2FFFE11100768B01 /* ThreeLinesRowBlock.swift */,
@@ -2006,6 +2010,7 @@
 				DED3FC912D90748C0045E9CE /* TimestampManager.swift in Sources */,
 				DEF443102E9E3054003E95AA /* FoldersListView.swift in Sources */,
 				DE6336BB2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */,
+				DEB995623088D8C100449629 /* ClearButtonModifier.swift in Sources */,
 				DEDE48792EA10D89003EBC2E /* TrashView.swift in Sources */,
 				DE040C832DEDAF5000BD99F3 /* CustomFieldDefinitionViewCoordinatorProtocol+Extension.swift in Sources */,
 				DE7A4FCA2E7A8DB800E5AAFF /* SecurityScopedURL.swift in Sources */,
@@ -2367,6 +2372,7 @@
 				DE3E3C953030DB49001F13C1 /* CustomFieldDefinitionTracking.swift in Sources */,
 				DEA2F72F2DCE758F00D9C01F /* ShareExternalContent.swift in Sources */,
 				DEBD74832E1193240064A2E0 /* String+NonBreakingSpace.swift in Sources */,
+				DEB995613088D8C100449629 /* ClearButtonModifier.swift in Sources */,
 				DE79BCD22C4BDD740008B98B /* EntityListener.swift in Sources */,
 				DE79BCD72C4BDDB10008B98B /* Note.swift in Sources */,
 				DEA907A02D82FC5F002F4B3E /* ServiceLocator.swift in Sources */,
