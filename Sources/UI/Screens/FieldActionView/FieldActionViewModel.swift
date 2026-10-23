@@ -7,7 +7,7 @@ final class FieldActionViewModel: ObservableObject {
     @Published var isAlertShown = false
     var isDoneDisabled: Bool { trimmedName.isEmpty || trimmedURLTemplate.isEmpty }
     var navigationTitle: String {
-        trimmedName.isEmpty ? "New Field Action" : trimmedName
+        trimmedName.isEmpty ? String(localized: "New field action") : trimmedName
     }
     var alertMessage: String {
         "The field action with name `\(trimmedName)` already exists."
