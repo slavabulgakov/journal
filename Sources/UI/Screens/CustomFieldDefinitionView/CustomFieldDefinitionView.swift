@@ -18,7 +18,7 @@ struct CustomFieldDefinitionView: View {
 
                 Section(
                     header: Text("Field actions"),
-                    footer: Text("The field actions list is displayed when the user taps a field in the note.")
+                    footer: Text("The field actions list is displayed by tapping \(Image(systemName: "ellipsis.circle")) inside a field in the note.")
                 ) {
                     ForEach(viewModel.actionListItems) { item in
                         makeRow(title: item.title, tap: item.tap, delete: item.delete)
