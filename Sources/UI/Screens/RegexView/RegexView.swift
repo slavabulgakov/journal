@@ -14,11 +14,12 @@ struct RegexView: View {
         }
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Done", action: { viewModel.done() })
+                Button("Done", systemImage: "checkmark", action: { viewModel.done() })
+                    .buttonStyle(.borderedProminent)
                     .disabled(viewModel.isDoneDisabled)
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: { viewModel.cancel() })
+                Button("Cancel", systemImage: "xmark", action: { viewModel.cancel() })
             }
         })
         .alert(viewModel.alertMessage, isPresented: $viewModel.isAlertShown) {
