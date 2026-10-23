@@ -13,7 +13,7 @@ struct CustomFieldDefinitionView: View {
         VStack {
             List {
                 Section {
-                    TextInput("Name", text: $viewModel.name)
+                    ClearButtonTextField(title: "Title", text: $viewModel.name)
                 }
 
                 Section(

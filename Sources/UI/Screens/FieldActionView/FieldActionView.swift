@@ -7,7 +7,7 @@ struct FieldActionView: View {
     var body: some View {
         VStack {
             List {
-                TextInput("Title", text: $viewModel.name)
+                ClearButtonTextField(title: "Title", text: $viewModel.name)
                     .focused($focused)
                 Section("URL template") {
                     TextEditorView(text: $viewModel.urlTemplate)

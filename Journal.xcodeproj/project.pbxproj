@@ -125,6 +125,8 @@
 		DE2713C52BFB3C7A00C378DD /* NoteView+EditNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713C42BFB3C7A00C378DD /* NoteView+EditNoteView.swift */; };
 		DE2713C82BFB3CAF00C378DD /* NoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713C72BFB3CAF00C378DD /* NoteView.swift */; };
 		DE2713CA2BFB3CBA00C378DD /* NoteView+ViewNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2713C92BFB3CBA00C378DD /* NoteView+ViewNoteView.swift */; };
+		DE27987D308BC35600ECD132 /* ClearButtonTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE27987C308BC35600ECD132 /* ClearButtonTextField.swift */; };
+		DE27987E308BC35600ECD132 /* ClearButtonTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE27987C308BC35600ECD132 /* ClearButtonTextField.swift */; };
 		DE2882552BE0CF46003D27CD /* FolderSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2882542BE0CF46003D27CD /* FolderSettingsView.swift */; };
 		DE2882572BE0D0DD003D27CD /* FolderSettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2882562BE0D0DD003D27CD /* FolderSettingsViewModel.swift */; };
 		DE2AFA20308281580060AAE9 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DE2AFA1F308281580060AAE9 /* Localizable.xcstrings */; };
@@ -610,6 +612,7 @@
 		DE2713C42BFB3C7A00C378DD /* NoteView+EditNoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NoteView+EditNoteView.swift"; sourceTree = "<group>"; };
 		DE2713C72BFB3CAF00C378DD /* NoteView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NoteView.swift; sourceTree = "<group>"; };
 		DE2713C92BFB3CBA00C378DD /* NoteView+ViewNoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NoteView+ViewNoteView.swift"; sourceTree = "<group>"; };
+		DE27987C308BC35600ECD132 /* ClearButtonTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearButtonTextField.swift; sourceTree = "<group>"; };
 		DE2882542BE0CF46003D27CD /* FolderSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSettingsView.swift; sourceTree = "<group>"; };
 		DE2882562BE0D0DD003D27CD /* FolderSettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSettingsViewModel.swift; sourceTree = "<group>"; };
 		DE2AFA1F308281580060AAE9 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -1571,6 +1574,7 @@
 		DEBAE6962C14E642008D89F0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				DE27987C308BC35600ECD132 /* ClearButtonTextField.swift */,
 				DEB995603088D8C100449629 /* ClearButtonModifier.swift */,
 				DEA561D5300F88D7006707B8 /* ExtractFieldsView */,
 				DE0EBC0E2FFFE48E00768B01 /* RowChevronRight.swift */,
@@ -2137,6 +2141,7 @@
 				DE8885A52FF6CBEF00825587 /* AllNotesTabCoordinator.swift in Sources */,
 				DE143B722F5AEAF500C24E27 /* Backports+ContentMargins.swift in Sources */,
 				DE5AD4B32BA57E4F000CE14E /* CustomFieldDefinitionViewCoordinator.swift in Sources */,
+				DE27987D308BC35600ECD132 /* ClearButtonTextField.swift in Sources */,
 				76DE5C5B29C232A200923F0D /* FieldView.swift in Sources */,
 				DEA2FF562D70534500ED593A /* DataSyncer.swift in Sources */,
 				DE0F80F22EBA278F00B5A375 /* RootCoordinator.swift in Sources */,
@@ -2245,6 +2250,7 @@
 				DE3E3C57302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift in Sources */,
 				DEBD74822E1165190064A2E0 /* CustomFieldDefinitionViewModel+Mode.swift in Sources */,
 				DE76A8ED2DC7A5F4003DE894 /* ImportFieldsView.swift in Sources */,
+				DE27987E308BC35600ECD132 /* ClearButtonTextField.swift in Sources */,
 				DE79BD082C4BF5A10008B98B /* BaseViewModel.swift in Sources */,
 				DEA2F7272DCE73EE00D9C01F /* ExternalContentItem.swift in Sources */,
 				DE040C7E2DECA52500BD99F3 /* TransferCustomFieldDefinition.swift in Sources */,

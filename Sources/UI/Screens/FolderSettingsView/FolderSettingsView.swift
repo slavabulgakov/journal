@@ -7,8 +7,7 @@ struct FolderSettingsView: View {
     var body: some View {
         List {
             Section {
-                TextField("Folder name", text: $viewModel.folderName)
-                    .modifier(ClearButtonModifier(text: $viewModel.folderName, focused: $focused))
+                ClearButtonTextField(title: "Folder name", text: $viewModel.folderName)
                     .focused($focused)
                 HStack {
                     Button(viewModel.templateTitle, systemImage: "rectangle.on.rectangle.dashed", action: { viewModel.showTemplatePicker() })
