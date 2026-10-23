@@ -13,20 +13,20 @@ struct KeyboardPickerView: View {
 }
 
 extension UIKeyboardType {
-    var name: String {
+    var name: LocalizedStringKey {
         switch self {
-        case .default: "default"
-        case .asciiCapable: "asciiCapable"
-        case .numbersAndPunctuation: "numbersAndPunctuation"
+        case .default: "Default"
+        case .asciiCapable: "ASCII characters"
+        case .numbersAndPunctuation: "Numbers and punctuation"
         case .URL: "URL"
-        case .numberPad: "numberPad"
-        case .phonePad: "phonePad"
-        case .namePhonePad: "namePhonePad"
-        case .emailAddress: "emailAddress"
-        case .decimalPad: "decimalPad"
-        case .twitter: "twitter"
-        case .webSearch: "webSearch"
-        case .asciiCapableNumberPad: "asciiCapableNumberPad"
+        case .numberPad: "Numeric keypad"
+        case .phonePad: "Phone keypad"
+        case .namePhonePad: "Name and phone keypad"
+        case .emailAddress: "Email"
+        case .decimalPad: "Decimal pad"
+        case .twitter: "Twitter"
+        case .webSearch: "Web search"
+        case .asciiCapableNumberPad: "ASCII digits"
         @unknown default: "unsupported"
         }
     }
