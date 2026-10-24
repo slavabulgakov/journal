@@ -21,7 +21,7 @@ struct CustomFieldDefinitionView: View {
                     footer: Text("The field actions list is displayed by tapping \(Image(systemName: "ellipsis.circle")) inside a field in the note.")
                 ) {
                     ForEach(viewModel.actionListItems) { item in
-                        makeRow(title: item.title, tap: item.tap, delete: item.delete)
+                        makeRow(title: item.title, subtitle: item.subtitle, tap: item.tap, delete: item.delete)
                     }
                     if viewModel.isEditable {
                         Button("Add field action", systemImage: "plus", role: nil, action: viewModel.addAction)
@@ -85,11 +85,38 @@ struct CustomFieldDefinitionView: View {
         .onAppear(perform: viewModel.trackSeenEvent)
     }
 
+    private func makeRow(title: String, subtitle: String, tap: @escaping () -> Void, delete: @escaping () -> Void) -> some View {
+        Button {
+            tap()
+        } label: {
+            VStack(alignment: .leading) {
+                Text(title)
+                    .foregroundStyle(Color(.label))
+                    .font(.headline)
+                Text(subtitle)
+                    .foregroundStyle(.secondary)
+                    .font(.subheadline)
+            }
+        }
+        .disabled(!viewModel.isEditable)
+        .lineLimit(2)
+        .foregroundStyle(Color(.label))
+        .swipeActions {
+            if viewModel.isEditable {
+                Button("Delete", action: {
+                    withAnimation {
+                        delete()
+                    }
+                }).tint(.red)
+            }
+        }
+    }
+
     private func makeRow(title: String, tap: @escaping () -> Void, delete: @escaping () -> Void) -> some View {
         Button(title, action: tap)
             .swipeActions {
                 if viewModel.isEditable {
-                    Button("delete", action: {
+                    Button("Delete", action: {
                         withAnimation {
                             delete()
                         }

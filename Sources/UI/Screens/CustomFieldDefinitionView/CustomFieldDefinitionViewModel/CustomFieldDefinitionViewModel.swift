@@ -19,6 +19,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             ActionListItem(
                 id: action.name,
                 title: action.name,
+                subtitle: action.urlTemplate,
                 tap: {
                     self.coordinator?.show(action, actions: self.currentState.actions) {
                         self.currentState.actions = $0
