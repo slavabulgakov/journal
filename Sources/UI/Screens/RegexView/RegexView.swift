@@ -10,7 +10,11 @@ struct RegexView: View {
             }
             Section(content: {
                 TextEditorView(text: $viewModel.example)
-            }, header: { Text("Example") }, footer: { Text(viewModel.exampleMatches) })
+            }, header: {
+                Text("Test the regular expression here")
+            }, footer: {
+                Text(viewModel.testSectionFooter)
+            })
         }
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {

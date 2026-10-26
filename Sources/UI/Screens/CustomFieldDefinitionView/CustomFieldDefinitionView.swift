@@ -49,7 +49,7 @@ struct CustomFieldDefinitionView: View {
                     footer: Text("Each field attribute can have its own keyboard type. When entering a value for a field attribute, the keyboard of the selected type will be used.")
                 ) {
                     if viewModel.keyboardPickers.isEmpty {
-                        Text("Fields were not found").foregroundStyle(.gray)
+                        Text("Field attributes were not found").foregroundStyle(.gray)
                     } else {
                         ForEach(viewModel.keyboardPickers, content: KeyboardPickerView.init)
                             .disabled(viewModel.isKeyboardPickerDisabled)

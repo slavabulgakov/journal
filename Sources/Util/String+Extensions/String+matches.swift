@@ -16,6 +16,6 @@ extension String {
     }
 
     private func makeErrorDescription(regex: String) -> String {
-        "Wrong regex `\(regex)`."
+        String(localized: "Wrong regular expression `\(regex)`.")
     }
 }
