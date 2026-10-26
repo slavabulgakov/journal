@@ -3,7 +3,7 @@ import CoreData
 final class TrashViewModel: BaseViewModel {
     var viewContext: NSManagedObjectContext { contextProvider.viewContext }
     var swipeAction: ListViewSwipeAction<Note> {
-        .action(title: "recover", tintColor: .green, systemImage: "arrow.up.trash", action: recover)
+        .action(title: "Recover", tintColor: .green, systemImage: "arrow.up.trash", action: recover)
     }
     private let coordinator: TrashViewCoordinator
     let contextProvider: ContextProvider

@@ -30,7 +30,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     var body: some View {
         NotesListView(
             content: content,
-            swipeAction: .action(title: "move", tintColor: .indigo, systemImage: "folder") { note in
+            swipeAction: .action(title: "Move", tintColor: .indigo, systemImage: "folder") { note in
                 move(note)
             },
             onTap: coordinator.show,
