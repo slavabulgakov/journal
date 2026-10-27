@@ -15,7 +15,7 @@ struct FoldersListScreen: View {
     var analytics: AnalyticsManagerProtocol
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
     @State private var displayHelp = false
-    @State private var error: Error?
+    @State private var error: JournalError?
     private var showDeleteAlert: Binding<Bool> {
         Binding(
             get: { folderToDelete != nil },

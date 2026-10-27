@@ -8,7 +8,7 @@ final class SearchNotesModifierModel<Config: SearchNotesConfig>: ObservableObjec
     private let isAllNotesFolder: Bool
     @Published var notes = [Note]()
     @Published var isSearching = false
-    @Published var error: Error?
+    @Published var error: JournalError?
     let headerText: String
     @Published var searchText: String = "" {
         didSet {

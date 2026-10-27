@@ -1,12 +1,9 @@
 import SwiftUI
 
 extension View {
-    func errorAlert(error: Binding<Error?>) -> some View {
-        alert(
-            "Error",
-            isPresented: .constant(error.wrappedValue != nil),
-            actions: { Button("Close", action: { error.wrappedValue = nil }) },
-            message: { Text(error.wrappedValue?.localizedDescription ?? "") }
-        )
+    func errorAlert(error: Binding<JournalError?>) -> some View {
+        alert(error: error) {
+            Button("Close", action: { error.wrappedValue = nil })
+        }
     }
 }

@@ -4,7 +4,7 @@ import UIKit
 import UniformTypeIdentifiers
 
 struct NotesListScreen<Config: SearchNotesConfig>: View {
-    @State private var error: Error?
+    @State private var error: JournalError?
     @State private var isSearchPresented: Bool = false
     @State private var filesPickerIsShown = false
     @State private var photoPickerIsShown = false
@@ -104,7 +104,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 case .success(let urls):
                     coordinator.showImportContentView(PrefilledExternalContent([.fileURL: urls.map(ExternalContentItem.fileURL)]), in: content.folder)
                 case .failure(let failure):
-                    error = failure
+                    error = .unexpected(originalError: failure)
                 }
             }
         )
