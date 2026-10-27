@@ -10,7 +10,8 @@ extension UIApplication {
         func open(_ url: URL) async throws(JournalError) {
             let success = await context.open(url)
             if !success {
-                throw .expected(localizedDescription: "Failed to open URL: `\(url)`. Probably the target app is not installed.")
+                let urlString = "\(url)"
+                throw .expected("Failed to open URL: `\(urlString)`. Probably the target app is not installed.")
             }
         }
     }

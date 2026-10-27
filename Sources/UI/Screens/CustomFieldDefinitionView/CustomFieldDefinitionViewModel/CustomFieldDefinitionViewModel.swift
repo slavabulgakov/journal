@@ -142,10 +142,10 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     func saveButtonTap() {
         run { () throws(JournalError) in
             if trimmedName.isEmpty {
-                throw JournalError.unexpected(localizedDescription: "Name cannot be empty")
+                throw .unexpected("Name cannot be empty")
             }
             if try hasCustomFieldDefinition(withName: trimmedName) {
-                throw JournalError.expected(localizedDescription: "Custom field definition with this name already exists. Please choose another one.")
+                throw .expected("Custom field definition with this name already exists. Please choose another one.")
             }
             let isNew = entity == nil
             let entity = updateEntity(by: currentState)

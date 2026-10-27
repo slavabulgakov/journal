@@ -21,7 +21,7 @@ final class RecentActionsTabCoordinator: RecentActionsScreenCoordinator {
 
     func openNote(for action: RecentAction) throws(JournalError) {
         guard let note = action.note else {
-            throw JournalError.expected(localizedDescription: "Cannot open note.")
+            throw .expected("Cannot open note.")
         }
         showNote(note)
     }
