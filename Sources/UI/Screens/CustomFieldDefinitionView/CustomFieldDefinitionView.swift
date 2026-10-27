@@ -73,11 +73,13 @@ struct CustomFieldDefinitionView: View {
                 }
             }
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Save", action: { viewModel.saveButtonTap() }).disabled(viewModel.isSaveDisabled)
+                Button("Save", systemImage: "checkmark", action: { viewModel.saveButtonTap() })
+                    .buttonStyle(.borderedProminent)
+                    .disabled(viewModel.isSaveDisabled)
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 if viewModel.isCancelButtonShown {
-                    Button("Cancel", action: { viewModel.cancel() })
+                    Button("Cancel", systemImage: "xmark", action: { viewModel.cancel() })
                 }
             }
         })
