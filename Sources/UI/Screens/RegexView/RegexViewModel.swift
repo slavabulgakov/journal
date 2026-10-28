@@ -61,7 +61,7 @@ final class RegexViewModel: ObservableObject {
             } else {
                 let data = try JournalError.wrap(JSONSerialization.data(withJSONObject: matches, options: [.prettyPrinted, .sortedKeys]))
                 let result = try String(data: data, encoding: .utf8).unwrap()
-                testSectionFooter = "Found:\n\(result)"
+                testSectionFooter = String(localized: "Found:\n\(result)")
             }
         } catch {
             var message = String(localized: "Error:\n\(error.localizedDescription)")
