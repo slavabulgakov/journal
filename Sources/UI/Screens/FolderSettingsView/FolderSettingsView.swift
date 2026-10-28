@@ -22,7 +22,7 @@ struct FolderSettingsView: View {
                 Text("A note can be assigned as a folder’s template. New notes in that folder are created as a copy of the template, while in folders without a template they are created empty.")
             }
         }
-        .navigationTitle("New Folder")
+        .navigationTitle(viewModel.navigationTitle)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Save", systemImage: "checkmark", action: { viewModel.save() })

@@ -7,6 +7,7 @@ final class FolderSettingsViewModel: BaseViewModel {
         return "\(templateTitle, default: String(localized: "Set template…"))"
     }
     var isRemoveTemplateButtonShown: Bool { template != nil }
+    var navigationTitle: LocalizedStringResource { folder == nil ? "New folder" : "Folder settings" }
     private let coordinator: FolderSettingsViewCoordinator
     private let viewContext: NSManagedObjectContext
     private var folder: Folder?
