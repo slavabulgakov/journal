@@ -10,7 +10,7 @@ struct RecentActionRow: View {
             Button(action: onTap) {
                 ThreeLinesRowBlock(
                     title: item.actionTitle,
-                    subtitle: item.noteTitle,
+                    verbatimSubtitle: item.noteTitle,
                     detail: item.date,
                     subtitleColor: .primary
                 )
