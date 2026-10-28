@@ -23,10 +23,10 @@ private struct NavigationTitleSyncCountState: ViewModifier {
     var count: Int?
     private var subtitle: LocalizedStringKey {
         switch (count, isSyncing) {
-        case let (count?, false): "\(count) notes"
-        case let (count?, true):  "\(count) notes (Syncing...)"
-        case (nil, false): "— notes"
-        case (nil, true): "— notes (Syncing...)"
+        case let (count?, false): "\(count) items"
+        case let (count?, true):  "\(count) items (Syncing...)"
+        case (nil, false): "— items"
+        case (nil, true): "— items (Syncing...)"
         }
     }
 
