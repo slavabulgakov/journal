@@ -41,7 +41,7 @@ struct NotesListView: View {
             viewContext: viewModel.viewContext
         )
         .navigationTitle(verbatim: viewModel.title, isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
         .environment(\.isAllNotesFolder, viewModel.isAllNotesFolder)
     }
 }

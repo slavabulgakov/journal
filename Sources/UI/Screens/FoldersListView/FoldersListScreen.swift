@@ -90,7 +90,7 @@ struct FoldersListScreen: View {
         } message: { _ in
             Text("Once deleted, this folder cannot be restored and all of its notes will be moved to the Trash.")
         }
-        .errorAlert(error: $error)
+        .alert(error: $error) {}
     }
 
     private func delete(_ folder: Folder) {

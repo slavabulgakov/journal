@@ -108,7 +108,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 }
             }
         )
-        .errorAlert(error: $error)
+        .alert(error: $error) {}
         .notesSearchable(config: config, contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
             analytics.track(ImportTracking.Event.startByImportFromSearch)

@@ -16,7 +16,7 @@ struct EditFieldView: View {
                 makeValueView()
             }
         }
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
     }
     
     @ViewBuilder

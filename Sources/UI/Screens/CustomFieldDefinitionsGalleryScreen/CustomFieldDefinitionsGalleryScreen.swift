@@ -26,7 +26,7 @@ struct CustomFieldDefinitionsGalleryScreen: View {
             })
             .navigationTitle("Fields Gallery")
         }
-        .errorAlert(error: $error)
+        .alert(error: $error) {}
         .onAppear { analytics.track(CustomFieldDefinitionTracking.Screen.gallery) }
         .onDisappear {
             loadingField?.task.cancel()

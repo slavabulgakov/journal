@@ -59,7 +59,7 @@ struct SettingsScreen: View {
         .task {
             await viewModel.updateCallerIDStatus()
         }
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
         .sheet(isPresented: $displayHelp) {
             HelpScreen()
         }
