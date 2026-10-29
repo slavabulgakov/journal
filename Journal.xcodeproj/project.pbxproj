@@ -234,6 +234,7 @@
 		DE51BBFA2BBF1412001784AA /* TrashViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE51BBF92BBF1412001784AA /* TrashViewCoordinator.swift */; };
 		DE51DB4A2ABEF08A009B9E4B /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE51DB492ABEF08A009B9E4B /* Constants.swift */; };
 		DE53D6202B74ED620070F2B8 /* FieldViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE53D61F2B74ED620070F2B8 /* FieldViewModel.swift */; };
+		DE553586309379E700DDA241 /* View+openSettingsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE553584309379E700DDA241 /* View+openSettingsApp.swift */; };
 		DE5715D12D40121F003E2911 /* Words.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5715D02D40121F003E2911 /* Words.swift */; };
 		DE5715D22D40121F003E2911 /* Words.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5715D02D40121F003E2911 /* Words.swift */; };
 		DE59E31F2D89585500E0810A /* TrashedNotesCleaner.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE59E31E2D89585500E0810A /* TrashedNotesCleaner.swift */; };
@@ -670,6 +671,7 @@
 		DE51BBF92BBF1412001784AA /* TrashViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrashViewCoordinator.swift; sourceTree = "<group>"; };
 		DE51DB492ABEF08A009B9E4B /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		DE53D61F2B74ED620070F2B8 /* FieldViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldViewModel.swift; sourceTree = "<group>"; };
+		DE553584309379E700DDA241 /* View+openSettingsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+openSettingsApp.swift"; sourceTree = "<group>"; };
 		DE5715D02D40121F003E2911 /* Words.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Words.swift; sourceTree = "<group>"; };
 		DE59E31E2D89585500E0810A /* TrashedNotesCleaner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrashedNotesCleaner.swift; sourceTree = "<group>"; };
 		DE5AD4B22BA57E4F000CE14E /* CustomFieldDefinitionViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomFieldDefinitionViewCoordinator.swift; sourceTree = "<group>"; };
@@ -961,6 +963,7 @@
 		76B614582A0FE102002DC470 /* Util */ = {
 			isa = PBXGroup;
 			children = (
+				DE553584309379E700DDA241 /* View+openSettingsApp.swift */,
 				DE6D7E602FBDB3760075561A /* Debounce.swift */,
 				DEA2B6F82F975CC100146086 /* UIView+makeSnapshot.swift */,
 				DEA01C912F73CC1D0015B7E5 /* EntityID.swift */,
@@ -2147,6 +2150,7 @@
 				AA0002000000000200AABBCC /* FolderTracking.swift in Sources */,
 				DE6D7E6E2FBF33B80075561A /* JSONEncoder+journal.swift in Sources */,
 				DEE3766C2FF90CA400DA0AB2 /* RecentActionsTabCoordinator.swift in Sources */,
+				DE553586309379E700DDA241 /* View+openSettingsApp.swift in Sources */,
 				DE3E3C58302B5E4C001F13C1 /* AmplitudeAnalyticsProvider.swift in Sources */,
 				DEA561D1300F8828006707B8 /* ExtractFieldsView.swift in Sources */,
 				DE2EDD592EF3E72100C1ADE2 /* SyncMonitor.swift in Sources */,

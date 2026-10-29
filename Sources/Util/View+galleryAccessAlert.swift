@@ -1,11 +1,6 @@
 import SwiftUI
 
 extension View {
-    private func openSettingsApp() {
-        guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else { return }
-        UIApplication.shared.open(settingsUrl)
-    }
-
     func galleryAccessAlert(isPresented: Binding<Bool>) -> some View {
         alert("Gallery access is required.", isPresented: isPresented, actions: {
             Button("Yes", action: openSettingsApp)
