@@ -32,13 +32,21 @@ extension NoteViewModel {
 
         lazy var menuCommands: [MenuCommand] = {
             [
-                makeAddFieldCommand(id: "text", name: "Text", makeKind: { _ in .text(.init(value: "")) }),
+                makeAddFieldCommand(
+                    id: "text",
+                    name: String(localized: "Text"),
+                    makeKind: { _ in .text(.init(value: "")) }
+                ),
                 makeAddFieldCommand(
                     id: "phoneNumber",
-                    name: "Phone number",
+                    name: String(localized: "Phone number"),
                     makeKind: { _ in .makePhoneNumberWithPhonePadKeyboard("") }
                 ),
-                makeAddFieldCommand(id: "attachment", name: "Attachment", makeKind: { .attachment(.init(context: $0, attachment: nil)) })
+                makeAddFieldCommand(
+                    id: "attachment",
+                    name: String(localized: "Attachment"),
+                    makeKind: { .attachment(.init(context: $0, attachment: nil)) }
+                )
             ]
         }()
 
