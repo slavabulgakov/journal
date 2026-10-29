@@ -42,7 +42,11 @@ extension NoteViewModel {
         }
 
         func addTextField(_ text: String) {
-            let field = Field(id: UUID(), title: "Text", kind: .text(text))
+            let field = Field(
+                id: UUID(),
+                title: String(localized: "Text"),
+                kind: .text(text)
+            )
             fields.append(FieldViewModel(field, note: note, viewContext: viewContext, showFile: coordinator.showFile))
             scrollFieldID = field.id
             edited = .now

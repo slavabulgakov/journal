@@ -22,7 +22,11 @@ extension EditFieldView {
             Button {
                 attachmentActionSheetIsShown.toggle()
             } label: {
-                Text(attachment?.fileName ?? "Add attachment...")
+                if let attachment {
+                    Text(attachment.fileName)
+                } else {
+                    Text("Add attachment...")
+                }
             }.confirmationDialog("Add attachment", isPresented: $attachmentActionSheetIsShown) {
                 Button("File...") {
                     filePickerIsShown.toggle()
