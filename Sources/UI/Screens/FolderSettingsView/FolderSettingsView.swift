@@ -2,13 +2,11 @@ import SwiftUI
 
 struct FolderSettingsView: View {
     @ObservedObject var viewModel: FolderSettingsViewModel
-    @FocusState private var focused: Bool
 
     var body: some View {
         List {
             Section {
-                ClearButtonTextField(title: "Folder name", text: $viewModel.folderName)
-                    .focused($focused)
+                ClearButtonTextField(title: "Folder name", text: $viewModel.folderName, autofocus: true)
                 HStack {
                     Button(viewModel.templateTitle, systemImage: "rectangle.on.rectangle.dashed", action: { viewModel.showTemplatePicker() })
                     if viewModel.isRemoveTemplateButtonShown {
@@ -34,7 +32,6 @@ struct FolderSettingsView: View {
             }
         })
         .onAppear(perform: {
-            focused = true
             viewModel.trackSeenEvent()
         })
     }
