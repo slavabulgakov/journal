@@ -55,7 +55,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
     HelpTextView(
         url: URL(string: "https://example.com")!,
         topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")),
-        fetch: { _ in throw JournalError.expected(localizedDescription: "") }
+        fetch: { _ in throw JournalError.expected("") }
     )
     .environment(\.analytics, MockAnalyticsManager())
 }

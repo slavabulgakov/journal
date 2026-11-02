@@ -17,8 +17,7 @@ struct TransferContainer: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let version = try container.decode(Version.self, forKey: .version)
         if version.major > Self.version.major {
-            let text = "The file format is not supported by this version of the app. Please update the app to the latest version."
-            throw JournalError.expected(localizedDescription: text)
+            throw JournalError.expected("The file format is not supported by this version of the app. Please update the app to the latest version.")
         }
         content = try container.decode(TransferCustomFieldDefinition.self, forKey: .content)
         authorSystemInfo = nil

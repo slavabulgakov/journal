@@ -65,7 +65,7 @@ final class CustomFieldDefinitionsListViewModel: BaseViewModel {
                 error = JournalError.unexpected()
             }
         case .failure(let failure):
-            error = failure
+            error = .unexpected(originalError: failure)
         }
     }
 }

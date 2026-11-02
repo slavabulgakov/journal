@@ -13,9 +13,10 @@ final class RegexViewModel: ObservableObject {
     }
     @Published var isAlertShown = false
     var isDoneDisabled: Bool { trimmedRegex.isEmpty }
-    var exampleMatches: String = ""
-    var alertMessage: String {
-        "The regex `\(trimmedRegex)` already exists."
+    private static let testSectionFooterDefault = String(localized: "Enter some text to test the regex against.")
+    var testSectionFooter: String = testSectionFooterDefault
+    var alertMessage: LocalizedStringResource {
+        "The regex \"\(trimmedRegex)\" already exists."
     }
     private let coordinator: RegexViewCoordinator
     private let originalRegex: String?
@@ -49,19 +50,28 @@ final class RegexViewModel: ObservableObject {
     }
 
     private func findMatches() {
+        guard !example.isEmpty else {
+            testSectionFooter = Self.testSectionFooterDefault
+            return
+        }
         do throws(JournalError) {
             let matches = try example.matches(for: regex.variables, using: regex)
-            let data = try JournalError.wrap(JSONSerialization.data(withJSONObject: matches, options: [.prettyPrinted]))
-            exampleMatches = try String(data: data, encoding: .utf8).unwrap()
+            if matches.isEmpty {
+                testSectionFooter = String(localized: "No matches.")
+            } else {
+                let data = try JournalError.wrap(JSONSerialization.data(withJSONObject: matches, options: [.prettyPrinted, .sortedKeys]))
+                let result = try String(data: data, encoding: .utf8).unwrap()
+                testSectionFooter = String(localized: "Found:\n\(result)")
+            }
         } catch {
-            var message = "Error: \(error.localizedDescription)"
+            var message = String(localized: "Error:\n\(error.localizedDescription)")
             switch error {
             case .unexpected(_, _, _, _, _, let originalError?):
                 message = message + " \(originalError)"
             case .unexpected(_, _, _, _, _, nil), .expected:
                 break
             }
-            exampleMatches = message
+            testSectionFooter = message
         }
     }
 }

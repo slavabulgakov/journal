@@ -5,6 +5,11 @@ struct SettingsScreen: View {
     @ObservedObject var viewModel: SettingsScreenViewModel
     private var coordinator: SettingsScreenCoordinator
     @State private var displayHelp = false
+    @Environment(\.locale) private var locale
+    private var languageName: String {
+        let code = locale.language.languageCode?.identifier ?? "en"
+        return locale.localizedString(forLanguageCode: code)?.localizedCapitalized ?? code
+    }
 
     init(viewModel: SettingsScreenViewModel, coordinator: SettingsScreenCoordinator) {
         self.viewModel = viewModel
@@ -16,16 +21,25 @@ struct SettingsScreen: View {
             Section {
                 Button(action: coordinator.showCustomFieldDefinitions) {
                     HStack {
-                        Text("Fields")
+                        Label("Fields", systemImage: "list.bullet")
                         Spacer()
                         RowChevronRight()
                     }
                 }
                 Button(action: coordinator.showCallerIDSettings) {
                     HStack {
-                        Text("Caller ID")
+                        Label("Caller ID", systemImage: "phone")
                         Spacer()
                         Text(viewModel.callerIDStatusTitle)
+                            .foregroundStyle(.secondary)
+                        RowChevronRight()
+                    }
+                }
+                Button(action: openSettingsApp) {
+                    HStack {
+                        Label("Language", systemImage: "globe")
+                        Spacer()
+                        Text(languageName)
                             .foregroundStyle(.secondary)
                         RowChevronRight()
                     }
@@ -59,7 +73,7 @@ struct SettingsScreen: View {
         .task {
             await viewModel.updateCallerIDStatus()
         }
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
         .sheet(isPresented: $displayHelp) {
             HelpScreen()
         }

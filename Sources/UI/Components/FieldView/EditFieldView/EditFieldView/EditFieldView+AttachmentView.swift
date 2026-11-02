@@ -11,7 +11,7 @@ extension EditFieldView {
 
         var body: some View {
             if #available(iOS 16.0, *) {
-                makeButton(attachment: viewModel.value).errorAlert(error: $viewModel.error)
+                makeButton(attachment: viewModel.value).alert(error: $viewModel.error) {}
             } else {
                 Text("Not supported")
             }
@@ -22,7 +22,11 @@ extension EditFieldView {
             Button {
                 attachmentActionSheetIsShown.toggle()
             } label: {
-                Text(attachment?.fileName ?? "Add attachment...")
+                if let attachment {
+                    Text(attachment.fileName)
+                } else {
+                    Text("Add attachment...")
+                }
             }.confirmationDialog("Add attachment", isPresented: $attachmentActionSheetIsShown) {
                 Button("File...") {
                     filePickerIsShown.toggle()

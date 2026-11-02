@@ -2,12 +2,13 @@ import SwiftUI
 
 struct CustomFieldDefinitionListItemView: ListItemView {
     let name: String
-    let subtitle: String
+    let subtitle: LocalizedStringResource
     let edited: String
 
     init(_ customFieldDefinition: CustomFieldDefinition) {
         name = customFieldDefinition.name
-        subtitle = "\(customFieldDefinition.actions.count) actions, \(customFieldDefinition.regexes.count) regular expressions"
+        let regexesSubstring = LocalizedStringResource("\(customFieldDefinition.regexes.count) regular expressions")
+        subtitle = "\(customFieldDefinition.actions.count) actions, \(regexesSubstring)"
         edited = customFieldDefinition.edited.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year().hour().minute(.twoDigits))
     }
 

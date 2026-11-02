@@ -7,7 +7,7 @@ final class SettingsTabCoordinator {
         let viewModel = serviceLocator.make(factory: SettingsScreenViewModel.init)
         let settings = serviceLocator.make(factory: SettingsTabNavigationStack.init, parameters: navigationState, self, viewModel)
         let vc = UIHostingController(rootView: settings)
-        vc.tabBarItem = UITabBarItem(title: "Settings", image: UIImage(systemName: "gear"), tag: 2)
+        vc.tabBarItem = UITabBarItem(title: String(localized: "Settings"), image: UIImage(systemName: "gear"), tag: 2)
         return vc
     }()
     

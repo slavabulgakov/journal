@@ -19,6 +19,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             ActionListItem(
                 id: action.name,
                 title: action.name,
+                subtitle: action.urlTemplate,
                 tap: {
                     self.coordinator?.show(action, actions: self.currentState.actions) {
                         self.currentState.actions = $0
@@ -37,7 +38,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         }
     }
     var navigationTitle: String {
-        trimmedName.isEmpty ? "New field" : trimmedName
+        trimmedName.isEmpty ? String(localized: "New field") : trimmedName
     }
     var entity: CustomFieldDefinition?
     var isEditable: Bool { mode.isEditable }
@@ -141,10 +142,10 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     func saveButtonTap() {
         run { () throws(JournalError) in
             if trimmedName.isEmpty {
-                throw JournalError.unexpected(localizedDescription: "Name cannot be empty")
+                throw .unexpected("Name cannot be empty")
             }
             if try hasCustomFieldDefinition(withName: trimmedName) {
-                throw JournalError.expected(localizedDescription: "Custom field definition with this name already exists. Please choose another one.")
+                throw .expected("Custom field definition with this name already exists. Please choose another one.")
             }
             let isNew = entity == nil
             let entity = updateEntity(by: currentState)

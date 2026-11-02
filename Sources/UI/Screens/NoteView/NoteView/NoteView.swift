@@ -46,7 +46,7 @@ struct NoteView: View {
                 }
             })
             .environment(\.editMode, .constant(viewModel.isEditMode ? .active : .inactive))
-            .errorAlert(error: $viewModel.error)
+            .alert(error: $viewModel.error) {}
             .alert("This note will be deleted. This action cannot be undone.", isPresented: $viewModel.showDeleteAlert) {
                 Button("Delete", role: .destructive) {
                     viewModel.deleteConfirmed()

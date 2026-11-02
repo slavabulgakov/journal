@@ -42,7 +42,11 @@ extension NoteViewModel {
         }
 
         func addTextField(_ text: String) {
-            let field = Field(id: UUID(), title: "Text", kind: .text(text))
+            let field = Field(
+                id: UUID(),
+                title: String(localized: "Text"),
+                kind: .text(text)
+            )
             fields.append(FieldViewModel(field, note: note, viewContext: viewContext, showFile: coordinator.showFile))
             scrollFieldID = field.id
             edited = .now
@@ -57,7 +61,7 @@ extension NoteViewModel {
                 kind = .customFieldDefinition(name: name, variableValues: variableValues)
             case .attachment(let metadata, _):
                 kind = .attachment(metadata.map({ .init(id: $0.id, fileName: $0.fileName) }))
-            case .unsupported: throw JournalError.expected(localizedDescription: "Cannot save the field with unsupported type.")
+            case .unsupported: throw .expected("Cannot save the field with unsupported type.")
             }
 
             return Field(id: field.id, title: field.title, kind: kind)

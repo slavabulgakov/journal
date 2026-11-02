@@ -19,7 +19,7 @@ extension NoteView {
                 .onAppear {
                     viewModel.loadFields()
                 }
-                .errorAlert(error: $viewModel.error)
+                .alert(error: $viewModel.error) {}
                 .onChange(of: viewModel.scrollFieldID) { scrollFieldID in
                     if let scrollFieldID {
                         withAnimation {

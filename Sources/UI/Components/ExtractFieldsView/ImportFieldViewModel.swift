@@ -12,7 +12,7 @@ final class ImportFieldViewModel: ObservableObject {
     }
 
     var value: String {
-        guard !field.kind.isEmpty else { return "Empty" }
+        guard !field.kind.isEmpty else { return String(localized: "Empty") }
         switch field.kind {
         case .text(let text):
             return text
@@ -25,7 +25,7 @@ final class ImportFieldViewModel: ObservableObject {
             return tuples.map({ variable, value in "\(variable):\(String.nonBreakingSpace)\(value)" }).joined(separator: ", ")
         case .attachment(let attachment):
             return attachment?.fileName ?? ""
-        case .unsupported: return "Unsupported"
+        case .unsupported: return String(localized: "Unsupported")
         }
     }
 }

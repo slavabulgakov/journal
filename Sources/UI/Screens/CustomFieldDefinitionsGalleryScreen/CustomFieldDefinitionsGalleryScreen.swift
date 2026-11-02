@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct CustomFieldDefinitionsGalleryScreen: View {
-    @State private var error: Error?
+    @State private var error: JournalError?
     @State private var loadingField: (field: Fields.Field, task: Task<Void, Never>)?
     @Environment(\.dismiss) private var dismiss
     private var fetch: (URL) async throws -> Data = URLSession.data
@@ -26,7 +26,7 @@ struct CustomFieldDefinitionsGalleryScreen: View {
             })
             .navigationTitle("Fields Gallery")
         }
-        .errorAlert(error: $error)
+        .alert(error: $error) {}
         .onAppear { analytics.track(CustomFieldDefinitionTracking.Screen.gallery) }
         .onDisappear {
             loadingField?.task.cancel()

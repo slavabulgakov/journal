@@ -21,6 +21,27 @@ struct PremiumSubscriptionButton: View {
     }
 }
 
+struct PremiumSubscriptionMenuButton: View {
+    @State private var displayPaywall = false
+
+    var body: some View {
+        Button {
+            displayPaywall = true
+        } label: {
+            Label {
+                Text("Fild Plus")
+            } icon: {
+                Image(.premiumSubscriptionIcon)
+                    .renderingMode(.template)
+                    .tint(.indigo)
+            }
+        }
+        .sheet(isPresented: $displayPaywall) {
+            PaywallView()
+        }
+    }
+}
+
 struct PremiumSubscriptionToolbarButton: View {
     static let toolbarItemID = "PremiumSubscriptionToolbarButton"
     
@@ -58,6 +79,11 @@ private struct PremiumSubscriptionIcon: View {
         .toolbar(content: {
             ToolbarItem(placement: .topBarTrailing) {
                 PremiumSubscriptionToolbarButton()
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu("More", systemImage: "ellipsis") {
+                    PremiumSubscriptionMenuButton()
+                }
             }
         })
     }

@@ -32,7 +32,7 @@ struct DebugPanelView: View {
                 Button("Close", systemImage: "xmark", action: { viewModel.close() })
             }
         })
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
         .alert(
             "Test log is sent",
             isPresented: $viewModel.isLogAlertShown,

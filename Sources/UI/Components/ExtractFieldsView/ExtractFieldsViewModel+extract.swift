@@ -13,7 +13,7 @@ extension ExtractFieldsViewModel {
     func extractPhoneNumbers(in text: String, using customFieldDefinition: CustomFieldDefinition) throws(JournalError) -> [String] {
         var result = Set<String>()
         for regex in customFieldDefinition.regexes {
-            let regex = try JournalError.wrap(Regex(regex), localizedDescription: "Wrong regex `\(regex)`.")
+            let regex = try JournalError.wrap(Regex(regex), description: "Wrong regular expression `\(regex)`.")
             let matches = text.matches(of: regex)
             for match in matches {
                 let value = String(text[match.range]).trimmingCharacters(in: .whitespacesAndNewlines)

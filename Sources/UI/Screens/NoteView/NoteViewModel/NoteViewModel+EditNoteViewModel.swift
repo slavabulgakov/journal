@@ -32,13 +32,21 @@ extension NoteViewModel {
 
         lazy var menuCommands: [MenuCommand] = {
             [
-                makeAddFieldCommand(id: "text", name: "Text", makeKind: { _ in .text(.init(value: "")) }),
+                makeAddFieldCommand(
+                    id: "text",
+                    name: String(localized: "Text"),
+                    makeKind: { _ in .text(.init(value: "")) }
+                ),
                 makeAddFieldCommand(
                     id: "phoneNumber",
-                    name: "Phone number",
+                    name: String(localized: "Phone number"),
                     makeKind: { _ in .makePhoneNumberWithPhonePadKeyboard("") }
                 ),
-                makeAddFieldCommand(id: "attachment", name: "Attachment", makeKind: { .attachment(.init(context: $0, attachment: nil)) })
+                makeAddFieldCommand(
+                    id: "attachment",
+                    name: String(localized: "Attachment"),
+                    makeKind: { .attachment(.init(context: $0, attachment: nil)) }
+                )
             ]
         }()
 
@@ -183,14 +191,14 @@ extension NoteViewModel {
             case .text(let value): kind = .text(value.value)
             case .phoneNumber(let value):
                 guard let normalized = value.value.normalizedPhoneNumber else {
-                    throw JournalError.expected(localizedDescription: "Phone number must contain at least one digit.")
+                    throw .expected("Phone number must contain at least one digit.")
                 }
                 kind = .phoneNumber(normalized)
             case .customFieldDefinition(let customFieldDefinition):
                 let variableValues = Dictionary(customFieldDefinition.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
                 kind = .customFieldDefinition(name: customFieldDefinition.customFieldDefinition.name, variableValues: variableValues)
             case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
-            case .unsupported: throw JournalError.expected(localizedDescription: "Cannot save the field with unsupported type.")
+            case .unsupported: throw .expected("Cannot save the field with unsupported type.")
             }
 
             return Field(id: field.id, title: field.title, kind: kind)

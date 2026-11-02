@@ -19,7 +19,7 @@ struct ImportFieldsView: View {
                 Text(viewModel.notePickerButtonFooterText)
             }
         }
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
         .toolbar(content: {
             ToolbarItem(placement: .confirmationAction) {
                 Button(viewModel.saveButtonTitle, action: {
@@ -28,7 +28,7 @@ struct ImportFieldsView: View {
                 })
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: {
+                Button("Cancel", systemImage: "xmark", action: {
                     extractFieldsViewModel.cancel()
                     viewModel.cancel()
                 })

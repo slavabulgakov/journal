@@ -10,15 +10,20 @@ struct RegexView: View {
             }
             Section(content: {
                 TextEditorView(text: $viewModel.example)
-            }, header: { Text("Example") }, footer: { Text(viewModel.exampleMatches) })
+            }, header: {
+                Text("Test the regular expression here")
+            }, footer: {
+                Text(viewModel.testSectionFooter)
+            })
         }
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Done", action: { viewModel.done() })
+                Button("Done", systemImage: "checkmark", action: { viewModel.done() })
+                    .buttonStyle(.borderedProminent)
                     .disabled(viewModel.isDoneDisabled)
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                Button("Cancel", action: { viewModel.cancel() })
+                Button("Cancel", systemImage: "xmark", action: { viewModel.cancel() })
             }
         })
         .alert(viewModel.alertMessage, isPresented: $viewModel.isAlertShown) {

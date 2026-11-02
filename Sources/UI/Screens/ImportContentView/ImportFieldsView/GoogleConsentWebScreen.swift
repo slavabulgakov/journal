@@ -13,7 +13,8 @@ struct GoogleConsentWebScreen: View {
                 WebViewWrapper(onLoadingStateChange: { isLoading = $0 })
                     .toolbar(content: {
                         ToolbarItem(placement: .automatic) {
-                            Button("Done", action: onDone)
+                            Button("Done", systemImage: "checkmark", action: onDone)
+                                .buttonStyle(.borderedProminent)
                         }
                         ToolbarItem(placement: .navigationBarLeading) {
                             if isLoading {

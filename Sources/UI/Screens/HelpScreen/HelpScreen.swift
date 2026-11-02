@@ -130,7 +130,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 
 #Preview("Network error") {
     HelpScreen(fetch: { _ in
-        throw JournalError.expected(localizedDescription: "")
+        throw JournalError.expected("")
     })
     .environment(\.analytics, MockAnalyticsManager())
 }

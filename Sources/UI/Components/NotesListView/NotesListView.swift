@@ -40,8 +40,8 @@ struct NotesListView: View {
             onDelete: viewModel.delete,
             viewContext: viewModel.viewContext
         )
-        .navigationTitle(viewModel.title, isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
-        .errorAlert(error: $viewModel.error)
+        .navigationTitle(verbatim: viewModel.title, isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
+        .alert(error: $viewModel.error) {}
         .environment(\.isAllNotesFolder, viewModel.isAllNotesFolder)
     }
 }

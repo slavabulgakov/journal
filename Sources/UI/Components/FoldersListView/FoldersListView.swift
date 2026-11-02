@@ -44,7 +44,7 @@ extension FoldersListView {
         contextProvider: ContextProvider
     ) {
         let headers: [ListViewSupplementaryItem] = [
-            .makeFolderHeader(id: "allNotes", title: "All notes") {
+            .makeFolderHeader(id: "allNotes", title: "All Notes") {
                 onTapAllNotes()
             },
             .makeFolderHeader(id: "notes", title: "Notes") {

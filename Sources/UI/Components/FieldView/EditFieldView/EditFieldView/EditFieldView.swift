@@ -16,7 +16,7 @@ struct EditFieldView: View {
                 makeValueView()
             }
         }
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
     }
     
     @ViewBuilder
@@ -38,7 +38,7 @@ struct EditFieldView: View {
             } else {
                 ForEach(values, id: \.variable, content: { value in
                     InputWrapperView(viewModel: value) { text in
-                        TextInput(value.variable, text: text)
+                        TextInput(verbatim: value.variable, text: text)
                             .focused($focusedField, equals: viewModel.id, when: value.variable == firstValueVariable)
                             .keyboardType(value.keyboard)
                             .textInputAutocapitalization(.never)

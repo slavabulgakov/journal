@@ -15,7 +15,7 @@ struct FoldersListScreen: View {
     var analytics: AnalyticsManagerProtocol
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
     @State private var displayHelp = false
-    @State private var error: Error?
+    @State private var error: JournalError?
     private var showDeleteAlert: Binding<Bool> {
         Binding(
             get: { folderToDelete != nil },
@@ -62,13 +62,13 @@ struct FoldersListScreen: View {
             contextProvider: contextProvider
         )
         .toolbar(content: {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                HelpButton(displayHelp: $displayHelp)
+            }
             if !premiumSubscriptionManager.hasPremiumSubscription {
                 ToolbarItem(id: PremiumSubscriptionToolbarButton.toolbarItemID, placement: .topBarTrailing) {
                     PremiumSubscriptionToolbarButton()
                 }
-            }
-            ToolbarItem(placement: .navigationBarTrailing) {
-                HelpButton(displayHelp: $displayHelp)
             }
             ToolbarItem(placement: .topBarTrailing) {
                 makeAddButton()
@@ -90,7 +90,7 @@ struct FoldersListScreen: View {
         } message: { _ in
             Text("Once deleted, this folder cannot be restored and all of its notes will be moved to the Trash.")
         }
-        .errorAlert(error: $error)
+        .alert(error: $error) {}
     }
 
     private func delete(_ folder: Folder) {

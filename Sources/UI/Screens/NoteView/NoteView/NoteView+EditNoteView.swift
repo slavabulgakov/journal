@@ -42,7 +42,7 @@ extension NoteView {
             .onReceive(viewModel.$focusedField, perform: { field in
                 focusedField = field
             })
-            .errorAlert(error: $viewModel.error)
+            .alert(error: $viewModel.error) {}
         }
     }
 }

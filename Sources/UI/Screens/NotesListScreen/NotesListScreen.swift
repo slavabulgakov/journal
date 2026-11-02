@@ -4,7 +4,7 @@ import UIKit
 import UniformTypeIdentifiers
 
 struct NotesListScreen<Config: SearchNotesConfig>: View {
-    @State private var error: Error?
+    @State private var error: JournalError?
     @State private var isSearchPresented: Bool = false
     @State private var filesPickerIsShown = false
     @State private var photoPickerIsShown = false
@@ -30,7 +30,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     var body: some View {
         NotesListView(
             content: content,
-            swipeAction: .action(title: "move", tintColor: .indigo, systemImage: "folder") { note in
+            swipeAction: .action(title: "Move", tintColor: .indigo, systemImage: "folder") { note in
                 move(note)
             },
             onTap: coordinator.show,
@@ -41,17 +41,17 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
             analytics: analytics
         )
         .toolbar(content: {
-            if !premiumSubscriptionManager.hasPremiumSubscription {
-                ToolbarItem(id: PremiumSubscriptionToolbarButton.toolbarItemID, placement: .topBarTrailing) {
-                    PremiumSubscriptionToolbarButton()
-                }
+            ToolbarItem(placement: .topBarTrailing) {
+                HelpButton(displayHelp: $displayHelp)
             }
             if let folder = content.folder {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu("More", systemImage: "ellipsis") {
                         makeEditButton(folder)
                         makeImportMenu()
-                        HelpButton(displayHelp: $displayHelp)
+                        if !premiumSubscriptionManager.hasPremiumSubscription {
+                            PremiumSubscriptionMenuButton()
+                        }
                     }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -63,16 +63,13 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                         makeImportMenu()
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
-                        HelpButton(displayHelp: $displayHelp)
-                    }
-                    ToolbarItem(placement: .navigationBarTrailing) {
                         makeAddButton()
                     }
                 } else {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Menu("More", systemImage: "ellipsis") {
                             makeImportMenu()
-                            HelpButton(displayHelp: $displayHelp)
+                            PremiumSubscriptionMenuButton()
                         }
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
@@ -107,11 +104,11 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 case .success(let urls):
                     coordinator.showImportContentView(PrefilledExternalContent([.fileURL: urls.map(ExternalContentItem.fileURL)]), in: content.folder)
                 case .failure(let failure):
-                    error = failure
+                    error = .unexpected(originalError: failure)
                 }
             }
         )
-        .errorAlert(error: $error)
+        .alert(error: $error) {}
         .notesSearchable(config: config, contextProvider: contextProvider, isPresented: $isSearchPresented, onNoteTap: coordinator.show)
         .onReceive(NotificationCenter.default.publisher(for: .searchActivated), perform: { _ in
             analytics.track(ImportTracking.Event.startByImportFromSearch)

@@ -14,7 +14,7 @@ struct RecentActionsScreen: View {
         )
         .environment(\.managedObjectContext, viewModel.viewContext)
         .navigationTitle("Actions", isSyncing: syncMonitor.isInProgress)
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
         .onAppear(perform: viewModel.trackSeenEvent)
         .toolbar(content: {
             if !premiumSubscriptionManager.hasPremiumSubscription {

@@ -8,7 +8,7 @@ struct FildRequest: ExternalContentRequest {
     func makeResponse(from items: [ExternalContentItem]) throws(JournalError) -> TransferContainer {
         let optionalData = try items.first?.data
         let data = try optionalData.unwrap()
-        let link = try JournalError.wrap(JSONDecoder().decode(TransferContainer.self, from: data), localizedDescription: "The app doesn't currently support this data type. We are working to support it.")
+        let link = try JournalError.wrap(JSONDecoder().decode(TransferContainer.self, from: data), description: "The app doesn't currently support this data type. We are working to support it.")
         return link
     }
 }

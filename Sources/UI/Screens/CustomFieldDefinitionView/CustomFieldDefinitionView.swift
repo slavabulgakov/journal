@@ -13,15 +13,15 @@ struct CustomFieldDefinitionView: View {
         VStack {
             List {
                 Section {
-                    TextInput("Name", text: $viewModel.name)
+                    ClearButtonTextField(title: "Title", text: $viewModel.name)
                 }
 
                 Section(
                     header: Text("Field actions"),
-                    footer: Text("The field actions list is displayed when the user taps a field in the note.")
+                    footer: Text("The field actions list is displayed by tapping \(Image(systemName: "ellipsis.circle")) inside a field in the note.")
                 ) {
                     ForEach(viewModel.actionListItems) { item in
-                        makeRow(title: item.title, tap: item.tap, delete: item.delete)
+                        makeRow(title: item.title, subtitle: item.subtitle, tap: item.tap, delete: item.delete)
                     }
                     if viewModel.isEditable {
                         Button("Add field action", systemImage: "plus", role: nil, action: viewModel.addAction)
@@ -30,7 +30,7 @@ struct CustomFieldDefinitionView: View {
 
                 Section(
                     header: Text("Regular expressions"),
-                    footer: Text("The regular expression helps identify fields in imported text.")
+                    footer: Text("The regular expression identifies fields and their attribute values in imported text.")
                 ) {
                     ForEach(viewModel.regexListItems, id: \.self) { regex in
                         makeRow(title: regex, tap: {
@@ -45,11 +45,11 @@ struct CustomFieldDefinitionView: View {
                 }
 
                 Section(
-                    header: Text("Keyboard Type"),
-                    footer: Text("Each field attribute can have a different keyboard type.")
+                    header: Text("Field attributes keyboard type"),
+                    footer: Text("Each field attribute can have its own keyboard type. When entering a value for a field attribute, the keyboard of the selected type will be used.")
                 ) {
                     if viewModel.keyboardPickers.isEmpty {
-                        Text("Fields were not found").foregroundStyle(.gray)
+                        Text("Field attributes were not found").foregroundStyle(.gray)
                     } else {
                         ForEach(viewModel.keyboardPickers, content: KeyboardPickerView.init)
                             .disabled(viewModel.isKeyboardPickerDisabled)
@@ -73,23 +73,52 @@ struct CustomFieldDefinitionView: View {
                 }
             }
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Save", action: { viewModel.saveButtonTap() }).disabled(viewModel.isSaveDisabled)
+                Button("Save", systemImage: "checkmark", action: { viewModel.saveButtonTap() })
+                    .buttonStyle(.borderedProminent)
+                    .disabled(viewModel.isSaveDisabled)
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 if viewModel.isCancelButtonShown {
-                    Button("Cancel", action: { viewModel.cancel() })
+                    Button("Cancel", systemImage: "xmark", action: { viewModel.cancel() })
                 }
             }
         })
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
         .onAppear(perform: viewModel.trackSeenEvent)
+    }
+
+    private func makeRow(title: String, subtitle: String, tap: @escaping () -> Void, delete: @escaping () -> Void) -> some View {
+        Button {
+            tap()
+        } label: {
+            VStack(alignment: .leading) {
+                Text(title)
+                    .foregroundStyle(Color(.label))
+                    .font(.headline)
+                Text(subtitle)
+                    .foregroundStyle(.secondary)
+                    .font(.subheadline)
+            }
+        }
+        .disabled(!viewModel.isEditable)
+        .lineLimit(2)
+        .foregroundStyle(Color(.label))
+        .swipeActions {
+            if viewModel.isEditable {
+                Button("Delete", action: {
+                    withAnimation {
+                        delete()
+                    }
+                }).tint(.red)
+            }
+        }
     }
 
     private func makeRow(title: String, tap: @escaping () -> Void, delete: @escaping () -> Void) -> some View {
         Button(title, action: tap)
             .swipeActions {
                 if viewModel.isEditable {
-                    Button("delete", action: {
+                    Button("Delete", action: {
                         withAnimation {
                             delete()
                         }

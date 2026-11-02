@@ -58,7 +58,7 @@ struct ExtractFieldsView<Content: View>: View {
         .scrollDismissesKeyboard(.immediately)
         .animation(.default, value: viewModel.needsCookieConsent)
         .onAppear(perform: viewModel.loadSharedContent)
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
         .sheet(isPresented: $showGoogleConsentScreen, onDismiss: viewModel.resolveLinks, content: {
             GoogleConsentWebScreen(onDone: { showGoogleConsentScreen = false })
         })

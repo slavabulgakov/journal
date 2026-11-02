@@ -11,8 +11,8 @@ protocol Action {
 
 struct CopyAction: Action {
     let id = "copy"
-    let title: String = "Copy"
-    var executingTitle = "Copied"
+    let title: String = String(localized: "Copy")
+    var executingTitle = String(localized: "Copied")
     let icon = "document.on.document"
     private let value: String
     
@@ -52,8 +52,8 @@ struct CustomAction: Action {
 
 struct AttachmentShowAction: Action {
     let id = "show"
-    let title: String = "Show"
-    var executingTitle = "Showing..."
+    let title: String = String(localized: "Show")
+    var executingTitle = String(localized: "Showing...")
     let icon = "eye"
     private let attachmentValueFetcher: ValueFetcher<Attachment?>
     private let showFile: (URL) -> Void

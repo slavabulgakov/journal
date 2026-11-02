@@ -74,6 +74,6 @@ private struct UnderlyingSearchNotesModifier<Config: SearchNotesConfig>: ViewMod
                 }
             }
         }
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
     }
 }

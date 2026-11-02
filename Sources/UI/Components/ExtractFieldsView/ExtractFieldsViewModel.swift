@@ -10,7 +10,7 @@ final class ExtractFieldsViewModel: BaseViewModel {
     @Published var needsCookieConsent: Bool = false
     @Published var isLinkResolving: Bool = false
     @Published var isSelectFieldsButtonShown: Bool = false
-    @Published var selectButtonTitle: String = ""
+    @Published var selectButtonTitle: LocalizedStringResource = ""
     @Published var text: String = "" {
         didSet {
             guard oldValue != text else { return }
@@ -247,11 +247,11 @@ final class ExtractFieldsViewModel: BaseViewModel {
 private extension Field.Kind {
     var title: String {
         switch self {
-        case .text: "Text"
-        case .phoneNumber: CustomFieldDefinition.phoneNumberName
+        case .text: String(localized: "Text")
+        case .phoneNumber: String(localized: "Phone number")
         case .customFieldDefinition(let name, _): name
-        case .attachment: "File"
-        case .unsupported: "Unknown"
+        case .attachment: String(localized: "File")
+        case .unsupported: String(localized: "Unsupported")
         }
     }
 }

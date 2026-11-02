@@ -26,7 +26,7 @@ enum ExternalContentItem {
                 self = .text(url.absoluteString)
             }
         default:
-            throw JournalError.unexpected(localizedDescription: "The app doesn't currently support this data type. We are working to support it.")
+            throw JournalError.unexpected("The app doesn't currently support this data type. We are working to support it.")
         }
     }
 }

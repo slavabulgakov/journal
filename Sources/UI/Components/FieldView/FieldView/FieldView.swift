@@ -50,6 +50,6 @@ struct FieldView: View {
         }
         .disabled(viewModel.isDisabled)
         .listRowBackground(viewModel.backgroundColor)
-        .errorAlert(error: $viewModel.error)
+        .alert(error: $viewModel.error) {}
     }
 }

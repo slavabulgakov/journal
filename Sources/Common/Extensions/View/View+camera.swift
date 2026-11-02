@@ -17,7 +17,7 @@ extension View {
             task(id: isPresented.wrappedValue) {
                 if isPresented.wrappedValue {
                     isPresented.wrappedValue = false
-                    completion(.failure(.expected(localizedDescription: "Camera not available")))
+                    completion(.failure(.expected("Camera not available")))
                 }
             }
         }

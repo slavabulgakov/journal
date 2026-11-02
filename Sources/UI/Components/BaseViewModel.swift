@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor
 class BaseViewModel: ObservableObject {
-    @Published var error: Error?
+    @Published var error: JournalError?
 
     func run<T>(catching: () throws(JournalError) -> T) -> T? {
         do {

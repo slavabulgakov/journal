@@ -1,6 +1,6 @@
 import Foundation
 
-enum JournalError: Error, LocalizedError, CustomStringConvertible {
+enum JournalError: LocalizedError, CustomStringConvertible {
     case unexpected(localizedDescription: String? = nil, reason: String? = nil, path: String = #file, line: Int = #line, function: String = #function, originalError: Error? = nil)
     case expected(localizedDescription: String, path: String = #file, line: Int = #line, function: String = #function)
 
@@ -31,11 +31,56 @@ enum JournalError: Error, LocalizedError, CustomStringConvertible {
         return text
     }
 
-    static func wrap<T>(_ execute: @autoclosure () throws -> T, localizedDescription: String? = nil, path: String = #file, line: Int = #line, function: String = #function) throws(JournalError) -> T {
+    static func wrap<T>(
+        _ execute: @autoclosure () throws -> T,
+        description: LocalizedStringResource? = nil,
+        path: String = #file,
+        line: Int = #line,
+        function: String = #function
+    ) throws(JournalError) -> T {
         do {
             return try execute()
         } catch {
-            throw Self.unexpected(localizedDescription: localizedDescription, path: path, line: line, function: function, originalError: error)
+            let localizedDescription = description.map(String.init(localized:))
+            throw Self.unexpected(
+                localizedDescription: localizedDescription,
+                path: path,
+                line: line,
+                function: function,
+                originalError: error
+            )
         }
+    }
+
+    static func unexpected(
+        _ description: LocalizedStringResource,
+        reason: String? = nil,
+        path: String = #file,
+        line: Int = #line,
+        function: String = #function,
+        originalError: Error? = nil
+    ) -> Self {
+        .unexpected(
+            localizedDescription: String(localized: description),
+            reason: reason,
+            path: path,
+            line: line,
+            function: function,
+            originalError: originalError
+        )
+    }
+
+    static func expected(
+        _ description: LocalizedStringResource,
+        path: String = #file,
+        line: Int = #line,
+        function: String = #function
+    ) -> Self {
+        .expected(
+            localizedDescription: String(localized: description),
+            path: path,
+            line: line,
+            function: function
+        )
     }
 }
