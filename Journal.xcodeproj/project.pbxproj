@@ -81,6 +81,7 @@
 		DE0F80F22EBA278F00B5A375 /* RootCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0F80F12EBA278F00B5A375 /* RootCoordinator.swift */; };
 		DE10B4012C69463300B2BE20 /* Managed+Duplicatable.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF777C02B8E590D00E0A61E /* Managed+Duplicatable.swift */; };
 		DE126DD82BE0D2D200EFE479 /* FolderSettingsViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE126DD72BE0D2D200EFE479 /* FolderSettingsViewCoordinator.swift */; };
+		DE13D9C23098FBE4008BB85A /* ContentUnavailableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECBE5E9306940C0003FB877 /* ContentUnavailableView.swift */; };
 		DE143B672F5ACCB600C24E27 /* Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE143B662F5ACCB600C24E27 /* Backports.swift */; };
 		DE143B682F5ACCB600C24E27 /* Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE143B662F5ACCB600C24E27 /* Backports.swift */; };
 		DE143B6A2F5ACCD500C24E27 /* View+Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE143B692F5ACCD500C24E27 /* View+Backports.swift */; };
@@ -2330,6 +2331,7 @@
 				DE3E3C90302E262D001F13C1 /* ScreenEvent.swift in Sources */,
 				DECEF1F52F6823C900708A69 /* NoteRowView.swift in Sources */,
 				DE0EBC0C2FFFE11100768B01 /* ThreeLinesRowBlock.swift in Sources */,
+				DE13D9C23098FBE4008BB85A /* ContentUnavailableView.swift in Sources */,
 				DE25B9A62D12B2FD004E244D /* FolderListItemView.swift in Sources */,
 				DE32E9572FB3505C002EF366 /* CloudKitPhoneNumbersCallDirectoryReloader.swift in Sources */,
 				DE8DE56F2E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */,

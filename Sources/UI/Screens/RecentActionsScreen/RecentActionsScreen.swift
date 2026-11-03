@@ -47,5 +47,14 @@ struct RecentActionsList: View {
                 }
             }
         }
+        .overlay {
+            if actions.isEmpty {
+                ContentUnavailableView(
+                    "No Recent Actions",
+                    systemImage: "clock.fill",
+                    description: Text("Actions you run will appear here.")
+                )
+            }
+        }
     }
 }
