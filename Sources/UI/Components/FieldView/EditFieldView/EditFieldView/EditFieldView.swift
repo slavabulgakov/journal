@@ -11,7 +11,7 @@ struct EditFieldView: View {
                 .buttonStyle(.plain)
                 .foregroundColor(.red)
             VStack {
-                TextInput("Title", text: $viewModel.title)
+                ClearButtonTextField(title: "Title", text: $viewModel.title)
                 Divider()
                 makeValueView()
             }
