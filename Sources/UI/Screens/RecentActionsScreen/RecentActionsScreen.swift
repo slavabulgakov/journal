@@ -13,6 +13,14 @@ struct RecentActionsScreen: View {
             actions: FetchRequest(fetchRequest: RecentAction.makeRecentFetchRequest())
         )
         .environment(\.managedObjectContext, viewModel.viewContext)
+        .environment(
+            \.emptyListOverlayContent,
+             EmptyListOverlayContent(
+                title: "No Recent Actions",
+                description: "Actions you run will appear here.",
+                systemImage: "clock.fill"
+             )
+        )
         .navigationTitle("Actions", isSyncing: syncMonitor.isInProgress)
         .alert(error: $viewModel.error) {}
         .onAppear(perform: viewModel.trackSeenEvent)
@@ -47,14 +55,6 @@ struct RecentActionsList: View {
                 }
             }
         }
-        .overlay {
-            if actions.isEmpty {
-                ContentUnavailableView(
-                    "No Recent Actions",
-                    systemImage: "clock.fill",
-                    description: Text("Actions you run will appear here.")
-                )
-            }
-        }
+        .modifier(EmptyListOverlayModifier(isEmpty: actions.isEmpty))
     }
 }

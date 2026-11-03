@@ -93,6 +93,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                 Color.clear.frame(height: 15).listRowInsets(.init())
             }
         }
+        .modifier(EmptyListOverlayModifier(isEmpty: headers.isEmpty && footers.isEmpty && items.isEmpty))
         .environment(\.defaultMinListHeaderHeight, 0)
         .onAppear {
             onItemsCountUpdated(items.count)

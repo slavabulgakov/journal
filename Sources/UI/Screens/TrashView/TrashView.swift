@@ -36,6 +36,14 @@ struct TrashView: View {
             },
             viewContext: viewModel.viewContext
         )
+        .environment(
+            \.emptyListOverlayContent,
+             EmptyListOverlayContent(
+                title: "No notes in trash",
+                description: "Deleted notes will appear here.",
+                systemImage: "trash"
+             )
+        )
         .alert(error: $viewModel.error) {}
         .navigationTitle("Trash", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .notesSearchable(config: SearchTrashNotesConfig(), contextProvider: viewModel.contextProvider, onNoteTap: viewModel.tap)
