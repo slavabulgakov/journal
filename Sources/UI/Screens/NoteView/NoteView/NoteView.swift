@@ -10,25 +10,23 @@ struct NoteView: View {
             .onAppear(perform: viewModel.trackSeenEvent)
             .navigationBarBackButtonHidden(viewModel.navigationBarBackButtonHidden)
             .toolbar(content: {
-                if viewModel.isRecoverButtonShown {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Recover", systemImage: "arrow.up.trash", action: {
-                            viewModel.recover()
-                        })
-                    }
-                }
-                if viewModel.isMoveButtonShown {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Move", systemImage: "folder", action: {
-                            viewModel.move()
-                        })
-                    }
-                }
-                if viewModel.isDeleteButtonShown {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Delete", systemImage: "trash", action: {
-                            viewModel.delete()
-                        })
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Menu("More", systemImage: "ellipsis") {
+                        if viewModel.isRecoverButtonShown {
+                            Button("Recover", systemImage: "arrow.up.trash", action: {
+                                viewModel.recover()
+                            })
+                        }
+                        if viewModel.isMoveButtonShown {
+                            Button("Move", systemImage: "folder", action: {
+                                viewModel.move()
+                            })
+                        }
+                        if viewModel.isDeleteButtonShown {
+                            Button("Delete", systemImage: "trash", action: {
+                                viewModel.delete()
+                            })
+                        }
                     }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
