@@ -6,6 +6,7 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
     @State private var fetchLimit = 1000
     @State private var hasFetchLimitReached = false
     var makeFetchRequest: () -> NSFetchRequest<Item>
+    var header: LocalizedStringKey? = nil
     var headers: [ListViewSupplementaryItem]
     var footers: [ListViewSupplementaryItem]
     var swipeAction: ListViewSwipeAction<Item>
@@ -28,6 +29,7 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
         UnderlyingList<Item, ItemView>(
             items: FetchRequest(fetchRequest: fetchRequest),
             shouldShowLoadingCell: shouldShowLoadingCell,
+            header: header,
             headers: headers,
             footers: footers,
             swipeAction: swipeAction,
@@ -53,6 +55,7 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
 private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: View where ItemView.Item == Item {
     @FetchRequest var items: FetchedResults<Item>
     let shouldShowLoadingCell: Bool
+    let header: LocalizedStringKey?
     let headers: [ListViewSupplementaryItem]
     let footers: [ListViewSupplementaryItem]
     let swipeAction: ListViewSwipeAction<Item>
@@ -90,7 +93,9 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                     })
                 }
             } header: {
-                Color.clear.frame(height: 15).listRowInsets(.init())
+                if let header {
+                    Text(header)
+                }
             }
         }
         .modifier(EmptyListOverlayModifier(isEmpty: headers.isEmpty && footers.isEmpty && items.isEmpty))

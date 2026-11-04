@@ -27,6 +27,7 @@ struct TrashView: View {
     var body: some View {
         ListView<TrashListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
+            header: "Notes are available for 30 days. After that time, they will be permanently deleted.",
             headers: [],
             footers: [],
             swipeAction: viewModel.swipeAction,
