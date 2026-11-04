@@ -33,8 +33,8 @@ struct NotesListView: View {
     var body: some View {
         ListView<NotesListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
-            headers: [],
-            footers: [],
+            headerItems: [],
+            footersItems: [],
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
             onDelete: viewModel.delete,

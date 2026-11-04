@@ -9,8 +9,8 @@ struct DebugDuplicationView: View {
     var body: some View {
         ListView<DebugDuplicationListItemView>(
             makeFetchRequest: makeFetchRequest,
-            headers: [],
-            footers: [],
+            headerItems: [],
+            footersItems: [],
             swipeAction: .none,
             onTap: { _ in },
             onDelete: { _ in },
