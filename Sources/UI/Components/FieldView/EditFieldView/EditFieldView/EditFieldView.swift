@@ -4,6 +4,7 @@ import CoreData
 struct EditFieldView: View {
     @ObservedObject var viewModel: EditFieldViewModel
     @FocusState.Binding var focusedField: UUID?
+    @FocusState private var focusedCustomFieldDefinitionTextInput: String?
 
     var body: some View {
         HStack {
@@ -12,6 +13,8 @@ struct EditFieldView: View {
                 .foregroundColor(.red)
             VStack {
                 ClearButtonTextField(title: "Title", text: $viewModel.title)
+                    .submitLabel(.next)
+                    .onSubmit { focusedField = viewModel.id }
                 Divider()
                 makeValueView()
             }
@@ -28,6 +31,7 @@ struct EditFieldView: View {
                     .focused($focusedField, equals: viewModel.id)
                     .keyboardType(value.keyboard)
                     .textInputAutocapitalization(.never)
+                    .submitLabel(.done)
             }
         case .customFieldDefinition(let customFieldDefinition):
             let values = customFieldDefinition.values
@@ -42,6 +46,14 @@ struct EditFieldView: View {
                             .focused($focusedField, equals: viewModel.id, when: value.variable == firstValueVariable)
                             .keyboardType(value.keyboard)
                             .textInputAutocapitalization(.never)
+                            .submitLabel(value.variable == lastValueVariable ? .done : .next)
+                            .focused($focusedCustomFieldDefinitionTextInput, equals: value.variable)
+                            .onSubmit {
+                                if let index = values.firstIndex(where: { $0.variable == value.variable }),
+                                   index + 1 < values.count {
+                                    focusedCustomFieldDefinitionTextInput = values[index + 1].variable
+                                }
+                            }
                     }
                     if value.variable != lastValueVariable {
                         Divider()
