@@ -1,4 +1,5 @@
 import CoreData
+import RevenueCatUI
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
@@ -21,6 +22,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
     var analytics: AnalyticsManagerProtocol
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
     @State private var displayHelp = false
+    @State private var displayPaywall = false
 
     private var supportedUTTypes: [UTType] {
         let requests: [any ExternalContentRequest] = [TextRequest(), FilesRequest()]
@@ -50,7 +52,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                         makeEditButton(folder)
                         makeImportMenu()
                         if !premiumSubscriptionManager.hasPremiumSubscription {
-                            PremiumSubscriptionMenuButton()
+                            PremiumSubscriptionMenuButton(displayPaywall: $displayPaywall)
                         }
                     }
                 }
@@ -69,7 +71,7 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Menu("More", systemImage: "ellipsis") {
                             makeImportMenu()
-                            PremiumSubscriptionMenuButton()
+                            PremiumSubscriptionMenuButton(displayPaywall: $displayPaywall)
                         }
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
@@ -78,6 +80,9 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 }
             }
         })
+        .sheet(isPresented: $displayPaywall) {
+            PaywallView()
+        }
         .photosPicker(isPresented: $photoPickerIsShown, onCompletion: { result in
             switch result {
             case .success(let attachments):
