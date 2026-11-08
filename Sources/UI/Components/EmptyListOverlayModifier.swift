@@ -2,7 +2,7 @@ import SwiftUI
 
 struct EmptyListOverlayContent {
     let title: LocalizedStringKey
-    let description: LocalizedStringKey
+    var description: LocalizedStringKey?
     let systemImage: String
 }
 
@@ -19,11 +19,18 @@ struct EmptyListOverlayModifier: ViewModifier {
         content
             .overlay {
                 if let listViewEmptyState, isEmpty {
-                    ContentUnavailableView(
-                        listViewEmptyState.title,
-                        systemImage: listViewEmptyState.systemImage,
-                        description: Text(listViewEmptyState.description)
-                    )
+                    if let description = listViewEmptyState.description {
+                        ContentUnavailableView(
+                            listViewEmptyState.title,
+                            systemImage: listViewEmptyState.systemImage,
+                            description: Text(description)
+                        )
+                    } else {
+                        ContentUnavailableView(
+                            listViewEmptyState.title,
+                            systemImage: listViewEmptyState.systemImage,
+                        )
+                    }
                 }
             }
     }

@@ -45,6 +45,13 @@ enum FolderTemplatePicker {
                 persistentContainer: persistentContainer,
                 analytics: analytics
             )
+            .environment(
+                \.emptyListOverlayContent,
+                 EmptyListOverlayContent(
+                    title: "No notes",
+                    systemImage: "list.bullet"
+                 )
+            )
             .toolbar(content: {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Cancel", systemImage: "xmark", action: coordinator.dismiss)
