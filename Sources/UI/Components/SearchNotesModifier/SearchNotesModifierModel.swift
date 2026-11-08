@@ -10,6 +10,7 @@ final class SearchNotesModifierModel<Config: SearchNotesConfig>: ObservableObjec
     @Published var isSearching = false
     @Published var error: JournalError?
     let headerText: String
+    var isEmpty: Bool { notes.isEmpty }
     @Published var searchText: String = "" {
         didSet {
             guard oldValue != searchText else { return }
