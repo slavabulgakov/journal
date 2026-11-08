@@ -11,21 +11,23 @@ struct NoteView: View {
             .navigationBarBackButtonHidden(viewModel.navigationBarBackButtonHidden)
             .toolbar(content: {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Menu("More", systemImage: "ellipsis") {
-                        if viewModel.isRecoverButtonShown {
-                            Button("Recover", systemImage: "arrow.up.trash", action: {
-                                viewModel.recover()
-                            })
-                        }
-                        if viewModel.isMoveButtonShown {
-                            Button("Move", systemImage: "folder", action: {
-                                viewModel.move()
-                            })
-                        }
-                        if viewModel.isDeleteButtonShown {
-                            Button("Delete", systemImage: "trash", action: {
-                                viewModel.delete()
-                            })
+                    if viewModel.isMoreMenuShown {
+                        Menu("More", systemImage: "ellipsis") {
+                            if viewModel.isRecoverButtonShown {
+                                Button("Recover", systemImage: "arrow.up.trash", action: {
+                                    viewModel.recover()
+                                })
+                            }
+                            if viewModel.isMoveButtonShown {
+                                Button("Move", systemImage: "folder", action: {
+                                    viewModel.move()
+                                })
+                            }
+                            if viewModel.isDeleteButtonShown {
+                                Button("Delete", systemImage: "trash", action: {
+                                    viewModel.delete()
+                                })
+                            }
                         }
                     }
                 }
