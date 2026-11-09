@@ -12,23 +12,23 @@ extension EnvironmentValues {
 }
 
 struct EmptyListOverlayModifier: ViewModifier {
-    @Environment(\.emptyListOverlayContent) private var listViewEmptyState
+    @Environment(\.emptyListOverlayContent) private var emptyListOverlayContent
     var isEmpty: Bool
 
     func body(content: Content) -> some View {
         content
             .overlay {
-                if let listViewEmptyState, isEmpty {
-                    if let description = listViewEmptyState.description {
+                if let emptyListOverlayContent, isEmpty {
+                    if let description = emptyListOverlayContent.description {
                         ContentUnavailableView(
-                            listViewEmptyState.title,
-                            systemImage: listViewEmptyState.systemImage,
+                            emptyListOverlayContent.title,
+                            systemImage: emptyListOverlayContent.systemImage,
                             description: Text(description)
                         )
                     } else {
                         ContentUnavailableView(
-                            listViewEmptyState.title,
-                            systemImage: listViewEmptyState.systemImage
+                            emptyListOverlayContent.title,
+                            systemImage: emptyListOverlayContent.systemImage
                         )
                     }
                 }
