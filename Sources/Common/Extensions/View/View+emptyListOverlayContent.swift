@@ -11,7 +11,7 @@ extension View {
              EmptyListOverlayContent(
                 title: title,
                 description: description,
-                systemImage: "list.bullet"
+                systemImage: systemImage
              )
         )
     }
