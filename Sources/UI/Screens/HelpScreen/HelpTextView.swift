@@ -3,7 +3,9 @@ import SwiftUI
 struct HelpTextView: View {
     let url: URL
     let topic: Help.Topic
+    let baseURL: URL = Constants.cloudflareR2
     @Environment(\.analytics) private var analytics
+    @State private var internalDestination: HelpLinkDestination?
     var fetch: (URL) async throws -> Data = URLSession.data
 
     var body: some View {
@@ -12,6 +14,12 @@ struct HelpTextView: View {
             load: load
         ) { text in
             ScrollView { Text(text).padding() }
+        }
+        .environment(\.openURL, OpenURLAction { url in
+            open(url)
+        })
+        .navigationDestination(item: $internalDestination) { destination in
+            destinationView(for: destination)
         }
         .navigationTitle(topic.title)
         .onAppear {
@@ -26,6 +34,68 @@ struct HelpTextView: View {
             markdown: text,
             options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
         )
+    }
+
+    private func open(_ url: URL) -> OpenURLAction.Result {
+        if let destination = HelpLinkDestination(url: url) {
+            internalDestination = destination
+            return .handled
+        }
+        if url.path.hasPrefix("help/"), url.host == nil {
+            return .discarded
+        }
+        return .systemAction(url)
+    }
+
+    @ViewBuilder
+    private func destinationView(for destination: HelpLinkDestination) -> some View {
+        let topic = destination.topic
+        switch topic.kind {
+        case .video(let path):
+            HelpVideoView(topic: topic, videoURL: baseURL.appending(path: path))
+                .ignoresSafeArea(edges: .bottom)
+        case .text(let path):
+            HelpTextView(url: baseURL.appending(path: path), topic: topic)
+        }
+    }
+}
+
+private struct HelpLinkDestination: Identifiable {
+    let id: String
+    let topic: Help.Topic
+
+    init?(url: URL) {
+        guard let type = url.scheme.flatMap(HelpLinkType.init(rawValue:)),
+              !url.path.isEmpty else {
+            return nil
+        }
+        let path = url.path.trimmingPrefix("/")
+        guard !path.isEmpty else { return nil }
+        let title = URL(filePath: path)
+            .deletingPathExtension()
+            .lastPathComponent
+            .replacingOccurrences(of: "-", with: " ")
+            .capitalized
+        id = "\(type.rawValue):\(path)"
+        topic = Help.Topic(
+            id: id,
+            tags: [],
+            title: title,
+            icon: nil,
+            kind: type.kind(path: path)
+        )
+    }
+}
+
+private enum HelpLinkType: String {
+    case video
+    case text
+
+    func kind(path: String) -> Help.Topic.Kind {
+        switch self {
+        case .video: .video(path: path)
+        case .text: .text(path: path)
+        }
     }
 }
 
