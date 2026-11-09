@@ -28,7 +28,7 @@ struct EmptyListOverlayModifier: ViewModifier {
                     } else {
                         ContentUnavailableView(
                             listViewEmptyState.title,
-                            systemImage: listViewEmptyState.systemImage,
+                            systemImage: listViewEmptyState.systemImage
                         )
                     }
                 }
