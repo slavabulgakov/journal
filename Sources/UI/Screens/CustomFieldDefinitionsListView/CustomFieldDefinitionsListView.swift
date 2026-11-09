@@ -50,13 +50,10 @@ struct CustomFieldDefinitionsListView: View {
                 Button("Gallery", systemImage: "square.grid.2x2", action: viewModel.showGallery)
             }
         })
-        .environment(
-            \.emptyListOverlayContent,
-             EmptyListOverlayContent(
-                title: "No fields",
-                description: "Create a new field by tapping the + button above.",
-                systemImage: "list.bullet"
-             )
+        .emptyListOverlayContent(
+            title: "No fields",
+            description: "Create a new field by tapping the + button above.",
+            systemImage: "list.bullet"
         )
         .navigationTitle("Fields", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .alert(error: $viewModel.error) {}

@@ -84,6 +84,8 @@
 		DE13D9C23098FBE4008BB85A /* ContentUnavailableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DECBE5E9306940C0003FB877 /* ContentUnavailableView.swift */; };
 		DE13D9C4309A17E0008BB85A /* EmptyListOverlayModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE13D9C3309A17E0008BB85A /* EmptyListOverlayModifier.swift */; };
 		DE13D9C5309A17E0008BB85A /* EmptyListOverlayModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE13D9C3309A17E0008BB85A /* EmptyListOverlayModifier.swift */; };
+		DE13D9C730A1EAB7008BB85A /* View+emptyListOverlayContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE13D9C630A1EAB7008BB85A /* View+emptyListOverlayContent.swift */; };
+		DE13D9C830A1EC72008BB85A /* View+emptyListOverlayContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE13D9C630A1EAB7008BB85A /* View+emptyListOverlayContent.swift */; };
 		DE143B672F5ACCB600C24E27 /* Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE143B662F5ACCB600C24E27 /* Backports.swift */; };
 		DE143B682F5ACCB600C24E27 /* Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE143B662F5ACCB600C24E27 /* Backports.swift */; };
 		DE143B6A2F5ACCD500C24E27 /* View+Backports.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE143B692F5ACCD500C24E27 /* View+Backports.swift */; };
@@ -581,6 +583,7 @@
 		DE0F80F12EBA278F00B5A375 /* RootCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootCoordinator.swift; sourceTree = "<group>"; };
 		DE126DD72BE0D2D200EFE479 /* FolderSettingsViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSettingsViewCoordinator.swift; sourceTree = "<group>"; };
 		DE13D9C3309A17E0008BB85A /* EmptyListOverlayModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyListOverlayModifier.swift; sourceTree = "<group>"; };
+		DE13D9C630A1EAB7008BB85A /* View+emptyListOverlayContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+emptyListOverlayContent.swift"; sourceTree = "<group>"; };
 		DE143B662F5ACCB600C24E27 /* Backports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backports.swift; sourceTree = "<group>"; };
 		DE143B692F5ACCD500C24E27 /* View+Backports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Backports.swift"; sourceTree = "<group>"; };
 		DE143B6D2F5AEAB700C24E27 /* Backports+Searchable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Backports+Searchable.swift"; sourceTree = "<group>"; };
@@ -1324,6 +1327,7 @@
 		DE4DDFA32F3B80BD0044D55A /* View */ = {
 			isa = PBXGroup;
 			children = (
+				DE13D9C630A1EAB7008BB85A /* View+emptyListOverlayContent.swift */,
 				DE4DDFA42F3B80C90044D55A /* View+camera.swift */,
 				DE4DDF982F3B4F530044D55A /* View+navigationTitle.swift */,
 				DE4DDF992F3B4F530044D55A /* View+photosPicker.swift */,
@@ -2131,6 +2135,7 @@
 				DE8DE5702E7B32F400F24A09 /* UIViewController+ErrorAlert.swift in Sources */,
 				DEF13F6F2C67EE5E00DB4FA3 /* AttachmentContent.swift in Sources */,
 				DE25B9A92D12B3A6004E244D /* NotesListItemView.swift in Sources */,
+				DE13D9C730A1EAB7008BB85A /* View+emptyListOverlayContent.swift in Sources */,
 				760678AB29FC3A9E000C9B86 /* EditFieldViewModel+Kind.swift in Sources */,
 				76DE5C5829C2323800923F0D /* NoteViewModel.swift in Sources */,
 				DECB79E82DBF64FC00CB2AF7 /* NoteViewCoordinatorProtocol.swift in Sources */,
@@ -2355,6 +2360,7 @@
 				DE0EBC0F2FFFE48E00768B01 /* RowChevronRight.swift in Sources */,
 				DE3E3C983030DC2B001F13C1 /* FeedbackTracking.swift in Sources */,
 				DEA2B6F92F975CC100146086 /* UIView+makeSnapshot.swift in Sources */,
+				DE13D9C830A1EC72008BB85A /* View+emptyListOverlayContent.swift in Sources */,
 				DE79BD252C4BF8140008B98B /* JournalError.swift in Sources */,
 				DE25B9AA2D12B3A6004E244D /* NotesListItemView.swift in Sources */,
 				DED1FC402F574E1600004B5D /* TextEditorView.swift in Sources */,

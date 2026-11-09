@@ -73,13 +73,10 @@ private struct UnderlyingSearchNotesModifier<Config: SearchNotesConfig>: ViewMod
                     }
                 }
                 .modifier(EmptyListOverlayModifier(isEmpty: viewModel.isEmpty))
-                .environment(
-                    \.emptyListOverlayContent,
-                     EmptyListOverlayContent(
-                        title: "No results for \"\(viewModel.searchText)\"",
-                        description: "Check your spelling or try a new search.",
-                        systemImage: "magnifyingglass"
-                     )
+                .emptyListOverlayContent(
+                    title: "No results for \"\(viewModel.searchText)\"",
+                    description: "Check your spelling or try a new search.",
+                    systemImage: "magnifyingglass"
                 )
             }
         }

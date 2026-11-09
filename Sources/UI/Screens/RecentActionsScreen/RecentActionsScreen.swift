@@ -13,13 +13,10 @@ struct RecentActionsScreen: View {
             actions: FetchRequest(fetchRequest: RecentAction.makeRecentFetchRequest())
         )
         .environment(\.managedObjectContext, viewModel.viewContext)
-        .environment(
-            \.emptyListOverlayContent,
-             EmptyListOverlayContent(
-                title: "No Recent Actions",
-                description: "Actions you run will appear here.",
-                systemImage: "clock.fill"
-             )
+        .emptyListOverlayContent(
+            title: "No Recent Actions",
+            description: "Actions you run will appear here.",
+            systemImage: "clock.fill"
         )
         .navigationTitle("Actions", isSyncing: syncMonitor.isInProgress)
         .alert(error: $viewModel.error) {}

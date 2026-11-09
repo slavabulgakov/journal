@@ -149,13 +149,10 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         ) { _ in
             checkPasteboardContent()
         }
-        .environment(
-            \.emptyListOverlayContent,
-             EmptyListOverlayContent(
-                title: "No notes",
-                description: "Create a new note by tapping the + button above.",
-                systemImage: "list.bullet"
-             )
+        .emptyListOverlayContent(
+            title: "No notes",
+            description: "Create a new note by tapping the + button above.",
+            systemImage: "list.bullet"
         )
     }
 
