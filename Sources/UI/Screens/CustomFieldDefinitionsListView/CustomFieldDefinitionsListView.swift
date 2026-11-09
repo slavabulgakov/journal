@@ -30,7 +30,7 @@ struct CustomFieldDefinitionsListView: View {
         ListView<CustomFieldDefinitionListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
             headerItems: [],
-            footersItems: [],
+            footerItems: [],
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
             onDelete: { customFieldDefinition in

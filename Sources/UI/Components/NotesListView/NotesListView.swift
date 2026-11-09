@@ -34,7 +34,7 @@ struct NotesListView: View {
         ListView<NotesListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
             headerItems: [],
-            footersItems: [],
+            footerItems: [],
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
             onDelete: viewModel.delete,

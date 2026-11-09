@@ -29,7 +29,7 @@ struct TrashView: View {
             makeFetchRequest: viewModel.makeFetchRequest,
             header: "Notes are available for 30 days. After that time, they will be permanently deleted.",
             headerItems: [],
-            footersItems: [],
+            footerItems: [],
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
             onDelete: { note in

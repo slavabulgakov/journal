@@ -8,7 +8,7 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
     var makeFetchRequest: () -> NSFetchRequest<Item>
     var header: LocalizedStringKey? = nil
     var headerItems: [ListViewSupplementaryItem]
-    var footersItems: [ListViewSupplementaryItem]
+    var footerItems: [ListViewSupplementaryItem]
     var swipeAction: ListViewSwipeAction<Item>
     var onTap: (Item) -> Void
     var onDelete: (Item) -> Void
@@ -31,7 +31,7 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
             shouldShowLoadingCell: shouldShowLoadingCell,
             header: header,
             headerItems: headerItems,
-            footersItems: footersItems,
+            footerItems: footerItems,
             swipeAction: swipeAction,
             onLoadingCellAppear: loadAllItems,
             onTap: onTap,
@@ -57,7 +57,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
     let shouldShowLoadingCell: Bool
     let header: LocalizedStringKey?
     let headerItems: [ListViewSupplementaryItem]
-    let footersItems: [ListViewSupplementaryItem]
+    let footerItems: [ListViewSupplementaryItem]
     let swipeAction: ListViewSwipeAction<Item>
     let onLoadingCellAppear: () -> Void
     let onTap: (Item) -> Void
@@ -87,7 +87,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
                 }
-                ForEach(footersItems, id: \.id) { item in
+                ForEach(footerItems, id: \.id) { item in
                     Button(action: { item.onTap() }, label: {
                         Label(item.title, systemImage: item.systemImage)
                     })
@@ -98,7 +98,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                 }
             }
         }
-        .modifier(EmptyListOverlayModifier(isEmpty: headerItems.isEmpty && footersItems.isEmpty && items.isEmpty))
+        .modifier(EmptyListOverlayModifier(isEmpty: headerItems.isEmpty && footerItems.isEmpty && items.isEmpty))
         .environment(\.defaultMinListHeaderHeight, 0)
         .onAppear {
             onItemsCountUpdated(items.count)

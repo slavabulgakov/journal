@@ -13,7 +13,7 @@ struct FoldersListView: View {
         ListView<FolderListItemView>(
             makeFetchRequest: Self.makeFetchRequest,
             headerItems: headers,
-            footersItems: footers,
+            footerItems: footers,
             swipeAction: swipeAction,
             onTap: onTap,
             onDelete: onDelete,
