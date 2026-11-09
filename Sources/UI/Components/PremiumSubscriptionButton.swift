@@ -22,7 +22,7 @@ struct PremiumSubscriptionButton: View {
 }
 
 struct PremiumSubscriptionMenuButton: View {
-    @State private var displayPaywall = false
+    @Binding var displayPaywall: Bool
 
     var body: some View {
         Button {
@@ -35,9 +35,6 @@ struct PremiumSubscriptionMenuButton: View {
                     .renderingMode(.template)
                     .tint(.indigo)
             }
-        }
-        .sheet(isPresented: $displayPaywall) {
-            PaywallView()
         }
     }
 }
@@ -82,7 +79,7 @@ private struct PremiumSubscriptionIcon: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("More", systemImage: "ellipsis") {
-                    PremiumSubscriptionMenuButton()
+                    PremiumSubscriptionMenuButton(displayPaywall: .constant(false))
                 }
             }
         })

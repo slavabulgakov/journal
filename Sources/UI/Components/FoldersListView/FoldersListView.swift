@@ -12,8 +12,8 @@ struct FoldersListView: View {
     var body: some View {
         ListView<FolderListItemView>(
             makeFetchRequest: Self.makeFetchRequest,
-            headers: headers,
-            footers: footers,
+            headerItems: headers,
+            footerItems: footers,
             swipeAction: swipeAction,
             onTap: onTap,
             onDelete: onDelete,

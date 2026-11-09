@@ -11,6 +11,7 @@ final class NoteViewModel: BaseViewModel {
     var isDeleteButtonShown: Bool { strategy.isDeleteButtonShown }
     var isRecoverButtonShown: Bool { strategy.isTrashed }
     var isMoveButtonShown: Bool { strategy.isMoveButtonShown }
+    var isMoreMenuShown: Bool { isRecoverButtonShown || isMoveButtonShown || isDeleteButtonShown }
     var isEditMode: Bool { mode.isEditMode }
     private let strategy: NoteStrategy
 

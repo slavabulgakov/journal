@@ -6,8 +6,9 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
     @State private var fetchLimit = 1000
     @State private var hasFetchLimitReached = false
     var makeFetchRequest: () -> NSFetchRequest<Item>
-    var headers: [ListViewSupplementaryItem]
-    var footers: [ListViewSupplementaryItem]
+    var header: LocalizedStringKey? = nil
+    var headerItems: [ListViewSupplementaryItem]
+    var footerItems: [ListViewSupplementaryItem]
     var swipeAction: ListViewSwipeAction<Item>
     var onTap: (Item) -> Void
     var onDelete: (Item) -> Void
@@ -28,8 +29,9 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
         UnderlyingList<Item, ItemView>(
             items: FetchRequest(fetchRequest: fetchRequest),
             shouldShowLoadingCell: shouldShowLoadingCell,
-            headers: headers,
-            footers: footers,
+            header: header,
+            headerItems: headerItems,
+            footerItems: footerItems,
             swipeAction: swipeAction,
             onLoadingCellAppear: loadAllItems,
             onTap: onTap,
@@ -53,8 +55,9 @@ struct ListView<ItemView: ListItemView>: View where ItemView.Item: NSManagedObje
 private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: View where ItemView.Item == Item {
     @FetchRequest var items: FetchedResults<Item>
     let shouldShowLoadingCell: Bool
-    let headers: [ListViewSupplementaryItem]
-    let footers: [ListViewSupplementaryItem]
+    let header: LocalizedStringKey?
+    let headerItems: [ListViewSupplementaryItem]
+    let footerItems: [ListViewSupplementaryItem]
     let swipeAction: ListViewSwipeAction<Item>
     let onLoadingCellAppear: () -> Void
     let onTap: (Item) -> Void
@@ -64,7 +67,7 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
     var body: some View {
         List {
             Section {
-                ForEach(headers, id: \.id) { header in
+                ForEach(headerItems, id: \.id) { header in
                     Button(action: { header.onTap() }, label: {
                         Label(header.title, systemImage: header.systemImage)
                     })
@@ -84,15 +87,18 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
                 }
-                ForEach(footers, id: \.id) { item in
+                ForEach(footerItems, id: \.id) { item in
                     Button(action: { item.onTap() }, label: {
                         Label(item.title, systemImage: item.systemImage)
                     })
                 }
             } header: {
-                Color.clear.frame(height: 15).listRowInsets(.init())
+                if let header {
+                    Text(header)
+                }
             }
         }
+        .modifier(EmptyListOverlayModifier(isEmpty: headerItems.isEmpty && footerItems.isEmpty && items.isEmpty))
         .environment(\.defaultMinListHeaderHeight, 0)
         .onAppear {
             onItemsCountUpdated(items.count)

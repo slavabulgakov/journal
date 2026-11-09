@@ -29,8 +29,8 @@ struct CustomFieldDefinitionsListView: View {
     var body: some View {
         ListView<CustomFieldDefinitionListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
-            headers: [],
-            footers: [],
+            headerItems: [],
+            footerItems: [],
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
             onDelete: { customFieldDefinition in
@@ -50,6 +50,11 @@ struct CustomFieldDefinitionsListView: View {
                 Button("Gallery", systemImage: "square.grid.2x2", action: viewModel.showGallery)
             }
         })
+        .emptyListOverlayContent(
+            title: "No fields",
+            description: "Create a new field by tapping the + button above.",
+            systemImage: "list.bullet"
+        )
         .navigationTitle("Fields", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)
         .alert(error: $viewModel.error) {}
         .alert("Remove \"\(customFieldDefinitionToDelete?.name, default: "")\"?", isPresented: showDeleteAlert, presenting: customFieldDefinitionToDelete) { customFieldDefinition in

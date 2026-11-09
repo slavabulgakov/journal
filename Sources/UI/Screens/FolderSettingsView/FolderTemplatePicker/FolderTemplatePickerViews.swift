@@ -15,10 +15,11 @@ enum FolderTemplatePicker {
                 contextProvider: contextProvider
             )
             .toolbar(content: {
-                ToolbarItem(placement: .automatic) {
-                    Button("Cancel", action: coordinator.dismiss)
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Cancel", systemImage: "xmark", action: coordinator.dismiss)
                 }
             })
+            .navigationTitle("Set template…")
             .notesSearchable(config: SearchAllNotesConfig(), contextProvider: contextProvider, onNoteTap: coordinator.select)
         }
     }
@@ -44,9 +45,10 @@ enum FolderTemplatePicker {
                 persistentContainer: persistentContainer,
                 analytics: analytics
             )
+            .emptyListOverlayContent(title: "No notes", systemImage: "list.bullet")
             .toolbar(content: {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Cancel", action: coordinator.dismiss)
+                    Button("Cancel", systemImage: "xmark", action: coordinator.dismiss)
                 }
             })
             .notesSearchable(config: config, contextProvider: contextProvider, onNoteTap: coordinator.select)

@@ -27,14 +27,20 @@ struct TrashView: View {
     var body: some View {
         ListView<TrashListItemView>(
             makeFetchRequest: viewModel.makeFetchRequest,
-            headers: [],
-            footers: [],
+            header: "Notes are available for 30 days. After that time, they will be permanently deleted.",
+            headerItems: [],
+            footerItems: [],
             swipeAction: viewModel.swipeAction,
             onTap: viewModel.tap,
             onDelete: { note in
                 noteToDelete = note
             },
             viewContext: viewModel.viewContext
+        )
+        .emptyListOverlayContent(
+            title: "No notes in trash",
+            description: "Deleted notes will appear here.",
+            systemImage: "trash"
         )
         .alert(error: $viewModel.error) {}
         .navigationTitle("Trash", isSyncing: syncMonitor.isInProgress, count: entityCountMonitor.count)

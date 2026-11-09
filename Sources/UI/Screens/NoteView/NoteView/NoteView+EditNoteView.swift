@@ -25,11 +25,11 @@ extension NoteView {
                         Button("Add new field...", action: viewModel.addNewCustomFieldDefinition)
                             .onAppear(perform: viewModel.loadCustomFieldMenuCommands)
                     } header: {
-                        Text("Add more")
+                        Text("Add field")
                     }
                 } label: {
                     HStack {
-                        Label("Add more", systemImage: "plus")
+                        Label("Add field", systemImage: "plus")
                         Spacer()
                         Image(systemName: "chevron.down")
                     }
