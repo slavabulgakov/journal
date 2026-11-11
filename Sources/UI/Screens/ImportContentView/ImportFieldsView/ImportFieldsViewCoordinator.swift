@@ -65,7 +65,7 @@ extension ImportFieldsViewCoordinator: ImportFieldsViewCoordinatorProtocol {
     }
 
     func openNoteInApp(noteId: String) throws(JournalError) {
-        let url = try URL(string: "fild://note?id=\(noteId)").unwrap()
+        let url = try URL(string: "\(Constants.appScheme)://note/\(noteId)").unwrap()
         container?.open(url)
     }
 }
