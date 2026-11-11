@@ -5,18 +5,19 @@ struct HelpScreen: View {
     @Environment(\.locale) private var locale
     @Environment(\.analytics) private var analytics
     @Environment(\.helpTag) private var tag
+    @State private var path = [String]()
     private let cloudflareR2 = Constants.cloudflareR2
     private var languageCode: String { locale.language.languageCode?.identifier ?? "en" }
 
     var fetch: (URL) async throws -> Data = URLSession.data
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             LoadableContent(
-                isEmpty: \.isEmpty,
-                load: loadSections
-            ) { sections in
-                List(sections) { section in
+                isEmpty: \.sections.isEmpty,
+                load: loadContent
+            ) { content in
+                List(content.sections) { section in
                     Section {
                         ForEach(section.topics) { topic in
                             NavigationLink(value: topic.id) {
@@ -39,8 +40,10 @@ struct HelpScreen: View {
                 }
                 .foregroundStyle(Color(.label))
                 .navigationDestination(for: String.self) { id in
-                    if let topic = sections.lazy.flatMap(\.topics).first(where: { $0.id == id }) {
+                    if let topic = content.topics.first(where: { $0.id == id }) {
                         destination(for: topic)
+                    } else {
+                        ContentUnavailableView("No Content", systemImage: "questionmark.circle")
                     }
                 }
             }
@@ -56,22 +59,28 @@ struct HelpScreen: View {
         }
     }
 
-    private func loadSections() async throws -> [Help.Section] {
-        let url = cloudflareR2.appendingPathComponent("help/v1/texts/\(languageCode)/menu.json")
+    private func loadContent() async throws -> Content {
+        let url = cloudflareR2.appendingPathComponent("help/v1/texts/\(languageCode)/manifest.json")
         let data = try await fetch(url)
         let help = try JSONDecoder().journal.decode(Help.self, from: data)
-        return help.sections.compactMap { section in
-            let topics = section.topics.filter {
-                $0.tags.isEmpty || tag.map($0.tags.contains) ?? true
-            }
+        let sections = help.sections.compactMap { section -> Content.Section? in
+            let topics = section
+                .topicIDs
+                .compactMap { topicID in
+                    help.topics.first(where: { $0.id == topicID })
+                }
+                .filter { topic in
+                    topic.tags.isEmpty || tag.map(topic.tags.contains) ?? true
+                }
             guard !topics.isEmpty else { return nil }
-            return Help.Section(
+            return Content.Section(
                 id: section.id,
                 header: section.header,
                 footer: section.footer,
                 topics: topics
             )
         }
+        return Content(sections: sections, topics: help.topics)
     }
 
     @ViewBuilder
@@ -81,7 +90,19 @@ struct HelpScreen: View {
             HelpVideoView(topic: topic, videoURL: cloudflareR2.appending(path: path))
                 .ignoresSafeArea(edges: .bottom)
         case .text(let path):
-            HelpTextView(url: cloudflareR2.appending(path: path), topic: topic)
+            HelpTextView(url: cloudflareR2.appending(path: path), topic: topic, path: $path)
+        }
+    }
+
+    struct Content {
+        let sections: [Section]
+        let topics: [Help.Topic]
+
+        struct Section: Identifiable {
+            let id: String
+            let header: String
+            let footer: String
+            let topics: [Help.Topic]
         }
     }
 }
@@ -95,23 +116,28 @@ extension EnvironmentValues {
 private let json =
         """
         {
+          "topics": [
+            {
+              "id": "add-note",
+              "tags": [
+                "notes"
+              ],
+              "title": "How to add a note",
+              "icon": "document.badge.plus",
+              "kind": {
+                "video": {
+                  "path": "help/v1/videos/add-note.mov"
+                }
+              }
+            }
+          ],
           "sections": [
             {
               "id": "main",
               "header": "",
               "footer": "",
-              "topics": [
-                {
-                  "id": "add-note",
-                  "tags": ["notes"],
-                  "title": "How to add a note",
-                  "icon": "document.badge.plus",
-                  "kind": {
-                    "video": {
-                      "path": "help/v1/videos/add-note.mov"
-                    }
-                  }
-                }
+              "topicIDs": [
+                "add-note"
               ]
             }
           ]

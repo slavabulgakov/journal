@@ -3,6 +3,7 @@ import SwiftUI
 struct HelpTextView: View {
     let url: URL
     let topic: Help.Topic
+    @Binding var path: [String]
     @Environment(\.analytics) private var analytics
     var fetch: (URL) async throws -> Data = URLSession.data
 
@@ -13,6 +14,7 @@ struct HelpTextView: View {
         ) { text in
             ScrollView { Text(text).padding() }
         }
+        .environment(\.openURL, OpenURLAction(handler: open(url:)))
         .navigationTitle(topic.title)
         .onAppear {
             analytics.track(HelpTracking.Event.contentViewed(topicID: topic.id))
@@ -27,6 +29,11 @@ struct HelpTextView: View {
             options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
         )
     }
+
+    private func open(url: URL) -> OpenURLAction.Result {
+        path.append(url.absoluteString)
+        return .handled
+    }
 }
 
 #if DEBUG
@@ -37,7 +44,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Success") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")),
+        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), path: .constant([]),
         fetch: { _ in
             """
             # Journal
@@ -54,7 +61,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Network error") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")),
+        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), path: .constant([]),
         fetch: { _ in throw JournalError.expected("") }
     )
     .environment(\.analytics, MockAnalyticsManager())
@@ -63,7 +70,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Slow load") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")),
+        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), path: .constant([]),
         fetch: { _ in
             try await Task.sleep(for: .seconds(20))
             return "Loaded after a delay.".data(using: .utf8)!
