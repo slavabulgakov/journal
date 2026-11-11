@@ -24,6 +24,7 @@ enum Constants {
     static let lastHandledPhoneNumberTimestampKey = "CallDirectoryHandler.lastHandledPhoneNumberTimestamp"
     static let callDirectoryExtensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
     static let cloudflareR2 = URL(string: "https://journal.slavabulgakov.workers.dev")!
+    static let appScheme = "fild"
 }
 
 private func processEnvironmentVariable(for key: String) -> String? {

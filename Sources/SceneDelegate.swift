@@ -181,7 +181,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         do throws(JournalError) {
             let components = try URLComponents(url: url, resolvingAgainstBaseURL: false).unwrap()
-            if components.scheme == "fild" {
+            if components.scheme == Constants.appScheme {
                 guard components.host == "note" else { throw JournalError.unexpected() }
                 let queryItems = components.queryItems ?? []
                 let query = try queryItems.first(where: { $0.name == "id" }).unwrap()
