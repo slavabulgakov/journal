@@ -3,7 +3,7 @@ import SwiftUI
 struct HelpTextView: View {
     let url: URL
     let topic: Help.Topic
-    @Binding var path: [String]
+    @Binding var navigationStackPath: [String]
     @Environment(\.analytics) private var analytics
     var fetch: (URL) async throws -> Data = URLSession.data
 
@@ -35,7 +35,7 @@ struct HelpTextView: View {
             return .systemAction(url)
         }
         if url.host() == "help", url.pathComponents.prefix(2) == ["/", "topic"] {
-            path.append(url.lastPathComponent)
+            navigationStackPath.append(url.lastPathComponent)
             return .handled
         }
         return .discarded
@@ -50,7 +50,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Success") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), path: .constant([]),
+        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), navigationStackPath: .constant([]),
         fetch: { _ in
             """
             # Journal
@@ -67,7 +67,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Network error") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), path: .constant([]),
+        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), navigationStackPath: .constant([]),
         fetch: { _ in throw JournalError.expected("") }
     )
     .environment(\.analytics, MockAnalyticsManager())
@@ -76,7 +76,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Slow load") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), path: .constant([]),
+        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), navigationStackPath: .constant([]),
         fetch: { _ in
             try await Task.sleep(for: .seconds(20))
             return "Loaded after a delay.".data(using: .utf8)!
