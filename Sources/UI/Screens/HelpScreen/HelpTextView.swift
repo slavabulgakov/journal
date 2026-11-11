@@ -31,11 +31,14 @@ struct HelpTextView: View {
     }
 
     private func open(url: URL) -> OpenURLAction.Result {
-        if url.scheme == Constants.appScheme, url.host() == "help", url.pathComponents.prefix(2) == ["/", "topic"] {
+        guard url.scheme == Constants.appScheme else {
+            return .systemAction(url)
+        }
+        if url.host() == "help", url.pathComponents.prefix(2) == ["/", "topic"] {
             path.append(url.lastPathComponent)
             return .handled
         }
-        return .systemAction(url)
+        return .discarded
     }
 }
 
