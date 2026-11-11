@@ -177,15 +177,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let url = urlContexts.first?.url else { return }
 
         // Support format:
-        // fild://note?id=E621E1F8-C36C-495A-93FC-0C247A3E6E5F
+        // fild://note/<id>
+        // Example: fild://note/E621E1F8-C36C-495A-93FC-0C247A3E6E5F
 
         do throws(JournalError) {
-            let components = try URLComponents(url: url, resolvingAgainstBaseURL: false).unwrap()
-            if components.scheme == "fild" {
-                guard components.host == "note" else { throw JournalError.unexpected() }
-                let queryItems = components.queryItems ?? []
-                let query = try queryItems.first(where: { $0.name == "id" }).unwrap()
-                let id = try query.value.unwrap()
+            if url.scheme == Constants.appScheme {
+                guard url.host() == "note" else { throw JournalError.unexpected() }
+                let id = url.lastPathComponent
                 let uuid = try UUID(uuidString: id).unwrap()
                 let viewContext = serviceLocator.get(ContextProvider.self).viewContext
                 let note = try Note.findOrFetch(in: viewContext, id: uuid).unwrap()

@@ -101,7 +101,7 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     }
 
     func phoneNumberVariableValues(_ phoneNumber: String) -> [String: String] {
-        Dictionary(uniqueKeysWithValues: actions.variables.map { ($0, phoneNumber) })
+        Dictionary(actions.variables.map { ($0, phoneNumber) }, uniquingKeysWith: { first, _ in first })
     }
 
     func markAsPermanentlyDeleted() {

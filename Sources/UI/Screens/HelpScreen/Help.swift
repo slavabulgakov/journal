@@ -1,11 +1,12 @@
 struct Help: Decodable {
+    let topics: [Topic]
     let sections: [Section]
 
     struct Section: Identifiable, Decodable {
         let id: String
         let header: String
         let footer: String
-        let topics: [Topic]
+        let topicIDs: [String]
     }
 
     struct Topic: Identifiable, Decodable {
