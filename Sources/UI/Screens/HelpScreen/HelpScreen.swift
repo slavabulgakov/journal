@@ -5,14 +5,14 @@ struct HelpScreen: View {
     @Environment(\.locale) private var locale
     @Environment(\.analytics) private var analytics
     @Environment(\.helpTag) private var tag
-    @State private var path = [String]()
+    @State private var navigationStackPath = [String]()
     private let cloudflareR2 = Constants.cloudflareR2
     private var languageCode: String { locale.language.languageCode?.identifier ?? "en" }
 
     var fetch: (URL) async throws -> Data = URLSession.data
 
     var body: some View {
-        NavigationStack(path: $path) {
+        NavigationStack(path: $navigationStackPath) {
             LoadableContent(
                 isEmpty: \.sections.isEmpty,
                 load: loadContent
@@ -91,7 +91,7 @@ struct HelpScreen: View {
             HelpVideoView(topic: topic, videoURL: cloudflareR2.appending(path: path))
                 .ignoresSafeArea(edges: .bottom)
         case .text(let path):
-            HelpTextView(url: cloudflareR2.appending(path: path), topic: topic, path: $path)
+            HelpTextView(url: cloudflareR2.appending(path: path), topic: topic, path: $navigationStackPath)
         }
     }
 
