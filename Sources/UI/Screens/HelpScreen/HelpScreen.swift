@@ -63,14 +63,15 @@ struct HelpScreen: View {
         let url = cloudflareR2.appendingPathComponent("help/v1/texts/\(languageCode)/manifest.json")
         let data = try await fetch(url)
         let help = try JSONDecoder().journal.decode(Help.self, from: data)
+        let topics: [String: Help.Topic] = Dictionary(uniqueKeysWithValues: help.topics.map { ($0.id, $0) })
         let sections = help.sections.compactMap { section -> Content.Section? in
             let topics = section
                 .topicIDs
-                .compactMap { topicID in
-                    help.topics.first(where: { $0.id == topicID })
-                }
-                .filter { topic in
-                    topic.tags.isEmpty || tag.map(topic.tags.contains) ?? true
+                .compactMap {
+                    if let topic = topics[$0], topic.tags.isEmpty || tag.map(topic.tags.contains) ?? true {
+                        return topic
+                    }
+                    return nil
                 }
             guard !topics.isEmpty else { return nil }
             return Content.Section(
