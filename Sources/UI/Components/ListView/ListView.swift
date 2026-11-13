@@ -68,9 +68,16 @@ private struct UnderlyingList<Item: NSManagedObject, ItemView: ListItemView>: Vi
         List {
             Section {
                 ForEach(headerItems, id: \.id) { header in
-                    Button(action: { header.onTap() }, label: {
-                        Label(header.title, systemImage: header.systemImage)
-                    })
+                    if let color = header.color {
+                        Button(action: { header.onTap() }, label: {
+                            Label(header.title, systemImage: header.systemImage)
+                        })
+                        .foregroundStyle(color)
+                    } else {
+                        Button(action: { header.onTap() }, label: {
+                            Label(header.title, systemImage: header.systemImage)
+                        })
+                    }
                 }
                 ForEach(items, id: \.objectID) { item in
                     Button(action: { onTap(item) }, label: { ItemView(item) })

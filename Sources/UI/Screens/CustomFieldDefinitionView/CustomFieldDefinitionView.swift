@@ -72,6 +72,9 @@ struct CustomFieldDefinitionView: View {
                     })
                 }
             }
+            if #available(iOS 26.0, *) {
+                ToolbarSpacer(.fixed, placement: .navigationBarTrailing)
+            }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Save", systemImage: "checkmark", action: { viewModel.saveButtonTap() })
                     .buttonStyle(.borderedProminent)
