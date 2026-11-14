@@ -7,7 +7,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     let id: UUID
     var title: String
     var kind: Kind
-    var backgroundColor: Color? { isExecutingDefaultAction ? .indigo : nil }
+    var backgroundColor: Color? { isExecutingDefaultAction ? .accent : nil }
     var titleColor: Color { isExecutingDefaultAction ? .white : .secondary }
     var actionsButtonColor: Color { isExecutingDefaultAction ? .white : .secondary }
     var executingActionTitle = ""
