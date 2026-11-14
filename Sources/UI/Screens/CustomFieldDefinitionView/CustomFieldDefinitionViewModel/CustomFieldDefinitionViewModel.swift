@@ -37,9 +37,6 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
             currentState.name = trimmedName
         }
     }
-    var navigationTitle: String {
-        trimmedName.isEmpty ? String(localized: "New field") : trimmedName
-    }
     var entity: CustomFieldDefinition?
     var isEditable: Bool { mode.isEditable }
     var isModal: Bool { mode.isModal }
