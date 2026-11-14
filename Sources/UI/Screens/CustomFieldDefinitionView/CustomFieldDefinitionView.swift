@@ -14,6 +14,7 @@ struct CustomFieldDefinitionView: View {
             List {
                 Section {
                     ClearButtonTextField(title: "Title", text: $viewModel.name)
+                        .keyboardType(.asciiCapable)
                 }
 
                 Section(
