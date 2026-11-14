@@ -23,7 +23,7 @@ struct PremiumLimitWarning: View {
                             makeCoupleTexts(text1: "Free", text2: "\(maxFreeItemsCount)")
                         }
                     UnevenRoundedRectangle(topLeadingRadius: 0, bottomLeadingRadius: 0, bottomTrailingRadius: 20, topTrailingRadius: 20)
-                        .fill(.indigo)
+                        .fill(.premium)
                         .overlay {
                             makeCoupleTexts(text1: "Fild+", text2: "∞")
                                 .foregroundStyle(.white)
