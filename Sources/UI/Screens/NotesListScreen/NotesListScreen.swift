@@ -50,10 +50,10 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu("More", systemImage: "ellipsis") {
                         makeEditButton(folder)
-                        makeImportMenu()
                         if !premiumSubscriptionManager.hasPremiumSubscription {
                             PremiumSubscriptionMenuButton(displayPaywall: $displayPaywall)
                         }
+                        makeImportSection()
                     }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -70,8 +70,8 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
                 } else {
                     ToolbarItem(placement: .navigationBarTrailing) {
                         Menu("More", systemImage: "ellipsis") {
-                            makeImportMenu()
                             PremiumSubscriptionMenuButton(displayPaywall: $displayPaywall)
+                            makeImportSection()
                         }
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
@@ -186,40 +186,46 @@ struct NotesListScreen<Config: SearchNotesConfig>: View {
         })
     }
 
-    private func makeImportMenu() -> some View {
-        Menu {
-            Section {
-                Button("Files", action: {
-                    analytics.track(ImportTracking.Event.fromFiles)
-                    filesPickerIsShown = true
-                })
-                Button("Photos", action: {
-                    analytics.track(ImportTracking.Event.fromPhotos)
-                    Task {
-                        if await requestGalleryAuthorizationIfNeeded() {
-                            photoPickerIsShown.toggle()
-                        } else {
-                            settingsAlertIsShown.toggle()
-                        }
-                    }
-                })
-                if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                    Button("From camera") {
-                        analytics.track(ImportTracking.Event.fromCamera)
-                        cameraIsShown = true
+    private func makeImportSection() -> some View {
+        Section {
+            Button("Files", action: {
+                analytics.track(ImportTracking.Event.fromFiles)
+                filesPickerIsShown = true
+            })
+            Button("Photos", action: {
+                analytics.track(ImportTracking.Event.fromPhotos)
+                Task {
+                    if await requestGalleryAuthorizationIfNeeded() {
+                        photoPickerIsShown.toggle()
+                    } else {
+                        settingsAlertIsShown.toggle()
                     }
                 }
-                Button("From text", action: {
-                    analytics.track(ImportTracking.Event.fromText)
-                    coordinator.showImportContentView(EmptyExternalContent(), in: content.folder)
-                })
-                if hasPasteboardContent {
-                    Button("From pasteboard", action: {
-                        analytics.track(ImportTracking.Event.fromPasteboard)
-                        importFromPasteboard()
-                    })
+            })
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                Button("From camera") {
+                    analytics.track(ImportTracking.Event.fromCamera)
+                    cameraIsShown = true
                 }
             }
+            Button("From text", action: {
+                analytics.track(ImportTracking.Event.fromText)
+                coordinator.showImportContentView(EmptyExternalContent(), in: content.folder)
+            })
+            if hasPasteboardContent {
+                Button("From pasteboard", action: {
+                    analytics.track(ImportTracking.Event.fromPasteboard)
+                    importFromPasteboard()
+                })
+            }
+        } header: {
+            Text("Import")
+        }
+    }
+
+    private func makeImportMenu() -> some View {
+        Menu {
+            makeImportSection()
         } label: {
             Label("Import", systemImage: "square.and.arrow.down")
         }
