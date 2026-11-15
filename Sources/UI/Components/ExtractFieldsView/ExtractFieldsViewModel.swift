@@ -11,6 +11,7 @@ final class ExtractFieldsViewModel: BaseViewModel {
     @Published var isLinkResolving: Bool = false
     @Published var isSelectFieldsButtonShown: Bool = false
     @Published var selectButtonTitle: LocalizedStringResource = ""
+    @Published var hasLinks = false
     @Published var text: String = "" {
         didSet {
             guard oldValue != text else { return }
@@ -170,6 +171,7 @@ final class ExtractFieldsViewModel: BaseViewModel {
                 isLinkResolving = true
                 resolvedLinks.removeAll()
                 let links = detectLinks(in: text)
+                hasLinks = !links.isEmpty
                 guard !links.isEmpty else { return }
                 try await resolve(links)
             } catch let error as JournalError {
