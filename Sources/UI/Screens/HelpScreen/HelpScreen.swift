@@ -139,7 +139,7 @@ private let json =
                   "id": "add-note",
                   "tags": [
                     "notes"
-                  ],
+                  ]
                 }
               ]
             }
