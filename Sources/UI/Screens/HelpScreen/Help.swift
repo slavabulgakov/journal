@@ -6,12 +6,16 @@ struct Help: Decodable {
         let id: String
         let header: String
         let footer: String
-        let topicIDs: [String]
+        let topics: [Topic]
+
+        struct Topic: Decodable {
+            let id: String
+            let tags: [Tag]
+        }
     }
 
     struct Topic: Identifiable, Decodable {
         let id: String
-        let tags: [Tag]
         let title: String
         let icon: String?
         let kind: Kind

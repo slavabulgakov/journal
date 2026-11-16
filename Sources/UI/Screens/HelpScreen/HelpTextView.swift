@@ -50,7 +50,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Success") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), navigationStackPath: .constant([]),
+        topic: .init(id: "about", title: "About", icon: nil, kind: .text(path: "")), navigationStackPath: .constant([]),
         fetch: { _ in
             """
             # Journal
@@ -67,7 +67,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Network error") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), navigationStackPath: .constant([]),
+        topic: .init(id: "about", title: "About", icon: nil, kind: .text(path: "")), navigationStackPath: .constant([]),
         fetch: { _ in throw JournalError.expected("") }
     )
     .environment(\.analytics, MockAnalyticsManager())
@@ -76,7 +76,7 @@ private final class MockAnalyticsManager: AnalyticsManagerProtocol {
 #Preview("Slow load") {
     HelpTextView(
         url: URL(string: "https://example.com")!,
-        topic: .init(id: "about", tags: [], title: "About", icon: nil, kind: .text(path: "")), navigationStackPath: .constant([]),
+        topic: .init(id: "about", title: "About", icon: nil, kind: .text(path: "")), navigationStackPath: .constant([]),
         fetch: { _ in
             try await Task.sleep(for: .seconds(20))
             return "Loaded after a delay.".data(using: .utf8)!

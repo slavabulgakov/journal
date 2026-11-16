@@ -66,9 +66,9 @@ struct HelpScreen: View {
         let topicsByID = Dictionary(help.topics.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let sections = help.sections.compactMap { section -> Content.Section? in
             let topics = section
-                .topicIDs
+                .topics
                 .compactMap {
-                    if let topic = topicsByID[$0], topic.tags.isEmpty || tag.map(topic.tags.contains) ?? true {
+                    if let topic = topicsByID[$0.id], $0.tags.isEmpty || tag.map($0.tags.contains) ?? true {
                         return topic
                     }
                     return nil
@@ -120,9 +120,6 @@ private let json =
           "topics": [
             {
               "id": "add-note",
-              "tags": [
-                "notes"
-              ],
               "title": "How to add a note",
               "icon": "document.badge.plus",
               "kind": {
@@ -137,8 +134,13 @@ private let json =
               "id": "main",
               "header": "",
               "footer": "",
-              "topicIDs": [
-                "add-note"
+              "topics": [
+                {
+                  "id": "add-note",
+                  "tags": [
+                    "notes"
+                  ],
+                }
               ]
             }
           ]
