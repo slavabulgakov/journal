@@ -48,7 +48,12 @@ struct ExtractFieldsView<Content: View>: View {
                     if viewModel.isLinkResolving {
                         ProgressView()
                     } else if !isTextEditorFocused && viewModel.hasLinks {
-                        Button("", systemImage: "arrow.trianglehead.clockwise.rotate.90", action: viewModel.resolveLinks)
+                        Button(
+                            "Extract from links",
+                            systemImage: "arrow.trianglehead.clockwise.rotate.90",
+                            action: viewModel.resolveLinks
+                        )
+                        .labelStyle(.iconOnly)
                     }
                     Spacer()
                     if viewModel.isSelectFieldsButtonShown {

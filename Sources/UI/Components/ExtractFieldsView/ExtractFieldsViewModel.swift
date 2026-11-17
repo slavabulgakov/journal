@@ -166,7 +166,7 @@ final class ExtractFieldsViewModel: BaseViewModel {
                 self?.isLinkResolving = false
             }
             do {
-                try await Task.sleep(nanoseconds: NSEC_PER_SEC)
+                try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
                 guard let self else { return }
                 isLinkResolving = true
                 resolvedLinks.removeAll()
