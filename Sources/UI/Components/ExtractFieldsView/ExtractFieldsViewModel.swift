@@ -8,7 +8,9 @@ final class ExtractFieldsViewModel: BaseViewModel {
         }
     }
     @Published var needsCookieConsent: Bool = false
-    @Published var isLinkResolving: Bool = false
+    var isLinkResolving: Bool { !resolveLinksTaskIDs.isEmpty }
+    @Published var resolveLinksTaskIDs = Set<Int>()
+    private var resolveLinksTaskID = 0
     @Published var isSelectFieldsButtonShown: Bool = false
     @Published var selectButtonTitle: LocalizedStringResource = ""
     @Published var hasLinks = false
@@ -161,14 +163,16 @@ final class ExtractFieldsViewModel: BaseViewModel {
 
     func resolveLinks() {
         resolveLinksTask?.cancel()
+        resolveLinksTaskID += 1
+        let resolveLinksTaskID = resolveLinksTaskID
         resolveLinksTask = Task { [weak self] in
             defer {
-                self?.isLinkResolving = false
+                self?.resolveLinksTaskIDs.remove(resolveLinksTaskID)
             }
             do {
-                try await Task.sleep(nanoseconds: NSEC_PER_SEC / 2)
                 guard let self else { return }
-                isLinkResolving = true
+                resolveLinksTaskIDs.insert(resolveLinksTaskID)
+                try await Task.sleep(nanoseconds: NSEC_PER_SEC)
                 resolvedLinks.removeAll()
                 let links = detectLinks(in: text)
                 hasLinks = !links.isEmpty
