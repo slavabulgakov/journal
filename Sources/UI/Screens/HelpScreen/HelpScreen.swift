@@ -67,8 +67,8 @@ struct HelpScreen: View {
         let sections = help.sections.compactMap { section -> Content.Section? in
             let topics = section
                 .topics
-                .compactMap {
-                    if let topic = topicsByID[$0.id], $0.tags.isEmpty || tag.map($0.tags.contains) ?? true {
+                .compactMap { menuTopic in
+                    if let topic = topicsByID[menuTopic.id], menuTopic.tags.isEmpty || tag.map(menuTopic.tags.contains) ?? true {
                         return topic
                     }
                     return nil
