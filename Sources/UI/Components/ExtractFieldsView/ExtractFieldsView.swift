@@ -44,9 +44,16 @@ struct ExtractFieldsView<Content: View>: View {
                 }
             }, header: {
                 HStack {
-                    Text("Extracted fields")
+                    Text("Found fields")
                     if viewModel.isLinkResolving {
                         ProgressView()
+                    } else if !isTextEditorFocused && viewModel.hasLinks {
+                        Button(
+                            "Extract from links",
+                            systemImage: "arrow.trianglehead.clockwise.rotate.90",
+                            action: viewModel.resolveLinks
+                        )
+                        .labelStyle(.iconOnly)
                     }
                     Spacer()
                     if viewModel.isSelectFieldsButtonShown {

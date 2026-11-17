@@ -10,12 +10,20 @@ struct ImportFieldView: View {
             } else {
                 Image(systemName: "circle").foregroundStyle(.gray)
             }
-            VStack(alignment: .leading, spacing: 0) {
-                Text(field.title)
-                Button(action: { field.selected.toggle() }) {
-                    Text(field.value).frame(maxHeight: 44)
+            Button {
+                field.selected.toggle()
+            } label: {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(field.title)
+                        .foregroundStyle(.secondary)
+                    Text(field.value)
+                        .frame(maxHeight: 44)
+                        .foregroundStyle(.primary)
+
                 }
+                .font(.subheadline)
             }
+            .tint(.primary)
         }
     }
 }

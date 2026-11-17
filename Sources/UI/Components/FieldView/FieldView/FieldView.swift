@@ -20,7 +20,7 @@ struct FieldView: View {
                                     .font(.headline)
                                     .foregroundStyle(.white)
                                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                                    .background(.indigo)
+                                    .background(Color.accentColor)
                             }
                         }
                 }

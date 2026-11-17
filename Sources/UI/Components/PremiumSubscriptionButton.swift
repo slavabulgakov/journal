@@ -33,7 +33,7 @@ struct PremiumSubscriptionMenuButton: View {
             } icon: {
                 Image(.premiumSubscriptionIcon)
                     .renderingMode(.template)
-                    .tint(.indigo)
+                    .tint(.premium)
             }
         }
     }
@@ -54,7 +54,7 @@ private struct PremiumSubscriptionIcon: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(.indigo)
+                .fill(.premium)
             Text("F+")
                 .font(.system(size: fontSize, weight: .heavy))
                 .italic()

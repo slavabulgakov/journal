@@ -17,7 +17,7 @@ struct CustomFieldDefinitionView: View {
                 }
 
                 Section(
-                    header: Text("Field actions"),
+                    header: Text("Actions"),
                     footer: Text("The field actions list is displayed by tapping \(Image(systemName: "ellipsis.circle")) inside a field in the note.")
                 ) {
                     ForEach(viewModel.actionListItems) { item in
@@ -62,7 +62,7 @@ struct CustomFieldDefinitionView: View {
                 }
             }
         }
-        .navigationTitle(viewModel.navigationTitle)
+        .navigationTitle("Field")
         .navigationBarBackButtonHidden(viewModel.isCancelButtonShown)
         .toolbar(content: {
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -71,6 +71,9 @@ struct CustomFieldDefinitionView: View {
                         Image(systemName: "square.and.arrow.up")
                     })
                 }
+            }
+            if #available(iOS 26.0, *) {
+                ToolbarSpacer(.fixed, placement: .navigationBarTrailing)
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Save", systemImage: "checkmark", action: { viewModel.saveButtonTap() })
