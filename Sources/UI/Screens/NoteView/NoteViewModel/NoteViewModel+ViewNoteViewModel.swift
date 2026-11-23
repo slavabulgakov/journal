@@ -57,8 +57,8 @@ extension NoteViewModel {
             switch field.kind {
             case .text(let value): kind = .text(value)
             case .phoneNumber(let value, _): kind = .phoneNumber(value)
-            case .customFieldDefinition(let name, _, let variableValues):
-                kind = .customFieldDefinition(name: name, variableValues: variableValues)
+            case .customFieldDefinition(let identifier, let name, _, let variableValues):
+                kind = .customFieldDefinition(identifier: identifier, name: name, variableValues: variableValues)
             case .attachment(let metadata, _):
                 kind = .attachment(metadata.map({ .init(id: $0.id, fileName: $0.fileName) }))
             case .unsupported: throw .expected("Cannot save the field with unsupported type.")

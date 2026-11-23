@@ -74,7 +74,8 @@ final class DebugPerformanceViewModel: ObservableObject {
 
     nonisolated private func generateCustomFieldDefinitions(_ context: NSManagedObjectContext, count: Int, namePrefix: String) {
         for index in 0 ..< count {
-            _ = CustomFieldDefinition.insert(into: context, name: "\(namePrefix)name\(index)")
+            let name = "\(namePrefix)name\(index)"
+            _ = CustomFieldDefinition.insert(into: context, name: name, identifier: name)
         }
     }
 

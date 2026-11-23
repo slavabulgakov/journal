@@ -18,7 +18,7 @@ final class ImportFieldViewModel: ObservableObject {
             return text
         case .phoneNumber(let phoneNumber):
             return phoneNumber
-        case .customFieldDefinition(_, let variableValues):
+        case .customFieldDefinition(_, _, let variableValues):
             let tuples: [(variable: String, value: String)] = variableValues
                 .map({ (variable: $0.key, value: $0.value) })
                 .sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })

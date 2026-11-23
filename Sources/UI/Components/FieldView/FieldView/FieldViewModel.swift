@@ -19,7 +19,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             return text
         case .phoneNumber(let phoneNumber, _):
             return phoneNumber
-        case .customFieldDefinition(_, _, let variableValues):
+        case .customFieldDefinition(_, _, _, let variableValues):
             let tuples: [(variable: String, value: String)] = variableValues
                 .map({ (variable: $0.key, value: $0.value) })
                 .sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
@@ -45,7 +45,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text(let text), .phoneNumber(let text, _):
             text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        case .customFieldDefinition(_, _, let values):
+        case .customFieldDefinition(_, _, _, let values):
             values.values.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         case .attachment(let attachmentId, _):
             attachmentId == nil
@@ -77,7 +77,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .phoneNumber(let phoneNumber, let customFieldDefinition):
             let variableValues = try customFieldDefinition.value?.phoneNumberVariableValues(phoneNumber) ?? [:]
             try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
-        case .customFieldDefinition(_, let customFieldDefinition, let variableValues):
+        case .customFieldDefinition(_, _, let customFieldDefinition, let variableValues):
             try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
         }
         if let action = makeDefaultAction() {
