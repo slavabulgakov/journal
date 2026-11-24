@@ -6,6 +6,7 @@ struct TransferContainer: Codable {
     init(_ customFieldDefinition: CustomFieldDefinition, systemInfo: SystemInfo) {
         content = TransferCustomFieldDefinition(
             name: customFieldDefinition.name,
+            identifier: customFieldDefinition.identifier,
             actions: customFieldDefinition.actionsRaw,
             regexes: customFieldDefinition.regexes,
             keyboards: customFieldDefinition.keyboardsRaw
@@ -45,10 +46,7 @@ struct TransferContainer: Codable {
 
     struct TransferCustomFieldDefinition: Codable {
         var name: String
-        /*
-         намеренно не добавляю normalizedName чтобы нормализация строки всегда
-         происходила в приложении перед сохранением CustomFieldDefinition в локальную бд.
-        */
+        var identifier: String
         var actions: [[String: String]]
         var regexes: [String]
         var keyboards: [String: Int8]

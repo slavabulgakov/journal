@@ -11,7 +11,13 @@ extension String {
      Field.Kind.customFieldDefinition.
      */
     var normalized: String {
-        let transformed = applyingTransform(StringTransform("Any-Latin; Latin-ASCII; Lower;"), reverse: false)
-        return transformed as String? ?? ""
+        let transliterated = applyingTransform(
+            StringTransform("Any-Latin; Latin-ASCII; Lower;"),
+            reverse: false
+        ) ?? ""
+
+        return transliterated
+            .replacingOccurrences(of: "[^a-z0-9]+", with: "_", options: .regularExpression)
+            .trimmingCharacters(in: CharacterSet(charactersIn: "_"))
     }
 }

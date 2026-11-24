@@ -94,7 +94,7 @@ final class ExtractFieldsViewModel: BaseViewModel {
             } else {
                 let variableValuesArray = try extractVariableValues(in: text, using: customFieldDefinition)
                 for variableValues in variableValuesArray {
-                    kinds.append(.customFieldDefinition(name: customFieldDefinition.name, variableValues: variableValues))
+                    kinds.append(.customFieldDefinition(identifier: customFieldDefinition.identifier, name: customFieldDefinition.name, variableValues: variableValues))
                 }
             }
         }
@@ -255,7 +255,7 @@ private extension Field.Kind {
         switch self {
         case .text: String(localized: "Text")
         case .phoneNumber: String(localized: "Phone number")
-        case .customFieldDefinition(let name, _): name
+        case .customFieldDefinition(_, let name, _): name
         case .attachment: String(localized: "File")
         case .unsupported: String(localized: "Unsupported")
         }

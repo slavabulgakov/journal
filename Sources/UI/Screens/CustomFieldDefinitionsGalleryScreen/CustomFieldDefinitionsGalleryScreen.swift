@@ -4,6 +4,8 @@ struct CustomFieldDefinitionsGalleryScreen: View {
     @State private var error: JournalError?
     @State private var loadingField: (field: Fields.Field, task: Task<Void, Never>)?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+    private var languageCode: String { locale.language.languageCode?.identifier ?? "en" }
     private var fetch: (URL) async throws -> Data = URLSession.data
     var coordinator: CustomFieldDefinitionsGalleryCoordinator
     var analytics: AnalyticsManagerProtocol
@@ -55,7 +57,7 @@ struct CustomFieldDefinitionsGalleryScreen: View {
     }
 
     private func loadFields() async throws -> [Fields.Field] {
-        let url = Constants.cloudflareR2.appendingPathComponent("fields/v1/menu.json")
+        let url = Constants.cloudflareR2.appendingPathComponent("fields/v1/\(languageCode)/menu.json")
         let data = try await fetch(url)
         let fields = try JSONDecoder().journal.decode(Fields.self, from: data)
         return fields.fields

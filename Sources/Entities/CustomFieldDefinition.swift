@@ -2,10 +2,10 @@ import CoreData
 import UIKit
 
 final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
-    static let phoneNumberName = "Phone number"
+    static let phoneNumberIdentifier = "Phone number".normalized
 
-    @NSManaged fileprivate var primitiveName: String
-    @NSManaged fileprivate(set) var normalizedName: String
+    @NSManaged fileprivate(set) var identifier: String
+    @NSManaged fileprivate(set) var name: String
     @NSManaged fileprivate(set) var deduplicated: Date?
     @NSManaged fileprivate(set) var id: UUID
     @NSManaged fileprivate(set) var created: Date
@@ -15,21 +15,6 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     @NSManaged fileprivate(set) var keyboardsRaw: [String: Int8]
     @NSManaged fileprivate(set) var permanentlyDeleted: Date?
     @NSManaged fileprivate(set) var isSystemPrefilled: Bool
-
-    @objc fileprivate(set) var name: String {
-        set {
-            willChangeValue(forKey: #keyPath(CustomFieldDefinition.name))
-            primitiveName = newValue
-            normalizedName = newValue.normalized
-            didChangeValue(forKey: #keyPath(CustomFieldDefinition.name))
-        }
-        get {
-            willAccessValue(forKey: #keyPath(CustomFieldDefinition.name))
-            let value = primitiveName
-            didAccessValue(forKey: #keyPath(CustomFieldDefinition.name))
-            return value
-        }
-    }
 
     var keyboards: [String: UIKeyboardType] {
         keyboardsRaw.mapValues({
@@ -54,11 +39,12 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     }
 
     var isPhoneNumber: Bool {
-        normalizedName == Self.phoneNumberName.normalized
+        identifier == Self.phoneNumberIdentifier
     }
 
-    func change(name: String, keyboards: [String: UIKeyboardType], actions: [Action], regexes: [String]) {
+    func change(name: String, identifier: String, keyboards: [String: UIKeyboardType], actions: [Action], regexes: [String]) {
         self.name = name
+        self.identifier = identifier
         actionsRaw = actions.map({ [$0.name: $0.urlTemplate] })
         keyboardsRaw = makeKeyboardsRaw(newKeyboards: keyboards)
         self.regexes = regexes
@@ -71,18 +57,19 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
         ]
     }
 
-    static func insert(into context: NSManagedObjectContext, name: String) -> CustomFieldDefinition {
+    static func insert(into context: NSManagedObjectContext, name: String, identifier: String) -> CustomFieldDefinition {
         let object = CustomFieldDefinition(context: context)
         object.id = UUID()
         let created = Date.now
         object.created = created
         object.edited = created
         object.name = name
+        object.identifier = identifier
         return object
     }
 
     static func insert(_ transferCustomFieldDefinition: TransferContainer.TransferCustomFieldDefinition, into context: NSManagedObjectContext) -> CustomFieldDefinition {
-        let object = CustomFieldDefinition.insert(into: context, name: transferCustomFieldDefinition.name)
+        let object = CustomFieldDefinition.insert(into: context, name: transferCustomFieldDefinition.name, identifier: transferCustomFieldDefinition.identifier)
         object.actionsRaw = transferCustomFieldDefinition.actions
         object.regexes = transferCustomFieldDefinition.regexes
         object.keyboardsRaw = transferCustomFieldDefinition.keyboards

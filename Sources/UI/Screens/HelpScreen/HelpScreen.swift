@@ -89,7 +89,6 @@ struct HelpScreen: View {
         switch topic.kind {
         case .video(let path):
             HelpVideoView(topic: topic, videoURL: cloudflareR2.appending(path: path))
-                .ignoresSafeArea(edges: .bottom)
         case .text(let path):
             HelpTextView(url: cloudflareR2.appending(path: path), topic: topic, navigationStackPath: $navigationStackPath)
         }

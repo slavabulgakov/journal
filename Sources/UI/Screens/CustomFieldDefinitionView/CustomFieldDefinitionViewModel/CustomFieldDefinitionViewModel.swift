@@ -6,10 +6,23 @@ import Combine
 final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     @Published var isSaveDisabled = true
     @Published var keyboardPickers = [KeyboardPickerViewModel]()
+    @Published var isIdentifierInputShown = false
+    var identifier: String {
+        get { currentState.identifier }
+        set {
+            let normalized = newValue.normalized
+            guard currentState.identifier != normalized else {
+                objectWillChange.send()
+                return
+            }
+            currentState.identifier = normalized
+        }
+    }
     @Published var currentState: State {
         didSet {
             guard currentState != oldValue else { return }
             name = currentState.name
+            identifier = currentState.identifier
             updateKeyboardPickers()
             updateSavedState()
         }
@@ -35,6 +48,9 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         didSet {
             guard currentState.name != trimmedName else { return }
             currentState.name = trimmedName
+            if !isIdentifierInputShown && entity == nil {
+                currentState.identifier = trimmedName.normalized
+            }
         }
     }
     var entity: CustomFieldDefinition?
@@ -138,11 +154,11 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
 
     func saveButtonTap() {
         run { () throws(JournalError) in
-            if trimmedName.isEmpty {
-                throw .unexpected("Name cannot be empty")
+            if trimmedName.isEmpty || identifier.isEmpty {
+                throw .unexpected("Name and identifier cannot be empty.")
             }
-            if try hasCustomFieldDefinition(withName: trimmedName) {
-                throw .expected("Custom field definition with this name already exists. Please choose another one.")
+            if try hasCustomFieldDefinitionWithIdentifier {
+                throw .expected("A field with the identifier \"\(identifier)\" already exists. Please choose a different identifier.")
             }
             let isNew = entity == nil
             let entity = updateEntity(by: currentState)
@@ -161,21 +177,23 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     private func updateEntity(by state: State) -> CustomFieldDefinition {
-        let entity = entity ?? CustomFieldDefinition.insert(into: viewContext, name: state.name)
-        entity.change(name: state.name, keyboards: state.keyboards, actions: state.actions, regexes: state.regexes)
+        let entity = entity ?? CustomFieldDefinition.insert(into: viewContext, name: state.name, identifier: state.identifier)
+        entity.change(name: state.name, identifier: state.identifier, keyboards: state.keyboards, actions: state.actions, regexes: state.regexes)
         return entity
     }
 
-    private func hasCustomFieldDefinition(withName name: String) throws(JournalError) -> Bool {
-        var predicates = [
-            NSPredicate(format: "%K == %@", #keyPath(CustomFieldDefinition.normalizedName), name.normalized)
-        ]
-        if let id = entity?.id {
-            predicates.append(NSPredicate(format: "%K != %@", #keyPath(CustomFieldDefinition.id), id as CVarArg))
+    private var hasCustomFieldDefinitionWithIdentifier: Bool {
+        get throws(JournalError) {
+            var predicates = [
+                NSPredicate(format: "%K == %@", #keyPath(CustomFieldDefinition.identifier), identifier)
+            ]
+            if let id = entity?.id {
+                predicates.append(NSPredicate(format: "%K != %@", #keyPath(CustomFieldDefinition.id), id as CVarArg))
+            }
+            let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
+            let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest([predicate])
+            return try viewContext.journal.count(for: fetchRequest) > 0
         }
-        let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
-        let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest([predicate])
-        return try viewContext.journal.count(for: fetchRequest) > 0
     }
 
     func cancel() {
@@ -195,7 +213,7 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
     }
 
     private func updateSavedState() {
-        isSaveDisabled = (currentState == originalState && mode.isEditable) || trimmedName.isEmpty
+        isSaveDisabled = (currentState == originalState && mode.isEditable) || trimmedName.isEmpty || identifier.isEmpty
     }
 
     func updated(_ entity: CustomFieldDefinition) {
@@ -230,6 +248,25 @@ final class CustomFieldDefinitionViewModel: BaseViewModel, EntityListener {
         currentState.regexes.removeAll(where: { $0 == regex })
     }
 
+    func open(url: URL) -> OpenURLAction.Result {
+        guard url.absoluteString == "change" else {
+            return .discarded
+        }
+        DispatchQueue.main.async {
+            self.toggleUseCustomIdentifier()
+        }
+        return .handled
+    }
+
+    private func toggleUseCustomIdentifier() {
+        isIdentifierInputShown.toggle()
+        guard !isIdentifierInputShown else { return }
+        if let entity {
+            identifier = entity.identifier
+        } else {
+            identifier = trimmedName.normalized
+        }
+    }
 }
 
 private extension CustomFieldDefinitionViewModel.State {

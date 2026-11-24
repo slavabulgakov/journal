@@ -81,22 +81,22 @@ extension NoteViewModel {
             ]
         }
 
-        private func fetchKeys(for fields: [Field]) -> (customFieldDefinitionNames: Set<String>, attachments: Set<UUID>) {
-            var customFieldDefinitionNames = Set<String>()
+        private func fetchKeys(for fields: [Field]) -> (customFieldDefinitionIdentifiers: Set<String>, attachments: Set<UUID>) {
+            var customFieldDefinitionIdentifiers = Set<String>()
             var attachmentIds = Set<UUID>()
             for field in fields {
                 switch field.kind {
                 case .phoneNumber:
-                    customFieldDefinitionNames.insert(CustomFieldDefinition.phoneNumberName.normalized)
-                case .customFieldDefinition(let name, _):
-                    customFieldDefinitionNames.insert(name.normalized)
+                    customFieldDefinitionIdentifiers.insert(CustomFieldDefinition.phoneNumberIdentifier)
+                case .customFieldDefinition(let identifier, _, _):
+                    customFieldDefinitionIdentifiers.insert(identifier)
                 case .attachment(let attachment?):
                     attachmentIds.insert(attachment.id)
                 case .text, .unsupported, .attachment:
                     break
                 }
             }
-            return (customFieldDefinitionNames, attachmentIds)
+            return (customFieldDefinitionIdentifiers, attachmentIds)
         }
 
         private func fetchEntities<Entity: Managed&Duplicatable, Key: Hashable>(
@@ -117,8 +117,8 @@ extension NoteViewModel {
             switch kind {
             case .phoneNumber(let phoneNumber):
                 editFieldKind = .makePhoneNumberWithPhonePadKeyboard(phoneNumber)
-            case .customFieldDefinition(let name, let variableValues):
-                guard let customFieldDefinition = customFieldDefinitions[name.normalized] else {
+            case .customFieldDefinition(let identifier, _, let variableValues):
+                guard let customFieldDefinition = customFieldDefinitions[identifier] else {
                     editFieldKind = .unsupported
                     break
                 }
@@ -194,9 +194,14 @@ extension NoteViewModel {
                     throw .expected("Phone number must contain at least one digit.")
                 }
                 kind = .phoneNumber(normalized)
-            case .customFieldDefinition(let customFieldDefinition):
-                let variableValues = Dictionary(customFieldDefinition.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
-                kind = .customFieldDefinition(name: customFieldDefinition.customFieldDefinition.name, variableValues: variableValues)
+            case .customFieldDefinition(let customFieldDefinitionValue):
+                let variableValues = Dictionary(customFieldDefinitionValue.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
+                let customFieldDefinition = customFieldDefinitionValue.customFieldDefinition
+                kind = .customFieldDefinition(
+                    identifier: customFieldDefinition.identifier,
+                    name: customFieldDefinition.name,
+                    variableValues: variableValues
+                )
             case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
             case .unsupported: throw .expected("Cannot save the field with unsupported type.")
             }
@@ -222,7 +227,7 @@ extension NoteViewModel {
         private func makeFields(_ fields: [Field]) throws(JournalError) -> [EditFieldViewModel] {
             let keys = fetchKeys(for: fields)
             let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
-            let customFieldDefinitions: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.customFieldDefinitionNames, keyPath: \CustomFieldDefinition.normalizedName)
+            let customFieldDefinitions: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.customFieldDefinitionIdentifiers, keyPath: \CustomFieldDefinition.identifier)
             return try fields.map { field throws(JournalError) in
                 let kind = try makeKind(field.kind, customFieldDefinitions: customFieldDefinitions, attachments: attachments)
                 return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)

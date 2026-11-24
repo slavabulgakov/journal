@@ -3,6 +3,7 @@ import CoreData
 
 struct CustomFieldDefinitionView: View {
     @StateObject var viewModel: CustomFieldDefinitionViewModel
+    @FocusState private var focused: Bool
 
     init(mode: CustomFieldDefinitionViewModel.Mode, coordinator: CustomFieldDefinitionViewCoordinatorProtocol, serviceLocator: ServiceLocator) {
         let vm = serviceLocator.make(factory: CustomFieldDefinitionViewModel.init, parameters: mode, coordinator)
@@ -14,6 +15,23 @@ struct CustomFieldDefinitionView: View {
             List {
                 Section {
                     ClearButtonTextField(title: "Title", text: $viewModel.name)
+                    if viewModel.isIdentifierInputShown {
+                        ClearButtonTextField(title: "Identifier", text: $viewModel.identifier)
+                            .focused($focused)
+                            .keyboardType(.asciiCapable)
+                    }
+                } footer: {
+                    Group {
+                        if viewModel.isIdentifierInputShown {
+                            Text("Enter your own unique identifier. [Keep original...](change)\nIdentifier is used to relate this field definition to a field in a note.")
+                        } else {
+                            Text("Identifier: \"`\(viewModel.identifier)`\". [Change...](change)\nIdentifier is used to relate this field definition to a field in a note.")
+                        }
+                    }
+                    .environment(\.openURL, OpenURLAction(handler: {
+                        focused = true
+                        return viewModel.open(url: $0)
+                    }))
                 }
 
                 Section(

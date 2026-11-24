@@ -27,7 +27,8 @@ struct JournalFileManager {
     func pasteDefaultDB() throws(JournalError) {
         try makeDBDirectory()
         let baseDestination = makeDBDirectoryURL()
-        let defaultDataSetFolderName = "DefaultDataSet"
+        let languageCode = Locale.current.language.languageCode?.identifier ?? "en"
+        let defaultDataSetFolderName = "DefaultDataSet/\(languageCode)"
         let source = try Bundle.main.url(forResource: defaultDataSetFolderName, withExtension: nil).unwrap()
         let enumerator = try fileManager.enumerator(at: source, includingPropertiesForKeys: nil).unwrap()
         for case let url as URL in enumerator {

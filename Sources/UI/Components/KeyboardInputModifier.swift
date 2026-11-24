@@ -115,7 +115,7 @@ private struct UnderlyingDynamicTextEditor: UIViewRepresentable {
 
     private func makePlaceholderLabel(_ font: UIFont?) -> UILabel {
         let placeholder = UILabel()
-        placeholder.text = "Add text field"
+        placeholder.text = String(localized: "Add text field") 
         placeholder.textColor = .placeholderText
         placeholder.font = font
         placeholder.translatesAutoresizingMaskIntoConstraints = false

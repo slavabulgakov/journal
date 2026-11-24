@@ -23,6 +23,7 @@ struct Field: Codable {
         }
 
         enum CustomFieldDefinitionCodingKeys: CodingKey {
+            case identifier
             case name
             case variableValues
         }
@@ -37,7 +38,7 @@ struct Field: Codable {
 
         case text(String)
         case phoneNumber(String)
-        case customFieldDefinition(name: String, variableValues: [String: String])
+        case customFieldDefinition(identifier: String, name: String, variableValues: [String: String])
         case attachment(Attachment?)
         case unsupported
 
@@ -47,7 +48,7 @@ struct Field: Codable {
                 string
             case .phoneNumber(let phoneNumber):
                 phoneNumber
-            case .customFieldDefinition(_, let variableValues):
+            case .customFieldDefinition(_, _, let variableValues):
                 variableValues.map { variable, value in "\(variable): \(value)" }.joined(separator: ", ")
             case .attachment(let attachment):
                 attachment?.fileName ?? ""
@@ -60,7 +61,7 @@ struct Field: Codable {
             switch self {
             case .text(let text), .phoneNumber(let text):
                 text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            case .customFieldDefinition(_, let values):
+            case .customFieldDefinition(_, _, let values):
                 values.values.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
             case .attachment(let attachment):
                 attachment == nil
@@ -90,9 +91,10 @@ struct Field: Codable {
                 self = .phoneNumber(try nestedContainer.decode(String.self, forKey: .phoneNumber))
             case .customFieldDefinition:
                 let nestedContainer = try container.nestedContainer(keyedBy: CustomFieldDefinitionCodingKeys.self, forKey: .customFieldDefinition)
+                let identifier = try nestedContainer.decode(String.self, forKey: .identifier)
                 let name = try nestedContainer.decode(String.self, forKey: .name)
                 let variableValues = try nestedContainer.decode([String: String].self, forKey: .variableValues)
-                self = .customFieldDefinition(name: name, variableValues: variableValues)
+                self = .customFieldDefinition(identifier: identifier, name: name, variableValues: variableValues)
             case .attachment:
                 let nestedContainer = try container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)
                 self = .attachment(try nestedContainer.decodeIfPresent(Attachment.self, forKey: .attachment))
@@ -108,8 +110,9 @@ struct Field: Codable {
             case .phoneNumber(let value):
                 var nestedContainer = container.nestedContainer(keyedBy: PhoneNumberCodingKeys.self, forKey: .phoneNumber)
                 try nestedContainer.encode(value, forKey: .phoneNumber)
-            case .customFieldDefinition(let name, let variableValues):
+            case .customFieldDefinition(let identifier, let name, let variableValues):
                 var nestedContainer = container.nestedContainer(keyedBy: CustomFieldDefinitionCodingKeys.self, forKey: .customFieldDefinition)
+                try nestedContainer.encode(identifier, forKey: .identifier)
                 try nestedContainer.encode(name, forKey: .name)
                 try nestedContainer.encode(variableValues, forKey: .variableValues)
             case .attachment(let attachment):

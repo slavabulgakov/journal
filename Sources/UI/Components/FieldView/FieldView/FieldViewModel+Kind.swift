@@ -10,7 +10,7 @@ extension FieldViewModel {
 
         case text(String)
         case phoneNumber(String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>)
-        case customFieldDefinition(name: String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>, variableValues: [String: String])
+        case customFieldDefinition(identifier: String, name: String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>, variableValues: [String: String])
         case attachment(metadata: AttachmentMetadata?, attachment: ValueFetcher<Attachment?>)
         case unsupported
 
@@ -20,14 +20,14 @@ extension FieldViewModel {
                 self = .text(string)
             case .phoneNumber(let phoneNumber):
                 let fetcher = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
-                    try Self.fetchCustomFieldDefinition(viewContext, name: CustomFieldDefinition.phoneNumberName)
+                    try Self.fetchCustomFieldDefinition(viewContext, identifier: CustomFieldDefinition.phoneNumberIdentifier)
                 })
                 self = .phoneNumber(phoneNumber, customFieldDefinition: fetcher)
-            case .customFieldDefinition(let name, let variableValues):
+            case .customFieldDefinition(let identifier, let name, let variableValues):
                 let fetcher = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
-                    try Self.fetchCustomFieldDefinition(viewContext, name: name)
+                    try Self.fetchCustomFieldDefinition(viewContext, identifier: identifier)
                 })
-                self = .customFieldDefinition(name: name, customFieldDefinition: fetcher, variableValues: variableValues)
+                self = .customFieldDefinition(identifier: identifier, name: name, customFieldDefinition: fetcher, variableValues: variableValues)
             case .attachment(let a):
                 let attachment = ValueFetcher<Attachment?>({ () throws(JournalError) in
                     if let a {
@@ -42,8 +42,8 @@ extension FieldViewModel {
             }
         }
 
-        private static func fetchCustomFieldDefinition(_ context: NSManagedObjectContext, name: String) throws(JournalError) -> CustomFieldDefinition? {
-            let predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldDefinition.normalizedName), name.normalized)
+        private static func fetchCustomFieldDefinition(_ context: NSManagedObjectContext, identifier: String) throws(JournalError) -> CustomFieldDefinition? {
+            let predicate = NSPredicate(format: "%K == %@", #keyPath(CustomFieldDefinition.identifier), identifier)
             let fetchRequest = CustomFieldDefinition.makeDefaultFetchRequest([predicate])
             return try context.journal.fetch(fetchRequest).first
         }
