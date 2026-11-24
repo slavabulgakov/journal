@@ -13,8 +13,17 @@ struct HelpVideoView: View {
 
     var body: some View {
         VideoPlayer(player: player)
-            .navigationTitle(topic.title)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(topic.title)
+                        .bold()
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .ignoresSafeArea(edges: [.bottom])
             .onAppear {
                 player.play()
                 analytics.track(HelpTracking.Event.contentViewed(topicID: topic.id))
