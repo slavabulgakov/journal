@@ -6,6 +6,7 @@ struct RecentActionsScreen: View {
     @ObservedObject var viewModel: RecentActionsViewModel
     @ObservedObject var syncMonitor: SyncMonitor
     @ObservedObject var premiumSubscriptionManager: PremiumSubscriptionManager
+    @State private var displayHelp = false
 
     var body: some View {
         RecentActionsList(
@@ -22,12 +23,19 @@ struct RecentActionsScreen: View {
         .alert(error: $viewModel.error) {}
         .onAppear(perform: viewModel.trackSeenEvent)
         .toolbar(content: {
+            ToolbarItem(placement: .topBarTrailing) {
+                HelpButton(displayHelp: $displayHelp)
+            }
             if !premiumSubscriptionManager.hasPremiumSubscription {
                 ToolbarItem(placement: .topBarTrailing) {
                     PremiumSubscriptionToolbarButton()
                 }
             }
         })
+        .sheet(isPresented: $displayHelp) {
+            HelpScreen()
+        }
+        .environment(\.helpTag, .actions)
     }
 }
 

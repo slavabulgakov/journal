@@ -29,5 +29,6 @@ struct Help: Decodable {
     enum Tag: String, Decodable {
         case folders
         case notes
+        case actions
     }
 }
