@@ -30,5 +30,6 @@ struct Help: Decodable {
         case folders
         case notes
         case actions
+        case callerID = "caller-id"
     }
 }
