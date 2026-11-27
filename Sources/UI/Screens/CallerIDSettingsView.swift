@@ -4,6 +4,7 @@ import UIKit
 
 struct CallerIDSettingsView: View {
     @State private var isCallerIDEnabled = false
+    @State private var displayHelp = false
 
     private struct Instruction: Identifiable {
         let id: String
@@ -56,6 +57,15 @@ struct CallerIDSettingsView: View {
                 await updateCallerIDStatus()
             }
         })
+        .toolbar(content: {
+            ToolbarItem(placement: .topBarTrailing) {
+                HelpButton(displayHelp: $displayHelp)
+            }
+        })
+        .sheet(isPresented: $displayHelp) {
+            HelpScreen()
+        }
+        .environment(\.helpTag, .callerID)
     }
 
     private func openCallBlockingSettings() {

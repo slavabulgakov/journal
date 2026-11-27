@@ -5,7 +5,7 @@ import SwiftUI
 final class RecentActionsTabCoordinator: RecentActionsScreenCoordinator {
     lazy var viewController: UIViewController = { @MainActor in
         let viewModel = serviceLocator.make(factory: RecentActionsViewModel.init, parameters: self)
-        let actions = RecentActionsTabNavigationView(viewModel: viewModel, serviceLocator: serviceLocator)
+        let actions = serviceLocator.make(factory: RecentActionsTabNavigationView.init, parameters: viewModel)
         let vc = UIHostingController(rootView: actions)
         vc.tabBarItem = UITabBarItem(title: String(localized: "Actions"), image: UIImage(systemName: "clock.fill"), tag: 0)
         return vc
