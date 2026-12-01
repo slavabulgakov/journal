@@ -61,14 +61,15 @@ actor LocalPhoneNumbersCallDirectoryReloader {
             }
         }
 
-        noteEventsStreamTask = Task(priority: .background) {
+        noteEventsStreamTask = Task(priority: .background) { [weak self] in
             for await event in stream {
+                guard let self else { continue }
                 do throws(JournalError) {
                     switch event {
                     case .didChange(let noteID, let oldData):
-                        try cacheOldData(oldData, noteID: noteID)
+                        try await cacheOldData(oldData, noteID: noteID)
                     case .didSave(let note):
-                        updatePhoneNumbers(from: note)
+                        await updatePhoneNumbers(from: note)
                     }
                 } catch {
                     log(error)
