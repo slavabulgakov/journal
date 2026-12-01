@@ -13,7 +13,7 @@ enum Constants {
     static let maxFreeNotesCount = 2
     static let removeDeduplicatedRecordsInterval = TimeInterval(60)
 #else
-    static let maxFreeNotesCount = 100
+    static let maxFreeNotesCount = 200
     static let removeDeduplicatedRecordsInterval = TimeInterval(2 * 30 * 24 * 60 * 60) // 2 months
     static let sentryDSN = Bundle.main.object(forInfoDictionaryKey: "SentryDSN") as? String
 #endif

@@ -5,7 +5,7 @@ struct FoldersListScreen: View {
     #if DEBUG
     private let maxFreeFoldersCount = 2
     #else
-    private let maxFreeFoldersCount = 5
+    private let maxFreeFoldersCount = 10
     #endif
 
     var coordinator: FoldersListScreenCoordinator
