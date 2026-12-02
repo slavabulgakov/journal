@@ -65,6 +65,7 @@ enum ImportContentNotePicker {
                             .frame(maxWidth: .infinity)
                     }
                 })
+                .emptyListOverlayContent(title: "No notes", systemImage: "list.bullet")
             }
         }
     }
