@@ -25,6 +25,8 @@ enum Constants {
     static let callDirectoryExtensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
     static let cloudflareR2 = URL(string: "https://journal.slavabulgakov.workers.dev")!
     static let appScheme = "fild"
+    static let appName = "Fild"
+    static let premiumSubscriptionName = "Fild Plus"
 }
 
 private func processEnvironmentVariable(for key: String) -> String? {

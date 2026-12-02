@@ -10,7 +10,7 @@ struct PremiumSubscriptionButton: View {
             displayPaywall = true
         } label: {
             Label {
-                Text("Fild Plus")
+                Text(Constants.premiumSubscriptionName)
             } icon: {
                 PremiumSubscriptionIcon(fontSize: fontSize)
             }
@@ -29,7 +29,7 @@ struct PremiumSubscriptionMenuButton: View {
             displayPaywall = true
         } label: {
             Label {
-                Text("Fild Plus")
+                Text(Constants.premiumSubscriptionName)
             } icon: {
                 Image(.premiumSubscriptionIcon)
                     .renderingMode(.template)
