@@ -28,10 +28,10 @@ extension EditFieldView {
                     Text("Add attachment...")
                 }
             }.confirmationDialog("Add attachment", isPresented: $attachmentActionSheetIsShown) {
-                Button("File...") {
+                Button("Choose file...") {
                     filePickerIsShown.toggle()
                 }
-                Button("Photo...") {
+                Button("Choose photo...") {
                     Task {
                         if await requestGalleryAuthorizationIfNeeded() {
                             photoPickerIsShown.toggle()
@@ -41,7 +41,7 @@ extension EditFieldView {
                     }
                 }
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                    Button("Camera...") {
+                    Button("Take photo...") {
                         cameraIsShown.toggle()
                     }
                 }

@@ -3,7 +3,7 @@ import Foundation
 enum Constants {
     static let appGroupIdentifier = "group.com.slavabulgakov.fild"
     static let dbName = "Journal"
-    static let cloudKitContainerIdentifier = "iCloud.com.slavabulgakov.fild.test.6"
+    static let cloudKitContainerIdentifier = "iCloud.com.slavabulgakov.fild.prod.0"
     static let isCloudKitSyncDisabled = "is_cloud_kit_sync_disabled"
     static let isCloudKitSyncDisabledByProcessArgument = processEnvironmentVariable(for: "isCloudKitSyncDisabled") == "1"
     static let isSettingUpDefaultDBDisabled = processEnvironmentVariable(for: "isSettingUpDefaultDBDisabled") == "1"
@@ -25,6 +25,8 @@ enum Constants {
     static let callDirectoryExtensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
     static let cloudflareR2 = URL(string: "https://journal.slavabulgakov.workers.dev")!
     static let appScheme = "fild"
+    static let appName = "Fild"
+    static let premiumSubscriptionName = "Fild Plus"
 }
 
 private func processEnvironmentVariable(for key: String) -> String? {

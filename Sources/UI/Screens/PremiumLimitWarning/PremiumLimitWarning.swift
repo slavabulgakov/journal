@@ -25,7 +25,7 @@ struct PremiumLimitWarning: View {
                     UnevenRoundedRectangle(topLeadingRadius: 0, bottomLeadingRadius: 0, bottomTrailingRadius: 20, topTrailingRadius: 20)
                         .fill(.premium)
                         .overlay {
-                            makeCoupleTexts(text1: "Fild+", text2: "∞")
+                            makeCoupleTexts(text1: Constants.premiumSubscriptionName, text2: "∞")
                                 .foregroundStyle(.white)
                         }
                 }
