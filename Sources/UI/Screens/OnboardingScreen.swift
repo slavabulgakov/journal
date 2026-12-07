@@ -19,16 +19,19 @@ struct OnboardingScreen: View {
 
                     HStack(alignment: .center) {
                         Image(.oneNote)
+                            .padding(.trailing, 10)
                         Text("**Keep it all in one note**\nSave locations, phone numbers, emails, usernames, files, and photos. No more cluttering your iPhone contacts.")
                     }
 
                     HStack(alignment: .center) {
                         Image(.repeat)
+                            .padding(.trailing, 10)
                         Text("**Act from any field**\nGet directions in Apple Maps, Google Maps, or Waze, call, message in Telegram, or write an email.")
                     }
 
                     HStack(alignment: .center) {
                         Image(.actions)
+                            .padding(.trailing, 10)
                         Text("**Save and repeat in a tap**\nShare places from other apps, and rerun past actions from the Actions screen without opening notes.")
                     }
                 }
