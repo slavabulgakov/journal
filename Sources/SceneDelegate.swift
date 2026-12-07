@@ -49,6 +49,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         coordinator.start()
         window.makeKeyAndVisible()
         self.window = window
+        coordinator.showOnboardingIfNeeded()
         displayableEntityHasBeenDeletedTask = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: .displayableEntityHasBeenDeleted).map({ _ in }) {
                 self?.coordinator.navigateToAllNotesScreen()
