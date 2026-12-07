@@ -51,6 +51,18 @@ final class RootCoordinator: NSObject {
         window.rootViewController = viewController
     }
 
+    func showOnboardingIfNeeded() {
+        guard !UserDefaults.appGroup.bool(forKey: Constants.hasCompletedOnboarding) else { return }
+
+        let onboardingView = OnboardingScreen { [weak self] in
+            UserDefaults.appGroup.set(true, forKey: Constants.hasCompletedOnboarding)
+            self?.navigationController.dismiss(animated: true)
+        }
+        let onboardingViewController = UIHostingController(rootView: onboardingView)
+        onboardingViewController.modalPresentationStyle = .fullScreen
+        navigationController.present(onboardingViewController, animated: false)
+    }
+
     func navigateToAllNotesScreen() {
         guard let index = tabIndex(of: allNotesTabCoordinator?.viewController) else { return }
         navigationController.popToRootViewController(animated: false)
