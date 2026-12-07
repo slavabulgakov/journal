@@ -917,7 +917,6 @@
 			isa = PBXGroup;
 			children = (
 				DE0F80F12EBA278F00B5A375 /* RootCoordinator.swift */,
-				DE0F80F42EBA278F00B5A375 /* OnboardingScreen.swift */,
 				DEBAE6952C14E605008D89F0 /* UI */,
 				DEF777BD2B8E583C00E0A61E /* Common */,
 				76B614582A0FE102002DC470 /* Util */,
@@ -1567,6 +1566,7 @@
 				76DE5C4E29C230F500923F0D /* FieldActionView */,
 				DE231FF52C24B82200CCF303 /* RegexView */,
 				DEA2B6F42F9685AD00146086 /* Feedback */,
+				DE0F80F42EBA278F00B5A375 /* OnboardingScreen.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
