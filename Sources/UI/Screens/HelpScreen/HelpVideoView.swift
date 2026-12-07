@@ -3,13 +3,9 @@ import AVKit
 
 struct HelpVideoView: View {
     let topic: Help.Topic
+    let videoURL: URL
     @Environment(\.analytics) private var analytics
-    @State private var player: AVPlayer
-
-    init(topic: Help.Topic, videoURL: URL) {
-        self.topic = topic
-        _player = State(wrappedValue: AVPlayer(url: videoURL))
-    }
+    @State private var player: AVPlayer?
 
     var body: some View {
         VideoPlayer(player: player)
@@ -22,11 +18,31 @@ struct HelpVideoView: View {
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        reload()
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                    }
+                    .accessibilityLabel("Refresh")
+                }
             }
             .ignoresSafeArea(edges: [.bottom])
+            .task {
+                reload()
+            }
             .onAppear {
-                player.play()
                 analytics.track(HelpTracking.Event.contentViewed(topicID: topic.id))
             }
+            .onDisappear {
+                player?.pause()
+            }
+    }
+
+    private func reload() {
+        player?.pause()
+        let newPlayer = AVPlayer(url: videoURL)
+        player = newPlayer
+        newPlayer.play()
     }
 }
