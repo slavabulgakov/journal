@@ -52,10 +52,11 @@ final class RootCoordinator: NSObject {
     }
 
     func showOnboardingIfNeeded() {
-        guard !UserDefaults.appGroup.bool(forKey: Constants.hasCompletedOnboarding) else { return }
+        let defaults = UserDefaults.appGroup
+        guard !defaults.bool(forKey: Constants.hasCompletedOnboarding) else { return }
 
         let onboardingView = OnboardingScreen { [weak self] in
-            UserDefaults.appGroup.set(true, forKey: Constants.hasCompletedOnboarding)
+            defaults.set(true, forKey: Constants.hasCompletedOnboarding)
             self?.navigationController.dismiss(animated: true)
         }
         let onboardingViewController = UIHostingController(rootView: onboardingView)
