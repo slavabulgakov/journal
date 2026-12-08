@@ -32,7 +32,7 @@ struct OnboardingScreen: View {
                     }
 
                     HStack(alignment: .top) {
-                        Image(.actions)
+                        Image(.onboardingActions)
                             .padding(.trailing, 10)
                         Text("**Save and repeat in a tap**\nShare places from other apps, and rerun past actions from the Actions screen without opening notes.")
                     }
