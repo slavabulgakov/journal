@@ -13,6 +13,7 @@ struct DebugPanelView: View {
 #endif
             Button("Test error log", action: viewModel.sendTestErrorLog)
             Button("Test debug log", action: viewModel.sendTestDebugLog)
+            Toggle("Always show onboarding", isOn: $viewModel.alwaysShowOnboarding)
             ShareLink(item: viewModel.makeDBDirectoryURL()) {
                 Text("Share database folder")
             }

@@ -22,6 +22,7 @@ enum Constants {
     static let lastRemoveDeduplicatedRecordsDateKey = "last_remove_deduplicated_records_date"
     static let isShakeToFeedbackEnabled = "is_shake_to_feedback_enabled"
     static let hasCompletedOnboarding = "has_completed_onboarding"
+    static let alwaysShowOnboarding = "always_show_onboarding"
     static let lastHandledPhoneNumberTimestampKey = "CallDirectoryHandler.lastHandledPhoneNumberTimestamp"
     static let callDirectoryExtensionIdentifier = "com.slavabulgakov.fild.CallDirectoryExtension"
     static let cloudflareR2 = URL(string: "https://journal.slavabulgakov.workers.dev")!

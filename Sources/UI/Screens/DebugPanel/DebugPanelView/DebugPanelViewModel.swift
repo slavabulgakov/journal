@@ -1,12 +1,18 @@
 import SwiftUI
 
 final class DebugPanelViewModel: BaseViewModel {
+    private static let defaults = UserDefaults.appGroup
     @Published var allowCloudKitSync: Bool
     @Published var shouldRemoveCurrentDB = false
     @Published var isLogAlertShown = false
     @Published var isAmplitudeDisabled: Bool {
         didSet {
             AnalyticsModule.isDisabled = isAmplitudeDisabled
+        }
+    }
+    @Published var alwaysShowOnboarding: Bool = defaults.bool(forKey: Constants.alwaysShowOnboarding) {
+        didSet {
+            Self.defaults.set(alwaysShowOnboarding, forKey: Constants.alwaysShowOnboarding)
         }
     }
     var logAlertMessage = ""
@@ -24,7 +30,7 @@ final class DebugPanelViewModel: BaseViewModel {
     
     func applyAndClose() {
         run { () throws(JournalError) in
-            UserDefaults.appGroup.set(!allowCloudKitSync, forKey: Constants.isCloudKitSyncDisabled)
+            Self.defaults.set(!allowCloudKitSync, forKey: Constants.isCloudKitSyncDisabled)
             if shouldRemoveCurrentDB {
                 try fileManager.removeCurrentDB()
             }
