@@ -64,7 +64,7 @@ struct HelpScreen: View {
         let data = try await fetch(url)
         let help = try JSONDecoder().journal.decode(Help.self, from: data)
         let topicsByID = Dictionary(help.topics.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let sections = help.sections.compactMap { section -> Content.Section? in
+        var sections = help.sections.compactMap { section -> Content.Section? in
             let topics = section
                 .topics
                 .compactMap { menuTopic in
@@ -80,6 +80,16 @@ struct HelpScreen: View {
                 footer: section.footer,
                 topics: topics
             )
+        }
+        if tag == nil, let first = sections.first {
+            sections = [
+                Content.Section(
+                    id: first.id,
+                    header: "",
+                    footer: "",
+                    topics: sections.flatMap(\.topics)
+                )
+            ]
         }
         return Content(sections: sections, topics: help.topics)
     }

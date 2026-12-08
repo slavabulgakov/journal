@@ -8,6 +8,8 @@ struct OnboardingScreen: View {
             Text("Welcome to")
                 .font(.system(size: 50))
                 .fontWeight(.heavy)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
             Text(Constants.appName)
                 .font(.system(size: 50))
                 .fontWeight(.heavy)
@@ -15,24 +17,24 @@ struct OnboardingScreen: View {
                 .padding(.bottom, 20)
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("One note for every contact and place, always in sync with your iCloud.")
+                    Text("Great new tools for locations, contacts and files synced to your iCloud account.")
 
-                    HStack(alignment: .center) {
+                    HStack(alignment: .top) {
                         Image(.oneNote)
                             .padding(.trailing, 10)
-                        Text("**Keep it all in one note**\nSave locations, phone numbers, emails, usernames, files, and photos. No more cluttering your iPhone contacts.")
+                        Text("**Keep it all in one note**\nNo more cluttering your iPhone's contact list with temporary or work-related contacts. Save them here, along with their locations, files, and more.")
                     }
 
-                    HStack(alignment: .center) {
+                    HStack(alignment: .top) {
                         Image(.repeat)
                             .padding(.trailing, 10)
                         Text("**Act from any field**\nGet directions in Apple Maps, Google Maps, or Waze, call, message in Telegram, or write an email.")
                     }
 
-                    HStack(alignment: .center) {
-                        Image(.actions)
+                    HStack(alignment: .top) {
+                        Image(.onboardingActions)
                             .padding(.trailing, 10)
-                        Text("**Save and repeat in a tap**\nShare places from other apps, and rerun past actions from the Actions screen without opening notes.")
+                        Text("**Save and repeat in a tap**\nShare places from other apps, and rerun past actions without opening notes.")
                     }
                 }
             }

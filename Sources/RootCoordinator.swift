@@ -53,7 +53,7 @@ final class RootCoordinator: NSObject {
 
     func showOnboardingIfNeeded() {
         let defaults = UserDefaults.appGroup
-        guard !defaults.bool(forKey: Constants.hasCompletedOnboarding) else { return }
+        guard defaults.bool(forKey: Constants.alwaysShowOnboarding) || !defaults.bool(forKey: Constants.hasCompletedOnboarding) else { return }
 
         let onboardingView = OnboardingScreen { [weak self] in
             defaults.set(true, forKey: Constants.hasCompletedOnboarding)
