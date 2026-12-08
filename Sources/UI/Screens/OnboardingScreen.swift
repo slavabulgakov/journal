@@ -22,7 +22,7 @@ struct OnboardingScreen: View {
                     HStack(alignment: .top) {
                         Image(.oneNote)
                             .padding(.trailing, 10)
-                        Text("**Keep it all in one note**\nNo more cluttering your iPhone’s contact list with temporary or work-related contacts. Save locations, phone numbers, email addresses, usernames, files, and photos instead.")
+                        Text("**Keep it all in one note**\nNo more cluttering your iPhone's contact list with temporary or work-related contacts. Save them here, along with their locations, files, and more.")
                     }
 
                     HStack(alignment: .top) {
@@ -34,7 +34,7 @@ struct OnboardingScreen: View {
                     HStack(alignment: .top) {
                         Image(.onboardingActions)
                             .padding(.trailing, 10)
-                        Text("**Save and repeat in a tap**\nShare places from other apps, and rerun past actions from the Actions screen without opening notes.")
+                        Text("**Save and repeat in a tap**\nShare places from other apps, and rerun past actions without opening notes.")
                     }
                 }
             }
