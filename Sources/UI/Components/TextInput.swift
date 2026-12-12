@@ -3,21 +3,26 @@ import SwiftUI
 struct TextInput: View {
     @Binding var text: String
     private var label: Text
+    private var isLabelShown: Bool
     @FocusState private var focused: Bool
 
-    init(verbatim label: String, text: Binding<String>) {
+    init(verbatim label: String, isLabelShown: Bool, text: Binding<String>) {
         self.label = Text(verbatim: label)
+        self.isLabelShown = isLabelShown
         _text = text
     }
 
-    init(_ label: LocalizedStringKey = "", text: Binding<String>) {
+    init(_ label: LocalizedStringKey, isLabelShown: Bool = true, text: Binding<String>) {
         self.label = Text(label)
+        self.isLabelShown = isLabelShown
         _text = text
     }
 
     var body: some View {
         HStack {
-            label.lineLimit(1)
+            if isLabelShown {
+                label.lineLimit(1)
+            }
             TextField(text: $text, label: { label })
                 .focused($focused)
                 .multilineTextAlignment(.trailing)

@@ -27,7 +27,7 @@ struct EditFieldView: View {
         switch viewModel.kind {
         case .phoneNumber(let value):
             InputWrapperView(viewModel: value) { text in
-                TextInput(text: text)
+                TextInput("Phone number", isLabelShown: false, text: text)
                     .focused($focusedField, equals: viewModel.id)
                     .keyboardType(value.keyboard)
                     .textInputAutocapitalization(.never)
@@ -37,12 +37,13 @@ struct EditFieldView: View {
             let values = customFieldDefinition.values
             let firstValueVariable = values.first?.variable
             let lastValueVariable = values.last?.variable
+            let hasMultipleValues = values.count > 1
             if values.count == 0 {
                 Text("There are no slots for values.")
             } else {
                 ForEach(values, id: \.variable, content: { value in
                     InputWrapperView(viewModel: value) { text in
-                        TextInput(verbatim: value.variable, text: text)
+                        TextInput(verbatim:  value.variable, isLabelShown: hasMultipleValues, text: text)
                             .focused($focusedField, equals: viewModel.id, when: value.variable == firstValueVariable)
                             .keyboardType(value.keyboard)
                             .textInputAutocapitalization(.never)
