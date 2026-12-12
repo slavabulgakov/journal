@@ -25,7 +25,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
                 .sorted(by: { $0.variable.compare($1.variable) == .orderedAscending })
             let hasMultipleVariables = tuples.count > 1
             return tuples.map { variable, value in
-                hasMultipleVariables ?"\(variable):\(String.nonBreakingSpace)\(value)" : "\(value)"
+                hasMultipleVariables ? "\(variable):\(String.nonBreakingSpace)\(value)" : value
             }
             .joined(separator: ", ")
         case .attachment(let metadata, _):
