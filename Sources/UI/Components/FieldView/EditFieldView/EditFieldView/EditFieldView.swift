@@ -34,33 +34,7 @@ struct EditFieldView: View {
                     .submitLabel(.done)
             }
         case .customFieldDefinition(let customFieldDefinition):
-            let values = customFieldDefinition.values
-            let firstValueVariable = values.first?.variable
-            let lastValueVariable = values.last?.variable
-            let hasMultipleValues = values.count > 1
-            if values.count == 0 {
-                Text("There are no slots for values.")
-            } else {
-                ForEach(values, id: \.variable, content: { value in
-                    InputWrapperView(viewModel: value) { text in
-                        TextInput(verbatim:  value.variable, isLabelShown: hasMultipleValues, text: text)
-                            .focused($focusedField, equals: viewModel.id, when: value.variable == firstValueVariable)
-                            .keyboardType(value.keyboard)
-                            .textInputAutocapitalization(.never)
-                            .submitLabel(value.variable == lastValueVariable ? .done : .next)
-                            .focused($focusedCustomFieldDefinitionTextInput, equals: value.variable)
-                            .onSubmit {
-                                if let index = values.firstIndex(where: { $0.variable == value.variable }),
-                                   index + 1 < values.count {
-                                    focusedCustomFieldDefinitionTextInput = values[index + 1].variable
-                                }
-                            }
-                    }
-                    if value.variable != lastValueVariable {
-                        Divider()
-                    }
-                })
-            }
+            makeCustomFieldDefinitionInputs(customFieldDefinition)
         case .text(let value):
             InputWrapperView(viewModel: value) { value in
                 TextEditorView(text: value)
@@ -70,6 +44,37 @@ struct EditFieldView: View {
             AttachmentView(viewModel: value)
         case .unsupported:
             Text("Unsupported field type").foregroundStyle(.gray)
+        }
+    }
+
+    @ViewBuilder
+    fileprivate func makeCustomFieldDefinitionInputs(_ customFieldDefinition: EditFieldViewModel.Kind.CustomFieldDefinitionValue) -> some View {
+        let values = customFieldDefinition.values
+        let firstValueVariable = values.first?.variable
+        let lastValueVariable = values.last?.variable
+        let hasMultipleValues = values.count > 1
+        if values.count == 0 {
+            Text("There are no slots for values.")
+        } else {
+            ForEach(values, id: \.variable, content: { value in
+                InputWrapperView(viewModel: value) { text in
+                    TextInput(verbatim:  value.variable, isLabelShown: hasMultipleValues, text: text)
+                        .focused($focusedField, equals: viewModel.id, when: value.variable == firstValueVariable)
+                        .keyboardType(value.keyboard)
+                        .textInputAutocapitalization(.never)
+                        .submitLabel(value.variable == lastValueVariable ? .done : .next)
+                        .focused($focusedCustomFieldDefinitionTextInput, equals: value.variable)
+                        .onSubmit {
+                            if let index = values.firstIndex(where: { $0.variable == value.variable }),
+                               index + 1 < values.count {
+                                focusedCustomFieldDefinitionTextInput = values[index + 1].variable
+                            }
+                        }
+                }
+                if value.variable != lastValueVariable {
+                    Divider()
+                }
+            })
         }
     }
 }
