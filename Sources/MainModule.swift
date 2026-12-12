@@ -33,5 +33,6 @@ struct MainModule: Module {
         sm.register(service: localPhoneNumbersCallDirectoryReloader)
 
         sm.register(AnalyticsModule())
+        sm.register { _ in MapSnapshotService() }
     }
 }

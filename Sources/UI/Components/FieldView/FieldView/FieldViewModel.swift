@@ -34,6 +34,24 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
+    private var location: (lat: Double, lon: Double)? {
+        switch kind {
+        case .text, .phoneNumber: nil
+        case .customFieldDefinition(let identifier, _, _, let variableValues) where identifier == "location":
+            if let lat = Double(variableValues["lat"] ?? ""), let lon = Double(variableValues["lon"] ?? "") {
+                (lat, lon)
+            } else {
+                nil
+            }
+        case .attachment: nil
+        case .unsupported: nil
+        case .customFieldDefinition:
+            nil
+        }
+    }
+
+    var shouldShowMap: Bool { location != nil }
+
     var isDisabled: Bool {
         switch kind {
         case .text, .phoneNumber, .customFieldDefinition, .attachment: isEmpty
@@ -44,6 +62,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private let showFile: (URL) -> Void
     private let note: Note
     private let viewContext: NSManagedObjectContext
+    private let mapSnapshotService: MapSnapshotService
 
     private var isEmpty: Bool {
         switch kind {
@@ -58,13 +77,14 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         }
     }
 
-    init(_ field: Field, note: Note, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
+    init(_ field: Field, note: Note, viewContext: NSManagedObjectContext, mapSnapshotService: MapSnapshotService, showFile: @escaping (URL) -> Void) {
         id = field.id
         title = field.title
         self.showFile = showFile
         self.note = note
         kind = Kind(field.kind, viewContext: viewContext)
         self.viewContext = viewContext
+        self.mapSnapshotService = mapSnapshotService
     }
 
     func loadActions() {
@@ -150,6 +170,14 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             payload: payload,
             note: note,
             noteTitle: note.title
+        )
+    }
+
+    func mapSnapshot(size: CGSize, scale: CGFloat, isDark: Bool) async throws -> UIImage {
+        try await mapSnapshotService.snapshot(
+            latitude: location!.lat,
+            longitude: location!.lon,
+            size: size, scale: scale, isDark: isDark
         )
     }
 }

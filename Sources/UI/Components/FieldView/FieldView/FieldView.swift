@@ -5,24 +5,37 @@ struct FieldView: View {
 
     var body: some View {
         HStack {
-            Button(action: viewModel.executeDefaultAction) {
-                VStack(alignment: .leading) {
-                    Text(viewModel.title)
-                        .foregroundStyle(viewModel.titleColor)
-                        .font(.subheadline)
-                    Text(viewModel.value)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .foregroundStyle(Color(.label))
-                        .font(.subheadline)
-                        .overlay {
-                            if viewModel.isExecutingDefaultAction {
-                                Text(viewModel.executingActionTitle)
-                                    .font(.headline)
-                                    .foregroundStyle(.white)
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                                    .background(Color.accentColor)
-                            }
+            if viewModel.shouldShowMap {
+                Button(action: viewModel.executeDefaultAction) {
+                    VStack(alignment: .leading) {
+                        Text(viewModel.title)
+                            .foregroundStyle(viewModel.titleColor)
+                            .font(.subheadline)
+                        MapSnapshotView { size, scale, isDark in
+                            try await viewModel.mapSnapshot(size: size, scale: scale, isDark: isDark)
                         }
+                    }
+                }
+            } else {
+                Button(action: viewModel.executeDefaultAction) {
+                    VStack(alignment: .leading) {
+                        Text(viewModel.title)
+                            .foregroundStyle(viewModel.titleColor)
+                            .font(.subheadline)
+                        Text(viewModel.value)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .foregroundStyle(Color(.label))
+                            .font(.subheadline)
+                            .overlay {
+                                if viewModel.isExecutingDefaultAction {
+                                    Text(viewModel.executingActionTitle)
+                                        .font(.headline)
+                                        .foregroundStyle(.white)
+                                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                                        .background(Color.accentColor)
+                                }
+                            }
+                    }
                 }
             }
             Spacer()
