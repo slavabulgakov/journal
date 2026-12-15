@@ -43,6 +43,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 locator.make(factory: PremiumLimitWarningCoordinator.init, parameters: vc)
             }
         }
+        serviceManager.register { _ in MapSnapshotService() }
         let window = JournalWindow(windowScene: windowScene)
         serviceManager.register(service: serviceManager.make(factory: FeedbackWindowManager.init, parameters: windowScene, window))
         coordinator = serviceManager.make(factory: RootCoordinator.init, parameters: window)

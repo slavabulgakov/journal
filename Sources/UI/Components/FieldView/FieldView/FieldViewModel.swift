@@ -4,6 +4,7 @@ import SwiftUI
 final class FieldViewModel: BaseViewModel, Identifiable {
     @Published var actions = [Action]()
     @Published var isExecutingDefaultAction: Bool = false
+    @Published var address: String = ""
     let id: UUID
     var title: String
     var kind: Kind
@@ -179,5 +180,10 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             longitude: location!.lon,
             size: size, scale: scale, isDark: isDark
         )
+    }
+
+    func loadAddress() async throws {
+        let result = try await mapSnapshotService.address(latitude: location!.lat, longitude: location!.lon) ?? ""
+        withAnimation(.easeIn(duration: 0.2)) { address = result }
     }
 }

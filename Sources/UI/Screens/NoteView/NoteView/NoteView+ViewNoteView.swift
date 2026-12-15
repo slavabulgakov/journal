@@ -9,7 +9,13 @@ extension NoteView {
                 List {
                     Section(
                         content: {
-                            ForEach(viewModel.fields, content: FieldView.init)
+                            ForEach(viewModel.fields, content: { fieldViewModel in
+                                if fieldViewModel.shouldShowMap {
+                                    FieldMapView(viewModel: fieldViewModel)
+                                } else {
+                                    FieldView(viewModel: fieldViewModel)
+                                }
+                            })
                         },
                         footer: {
                             Text(viewModel.datesText)

@@ -12,20 +12,19 @@ struct MapSnapshotView: View {
     var body: some View {
         GeometryReader { proxy in
             ZStack {
+                MapGridPlaceholder()
+
                 if let image {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFill()
-                        .overlay {
-                            Image(systemName: "mappin.circle.fill")
-                                .font(.title)
-                                .foregroundStyle(.red, .white)
-                        }
                         .transition(.opacity)
-                } else {
-                    Rectangle().fill(Color(.secondarySystemFill))
-                        .overlay { ProgressView() }
                 }
+            }
+            .overlay {
+                Image(systemName: "mappin.circle.fill")
+                    .font(.title)
+                    .foregroundStyle(.red, .white)
             }
             .frame(width: proxy.size.width, height: height)
             .task(id: TaskID(width: Int(proxy.size.width), isDark: colorScheme == .dark)) {
@@ -33,7 +32,7 @@ struct MapSnapshotView: View {
             }
         }
         .frame(height: height)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(0)
     }
 
     private struct TaskID: Hashable {
@@ -51,5 +50,42 @@ struct MapSnapshotView: View {
         } catch {
             // можно показать плейсхолдер с ошибкой или оставить как есть
         }
+    }
+}
+
+struct GridShape: Shape {
+    var spacing: CGFloat = 20
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        // Сдвиг, чтобы сетка была симметрична по краям, а не обрезалась с одной стороны
+        let offsetX = rect.width.truncatingRemainder(dividingBy: spacing) / 2
+        let offsetY = rect.height.truncatingRemainder(dividingBy: spacing) / 2
+
+        var x = offsetX
+        while x <= rect.width {
+            path.move(to: CGPoint(x: x, y: 0))
+            path.addLine(to: CGPoint(x: x, y: rect.height))
+            x += spacing
+        }
+        var y = offsetY
+        while y <= rect.height {
+            path.move(to: CGPoint(x: 0, y: y))
+            path.addLine(to: CGPoint(x: rect.width, y: y))
+            y += spacing
+        }
+        return path
+    }
+}
+
+struct MapGridPlaceholder: View {
+    var spacing: CGFloat = 40
+
+    var body: some View {
+        Color.mapGridPlaceholder
+            .overlay {
+                GridShape(spacing: spacing)
+                    .stroke(Color.gray, lineWidth: 0.5)
+            }
     }
 }
