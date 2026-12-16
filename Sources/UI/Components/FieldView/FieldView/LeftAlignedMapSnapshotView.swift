@@ -6,6 +6,7 @@ struct LeftAlignedMapSnapshotView: View {
     var height: CGFloat = 140
     /// Цвет, в который «перетекает» карта сверху. По умолчанию совпадает с фоном ячейки
     var gradientColor: Color = Color(.secondarySystemGroupedBackground)
+    var reloadID: String? = nil
     let loadSnapshot: SnapshotLoader
 
     @Environment(\.displayScale) private var displayScale
@@ -54,7 +55,14 @@ struct LeftAlignedMapSnapshotView: View {
                         )
                     )
             )
-            .task(id: TaskID(width: Int(proxy.size.width), isDark: colorScheme == .dark)) {
+            .task(id: TaskID(width: Int(proxy.size.width), isDark: colorScheme == .dark, reloadID: reloadID)) {
+                if reloadID != nil {
+                    do {
+                        try await Task.sleep(nanoseconds: 300_000_000)
+                    } catch {
+                        return
+                    }
+                }
                 await loadImage(width: proxy.size.width)
             }
         }
@@ -64,6 +72,7 @@ struct LeftAlignedMapSnapshotView: View {
     private struct TaskID: Hashable {
         let width: Int
         let isDark: Bool
+        let reloadID: String?
     }
 
     private func loadImage(width: CGFloat) async {

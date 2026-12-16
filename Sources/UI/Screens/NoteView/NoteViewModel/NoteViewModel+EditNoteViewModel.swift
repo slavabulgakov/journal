@@ -43,6 +43,11 @@ extension NoteViewModel {
                     makeKind: { _ in .makePhoneNumberWithPhonePadKeyboard("") }
                 ),
                 makeAddFieldCommand(
+                    id: "location",
+                    name: String(localized: "Location"),
+                    makeKind: { _ in .location(lat: .init(value: ""), lon: .init(value: "")) }
+                ),
+                makeAddFieldCommand(
                     id: "attachment",
                     name: String(localized: "Attachment"),
                     makeKind: { .attachment(.init(context: $0, attachment: nil)) }
@@ -92,7 +97,7 @@ extension NoteViewModel {
                     customFieldDefinitionIdentifiers.insert(identifier)
                 case .attachment(let attachment?):
                     attachmentIds.insert(attachment.id)
-                case .text, .unsupported, .attachment:
+                case .text, .unsupported, .attachment, .location:
                     break
                 }
             }
@@ -115,8 +120,18 @@ extension NoteViewModel {
         private func makeKind(_ kind: Field.Kind, customFieldDefinitions: [String: CustomFieldDefinition], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
+            case .location(let lat, let lon):
+                editFieldKind = .location(
+                    lat: .init(variable: "lat", value: lat, keyboard: .decimalPad),
+                    lon: .init(variable: "lon", value: lon, keyboard: .decimalPad)
+                )
             case .phoneNumber(let phoneNumber):
                 editFieldKind = .makePhoneNumberWithPhonePadKeyboard(phoneNumber)
+//            case .customFieldDefinition("location", _, let variableValues):
+//                editFieldKind = .location(
+//                    lat: .init(variable: "lat", value: variableValues["lat"] ?? "", keyboard: .decimalPad),
+//                    lon: .init(variable: "lon", value: variableValues["lon"] ?? "", keyboard: .decimalPad)
+//                )
             case .customFieldDefinition(let identifier, _, let variableValues):
                 guard let customFieldDefinition = customFieldDefinitions[identifier] else {
                     editFieldKind = .unsupported
@@ -151,7 +166,7 @@ extension NoteViewModel {
         func loadCustomFieldMenuCommands() {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
-                menuCommands += try fetchCustomFieldDefinitionsExcludingPhoneNumber().map({ customFieldDefinition in
+                menuCommands += try fetchCustomFieldDefinitionsExcludingReservedFields().map({ customFieldDefinition in
                     makeAddFieldCommand(
                         id: "customFieldDefinition\(customFieldDefinition.id)",
                         name: customFieldDefinition.name,
@@ -162,12 +177,12 @@ extension NoteViewModel {
             }
         }
 
-        private func fetchCustomFieldDefinitionsExcludingPhoneNumber() throws(JournalError) -> [CustomFieldDefinition] {
+        private func fetchCustomFieldDefinitionsExcludingReservedFields() throws(JournalError) -> [CustomFieldDefinition] {
             try viewContext
                 .journal
                 .fetch(CustomFieldDefinition.makeDefaultFetchRequest())
                 .compactMap {
-                    $0.isPhoneNumber ? nil : $0
+                    $0.isPhoneNumber || $0.identifier == "location" ? nil : $0
                 }
         }
 
@@ -177,7 +192,7 @@ extension NoteViewModel {
                 let field = EditFieldViewModel(kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
                 fields.append(field)
                 switch field.kind {
-                case .text, .phoneNumber, .customFieldDefinition:
+                case .text, .phoneNumber, .customFieldDefinition, .location:
                     focusedField = field.id
                 case .attachment, .unsupported:
                     break
@@ -202,6 +217,8 @@ extension NoteViewModel {
                     name: customFieldDefinition.name,
                     variableValues: variableValues
                 )
+            case .location(let lat, let lon):
+                kind = .location(lat: lat.value, lon: lon.value)
             case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
             case .unsupported: throw .expected("Cannot save the field with unsupported type.")
             }

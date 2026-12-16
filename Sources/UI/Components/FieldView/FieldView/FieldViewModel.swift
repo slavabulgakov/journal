@@ -31,6 +31,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             .joined(separator: ", ")
         case .attachment(let metadata, _):
             return metadata?.fileName ?? ""
+        case .location(let lat, let lon, _):
+            return "\(lat), \(lon)"
         case .unsupported: return "Unsupported"
         }
     }
@@ -38,6 +40,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private var location: (lat: Double, lon: Double)? {
         switch kind {
         case .text, .phoneNumber: nil
+        case .location(let latitude, let longitude, _):
+            if let lat = Double(latitude), let lon = Double(longitude) {
+                (lat, lon)
+            } else {
+                nil
+            }
         case .customFieldDefinition(let identifier, _, _, let variableValues) where identifier == "location":
             if let lat = Double(variableValues["lat"] ?? ""), let lon = Double(variableValues["lon"] ?? "") {
                 (lat, lon)
@@ -55,7 +63,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
 
     var isDisabled: Bool {
         switch kind {
-        case .text, .phoneNumber, .customFieldDefinition, .attachment: isEmpty
+        case .text, .phoneNumber, .customFieldDefinition, .attachment, .location: isEmpty
         case .unsupported: true
         }
     }
@@ -73,6 +81,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             values.values.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         case .attachment(let attachmentId, _):
             attachmentId == nil
+        case .location(let lat, let lon, _):
+            lat.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                && lon.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .unsupported:
             false
         }
@@ -99,6 +110,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text, .attachment, .unsupported:
             break
+        case .location(let lat, let lon, let customFieldDefinition):
+            let variableValues = ["lat": lat, "lon": lon]
+            try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
         case .phoneNumber(let phoneNumber, let customFieldDefinition):
             let variableValues = try customFieldDefinition.value?.phoneNumberVariableValues(phoneNumber) ?? [:]
             try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
@@ -138,7 +152,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private func makeDefaultAction() -> Action? {
         let action: Action
         switch kind {
-        case .text, .phoneNumber, .customFieldDefinition:
+        case .text, .phoneNumber, .customFieldDefinition, .location:
             action = CopyAction(value: value)
         case .attachment(_, let attachment):
             action = AttachmentShowAction(attachment, showFile: showFile)
