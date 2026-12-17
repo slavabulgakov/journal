@@ -50,8 +50,24 @@ struct CustomAction: Action {
     }
 }
 
+struct LocationShowAction: Action {
+    let id = "show-location"
+    let title: String = String(localized: "Show")
+    var executingTitle = String(localized: "Showing...")
+    let icon = "map"
+    private let showMap: () -> Void
+
+    init(showMap: @escaping () -> Void) {
+        self.showMap = showMap
+    }
+
+    func execute() async throws(JournalError) {
+        showMap()
+    }
+}
+
 struct AttachmentShowAction: Action {
-    let id = "show"
+    let id = "show-attachment"
     let title: String = String(localized: "Show")
     var executingTitle = String(localized: "Showing...")
     let icon = "eye"

@@ -5,6 +5,8 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     @Published var actions = [Action]()
     @Published var isExecutingDefaultAction: Bool = false
     @Published var address: String = ""
+    @Published var isMapPresented = false
+    var displayedCoordinates: (lat: Double, lon: Double)?
     let id: UUID
     var title: String
     var kind: Kind
@@ -152,8 +154,14 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private func makeDefaultAction() -> Action? {
         let action: Action
         switch kind {
-        case .text, .phoneNumber, .customFieldDefinition, .location:
+        case .text, .phoneNumber, .customFieldDefinition:
             action = CopyAction(value: value)
+        case .location(let lat, let lon, _):
+            action = LocationShowAction(showMap: { [weak self] in
+                guard let self else { return }
+                displayedCoordinates = (Double(lat)!, Double(lon)!)
+                isMapPresented = true
+            })
         case .attachment(_, let attachment):
             action = AttachmentShowAction(attachment, showFile: showFile)
         case .unsupported:

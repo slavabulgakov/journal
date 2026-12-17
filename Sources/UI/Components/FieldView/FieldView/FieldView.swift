@@ -111,6 +111,14 @@ struct FieldMapView: View {
 
             }
         }
+        .sheet(isPresented: $viewModel.isMapPresented) {
+            LocationMapScreen(
+                latitude: viewModel.displayedCoordinates!.lat,
+                longitude: viewModel.displayedCoordinates!.lon,
+                title: viewModel.address
+            )
+            .presentationDetents([.medium, .large])
+        }
     }
 }
 
