@@ -19,6 +19,9 @@ struct MapSnapshotView: View {
                         .resizable()
                         .scaledToFill()
                         .transition(.opacity)
+                        .overlay {
+                            Color.black.opacity(colorScheme == .light ? 0.08 : 0)
+                        }
                 }
             }
             .overlay {
@@ -27,6 +30,37 @@ struct MapSnapshotView: View {
                     .foregroundStyle(.red, .white)
             }
             .frame(width: proxy.size.width, height: height)
+            .overlay {
+                HStack {
+                    Rectangle()
+                        .fill(.thinMaterial)
+                        .mask(
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .black, location: 0),
+                                    .init(color: .black.opacity(0.8), location: 0.55),
+                                    .init(color: .clear, location: 1)
+                                ],
+                                startPoint: .leading,
+                                endPoint: .center
+                            )
+                        )
+                    Spacer()
+                    Rectangle()
+                        .fill(.thinMaterial)
+                        .mask(
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .black, location: 0),
+                                    .init(color: .black.opacity(0.8), location: 0.55),
+                                    .init(color: .clear, location: 1)
+                                ],
+                                startPoint: .trailing,
+                                endPoint: .center
+                            )
+                        )
+                }
+            }
             .task(id: TaskID(width: Int(proxy.size.width), isDark: colorScheme == .dark)) {
                 await load(width: proxy.size.width)
             }

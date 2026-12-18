@@ -252,6 +252,7 @@
 		DE5BDFCD2E241B0B0061620A /* NotesListScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5BDFCC2E241B0B0061620A /* NotesListScreen.swift */; };
 		DE5E9A5F2DCB77DF00782477 /* ImportFieldsViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5E9A5E2DCB77DF00782477 /* ImportFieldsViewCoordinator.swift */; };
 		DE6103A030D3201500B4CB64 /* LocationMapScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE61039F30D3201500B4CB64 /* LocationMapScreen.swift */; };
+		DE6103A230D562F100B4CB64 /* EditFieldMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6103A130D562F100B4CB64 /* EditFieldMapView.swift */; };
 		DE623A472BB5511D002B9F1B /* SettingsScreenCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE623A462BB5511D002B9F1B /* SettingsScreenCoordinator.swift */; };
 		DE623A492BB553E4002B9F1B /* DebugPanelViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */; };
 		DE6336BA2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */; };
@@ -695,6 +696,7 @@
 		DE5BDFCC2E241B0B0061620A /* NotesListScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesListScreen.swift; sourceTree = "<group>"; };
 		DE5E9A5E2DCB77DF00782477 /* ImportFieldsViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportFieldsViewCoordinator.swift; sourceTree = "<group>"; };
 		DE61039F30D3201500B4CB64 /* LocationMapScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationMapScreen.swift; sourceTree = "<group>"; };
+		DE6103A130D562F100B4CB64 /* EditFieldMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditFieldMapView.swift; sourceTree = "<group>"; };
 		DE623A462BB5511D002B9F1B /* SettingsScreenCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreenCoordinator.swift; sourceTree = "<group>"; };
 		DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewCoordinator.swift; sourceTree = "<group>"; };
 		DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentContainer.swift; sourceTree = "<group>"; };
@@ -1762,6 +1764,7 @@
 		DEF4BDAA2C395B070068EF0E /* EditFieldView */ = {
 			isa = PBXGroup;
 			children = (
+				DE6103A130D562F100B4CB64 /* EditFieldMapView.swift */,
 				7664819229C2110500F0FE1C /* EditFieldView.swift */,
 				DEF4BDA82C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift */,
 				DEC945E42C558933004EE8E5 /* EditFieldView+AttachmentView.swift */,
@@ -2034,6 +2037,7 @@
 				DE25B9AD2D12B434004E244D /* CustomFieldDefinitionListItemView.swift in Sources */,
 				DECBE5E830693F3E003FB877 /* HelpVideoView.swift in Sources */,
 				766481A029C2110500F0FE1C /* SettingsScreenViewModel.swift in Sources */,
+				DE6103A230D562F100B4CB64 /* EditFieldMapView.swift in Sources */,
 				DED3FC912D90748C0045E9CE /* TimestampManager.swift in Sources */,
 				DEF443102E9E3054003E95AA /* FoldersListView.swift in Sources */,
 				DE6336BB2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */,
