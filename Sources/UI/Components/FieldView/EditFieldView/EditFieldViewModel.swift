@@ -52,8 +52,18 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             customFieldDefinitionValue.values.allSatisfy { $0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         case .attachment(let attachment):
             attachment.value == nil
+        case .location(let lat, let lon):
+            lat.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                && lon.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .unsupported:
             false
         }
+    }
+
+    func updateLocation(_ location: CLLocationCoordinate2D) {
+        kind = .location(
+            lat: .init(variable: "lat", value: "\(location.latitude)"),
+            lon: .init(variable: "lon", value: "\(location.longitude)")
+        )
     }
 }

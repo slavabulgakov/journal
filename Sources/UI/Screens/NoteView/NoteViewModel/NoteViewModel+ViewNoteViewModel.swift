@@ -23,20 +23,22 @@ extension NoteViewModel {
         private let note: Note
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
+        private let mapSnapshotService: MapSnapshotService
 
-        init(note: Note, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
+        init(note: Note, viewContext: NSManagedObjectContext, mapSnapshotService: MapSnapshotService, coordinator: NoteViewCoordinatorProtocol) {
             input = note.data
             created = note.created
             edited = note.edited
             self.note = note
             self.viewContext = viewContext
             self.coordinator = coordinator
+            self.mapSnapshotService = mapSnapshotService
         }
 
         func loadFields() {
             run { () throws(JournalError) in
                 fields = try JSONDecoder().journal.decode([Field].self, from: input).map({
-                    FieldViewModel($0, note: note, viewContext: viewContext, showFile: coordinator.showFile)
+                    FieldViewModel($0, note: note, viewContext: viewContext, mapSnapshotService: mapSnapshotService, showFile: coordinator.showFile)
                 })
             }
         }
@@ -47,7 +49,7 @@ extension NoteViewModel {
                 title: String(localized: "Text"),
                 kind: .text(text)
             )
-            fields.append(FieldViewModel(field, note: note, viewContext: viewContext, showFile: coordinator.showFile))
+            fields.append(FieldViewModel(field, note: note, viewContext: viewContext, mapSnapshotService: mapSnapshotService, showFile: coordinator.showFile))
             scrollFieldID = field.id
             edited = .now
         }
@@ -59,6 +61,7 @@ extension NoteViewModel {
             case .phoneNumber(let value, _): kind = .phoneNumber(value)
             case .customFieldDefinition(let identifier, let name, _, let variableValues):
                 kind = .customFieldDefinition(identifier: identifier, name: name, variableValues: variableValues)
+            case .location(let lat, let lon, _): kind = .location(lat: lat, lon: lon)
             case .attachment(let metadata, _):
                 kind = .attachment(metadata.map({ .init(id: $0.id, fileName: $0.fileName) }))
             case .unsupported: throw .expected("Cannot save the field with unsupported type.")

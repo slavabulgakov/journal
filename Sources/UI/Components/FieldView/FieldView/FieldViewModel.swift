@@ -4,6 +4,9 @@ import SwiftUI
 final class FieldViewModel: BaseViewModel, Identifiable {
     @Published var actions = [Action]()
     @Published var isExecutingDefaultAction: Bool = false
+    @Published var address: String = ""
+    @Published var isMapPresented = false
+    var displayedCoordinates: (lat: Double, lon: Double)?
     let id: UUID
     var title: String
     var kind: Kind
@@ -30,13 +33,39 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             .joined(separator: ", ")
         case .attachment(let metadata, _):
             return metadata?.fileName ?? ""
+        case .location(let lat, let lon, _):
+            return "\(lat), \(lon)"
         case .unsupported: return "Unsupported"
         }
     }
 
+    private var location: (lat: Double, lon: Double)? {
+        switch kind {
+        case .text, .phoneNumber: nil
+        case .location(let latitude, let longitude, _):
+            if let lat = Double(latitude), let lon = Double(longitude) {
+                (lat, lon)
+            } else {
+                nil
+            }
+        case .customFieldDefinition(let identifier, _, _, let variableValues) where identifier == "location":
+            if let lat = Double(variableValues["lat"] ?? ""), let lon = Double(variableValues["lon"] ?? "") {
+                (lat, lon)
+            } else {
+                nil
+            }
+        case .attachment: nil
+        case .unsupported: nil
+        case .customFieldDefinition:
+            nil
+        }
+    }
+
+    var shouldShowMap: Bool { location != nil }
+
     var isDisabled: Bool {
         switch kind {
-        case .text, .phoneNumber, .customFieldDefinition, .attachment: isEmpty
+        case .text, .phoneNumber, .customFieldDefinition, .attachment, .location: isEmpty
         case .unsupported: true
         }
     }
@@ -44,6 +73,7 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     private let showFile: (URL) -> Void
     private let note: Note
     private let viewContext: NSManagedObjectContext
+    private let mapSnapshotService: MapSnapshotService
 
     private var isEmpty: Bool {
         switch kind {
@@ -53,18 +83,22 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             values.values.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         case .attachment(let attachmentId, _):
             attachmentId == nil
+        case .location(let lat, let lon, _):
+            lat.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                && lon.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .unsupported:
             false
         }
     }
 
-    init(_ field: Field, note: Note, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
+    init(_ field: Field, note: Note, viewContext: NSManagedObjectContext, mapSnapshotService: MapSnapshotService, showFile: @escaping (URL) -> Void) {
         id = field.id
         title = field.title
         self.showFile = showFile
         self.note = note
         kind = Kind(field.kind, viewContext: viewContext)
         self.viewContext = viewContext
+        self.mapSnapshotService = mapSnapshotService
     }
 
     func loadActions() {
@@ -78,6 +112,9 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text, .attachment, .unsupported:
             break
+        case .location(let lat, let lon, let customFieldDefinition):
+            let variableValues = ["lat": lat, "lon": lon]
+            try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
         case .phoneNumber(let phoneNumber, let customFieldDefinition):
             let variableValues = try customFieldDefinition.value?.phoneNumberVariableValues(phoneNumber) ?? [:]
             try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
@@ -119,6 +156,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         switch kind {
         case .text, .phoneNumber, .customFieldDefinition:
             action = CopyAction(value: value)
+        case .location(let lat, let lon, _):
+            action = LocationShowAction(showMap: { [weak self] in
+                guard let self else { return }
+                displayedCoordinates = (Double(lat)!, Double(lon)!)
+                isMapPresented = true
+            })
         case .attachment(_, let attachment):
             action = AttachmentShowAction(attachment, showFile: showFile)
         case .unsupported:
@@ -151,5 +194,18 @@ final class FieldViewModel: BaseViewModel, Identifiable {
             note: note,
             noteTitle: note.title
         )
+    }
+
+    func mapSnapshot(size: CGSize, scale: CGFloat, isDark: Bool) async throws -> UIImage {
+        try await mapSnapshotService.snapshot(
+            latitude: location!.lat,
+            longitude: location!.lon,
+            size: size, scale: scale, isDark: isDark
+        )
+    }
+
+    func loadAddress() async throws {
+        let result = try await mapSnapshotService.address(latitude: location!.lat, longitude: location!.lon) ?? ""
+        withAnimation(.easeIn(duration: 0.2)) { address = result }
     }
 }

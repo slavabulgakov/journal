@@ -257,6 +257,7 @@ private extension Field.Kind {
         case .phoneNumber: String(localized: "Phone number")
         case .customFieldDefinition(_, let name, _): name
         case .attachment: String(localized: "File")
+        case .location: String(localized: "Location")
         case .unsupported: String(localized: "Unsupported")
         }
     }

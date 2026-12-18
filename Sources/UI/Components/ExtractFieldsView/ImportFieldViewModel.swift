@@ -25,6 +25,8 @@ final class ImportFieldViewModel: ObservableObject {
             return tuples.map({ variable, value in "\(variable):\(String.nonBreakingSpace)\(value)" }).joined(separator: ", ")
         case .attachment(let attachment):
             return attachment?.fileName ?? ""
+        case .location(let lat, let lon):
+            return "\(lat), \(lon)"
         case .unsupported: return String(localized: "Unsupported")
         }
     }
