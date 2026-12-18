@@ -45,7 +45,7 @@ extension NoteViewModel {
                 makeAddFieldCommand(
                     id: "location",
                     name: String(localized: "Location"),
-                    makeKind: { _ in .location(lat: .init(value: ""), lon: .init(value: "")) }
+                    makeKind: { _ in .location(lat: .init(value: "0"), lon: .init(value: "0")) }
                 ),
                 makeAddFieldCommand(
                     id: "attachment",
