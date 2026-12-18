@@ -59,4 +59,11 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
             false
         }
     }
+
+    func updateLocation(_ location: CLLocationCoordinate2D) {
+        kind = .location(
+            lat: .init(variable: "lat", value: "\(location.latitude)"),
+            lon: .init(variable: "lon", value: "\(location.longitude)")
+        )
+    }
 }

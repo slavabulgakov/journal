@@ -3,15 +3,38 @@ import SwiftUI
 struct EditFieldMapView: View {
     @ObservedObject var viewModel: EditFieldViewModel
     @FocusState private var focusedCustomFieldDefinitionTextInput: String?
+    @State var isMapPresented = false
 
     var body: some View {
         if case .location(let lat, let lon) = viewModel.kind {
-            Button(action: viewModel.delete, label: { Image(systemName: "trash") })
-                .buttonStyle(.plain)
-                .foregroundColor(.red)
-                .frame(height: 110)
-                .listRowBackground(LocationView(lat: lat, lon: lon))
+            HStack {
+                Button(action: viewModel.delete, label: { Image(systemName: "trash") })
+                    .buttonStyle(.plain)
+                    .foregroundColor(.red)
+                Button {
+                    isMapPresented = true
+                } label: {
+                    Color.clear
+                }
+                .accessibilityLabel("Edit location")
+            }
+            .frame(height: 110)
+            .listRowBackground(LocationView(lat: lat, lon: lon))
             .alert(error: $viewModel.error) {}
+            .sheet(isPresented: $isMapPresented) {
+                LocationPickerScreen(
+                    initial: CLLocationCoordinate2D(latitude: Double(lat.value)!,
+                                                    longitude: Double(lon.value)!),
+                    loadAddress: { lat, lon in
+//                        await viewModel.address(latitude: lat, longitude: lon)
+                        "Address"
+                    },
+                    onSave: {
+                        viewModel.updateLocation($0)
+                    }
+                )
+                .presentationDetents([.medium, .large])
+            }
         }
     }
 
@@ -31,6 +54,7 @@ struct EditFieldMapView: View {
                         isDark: isDark
                     )
                 }
+                .id("\(latitude),\(longitude)")
             }
         }
     }
