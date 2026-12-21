@@ -3,7 +3,7 @@ import CoreData
 
 extension NoteViewModel {
     final class ViewNoteViewModel: BaseViewModel {
-        @Published var fields = [FieldViewModel]()
+        @Published var fields = [FieldItem]()
         @Published var scrollFieldID: UUID?
         var input: Data {
             didSet {
@@ -37,8 +37,30 @@ extension NoteViewModel {
 
         func loadFields() {
             run { () throws(JournalError) in
-                fields = try JSONDecoder().journal.decode([Field].self, from: input).map({
-                    FieldViewModel($0, note: note, viewContext: viewContext, mapSnapshotService: mapSnapshotService, showFile: coordinator.showFile)
+                fields = try JSONDecoder().journal.decode([Field].self, from: input).map({ field in
+                    switch field.kind {
+                    case .location(let lat, let lon):
+                        .map(
+                            FieldMapViewModel(
+                                id: field.id,
+                                title: field.title,
+                                lat: lat,
+                                lon: lon,
+                                note: note,
+                                viewContext: viewContext,
+                                mapSnapshotService: mapSnapshotService
+                            )
+                        )
+                    case .text, .phoneNumber, .customFieldDefinition, .attachment, .unsupported:
+                        .regular(
+                            FieldViewModel(
+                                field,
+                                note: note,
+                                viewContext: viewContext,
+                                showFile: coordinator.showFile
+                            )
+                        )
+                    }
                 })
             }
         }
@@ -49,25 +71,32 @@ extension NoteViewModel {
                 title: String(localized: "Text"),
                 kind: .text(text)
             )
-            fields.append(FieldViewModel(field, note: note, viewContext: viewContext, mapSnapshotService: mapSnapshotService, showFile: coordinator.showFile))
+            fields.append(.regular(FieldViewModel(field, note: note, viewContext: viewContext, showFile: coordinator.showFile)))
             scrollFieldID = field.id
             edited = .now
         }
 
-        private func makeField(_ field: FieldViewModel) throws(JournalError) -> Field {
+        private func makeField(_ field: FieldItem) throws(JournalError) -> Field {
             let kind: Field.Kind
-            switch field.kind {
-            case .text(let value): kind = .text(value)
-            case .phoneNumber(let value, _): kind = .phoneNumber(value)
-            case .customFieldDefinition(let identifier, let name, _, let variableValues):
-                kind = .customFieldDefinition(identifier: identifier, name: name, variableValues: variableValues)
-            case .location(let lat, let lon, _): kind = .location(lat: lat, lon: lon)
-            case .attachment(let metadata, _):
-                kind = .attachment(metadata.map({ .init(id: $0.id, fileName: $0.fileName) }))
-            case .unsupported: throw .expected("Cannot save the field with unsupported type.")
+            let title: String
+            switch field {
+            case .regular(let fieldViewModel):
+                title = fieldViewModel.title
+                switch fieldViewModel.kind {
+                case .text(let value): kind = .text(value)
+                case .phoneNumber(let value, _): kind = .phoneNumber(value)
+                case .customFieldDefinition(let identifier, let name, _, let variableValues):
+                    kind = .customFieldDefinition(identifier: identifier, name: name, variableValues: variableValues)
+                case .attachment(let metadata, _):
+                    kind = .attachment(metadata.map({ .init(id: $0.id, fileName: $0.fileName) }))
+                case .unsupported: throw .expected("Cannot save the field with unsupported type.")
+                }
+            case .map(let fieldMapViewModel):
+                title = fieldMapViewModel.title
+                kind = .location(lat: fieldMapViewModel.lat, lon: fieldMapViewModel.lon)
             }
 
-            return Field(id: field.id, title: field.title, kind: kind)
+            return Field(id: field.id, title: title, kind: kind)
         }
     }
 }

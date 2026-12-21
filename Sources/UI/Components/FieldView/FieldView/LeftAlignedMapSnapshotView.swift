@@ -4,15 +4,12 @@ struct LeftAlignedMapSnapshotView: View {
     typealias SnapshotLoader = (_ size: CGSize, _ scale: CGFloat, _ isDark: Bool) async throws -> UIImage
 
     var height: CGFloat = 140
-    /// Цвет, в который «перетекает» карта сверху. По умолчанию совпадает с фоном ячейки
-    var gradientColor: Color = Color(.secondarySystemGroupedBackground)
     var reloadID: String? = nil
     let loadSnapshot: SnapshotLoader
 
     @Environment(\.displayScale) private var displayScale
     @Environment(\.colorScheme) private var colorScheme
     @State private var image: UIImage?
-    @State private var address: String?
 
     var body: some View {
         GeometryReader { proxy in

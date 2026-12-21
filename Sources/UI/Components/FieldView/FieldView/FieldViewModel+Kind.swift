@@ -12,7 +12,6 @@ extension FieldViewModel {
         case phoneNumber(String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>)
         case customFieldDefinition(identifier: String, name: String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>, variableValues: [String: String])
         case attachment(metadata: AttachmentMetadata?, attachment: ValueFetcher<Attachment?>)
-        case location(lat: String, lon: String, customFieldDefinition: ValueFetcher<CustomFieldDefinition?>)
         case unsupported
 
         init(_ kind: Field.Kind, viewContext: NSManagedObjectContext) {
@@ -38,11 +37,9 @@ extension FieldViewModel {
                     }
                 })
                 self = .attachment(metadata: a.map({ .init(id: $0.id, fileName: $0.fileName) }), attachment: attachment)
-            case .location(let lat, let lon):
-                let fetcher = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
-                    try Self.fetchCustomFieldDefinition(viewContext, identifier: "location")
-                })
-                self = .location(lat: lat, lon: lon, customFieldDefinition: fetcher)
+            case .location:
+                log(.unexpected(reason: "Location field should be handled by the `FieldMapViewModel"))
+                self = .unsupported
             case .unsupported:
                 self = .unsupported
             }

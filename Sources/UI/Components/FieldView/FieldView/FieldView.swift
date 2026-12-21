@@ -55,7 +55,7 @@ struct FieldView: View {
 }
 
 struct FieldMapView: View {
-    @ObservedObject var viewModel: FieldViewModel
+    @ObservedObject var viewModel: FieldMapViewModel
 
     var body: some View {
         VStack(alignment: .trailing) {
@@ -126,13 +126,34 @@ struct FieldMapView: View {
 #Preview {
     let mapSnapshotService = MapSnapshotService()
     let context =  PersistentContainerProvider.inMemoryPersistentContainer.viewContext
-    let viewModels = [
-        FieldViewModel(Field(id: UUID(), title: "foo", kind: .customFieldDefinition(identifier: "location", name: "Location", variableValues: ["lat": "48.8583701", "lon": "2.2944813"])), note: Note(context: context), viewContext: context, mapSnapshotService: mapSnapshotService, showFile: { _ in }),
-        FieldViewModel(Field(id: UUID(), title: "foo", kind: .customFieldDefinition(identifier: "location", name: "Location", variableValues: ["lat": "50.2158336", "lon": "8.6397731"])), note: Note(context: context), viewContext: context, mapSnapshotService: mapSnapshotService, showFile: { _ in })
-        ]
+    let viewModels: [FieldItem] = [
+        .map(FieldMapViewModel(
+            id: UUID(),
+            title: "foo",
+            lat: "48.8583701",
+            lon: "2.2944813",
+            note: Note(context: context),
+            viewContext: context,
+            mapSnapshotService: mapSnapshotService)
+        ),
+        .map(FieldMapViewModel(
+            id: UUID(),
+            title: "foo",
+            lat: "50.2158336",
+            lon: "8.6397731",
+            note: Note(context: context),
+            viewContext: context,
+            mapSnapshotService: mapSnapshotService)
+        )
+    ]
     List {
         ForEach(viewModels) { viewModel in
-            FieldMapView(viewModel: viewModel)
+            switch viewModel {
+            case .map(let fieldMapViewModel):
+                FieldMapView(viewModel: fieldMapViewModel)
+            case .regular(let fieldViewModel):
+                FieldView(viewModel: fieldViewModel)
+            }
         }
     }
 }

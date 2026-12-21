@@ -40,10 +40,4 @@ struct LocationMapScreen: View {
             }
         }
     }
-
-    private func openInMaps() {
-        let item = MKMapItem(placemark: MKPlacemark(coordinate: coordinate))
-        item.name = title
-        item.openInMaps()
-    }
 }

@@ -2,7 +2,6 @@ import SwiftUI
 
 struct EditFieldMapView: View {
     @ObservedObject var viewModel: EditFieldViewModel
-    @FocusState private var focusedCustomFieldDefinitionTextInput: String?
     @State var isMapPresented = false
 
     var body: some View {

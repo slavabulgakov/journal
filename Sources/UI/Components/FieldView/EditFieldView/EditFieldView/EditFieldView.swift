@@ -59,7 +59,6 @@ struct EditFieldView: View {
                 if let latitude = Double(lat.value), let longitude = Double(lon.value) {
                     LeftAlignedMapSnapshotView(
                         height: 110,
-                        gradientColor: Color(.systemBackground),
                         reloadID: "\(lat.value),\(lon.value)"
                     ) { size, scale, isDark in
                         try await Self.mapSnapshotService.snapshot(

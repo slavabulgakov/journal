@@ -9,10 +9,11 @@ extension NoteView {
                 List {
                     Section(
                         content: {
-                            ForEach(viewModel.fields, content: { fieldViewModel in
-                                if fieldViewModel.shouldShowMap {
-                                    FieldMapView(viewModel: fieldViewModel)
-                                } else {
+                            ForEach(viewModel.fields, content: { fieldItem in
+                                switch fieldItem {
+                                case .map(let fieldMapViewModel):
+                                    FieldMapView(viewModel: fieldMapViewModel)
+                                case .regular(let fieldViewModel):
                                     FieldView(viewModel: fieldViewModel)
                                 }
                             })

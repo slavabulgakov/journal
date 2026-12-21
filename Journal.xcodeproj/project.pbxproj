@@ -254,6 +254,8 @@
 		DE6103A030D3201500B4CB64 /* LocationMapScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE61039F30D3201500B4CB64 /* LocationMapScreen.swift */; };
 		DE6103A230D562F100B4CB64 /* EditFieldMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6103A130D562F100B4CB64 /* EditFieldMapView.swift */; };
 		DE6103A430D588BA00B4CB64 /* LocationPickerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6103A330D588BA00B4CB64 /* LocationPickerScreen.swift */; };
+		DE6103A630D84D8700B4CB64 /* FieldMapViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6103A530D84D8700B4CB64 /* FieldMapViewModel.swift */; };
+		DE6103A830D95C0C00B4CB64 /* FieldItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6103A730D95C0C00B4CB64 /* FieldItem.swift */; };
 		DE623A472BB5511D002B9F1B /* SettingsScreenCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE623A462BB5511D002B9F1B /* SettingsScreenCoordinator.swift */; };
 		DE623A492BB553E4002B9F1B /* DebugPanelViewCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */; };
 		DE6336BA2E1A8A35000F16E7 /* ImportContentContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */; };
@@ -699,6 +701,8 @@
 		DE61039F30D3201500B4CB64 /* LocationMapScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationMapScreen.swift; sourceTree = "<group>"; };
 		DE6103A130D562F100B4CB64 /* EditFieldMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditFieldMapView.swift; sourceTree = "<group>"; };
 		DE6103A330D588BA00B4CB64 /* LocationPickerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPickerScreen.swift; sourceTree = "<group>"; };
+		DE6103A530D84D8700B4CB64 /* FieldMapViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldMapViewModel.swift; sourceTree = "<group>"; };
+		DE6103A730D95C0C00B4CB64 /* FieldItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldItem.swift; sourceTree = "<group>"; };
 		DE623A462BB5511D002B9F1B /* SettingsScreenCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreenCoordinator.swift; sourceTree = "<group>"; };
 		DE623A482BB553E4002B9F1B /* DebugPanelViewCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelViewCoordinator.swift; sourceTree = "<group>"; };
 		DE6336B92E1A8A35000F16E7 /* ImportContentContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportContentContainer.swift; sourceTree = "<group>"; };
@@ -1550,6 +1554,8 @@
 		DEBAE6932C14E03D008D89F0 /* FieldView */ = {
 			isa = PBXGroup;
 			children = (
+				DE6103A730D95C0C00B4CB64 /* FieldItem.swift */,
+				DE6103A530D84D8700B4CB64 /* FieldMapViewModel.swift */,
 				DE61039F30D3201500B4CB64 /* LocationMapScreen.swift */,
 				DED82FBA30CECBF30033B527 /* LeftAlignedMapSnapshotView.swift */,
 				DED82FB530CD6AD90033B527 /* MapSnapshotView.swift */,
@@ -2082,6 +2088,7 @@
 				DEE9F7FA2E8BAD58007137D4 /* FolderPickerView.swift in Sources */,
 				DE1C3045306D575F008C9547 /* HelpTracking.swift in Sources */,
 				DEEF5D8C2C3182A9001D1871 /* String+Variables.swift in Sources */,
+				DE6103A830D95C0C00B4CB64 /* FieldItem.swift in Sources */,
 				DE730A112B4D13E3009EA7B3 /* JournalFileManager.swift in Sources */,
 				DE143B6A2F5ACCD500C24E27 /* View+Backports.swift in Sources */,
 				DE4C65FA2F4EEF41005B58D9 /* View+focused.swift in Sources */,
@@ -2178,6 +2185,7 @@
 				DE27987D308BC35600ECD132 /* ClearButtonTextField.swift in Sources */,
 				76DE5C5B29C232A200923F0D /* FieldView.swift in Sources */,
 				DEA2FF562D70534500ED593A /* DataSyncer.swift in Sources */,
+				DE6103A630D84D8700B4CB64 /* FieldMapViewModel.swift in Sources */,
 				DE0F80F22EBA278F00B5A375 /* RootCoordinator.swift in Sources */,
 				DE0F80F32EBA278F00B5A375 /* OnboardingScreen.swift in Sources */,
 				DE3E3C8B302E0711001F13C1 /* RecentActionsTracking.swift in Sources */,
