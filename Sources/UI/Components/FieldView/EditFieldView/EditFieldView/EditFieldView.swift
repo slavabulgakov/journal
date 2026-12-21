@@ -42,45 +42,8 @@ struct EditFieldView: View {
             }
         case .attachment(let value):
             AttachmentView(viewModel: value)
-        case .location(let lat, let lon):
-            LocationView(lat: lat, lon: lon)
         case .unsupported:
             Text("Unsupported field type").foregroundStyle(.gray)
-        }
-    }
-
-    private struct LocationView: View {
-        private static let mapSnapshotService = MapSnapshotService()
-        let lat: EditFieldViewModel.Kind.InputValueViewModel
-        let lon: EditFieldViewModel.Kind.InputValueViewModel
-
-        var body: some View {
-            VStack(spacing: 8) {
-                if let latitude = Double(lat.value), let longitude = Double(lon.value) {
-                    LeftAlignedMapSnapshotView(
-                        height: 110,
-                        reloadID: "\(lat.value),\(lon.value)"
-                    ) { size, scale, isDark in
-                        try await Self.mapSnapshotService.snapshot(
-                            latitude: latitude,
-                            longitude: longitude,
-                            size: size,
-                            scale: scale,
-                            isDark: isDark
-                        )
-                    }
-                }
-                InputWrapperView(viewModel: lat) { text in
-                    TextInput("Latitude", text: text)
-                        .keyboardType(.decimalPad)
-                        .textInputAutocapitalization(.never)
-                }
-                InputWrapperView(viewModel: lon) { text in
-                    TextInput("Longitude", text: text)
-                        .keyboardType(.decimalPad)
-                        .textInputAutocapitalization(.never)
-                }
-            }
         }
     }
 

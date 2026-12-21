@@ -42,10 +42,9 @@ extension NoteViewModel {
                     name: String(localized: "Phone number"),
                     makeKind: { _ in .makePhoneNumberWithPhonePadKeyboard("") }
                 ),
-                makeAddFieldCommand(
+                makeAddLocationFieldCommand(
                     id: "location",
-                    name: String(localized: "Location"),
-                    makeKind: { _ in .location(lat: .init(value: "0"), lon: .init(value: "0")) }
+                    name: String(localized: "Location")
                 ),
                 makeAddFieldCommand(
                     id: "attachment",
@@ -122,18 +121,11 @@ extension NoteViewModel {
         private func makeKind(_ kind: Field.Kind, customFieldDefinitions: [String: CustomFieldDefinition], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
-            case .location(let lat, let lon):
-                editFieldKind = .location(
-                    lat: .init(variable: "lat", value: lat, keyboard: .decimalPad),
-                    lon: .init(variable: "lon", value: lon, keyboard: .decimalPad)
-                )
+            case .location:
+                log(.unexpected(reason: "Location field should be handled by the `EditFieldMapViewModel"))
+                editFieldKind = .unsupported
             case .phoneNumber(let phoneNumber):
                 editFieldKind = .makePhoneNumberWithPhonePadKeyboard(phoneNumber)
-//            case .customFieldDefinition("location", _, let variableValues):
-//                editFieldKind = .location(
-//                    lat: .init(variable: "lat", value: variableValues["lat"] ?? "", keyboard: .decimalPad),
-//                    lon: .init(variable: "lon", value: variableValues["lon"] ?? "", keyboard: .decimalPad)
-//                )
             case .customFieldDefinition(let identifier, _, let variableValues):
                 guard let customFieldDefinition = customFieldDefinitions[identifier] else {
                     editFieldKind = .unsupported
@@ -196,9 +188,17 @@ extension NoteViewModel {
                 switch field.kind {
                 case .text, .phoneNumber, .customFieldDefinition:
                     focusedField = field.id
-                case .attachment, .unsupported, .location:
+                case .attachment, .unsupported:
                     break
                 }
+            })
+        }
+
+        private func makeAddLocationFieldCommand(id: String, name: String) -> MenuCommand {
+            MenuCommand(id: id, name: name, action: { [weak self] in
+                guard let self else { return }
+                let field = EditFieldMapViewModel(title: name, lat: "0", lon: "0", viewContext: viewContext, delegate: self)
+                fields.append(.map(field))
             })
         }
 
@@ -223,8 +223,6 @@ extension NoteViewModel {
                         name: customFieldDefinition.name,
                         variableValues: variableValues
                     )
-                case .location(let lat, let lon):
-                    kind = .location(lat: lat.value, lon: lon.value)
                 case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
                 case .unsupported: throw .expected("Cannot save the field with unsupported type.")
                 }
