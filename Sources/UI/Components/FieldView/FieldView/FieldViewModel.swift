@@ -1,16 +1,8 @@
 import CoreData
 import SwiftUI
 
-final class FieldViewModel: BaseViewModel, Identifiable {
-    @Published var actions = [Action]()
-    @Published var isExecutingDefaultAction: Bool = false
-    let id: UUID
-    var title: String
+final class FieldViewModel: BaseFieldViewModel {
     var kind: Kind
-    var backgroundColor: Color? { isExecutingDefaultAction ? .accentColor : nil }
-    var titleColor: Color { isExecutingDefaultAction ? .white : .secondary }
-    var actionsButtonColor: Color { isExecutingDefaultAction ? .white : .secondary }
-    var executingActionTitle = ""
 
     var value: String {
         guard !isEmpty else { return "Empty" }
@@ -42,9 +34,6 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
 
     private let showFile: (URL) -> Void
-    private let note: Note
-    private let viewContext: NSManagedObjectContext
-
     private var isEmpty: Bool {
         switch kind {
         case .text(let text), .phoneNumber(let text, _):
@@ -59,21 +48,12 @@ final class FieldViewModel: BaseViewModel, Identifiable {
     }
 
     init(_ field: Field, note: Note, viewContext: NSManagedObjectContext, showFile: @escaping (URL) -> Void) {
-        id = field.id
-        title = field.title
         self.showFile = showFile
-        self.note = note
         kind = Kind(field.kind, viewContext: viewContext)
-        self.viewContext = viewContext
+        super.init(id: field.id, title: field.title, note: note, viewContext: viewContext)
     }
 
-    func loadActions() {
-        run { () throws(JournalError) in
-            actions = try makeActions()
-        }
-    }
-
-    private func makeActions() throws(JournalError) -> [Action] {
+    override func makeCustomActions() throws(JournalError) -> [Action] {
         var actions = [Action]()
         switch kind {
         case .text, .attachment, .unsupported:
@@ -84,72 +64,17 @@ final class FieldViewModel: BaseViewModel, Identifiable {
         case .customFieldDefinition(_, _, let customFieldDefinition, let variableValues):
             try actions.append(contentsOf: makeCustomActions(for: customFieldDefinition, variableValues: variableValues))
         }
-        if let action = makeDefaultAction() {
-            actions.append(action)
-        }
         return actions
     }
 
-    private func makeCustomActions(
-        for customFieldDefinition: ValueFetcher<CustomFieldDefinition?>,
-        variableValues: [String : String]
-    ) throws (JournalError) -> [CustomAction] {
-        try customFieldDefinition.value?.actions.map({ action in
-            CustomAction(action, variableValues: variableValues)
-        }) ?? []
-    }
-
-    func execute(_ action: any Action) {
-        Task {
-            await run { () throws(JournalError) in
-                try await action.execute()
-                try saveRecentAction(action)
-            }
-        }
-    }
-
-    func executeDefaultAction() {
-        if let action = makeDefaultAction() {
-            execute(action)
-        }
-    }
-
-    private func makeDefaultAction() -> Action? {
-        let action: Action
+    override func makeDefaultAction() -> Action? {
         switch kind {
         case .text, .phoneNumber, .customFieldDefinition:
-            action = CopyAction(value: value)
+            return CopyAction(value: value)
         case .attachment(_, let attachment):
-            action = AttachmentShowAction(attachment, showFile: showFile)
+            return AttachmentShowAction(attachment, showFile: showFile)
         case .unsupported:
             return nil
         }
-        return DecoratorAction(action: action) { [weak self] in
-            self?.prepareForDefaultActionExecution(for: action)
-        }
-    }
-
-    private func prepareForDefaultActionExecution(for action: Action) {
-        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-        executingActionTitle = action.executingTitle
-        isExecutingDefaultAction = true
-        Task {
-            do {
-                try await Task.sleep(nanoseconds: NSEC_PER_SEC)
-            } catch {}
-            isExecutingDefaultAction = false
-        }
-    }
-
-    private func saveRecentAction(_ action: Action) throws(JournalError) {
-        guard let customAction = action as? CustomAction else { return }
-        let payload = try customAction.makeURL()
-        RecentAction.saveNew(
-            into: viewContext,
-            title: customAction.title,
-            payload: payload,
-            note: note,
-            noteTitle: note.title
-        )
     }
 }
