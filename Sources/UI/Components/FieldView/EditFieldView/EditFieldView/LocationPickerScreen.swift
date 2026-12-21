@@ -20,7 +20,7 @@ struct LocationPickerScreen: View {
         self.onSave = onSave
         _region = State(initialValue: MKCoordinateRegion(
             center: initial,
-            span: MKCoordinateSpan(latitudeDelta: 0.005, longitudeDelta: 0.005)
+            span: MKCoordinateSpan(latitudeDelta: MapSnapshotLayout.span, longitudeDelta: MapSnapshotLayout.span)
         ))
     }
 

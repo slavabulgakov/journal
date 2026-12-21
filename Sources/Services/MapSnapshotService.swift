@@ -5,7 +5,8 @@ enum MapSnapshotLayout {
     /// Положение точки по горизонтали: 0 = левый край, 0.5 = центр
     static let pinX: CGFloat = 0.25
     /// Сколько метров карты видно по вертикали
-    static let visibleHeightMeters: Double = 1100
+    static let visibleHeightMeters: Double = 150
+    static let span: Double = 0.0015
 }
 
 actor MapSnapshotService {
@@ -39,7 +40,7 @@ actor MapSnapshotService {
             let options = MKMapSnapshotter.Options()
             options.region = MKCoordinateRegion(
                 center: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
-                span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
+                span: MKCoordinateSpan(latitudeDelta: MapSnapshotLayout.span, longitudeDelta: MapSnapshotLayout.span)
             )
             options.size = size
             options.traitCollection = UITraitCollection(traitsFrom: [
