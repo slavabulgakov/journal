@@ -41,7 +41,7 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         if case .attachment(let value) = kind, let attachment = value.value {
             attachment.delete(in: viewContext)
         }
-        delegate?.delete(self)
+        delegate?.deleteField(withID: id)
     }
 
     var isEmpty: Bool {
@@ -58,12 +58,5 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         case .unsupported:
             false
         }
-    }
-
-    func updateLocation(_ location: CLLocationCoordinate2D) {
-        kind = .location(
-            lat: .init(variable: "lat", value: "\(location.latitude)"),
-            lon: .init(variable: "lon", value: "\(location.longitude)")
-        )
     }
 }

@@ -1,49 +1,47 @@
 import SwiftUI
 
 struct EditFieldMapView: View {
-    @ObservedObject var viewModel: EditFieldViewModel
+    @ObservedObject var viewModel: EditFieldMapViewModel
     @State var isMapPresented = false
 
     var body: some View {
-        if case .location(let lat, let lon) = viewModel.kind {
-            HStack {
-                Button(action: viewModel.delete, label: { Image(systemName: "trash") })
-                    .buttonStyle(.plain)
-                    .foregroundColor(.red)
-                Button {
-                    isMapPresented = true
-                } label: {
-                    Color.clear
-                }
-                .accessibilityLabel("Edit location")
+        HStack {
+            Button(action: viewModel.delete, label: { Image(systemName: "trash") })
+                .buttonStyle(.plain)
+                .foregroundColor(.red)
+            Button {
+                isMapPresented = true
+            } label: {
+                Color.clear
             }
-            .frame(height: 110)
-            .listRowBackground(LocationView(lat: lat, lon: lon))
-            .alert(error: $viewModel.error) {}
-            .sheet(isPresented: $isMapPresented) {
-                LocationPickerScreen(
-                    initial: CLLocationCoordinate2D(latitude: Double(lat.value)!,
-                                                    longitude: Double(lon.value)!),
-                    loadAddress: { lat, lon in
+            .accessibilityLabel("Edit location")
+        }
+        .frame(height: 110)
+        .listRowBackground(LocationView(lat: viewModel.lat, lon: viewModel.lon))
+        .alert(error: $viewModel.error) {}
+        .sheet(isPresented: $isMapPresented) {
+            LocationPickerScreen(
+                initial: CLLocationCoordinate2D(latitude: Double(viewModel.lat)!,
+                                                longitude: Double(viewModel.lon)!),
+                loadAddress: { lat, lon in
 //                        await viewModel.address(latitude: lat, longitude: lon)
-                        "Address"
-                    },
-                    onSave: {
-                        viewModel.updateLocation($0)
-                    }
-                )
-                .presentationDetents([.medium, .large])
-            }
+                    "Address"
+                },
+                onSave: {
+                    viewModel.updateLocation($0)
+                }
+            )
+            .presentationDetents([.medium, .large])
         }
     }
 
     private struct LocationView: View {
         private static let mapSnapshotService = MapSnapshotService()
-        let lat: EditFieldViewModel.Kind.InputValueViewModel
-        let lon: EditFieldViewModel.Kind.InputValueViewModel
+        let lat: String
+        let lon: String
 
         var body: some View {
-            if let latitude = Double(lat.value), let longitude = Double(lon.value) {
+            if let latitude = Double(lat), let longitude = Double(lon) {
                 MapSnapshotView { size, scale, isDark in
                     try await Self.mapSnapshotService.snapshotCenteredMap(
                         latitude: latitude,
@@ -60,31 +58,25 @@ struct EditFieldMapView: View {
 }
 
 #if DEBUG
-final class Foo: EditFieldViewModelDelegate {
-    func delete(_ viewModel: EditFieldViewModel) {
-    }
+final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
+    func deleteField(withID id: UUID) {}
 }
 #Preview {
-    let mapSnapshotService = MapSnapshotService()
     let context = PersistentContainerProvider.inMemoryPersistentContainer.viewContext
     let viewModels = [
-        EditFieldViewModel(
-            kind: .location(
-                lat: .init(variable: "lat", value: "48.8583701"),
-                lon: .init(variable: "lat", value: "2.2944813")
-            ),
+        EditFieldMapViewModel(
             title: "test",
+            lat: "48.8583701",
+            lon: "2.2944813",
             viewContext: context,
-            delegate: Foo()
+            delegate: MockEditFieldViewModelDelegate()
         ),
-        EditFieldViewModel(
-            kind: .location(
-                lat: .init(variable: "lat", value: "48.8583701"),
-                lon: .init(variable: "lat", value: "2.2944813")
-            ),
+        EditFieldMapViewModel(
             title: "test",
+            lat: "48.8583701",
+            lon: "2.2944813",
             viewContext: context,
-            delegate: Foo()
+            delegate: MockEditFieldViewModelDelegate()
         )
     ]
     List {

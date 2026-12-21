@@ -7,11 +7,12 @@ extension NoteView {
 
         var body: some View {
             List {
-                ForEach(viewModel.fields) { fieldViewModel in
-                    if case .location = fieldViewModel.kind {
-                        EditFieldMapView(viewModel: fieldViewModel)
-                    } else {
-                        EditFieldView(viewModel: fieldViewModel, focusedField: $focusedField)
+                ForEach(viewModel.fields) { editFieldItem in
+                    switch editFieldItem {
+                    case .map(let editFieldMapViewModel):
+                        EditFieldMapView(viewModel: editFieldMapViewModel)
+                    case .regular(let editFieldViewModel):
+                        EditFieldView(viewModel: editFieldViewModel, focusedField: $focusedField)
                     }
                 }
                 .onMove { from, to in
