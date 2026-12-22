@@ -94,7 +94,14 @@ final class ExtractFieldsViewModel: BaseViewModel {
             } else {
                 let variableValuesArray = try extractVariableValues(in: text, using: customFieldDefinition)
                 for variableValues in variableValuesArray {
-                    kinds.append(.customFieldDefinition(identifier: customFieldDefinition.identifier, name: customFieldDefinition.name, variableValues: variableValues))
+                    guard customFieldDefinition.isLocation else {
+                        kinds.append(.customFieldDefinition(identifier: customFieldDefinition.identifier, name: customFieldDefinition.name, variableValues: variableValues))
+                        continue
+                    }
+                    if let lat = variableValues["lat"],
+                       let lon = variableValues["lon"] {
+                        kinds.append(.location(lat: lat, lon: lon))
+                    }
                 }
             }
         }

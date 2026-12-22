@@ -178,7 +178,7 @@ extension NoteViewModel {
                 .journal
                 .fetch(CustomFieldDefinition.makeDefaultFetchRequest())
                 .compactMap {
-                    $0.isPhoneNumber || $0.identifier == "location" ? nil : $0
+                    $0.isPhoneNumber || $0.isLocation ? nil : $0
                 }
         }
 

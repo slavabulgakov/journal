@@ -26,7 +26,7 @@ final class FieldMapViewModel: BaseFieldViewModel {
 
     init(id: UUID, title: String, lat: String, lon: String, note: Note, viewContext: NSManagedObjectContext, mapSnapshotService: MapSnapshotService) {
         customFieldDefinition = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
-            try Self.fetchCustomFieldDefinition(viewContext, identifier: "location")
+            try Self.fetchCustomFieldDefinition(viewContext, identifier: CustomFieldDefinition.locationFieldIdentifier)
         })
         self.lat = lat
         self.lon = lon

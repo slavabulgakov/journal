@@ -3,6 +3,7 @@ import UIKit
 
 final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
     static let phoneNumberIdentifier = "Phone number".normalized
+    static let locationFieldIdentifier = "location".normalized
 
     @NSManaged fileprivate(set) var identifier: String
     @NSManaged fileprivate(set) var name: String
@@ -40,6 +41,10 @@ final class CustomFieldDefinition: NSManagedObject, Managed, Duplicatable {
 
     var isPhoneNumber: Bool {
         identifier == Self.phoneNumberIdentifier
+    }
+
+    var isLocation: Bool {
+        identifier == Self.locationFieldIdentifier
     }
 
     func change(name: String, identifier: String, keyboards: [String: UIKeyboardType], actions: [Action], regexes: [String]) {
