@@ -2,11 +2,11 @@ import MapKit
 import UIKit
 
 actor MapSnapshotService {
-    private let centeredMapImageCache = NSCache<NSString, UIImage>()
-    private var centeredMapImageTasks: [String: Task<UIImage, Error>] = [:]
-    
     private let imageCache = NSCache<NSString, UIImage>()
     private var imageTasks: [String: Task<UIImage, Error>] = [:]
+    
+    private let leftAlignedMapImageCache = NSCache<NSString, UIImage>()
+    private var leftAlignedMapImageTasks: [String: Task<UIImage, Error>] = [:]
 
     private let addressCache = NSCache<NSString, NSString>()
     private var addressTasks: [String: Task<String?, Error>] = [:]
@@ -20,11 +20,11 @@ actor MapSnapshotService {
     ) async throws -> UIImage {
         let key = "\(latitude),\(longitude),\(Int(size.width))x\(Int(size.height)),\(scale),\(isDark)"
 
-        if let cached = centeredMapImageCache.object(forKey: key as NSString) {
+        if let cached = imageCache.object(forKey: key as NSString) {
             return cached
         }
         // Если такой же запрос уже идёт, ждём его, а не создаём второй
-        if let task = centeredMapImageTasks[key] {
+        if let task = imageTasks[key] {
             return try await task.value
         }
 
@@ -44,11 +44,11 @@ actor MapSnapshotService {
             let snapshot = try await MKMapSnapshotter(options: options).start()
             return snapshot.image
         }
-        centeredMapImageTasks[key] = task
+        imageTasks[key] = task
 
-        defer { centeredMapImageTasks[key] = nil }
+        defer { imageTasks[key] = nil }
         let image = try await task.value
-        centeredMapImageCache.setObject(image, forKey: key as NSString)
+        imageCache.setObject(image, forKey: key as NSString)
         return image
     }
 
@@ -61,8 +61,8 @@ actor MapSnapshotService {
     ) async throws -> UIImage {
         let key = "\(latitude),\(longitude),\(Int(size.width))x\(Int(size.height)),\(scale),\(isDark)"
 
-        if let cached = imageCache.object(forKey: key as NSString) { return cached }
-        if let task = imageTasks[key] { return try await task.value }
+        if let cached = leftAlignedMapImageCache.object(forKey: key as NSString) { return cached }
+        if let task = leftAlignedMapImageTasks[key] { return try await task.value }
 
         let task = Task<UIImage, Error> {
             let options = MKMapSnapshotter.Options()
@@ -88,11 +88,11 @@ actor MapSnapshotService {
             options.pointOfInterestFilter = .excludingAll
             return try await MKMapSnapshotter(options: options).start().image
         }
-        imageTasks[key] = task
-        defer { imageTasks[key] = nil }
+        leftAlignedMapImageTasks[key] = task
+        defer { leftAlignedMapImageTasks[key] = nil }
 
         let image = try await task.value
-        imageCache.setObject(image, forKey: key as NSString)
+        leftAlignedMapImageCache.setObject(image, forKey: key as NSString)
         return image
     }
 
