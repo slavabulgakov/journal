@@ -1,14 +1,6 @@
 import MapKit
 import UIKit
 
-enum MapSnapshotLayout {
-    /// Положение точки по горизонтали: 0 = левый край, 0.5 = центр
-    static let pinX: CGFloat = 0.25
-    /// Сколько метров карты видно по вертикали
-    static let visibleHeightMeters: Double = 150
-    static let span: Double = 0.0015
-}
-
 actor MapSnapshotService {
     private let centeredMapImageCache = NSCache<NSString, UIImage>()
     private var centeredMapImageTasks: [String: Task<UIImage, Error>] = [:]
@@ -40,7 +32,7 @@ actor MapSnapshotService {
             let options = MKMapSnapshotter.Options()
             options.region = MKCoordinateRegion(
                 center: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
-                span: MKCoordinateSpan(latitudeDelta: MapSnapshotLayout.span, longitudeDelta: MapSnapshotLayout.span)
+                span: LocationMapLayout.coordinateSpan
             )
             options.size = size
             options.traitCollection = UITraitCollection(traitsFrom: [
@@ -73,11 +65,11 @@ actor MapSnapshotService {
             let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
             let pin = MKMapPoint(coordinate)
 
-            let heightMP = MKMapPointsPerMeterAtLatitude(latitude) * MapSnapshotLayout.visibleHeightMeters
+            let heightMP = MKMapPointsPerMeterAtLatitude(latitude) * LocationMapLayout.visibleHeightMeters
             let widthMP = heightMP * Double(size.width / size.height)
 
             options.mapRect = MKMapRect(
-                x: pin.x - widthMP * Double(MapSnapshotLayout.pinX),
+                x: pin.x - widthMP * Double(LocationMapLayout.pinX),
                 y: pin.y - heightMP * 0.5,
                 width: widthMP,
                 height: heightMP

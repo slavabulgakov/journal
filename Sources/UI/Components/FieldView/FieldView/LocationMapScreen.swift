@@ -21,7 +21,7 @@ struct LocationMapScreen: View {
         self.pins = [LocationPin(coordinate: coordinate)]
         _region = State(initialValue: MKCoordinateRegion(
             center: coordinate,
-            span: MKCoordinateSpan(latitudeDelta: MapSnapshotLayout.span, longitudeDelta: MapSnapshotLayout.span)
+            span: LocationMapLayout.coordinateSpan
         ))
     }
 
