@@ -17,15 +17,14 @@ struct EditFieldMapView: View {
             .accessibilityLabel("Edit location")
         }
         .frame(height: 110)
-        .listRowBackground(LocationView(lat: viewModel.lat, lon: viewModel.lon))
+        .listRowBackground(LocationView(viewModel: viewModel))
         .alert(error: $viewModel.error) {}
         .sheet(isPresented: $isMapPresented) {
             LocationPickerScreen(
                 initial: CLLocationCoordinate2D(latitude: Double(viewModel.lat)!,
                                                 longitude: Double(viewModel.lon)!),
                 loadAddress: { lat, lon in
-//                        await viewModel.address(latitude: lat, longitude: lon)
-                    "Address"
+                    try await viewModel.loadAddress(lat: lat, lon: lon)
                 },
                 onSave: {
                     viewModel.updateLocation($0)
@@ -36,20 +35,12 @@ struct EditFieldMapView: View {
     }
 
     private struct LocationView: View {
-        private static let mapSnapshotService = MapSnapshotService()
-        let lat: String
-        let lon: String
+        @ObservedObject var viewModel: EditFieldMapViewModel
 
         var body: some View {
-            if let latitude = Double(lat), let longitude = Double(lon) {
+            if let latitude = Double(viewModel.lat), let longitude = Double(viewModel.lon) {
                 MapSnapshotView { size, scale, isDark in
-                    try await Self.mapSnapshotService.snapshotCenteredMap(
-                        latitude: latitude,
-                        longitude: longitude,
-                        size: size,
-                        scale: scale,
-                        isDark: isDark
-                    )
+                    try await viewModel.mapSnapshot(size: size, scale: scale, isDark: isDark)
                 }
                 .id("\(latitude),\(longitude)")
             }
@@ -63,12 +54,14 @@ final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
 }
 #Preview {
     let context = PersistentContainerProvider.inMemoryPersistentContainer.viewContext
+    let mapSnapshotService = MapSnapshotService()
     let viewModels = [
         EditFieldMapViewModel(
             title: "test",
             lat: "48.8583701",
             lon: "2.2944813",
             viewContext: context,
+            mapSnapshotService: mapSnapshotService,
             delegate: MockEditFieldViewModelDelegate()
         ),
         EditFieldMapViewModel(
@@ -76,6 +69,7 @@ final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
             lat: "48.8583701",
             lon: "2.2944813",
             viewContext: context,
+            mapSnapshotService: mapSnapshotService,
             delegate: MockEditFieldViewModelDelegate()
         )
     ]

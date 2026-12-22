@@ -56,11 +56,13 @@ extension NoteViewModel {
 
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
+        private let mapSnapshotService: MapSnapshotService
 
-        init(data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
+        init(data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol, mapSnapshotService: MapSnapshotService) {
             self.input = data
             self.viewContext = viewContext
             self.coordinator = coordinator
+            self.mapSnapshotService = mapSnapshotService
         }
 
         func loadFields() {
@@ -197,7 +199,14 @@ extension NoteViewModel {
         private func makeAddLocationFieldCommand(id: String, name: String) -> MenuCommand {
             MenuCommand(id: id, name: name, action: { [weak self] in
                 guard let self else { return }
-                let field = EditFieldMapViewModel(title: name, lat: "0", lon: "0", viewContext: viewContext, delegate: self)
+                let field = EditFieldMapViewModel(
+                    title: name,
+                    lat: "0",
+                    lon: "0",
+                    viewContext: viewContext,
+                    mapSnapshotService: mapSnapshotService,
+                    delegate: self
+                )
                 fields.append(.map(field))
             })
         }
@@ -262,7 +271,9 @@ extension NoteViewModel {
                             title: field.title,
                             lat: lat,
                             lon: lon,
-                            viewContext: viewContext, delegate: self
+                            viewContext: viewContext,
+                            mapSnapshotService: mapSnapshotService,
+                            delegate: self
                         )
                     )
                 case .text, .phoneNumber, .customFieldDefinition, .attachment, .unsupported:

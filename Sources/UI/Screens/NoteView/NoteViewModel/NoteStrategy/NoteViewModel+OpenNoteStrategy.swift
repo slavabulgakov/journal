@@ -63,7 +63,14 @@ extension NoteViewModel {
 
         func edit() {
             analytics.track(NoteTracking.Event.editingStarted)
-            mode.value = .edit(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
+            mode.value = .edit(
+                .init(
+                    data: note.data,
+                    viewContext: viewContext,
+                    coordinator: coordinator,
+                    mapSnapshotService: mapSnapshotService
+                )
+            )
         }
 
         func save() throws(JournalError) {

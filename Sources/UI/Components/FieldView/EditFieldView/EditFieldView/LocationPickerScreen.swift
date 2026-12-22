@@ -2,7 +2,7 @@ import SwiftUI
 import MapKit
 
 struct LocationPickerScreen: View {
-    typealias AddressLoader = (_ latitude: Double, _ longitude: Double) async -> String?
+    typealias AddressLoader = (_ latitude: Double, _ longitude: Double) async throws -> String?
 
     private let initial: CLLocationCoordinate2D
     let loadAddress: AddressLoader
@@ -57,8 +57,11 @@ struct LocationPickerScreen: View {
                 // Адрес обновляется, когда карту перестали двигать
                 .task(id: CenterKey(lat: (region.center.latitude * 1e5).rounded() / 1e5,
                                     lon: (region.center.longitude * 1e5).rounded() / 1e5)) {
-                    do { try await Task.sleep(nanoseconds: 600_000_000) } catch { return }
-                    address = await loadAddress(region.center.latitude, region.center.longitude)
+                    do {
+                        try await Task.sleep(nanoseconds: 600_000_000)
+                        address = try await loadAddress(region.center.latitude, region.center.longitude)
+                    } catch {
+                    }
                 }
         }
         .interactiveDismissDisabled(hasChanges)
