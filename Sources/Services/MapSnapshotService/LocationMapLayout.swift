@@ -2,7 +2,7 @@ import MapKit
 
 enum LocationMapLayout {
     /// Положение точки по горизонтали: 0 = левый край, 0.5 = центр.
-    static let pinX: CGFloat = 0.25
+    static let leftAlignedMapPinX: CGFloat = 0.25
 
     /// Zoom for left aligned map.
     /// Сколько метров карты видно по вертикали.

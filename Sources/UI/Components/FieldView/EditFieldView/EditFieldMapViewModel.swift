@@ -62,7 +62,7 @@ final class EditFieldMapViewModel: BaseViewModel, Identifiable {
     }
 
     func mapSnapshot(size: CGSize, scale: CGFloat, isDark: Bool) async throws -> UIImage {
-        try await mapSnapshotService.snapshotCenteredMap(
+        try await mapSnapshotService.snapshot(
             latitude: Double(lat)!,
             longitude: Double(lon)!,
             size: size,

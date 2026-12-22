@@ -30,7 +30,7 @@ struct LeftAlignedMapSnapshotView: View {
                             Image(systemName: "mappin.circle.fill")
                                 .font(.title)
                                 .foregroundStyle(.red, .white)
-                                .position(x: proxy.size.width * LocationMapLayout.pinX,
+                                .position(x: proxy.size.width * LocationMapLayout.leftAlignedMapPinX,
                                           y: height / 2)
                         }
                         .transition(.opacity)

@@ -54,7 +54,7 @@ final class FieldMapViewModel: BaseFieldViewModel {
     }
 
     func mapSnapshot(size: CGSize, scale: CGFloat, isDark: Bool) async throws -> UIImage {
-        try await mapSnapshotService.snapshot(
+        try await mapSnapshotService.leftAlignedMapSnapshot(
             latitude: location!.lat,
             longitude: location!.lon,
             size: size, scale: scale, isDark: isDark

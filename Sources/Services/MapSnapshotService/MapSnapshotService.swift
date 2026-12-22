@@ -11,7 +11,7 @@ actor MapSnapshotService {
     private let addressCache = NSCache<NSString, NSString>()
     private var addressTasks: [String: Task<String?, Error>] = [:]
 
-    func snapshotCenteredMap(
+    func snapshot(
         latitude: Double,
         longitude: Double,
         size: CGSize,
@@ -52,8 +52,13 @@ actor MapSnapshotService {
         return image
     }
 
-    func snapshot(latitude: Double, longitude: Double,
-                  size: CGSize, scale: CGFloat, isDark: Bool) async throws -> UIImage {
+    func leftAlignedMapSnapshot(
+        latitude: Double,
+        longitude: Double,
+        size: CGSize,
+        scale: CGFloat,
+        isDark: Bool
+    ) async throws -> UIImage {
         let key = "\(latitude),\(longitude),\(Int(size.width))x\(Int(size.height)),\(scale),\(isDark)"
 
         if let cached = imageCache.object(forKey: key as NSString) { return cached }
@@ -69,7 +74,7 @@ actor MapSnapshotService {
             let widthMP = heightMP * Double(size.width / size.height)
 
             options.mapRect = MKMapRect(
-                x: pin.x - widthMP * Double(LocationMapLayout.pinX),
+                x: pin.x - widthMP * Double(LocationMapLayout.leftAlignedMapPinX),
                 y: pin.y - heightMP * 0.5,
                 width: widthMP,
                 height: heightMP
