@@ -5,11 +5,13 @@ actor MapSnapshotService {
     private let imageCache = NSCache<NSString, UIImage>()
     private var imageTasks: [String: Task<UIImage, Error>] = [:]
     
-    private let leftAlignedMapImageCache = NSCache<NSString, UIImage>()
-    private var leftAlignedMapImageTasks: [String: Task<UIImage, Error>] = [:]
-
     private let addressCache = NSCache<NSString, NSString>()
     private var addressTasks: [String: Task<String?, Error>] = [:]
+
+    private enum MapAlignment {
+        case centered
+        case left
+    }
 
     func snapshot(
         latitude: Double,
@@ -18,38 +20,9 @@ actor MapSnapshotService {
         scale: CGFloat,
         isDark: Bool
     ) async throws -> UIImage {
-        let key = "\(latitude),\(longitude),\(Int(size.width))x\(Int(size.height)),\(scale),\(isDark)"
-
-        if let cached = imageCache.object(forKey: key as NSString) {
-            return cached
-        }
-        // Если такой же запрос уже идёт, ждём его, а не создаём второй
-        if let task = imageTasks[key] {
-            return try await task.value
-        }
-
-        let task = Task<UIImage, Error> {
-            let options = MKMapSnapshotter.Options()
-            options.region = MKCoordinateRegion(
-                center: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
-                span: LocationMapLayout.coordinateSpan
-            )
-            options.size = size
-            options.traitCollection = UITraitCollection(traitsFrom: [
-                UITraitCollection(displayScale: scale),
-                UITraitCollection(userInterfaceStyle: isDark ? .dark : .light)
-            ])
-            options.showsBuildings = true
-
-            let snapshot = try await MKMapSnapshotter(options: options).start()
-            return snapshot.image
-        }
-        imageTasks[key] = task
-
-        defer { imageTasks[key] = nil }
-        let image = try await task.value
-        imageCache.setObject(image, forKey: key as NSString)
-        return image
+        try await snapshot(
+            latitude: latitude, longitude: longitude, size: size, scale: scale, isDark: isDark, alignment: .centered
+        )
     }
 
     func leftAlignedMapSnapshot(
@@ -59,40 +32,55 @@ actor MapSnapshotService {
         scale: CGFloat,
         isDark: Bool
     ) async throws -> UIImage {
-        let key = "\(latitude),\(longitude),\(Int(size.width))x\(Int(size.height)),\(scale),\(isDark)"
+        try await snapshot(
+            latitude: latitude, longitude: longitude, size: size, scale: scale, isDark: isDark, alignment: .left
+        )
+    }
 
-        if let cached = leftAlignedMapImageCache.object(forKey: key as NSString) { return cached }
-        if let task = leftAlignedMapImageTasks[key] { return try await task.value }
+    private func snapshot(
+        latitude: Double,
+        longitude: Double,
+        size: CGSize,
+        scale: CGFloat,
+        isDark: Bool,
+        alignment: MapAlignment
+    ) async throws -> UIImage {
+        let key = "\(latitude),\(longitude),\(Int(size.width))x\(Int(size.height)),\(scale),\(isDark),\(alignment)"
+
+        if let cached = imageCache.object(forKey: key as NSString) { return cached }
+        if let task = imageTasks[key] { return try await task.value }
 
         let task = Task<UIImage, Error> {
             let options = MKMapSnapshotter.Options()
-
             let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-            let pin = MKMapPoint(coordinate)
-
-            let heightMP = MKMapPointsPerMeterAtLatitude(latitude) * LocationMapLayout.visibleHeightMeters
-            let widthMP = heightMP * Double(size.width / size.height)
-
-            options.mapRect = MKMapRect(
-                x: pin.x - widthMP * Double(LocationMapLayout.leftAlignedMapPinX),
-                y: pin.y - heightMP * 0.5,
-                width: widthMP,
-                height: heightMP
-            )
+            switch alignment {
+            case .centered:
+                options.region = MKCoordinateRegion(center: coordinate, span: LocationMapLayout.coordinateSpan)
+            case .left:
+                let pin = MKMapPoint(coordinate)
+                let heightMP = MKMapPointsPerMeterAtLatitude(latitude) * LocationMapLayout.visibleHeightMeters
+                let widthMP = heightMP * Double(size.width / size.height)
+                options.mapRect = MKMapRect(
+                    x: pin.x - widthMP * Double(LocationMapLayout.leftAlignedMapPinX),
+                    y: pin.y - heightMP * 0.5,
+                    width: widthMP,
+                    height: heightMP
+                )
+                options.pointOfInterestFilter = .excludingAll
+            }
             options.size = size
             options.traitCollection = UITraitCollection(traitsFrom: [
                 UITraitCollection(displayScale: scale),
                 UITraitCollection(userInterfaceStyle: isDark ? .dark : .light)
             ])
             options.showsBuildings = true
-            options.pointOfInterestFilter = .excludingAll
             return try await MKMapSnapshotter(options: options).start().image
         }
-        leftAlignedMapImageTasks[key] = task
-        defer { leftAlignedMapImageTasks[key] = nil }
+        imageTasks[key] = task
+        defer { imageTasks[key] = nil }
 
         let image = try await task.value
-        leftAlignedMapImageCache.setObject(image, forKey: key as NSString)
+        imageCache.setObject(image, forKey: key as NSString)
         return image
     }
 
