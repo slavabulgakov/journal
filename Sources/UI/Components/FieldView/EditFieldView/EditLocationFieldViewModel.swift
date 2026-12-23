@@ -4,18 +4,21 @@ import SwiftUI
 @MainActor
 final class EditLocationFieldViewModel: ObservableObject, Identifiable {
     let viewContext: NSManagedObjectContext
-    @Published var lat: String
-    @Published var lon: String
+    @Published var lat: Double
+    @Published var lon: Double
     @Published var title: String
     let id: UUID
     private let mapSnapshotService: MapSnapshotService
     private weak var delegate: EditFieldViewModelDelegate?
+    var coordinate2D: CLLocationCoordinate2D {
+        .init(latitude: lat, longitude: lon)
+    }
 
     init(
         id: UUID,
         title: String,
-        lat: String,
-        lon: String,
+        lat: Double,
+        lon: Double,
         viewContext: NSManagedObjectContext,
         mapSnapshotService: MapSnapshotService,
         delegate: EditFieldViewModelDelegate
@@ -31,8 +34,8 @@ final class EditLocationFieldViewModel: ObservableObject, Identifiable {
 
     init(
         title: String,
-        lat: String,
-        lon: String,
+        lat: Double,
+        lon: Double,
         viewContext: NSManagedObjectContext,
         mapSnapshotService: MapSnapshotService,
         delegate: EditFieldViewModelDelegate
@@ -50,20 +53,15 @@ final class EditLocationFieldViewModel: ObservableObject, Identifiable {
         delegate?.deleteField(withID: id)
     }
 
-    var isEmpty: Bool {
-        lat.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && lon.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
     func updateLocation(_ location: CLLocationCoordinate2D) {
-        lat = "\(location.latitude)"
-        lon = "\(location.longitude)"
+        lat = location.latitude
+        lon = location.longitude
     }
 
     func mapSnapshot(size: CGSize, scale: CGFloat, isDark: Bool) async throws -> UIImage {
         try await mapSnapshotService.snapshot(
-            latitude: Double(lat)!,
-            longitude: Double(lon)!,
+            latitude: lat,
+            longitude: lon,
             size: size,
             scale: scale,
             isDark: isDark

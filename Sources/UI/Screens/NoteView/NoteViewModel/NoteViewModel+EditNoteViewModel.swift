@@ -26,7 +26,13 @@ extension NoteViewModel {
         }
         var output: [Field] {
             get throws(JournalError) {
-                try fields.filter({ !$0.isEmpty }).map(makeField)
+                do {
+                    return try fields.compactMap(makeField)
+                } catch let error as JournalError {
+                    throw error
+                } catch {
+                    throw .unexpected(originalError: error)
+                }
             }
         }
 
@@ -201,8 +207,8 @@ extension NoteViewModel {
                 guard let self else { return }
                 let field = EditLocationFieldViewModel(
                     title: name,
-                    lat: "0",
-                    lon: "0",
+                    lat: 0,
+                    lon: 0,
                     viewContext: viewContext,
                     mapSnapshotService: mapSnapshotService,
                     delegate: self
@@ -211,13 +217,14 @@ extension NoteViewModel {
             })
         }
 
-        private func makeField(_ field: EditFieldItem) throws(JournalError) -> Field {
+        private func makeField(_ field: EditFieldItem) throws(JournalError) -> Field? {
             let kind: Field.Kind
             let title: String
             switch field {
-            case .regular(let editFieldViewModel):
-                title = editFieldViewModel.title
-                switch editFieldViewModel.kind {
+            case .regular(let vm):
+                guard !vm.isEmpty else { return nil }
+                title = vm.title
+                switch vm.kind {
                 case .text(let value): kind = .text(value.value)
                 case .phoneNumber(let value):
                     guard let normalized = value.value.normalizedPhoneNumber else {
@@ -237,7 +244,7 @@ extension NoteViewModel {
                 }
             case .location(let vm):
                 title = vm.title
-                kind = .location(lat: vm.lat, lon: vm.lon)
+                kind = .location(lat: "\(vm.lat)", lon: "\(vm.lon)")
             }
 
             return Field(id: field.id, title: title, kind: kind)
@@ -265,12 +272,14 @@ extension NoteViewModel {
             return try fields.map { field throws(JournalError) in
                 switch field.kind {
                 case .location(let lat, let lon):
+                    let doubleLat = try Double(lat).unwrap()
+                    let doubleLon = try Double(lon).unwrap()
                     return .location(
                         EditLocationFieldViewModel(
                             id: field.id,
                             title: field.title,
-                            lat: lat,
-                            lon: lon,
+                            lat: doubleLat,
+                            lon: doubleLon,
                             viewContext: viewContext,
                             mapSnapshotService: mapSnapshotService,
                             delegate: self

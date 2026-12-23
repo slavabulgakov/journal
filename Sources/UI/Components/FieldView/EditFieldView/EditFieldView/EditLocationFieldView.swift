@@ -20,8 +20,7 @@ struct EditLocationFieldView: View {
         .listRowBackground(LocationView(viewModel: viewModel))
         .sheet(isPresented: $isMapPresented) {
             LocationPickerScreen(
-                initial: CLLocationCoordinate2D(latitude: Double(viewModel.lat)!,
-                                                longitude: Double(viewModel.lon)!),
+                initial: viewModel.coordinate2D,
                 loadAddress: { lat, lon in
                     try await viewModel.loadAddress(lat: lat, lon: lon)
                 },
@@ -37,12 +36,10 @@ struct EditLocationFieldView: View {
         @ObservedObject var viewModel: EditLocationFieldViewModel
 
         var body: some View {
-            if let latitude = Double(viewModel.lat), let longitude = Double(viewModel.lon) {
-                MapSnapshotView { size, scale, isDark in
-                    try await viewModel.mapSnapshot(size: size, scale: scale, isDark: isDark)
-                }
-                .id("\(latitude),\(longitude)")
+            MapSnapshotView { size, scale, isDark in
+                try await viewModel.mapSnapshot(size: size, scale: scale, isDark: isDark)
             }
+            .id("\(viewModel.lat),\(viewModel.lon)")
         }
     }
 }
@@ -57,16 +54,16 @@ final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
     let viewModels = [
         EditLocationFieldViewModel(
             title: "test",
-            lat: "48.8583701",
-            lon: "2.2944813",
+            lat: 48.8583701,
+            lon: 2.2944813,
             viewContext: context,
             mapSnapshotService: mapSnapshotService,
             delegate: MockEditFieldViewModelDelegate()
         ),
         EditLocationFieldViewModel(
             title: "test",
-            lat: "48.8583701",
-            lon: "2.2944813",
+            lat: 48.8583701,
+            lon: 2.2944813,
             viewContext: context,
             mapSnapshotService: mapSnapshotService,
             delegate: MockEditFieldViewModelDelegate()
