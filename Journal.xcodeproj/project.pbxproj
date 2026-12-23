@@ -1150,11 +1150,8 @@
 			isa = PBXGroup;
 			children = (
 				DE6103AD30D9886B00B4CB64 /* EditFieldItem.swift */,
-				DE6103AB30D980BC00B4CB64 /* EditLocationFieldViewModel.swift */,
+				DE36383F30DC2F8B0005C740 /* EditLocationFieldView */,
 				DEF4BDAA2C395B070068EF0E /* EditFieldView */,
-				76DE5C5F29C2338900923F0D /* EditFieldViewModel.swift */,
-				DE231FE92C240EC400CCF303 /* EditFieldViewModel+Kind */,
-				DEEF5D892C30B15D001D1871 /* EditFieldViewModelDelegate.swift */,
 			);
 			path = EditFieldView;
 			sourceTree = "<group>";
@@ -1296,6 +1293,38 @@
 				DED82FB730CD8C0A0033B527 /* MapSnapshotService.swift */,
 			);
 			path = MapSnapshotService;
+			sourceTree = "<group>";
+		};
+		DE36383D30DC089C0005C740 /* LocationFieldView */ = {
+			isa = PBXGroup;
+			children = (
+				DE6103A930D95E0100B4CB64 /* LocationFieldView.swift */,
+				DE6103A530D84D8700B4CB64 /* LocationFieldViewModel.swift */,
+				DE61039F30D3201500B4CB64 /* LocationMapScreen.swift */,
+				DED82FBA30CECBF30033B527 /* LeftAlignedMapSnapshotView.swift */,
+			);
+			path = LocationFieldView;
+			sourceTree = "<group>";
+		};
+		DE36383E30DC08B10005C740 /* FieldView */ = {
+			isa = PBXGroup;
+			children = (
+				76DE5C5A29C232A200923F0D /* FieldView.swift */,
+				DE53D61F2B74ED620070F2B8 /* FieldViewModel.swift */,
+				DEBAE6912C14E00A008D89F0 /* FieldViewModel+Kind.swift */,
+			);
+			path = FieldView;
+			sourceTree = "<group>";
+		};
+		DE36383F30DC2F8B0005C740 /* EditLocationFieldView */ = {
+			isa = PBXGroup;
+			children = (
+				DE6103AB30D980BC00B4CB64 /* EditLocationFieldViewModel.swift */,
+				DE6103A330D588BA00B4CB64 /* LocationPickerScreen.swift */,
+				DE6103A130D562F100B4CB64 /* EditLocationFieldView.swift */,
+				DED82FB530CD6AD90033B527 /* MapSnapshotView.swift */,
+			);
+			path = EditLocationFieldView;
 			sourceTree = "<group>";
 		};
 		DE38D72A2F1E6D8F002FE395 /* Frameworks */ = {
@@ -1580,17 +1609,11 @@
 		DEBAE6932C14E03D008D89F0 /* FieldView */ = {
 			isa = PBXGroup;
 			children = (
+				DE6103A730D95C0C00B4CB64 /* FieldItem.swift */,
 				DE53D6232B74ED620070F2B8 /* BaseFieldViewModel.swift */,
 				DE53D6242B74ED620070F2B8 /* FieldActionsMenu.swift */,
-				DE6103A930D95E0100B4CB64 /* LocationFieldView.swift */,
-				DE6103A730D95C0C00B4CB64 /* FieldItem.swift */,
-				DE6103A530D84D8700B4CB64 /* LocationFieldViewModel.swift */,
-				DE61039F30D3201500B4CB64 /* LocationMapScreen.swift */,
-				DED82FBA30CECBF30033B527 /* LeftAlignedMapSnapshotView.swift */,
-				DED82FB530CD6AD90033B527 /* MapSnapshotView.swift */,
-				76DE5C5A29C232A200923F0D /* FieldView.swift */,
-				DE53D61F2B74ED620070F2B8 /* FieldViewModel.swift */,
-				DEBAE6912C14E00A008D89F0 /* FieldViewModel+Kind.swift */,
+				DE36383D30DC089C0005C740 /* LocationFieldView */,
+				DE36383E30DC08B10005C740 /* FieldView */,
 			);
 			path = FieldView;
 			sourceTree = "<group>";
@@ -1801,8 +1824,9 @@
 		DEF4BDAA2C395B070068EF0E /* EditFieldView */ = {
 			isa = PBXGroup;
 			children = (
-				DE6103A330D588BA00B4CB64 /* LocationPickerScreen.swift */,
-				DE6103A130D562F100B4CB64 /* EditLocationFieldView.swift */,
+				76DE5C5F29C2338900923F0D /* EditFieldViewModel.swift */,
+				DE231FE92C240EC400CCF303 /* EditFieldViewModel+Kind */,
+				DEEF5D892C30B15D001D1871 /* EditFieldViewModelDelegate.swift */,
 				7664819229C2110500F0FE1C /* EditFieldView.swift */,
 				DEF4BDA82C395ADC0068EF0E /* EditFieldView+InputWrapperView.swift */,
 				DEC945E42C558933004EE8E5 /* EditFieldView+AttachmentView.swift */,
