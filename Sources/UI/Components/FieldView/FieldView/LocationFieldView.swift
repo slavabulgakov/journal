@@ -4,17 +4,34 @@ struct LocationFieldView: View {
     @ObservedObject var viewModel: LocationFieldViewModel
 
     var body: some View {
-        VStack(alignment: .trailing) {
-            Button(action: viewModel.executeDefaultAction) {
-                Text(viewModel.address)
-                    .bold()
-                    .multilineTextAlignment(.trailing)
-                    .foregroundStyle(Color(.label))
-                    .font(.footnote)
-                    .padding(.trailing)
+        Button(action: viewModel.executeDefaultAction) {
+            HStack {
+                if viewModel.isExecutingDefaultAction {
+                    VStack(alignment: .leading) {
+                        Text(viewModel.title)
+                            .foregroundStyle(viewModel.titleColor)
+                            .font(.subheadline)
+                        Text(viewModel.executingActionTitle)
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                            .background(Color.accentColor)
+                    }
+                }
+                Spacer()
+                VStack(alignment: .trailing) {
+                    if !viewModel.isExecutingDefaultAction {
+                        Text(viewModel.address)
+                            .bold()
+                            .multilineTextAlignment(.trailing)
+                            .foregroundStyle(Color(.label))
+                            .font(.footnote)
+                            .padding(.trailing)
+                    }
+                    Spacer()
+                    FieldActionsMenu(viewModel: viewModel)
+                }
             }
-            Spacer()
-            FieldActionsMenu(viewModel: viewModel)
         }
         .frame(height: 110)
         .frame(maxWidth: .infinity, alignment: .trailing)

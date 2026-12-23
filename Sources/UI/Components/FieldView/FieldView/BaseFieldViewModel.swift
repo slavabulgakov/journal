@@ -6,7 +6,7 @@ class BaseFieldViewModel: BaseViewModel, Identifiable {
     @Published var isExecutingDefaultAction = false
     let id: UUID
     var title: String
-    var backgroundColor: Color? { isExecutingDefaultAction ? .accentColor : nil }
+    var backgroundColor: Color? { isExecutingDefaultAction ? .accent : nil }
     var titleColor: Color { isExecutingDefaultAction ? .white : .secondary }
     var actionsButtonColor: Color { isExecutingDefaultAction ? .white : .secondary }
     var executingActionTitle = ""
