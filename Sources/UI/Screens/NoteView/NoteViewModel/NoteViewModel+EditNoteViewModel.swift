@@ -124,7 +124,7 @@ extension NoteViewModel {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
             case .location:
-                log(.unexpected(reason: "Location field should be handled by the `EditFieldMapViewModel"))
+                log(.unexpected(reason: "Location field should be handled by the `EditLocationFieldViewModel"))
                 editFieldKind = .unsupported
             case .phoneNumber(let phoneNumber):
                 editFieldKind = .makePhoneNumberWithPhonePadKeyboard(phoneNumber)
@@ -199,7 +199,7 @@ extension NoteViewModel {
         private func makeAddLocationFieldCommand(id: String, name: String) -> MenuCommand {
             MenuCommand(id: id, name: name, action: { [weak self] in
                 guard let self else { return }
-                let field = EditFieldMapViewModel(
+                let field = EditLocationFieldViewModel(
                     title: name,
                     lat: "0",
                     lon: "0",
@@ -207,7 +207,7 @@ extension NoteViewModel {
                     mapSnapshotService: mapSnapshotService,
                     delegate: self
                 )
-                fields.append(.map(field))
+                fields.append(.location(field))
             })
         }
 
@@ -235,9 +235,9 @@ extension NoteViewModel {
                 case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
                 case .unsupported: throw .expected("Cannot save the field with unsupported type.")
                 }
-            case .map(let editFieldMapViewModel):
-                title = editFieldMapViewModel.title
-                kind = .location(lat: editFieldMapViewModel.lat, lon: editFieldMapViewModel.lon)
+            case .location(let vm):
+                title = vm.title
+                kind = .location(lat: vm.lat, lon: vm.lon)
             }
 
             return Field(id: field.id, title: title, kind: kind)
@@ -265,8 +265,8 @@ extension NoteViewModel {
             return try fields.map { field throws(JournalError) in
                 switch field.kind {
                 case .location(let lat, let lon):
-                    return .map(
-                        EditFieldMapViewModel(
+                    return .location(
+                        EditLocationFieldViewModel(
                             id: field.id,
                             title: field.title,
                             lat: lat,

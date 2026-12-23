@@ -38,7 +38,7 @@ extension FieldViewModel {
                 })
                 self = .attachment(metadata: a.map({ .init(id: $0.id, fileName: $0.fileName) }), attachment: attachment)
             case .location:
-                log(.unexpected(reason: "Location field should be handled by the `FieldMapViewModel"))
+                log(.unexpected(reason: "Location field should be handled by the `LocationFieldViewModel"))
                 self = .unsupported
             case .unsupported:
                 self = .unsupported

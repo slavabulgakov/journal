@@ -1,7 +1,7 @@
 import CoreData
 import SwiftUI
 
-final class EditFieldMapViewModel: BaseViewModel, Identifiable {
+final class EditLocationFieldViewModel: BaseViewModel, Identifiable {
     let viewContext: NSManagedObjectContext
     @Published var lat: String
     @Published var lon: String

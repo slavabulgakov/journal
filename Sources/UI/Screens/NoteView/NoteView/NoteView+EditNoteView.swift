@@ -9,10 +9,10 @@ extension NoteView {
             List {
                 ForEach(viewModel.fields) { editFieldItem in
                     switch editFieldItem {
-                    case .map(let editFieldMapViewModel):
-                        EditFieldMapView(viewModel: editFieldMapViewModel)
-                    case .regular(let editFieldViewModel):
-                        EditFieldView(viewModel: editFieldViewModel, focusedField: $focusedField)
+                    case .location(let vm):
+                        EditLocationFieldView(viewModel: vm)
+                    case .regular(let vm):
+                        EditFieldView(viewModel: vm, focusedField: $focusedField)
                     }
                 }
                 .onMove { from, to in

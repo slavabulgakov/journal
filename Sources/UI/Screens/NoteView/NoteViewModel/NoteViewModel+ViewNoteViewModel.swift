@@ -40,8 +40,8 @@ extension NoteViewModel {
                 fields = try JSONDecoder().journal.decode([Field].self, from: input).map({ field in
                     switch field.kind {
                     case .location(let lat, let lon):
-                        .map(
-                            FieldMapViewModel(
+                        .location(
+                            LocationFieldViewModel(
                                 id: field.id,
                                 title: field.title,
                                 lat: lat,
@@ -80,9 +80,9 @@ extension NoteViewModel {
             let kind: Field.Kind
             let title: String
             switch field {
-            case .regular(let fieldViewModel):
-                title = fieldViewModel.title
-                switch fieldViewModel.kind {
+            case .regular(let vm):
+                title = vm.title
+                switch vm.kind {
                 case .text(let value): kind = .text(value)
                 case .phoneNumber(let value, _): kind = .phoneNumber(value)
                 case .customFieldDefinition(let identifier, let name, _, let variableValues):
@@ -91,9 +91,9 @@ extension NoteViewModel {
                     kind = .attachment(metadata.map({ .init(id: $0.id, fileName: $0.fileName) }))
                 case .unsupported: throw .expected("Cannot save the field with unsupported type.")
                 }
-            case .map(let fieldMapViewModel):
-                title = fieldMapViewModel.title
-                kind = .location(lat: fieldMapViewModel.lat, lon: fieldMapViewModel.lon)
+            case .location(let vm):
+                title = vm.title
+                kind = .location(lat: vm.lat, lon: vm.lon)
             }
 
             return Field(id: field.id, title: title, kind: kind)

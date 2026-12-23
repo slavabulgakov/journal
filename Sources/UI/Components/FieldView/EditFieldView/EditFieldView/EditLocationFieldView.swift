@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct EditFieldMapView: View {
-    @ObservedObject var viewModel: EditFieldMapViewModel
+struct EditLocationFieldView: View {
+    @ObservedObject var viewModel: EditLocationFieldViewModel
     @State var isMapPresented = false
 
     var body: some View {
@@ -35,7 +35,7 @@ struct EditFieldMapView: View {
     }
 
     private struct LocationView: View {
-        @ObservedObject var viewModel: EditFieldMapViewModel
+        @ObservedObject var viewModel: EditLocationFieldViewModel
 
         var body: some View {
             if let latitude = Double(viewModel.lat), let longitude = Double(viewModel.lon) {
@@ -56,7 +56,7 @@ final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
     let context = PersistentContainerProvider.inMemoryPersistentContainer.viewContext
     let mapSnapshotService = MapSnapshotService()
     let viewModels = [
-        EditFieldMapViewModel(
+        EditLocationFieldViewModel(
             title: "test",
             lat: "48.8583701",
             lon: "2.2944813",
@@ -64,7 +64,7 @@ final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
             mapSnapshotService: mapSnapshotService,
             delegate: MockEditFieldViewModelDelegate()
         ),
-        EditFieldMapViewModel(
+        EditLocationFieldViewModel(
             title: "test",
             lat: "48.8583701",
             lon: "2.2944813",
@@ -75,7 +75,7 @@ final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
     ]
     List {
         ForEach(viewModels) { viewModel in
-            EditFieldMapView(viewModel: viewModel)
+            EditLocationFieldView(viewModel: viewModel)
         }
     }
 

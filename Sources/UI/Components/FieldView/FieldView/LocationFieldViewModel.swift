@@ -1,7 +1,7 @@
 import CoreData
 import SwiftUI
 
-final class FieldMapViewModel: BaseFieldViewModel {
+final class LocationFieldViewModel: BaseFieldViewModel {
     @Published var address: String = ""
     @Published var isMapPresented = false
     var displayedCoordinates: (lat: Double, lon: Double)?

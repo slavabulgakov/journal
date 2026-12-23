@@ -11,10 +11,10 @@ extension NoteView {
                         content: {
                             ForEach(viewModel.fields, content: { fieldItem in
                                 switch fieldItem {
-                                case .map(let fieldMapViewModel):
-                                    FieldMapView(viewModel: fieldMapViewModel)
-                                case .regular(let fieldViewModel):
-                                    FieldView(viewModel: fieldViewModel)
+                                case .location(let vm):
+                                    LocationFieldView(viewModel: vm)
+                                case .regular(let vm):
+                                    FieldView(viewModel: vm)
                                 }
                             })
                         },
