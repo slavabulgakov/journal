@@ -18,7 +18,6 @@ struct EditLocationFieldView: View {
         }
         .frame(height: 110)
         .listRowBackground(LocationView(viewModel: viewModel))
-        .alert(error: $viewModel.error) {}
         .sheet(isPresented: $isMapPresented) {
             LocationPickerScreen(
                 initial: CLLocationCoordinate2D(latitude: Double(viewModel.lat)!,

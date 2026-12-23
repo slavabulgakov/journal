@@ -2,7 +2,8 @@ import SwiftUI
 import CoreData
 import PhotosUI
 
-final class EditFieldViewModel: BaseViewModel, Identifiable {
+@MainActor
+final class EditFieldViewModel: ObservableObject, Identifiable {
     let viewContext: NSManagedObjectContext
     @Published var kind: Kind
     @Published var title: String
@@ -20,7 +21,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         self.kind = kind
         self.delegate = delegate
         self.viewContext = viewContext
-        super.init()
     }
 
     init(
@@ -34,7 +34,6 @@ final class EditFieldViewModel: BaseViewModel, Identifiable {
         self.kind = kind
         self.viewContext = viewContext
         self.delegate = delegate
-        super.init()
     }
 
     func delete() {

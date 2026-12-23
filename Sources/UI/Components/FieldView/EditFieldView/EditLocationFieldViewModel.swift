@@ -1,7 +1,8 @@
 import CoreData
 import SwiftUI
 
-final class EditLocationFieldViewModel: BaseViewModel, Identifiable {
+@MainActor
+final class EditLocationFieldViewModel: ObservableObject, Identifiable {
     let viewContext: NSManagedObjectContext
     @Published var lat: String
     @Published var lon: String
@@ -26,7 +27,6 @@ final class EditLocationFieldViewModel: BaseViewModel, Identifiable {
         self.delegate = delegate
         self.viewContext = viewContext
         self.mapSnapshotService = mapSnapshotService
-        super.init()
     }
 
     init(
@@ -44,7 +44,6 @@ final class EditLocationFieldViewModel: BaseViewModel, Identifiable {
         self.viewContext = viewContext
         self.mapSnapshotService = mapSnapshotService
         self.delegate = delegate
-        super.init()
     }
 
     func delete() {
