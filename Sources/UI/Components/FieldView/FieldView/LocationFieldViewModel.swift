@@ -4,9 +4,7 @@ import SwiftUI
 final class LocationFieldViewModel: BaseFieldViewModel {
     @Published var address: String = ""
     @Published var isMapPresented = false
-    var displayedCoordinates: (lat: Double, lon: Double)?
-    let lat: Double
-    let lon: Double
+    let location: Location
     let customFieldDefinition: ValueFetcher<CustomFieldDefinition?>
 
     private let mapSnapshotService: MapSnapshotService
@@ -14,8 +12,7 @@ final class LocationFieldViewModel: BaseFieldViewModel {
     init(
         id: UUID,
         title: String,
-        lat: Double,
-        lon: Double,
+        location: Location,
         note: Note,
         viewContext: NSManagedObjectContext,
         mapSnapshotService: MapSnapshotService
@@ -23,8 +20,7 @@ final class LocationFieldViewModel: BaseFieldViewModel {
         customFieldDefinition = ValueFetcher<CustomFieldDefinition?>({ () throws(JournalError) in
             try Self.fetchCustomFieldDefinition(viewContext, identifier: CustomFieldDefinition.locationFieldIdentifier)
         })
-        self.lat = lat
-        self.lon = lon
+        self.location = location
         self.mapSnapshotService = mapSnapshotService
         super.init(id: id, title: title, note: note, viewContext: viewContext)
     }
@@ -36,28 +32,26 @@ final class LocationFieldViewModel: BaseFieldViewModel {
     }
 
     override func makeCustomActions() throws(JournalError) -> [Action] {
-        let variableValues = ["lat": "\(lat)", "lon": "\(lon)"]
+        let variableValues = ["lat": location.stringLat, "lon": location.stringLon]
         return try makeCustomActions(for: customFieldDefinition, variableValues: variableValues)
     }
 
     override func makeDefaultAction() -> Action? {
         LocationShowAction(showMap: { [weak self] in
             guard let self else { return }
-            displayedCoordinates = (lat, lon)
             isMapPresented = true
         })
     }
 
     func mapSnapshot(size: CGSize, scale: CGFloat, isDark: Bool) async throws -> UIImage {
         try await mapSnapshotService.leftAlignedMapSnapshot(
-            latitude: lat,
-            longitude: lon,
+            location: location,
             size: size, scale: scale, isDark: isDark
         )
     }
 
     func loadAddress() async throws {
-        let result = try await mapSnapshotService.address(latitude: lat, longitude: lon) ?? ""
+        let result = try await mapSnapshotService.address(location: location) ?? ""
         withAnimation(.easeIn(duration: 0.2)) { address = result }
     }
 }

@@ -14,8 +14,8 @@ struct LocationMapScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var region: MKCoordinateRegion
 
-    init(latitude: Double, longitude: Double, title: String) {
-        let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+    init(location: Location, title: String) {
+        let coordinate = location.coordinate2D
         self.coordinate = coordinate
         self.title = title
         self.pins = [LocationPin(coordinate: coordinate)]

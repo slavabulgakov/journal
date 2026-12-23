@@ -14,51 +14,48 @@ actor MapSnapshotService {
     }
 
     func snapshot(
-        latitude: Double,
-        longitude: Double,
+        location: Location,
         size: CGSize,
         scale: CGFloat,
         isDark: Bool
     ) async throws -> UIImage {
         try await snapshot(
-            latitude: latitude, longitude: longitude, size: size, scale: scale, isDark: isDark, alignment: .centered
+            location: location, size: size, scale: scale, isDark: isDark, alignment: .centered
         )
     }
 
     func leftAlignedMapSnapshot(
-        latitude: Double,
-        longitude: Double,
+        location: Location,
         size: CGSize,
         scale: CGFloat,
         isDark: Bool
     ) async throws -> UIImage {
         try await snapshot(
-            latitude: latitude, longitude: longitude, size: size, scale: scale, isDark: isDark, alignment: .left
+            location: location, size: size, scale: scale, isDark: isDark, alignment: .left
         )
     }
 
     private func snapshot(
-        latitude: Double,
-        longitude: Double,
+        location: Location,
         size: CGSize,
         scale: CGFloat,
         isDark: Bool,
         alignment: MapAlignment
     ) async throws -> UIImage {
-        let key = "\(latitude),\(longitude),\(Int(size.width))x\(Int(size.height)),\(scale),\(isDark),\(alignment)"
+        let key = "\(location.lat),\(location.lon),\(Int(size.width))x\(Int(size.height)),\(scale),\(isDark),\(alignment)"
 
         if let cached = imageCache.object(forKey: key as NSString) { return cached }
         if let task = imageTasks[key] { return try await task.value }
 
         let task = Task<UIImage, Error> {
             let options = MKMapSnapshotter.Options()
-            let coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+            let coordinate = location.coordinate2D
             switch alignment {
             case .centered:
                 options.region = MKCoordinateRegion(center: coordinate, span: LocationMapLayout.coordinateSpan)
             case .left:
                 let pin = MKMapPoint(coordinate)
-                let heightMP = MKMapPointsPerMeterAtLatitude(latitude) * LocationMapLayout.visibleHeightMeters
+                let heightMP = MKMapPointsPerMeterAtLatitude(location.lat) * LocationMapLayout.visibleHeightMeters
                 let widthMP = heightMP * Double(size.width / size.height)
                 options.mapRect = MKMapRect(
                     x: pin.x - widthMP * Double(LocationMapLayout.leftAlignedMapPinX),
@@ -84,9 +81,9 @@ actor MapSnapshotService {
         return image
     }
 
-    func address(latitude: Double, longitude: Double) async throws -> String? {
+    func address(location: Location) async throws -> String? {
         // Округляем, чтобы близкие точки не плодили разные запросы
-        let key = String(format: "%.5f,%.5f", latitude, longitude)
+        let key = String(format: "%.5f,%.5f", location.lat, location.lon)
 
         if let cached = addressCache.object(forKey: key as NSString) { return cached as String }
         if let task = addressTasks[key] { return try await task.value }
@@ -94,8 +91,8 @@ actor MapSnapshotService {
         let task = Task<String?, Error> {
             // CLGeocoder обрабатывает один запрос за раз, поэтому на каждый запрос свой экземпляр
             let geocoder = CLGeocoder()
-            let location = CLLocation(latitude: latitude, longitude: longitude)
-            let placemarks = try await geocoder.reverseGeocodeLocation(location)
+            let clLocation = CLLocation(latitude: location.lat, longitude: location.lon)
+            let placemarks = try await geocoder.reverseGeocodeLocation(clLocation)
             return placemarks.first.flatMap(MapSnapshotService.format)
         }
         addressTasks[key] = task

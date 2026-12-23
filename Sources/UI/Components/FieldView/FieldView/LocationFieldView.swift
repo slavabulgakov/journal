@@ -38,8 +38,7 @@ struct LocationFieldView: View {
         }
         .sheet(isPresented: $viewModel.isMapPresented) {
             LocationMapScreen(
-                latitude: viewModel.displayedCoordinates!.lat,
-                longitude: viewModel.displayedCoordinates!.lon,
+                location: viewModel.location,
                 title: viewModel.address
             )
             .presentationDetents([.medium, .large])
@@ -56,8 +55,7 @@ struct LocationFieldView: View {
             LocationFieldViewModel(
                 id: UUID(),
                 title: "foo",
-                lat: 48.8583701,
-                lon: 2.2944813,
+                location: Location(lat: 48.8583701, lon: 2.2944813),
                 note: Note(context: context),
                 viewContext: context,
                 mapSnapshotService: mapSnapshotService
@@ -67,8 +65,7 @@ struct LocationFieldView: View {
             LocationFieldViewModel(
                 id: UUID(),
                 title: "foo",
-                lat: 50.2158336,
-                lon: 8.6397731,
+                location: Location(lat: 50.2158336, lon: 8.6397731),
                 note: Note(context: context),
                 viewContext: context,
                 mapSnapshotService: mapSnapshotService

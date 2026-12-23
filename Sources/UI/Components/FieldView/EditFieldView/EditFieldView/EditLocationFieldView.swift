@@ -20,12 +20,12 @@ struct EditLocationFieldView: View {
         .listRowBackground(LocationView(viewModel: viewModel))
         .sheet(isPresented: $isMapPresented) {
             LocationPickerScreen(
-                initial: viewModel.coordinate2D,
-                loadAddress: { lat, lon in
-                    try await viewModel.loadAddress(lat: lat, lon: lon)
+                initial: viewModel.location,
+                loadAddress: { location in
+                    try await viewModel.loadAddress(location: location)
                 },
                 onSave: {
-                    viewModel.updateLocation($0)
+                    viewModel.location = $0
                 }
             )
             .presentationDetents([.medium, .large])
@@ -39,7 +39,7 @@ struct EditLocationFieldView: View {
             MapSnapshotView { size, scale, isDark in
                 try await viewModel.mapSnapshot(size: size, scale: scale, isDark: isDark)
             }
-            .id("\(viewModel.lat),\(viewModel.lon)")
+            .id(viewModel.location)
         }
     }
 }
@@ -54,16 +54,14 @@ final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
     let viewModels = [
         EditLocationFieldViewModel(
             title: "test",
-            lat: 48.8583701,
-            lon: 2.2944813,
+            location: Location(lat: 48.8583701, lon: 2.2944813),
             viewContext: context,
             mapSnapshotService: mapSnapshotService,
             delegate: MockEditFieldViewModelDelegate()
         ),
         EditLocationFieldViewModel(
             title: "test",
-            lat: 48.8583701,
-            lon: 2.2944813,
+            location: Location(lat: 48.8583701, lon: 2.2944813),
             viewContext: context,
             mapSnapshotService: mapSnapshotService,
             delegate: MockEditFieldViewModelDelegate()

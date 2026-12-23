@@ -2,36 +2,31 @@ import SwiftUI
 import MapKit
 
 struct LocationPickerScreen: View {
-    typealias AddressLoader = (_ latitude: Double, _ longitude: Double) async throws -> String?
+    typealias AddressLoader = (Location) async throws -> String?
 
-    private let initial: CLLocationCoordinate2D
+    private let initial: Location
     let loadAddress: AddressLoader
-    let onSave: (CLLocationCoordinate2D) -> Void
+    let onSave: (Location) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var region: MKCoordinateRegion
     @State private var address: String?
 
-    init(initial: CLLocationCoordinate2D,
+    init(initial: Location,
          loadAddress: @escaping AddressLoader,
-         onSave: @escaping (CLLocationCoordinate2D) -> Void) {
+         onSave: @escaping (Location) -> Void) {
         self.initial = initial
         self.loadAddress = loadAddress
         self.onSave = onSave
         _region = State(initialValue: MKCoordinateRegion(
-            center: initial,
+            center: initial.coordinate2D,
             span: LocationMapLayout.coordinateSpan
         ))
     }
 
     private var hasChanges: Bool {
-        abs(region.center.latitude - initial.latitude) > 1e-6 ||
-        abs(region.center.longitude - initial.longitude) > 1e-6
-    }
-
-    private struct CenterKey: Hashable {
-        let lat: Double
-        let lon: Double
+        abs(region.center.latitude - initial.lat) > 1e-6 ||
+        abs(region.center.longitude - initial.lon) > 1e-6
     }
 
     var body: some View {
@@ -48,18 +43,23 @@ struct LocationPickerScreen: View {
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Готово") {
-                            onSave(region.center)
+                            onSave(Location(lat: region.center.latitude, lon: region.center.longitude))
                             dismiss()
                         }
                         .disabled(!hasChanges)
                     }
                 }
                 // Адрес обновляется, когда карту перестали двигать
-                .task(id: CenterKey(lat: (region.center.latitude * 1e5).rounded() / 1e5,
-                                    lon: (region.center.longitude * 1e5).rounded() / 1e5)) {
+                .task(id: Location(
+                    lat: (region.center.latitude * 1e5).rounded() / 1e5,
+                    lon: (region.center.longitude * 1e5).rounded() / 1e5
+                )) {
                     do {
                         try await Task.sleep(nanoseconds: 600_000_000)
-                        address = try await loadAddress(region.center.latitude, region.center.longitude)
+                        address = try await loadAddress(Location(
+                            lat: region.center.latitude,
+                            lon: region.center.longitude
+                        ))
                     } catch {
                     }
                 }
