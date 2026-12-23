@@ -28,7 +28,6 @@ struct LocationFieldView: View {
                 }
             })
         )
-        .disabled(viewModel.isDisabled)
         .alert(error: $viewModel.error) {}
         .task {
             do {
@@ -57,8 +56,8 @@ struct LocationFieldView: View {
             LocationFieldViewModel(
                 id: UUID(),
                 title: "foo",
-                lat: "48.8583701",
-                lon: "2.2944813",
+                lat: 48.8583701,
+                lon: 2.2944813,
                 note: Note(context: context),
                 viewContext: context,
                 mapSnapshotService: mapSnapshotService
@@ -68,8 +67,8 @@ struct LocationFieldView: View {
             LocationFieldViewModel(
                 id: UUID(),
                 title: "foo",
-                lat: "50.2158336",
-                lon: "8.6397731",
+                lat: 50.2158336,
+                lon: 8.6397731,
                 note: Note(context: context),
                 viewContext: context,
                 mapSnapshotService: mapSnapshotService

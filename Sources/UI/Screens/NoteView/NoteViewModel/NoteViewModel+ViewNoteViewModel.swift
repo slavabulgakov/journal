@@ -37,22 +37,24 @@ extension NoteViewModel {
 
         func loadFields() {
             run { () throws(JournalError) in
-                fields = try JSONDecoder().journal.decode([Field].self, from: input).map({ field in
+                fields = try JSONDecoder().journal.decode([Field].self, from: input).map({ field throws(JournalError) in
                     switch field.kind {
                     case .location(let lat, let lon):
-                        .location(
+                        let doubleLat = try Double(lat).unwrap()
+                        let doubleLon = try Double(lon).unwrap()
+                        return .location(
                             LocationFieldViewModel(
                                 id: field.id,
                                 title: field.title,
-                                lat: lat,
-                                lon: lon,
+                                lat: doubleLat,
+                                lon: doubleLon,
                                 note: note,
                                 viewContext: viewContext,
                                 mapSnapshotService: mapSnapshotService
                             )
                         )
                     case .text, .phoneNumber, .customFieldDefinition, .attachment, .unsupported:
-                        .regular(
+                        return .regular(
                             FieldViewModel(
                                 field,
                                 note: note,
@@ -93,7 +95,7 @@ extension NoteViewModel {
                 }
             case .location(let vm):
                 title = vm.title
-                kind = .location(lat: vm.lat, lon: vm.lon)
+                kind = .location(lat: "\(vm.lat)", lon: "\(vm.lon)")
             }
 
             return Field(id: field.id, title: title, kind: kind)
