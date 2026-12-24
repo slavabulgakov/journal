@@ -1,0 +1,41 @@
+import SwiftUI
+import MapKit
+
+struct LocationMapScreen: View {
+    let title: String
+    private let pins: LocationPin
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var region: MKCoordinateRegion
+
+    init(location: Location, title: String) {
+        let coordinate = location.coordinate2D
+        self.title = title
+        self.pins = LocationPin(coordinate: coordinate)
+        _region = State(initialValue: MKCoordinateRegion(
+            center: coordinate,
+            span: LocationMapLayout.coordinateSpan
+        ))
+    }
+
+    var body: some View {
+        NavigationStack {
+            Map(coordinateRegion: $region, annotationItems: [pins]) { pin in
+                MapMarker(coordinate: pin.coordinate, tint: .red)
+            }
+            .ignoresSafeArea(edges: .bottom)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close", systemImage: "xmark") { dismiss() }
+                }
+            }
+        }
+    }
+}
+
+private struct LocationPin: Identifiable {
+    let id = UUID()
+    let coordinate: CLLocationCoordinate2D
+}

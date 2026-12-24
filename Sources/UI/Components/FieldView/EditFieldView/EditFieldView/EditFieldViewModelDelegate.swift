@@ -1,4 +1,6 @@
+import Foundation
+
 @MainActor
 protocol EditFieldViewModelDelegate: AnyObject {
-    func delete(_ viewModel: EditFieldViewModel)
+    func deleteField(withID id: UUID)
 }

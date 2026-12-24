@@ -16,6 +16,7 @@ extension NoteViewModel {
         private var cancellable: AnyCancellable?
         private let analytics: AnalyticsManagerProtocol
         private let contextProvider: ContextProvider
+        private let mapSnapshotService: MapSnapshotService
         private var shouldIgnoreNextDeleteNotification = false
 
         init(
@@ -23,7 +24,8 @@ extension NoteViewModel {
             coordinator: NoteViewCoordinatorProtocol,
             entityListenersManager: EntityListenersManager,
             contextProvider: ContextProvider,
-            analytics: AnalyticsManagerProtocol
+            analytics: AnalyticsManagerProtocol,
+            mapSnapshotService: MapSnapshotService
         ) {
             self.contextProvider = contextProvider
             viewContext = contextProvider.viewContext
@@ -31,9 +33,11 @@ extension NoteViewModel {
             self.note = note
             self.coordinator = coordinator
             self.analytics = analytics
+            self.mapSnapshotService = mapSnapshotService
             mode = CurrentValueSubject(.view(.init(
                 note: note,
                 viewContext: viewContext,
+                mapSnapshotService: mapSnapshotService,
                 coordinator: coordinator
             )))
             cancellable = entityListenersManager.add(listener: self)
@@ -59,7 +63,14 @@ extension NoteViewModel {
 
         func edit() {
             analytics.track(NoteTracking.Event.editingStarted)
-            mode.value = .edit(.init(data: note.data, viewContext: viewContext, coordinator: coordinator))
+            mode.value = .edit(
+                .init(
+                    data: note.data,
+                    viewContext: viewContext,
+                    coordinator: coordinator,
+                    mapSnapshotService: mapSnapshotService
+                )
+            )
         }
 
         func save() throws(JournalError) {
@@ -103,6 +114,7 @@ extension NoteViewModel {
             mode.value = .view(.init(
                 note: note,
                 viewContext: viewContext,
+                mapSnapshotService: mapSnapshotService,
                 coordinator: coordinator
             ))
         }

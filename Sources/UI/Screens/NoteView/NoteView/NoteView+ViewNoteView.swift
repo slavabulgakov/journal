@@ -9,7 +9,14 @@ extension NoteView {
                 List {
                     Section(
                         content: {
-                            ForEach(viewModel.fields, content: FieldView.init)
+                            ForEach(viewModel.fields, content: { fieldItem in
+                                switch fieldItem {
+                                case .location(let vm):
+                                    LocationFieldView(viewModel: vm)
+                                case .regular(let vm):
+                                    FieldView(viewModel: vm)
+                                }
+                            })
                         },
                         footer: {
                             Text(viewModel.datesText)

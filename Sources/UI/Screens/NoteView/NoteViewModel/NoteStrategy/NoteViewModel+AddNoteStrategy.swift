@@ -13,14 +13,23 @@ extension NoteViewModel {
         private let coordinator: NoteViewCoordinator
         private let analytics: AnalyticsManagerProtocol
 
-        init(folder: EntityID<Folder>?, coordinator: NoteViewCoordinator, contextProvider: ContextProvider, analytics: AnalyticsManagerProtocol) {
+        init(folder: EntityID<Folder>?, coordinator: NoteViewCoordinator, contextProvider: ContextProvider, analytics: AnalyticsManagerProtocol, mapSnapshotService: MapSnapshotService) {
             viewContext = contextProvider.viewContext
             let folder = folder?.object(from: viewContext)
             self.folder = folder
             self.coordinator = coordinator
             self.analytics = analytics
             let template = folder?.template
-            mode = CurrentValueSubject(.edit(.init(data: template?.data, viewContext: viewContext, coordinator: coordinator)))
+            mode = CurrentValueSubject(
+                .edit(
+                    .init(
+                        data: template?.data,
+                        viewContext: viewContext,
+                        coordinator: coordinator,
+                        mapSnapshotService: mapSnapshotService
+                    )
+                )
+            )
         }
 
         func edit() {}

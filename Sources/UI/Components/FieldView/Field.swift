@@ -16,6 +16,7 @@ struct Field: Codable {
             case phoneNumber
             case customFieldDefinition
             case attachment
+            case location
         }
 
         enum TextCodingKeys: CodingKey {
@@ -36,10 +37,16 @@ struct Field: Codable {
             case attachment
         }
 
+        enum LocationCodingKeys: CodingKey {
+            case lat
+            case lon
+        }
+
         case text(String)
         case phoneNumber(String)
         case customFieldDefinition(identifier: String, name: String, variableValues: [String: String])
         case attachment(Attachment?)
+        case location(lat: String, lon: String)
         case unsupported
 
         var description: String {
@@ -52,6 +59,8 @@ struct Field: Codable {
                 variableValues.map { variable, value in "\(variable): \(value)" }.joined(separator: ", ")
             case .attachment(let attachment):
                 attachment?.fileName ?? ""
+            case .location(let lat, let lon):
+                "\(lat), \(lon)"
             case .unsupported:
                 ""
             }
@@ -65,6 +74,9 @@ struct Field: Codable {
                 values.values.allSatisfy { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
             case .attachment(let attachment):
                 attachment == nil
+            case .location(let lat, let lon):
+                lat.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    && lon.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             case .unsupported:
                 false
             }
@@ -98,6 +110,12 @@ struct Field: Codable {
             case .attachment:
                 let nestedContainer = try container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)
                 self = .attachment(try nestedContainer.decodeIfPresent(Attachment.self, forKey: .attachment))
+            case .location:
+                let nestedContainer = try container.nestedContainer(keyedBy: LocationCodingKeys.self, forKey: .location)
+                self = .location(
+                    lat: try nestedContainer.decode(String.self, forKey: .lat),
+                    lon: try nestedContainer.decode(String.self, forKey: .lon)
+                )
             }
         }
 
@@ -118,6 +136,10 @@ struct Field: Codable {
             case .attachment(let attachment):
                 var nestedContainer = container.nestedContainer(keyedBy: AttachmentCodingKeys.self, forKey: .attachment)
                 try nestedContainer.encodeIfPresent(attachment, forKey: .attachment)
+            case .location(let lat, let lon):
+                var nestedContainer = container.nestedContainer(keyedBy: LocationCodingKeys.self, forKey: .location)
+                try nestedContainer.encode(lat, forKey: .lat)
+                try nestedContainer.encode(lon, forKey: .lon)
             case .unsupported:
                 throw JournalError.unexpected()
             }

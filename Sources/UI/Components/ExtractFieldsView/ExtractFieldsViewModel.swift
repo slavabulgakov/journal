@@ -94,7 +94,14 @@ final class ExtractFieldsViewModel: BaseViewModel {
             } else {
                 let variableValuesArray = try extractVariableValues(in: text, using: customFieldDefinition)
                 for variableValues in variableValuesArray {
-                    kinds.append(.customFieldDefinition(identifier: customFieldDefinition.identifier, name: customFieldDefinition.name, variableValues: variableValues))
+                    guard customFieldDefinition.isLocation else {
+                        kinds.append(.customFieldDefinition(identifier: customFieldDefinition.identifier, name: customFieldDefinition.name, variableValues: variableValues))
+                        continue
+                    }
+                    if let lat = variableValues["lat"],
+                       let lon = variableValues["lon"] {
+                        kinds.append(.location(lat: lat, lon: lon))
+                    }
                 }
             }
         }
@@ -257,6 +264,7 @@ private extension Field.Kind {
         case .phoneNumber: String(localized: "Phone number")
         case .customFieldDefinition(_, let name, _): name
         case .attachment: String(localized: "File")
+        case .location: String(localized: "Location")
         case .unsupported: String(localized: "Unsupported")
         }
     }

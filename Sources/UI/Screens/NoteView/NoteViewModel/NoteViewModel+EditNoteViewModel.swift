@@ -16,7 +16,7 @@ extension NoteViewModel {
                 hasher.combine(id)
             }
         }
-        @Published var fields = [EditFieldViewModel]()
+        @Published var fields = [EditFieldItem]()
         @Published var areMenuCommandsLoaded = false
         @Published var focusedField: UUID?
         var input: Data? {
@@ -26,7 +26,13 @@ extension NoteViewModel {
         }
         var output: [Field] {
             get throws(JournalError) {
-                try fields.filter({ !$0.isEmpty }).map(makeField)
+                do {
+                    return try fields.compactMap(makeField)
+                } catch let error as JournalError {
+                    throw error
+                } catch {
+                    throw .unexpected(originalError: error)
+                }
             }
         }
 
@@ -42,6 +48,7 @@ extension NoteViewModel {
                     name: String(localized: "Phone number"),
                     makeKind: { _ in .makePhoneNumberWithPhonePadKeyboard("") }
                 ),
+                makeAddLocationFieldCommand(),
                 makeAddFieldCommand(
                     id: "attachment",
                     name: String(localized: "Attachment"),
@@ -52,11 +59,13 @@ extension NoteViewModel {
 
         private let viewContext: NSManagedObjectContext
         private let coordinator: NoteViewCoordinatorProtocol
+        private let mapSnapshotService: MapSnapshotService
 
-        init(data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol) {
+        init(data: Data?, viewContext: NSManagedObjectContext, coordinator: NoteViewCoordinatorProtocol, mapSnapshotService: MapSnapshotService) {
             self.input = data
             self.viewContext = viewContext
             self.coordinator = coordinator
+            self.mapSnapshotService = mapSnapshotService
         }
 
         func loadFields() {
@@ -70,13 +79,15 @@ extension NoteViewModel {
             }
         }
 
-        private func makeNewNoteFields() -> [EditFieldViewModel] {
+        private func makeNewNoteFields() -> [EditFieldItem] {
             [
-                EditFieldViewModel(
-                    kind: .text(.init(value: "")),
-                    title: "Text",
-                    viewContext: viewContext,
-                    delegate: self
+                .regular(
+                    EditFieldViewModel(
+                        kind: .text(.init(value: "")),
+                        title: "Text",
+                        viewContext: viewContext,
+                        delegate: self
+                    )
                 )
             ]
         }
@@ -92,7 +103,7 @@ extension NoteViewModel {
                     customFieldDefinitionIdentifiers.insert(identifier)
                 case .attachment(let attachment?):
                     attachmentIds.insert(attachment.id)
-                case .text, .unsupported, .attachment:
+                case .text, .unsupported, .attachment, .location:
                     break
                 }
             }
@@ -115,6 +126,9 @@ extension NoteViewModel {
         private func makeKind(_ kind: Field.Kind, customFieldDefinitions: [String: CustomFieldDefinition], attachments: [UUID: Attachment]) throws(JournalError) -> EditFieldViewModel.Kind {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
+            case .location:
+                log(.unexpected(reason: "Location field should be handled by the `\(EditLocationFieldViewModel.self)"))
+                editFieldKind = .unsupported
             case .phoneNumber(let phoneNumber):
                 editFieldKind = .makePhoneNumberWithPhonePadKeyboard(phoneNumber)
             case .customFieldDefinition(let identifier, _, let variableValues):
@@ -151,7 +165,7 @@ extension NoteViewModel {
         func loadCustomFieldMenuCommands() {
             guard !areMenuCommandsLoaded else { return }
             run { () throws(JournalError) in
-                menuCommands += try fetchCustomFieldDefinitionsExcludingPhoneNumber().map({ customFieldDefinition in
+                menuCommands += try fetchCustomFieldDefinitionsExcludingReservedFields().map({ customFieldDefinition in
                     makeAddFieldCommand(
                         id: "customFieldDefinition\(customFieldDefinition.id)",
                         name: customFieldDefinition.name,
@@ -162,12 +176,12 @@ extension NoteViewModel {
             }
         }
 
-        private func fetchCustomFieldDefinitionsExcludingPhoneNumber() throws(JournalError) -> [CustomFieldDefinition] {
+        private func fetchCustomFieldDefinitionsExcludingReservedFields() throws(JournalError) -> [CustomFieldDefinition] {
             try viewContext
                 .journal
                 .fetch(CustomFieldDefinition.makeDefaultFetchRequest())
                 .compactMap {
-                    $0.isPhoneNumber ? nil : $0
+                    $0.isPhoneNumber || $0.isLocation ? nil : $0
                 }
         }
 
@@ -175,7 +189,7 @@ extension NoteViewModel {
             MenuCommand(id: id, name: name, action: { [weak self] in
                 guard let self else { return }
                 let field = EditFieldViewModel(kind: makeKind(viewContext), title: name, viewContext: viewContext, delegate: self)
-                fields.append(field)
+                fields.append(.regular(field))
                 switch field.kind {
                 case .text, .phoneNumber, .customFieldDefinition:
                     focusedField = field.id
@@ -185,28 +199,59 @@ extension NoteViewModel {
             })
         }
 
-        private func makeField(_ field: EditFieldViewModel) throws(JournalError) -> Field {
+        private func makeAddLocationFieldCommand() -> MenuCommand {
+            let name = String(localized: "Location")
+            return MenuCommand(id: "location", name: name, action: { [weak self] in
+                guard let self else { return }
+                let field = EditLocationFieldViewModel(
+                    title: name,
+                    location: Location(lat: 0, lon: 0),
+                    mapSnapshotService: mapSnapshotService,
+                    delegate: self
+                )
+                fields.append(.location(field))
+            })
+        }
+
+        private func makeField(_ field: EditFieldItem) throws(JournalError) -> Field? {
             let kind: Field.Kind
-            switch field.kind {
-            case .text(let value): kind = .text(value.value)
+            let title: String
+            switch field {
+            case .regular(let vm):
+                guard !vm.isEmpty else { return nil }
+                title = vm.title
+                kind = try makeRegularFieldKind(vm)
+            case .location(let vm):
+                title = vm.title
+                kind = .location(lat: vm.location.stringLat, lon: vm.location.stringLon)
+            }
+            return Field(id: field.id, title: title, kind: kind)
+        }
+
+        private func makeRegularFieldKind(_ vm: EditFieldViewModel) throws(JournalError) -> Field.Kind {
+            switch vm.kind {
+            case .text(let value): return .text(value.value)
             case .phoneNumber(let value):
                 guard let normalized = value.value.normalizedPhoneNumber else {
                     throw .expected("Phone number must contain at least one digit.")
                 }
-                kind = .phoneNumber(normalized)
+                return .phoneNumber(normalized)
             case .customFieldDefinition(let customFieldDefinitionValue):
-                let variableValues = Dictionary(customFieldDefinitionValue.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
+                let variableValues = Dictionary(
+                    customFieldDefinitionValue.values.map({ ($0.variable, $0.value) }),
+                    uniquingKeysWith: { first, _ in first }
+                )
                 let customFieldDefinition = customFieldDefinitionValue.customFieldDefinition
-                kind = .customFieldDefinition(
+                return .customFieldDefinition(
                     identifier: customFieldDefinition.identifier,
                     name: customFieldDefinition.name,
                     variableValues: variableValues
                 )
-            case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
-            case .unsupported: throw .expected("Cannot save the field with unsupported type.")
+            case .attachment(let value):
+                return .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
+            case .unsupported:
+                throw .expected("Cannot save the field with unsupported type.")
             }
-
-            return Field(id: field.id, title: field.title, kind: kind)
         }
 
         func importFields() {
@@ -224,21 +269,46 @@ extension NoteViewModel {
             }
         }
 
-        private func makeFields(_ fields: [Field]) throws(JournalError) -> [EditFieldViewModel] {
+        private func makeFields(_ fields: [Field]) throws(JournalError) -> [EditFieldItem] {
             let keys = fetchKeys(for: fields)
             let attachments: [UUID: Attachment] = try fetchEntities(keys: keys.attachments, keyPath: \Attachment.id)
             let customFieldDefinitions: [String: CustomFieldDefinition] = try fetchEntities(keys: keys.customFieldDefinitionIdentifiers, keyPath: \CustomFieldDefinition.identifier)
             return try fields.map { field throws(JournalError) in
-                let kind = try makeKind(field.kind, customFieldDefinitions: customFieldDefinitions, attachments: attachments)
-                return EditFieldViewModel(field: field, kind: kind, viewContext: viewContext, delegate: self)
+                switch field.kind {
+                case .location(let lat, let lon):
+                    let location = try Location(lat: lat, lon: lon)
+                    return .location(
+                        EditLocationFieldViewModel(
+                            id: field.id,
+                            title: field.title,
+                            location: location,
+                            mapSnapshotService: mapSnapshotService,
+                            delegate: self
+                        )
+                    )
+                case .text, .phoneNumber, .customFieldDefinition, .attachment, .unsupported:
+                    let kind = try makeKind(
+                        field.kind,
+                        customFieldDefinitions: customFieldDefinitions,
+                        attachments: attachments
+                    )
+                    return .regular(
+                        EditFieldViewModel(
+                            field: field,
+                            kind: kind,
+                            viewContext: viewContext,
+                            delegate: self
+                        )
+                    )
+                }
             }
         }
     }
 }
 
 extension NoteViewModel.EditNoteViewModel: EditFieldViewModelDelegate {
-    func delete(_ viewModel: EditFieldViewModel) {
-        fields.removeAll(where: { $0.id == viewModel.id })
+    func deleteField(withID id: UUID) {
+        fields.removeAll(where: { $0.id == id })
     }
 }
 
