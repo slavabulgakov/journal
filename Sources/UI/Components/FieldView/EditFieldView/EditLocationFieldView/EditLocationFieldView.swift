@@ -55,14 +55,12 @@ final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
         EditLocationFieldViewModel(
             title: "test",
             location: Location(lat: 48.8583701, lon: 2.2944813),
-            viewContext: context,
             mapSnapshotService: mapSnapshotService,
             delegate: MockEditFieldViewModelDelegate()
         ),
         EditLocationFieldViewModel(
             title: "test",
             location: Location(lat: 48.8583701, lon: 2.2944813),
-            viewContext: context,
             mapSnapshotService: mapSnapshotService,
             delegate: MockEditFieldViewModelDelegate()
         )
@@ -72,6 +70,5 @@ final class MockEditFieldViewModelDelegate: EditFieldViewModelDelegate {
             EditLocationFieldView(viewModel: viewModel)
         }
     }
-
 }
 #endif

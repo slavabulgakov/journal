@@ -3,7 +3,6 @@ import SwiftUI
 
 @MainActor
 final class EditLocationFieldViewModel: ObservableObject, Identifiable {
-    let viewContext: NSManagedObjectContext
     @Published var location: Location
     @Published var title: String
     let id: UUID
@@ -14,7 +13,6 @@ final class EditLocationFieldViewModel: ObservableObject, Identifiable {
         id: UUID,
         title: String,
         location: Location,
-        viewContext: NSManagedObjectContext,
         mapSnapshotService: MapSnapshotService,
         delegate: EditFieldViewModelDelegate
     ) {
@@ -22,21 +20,18 @@ final class EditLocationFieldViewModel: ObservableObject, Identifiable {
         self.title = title
         self.location = location
         self.delegate = delegate
-        self.viewContext = viewContext
         self.mapSnapshotService = mapSnapshotService
     }
 
     init(
         title: String,
         location: Location,
-        viewContext: NSManagedObjectContext,
         mapSnapshotService: MapSnapshotService,
         delegate: EditFieldViewModelDelegate
     ) {
         id = UUID()
         self.title = title
         self.location = location
-        self.viewContext = viewContext
         self.mapSnapshotService = mapSnapshotService
         self.delegate = delegate
     }

@@ -12,9 +12,11 @@ struct LocationPickerScreen: View {
     @State private var region: MKCoordinateRegion
     @State private var address: String?
 
-    init(initial: Location,
-         loadAddress: @escaping AddressLoader,
-         onSave: @escaping (Location) -> Void) {
+    init(
+        initial: Location,
+        loadAddress: @escaping AddressLoader,
+        onSave: @escaping (Location) -> Void
+    ) {
         self.initial = initial
         self.loadAddress = loadAddress
         self.onSave = onSave
@@ -35,14 +37,12 @@ struct LocationPickerScreen: View {
                 .overlay { pin }
                 .overlay(alignment: .top) { addressLabel }
                 .ignoresSafeArea(edges: .bottom)
-                .navigationTitle("Локация")
-                .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Отмена") { dismiss() }
+                        Button("Cancel", systemImage: "xmark", action: { dismiss() })
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Готово") {
+                        Button("Done", systemImage: "checkmark") {
                             onSave(Location(lat: region.center.latitude, lon: region.center.longitude))
                             dismiss()
                         }

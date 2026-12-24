@@ -49,9 +49,7 @@ struct LocationFieldView: View {
         .task {
             do {
                 try await viewModel.loadAddress()
-            } catch {
-
-            }
+            } catch {}
         }
         .sheet(isPresented: $viewModel.isMapPresented) {
             LocationMapScreen(

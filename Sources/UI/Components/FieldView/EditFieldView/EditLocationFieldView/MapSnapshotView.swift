@@ -66,7 +66,6 @@ struct MapSnapshotView: View {
             }
         }
         .frame(height: height)
-        .padding(0)
     }
 
     private struct TaskID: Hashable {
@@ -79,11 +78,7 @@ struct MapSnapshotView: View {
         do {
             let result = try await load(CGSize(width: width.rounded(), height: height), displayScale, colorScheme == .dark)
             withAnimation(.easeIn(duration: 0.2)) { image = result }
-        } catch is CancellationError {
-            // ячейка исчезла, ничего делать не нужно
-        } catch {
-            // можно показать плейсхолдер с ошибкой или оставить как есть
-        }
+        } catch {}
     }
 }
 

@@ -48,10 +48,7 @@ extension NoteViewModel {
                     name: String(localized: "Phone number"),
                     makeKind: { _ in .makePhoneNumberWithPhonePadKeyboard("") }
                 ),
-                makeAddLocationFieldCommand(
-                    id: "location",
-                    name: String(localized: "Location")
-                ),
+                makeAddLocationFieldCommand(),
                 makeAddFieldCommand(
                     id: "attachment",
                     name: String(localized: "Attachment"),
@@ -130,7 +127,7 @@ extension NoteViewModel {
             let editFieldKind: EditFieldViewModel.Kind
             switch kind {
             case .location:
-                log(.unexpected(reason: "Location field should be handled by the `EditLocationFieldViewModel"))
+                log(.unexpected(reason: "Location field should be handled by the `\(EditLocationFieldViewModel.self)"))
                 editFieldKind = .unsupported
             case .phoneNumber(let phoneNumber):
                 editFieldKind = .makePhoneNumberWithPhonePadKeyboard(phoneNumber)
@@ -202,13 +199,13 @@ extension NoteViewModel {
             })
         }
 
-        private func makeAddLocationFieldCommand(id: String, name: String) -> MenuCommand {
-            MenuCommand(id: id, name: name, action: { [weak self] in
+        private func makeAddLocationFieldCommand() -> MenuCommand {
+            let name = String(localized: "Location")
+            return MenuCommand(id: "location", name: name, action: { [weak self] in
                 guard let self else { return }
                 let field = EditLocationFieldViewModel(
                     title: name,
                     location: Location(lat: 0, lon: 0),
-                    viewContext: viewContext,
                     mapSnapshotService: mapSnapshotService,
                     delegate: self
                 )
@@ -277,7 +274,6 @@ extension NoteViewModel {
                             id: field.id,
                             title: field.title,
                             location: location,
-                            viewContext: viewContext,
                             mapSnapshotService: mapSnapshotService,
                             delegate: self
                         )
