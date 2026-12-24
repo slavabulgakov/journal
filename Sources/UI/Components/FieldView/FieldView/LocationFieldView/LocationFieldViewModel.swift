@@ -51,7 +51,7 @@ final class LocationFieldViewModel: BaseFieldViewModel {
     }
 
     func loadAddress() async throws {
-        let result = try await mapSnapshotService.address(location: location) ?? ""
+        guard let result = try await mapSnapshotService.address(location: location) else { return }
         withAnimation(.easeIn(duration: 0.2)) { address = result }
     }
 }

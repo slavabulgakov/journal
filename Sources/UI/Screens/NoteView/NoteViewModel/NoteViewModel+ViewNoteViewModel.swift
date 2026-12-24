@@ -82,21 +82,24 @@ extension NoteViewModel {
             switch field {
             case .regular(let vm):
                 title = vm.title
-                switch vm.kind {
-                case .text(let value): kind = .text(value)
-                case .phoneNumber(let value, _): kind = .phoneNumber(value)
-                case .customFieldDefinition(let identifier, let name, _, let variableValues):
-                    kind = .customFieldDefinition(identifier: identifier, name: name, variableValues: variableValues)
-                case .attachment(let metadata, _):
-                    kind = .attachment(metadata.map({ .init(id: $0.id, fileName: $0.fileName) }))
-                case .unsupported: throw .expected("Cannot save the field with unsupported type.")
-                }
+                kind = try makeRegularFieldKind(vm)
             case .location(let vm):
                 title = vm.title
                 kind = .location(lat: vm.location.stringLat, lon: vm.location.stringLon)
             }
-
             return Field(id: field.id, title: title, kind: kind)
+        }
+
+        private func makeRegularFieldKind(_ vm: FieldViewModel) throws(JournalError) -> Field.Kind {
+            switch vm.kind {
+            case .text(let value): return .text(value)
+            case .phoneNumber(let value, _): return .phoneNumber(value)
+            case .customFieldDefinition(let identifier, let name, _, let variableValues):
+                return .customFieldDefinition(identifier: identifier, name: name, variableValues: variableValues)
+            case .attachment(let metadata, _):
+                return .attachment(metadata.map({ .init(id: $0.id, fileName: $0.fileName) }))
+            case .unsupported: throw .expected("Cannot save the field with unsupported type.")
+            }
         }
     }
 }

@@ -1,24 +1,17 @@
 import SwiftUI
 import MapKit
 
-struct LocationPin: Identifiable {
-    let id = UUID()
-    let coordinate: CLLocationCoordinate2D
-}
-
 struct LocationMapScreen: View {
     let title: String
-    private let coordinate: CLLocationCoordinate2D
-    private let pins: [LocationPin]
+    private let pins: LocationPin
 
     @Environment(\.dismiss) private var dismiss
     @State private var region: MKCoordinateRegion
 
     init(location: Location, title: String) {
         let coordinate = location.coordinate2D
-        self.coordinate = coordinate
         self.title = title
-        self.pins = [LocationPin(coordinate: coordinate)]
+        self.pins = LocationPin(coordinate: coordinate)
         _region = State(initialValue: MKCoordinateRegion(
             center: coordinate,
             span: LocationMapLayout.coordinateSpan
@@ -27,7 +20,7 @@ struct LocationMapScreen: View {
 
     var body: some View {
         NavigationStack {
-            Map(coordinateRegion: $region, annotationItems: pins) { pin in
+            Map(coordinateRegion: $region, annotationItems: [pins]) { pin in
                 MapMarker(coordinate: pin.coordinate, tint: .red)
             }
             .ignoresSafeArea(edges: .bottom)
@@ -40,4 +33,9 @@ struct LocationMapScreen: View {
             }
         }
     }
+}
+
+private struct LocationPin: Identifiable {
+    let id = UUID()
+    let coordinate: CLLocationCoordinate2D
 }

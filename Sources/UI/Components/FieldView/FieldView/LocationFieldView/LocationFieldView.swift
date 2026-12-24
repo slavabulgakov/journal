@@ -69,7 +69,7 @@ struct LocationFieldView: View {
         .location(
             LocationFieldViewModel(
                 id: UUID(),
-                title: "foo",
+                title: "Location",
                 location: Location(lat: 48.8583701, lon: 2.2944813),
                 note: Note(context: context),
                 viewContext: context,
@@ -79,7 +79,7 @@ struct LocationFieldView: View {
         .location(
             LocationFieldViewModel(
                 id: UUID(),
-                title: "foo",
+                title: "Location",
                 location: Location(lat: 50.2158336, lon: 8.6397731),
                 note: Note(context: context),
                 viewContext: context,

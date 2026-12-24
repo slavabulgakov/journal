@@ -220,30 +220,38 @@ extension NoteViewModel {
             case .regular(let vm):
                 guard !vm.isEmpty else { return nil }
                 title = vm.title
-                switch vm.kind {
-                case .text(let value): kind = .text(value.value)
-                case .phoneNumber(let value):
-                    guard let normalized = value.value.normalizedPhoneNumber else {
-                        throw .expected("Phone number must contain at least one digit.")
-                    }
-                    kind = .phoneNumber(normalized)
-                case .customFieldDefinition(let customFieldDefinitionValue):
-                    let variableValues = Dictionary(customFieldDefinitionValue.values.map({ ($0.variable, $0.value) }), uniquingKeysWith: { first, _ in first })
-                    let customFieldDefinition = customFieldDefinitionValue.customFieldDefinition
-                    kind = .customFieldDefinition(
-                        identifier: customFieldDefinition.identifier,
-                        name: customFieldDefinition.name,
-                        variableValues: variableValues
-                    )
-                case .attachment(let value): kind = .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
-                case .unsupported: throw .expected("Cannot save the field with unsupported type.")
-                }
+                kind = try makeRegularFieldKind(vm)
             case .location(let vm):
                 title = vm.title
                 kind = .location(lat: vm.location.stringLat, lon: vm.location.stringLon)
             }
-
             return Field(id: field.id, title: title, kind: kind)
+        }
+
+        private func makeRegularFieldKind(_ vm: EditFieldViewModel) throws(JournalError) -> Field.Kind {
+            switch vm.kind {
+            case .text(let value): return .text(value.value)
+            case .phoneNumber(let value):
+                guard let normalized = value.value.normalizedPhoneNumber else {
+                    throw .expected("Phone number must contain at least one digit.")
+                }
+                return .phoneNumber(normalized)
+            case .customFieldDefinition(let customFieldDefinitionValue):
+                let variableValues = Dictionary(
+                    customFieldDefinitionValue.values.map({ ($0.variable, $0.value) }),
+                    uniquingKeysWith: { first, _ in first }
+                )
+                let customFieldDefinition = customFieldDefinitionValue.customFieldDefinition
+                return .customFieldDefinition(
+                    identifier: customFieldDefinition.identifier,
+                    name: customFieldDefinition.name,
+                    variableValues: variableValues
+                )
+            case .attachment(let value):
+                return .attachment(value.value.map({ Field.Kind.Attachment(id: $0.id, fileName: $0.fileName) }))
+            case .unsupported:
+                throw .expected("Cannot save the field with unsupported type.")
+            }
         }
 
         func importFields() {
